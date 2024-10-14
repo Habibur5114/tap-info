@@ -1,0 +1,150 @@
+<?php
+
+namespace App\Http\Controllers\User;
+
+use App\Http\Controllers\Controller;
+use App\Models\Card;
+use App\Models\Plan;
+use App\Models\Transaction;
+use App\Models\User;
+use Brian2694\Toastr\Facades\Toastr;
+use Illuminate\Support\Str;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\File;
+
+class UserDashboardController extends Controller
+{
+
+    public function index()
+    {
+        $title = __('messages.nav.dashboard');
+        $totalCard = Card::where('user_id', auth()->user()->id)->count();
+        $totalTransaction =  Transaction::where('user_id', auth()->user()->id)->sum('amount');
+        $cards = Card::where('user_id', auth()->user()->id)->get();
+        return view('user.index', compact('title', 'cards', 'totalCard', 'totalTransaction'));
+    }
+
+    public function profile()
+    {
+        $title = __('messages.common.profile');
+        $user = Auth::user();
+        return view('user.profile', compact('user','title'));
+    }
+    public function setting()
+    {
+        $title = __('messages.common.settings');
+        $user = Auth::user();
+        return view('user.setting', compact('user', 'title'));
+    }
+
+    public function profileUpdate(Request $request)
+    {
+
+        $user_id = Auth::user()->id;
+        $user = User::where('id', $user_id)->first();
+
+        $this->validate($request, [
+            'name'  => 'required',
+            'email'   => 'required|unique:users,email,' . $user->id . ',id',
+            'phone'  => 'required',
+            'address' => 'required',
+        ]);
+        // dd($request->all());
+
+        try {
+
+            $user->name = $request->name;
+            $user->email = $request->email;
+            $user->country_code = $request->country_code;
+            $user->dial_code = $request->dial_code;
+            $user->phone = $request->phone;
+            $user->address = $request->address;
+
+            if ($request->hasFile('image')) {
+
+                // Delete the existing image file if it exists
+                if (File::exists(public_path($user->image))) {
+                    File::delete(public_path($user->image));
+                }
+
+                // Upload and save the new image
+                $image = $request->file('image');
+                $base_name  = preg_replace('/\..+$/', '', $image->getClientOriginalName());
+                $base_name  = explode(' ', $base_name);
+                $base_name  = implode('-', $base_name);
+                $base_name  = Str::lower($base_name);
+                $image_name = $base_name . "-" . uniqid() . "." . $image->getClientOriginalExtension();
+                $extension  = $image->getClientOriginalExtension();
+                $file_path  = 'uploads/UserInfo';
+                $image->move(public_path($file_path), $image_name);
+                $user->image  = $file_path . '/' . $image_name;
+
+            }
+
+            $user->save();
+        } catch (\Exception $e) {
+            Toastr::error(trans('An unexpected error occured while updating profile information'), trans('Error'), ["positionClass" => "toast-top-right"]);
+            return redirect()->back();
+        }
+
+        Toastr::success(trans('Profile information updated successfully'), trans('Success'), ["positionClass" => "toast-top-right"]);
+        return redirect()->route('user.setting');
+    }
+    public function passwordUpdate(Request $request)
+    {
+        $this->validate($request, [
+
+            'newpassword'          => 'required|min:6',
+            'confirm_password'  => 'required|same:newpassword',
+        ]);
+
+        try {
+
+                $user  = User::find(Auth::user()->id);
+                $user->password = Hash::make($request->input('newpassword'));
+                $user->update();
+
+        } catch (\Exception $e) {
+            Toastr::error(trans('An unexpected error occured while updating password'), trans('Error'), ["positionClass" => "toast-top-right"]);
+            return redirect()->back();
+        }
+        Toastr::success(trans('Password updated successfully'), trans('Success'), ["positionClass" => "toast-top-right"]);
+        return redirect()->back();
+    }
+
+    public function upgradePlan()
+    {
+        $title = __('messages.user_dashboard.upgrade_plan');
+        $plans = Plan::with('features')->where('is_default', '!=', 1)->orderBy('order_number', 'asc')->get();
+        // dd($plans->toArray());
+        return view('user.plan_upgrade', compact('title', 'plans'));
+    }
+
+    public function integrations()
+    {
+        $title = __('main.integrations');
+        return view('user.integrations', compact('title'));
+    }
+    public function exportContacts()
+    {
+        $title = __('main.exportContacts');
+        return view('user.export_contacts', compact('title'));
+    }
+    public function subscription()
+    {
+        $title = __('main.subscription');
+        return view('user.subscription', compact('title'));
+    }
+    public function brand()
+    {
+        $title = __('main.brand');
+        return view('user.brand', compact('title'));
+    }
+    public function product()
+    {
+        $title = __('main.products');
+        return view('user.product', compact('title'));
+    }
+}

@@ -1,0 +1,343 @@
+@media screen and (min-width:1200px) {
+    .mb_xl_8 {
+        margin-bottom: 80px !important;
+    }
+}
+
+@media screen and (max-width:1199px) {
+    .header_section .navbar_left .nav-link {
+        margin: 0px;
+        width: 100%;
+        text-align: left;
+
+    }
+
+    .header_section .dropdown-menu {
+        background: #ffffff;
+    }
+
+    .brand_wrap {
+        grid-template-columns: repeat(6, [col] 1fr);
+    }
+
+    .navbar_right .login {
+        padding: 10px 16px 8px;
+    }
+
+    .header_section .btn-primary {
+        padding: 14px 16px 8px;
+    }
+}
+
+
+@media screen and (min-width:992px) {
+    .resource_menu {
+        width: 220px !important;
+    }
+
+    .banner_content {
+        max-width: 543px;
+    }
+
+    .contact_sales {
+        height: 332px;
+        max-height: 332px;
+    }
+
+    .about_sec .swiper {
+        width: 250px;
+        height: 550px;
+        position: absolute;
+        top: -112px;
+        left: 70px;
+    }
+
+}
+
+
+@media screen and (max-width:991px) {
+
+    .about_sec {
+        padding: 50px 0px 0px 0px;
+    }
+
+    .banner_content h1 {
+        font-size: 3em;
+    }
+
+    .navbar_right .btn {
+        width: 100%;
+    }
+
+    .dropdown_menu {
+        background: #f7f5fc;
+        padding: 15px 15px;
+        padding-top: 0;
+        width: 100% !important;
+        border-radius: 0px 0px 12px 12px;
+    }
+
+    .header_section .navbar_left .nav-link {
+        border-radius: 12px 12px 0px 0px !important;
+        margin: 0 !important;
+    }
+
+    .header_section .dropdown-menu {
+        padding: 0px !important;
+        width: 100%;
+        margin: 0;
+        box-shadow: none !important;
+    }
+
+    .banner_wrap {
+        background-image: linear-gradient(#0d0413 76%, #fff0);
+        border-radius: 0;
+        width: 100%;
+        height: 60%;
+        margin: auto;
+        display: flex;
+        z-index: 5;
+        position: relative;
+        padding-top: 80px;
+    }
+
+    .banner_sec {
+        padding: 0px 0px;
+        overflow: hidden;
+    }
+
+    .banner_sec video {
+        position: initial !important;
+        margin-top: -87px;
+        width: 100%;
+        min-height: 400px;
+        margin-bottom: -10px;
+    }
+
+    .about_content {
+        margin: auto;
+    }
+
+    .brand_wrap {
+        grid-template-columns: repeat(4, [col] 1fr);
+    }
+
+    .contact_sales .content h3 {
+        color: #fff;
+        margin-bottom: 50px;
+        font-family: 'Inter', sans-serif;
+        font-size: 26px;
+        max-width: 100% !important;
+        font-weight: 700;
+        width: 100% !important;
+    }
+
+    .contact_sales.text-center.text-lg-start {
+        padding: 8px 12px 50px 12px;
+    }
+
+    .card_img {
+        margin: -54px auto !important;
+    }
+
+    .bento-text-box.feature-image {
+        height: 350px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .background-video-4 {
+        height: 410px;
+    }
+
+    .card_box.card1 {
+        height: 248px;
+    }
+
+    .card_box h5 {
+        font-size: 30px;
+    }
+
+    .management_img img {
+        z-index: auto;
+        position: absolute;
+        width: 500px;
+        max-width: 90%;
+        height: auto;
+        max-height: none;
+        inset: 4% -7% 0% auto;
+    }
+}
+
+
+@media screen and (max-width:775px) {
+    .banner_content h1 {
+        font-size: 2em;
+    }
+
+    .banner_content .btn-primary,
+    .banner_content .btn-outline-light {
+        font-size: 15px;
+    }
+
+    .left_content h3 {
+        font-size: 24px;
+    }
+
+    .brand_wrap {
+        grid-template-columns: repeat(3, [col] 1fr);
+    }
+
+    .bento-header.share {
+        font-size: 33px;
+    }
+
+    .bento-text-box {
+        padding: 25px;
+    }
+
+    .above-title.bento {
+        font-size: 15px;
+    }
+
+    .bento-header.white {
+        font-size: 30px;
+    }
+
+    .card_wrap .img_1 {
+        width: 200px;
+    }
+
+    .card_wrap {
+        padding: 30px;
+    }
+
+    .management_img img {
+        position: inherit !important;
+        height: auto !important;
+        width: 100% !important;
+    }
+
+    .heading_sec h3 {
+        font-size: 25px;
+    }
+
+    .email_signatures .signature_1 {
+        width: 300px;
+        height: auto;
+    }
+}
+
+
+@media screen and (max-width:575px) {
+
+    .banner_content .btn-primary,
+    .banner_content .btn-outline-light {
+        max-width: 130px;
+        width: 100%;
+        padding: 10px 10px;
+    }
+
+    .about_content h3 {
+        font-size: 26px;
+    }
+
+    .about_content p {
+        font-size: 16px;
+    }
+
+    .about_content a {
+        font-size: 14px;
+    }
+
+    .about_content {
+        padding: 20px;
+    }
+
+    .left_content h3 {
+        font-size: 20px;
+    }
+
+    .bento-header.share {
+        font-size: 27px;
+    }
+
+    .bento-text {
+        font-size: 16px;
+    }
+
+    .card_img {
+        width: 100% !important;
+        height: auto !important;
+    }
+
+    .brand_wrap {
+        grid-template-columns: repeat(4, [col] 1fr);
+    }
+
+    .bento-header.white {
+        font-size: 22px;
+    }
+
+    .card_box.card2 img {
+        width: 250px;
+    }
+
+    .card_wrap .img_1 {
+        width: 150px;
+    }
+
+    .brand_wrap {
+        grid-template-columns: repeat(2, [col] 1fr);
+    }
+
+    .card_wrap {
+        padding: 20px;
+    }
+
+    .faq_section .accordion-item button {
+        font-size: 15px;
+    }
+
+    .faq_section .accordion-body {
+        font-size: 14px;
+    }
+
+
+}
+
+@media screen and (max-width:450px) {
+    .div_block {
+        height: auto;
+    }
+
+    .address_book1 {
+        position: inherit;
+    }
+
+    .address_book2 {
+        inset: 149px 0% 0% 15%;
+    }
+
+    .card_box h5 {
+        font-size: 25px;
+    }
+
+    .address_book3 {
+        position: inherit;
+        inset: 6% 0% 0% 88px;
+    }
+
+    .address_book4 {
+        width: 39%;
+        inset: 49px 0% 0% 23%;
+    }
+
+    .navbar-brand img {
+        height: 35px;
+    }
+
+
+
+}

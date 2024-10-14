@@ -1,0 +1,508 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Faq;
+use App\Models\User;
+use App\Mail\TestMail;
+use App\Mail\VerificationEmail;
+use App\Mail\WellcomeMail;
+use App\Models\Card;
+use App\Models\Contact;
+use App\Models\Franchise;
+use App\Models\CustomPage;
+use App\Models\HomeContent;
+use App\Models\Plan;
+use App\Models\Seo;
+use App\Models\Setting;
+use App\Models\SocialIcon;
+use Illuminate\Http\Request;
+use Brian2694\Toastr\Facades\Toastr;
+use Brian2694\Toastr\Toastr as ToastrToastr;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Session;
+
+class HomeController extends Controller
+{
+
+    public function changeLanguage(Request $request): RedirectResponse
+    {
+        Session::put('languageName', $request->input('languageName'));
+        return redirect()->back();
+    }
+    public function changeCardLanguage(Request $request)
+    {
+        Session::put('cardLang', $request->input('locale'));
+        return redirect()->back();
+    }
+
+    public function home2()
+    {
+        $setting = getSetting();
+        $data['title']          = 'Home';
+        $data['og_title']       = 'Home | Venmeo.de';
+        $data['og_description'] = $setting->seo_meta_description;
+        $data['og_image']       = $setting->site_logo;
+        $data['meta_keywords']  = $setting->seo_keywords;
+        $data['faqs']           = Faq::where('is_active', 1)->orderBy('order_id','asc')->get();
+        $data['seo']            = Seo::where('page_slug', 'home')->first();
+        $data['homeContent']    = HomeContent::first();
+        $data['plans']          = Plan::where('status', '1')->get();
+        return view('frontend.index', $data);
+    }
+
+    public function index()
+    {
+
+        $seo                    = CustomPage::where('url_slug', 'home')->first();
+        $data['partners']       = DB::table('partners')->where('status',1)->orderBy('order_id','ASC')->get();
+        $data['sliders']        = DB::table('sliders')->where('status',1)->orderBy('order_id','ASC')->get();
+        $data['blog']           = DB::table('blogs')->where('id','1')->first();
+        $data['blog2']          = DB::table('blogs')->where('id','2')->first();
+        $data['blog3']          = DB::table('blogs')->where('id','3')->first();
+        $data['blog4']          = DB::table('blogs')->where('id','4')->first();
+        $data['blog5']          = DB::table('blogs')->where('id','5')->first();
+        $data['blog6']          = DB::table('blogs')->where('id','6')->first();
+        $data['blog7']          = DB::table('blogs')->where('id','7')->first();
+        $data['home']           = DB::table('home_page_contents')->first();
+        $data['reviews']        = DB::table('reviews')->where('status',1)->orderBy('order_id','asc')->get();
+        $data['faqs']           = DB::table('faqs')->where('status',1)->orderBy('order_id','asc')->get();
+
+        $data['title']          = $seo->title;
+        $data['og_title']       = $seo->meta_title;
+        $data['og_description'] = $seo->meta_description;
+        $data['og_image']       = $seo->meta_image;
+        $data['meta_keywords']  = $seo->meta_keywords;
+        $data['row']            = $seo;
+
+
+        return view('frontend.home', $data);
+    }
+
+    public function privacyPolicy()
+    {
+        $setting = getSetting();
+        $data['title']          = 'Privacy Policy';
+        $data['og_title']       = 'Privacy Policy | Venmeo.de';
+        $data['og_description'] = $setting->seo_meta_description;
+        $data['og_image']       = $setting->site_logo;
+        $data['meta_keywords']  = $setting->seo_keywords;
+        // $data['row']            = CustomPage::where('url_slug', 'privacy-policy')->where('is_active', 1)->firstOrFail();
+        return view('frontend.custom_page', $data);
+    }
+
+    public function termsCondition()
+    {
+        $setting = getSetting();
+        $data['title']          = 'Terms Condition';
+        $data['og_title']       = 'Terms & Condition | Venmeo.de';
+        $data['og_description'] = $setting->seo_meta_description;
+        $data['og_image']       = $setting->site_logo;
+        $data['meta_keywords']  = $setting->seo_keywords;
+        $data['row']            = CustomPage::where('url_slug', 'terms-and-conditions')->where('is_active', 1)->firstOrFail();
+        return view('frontend.custom_page', $data);
+    }
+
+    public function faq()
+    {
+        $setting = getSetting();
+        $data['title']          = 'FAQ';
+        $data['og_title']       = 'FAQ | Venmeo.de';
+        $data['og_description'] = $setting->seo_meta_description;
+        $data['og_image']       = $setting->site_logo;
+        $data['meta_keywords']  = $setting->seo_keywords;
+        // $data['faqs']           = Faq::where('is_active', 1)->orderBy('order_id','asc')->get();
+        // $data['seo']            = Seo::where('page_slug', 'faq')->first();
+        return view('frontend.faq', $data);
+    }
+    public function blogs()
+    {
+        $setting = getSetting();
+        $data['title']          = 'Blogs';
+        $data['og_title']       = 'Blogs | Venmeo.de';
+        $data['og_description'] = $setting->seo_meta_description;
+        $data['og_image']       = $setting->site_logo;
+        $data['meta_keywords']  = $setting->seo_keywords;
+        // $data['faqs']           = Faq::where('is_active', 1)->orderBy('order_id','asc')->get();
+        // $data['seo']            = Seo::where('page_slug', 'faq')->first();
+        return view('frontend.blog', $data);
+    }
+
+    public function about()
+    {
+        $setting = getSetting();
+        $data['title']          = 'About';
+        $data['og_title']       = 'About-Us | Venmeo.de';
+        $data['og_description'] = $setting->seo_meta_description;
+        $data['og_image']       = $setting->site_logo;
+        $data['meta_keywords']  = $setting->seo_keywords;
+        // $data['row']            = CustomPage::where('url_slug', 'about-us')->where('is_active', 1)->firstOrFail();
+        return view('frontend.about', $data);
+    }
+
+    public function pricing()
+    {
+        $setting = getSetting();
+        $data['title']          = 'Pricing';
+        $data['og_title']       = 'Pricing | Venmeo.de';
+        $data['og_description'] = $setting->seo_meta_description;
+        $data['og_image']       = $setting->site_logo;
+        $data['meta_keywords']  = $setting->seo_keywords;
+        // $data['seo']            = Seo::where('page_slug', 'pricing')->first();
+        // $data['plans']          = Plan::where('status', '1')->get();
+        return view('frontend.pricing', $data);
+    }
+    public function helpCenter()
+    {
+        $setting = getSetting();
+        $data['title']          = 'Help Center';
+        $data['og_title']       = 'Help Center | Venmeo.de';
+        $data['og_description'] = $setting->seo_meta_description;
+        $data['og_image']       = $setting->site_logo;
+        $data['meta_keywords']  = $setting->seo_keywords;
+        // $data['seo']            = Seo::where('page_slug', 'pricing')->first();
+        // $data['plans']          = Plan::where('status', '1')->get();
+        return view('frontend.help_center', $data);
+    }
+
+    public function digitalBusinessCards()
+    {
+        $setting = getSetting();
+        $data['title']          = 'Digital Business Cards';
+        $data['og_title']       = 'Digital Business Cards | Venmeo.de';
+        $data['partners']       = DB::table('partners')->where('status',1)->orderBy('order_id','ASC')->get();
+        $data['og_description'] = $setting->seo_meta_description;
+        $data['og_image']       = $setting->site_logo;
+        $data['meta_keywords']  = $setting->seo_keywords;
+        // $data['seo']            = Seo::where('page_slug', 'pricing')->first();
+        // $data['plans']          = Plan::where('status', '1')->get();
+        return view('frontend.digital_business_card', $data);
+    }
+    public function businessContactManager()
+    {
+        $setting = getSetting();
+        $data['title']          = 'Digital Business Cards';
+        $data['og_title']       = 'Digital Business Cards | Venmeo.de';
+        $data['partners']       = DB::table('partners')->where('status',1)->orderBy('order_id','ASC')->get();
+        $data['og_description'] = $setting->seo_meta_description;
+        $data['og_image']       = $setting->site_logo;
+        $data['meta_keywords']  = $setting->seo_keywords;
+        // $data['seo']            = Seo::where('page_slug', 'pricing')->first();
+        // $data['plans']          = Plan::where('status', '1')->get();
+        return view('frontend.business_contact_manager', $data);
+    }
+    public function sharingBusinessCard()
+    {
+        $setting = getSetting();
+        $data['title']          = 'Sharing Business Card';
+        $data['og_title']       = 'Sharing Business Card | Venmeo.de';
+        $data['faqs']           = DB::table('faqs')->where('status',1)->orderBy('order_id','asc')->get();
+        $data['og_description'] = $setting->seo_meta_description;
+        $data['og_image']       = $setting->site_logo;
+        $data['meta_keywords']  = $setting->seo_keywords;
+        // $data['seo']            = Seo::where('page_slug', 'pricing')->first();
+        // $data['plans']          = Plan::where('status', '1')->get();
+        return view('frontend.sharing_business_card', $data);
+    }
+    public function nfcbusinesscards()
+    {
+        $setting = getSetting();
+        $data['title']          = 'NFC Business Cards';
+        $data['og_title']       = 'NFC Business Cards | Venmeo.de';
+        $data['og_description'] = $setting->seo_meta_description;
+        $data['og_image']       = $setting->site_logo;
+        $data['meta_keywords']  = $setting->seo_keywords;
+        $data['partners']       = DB::table('partners')->where('status',1)->orderBy('order_id','ASC')->get();
+        // $data['seo']            = Seo::where('page_slug', 'pricing')->first();
+        // $data['plans']          = Plan::where('status', '1')->get();
+        return view('frontend.nfcbusinesscards', $data);
+    }
+
+    public function emailsignature()
+    {
+        $setting = getSetting();
+        $data['title']          = 'Email Signature';
+        $data['og_title']       = 'Email Signature | Venmeo.de';
+        $data['og_description'] = $setting->seo_meta_description;
+        $data['og_image']       = $setting->site_logo;
+        $data['meta_keywords']  = $setting->seo_keywords;
+        $data['partners']       = DB::table('partners')->where('status',1)->orderBy('order_id','ASC')->get();
+        // $data['seo']            = Seo::where('page_slug', 'pricing')->first();
+        // $data['plans']          = Plan::where('status', '1')->get();
+        return view('frontend.email_signature', $data);
+    }
+    public function businesscardscanner()
+    {
+        $setting = getSetting();
+        $data['title']          = 'Business Card Scanner';
+        $data['og_title']       = 'Business Card Scanner | Venmeo.de';
+        $data['og_description'] = $setting->seo_meta_description;
+        $data['og_image']       = $setting->site_logo;
+        $data['meta_keywords']  = $setting->seo_keywords;
+        $data['partners']       = DB::table('partners')->where('status',1)->orderBy('order_id','ASC')->get();
+        // $data['seo']            = Seo::where('page_slug', 'pricing')->first();
+        // $data['plans']          = Plan::where('status', '1')->get();
+        return view('frontend.business_card_scanner', $data);
+    }
+    public function shop()
+    {
+        $setting = getSetting();
+        $data['title']          = 'Shop';
+        $data['og_title']       = 'Shop | Venmeo.de';
+        $data['og_description'] = $setting->seo_meta_description;
+        $data['og_image']       = $setting->site_logo;
+        $data['meta_keywords']  = $setting->seo_keywords;
+        // $data['seo']            = Seo::where('page_slug', 'pricing')->first();
+        // $data['plans']          = Plan::where('status', '1')->get();
+        return view('frontend.shop', $data);
+    }
+    public function trustReport()
+    {
+        $setting = getSetting();
+        $data['title']          = 'trust-report';
+        $data['og_title']       = 'trust-report | Venmeo.de';
+        $data['og_description'] = $setting->seo_meta_description;
+        $data['og_image']       = $setting->site_logo;
+        $data['meta_keywords']  = $setting->seo_keywords;
+        // $data['seo']            = Seo::where('page_slug', 'pricing')->first();
+        // $data['plans']          = Plan::where('status', '1')->get();
+        return view('frontend.trust_report', $data);
+    }
+
+    public function contactSales()
+    {
+        $setting = getSetting();
+        $data['title']          = 'Contact Sales';
+        $data['og_title']       = 'Contact Sales | Venmeo.de';
+        $data['og_description'] = $setting->seo_meta_description;
+        $data['og_image']       = $setting->site_logo;
+        $data['meta_keywords']  = $setting->seo_keywords;
+        $data['setting']        = $setting;
+        return view('frontend.contact_sales', $data);
+    }
+
+    public function contact()
+    {
+        $setting = getSetting();
+        $data['title']          = 'Contact';
+        $data['og_title']       = 'Contact | Venmeo.de';
+        $data['og_description'] = $setting->seo_meta_description;
+        $data['og_image']       = $setting->site_logo;
+        $data['meta_keywords']  = $setting->seo_keywords;
+        $data['setting']        = $setting;
+        // $data['seo']            = Seo::where('page_slug', 'contact')->first();
+        return view('frontend.contact', $data);
+    }
+
+    public function contactSub(Request $request)
+    {
+        $this->validate($request, [
+            'first_name' => 'required|max:100|string',
+            'last_name'  => 'required|max:100|string',
+            'email'      => 'required|max:80|string',
+            'message'    => 'required|max:512|string'
+        ]);
+
+        DB::beginTransaction();
+        try {
+            $contact = new Contact();
+            $contact->name      = $request->first_name.' '.$request->last_name;
+            $contact->email     = $request->email;
+            $contact->reason    = 0;
+            $contact->message   = $request->message;
+            $contact->save();
+
+            // Send Contact Mail
+            // $data = [];
+            // $data = [
+            //     'greeting'    => 'Hello, Admin,',
+            //     'body'        => 'An user send a contact message to your system. Please review and respond to the users query as soon as possible.',
+            //     'name'        => 'User name- '.$request->first_name.' '.$request->last_name,
+            //     'email'       => 'User email- '.$request->email,
+            //     'link'        => route('admin.contact.index'),
+            //     'msg'         => 'Click here to navigate to the query',
+            //     'thanks'      => 'Thank you and stay with ' . ' ' . config('app.name'),
+            //     'site_url'    => route('home'),
+            //     'footer'      => '0',
+            //     'site_name'   => config('app.name'),
+            //     'copyright'   => ' © ' . ' ' . Carbon::now()->format('Y') . config('app.name') . ' ' . 'All rights reserved.',
+            // ];
+
+            // $setting =  Setting::first();
+            // //if mail exist
+            // $support_email = $setting->email ?? $setting->support_email;
+            // if ($support_email) {
+            //     Mail::to($support_email)->send(new SendContact($data));
+            // }
+        } catch (\Exception $e) {
+            dd($e);
+            DB::rollback();
+            Toastr::error(trans('An unexpected error occured while submit your query'), 'Error', ["positionClass" => "toast-top-right"]);
+            return redirect()->back();
+        }
+        DB::commit();
+        Toastr::success(trans('Your query is submitted'), 'Success', ["positionClass" => "toast-top-right"]);
+        return redirect()->back();
+    }
+
+    public function userRegister(Request $request)
+    {
+        $setting = getSetting();
+
+        $request->validate([
+            'name'      => "required",
+            'email'     => "required|email|unique:users,email",
+            'password'  => "required|confirmed|min:8|max:50",
+        ]);
+
+        $created = User::create([
+            'name'      => $request->name,
+            'email'     => $request->email,
+            'password'  => Hash::make($request->password),
+        ]);
+
+        if ($created) {
+            Auth::guard('user')->logout();
+            Auth::guard('admin')->logout();
+            Auth::guard('user')->login($created);
+            if ($setting->customer_email_verification) {
+                return redirect()->route('verification.notice');
+            } else {
+                return redirect()->route('user.dashboard');
+            }
+        }
+    }
+
+    public function testEmail()
+    {
+        $message = [
+            'msg' => 'Test mail'
+        ];
+        $mail = false;
+        try {
+            Mail::to(ENV('MAIL_FROM_ADDRESS'))->send(new \App\Mail\TestMail($message));
+            $mail = true;
+        } catch (\Exception $e) {
+            dd($e);
+            Toastr::success(trans('Email configuration wrong.'), 'Success', ["positionClass" => "toast-top-right"]);
+            return redirect()->back();
+        }
+        if ($mail == true) {
+
+            Toastr::success(trans('Test mail send successfully.'), 'Success', ["positionClass" => "toast-top-right"]);
+            return redirect()->back();
+        }
+    }
+
+    public function getPreview(Request $request, $cardurl)
+    {
+
+        $card = Card::where('url_alias', $cardurl)->first();
+
+
+        if (!isset($card) && !empty($card))
+        {
+            abort(404);
+        }
+
+         //check plan validity, if expired then redirect to home page
+        // $planValidity = User::where('id', $card->user_id)->first('plan_validity')->plan_validity;
+        // $currentDay = Carbon::today();
+        // if($currentDay->greaterThan($planValidity)){
+        //     if ($request->headers->get('referer')) {
+        //         Toastr::warning('The card is not available, please contact with Linksmartt');
+        //         return redirect()->back();
+        //     } else {
+        //         abort(404);
+        //     }
+        // }
+
+        if (!empty($card)) {
+            $icons = SocialIcon::where('vcard_id', $card->id)->first();
+
+            if ($card->status == "0") {
+                // if ($request->headers->get('referer')) {
+                //     Toastr::warning('This card has been de-activated, please contact with Linksmartt');
+                //     return redirect()->back();
+                // } else {
+                    abort(404);
+                // }
+                // return redirect()->back();
+            }
+            if ($card->status == "2") {
+                // if ($request->headers->get('referer')) {
+                //     Toastr::warning('This card has been deleted');
+                //     return redirect()->back();
+                // } else {
+                    abort(404);
+                // }
+
+            }
+            // DB::table('business_cards')->where('id', $card->id)->increment('total_view', 1);
+            // $inserted_id = self::insertHistory($card, "history_card_browsing");
+
+            return view('user.card.preview.template' . $card->template_id, compact('card', 'icons'));
+        }
+    }
+    public function emailVerify()
+    {
+        return view('frontend.email_verify');
+    }
+    public function resendVerifyCode(Request $request)
+    {
+        $userData = auth()->user();
+        $verificationCode = rand(100000, 999999);
+        try {
+            $user = User::find($userData->id);
+            $user->verification_code = $verificationCode;
+            $user->save();
+            Mail::to($user->email)->send(new VerificationEmail($user, $verificationCode));
+        } catch (\Throwable $th) {
+            //throw $th;
+            session()->flash('error', trans('Something Wrong Please try again.'));
+            // Toastr::error(trans('Something Wrong Please try again.'), 'Error', ["positionClass" => "toast-top-right"]);
+            return redirect()->back();
+        }
+        session()->flash('success', trans('Verification Code sent successfully! Please check your email.'));
+        // Toastr::success(trans('Verification Code Send Successfully Please Check your mail'), 'Success', ["positionClass" => "toast-top-right"]);
+         return redirect()->back();
+    }
+    public function verifyCode(Request $request)
+    {
+        // Validate the request
+        $request->validate([
+            'digit1' => 'required',
+            'digit2' => 'required',
+            'digit3' => 'required',
+            'digit4' => 'required',
+            'digit5' => 'required',
+            'digit6' => 'required',
+        ]);
+
+        $verificationCode = $request->input('digit1') .$request->input('digit2') .$request->input('digit3') .$request->input('digit4') .$request->input('digit5') .$request->input('digit6');
+
+        $userdata = Auth::user();
+        $data = User::find($userdata->id);
+        try {
+            if ($data->verification_code == $verificationCode) {
+                $data->email_verified_at = now();
+                $data->save();
+
+                Toastr::success(trans('Email verified successfully!'), 'Success', ["positionClass" => "toast-top-right"]);
+                return redirect()->route('user.onboarding.boarding');
+            } else {
+                session()->flash('error', trans('The verification code is invalid.'));
+                return redirect()->back();
+            }
+        } catch (\Throwable $th) {
+            dd($th);
+            session()->flash('error', trans('Something went wrong. Please try again.'));
+            return redirect()->back();
+        }
+    }
+}

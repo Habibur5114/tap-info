@@ -1,0 +1,223 @@
+@extends('admin.layouts.master')
+
+@section('customer', 'active')
+@section('title') {{ $data['title'] ?? __('main.user') }} @endsection
+
+@push('style')
+@endpush
+@php
+    $localLanguage = Session::get('languageName');
+@endphp
+@section('content')
+    <div class="content-wrapper">
+
+        <div class="content">
+            <div class="container-fluid pt-3">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="d-sm-flex align-items-center justify-content-between">
+                                    <div class="mb-3 mb-sm-0">
+                                        <h3 class="">{{ __('main.manage') }} {{ __('main.user') }} </h3>
+                                    </div>
+                                    <div class="">
+                                        <div class="d-flex align-items-center">
+                                            <div class="mr-3">
+                                                <form action="{{route('admin.customer.index')}}" method="GET" id="filter_form">
+                                                    <select class="form-select form-control pt-0 pb-0" name="search" id="search" style="height: 36px !important;">
+                                                        <option value="" class="d-none">Select</option>
+                                                        <option value="all" {{ Request::get('search') == 'all' ? 'selected' : '' }}>All</option>
+                                                        <option value="2" {{ Request::get('search') == '2' ? 'selected' : '' }}>Paid</option>
+                                                        <option value="3" {{ Request::get('search') == '3' ? 'selected' : '' }}>Free</option>
+                                                        <option value="4" {{ Request::get('search') == '4' ? 'selected' : '' }}>Not Verified</option>
+                                                        <option value="5" {{ Request::get('search') == '5' ? 'selected' : '' }}>Verified</option>
+                                                        <option value="6" {{ Request::get('search') == '6' ? 'selected' : '' }}>Publish</option>
+                                                        <option value="7" {{ Request::get('search') == '7' ? 'selected' : '' }}>Unpublish</option>
+                                                    </select>
+
+                                                </form>
+                                            </div>
+                                            <div class="">
+                                                @if (Auth::user()->can('admin.customer.create'))
+                                                    <a href="{{ route('admin.customer.create') }}"
+                                                        class="btn btn-primary btn-sm">{{ __('main.add_new') }}</a>
+                                                @endif
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card-body table-responsive p-0">
+                                <table id="dataTables" class="table table-hover jsgrid-table">
+                                    <thead>
+                                        <tr>
+                                            <th>SL</th>
+                                            <th >{{ __('main.image') }}</th>
+                                            <th>{{ __('main.name') }}</th>
+                                            <th>{{ __('main.email') }}</th>
+                                            <th>{{ __('main.phone') }}</th>
+                                            <th>{{ __('main.plan') }}</th>
+                                            <th>{{ __('main.total_cards') }}</th>
+                                            <th>{{ __('main.status') }}</th>
+                                            <th>{{ __('main.register_at') }}</th>
+                                            <th>{{ __('main.action') }}</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @if (isset($data['rows']) && count($data['rows']) > 0)
+                                            @foreach ($data['rows'] as $key => $row)
+                                                @php
+                                                    $today = \Carbon\Carbon::today();
+                                                    $validDate = \Carbon\Carbon::parse($row->current_pan_valid_date);
+                                                    $day = $today->diffInDays($validDate, false);
+                                                    $day = $day < 0 ? 0 : $day;
+                                                @endphp
+                                                <tr>
+                                                    <td>{{ $key + 1 }}</td>
+                                                    <td>
+                                                        <img src="{{getProfile($row->image)}}" alt="" height="40" >
+                                                    </td>
+                                                    <td>{{ $row->name }}</td>
+                                                    <td> <a href="mailto:{{$row->email}}">{{ $row->email }}</a></td>
+                                                    <td> <a href="tel:{{$row->phone}}">{{ $row->phone ? '+49' .$row->phone : ''}}</a></td>
+                                                    <td><strong>TEST</strong>
+                                                        ( {{$day}} {{ __('Days Left') }})</td>
+                                                    <td>{{count($row->card)}}</td>
+                                                    <td>
+                                                        @if ($row->status == 1)
+                                                            <span
+                                                                class="badge badge-success">{{ __('Published') }}</span>
+                                                        @else
+                                                            <span
+                                                                class="badge badge-danger">{{ __('Unpublished') }}</span>
+                                                        @endif
+                                                    </td>
+                                                    <td>{{ $row->created_at }}</td>
+                                                    <td>
+                                                        <div class="dropdown">
+                                                            <button class="btn btn-xs btn-secondary dropdown-toggle btn-sm"
+                                                                type="button" data-toggle="dropdown" aria-expanded="false">
+                                                                {{ __('main.actions') }}
+                                                            </button>
+                                                            <div class="dropdown-menu">
+                                                                @if (Auth::user()->can('admin.card.index'))
+                                                                    <a href="{{route('admin.card.index',['user_id'=>$row->id])}}"
+                                                                        class="cards  dropdown-item"
+                                                                        data-id="{{ $row->id }}"
+                                                                        title="{{__('main.cards')}}">
+                                                                        {{ __('main.cards') }}
+                                                                    </a>
+                                                                @endif
+                                                                    @if (Auth::user()->can('admin.customer.edit'))
+                                                                    <a href="javascript:void(0)"
+                                                                        class="pass_change  dropdown-item"
+                                                                        data-id="{{ $row->id }}"
+                                                                        title="Password Edit">
+                                                                        {{ __('Change Password') }}
+                                                                    </a>
+                                                                @endif
+                                                                @if (Auth::user()->can('admin.customer.view'))
+
+                                                                <a href="{{ route('admin.customer.view', $row->id) }}"
+                                                                    class="view dropdown-item">{{ __('main.view') }}</a>
+
+                                                                @endif
+
+                                                                @if (Auth::user()->can('admin.customer.edit'))
+                                                                    <a href="{{ route('admin.customer.edit', $row->id) }}"
+                                                                        class="edit dropdown-item">{{ __('main.edit') }}</a>
+                                                                @endif
+
+                                                                @if (Auth::user()->can('admin.customer.delete'))
+                                                                    <a href="{{ route('admin.customer.delete', $row->id) }}"
+                                                                        id="deleteData"
+                                                                        class="dropdown-item">{{ __('main.delete') }}</a>
+                                                                @endif
+                                                            </div>
+                                                        </div>
+
+                                                    </td>
+                                                </tr>
+                                            @endforeach
+                                        @endif
+                                    </tbody>
+                                </table>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {{-- Password edit modal --}}
+    <div class="modal fade" id="editPasswordModal" tabindex="-1" aria-labelledby="editPasswordModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="editPasswordModalLabel">{{ __('main.change_password') }}</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form action="{{ route('admin.customer.password.change') }}" method="post"
+                        enctype="multipart/form-data">
+                        @csrf
+                        <input type="hidden" name="user_id" id="user_id">
+                        <div class="form-group">
+                            <label for="code" class="form-label">{{__('main.password')}}</label>
+                            <div class="input-group input-group-flat">
+                                <input type="password" name="password" id="password-field" class="form-control"
+                                    placeholder="{{__('messages.placeholder.your_password')}}" autocomplete="off" required>
+                                <span class="input-group-text">
+                                    <a href="javascript:void(0)"
+                                        class="link-secondary fa fa-fw fa-eye field-icon toggle-password"
+                                        toggle="#password-field">
+                                    </a>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="form-group float-right">
+                            <button type="button" class="btn btn-danger"
+                                data-dismiss="modal">{{ __('main.cancel') }}</button>
+                            <button type="submit" class="btn btn-success">{{ __('main.update') }}</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+@endsection
+@push('script')
+    <script type="text/javascript">
+        $(document).on('click', '.pass_change', function() {
+            let user_id = $(this).data('id');
+            $('#user_id').val(user_id);
+            $('#editPasswordModal').modal('show');
+        });
+        // password show hide
+        $(".toggle-password").click(function() {
+            $(this).toggleClass("fa-eye fa-eye-slash");
+            var input = $($(this).attr("toggle"));
+            if (input.attr("type") == "password") {
+                input.attr("type", "text");
+            } else {
+                input.attr("type", "password");
+            }
+        });
+        $(document).ready(function(){
+            $('#search').on('change', function() {
+                $('#filter_form').submit();
+            });
+        });
+    </script>
+@endpush

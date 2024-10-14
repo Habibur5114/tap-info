@@ -1,0 +1,165 @@
+@extends('frontend.layouts2.master')
+@section('title')
+{{ $title ?? 'Venmeo.de' }}
+@endsection
+
+@section('meta')
+    <meta property="og:title" content="{{ $seo->title ?? $og_title }}" />
+    <meta property="og:description" content="{{ $seo->description ?? $og_description }}" />
+    <meta property="og:image" content="{{ asset($seo->image ?? $og_image) }}" />
+    <meta name="description" content="{{$seo->meta_description ?? $og_description}}">
+    <meta name="keywords" content="{{$seo->keywords ?? $meta_keywords}}">
+@endsection
+
+@push('style')
+<style>
+    iframe {
+        width: 100% !important;
+        height: 350px !important;
+    }
+</style>
+@endpush
+
+@section('content')
+    <!-- ======================= breadcrumb start  ============================ -->
+    @section('breadcrumb')
+        <li class="breadcrumb-item">{{ __('main.contact') }}</li>
+    @endsection
+    <!-- ======================= breadcrumb end  ============================ -->
+
+    <!-- ======================= contact start  ============================ -->
+    <div class="contact_sec pt-8 pb-8">
+        <div class="container">
+            <div class="row gy-4 gy-xl-0 d-flex justify-content-center">
+                <div class="col-xl-9 position-relative">
+                    <div class="heading_sec pb-5 text-center">
+                        <h3>Get in touch with our sales team</h3>
+                        <p> Have a general question about our product, plans, or something else? </p>
+                        <span>‍Contact support</span>
+                    </div>
+                    <div class="contact_form">
+                        <form action="#" method="post">
+                            <div class="row gx-xl-5">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="firstname" class="form-label">First name <span class="text-danger">*</span></label>
+                                        <input type="text" name="firstname" id="firstname" class="form-control" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="lastname" class="form-label">Last name</label>
+                                        <input type="text" name="lastname" id="lastname" class="form-control" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="email" class="form-label">Work email
+                                            <span class="text-danger">*</span> <br>
+                                            <small>Please provide your company email address</small>
+                                        </label>
+                                        <input type="email" name="email" id="email" class="form-control" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="country_name" class="form-label">Phone number
+                                            <span class="text-danger">*</span><br>
+                                            <small>Please include your country code</small>
+                                        </label>
+                                        <div class="row g-1">
+                                            <div class="col-4">
+                                                <select id="country_name" name="country_name" class="form-select form-control me-2" required>
+                                                    <option value="BN" data-code="+880" selected>Bangladesh</option>
+                                                    <option value="AF" data-code="+93">Afghanistan</option>
+                                                    <option value="AL" data-code="+355">Albania</option>
+                                                    <option value="DZ" data-code="+213">Algeria</option>
+                                                    <option value="AS" data-code="+1684">American Samoa</option>
+                                                    <option value="AD" data-code="+376">Andorra</option>
+                                                    <option value="AO" data-code="+244">Angola</option>
+                                                    <option value="AI" data-code="+1264">Anguilla</option>
+                                                    <option value="AG" data-code="+1268">Antigua and Barbuda
+                                                    </option>
+                                                    <option value="AR" data-code="+54">Argentina</option>
+                                                    <option value="AM" data-code="+374">Armenia</option>
+                                                    <option value="AW" data-code="+297">Aruba</option>
+                                                    <option value="AU" data-code="+61">Australia</option>
+                                                    <option value="AT" data-code="+43">Austria</option>
+                                                    <option value="AZ" data-code="+994">Azerbaijan</option>
+                                                    <option value="BS" data-code="+1242">Bahamas</option>
+                                                    <option value="BH" data-code="+973">Bahrain</option>
+                                                    <option value="BD" data-code="+880">Bangladesh</option>
+                                                    <option value="BB" data-code="+1246">Barbados</option>
+                                                    <option value="BY" data-code="+375">Belarus</option>
+                                                    <option value="BE" data-code="+32">Belgium</option>
+                                                    <option value="BZ" data-code="+501">Belize</option>
+                                                    <option value="BJ" data-code="+229">Benin</option>
+                                                    <option value="BM" data-code="+1441">Bermuda</option>
+                                                    <option value="BT" data-code="+975">Bhutan</option>
+                                                    <option value="BO" data-code="+591">Bolivia</option>
+                                                    <option value="BA" data-code="+387">Bosnia and Herzegovina
+                                                    </option>
+                                                    <option value="BW" data-code="+267">Botswana</option>
+                                                    <option value="BR" data-code="+55">Brazil</option>
+                                                    <option value="IO" data-code="+246">British Indian Ocean
+                                                        Territory
+                                                    </option>
+                                                    <option value="VG" data-code="+1284">British Virgin Islands
+                                                    </option>
+                                                    <option value="BN" data-code="+673">Brunei</option>
+                                                    <option value="BG" data-code="+359">Bulgaria</option>
+                                                    <option value="BF" data-code="+226">Burkina Faso</option>
+                                                    <option value="BI" data-code="+257">Burundi</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-8">
+                                                <div class="input-group">
+                                                    <input id="country_code" name="country_code" class="form-control rounded-end-0 input-group-text text-start border-end-0" value="+880" readonly>
+                                                    <input type="text" name="phone_number" id="phone_number" class="form-control border-start-0 ps-1" required>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="mb-3">
+                                        <label for="jobtitle" class="form-label">Job title <span class="text-danger">*</span></label>
+                                        <input type="text" name="jobtitle" id="jobtitle" class="form-control" required>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="mb-3">
+                                        <label for="jobtitle" class="form-label">Website URL <span class="text-danger">*</span></label>
+                                        <input type="text" name="jobtitle" id="jobtitle" class="form-control" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 mb-3">
+                                    <label for="panCard" class="form-label">Number of employees at company <span class="text-danger">*</span></label>
+                                    <select name="" id="" class="form-select form-control">
+                                        <option disabled="" value="">What is the total number of employees at
+                                            your company?</option>
+                                        <option value="5-100">5-100</option>
+                                        <option value="101-1000">101-1000</option>
+                                        <option value="1001-5000">1001-5000</option>
+                                        <option value="5001+">5001+</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-12 pt-3 text-center">
+                                    <button type="submit" class="btn btn-primary">Schedule a Demo</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- ======================= contact end  ============================ -->
+@endsection
+
+@push('script')
+@endpush

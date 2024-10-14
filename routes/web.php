@@ -1,0 +1,181 @@
+<?php
+
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Route;
+
+use App\Http\Controllers\HomeController;
+// admin
+use App\Http\Controllers\PhotoController;
+// user
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Auth\SocialLoginController;
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\PayPalController;
+use App\Http\Controllers\User\CardController;
+use App\Http\Controllers\User\OnboardingController;
+use App\Http\Controllers\User\ContactController;
+use App\Http\Controllers\User\SupportController;
+use App\Http\Controllers\User\TransactionController;
+use App\Http\Controllers\User\UserDashboardController;
+use Illuminate\Support\Facades\Artisan;
+
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register web routes for your application. These
+| routes are loaded by the RouteServiceProvider within a group which
+| contains the "web" middleware group. Now create something great!
+|
+*/
+
+Route::get('test-email', [HomeController::class, 'testEmail'])->name('test.email');
+Route::get('auth/validate-code', [LoginController::class, 'authValidate'])->name('auth.validate-code');
+Route::post('/change-language', [HomeController::class, 'changeLanguage'])->name('change.language');
+Route::post('/change-card-language', [HomeController::class, 'changeCardLanguage'])->name('change.card.language');
+
+Route::get('check-user-planValidity', function(){
+    Artisan::call('users:validity-check');
+    return 'User Status changed';
+});
+
+Route::middleware('setLanguage')->group(function () {
+    Route::get('/', [HomeController::class, 'index'])->name('home');
+    Route::get('/home2', [HomeController::class, 'home2'])->name('home2');
+
+    Route::get('about', [HomeController::class, 'about'])->name('frontend.about');
+    Route::get('contact-sales', [HomeController::class, 'contactSales'])->name('frontend.contact-sales');
+    Route::get('contact', [HomeController::class, 'contact'])->name('frontend.contact');
+    Route::post('contact-submit', [HomeController::class, 'contactSub'])->name('frontend.contact.submit');
+    Route::get('pricing', [HomeController::class, 'pricing'])->name('frontend.pricing');
+    Route::get('faq', [HomeController::class, 'faq'])->name('frontend.faq');
+    Route::get('shop', [HomeController::class, 'shop'])->name('frontend.shop');
+    Route::get('help-center', [HomeController::class, 'helpCenter'])->name('frontend.help.center');
+    Route::get('trust-report', [HomeController::class, 'trustReport'])->name('frontend.trust-report');
+
+    Route::get('business-card-scanner', [HomeController::class, 'businesscardscanner'])->name('frontend.business-card-scanner');
+    Route::get('business-contact-manager', [HomeController::class, 'businessContactManager'])->name('frontend.business-contact-manager');
+    Route::get('email-signature', [HomeController::class, 'emailsignature'])->name('frontend.email-signature');
+    Route::get('nfc-business-cards', [HomeController::class, 'nfcbusinesscards'])->name('frontend.NFC-business-cards');
+    Route::get('sharing-business-card', [HomeController::class, 'sharingBusinessCard'])->name('frontend.sharing-business-card');
+    Route::get('digital-business-cards', [HomeController::class, 'digitalBusinessCards'])->name('frontend.digital-business-cards');
+
+
+
+    Route::get('blogs', [HomeController::class, 'blogs'])->name('frontend.blogs');
+    Route::get('blogs/{cat_slug}/{slug}', [HomeController::class, 'blogsDetails'])->name('frontend.blogs.details');
+    Route::get('disclaimer', [HomeController::class, 'disclaimer'])->name('frontend.disclaimer');
+
+
+    Route::get('privacy-policy', [HomeController::class, 'privacyPolicy'])->name('frontend.privacy-policy');
+    Route::get('terms-condition', [HomeController::class, 'termsCondition'])->name('frontend.terms-condition');
+    Route::post('user-register', [HomeController::class, 'userRegister'])->name('user-register');
+    Route::get('verify-email', [HomeController::class, 'emailVerify'])->name('verify.email');
+    Route::post('resend-verify-code', [HomeController::class, 'resendVerifyCode'])->name('resend.mailverify-code');
+    Route::post('verify-code', [HomeController::class, 'verifyCode'])->name('verify.code');
+
+    Auth::routes();
+
+    Route::group(['as' => 'user.', 'prefix' => 'user', 'middleware' => ['auth']], function () {
+
+        Route::group(['as' => 'onboarding.', 'prefix' => 'onboarding'], function () {
+            Route::get('/0', [OnboardingController::class, 'Boarding'])->name('boarding');
+            Route::post('/store-0', [OnboardingController::class, 'storeFormZeroData'])->name('boarding.store-0');
+            Route::get('/1', [OnboardingController::class, 'Boarding1'])->name('boarding1');
+            Route::post('/store-1', [OnboardingController::class, 'storeFormOneData'])->name('boarding.store-1');
+            Route::get('/2', [OnboardingController::class, 'Boarding2'])->name('boarding2');
+            Route::post('store-2', [OnboardingController::class, 'storeFormTwoData'])->name('boarding.store-2');
+            Route::get('/3', [OnboardingController::class, 'Boarding3'])->name('boarding3');
+            Route::get('/4', [OnboardingController::class, 'Boarding4'])->name('boarding4');
+            Route::post('/store-all', [OnboardingController::class, 'storeAll'])->name('boarding.storeAll');
+
+        });
+
+
+        Route::get('/dashboard', [UserDashboardController::class, 'index'])->name('dashboard');
+        Route::get('/profile', [UserDashboardController::class, 'profile'])->name('profile');
+        Route::get('/setting', [UserDashboardController::class, 'setting'])->name('setting');
+        Route::get('/setting/integrations', [UserDashboardController::class, 'integrations'])->name('integrations');
+        Route::get('/setting/exportContacts', [UserDashboardController::class, 'exportContacts'])->name('exportContacts');
+        Route::get('/setting/subscription', [UserDashboardController::class, 'subscription'])->name('subscription');
+        Route::get('/setting/branding', [UserDashboardController::class, 'brand'])->name('brand');
+        Route::get('/setting/products', [UserDashboardController::class, 'product'])->name('product');
+        Route::post('/profile/update', [UserDashboardController::class, 'profileUpdate'])->name('profile.update');
+        Route::post('/password/update', [UserDashboardController::class, 'passwordUpdate'])->name('password.update');
+        Route::get('/upgrade-plan', [UserDashboardController::class, 'upgradePlan'])->name('upgrade.plan');
+
+        // Route::get('create-transaction', [PayPalController::class, 'createTransaction'])->name('createTransaction');
+        Route::get('process-transaction', [PayPalController::class, 'processTransaction'])->name('processTransaction');
+        Route::get('success-transaction', [PayPalController::class, 'successTransaction'])->name('successTransaction');
+        Route::get('cancel-transaction', [PayPalController::class, 'cancelTransaction'])->name('cancelTransaction');
+
+        Route::group(['as' => 'card.', 'prefix' => 'card'], function () {
+            Route::get('/', [CardController::class, 'index'])->name('index');
+            Route::get('theme', [CardController::class, 'theme'])->name('theme');
+            Route::get('create', [CardController::class, 'create'])->name('create');
+            Route::post('store', [CardController::class, 'store'])->name('store');
+            // Route::get('{id}/view', [CardController::class, 'view'])->name('view');
+            Route::get('{id}/edit', [CardController::class, 'edit'])->name('edit');
+            Route::post('{id}/update', [CardController::class, 'update'])->name('update');
+            Route::get('{id}/delete', [CardController::class, 'getDelete'])->name('delete');
+            Route::post('upload/profie', [CardController::class, 'uploadImage'])->name('upload.image');
+            Route::post('upload/cover', [CardController::class, 'uploadCover'])->name('upload.cover');
+            Route::get('preview/template', [CardController::class, 'previewTemplate'])->name('preview.template');
+        });
+
+        Route::group(['as' => 'support.', 'prefix' => 'support'], function () {
+            Route::get('/', [SupportController::class, 'index'])->name('index');
+            Route::get('{id}/view', [SupportController::class, 'view'])->name('view');
+
+        });
+        Route::group(['as' => 'email_signatures.', 'prefix' => 'email-signatures'], function () {
+            Route::get('/', [EmailSignaturesController::class, 'index'])->name('index');
+            Route::get('{id}/view', [EmailSignaturesController::class, 'view'])->name('view');
+
+        });
+
+        Route::group(['as' => 'contact.', 'prefix' => 'contact'], function () {
+            Route::get('/', [ContactController::class, 'index'])->name('index');
+            Route::get('/create-contact', [ContactController::class, 'create'])->name('create');
+            Route::post('/contact-store', [ContactController::class, 'store'])->name('store');
+            Route::get('{id}/view', [ContactController::class, 'view'])->name('view');
+            Route::post('{id}/update-contact', [ContactController::class, 'update'])->name('update');
+            Route::get('{id}/delete', [ContactController::class, 'destroy'])->name('destroy');
+            Route::get('{id}/download-vcf', [ContactController::class, 'downloadVcf'])->name('downloadVcf');
+            Route::get('contacts/export', [ContactController::class, 'export'])->name('export');
+            Route::post('scan-business-card', [ContactController::class, 'scanBusinessCard'])->name('business-card.scan');
+            Route::get('/contact-suggestions', [ContactController::class, 'getSuggestions'])->name('suggestions');
+            // Route::get('{id}/delete', [ContactController::class, 'getDelete'])->name('delete');
+        });
+
+        Route::group(['as' => 'subscription.', 'prefix' => 'subscription'], function () {
+            Route::get('/', [SubscriptionController::class, 'index'])->name('index');
+            Route::get('{id}/view', [SubscriptionController::class, 'view'])->name('view');
+            Route::get('{id}/delete', [SubscriptionController::class, 'getDelete'])->name('delete');
+        });
+
+        Route::group(['as' => 'transaction.', 'prefix' => 'transaction'], function () {
+            Route::get('/', [TransactionController::class, 'index'])->name('index');
+            Route::get('{id}/invoice-download', [TransactionController::class, 'invoiceDownload'])->name('invoice.download');
+        });
+
+        Route::group(['as' => 'analytics.', 'prefix' => 'analytics'], function () {
+            Route::get('/', [CardController::class, 'analytics'])->name('index');
+        });
+    });
+
+});
+Route::get('/admin', function () {
+    return redirect('/admin/login');
+});
+
+Route::middleware('setCardLanguage')->group(function () {
+    Route::get('/{card_url}', [HomeController::class, 'getPreview'])->name('card.preview');
+});
+Route::post('exchange-contact', [CardController::class, 'contact_submit'])->name('user.card.query.submit');
+
+Route::get('auth/{provider}', [SocialLoginController::class, 'redirectToProvider'])->name('provider.login');
+Route::get('auth/{provider}/callback', [SocialLoginController::class, 'handleGoogleCallback']);
+
+

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Md. Rabin Mia">
+    <title>@yield('title')</title>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="Developed By" content="Arobil Limited">
+    <meta name="Developer" content="Arobil Limited">
+    <meta property="og:site_name" content="{{ $settings->site_name ?? 'hihello' }}">
+    <meta property="og:url" content="">
+    <meta property="og:type" content="WEBSITE">
+    <meta name="csrf-token" id="csrf-token" content="{{ csrf_token() }}">
+    <meta property="og:url" content="">
+    <meta property="og:type" content="article">
+
+    @if (View::hasSection('meta'))
+        @yield('meta')
+    @else
+    <meta property="og:title" content="{{ $settings->site_name ?? config('app.name') }} - @yield('title')" />
+    <meta property="og:description" content="Welcome to venmeo" />
+    <meta property="og:image" content="" />
+    @endif
+
+    <!-- favicon -->
+    <link rel="icon" type="image/png" href="{{ asset('assets/front/images/fav.png') }}">
+    <!-- css -->
+    @include('frontend.layouts2.style')
+    @stack('style')
+</head>
+
+<body>
+
+    {{-- header --}}
+    @include('frontend.layouts2.header')
+
+    {{-- content --}}
+    @yield('content')
+
+    {{-- footer --}}
+    @include('frontend.layouts2.footer')
+
+    {{-- js file --}}
+    @include('frontend.layouts2.script')
+
+    <script>
+        const input = document.querySelector("#phone");
+        window.intlTelInput(input, {
+            initialCountry: "us",
+            separateDialCode: true,
+            autoPlaceholder: false,
+            utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@24.5.0/build/js/utils.js",
+        });
+    </script>
+
+    <script>
+        // animation
+        AOS.init({
+            once: true
+            , offset: 200
+        });
+
+        // mobile code
+        $('#country_name').on('change', function() {
+            var selectedCountry = $(this).find('option:selected');
+            var countryCode = selectedCountry.data('code');
+            $('#country_code').val(countryCode);
+        });
+
+    </script>
+    <script>
+        var swiper = new Swiper(".mySwiper", {
+            effect: 'cards'
+            , autoplay: true
+            , loop: true
+            , mousewheel: true
+            , slideShadows: true
+            , perSlideOffset: 100
+            , perSlideRotate: 30
+        });
+
+    </script>
+    {!! Toastr::message() !!}
+    <script>
+        @if ($errors->any())
+            @foreach ($errors->all() as $error)
+                toastr.error('{{ $error }}', 'Error', {
+                    closeButton: true,
+                    progressBar: true,
+                });
+            @endforeach
+        @endif
+    </script>
+    @stack('script')
+</body>
+</html>

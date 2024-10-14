@@ -1,0 +1,191 @@
+@extends('frontend.layouts2.master')
+
+@section('title')
+    {{ $title ?? 'Venmeo.de' }}
+@endsection
+
+@section('meta')
+    <meta property="og:title" content="{{ $seo->title ?? $og_title }}" />
+    <meta property="og:description" content="{{ $seo->description ?? $og_description }}" />
+    <meta property="og:image" content="{{ asset($seo->image ?? $og_image) }}" />
+    <meta name="description" content="{{ $seo->meta_description ?? $og_description }}">
+    <meta name="keywords" content="{{ $seo->keywords ?? $meta_keywords }}">
+@endsection
+
+@push('style')
+    <style>
+
+    </style>
+@endpush
+@php
+    $lang = checkFrontLanguageSession() ?? geDefaultLanguage()->iso_code;
+@endphp
+@section('content')
+    <!-- ======================= breadcrumb start  ============================ -->
+@section('breadcrumb')
+    <li class="breadcrumb-item">{{ __('messages.common.pricing') }}</li>
+@endsection
+<!-- ======================= breadcrumb end  ============================ -->
+
+<!-- ======================= pricing start  ============================ -->
+<div class="sharing-card-content pt-3 pb-3">
+    <div class="container">
+        <div class="row d-flex justify-content-center">
+            <div class="col-xl-8">
+                <div class="row">
+                    <div class="col-8 p-3">
+                        <div class="mt-2">
+                            <p class="above-title text-start">NEVER MISS AN OPPORTUNITY</p>
+                            <h2 class="heading-92 text-start">Business Card Scanner</h2>
+                            <p class="subheading---esig text-start">Instantly transcribe and sync paper business cards
+                                to your CRM with an AI-powered business card scanner.</p>
+                        </div>
+                        <div class="pb-3">
+                            <button class="btn btn-lg btn-primary px-5">
+                                Try For Free
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="text-start">
+                            <img src="{{ asset('assets/front/images/card_scanner_banner.png') }}" alt=""
+                                width="400">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="our_partner pt-3 pb-3 mt-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-xl-8">
+                <div class="row d-flex align-items-center">
+                    <div class="col-7">
+                        <img src="{{ asset('assets/front/images/website1.webp') }}" alt="" width="300">
+                    </div>
+                    <div class="col-5 text-start">
+                        <h1>Capture leads in seconds</h1>
+                        <p class="heading-5-0">
+                            You can text or email your digital business card from within the HiHello app. Either enter
+                            in an
+                            email or phone number—or choose someone from your phone’s address book—and send your digital
+                            business card with a tap!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="pt-3 pb-3 mt-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-xl-8">
+                <div class="row d-flex align-items-center">
+                    <div class="col-5">
+                        <h1>Powered by AI, verified by humans</h1>
+                        <p class="heading-5-0">
+                            Built on multiple AI models, HiHello’s business card scanner captures information in
+                            seconds. If our AI is unable to provide an absolutely perfect transcription, then a
+                            real-life human comes in and completes a final verification because there’s no room for
+                            error when it comes to your contacts.
+                        </p>
+                    </div>
+                    <div class="col-7 text-center">
+                        <img src="{{ asset('assets/front/images/website2.webp') }}" alt="" width="400">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="our_partner pt-3 pb-3 mt-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-xl-8">
+                <div class="row d-flex align-items-center">
+                    <div class="col-7">
+                        <img src="{{ asset('assets/front/images/website3.webp') }}" alt="" width="300">
+                    </div>
+                    <div class="col-5 text-start">
+                        <h1>Powered by AI, verified by humans</h1>
+                        <p class="heading-5-0">
+                            Built on multiple AI models, HiHello’s business card scanner captures information in
+                            seconds. If our AI is unable to provide an absolutely perfect transcription, then a
+                            real-life human comes in and completes a final verification because there’s no room for
+                            error when it comes to your contacts.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="mt-2 mb-5">
+    <div class="hero-header text-center mt-5 mb-5">
+        <h1 class="heading-53">Get in touch with our sales team</h1>
+        <div class="text-block-29">Have a general question about our product, plans, or something else?</div>
+    </div>
+    <div class="row d-flex justify-content-center">
+        <div class="col-xl-6">
+            <form action="#" method="post">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="firstName" class="form-label">First Name <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="firstName" name="first_name"
+                            required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="lastName" class="form-label">Last Name <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="lastName" name="last_name" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
+                        <input type="email" class="form-control" id="email" name="email" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="phone" class="form-label">Phone number <span class="text-danger">*</span></label>
+                        <div class="input-group">
+                            <input type="text" class="form-control bg-transparent" id="phone"
+                                name="phone" required>
+                        </div>
+                    </div>
+                    <div class="col-md-12 mb-3">
+                        <label for="address" class="form-label">Job title <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="address" name="address" required>
+                    </div>
+                    <div class="col-md-12 mb-3">
+                        <label for="panCard" class="form-label">Website URL</label>
+                        <input type="text" class="form-control" id="panCard" name="pan_card">
+                    </div>
+                    <div class="col-md-12 mb-3">
+                        <label for="panCard" class="form-label">Number of employees at company <span class="text-danger">*</span></label>
+                        <select name="" id="" class="form-select form-control">
+                            <option disabled="" value="">What is the total number of employees at
+                                your company?</option>
+                            <option value="5-100">5-100</option>
+                            <option value="101-1000">101-1000</option>
+                            <option value="1001-5000">1001-5000</option>
+                            <option value="5001+">5001+</option>
+                        </select>
+                    </div>
+                    <div class="col-md-12 mb-5 d-flex justify-content-center">
+                        <button class="btn btn-primary" type="submit">Schedule a Demo</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+
+<!-- ======================= pricing end  ============================ -->
+@endsection
+
+@push('script')
+<script></script>
+@endpush

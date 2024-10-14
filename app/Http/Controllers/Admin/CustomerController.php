@@ -1,0 +1,280 @@
+<?php
+
+
+namespace App\Http\Controllers\Admin;
+
+use App\Models\Role;
+use App\Models\User;
+use Illuminate\Support\Str;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
+use App\Http\Controllers\Controller;
+use App\Models\Card;
+use App\Models\Plan;
+use Brian2694\Toastr\Facades\Toastr;
+use Carbon\Carbon;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+use Intervention\Image\Facades\Image;
+
+class CustomerController extends Controller
+{
+
+    protected $customer;
+    public $user;
+
+    public function __construct(User $customer)
+    {
+        $this->customer     = $customer;
+        $this->middleware(function ($request, $next) {
+            $this->user = Auth::guard('admin')->user();
+            return $next($request);
+        });
+    }
+    /**
+     * Display a listing of the categories.
+     * @return \Illuminate\Http\Response
+     */
+    public function index(Request $request)
+    {
+        if (is_null($this->user) || !$this->user->can('admin.customer.index')) {
+            abort(403, 'Sorry !! You are Unauthorized.');
+        }
+        $userData = User::with('userPlan', 'card');
+        if (!empty($request->search)) {
+            switch ($request->search) {
+                case '2': // Paid
+                    $userData->where('payment_status', '1');
+                    break;
+                case '3': // Free
+                    $userData->where('payment_status', '0');
+                    break;
+                case '4': // Not Verified
+                    $userData->where('email_verified_at', Null);
+                    break;
+                case '5': // Verified
+                    $userData->where('email_verified_at', '1');
+                    break;
+                case '6': // Publish
+                    $userData->where('status', '1');
+                    break;
+                case '7': // Unpublish
+                    $userData->where('status', '0');
+                    break;
+                default: // All or any other case
+                    break;
+            }
+        }
+
+        $data['title'] = __('messages.common.user');
+        $data['rows'] = $userData->orderby('id', 'desc')->get();
+        // dd(($data['rows']) );
+        return view('admin.customer.index', compact('data'));
+    }
+
+    public function create(){
+        if (is_null($this->user) || !$this->user->can('admin.customer.create')) {
+            abort(403, 'Sorry !! You are Unauthorized.');
+        }
+        $data['title'] = __('messages.common.user');
+        $data['roles'] = Role::orderBy('name', 'asc')->get();
+        return view('admin.customer.create', compact('data'));
+    }
+
+    public function store(Request $request)
+    {
+        if (is_null($this->user) || !$this->user->can('admin.customer.store')) {
+            abort(403, 'Sorry !! You are Unauthorized.');
+        }
+
+        $this->validate($request, [
+            'name'          => 'required|max:100',
+            'email'         => 'required|unique:users,email,except,id',
+            'password'      => 'required|min:6',
+            'phone'         => 'required|unique:users,phone',
+            'address'       => 'nullable',
+            'image'         => 'nullable',
+            'status'        => 'required',
+        ]);
+
+        $imageName = null;
+        DB::beginTransaction();
+        try {
+
+            $max_code = User::max('user_code');
+            $user_code = $max_code ? $max_code + 1 : 1001;
+            $paln = Plan::where('is_default','1')->first();
+            if($paln == ''){
+                return false;
+            }
+            $day = $paln->day;
+            $currentDate = Carbon::now()->addDays($day);
+
+            $customer = new User();
+            $customer->name          = $request->name;
+            $customer->email         = $request->email;
+            $customer->password      = Hash::make($request->password);
+            $customer->phone         = $request->phone;
+            $customer->image         = $imageName;
+            $customer->address       = $request->address;
+            $customer->status        = $request->status;
+            $customer->user_code     = $user_code;
+            $customer->username       = rand();
+            $customer->current_pan_id = $paln->id;
+            $customer->current_pan_name = $paln->name;
+            $customer->current_pan_valid_date = $currentDate->format('Y-m-d');
+
+
+            if ($request->hasFile('image')) {
+
+                // Upload and save the new image
+                $image = $request->file('image');
+                $base_name  = preg_replace('/\..+$/', '', $image->getClientOriginalName());
+                $base_name  = explode(' ', $base_name);
+                $base_name  = implode('-', $base_name);
+                $base_name  = Str::lower($base_name);
+                $image_name = $base_name . "-" . uniqid() . "." . $image->getClientOriginalExtension();
+                $extension  = $image->getClientOriginalExtension();
+                $file_path  = 'uploads/UserInfo';
+                $image->move(public_path($file_path), $image_name);
+                $customer->image  = $file_path . '/' . $image_name;
+
+            }
+            $customer->save();
+        } catch (\Exception $e) {
+            DB::rollback();
+            dd($e);
+            Toastr::error(__('messages.toastr.create_error'), 'Error', ["positionClass" => "toast-top-center"]);
+            return redirect()->route('admin.customer.index');
+        }
+        DB::commit();
+        Toastr::success(__('messages.toastr.user_created'), 'Success', ["positionClass" => "toast-top-center"]);
+        return redirect()->route('admin.customer.index');
+    }
+
+    public function edit($id)
+    {
+
+        if (is_null($this->user) || !$this->user->can('admin.customer.edit')) {
+            abort(403, 'Sorry !! You are Unauthorized.');
+        }
+        $data['title'] = __('messages.crud.user_edit');
+        $data['user'] = User::find($id);
+        $data['role'] = Role::orderBy('name', 'asc')->get();
+        return view('admin.customer.edit', compact('data'));
+    }
+
+    public function update(Request $request, $id)
+    {
+        if (is_null($this->user) || !$this->user->can('admin.customer.update')) {
+            abort(403, 'Sorry !! You are Unauthorized.');
+        }
+        $customer = User::find($id);
+        DB::beginTransaction();
+        try {
+            $this->validate($request, [
+                'name'           => 'required|max:100',
+                'email'         => 'required|unique:users,email,'. $customer->id,
+                'phone'          => 'required',
+                'address'       => 'nullable',
+                'image'         => 'nullable',
+                'status'        => 'required',
+            ]);
+
+            $customer->name          = $request->name;
+            $customer->email         = $request->email;
+            $customer->phone         = $request->phone;
+            $customer->address       = $request->address;
+            $customer->status        = $request->status;
+
+            if ($request->hasFile('image')) {
+
+                // Delete the existing image file if it exists
+                if (File::exists(public_path($customer->image))) {
+                    File::delete(public_path($customer->image));
+                }
+
+                // Upload and save the new image
+                $image = $request->file('image');
+                $base_name  = preg_replace('/\..+$/', '', $image->getClientOriginalName());
+                $base_name  = explode(' ', $base_name);
+                $base_name  = implode('-', $base_name);
+                $base_name  = Str::lower($base_name);
+                $image_name = $base_name . "-" . uniqid() . "." . $image->getClientOriginalExtension();
+                $extension  = $image->getClientOriginalExtension();
+                $file_path  = 'uploads/UserInfo';
+                $image->move(public_path($file_path), $image_name);
+                $customer->image  = $file_path . '/' . $image_name;
+
+            }
+            $customer->save();
+
+        } catch (\Exception $e) {
+            DB::rollback();
+            Toastr::error(__('messages.toastr.update_error'), 'Error', ["positionClass" => "toast-top-center"]);
+            return redirect()->route('admin.customer.index');
+        }
+        DB::commit();
+        Toastr::success(__('messages.toastr.customer_upate'), 'Success', ["positionClass" => "toast-top-center"]);
+        return redirect()->route('admin.customer.index');
+    }
+
+    public function updatePassword(Request $request)
+    {
+        if (is_null($this->user) || !$this->user->can('admin.customer.update')) {
+            abort(403, 'Sorry !! You are Unauthorized.');
+        }
+        $user = User::find($request->user_id);
+        DB::beginTransaction();
+        try {
+            $this->validate($request, [
+                'password'   => 'required|min:6',
+            ]);
+            $user->password         = Hash::make($request->password);
+            $user->save();
+        } catch (\Exception $e) {
+            DB::rollback();
+            Toastr::error(__('messages.toastr.password_change_error'), 'Error', ["positionClass" => "toast-top-right"]);
+            return redirect()->back();
+        }
+        DB::commit();
+        Toastr::success(__('messages.toastr.password_change_mesage'), 'Success', ["positionClass" => "toast-top-right"]);
+        return redirect()->back();
+    }
+
+
+    public function delete($id)
+    {
+        if (is_null($this->user) || !$this->user->can('admin.customer.delete')) {
+            abort(403, 'Sorry !! You are Unauthorized.');
+        }
+
+        DB::beginTransaction();
+        try {
+            $customer = User::find($id);
+            if (File::exists('assets/images/customer/' . $customer->image)) {
+                File::delete('assets/images/customer/' . $customer->image);
+            }
+            $customer->delete();
+        } catch (\Exception $e) {
+            DB::rollback();
+            Toastr::error(trans('An unexpected error occured while deleting user !'), 'Error', ["positionClass" => "toast-top-center"]);
+            return redirect()->route('admin.customer.index');
+        }
+        DB::commit();
+        Toastr::success(trans('User deleted successfully !'), 'Success', ["positionClass" => "toast-top-center"]);
+        return redirect()->route('admin.customer.index');
+    }
+
+    public function view($id){
+        if (is_null($this->user) ||!$this->user->can('admin.customer.edit')) {
+            abort(403, 'Sorry!! You are Unauthorized.');
+        }
+        $data['title'] =  __('messages.crud.customer_view');
+        $data['user'] = User::with('userPlan', 'card')->find($id);
+        $data['cards'] = Card::where('user_id', $id)->withCount('analytics')->orderBy('id', 'desc')->get();
+        return view('admin.customer.view', compact('data'));
+    }
+
+}

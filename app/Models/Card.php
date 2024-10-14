@@ -1,0 +1,29 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+
+class Card extends Model
+{
+    use HasFactory;
+    protected $table = "vcards";
+
+    public function icons(): HasOne
+    {
+        return $this->hasOne(SocialIcon::class, 'vcard_id');
+    }
+
+    public function user():BelongsTo
+    {
+        return $this->belongsTo(User::class,'user_id','id');
+    }
+    public function analytics():HasMany
+    {
+        return $this->hasMany(CardAnalytic::class,'vcard_id','id');
+    }
+}
