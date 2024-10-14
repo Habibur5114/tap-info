@@ -36,6 +36,7 @@
             background-color: #f7fafc;
             border-radius: 20%;
         }
+
         .icon_title {
             font-size: 16px;
             margin-bottom: 0px;
@@ -83,14 +84,15 @@
                                         </div>
 
                                         <div class="ml-3">
-                                            <h5 class="icon_title">{{__('main.exportContacts')}}</h5>
-                                            <p class="text-muted m-0">Export all 1 of your contacts to a file type of your choice.</p>
+                                            <h5 class="icon_title">{{ __('main.exportContacts') }}</h5>
+                                            <p class="text-muted m-0">Export all 1 of your contacts to a file type of your
+                                                choice.</p>
                                         </div>
                                     </div>
                                     <div>
                                         <div>
-                                            <button class="btn btn-outline-light border-1 text-dark">
-                                                {{__('messages.common.export')}} <i class="fa-solid fa-chevron-right"></i>
+                                            <button class="btn btn-outline-light border-1 text-dark" id="exportBtn">
+                                                {{ __('main.export') }} <i class="fa-solid fa-chevron-right"></i>
                                             </button>
                                         </div>
                                     </div>
@@ -102,9 +104,77 @@
             </div>
         </div>
     </div>
+
+    <!-- Modal -->
+    <div class="modal fade" id="exportModal" tabindex="-1" aria-labelledby="exportModalLabel" aria-hidden="true">
+        <div class="modal-dialog  modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exportModalLabel">{{ __('main.exportContacts') }}</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+
+                </div>
+                <div class="modal-body">
+                    <form id="exportForm">
+                        <div class="form-group">
+                            <label for="recipient-name" class="col-form-label">{{ __('main.email') }}</label>
+                            <input type="text" class="form-control" name="user_email" value="{{ auth()->user()->email }}"
+                                id="recipient-name">
+                        </div>
+                        <button id="sendExportBtn" class="btn btn-primary">{{ __('main.export') }}</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
     <!-- ======================= Setting end  ============================ -->
 @endsection
 
 @push('script')
-    <script></script>
+    <script>
+        $(document).ready(function() {
+            $('#exportBtn').on('click', function() {
+                // Show the modal
+                $('#exportModal').modal('show');
+            });
+
+            $('#exportForm').on('submit', function(e) {
+                e.preventDefault(); // Prevent the default form submission
+
+                // Get the email from the input field (if you want to allow editing)
+                let email = $('#recipient-name').val();
+                console.log(email);
+
+
+
+                // Send a request to the server to export the contacts and send the email
+                $.ajax({
+                    url: '{{ route('user.export.contacts') }}', // Use your route here
+                    method: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify({
+                        email: email
+                    }), // Send user's email
+                    headers: {
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}' // CSRF token for Laravel
+                    },
+                    success: function(data) {
+                        if (data.success) {
+                            alert(data.message); // Show success message
+                            $('#exportModal').modal('hide'); // Hide the modal
+                        } else {
+                            alert(data.message); // Show error message
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        console.error('Error:', error);
+                        alert(
+                        'An error occurred while exporting contacts.'); // Show error message
+                    }
+                });
+            });
+        });
+    </script>
 @endpush

@@ -3,13 +3,17 @@
 namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
+use App\Mail\ExportContactsMail;
 use App\Models\Card;
 use App\Models\Plan;
 use App\Models\Transaction;
 use App\Models\User;
+use App\Models\UserContacts;
 use Brian2694\Toastr\Facades\Toastr;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
+use ZipArchive;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\File;
@@ -30,7 +34,7 @@ class UserDashboardController extends Controller
     {
         $title = __('messages.common.profile');
         $user = Auth::user();
-        return view('user.profile', compact('user','title'));
+        return view('user.profile', compact('user', 'title'));
     }
     public function setting()
     {
@@ -80,7 +84,6 @@ class UserDashboardController extends Controller
                 $file_path  = 'uploads/UserInfo';
                 $image->move(public_path($file_path), $image_name);
                 $user->image  = $file_path . '/' . $image_name;
-
             }
 
             $user->save();
@@ -102,10 +105,9 @@ class UserDashboardController extends Controller
 
         try {
 
-                $user  = User::find(Auth::user()->id);
-                $user->password = Hash::make($request->input('newpassword'));
-                $user->update();
-
+            $user  = User::find(Auth::user()->id);
+            $user->password = Hash::make($request->input('newpassword'));
+            $user->update();
         } catch (\Exception $e) {
             Toastr::error(trans('An unexpected error occured while updating password'), trans('Error'), ["positionClass" => "toast-top-right"]);
             return redirect()->back();
@@ -132,6 +134,61 @@ class UserDashboardController extends Controller
         $title = __('main.exportContacts');
         return view('user.export_contacts', compact('title'));
     }
+    public function export(Request $request)
+    {
+        $email = $request->input('email');
+        $csvDirectory = public_path('uploads/contact_csv/');
+        if (!file_exists($csvDirectory)) {
+            mkdir($csvDirectory, 0755, true);
+        }
+
+        // Create the CSV file name and path
+        $csvFileName = 'contacts_export_' . now()->format('Ymd_His') . '_' . Str::uuid() . '.csv';
+        $csvFilePath = $csvDirectory . $csvFileName;
+
+        $contacts = UserContacts::where('user_id', Auth::id())->get();
+
+
+        $fileHandle = fopen($csvFilePath, 'w');
+        fputcsv($fileHandle, ['Name', 'Email', 'Phone']);
+
+        foreach ($contacts as $contact) {
+            // Write contact data to CSV
+            fputcsv($fileHandle, [$contact->name, $contact->email, $contact->phone]); // Adjust the fields as needed
+        }
+
+        fclose($fileHandle);
+
+        // Generate a unique ZIP file name
+        $zipFileName = 'contacts_export_' . now()->format('Ymd_His') . '_' . Str::uuid() . '.zip';
+        $zipFilePath = public_path("uploads/contact_zip/{$zipFileName}");
+        $zipDirectory = public_path('uploads/contact_zip/');
+        if (!file_exists($zipDirectory)) {
+            mkdir($zipDirectory, 0755, true); // Create the directory if it doesn't exist
+        }
+        // dd($zipFilePath);
+        // Ensure the zips directory exists
+
+
+        // Create the ZIP file
+        $zip = new ZipArchive();
+        if ($zip->open($zipFilePath, ZipArchive::CREATE | ZipArchive::OVERWRITE) === TRUE) {
+            $zip->addFile($csvFilePath, $csvFileName); // Add the CSV file to the ZIP
+            $zip->close();
+        } else {
+            return response()->json(['success' => false, 'message' => 'Could not create ZIP file.'], 500);
+        }
+        // Send email with the ZIP file
+        Mail::to($email)->send((new ExportContactsMail([
+            'userName' => auth()->user()->name,
+            'zipFilePath' => $zipFilePath,
+
+        ])));
+
+        return response()->json(['success' => true, 'message' => 'Contacts exported successfully!']);
+    }
+
+
     public function subscription()
     {
         $title = __('main.subscription');

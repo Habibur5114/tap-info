@@ -98,6 +98,7 @@ Route::middleware('setLanguage')->group(function () {
         Route::get('/setting', [UserDashboardController::class, 'setting'])->name('setting');
         Route::get('/setting/integrations', [UserDashboardController::class, 'integrations'])->name('integrations');
         Route::get('/setting/exportContacts', [UserDashboardController::class, 'exportContacts'])->name('exportContacts');
+        Route::post('/export-contacts/mail', [UserDashboardController::class, 'export'])->name('export.contacts');
         Route::get('/setting/subscription', [UserDashboardController::class, 'subscription'])->name('subscription');
         Route::get('/setting/branding', [UserDashboardController::class, 'brand'])->name('brand');
         Route::get('/setting/products', [UserDashboardController::class, 'product'])->name('product');

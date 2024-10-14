@@ -142,7 +142,7 @@ class ContactController extends Controller
     public function export()
     {
         // Fetch all contacts
-        $contacts = UserContacts::all();
+        $contacts = UserContacts::where('user_id',Auth()->user()->id)->get();
 
         // Define the CSV file headers
         $headers = [

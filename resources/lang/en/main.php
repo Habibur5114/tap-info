@@ -110,6 +110,7 @@ return [
     'continue' => 'Continue',
     'integrations' => 'Integrations',
     'exportContacts' => 'Export Contacts',
+    'export' => 'Export',
     'brand' => 'Brand',
     'products' => 'Products',
     'connect_new' => 'Connect New',
