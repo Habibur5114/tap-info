@@ -12,6 +12,7 @@ use App\Models\UserContacts;
 use thiagoalessio\TesseractOCR\TesseractOCR;
 use Brian2694\Toastr\Facades\Toastr;
 use Illuminate\Support\Facades\Response;
+use Intervention\Image\Facades\Image;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\File;
 
@@ -150,11 +151,11 @@ class ContactController extends Controller
         ];
 
         // Callback to generate the CSV content
-        $callback = function() use ($contacts) {
+        $callback = function () use ($contacts) {
             $file = fopen('php://output', 'w');
 
             // Add the headers of each column
-            fputcsv($file, ['First Name', 'Last Name', 'Email', 'Phone', 'Job Title', 'Company','Location' ,'Message', 'Added By', 'Added At']);
+            fputcsv($file, ['First Name', 'Last Name', 'Email', 'Phone', 'Job Title', 'Company', 'Location', 'Message', 'Added By', 'Added At']);
 
             // Add the data rows
             foreach ($contacts as $contact) {
@@ -179,102 +180,200 @@ class ContactController extends Controller
         return response()->stream($callback, 200, $headers);
     }
 
+
     public function scanBusinessCard(Request $request)
     {
-        // Validate the uploaded image
         $request->validate([
             'business_card' => 'required|image|mimes:jpeg,png,jpg,webp|max:2048',
         ]);
 
-        // Upload business card image
         $file = $request->file('business_card');
-        $fileName = time().'_'.$file->getClientOriginalName();
-        $filePath = $file->move(public_path('uploads/business_cards'), $fileName);
+        $fileName = time() . '_' . $file->getClientOriginalName();
+        $filePath = public_path('uploads/business_cards/' . $fileName);
 
+        $image = Image::make($file->getRealPath())
+            ->greyscale()
+            ->contrast(20)
+            ->sharpen(15)
+            ->resize(1000, null, function ($constraint) {
+                $constraint->aspectRatio();
+            })
+            ->save($filePath);
 
-        // Use Tesseract OCR to extract text from the image
-        $ocr = new TesseractOCR(public_path('/uploads/business_cards/' . $fileName));
-        $text = $ocr->run();
+        $ocr = new TesseractOCR($filePath);
+        $text = $ocr->lang('eng')
+            ->psm(6)
+            ->config('tessedit_char_whitelist', 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@. ')
+            ->run();
+        // dd($text);
 
-        // Extract relevant details from the text using regex
-        [$first_name, $last_name] = $this->extractName($text);  // Modified to return first and last name
+        list($first_name, $last_name) = $this->extractName($text);
+
+        $job_title = $this->extractJobTitle($text);
         $phone = $this->extractPhone($text);
         $email = $this->extractEmail($text);
+        $company = $this->extractCompanyName($text);
+        $location = $this->extractLocation($text);
 
-        // Store the extracted information in the vcard table
+
+        // dd($first_name, $last_name, $job_title, $phone, $email, $company, $location, $text);
+
         $contact = new UserContacts();
         $contact->user_id = Auth()->user()->id;
         $contact->first_name = $first_name;
         $contact->last_name = $last_name;
         $contact->phone = $phone;
         $contact->email = $email;
+        $contact->job_title = $job_title;
         $contact->save();
 
-        // Vcard::create([
-        //     'first_name' => $first_name,
-        //     'last_name' => $last_name,
-        //     'phone' => $phone,
-        //     'email' => $email,
-        //     'image_path' => $filePath,  // Store the image path
-        // ]);
-
-        // Return success message (you can use Toastr here)
         return redirect()->route('user.contact.view', $contact->id);
     }
 
+
     private function extractName($text)
     {
-        $lines = explode("\n", $text);
-        $name = $lines[0] ?? '';
-
-        $nameParts = explode(' ', trim($name));
-
-        $first_name = $nameParts[0] ?? '';
-        $last_name = $nameParts[1] ?? '';
+        $first_name = null;
+        $last_name = null;
+        $lines = array_values(array_filter(preg_split('/\r\n|\r|\n/', $text)));
+        foreach ($lines as $index => $line) {
+            $line = trim($line);
+            if (preg_match('/^[A-Za-z]+(\s[A-Za-z]+)*$/', $line)) {
+                if (!$first_name) {
+                    $first_name = $line;
+                } else if (!$last_name) {
+                    $last_name = $line;
+                    break;
+                }
+            }
+            if ($index < count($lines) - 1 && !$first_name && !$last_name) {
+                $combinedName = trim($line . ' ' . $lines[$index + 1]);
+                if (preg_match('/^[A-Za-z]+(\s[A-Za-z]+)*$/', $combinedName)) {
+                    $nameParts = explode(' ', $combinedName, 2);
+                    $first_name = $nameParts[0];
+                    $last_name = $nameParts[1] ?? null;
+                    break;
+                }
+            }
+        }
+        if (!$last_name && $first_name) {
+            $nameParts = explode(' ', $first_name, 2);
+            $first_name = $nameParts[0];
+            $last_name = $nameParts[1] ?? null;
+        }
 
         return [$first_name, $last_name];
     }
 
-    private function extractPhone($text)
+
+    private function extractJobTitle($text)
     {
-        preg_match('/(\+?\d{1,3}[-.\s]??\d{1,3}[-.\s]??\d{4,6})/', $text, $matches);
-        return $matches[0] ?? '';
+        $lines = explode("\n", $text);
+
+        foreach ($lines as $line) {
+            if (preg_match('/(Developer|Engineer|Manager|Director|Consultant|Officer|Supervisor|Designer|Architect|Coordinator|Specialist)/i', $line)) {
+                $titleParts = preg_split('/( at | in | - |,| @ | R | LTD | Co | Pvt )/i', $line);
+                return trim($titleParts[0]);
+            }
+        }
+
+        return '';
     }
 
-    // Extract email using regex
+    private function extractCompanyName($text)
+    {
+        $lines = explode("\n", $text);
+        $companyNames = [];
+
+        foreach ($lines as $line) {
+            $line = trim($line);
+            if (preg_match('/(Inc\.|Ltd\.|Corp\.|Company|LLC|Co\.|Pvt\.|Sdn\.|Group|Associates|Limited|Traders|Holdings|Services|Solutions)/i', $line)) {
+                $companyNames[] = $line;
+                continue;
+            }
+
+            if (
+                preg_match('/\b([A-Z][a-z]+(?:\s+[A-Z][a-z]+)*)\b/', $line) &&
+                !preg_match('/\b[A-Z][a-z]*\s[A-Z][a-z]*\b/', $line) &&
+                !preg_match('/(Developer|Engineer|Manager|Director|Consultant|Officer|Supervisor|Designer|Architect|Coordinator|Specialist)/i', $line)
+            ) {
+                $companyNames[] = $line;
+            }
+        }
+        return !empty($companyNames) ? trim($companyNames[0]) : '';
+    }
+
+
+    private function extractLocation($text)
+    {
+        $lines = explode("\n", $text);
+        $location = '';
+
+        $locationPatterns = [
+            '/\d+\s+[A-Za-z0-9\s]+(?:Road|Street|Avenue|Boulevard|Lane|Way|Pkwy|Dr|Ct|Cir|Ter|Pl|Sq|Place|Terrace|Crescent|Highway|Expressway|Parkway)/i', // Common street patterns
+            '/\b(?:[A-Z][a-z]*\s?)+,?\s*(?:[A-Z][a-z]*\s?)+,?\s*[A-Z]{2}\s*\d{5}(-\d{4})?\b/',
+            '/[A-Z][a-z]+,\s*[A-Z]{2}/',
+        ];
+
+        foreach ($lines as $line) {
+            $line = trim($line);
+            if (!empty($line)) {
+                $location .= ' ' . $line;
+            }
+            foreach ($locationPatterns as $pattern) {
+                if (preg_match($pattern, trim($location), $matches)) {
+                    return trim($matches[0]);
+                }
+            }
+        }
+
+        return '';
+    }
+
+
+    private function extractPhone($text)
+    {
+        preg_match('/(?:\+?\d{1,3}[-.\s]?)?(0?\d{1,4}[-.\s]?\d{3}[-.\s]?\d{3})/', $text, $matches);
+
+        if (isset($matches[1])) {
+            $localNumber = preg_replace('/^(?:\+?\d{1,3}[-.\s]?)?|^0+/', '', $matches[0]);
+            return $localNumber;
+        }
+
+        return '';
+    }
+
     private function extractEmail($text)
     {
-        preg_match('/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}\b/i', $text, $matches);
+        preg_match('/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}/', $text, $matches);
         return $matches[0] ?? '';
     }
     public function getSuggestions(Request $request)
-{
-    $query = $request->get('q');
-    $type = $request->get('type');
+    {
+        $query = $request->get('q');
+        $type = $request->get('type');
 
-    $suggestions = [];
+        $suggestions = [];
 
-    if ($type == 'job_title') {
-        $suggestions = UserContacts::select('job_title')
-            ->where('user_id', auth()->user()->id)
-            ->where('job_title', 'LIKE', "%{$query}%")
-            ->groupBy('job_title')
-            ->get();
-    } elseif ($type == 'company') {
-        $suggestions = UserContacts::select('company')
-            ->where('user_id', auth()->user()->id)
-            ->where('company', 'LIKE', "%{$query}%")
-            ->groupBy('company')
-            ->get();
+        if ($type == 'job_title') {
+            $suggestions = UserContacts::select('job_title')
+                ->where('user_id', auth()->user()->id)
+                ->where('job_title', 'LIKE', "%{$query}%")
+                ->groupBy('job_title')
+                ->get();
+        } elseif ($type == 'company') {
+            $suggestions = UserContacts::select('company')
+                ->where('user_id', auth()->user()->id)
+                ->where('company', 'LIKE', "%{$query}%")
+                ->groupBy('company')
+                ->get();
+        }
+
+        // Format response for Select2
+        $results = $suggestions->map(function ($item) use ($type) {
+            return ['id' => $item->$type, 'text' => $item->$type];
+        });
+
+        return response()->json(['results' => $results]);
     }
-
-    // Format response for Select2
-    $results = $suggestions->map(function ($item) use ($type) {
-        return ['id' => $item->$type, 'text' => $item->$type];
-    });
-
-    return response()->json(['results' => $results]);
-}
-
-
 }
