@@ -51,6 +51,7 @@ class UserDashboardController extends Controller
 
         $this->validate($request, [
             'name'  => 'required',
+            'last_name'  => 'required',
             'email'   => 'required|unique:users,email,' . $user->id . ',id',
             'phone'  => 'required',
             'address' => 'required',
@@ -60,6 +61,7 @@ class UserDashboardController extends Controller
         try {
 
             $user->name = $request->name;
+            $user->last_name = $request->last_name;
             $user->email = $request->email;
             $user->country_code = $request->country_code;
             $user->dial_code = $request->dial_code;

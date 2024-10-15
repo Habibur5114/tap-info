@@ -34,6 +34,7 @@ class SocialLoginController extends Controller
             } else {
                 $newUser = User::create([
                     'name' => $user->getName(),
+                    'last_name' => $user->getName(),
                     'email' => $user->getEmail(),
                     'provider_id' => $user->getId(),
                     'provider' => $provider,

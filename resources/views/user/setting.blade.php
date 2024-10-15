@@ -125,8 +125,8 @@
                                                 <div class="form-group">
                                                     <label for="" class="form-label">{{ __('main.last_name') }}
                                                         <span class="text-danger">*</span></label>
-                                                    <input type="text" name="name"
-                                                        value="{{ $user->name ?? old('name') }}" class="form-control"
+                                                    <input type="text" name="last_name"
+                                                        value="{{ $user->last_name ?? old('last_name') }}" class="form-control"
                                                         required>
                                                 </div>
                                             </div>

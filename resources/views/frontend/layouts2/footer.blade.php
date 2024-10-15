@@ -1,5 +1,5 @@
 {{-- footer start --}}
-<div class="footer_section pt-5 pb-3 @if(Auth::user() && count(Auth::user()->card)==0) fixed-bottom @endif">
+<div class="footer_section pt-5 pb-3 @if(Auth::user() && count(Auth::user()->card)==0) sticky-bottom  @endif">
     <div class="container">
         <div class="row d-flex justify-content-center">
             <div class="col-xl-9">
@@ -53,7 +53,7 @@
                                 <li><a href="#">Careers</a></li>
                                 <li><a href="{{route('frontend.contact')}}">Contact Us</a></li>
                                 <li><a href="{{route('frontend.trust-report')}}">Trust Report</a></li>
-                                <li><a href="#">Privacy Policy</a></li>
+                                <li><a href="{{route('frontend.privacy-policy')}}">Privacy Policy</a></li>
                             </ul>
                         </div>
                     </div>
@@ -63,11 +63,11 @@
                         </div>
                         <div class="footer_links">
                             <ul>
-                                <li><a href="#">Privacy Notice</a></li>
-                                <li><a href="#">Terms of Service</a></li>
-                                <li><a href="#">Data Privacy Addendum</a></li>
-                                <li><a href="#">Refund Policy</a></li>
-                                <li><a href="#">Shipping Policy</a></li>
+                                <li><a href="{{route('frontend.privacy-notice')}}">Privacy Notice</a></li>
+                                <li><a href="{{route('frontend.terms-of-service')}}">Terms of Service</a></li>
+                                <li><a href="{{route('frontend.data-privacy-addendum')}}">Data Privacy Addendum</a></li>
+                                <li><a href="{{route('frontend.refund-policy')}}">Refund Policy</a></li>
+                                <li><a href="{{route('frontend.shipping-policy')}}">Shipping Policy</a></li>
                                 <li><a href="#">Contact Information</a></li>
 
 

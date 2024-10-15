@@ -45,7 +45,7 @@ class HomeController extends Controller
     {
         $setting = getSetting();
         $data['title']          = 'Home';
-        $data['og_title']       = 'Home | Venmeo.de';
+        $data['og_title']       = 'Home | TaponLink';
         $data['og_description'] = $setting->seo_meta_description;
         $data['og_image']       = $setting->site_logo;
         $data['meta_keywords']  = $setting->seo_keywords;
@@ -88,11 +88,22 @@ class HomeController extends Controller
     {
         $setting = getSetting();
         $data['title']          = 'Privacy Policy';
-        $data['og_title']       = 'Privacy Policy | Venmeo.de';
+        $data['og_title']       = 'Privacy Policy | TaponLink';
         $data['og_description'] = $setting->seo_meta_description;
         $data['og_image']       = $setting->site_logo;
         $data['meta_keywords']  = $setting->seo_keywords;
-        // $data['row']            = CustomPage::where('url_slug', 'privacy-policy')->where('is_active', 1)->firstOrFail();
+        $data['row']            = CustomPage::where('url_slug', 'privacy-policy')->where('is_active', 1)->firstOrFail();
+        return view('frontend.custom_page', $data);
+    }
+    public function privacyNotice()
+    {
+        $setting = getSetting();
+        $data['title']          = 'Privacy Notice';
+        $data['og_title']       = 'Privacy Notice | TaponLink';
+        $data['og_description'] = $setting->seo_meta_description;
+        $data['og_image']       = $setting->site_logo;
+        $data['meta_keywords']  = $setting->seo_keywords;
+        $data['row']            = CustomPage::where('url_slug', 'privacy-notice')->where('is_active', 1)->firstOrFail();
         return view('frontend.custom_page', $data);
     }
 
@@ -100,11 +111,45 @@ class HomeController extends Controller
     {
         $setting = getSetting();
         $data['title']          = 'Terms Condition';
-        $data['og_title']       = 'Terms & Condition | Venmeo.de';
+        $data['og_title']       = 'Terms & Condition | TaponLink';
         $data['og_description'] = $setting->seo_meta_description;
         $data['og_image']       = $setting->site_logo;
         $data['meta_keywords']  = $setting->seo_keywords;
-        $data['row']            = CustomPage::where('url_slug', 'terms-and-conditions')->where('is_active', 1)->firstOrFail();
+        $data['row']            = CustomPage::where('url_slug', 'terms-of-service')->where('is_active', 1)->firstOrFail();
+        return view('frontend.custom_page', $data);
+    }
+    public function dataPrivacy()
+    {
+        $setting = getSetting();
+        $data['title']          = 'Data Privacy Addendum';
+        $data['og_title']       = 'Data Privacy Addendum | TaponLink';
+        $data['og_description'] = $setting->seo_meta_description;
+        $data['og_image']       = $setting->site_logo;
+        $data['meta_keywords']  = $setting->seo_keywords;
+        $data['row']            = CustomPage::where('url_slug', 'data-privacy-addendum')->where('is_active', 1)->firstOrFail();
+        return view('frontend.custom_page', $data);
+    }
+
+    public function refundPolicy()
+    {
+        $setting = getSetting();
+        $data['title']          = 'Refund Policy';
+        $data['og_title']       = 'Refund Policy | TaponLink';
+        $data['og_description'] = $setting->seo_meta_description;
+        $data['og_image']       = $setting->site_logo;
+        $data['meta_keywords']  = $setting->seo_keywords;
+        $data['row']            = CustomPage::where('url_slug', 'refund-policy')->where('is_active', 1)->firstOrFail();
+        return view('frontend.custom_page', $data);
+    }
+    public function shippingPolicy()
+    {
+        $setting = getSetting();
+        $data['title']          = 'Shipping Policy';
+        $data['og_title']       = 'Shipping Policy | TaponLink';
+        $data['og_description'] = $setting->seo_meta_description;
+        $data['og_image']       = $setting->site_logo;
+        $data['meta_keywords']  = $setting->seo_keywords;
+        $data['row']            = CustomPage::where('url_slug', 'shipping-policy')->where('is_active', 1)->firstOrFail();
         return view('frontend.custom_page', $data);
     }
 
@@ -112,7 +157,7 @@ class HomeController extends Controller
     {
         $setting = getSetting();
         $data['title']          = 'FAQ';
-        $data['og_title']       = 'FAQ | Venmeo.de';
+        $data['og_title']       = 'FAQ | TaponLink';
         $data['og_description'] = $setting->seo_meta_description;
         $data['og_image']       = $setting->site_logo;
         $data['meta_keywords']  = $setting->seo_keywords;
@@ -124,7 +169,7 @@ class HomeController extends Controller
     {
         $setting = getSetting();
         $data['title']          = 'Blogs';
-        $data['og_title']       = 'Blogs | Venmeo.de';
+        $data['og_title']       = 'Blogs | TaponLink';
         $data['og_description'] = $setting->seo_meta_description;
         $data['og_image']       = $setting->site_logo;
         $data['meta_keywords']  = $setting->seo_keywords;
@@ -137,7 +182,7 @@ class HomeController extends Controller
     {
         $setting = getSetting();
         $data['title']          = 'About';
-        $data['og_title']       = 'About-Us | Venmeo.de';
+        $data['og_title']       = 'About-Us | TaponLink';
         $data['og_description'] = $setting->seo_meta_description;
         $data['og_image']       = $setting->site_logo;
         $data['meta_keywords']  = $setting->seo_keywords;
@@ -149,7 +194,7 @@ class HomeController extends Controller
     {
         $setting = getSetting();
         $data['title']          = 'Pricing';
-        $data['og_title']       = 'Pricing | Venmeo.de';
+        $data['og_title']       = 'Pricing | TaponLink';
         $data['og_description'] = $setting->seo_meta_description;
         $data['og_image']       = $setting->site_logo;
         $data['meta_keywords']  = $setting->seo_keywords;
@@ -161,7 +206,7 @@ class HomeController extends Controller
     {
         $setting = getSetting();
         $data['title']          = 'Help Center';
-        $data['og_title']       = 'Help Center | Venmeo.de';
+        $data['og_title']       = 'Help Center | TaponLink';
         $data['og_description'] = $setting->seo_meta_description;
         $data['og_image']       = $setting->site_logo;
         $data['meta_keywords']  = $setting->seo_keywords;
@@ -174,7 +219,7 @@ class HomeController extends Controller
     {
         $setting = getSetting();
         $data['title']          = 'Digital Business Cards';
-        $data['og_title']       = 'Digital Business Cards | Venmeo.de';
+        $data['og_title']       = 'Digital Business Cards | TaponLink';
         $data['partners']       = DB::table('partners')->where('status',1)->orderBy('order_id','ASC')->get();
         $data['og_description'] = $setting->seo_meta_description;
         $data['og_image']       = $setting->site_logo;
@@ -187,7 +232,7 @@ class HomeController extends Controller
     {
         $setting = getSetting();
         $data['title']          = 'Digital Business Cards';
-        $data['og_title']       = 'Digital Business Cards | Venmeo.de';
+        $data['og_title']       = 'Digital Business Cards | TaponLink';
         $data['partners']       = DB::table('partners')->where('status',1)->orderBy('order_id','ASC')->get();
         $data['og_description'] = $setting->seo_meta_description;
         $data['og_image']       = $setting->site_logo;
@@ -200,7 +245,7 @@ class HomeController extends Controller
     {
         $setting = getSetting();
         $data['title']          = 'Sharing Business Card';
-        $data['og_title']       = 'Sharing Business Card | Venmeo.de';
+        $data['og_title']       = 'Sharing Business Card | TaponLink';
         $data['faqs']           = DB::table('faqs')->where('status',1)->orderBy('order_id','asc')->get();
         $data['og_description'] = $setting->seo_meta_description;
         $data['og_image']       = $setting->site_logo;
@@ -213,7 +258,7 @@ class HomeController extends Controller
     {
         $setting = getSetting();
         $data['title']          = 'NFC Business Cards';
-        $data['og_title']       = 'NFC Business Cards | Venmeo.de';
+        $data['og_title']       = 'NFC Business Cards | TaponLink';
         $data['og_description'] = $setting->seo_meta_description;
         $data['og_image']       = $setting->site_logo;
         $data['meta_keywords']  = $setting->seo_keywords;
@@ -227,7 +272,7 @@ class HomeController extends Controller
     {
         $setting = getSetting();
         $data['title']          = 'Email Signature';
-        $data['og_title']       = 'Email Signature | Venmeo.de';
+        $data['og_title']       = 'Email Signature | TaponLink';
         $data['og_description'] = $setting->seo_meta_description;
         $data['og_image']       = $setting->site_logo;
         $data['meta_keywords']  = $setting->seo_keywords;
@@ -240,7 +285,7 @@ class HomeController extends Controller
     {
         $setting = getSetting();
         $data['title']          = 'Business Card Scanner';
-        $data['og_title']       = 'Business Card Scanner | Venmeo.de';
+        $data['og_title']       = 'Business Card Scanner | TaponLink';
         $data['og_description'] = $setting->seo_meta_description;
         $data['og_image']       = $setting->site_logo;
         $data['meta_keywords']  = $setting->seo_keywords;
@@ -253,7 +298,7 @@ class HomeController extends Controller
     {
         $setting = getSetting();
         $data['title']          = 'Shop';
-        $data['og_title']       = 'Shop | Venmeo.de';
+        $data['og_title']       = 'Shop | TaponLink';
         $data['og_description'] = $setting->seo_meta_description;
         $data['og_image']       = $setting->site_logo;
         $data['meta_keywords']  = $setting->seo_keywords;
@@ -265,20 +310,22 @@ class HomeController extends Controller
     {
         $setting = getSetting();
         $data['title']          = 'trust-report';
-        $data['og_title']       = 'trust-report | Venmeo.de';
+        $data['og_title']       = 'trust-report | TaponLink';
         $data['og_description'] = $setting->seo_meta_description;
         $data['og_image']       = $setting->site_logo;
         $data['meta_keywords']  = $setting->seo_keywords;
         // $data['seo']            = Seo::where('page_slug', 'pricing')->first();
         // $data['plans']          = Plan::where('status', '1')->get();
-        return view('frontend.trust_report', $data);
+        // return view('frontend.trust_report', $data);
+        $data['row']            = CustomPage::where('url_slug', 'trust-report')->where('is_active', 1)->firstOrFail();
+        return view('frontend.custom_page', $data);
     }
 
     public function contactSales()
     {
         $setting = getSetting();
         $data['title']          = 'Contact Sales';
-        $data['og_title']       = 'Contact Sales | Venmeo.de';
+        $data['og_title']       = 'Contact Sales | TaponLink';
         $data['og_description'] = $setting->seo_meta_description;
         $data['og_image']       = $setting->site_logo;
         $data['meta_keywords']  = $setting->seo_keywords;
@@ -290,7 +337,7 @@ class HomeController extends Controller
     {
         $setting = getSetting();
         $data['title']          = 'Contact';
-        $data['og_title']       = 'Contact | Venmeo.de';
+        $data['og_title']       = 'Contact | TaponLink';
         $data['og_description'] = $setting->seo_meta_description;
         $data['og_image']       = $setting->site_logo;
         $data['meta_keywords']  = $setting->seo_keywords;
@@ -308,7 +355,7 @@ class HomeController extends Controller
             'phone_number'=> 'required',
             'jobtitle'    => 'required|max:512|string'
         ]);
-      
+
         DB::beginTransaction();
         try {
             $contact = new Contact();

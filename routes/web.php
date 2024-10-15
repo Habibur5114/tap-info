@@ -69,7 +69,12 @@ Route::middleware('setLanguage')->group(function () {
 
 
     Route::get('privacy-policy', [HomeController::class, 'privacyPolicy'])->name('frontend.privacy-policy');
-    Route::get('terms-condition', [HomeController::class, 'termsCondition'])->name('frontend.terms-condition');
+    Route::get('privacy-notice', [HomeController::class, 'privacyNotice'])->name('frontend.privacy-notice');
+    Route::get('terms-of-service', [HomeController::class, 'termsCondition'])->name('frontend.terms-of-service');
+    Route::get('data-privacy-addendum', [HomeController::class, 'dataPrivacy'])->name('frontend.data-privacy-addendum');
+    Route::get('refund-policy', [HomeController::class, 'refundPolicy'])->name('frontend.refund-policy');
+    Route::get('shipping-policy', [HomeController::class, 'shippingPolicy'])->name('frontend.shipping-policy');
+
     Route::post('user-register', [HomeController::class, 'userRegister'])->name('user-register');
     Route::get('verify-email', [HomeController::class, 'emailVerify'])->name('verify.email');
     Route::post('resend-verify-code', [HomeController::class, 'resendVerifyCode'])->name('resend.mailverify-code');

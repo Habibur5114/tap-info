@@ -93,7 +93,7 @@
                                         <div class="col-lg-4">
                                             <div class="form-group">
                                                 <label for="status" class="form-lable">Published Status</label>
-                                                <select name="status" id="status" class="form-control" @if($row->is_editable == 0) disabled @endif>
+                                                <select name="status" id="status" class="form-control">
                                                     <option value="1" {{ $row->is_active == 1 ? 'selected' : '' }}>
                                                         Published</option>
                                                     <option value="0" {{ $row->is_active == 0 ? 'selected' : '' }}>
@@ -143,7 +143,7 @@
                                         <div class="hr-text col-lg-12">Meta Information</div>
                                         <div class="col-lg-6">
                                             <div class="form-group">
-                                                <label for="meta_title" class="form-lable">Meta Title 
+                                                <label for="meta_title" class="form-lable">Meta Title
                                                     <span class="ml-2 text-info">( Recommend length, around 60 characters )</span>
                                                 </label>
                                                 <input type="text" name="meta_title" id="meta_title" placeholder="Meta Title"
@@ -159,7 +159,7 @@
                                         </div>
                                         <div class="col-12">
                                             <div class="form-group">
-                                                <label for="meta_description" class="form-lable">Meta Description 
+                                                <label for="meta_description" class="form-lable">Meta Description
                                                     <span class="ml-2 text-info">( Recommend length, around 160 characters )</span>
                                                 </label>
                                                 <textarea name="meta_description" cols="30" rows="5" id="meta_description"

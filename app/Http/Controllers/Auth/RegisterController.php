@@ -100,6 +100,11 @@ class RegisterController extends Controller
         if($paln == ''){
             return false;
         }
+        $fullName = $data['name'] ?? '';
+        $names = explode(' ', $fullName, 2);
+
+        $firstName = $names[0] ?? '';
+        $lastName = $names[1] ?? '';
 
         // $current_pan_id = $paln->id;
         // $current_pan_name = $paln->name;
@@ -116,7 +121,9 @@ class RegisterController extends Controller
 
         Mail::to($data['email'])->send(new VerificationEmail($data, $verificationCode));
         return User::create([
-            'name' => $data['name'] ?? '',
+            // 'name' => $data['name'] ?? '',
+            'name' => $firstName,
+            'last_name' => $lastName,
             'email' => $data['email'],
             'verification_code' => $verificationCode,
             // 'phone' => $data['phone'],

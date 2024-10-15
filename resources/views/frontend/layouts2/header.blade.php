@@ -138,7 +138,7 @@
                                         Log In
                                     </a>
                                 @endguest
-                                <a href="{{ route('register') }}" class="btn btn-primary">
+                                <a href="{{auth()->check() ? route('user.card.create') : route('register') }}" class="btn btn-primary">
                                     Create a FREE Card
                                 </a>
                             </li>

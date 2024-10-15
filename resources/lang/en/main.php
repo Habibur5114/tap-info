@@ -160,4 +160,5 @@ return [
     'general_settings' => 'General Settings',
     'test_mail' => 'Test Mail',
     'home_page_content' => 'Home page content',
+    'logout' => 'Logout',
 ];
