@@ -28,7 +28,7 @@
 <!-- ======================= breadcrumb end  ============================ -->
 
 <!-- ======================= pricing start  ============================ -->
-<div class="sharing-card-content pt-2">
+<div class="sharing-card-content pt-5">
     <div class="container">
         <div class="row">
             <div class="col-6">
@@ -41,7 +41,7 @@
                     <p class="subheading---esig">Create, customize, and share digital business cards with HiHello, the
                         most trusted digital branding platform.</p>
                 </div>
-                <div class="text-center pb-3">
+                <div class=" pb-3">
                     <button class="btn btn-lg btn-primary px-5">
                         Create Card
                     </button>
@@ -55,9 +55,9 @@
         </div>
     </div>
 </div>
-<div class="our_partner pt-5 pb-8 mt-5">
+<div class="our_partner pt-5 pb-8 bg-white">
     <div class="container">
-        <div class="row">
+        <div class="row align-items-center">
             <div class="col-7 text-center">
                 <img src="{{ asset('assets/front/images/share-sec1.jpg') }}" alt="">
             </div>
@@ -78,7 +78,7 @@
 
 <div class="pt-5 pb-8 mt-5">
     <div class="container">
-        <div class="row">
+        <div class="row align-items-center">
             <div class="col-5 text-start">
                 <h1>Share your card with anyone.</h1>
                 <p class="heading-5-0">
@@ -97,7 +97,7 @@
 
 <div class="our_partner pt-5 pb-8 mt-5">
     <div class="container">
-        <div class="row">
+        <div class="row align-items-center">
             <div class="col-7 text-center">
                 <img src="{{ asset('assets/front/images/sharing-Digital-Business-Card_email-text.webp') }}"
                     alt="">
@@ -115,7 +115,7 @@
 </div>
 <div class="pt-5 pb-8 mt-5">
     <div class="container">
-        <div class="row">
+        <div class="row align-items-center">
             <div class="col-5 text-start">
                 <h1>Send your card's link.</h1>
                 <p class="heading-5-0">

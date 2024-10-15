@@ -1583,7 +1583,7 @@ button.accordion-button.collapsed {
 /* Business card page */
 .above-title {
     color: #7239d6;
-    text-align: center;
+    /* text-align: center; */
     text-transform: uppercase;
     font-size: 18px;
     font-weight: 700;
@@ -1595,15 +1595,15 @@ button.accordion-button.collapsed {
     margin-bottom: 0;
     font-size: 3.5rem;
     line-height: 1em;
-    text-align: center;
+    /* text-align: center; */
 }
 .sub-heading {
     font-size: 25px;
-    text-align: center;
+    /* text-align: center; */
 }
 .subheading---esig {
     color: #5b5858;
-    text-align: center;
+    /* text-align: center; */
     font-size: 19px;
     font-weight: 400;
     line-height: 30px

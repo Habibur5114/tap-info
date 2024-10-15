@@ -62,7 +62,7 @@
                         <div class="form-check">
                             <input class="form-check-input shadow-none" type="checkbox" value="" id="agree">
                             <label class="form-check-label" for="agree">
-                                I agree to the <a target="_blank" href="{{ route('frontend.terms-condition') }}" class="text-primary">{{ __('main.Terms of Service') }}</a> {{ __('main.and') }} <a target="_blank" href="{{ route('frontend.privacy-policy') }}" class="text-primary">{{ __('main.Acceptable Use Policy.') }}</a>
+                                I agree to the <a target="_blank" href="{{ route('frontend.terms-of-service') }}" class="text-primary">{{ __('main.Terms of Service') }}</a> {{ __('main.and') }} <a target="_blank" href="{{ route('frontend.privacy-policy') }}" class="text-primary">{{ __('main.Acceptable Use Policy.') }}</a>
                             </label>
                         </div>
                     </div>
@@ -87,7 +87,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-3">
+                    {{-- <div class="col-3">
                         <div class="social_provider position-relative overflow-hidden">
                             <div class="icon">
                                 <a href="{{ route('provider.login', 'facebook') }}" class="stretched-link">
@@ -113,7 +113,7 @@
                                 </a>
                             </div>
                         </div>
-                    </div>
+                    </div> --}}
                 </div>
             </div>
         </div>
