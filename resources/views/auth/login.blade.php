@@ -16,7 +16,7 @@
         <div class="login_form">
             <div class="header text-center mb-4">
                 <div class="logo mb-4">
-                    <img src="{{ asset($setting->site_logo) }}" alt="Hi Hello">
+                    <img src="{{ asset($setting->site_logo) }}" alt="Taponlink">
                 </div>
                 <div class="mb-2 title">{{ __('main.Log_in_to_your_account') }}</div>
                 <div class="account">{{ __('main.Dont_have_an_account?') }} <a href="{{ route('register') }}" class="text-primary">{{ __('main.Sign_up') }}</a></div>
@@ -56,7 +56,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-3">
+                    {{-- <div class="col-3">
                         <div class="social_provider position-relative overflow-hidden">
                             <div class="icon">
                                 <a href="{{ route('provider.login', 'facebook') }}" class="stretched-link">
@@ -82,7 +82,7 @@
                                 </a>
                             </div>
                         </div>
-                    </div>
+                    </div> --}}
                 </div>
             </div>
             <div class="footer text-center mb-4">

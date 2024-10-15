@@ -3,7 +3,7 @@
         <nav class="navbar navbar-expand-lg p-0">
             <div class="container-fluid p-0">
                 <a class="navbar-brand" href="{{ route('home') }}">
-                    <img src="{{ asset('assets/front/images/logo.png ') }}" alt="Logo">
+                    <img src="{{ getSetting()->site_logo ? getSetting()->site_logo : asset('assets/front/images/logo.png ') }}" alt="Logo">
                 </a>
                 <div class="d-block d-lg-none">
                     <div class="d-flex align-items-center navbar_right">

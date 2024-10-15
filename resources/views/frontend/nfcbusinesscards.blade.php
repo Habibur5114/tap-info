@@ -162,7 +162,7 @@
     </div>
 </div>
 
-<div class="our_partner pt-5 pb-8 mt-5">
+<div class=" pt-5 pb-8 mt-5">
     <div class="container">
         <div class="row d-flex justify-content-center">
             <div class="col-xl-8">
@@ -186,29 +186,28 @@
 </div>
 
 @if ($partners && count($partners) > 0)
-    <div class="reviews-section pt-5 pb-5">
-        <div class="reviews_wrapper">
-            <h4 class="text-center">Our Partner's Comments</h4>
-            <div id="carouselTicker-destructor-example" class="carouselTicker">
-                <ul class="carouselTicker__list">
-                    @foreach ($partners as $key => $partner)
-                        <li class="carouselTicker__item">
-                            <div class="review_item card h-100 border-0 rounded-4">
-                                <p>{{ $partner->comment }}</p>
-                                <a href="#">
-                                    <img src="{{ asset($partner->logo) }}" class="img-fluid"
-                                        alt="{{ $partner->title }}">
-                                </a>
-                            </div>
-                        </li>
-                    @endforeach
-                </ul>
-            </div>
+<div class="reviews-section pt-5 pb-5 position-relative overflow-hidden">
+    <div class="reviews_wrapper">
+        <h4 class="text-center">Our Partner's Comments</h4>
+        <div id="carouselTicker-destructor-example" class="carouselTicker">
+            <ul class="carouselTicker__list">
+                @foreach ($partners as $key => $partner)
+                <li class="carouselTicker__item">
+                    <div class="review_item card h-100 border-0 rounded-4">
+                        <p>{{ $partner->comment }}</p>
+                        <a href="#">
+                            <img src="{{ asset($partner->logo)}}" class="img-fluid" alt="{{ $partner->title }}">
+                        </a>
+                    </div>
+                </li>
+                @endforeach
+            </ul>
         </div>
     </div>
+</div>
 @endif
 
-<section class="mt-2 mb-5">
+<div class="mt-2 mb-5">
     <div class="hero-header text-center mt-5 mb-5">
         <h1 class="heading-53">Get in touch with our sales team</h1>
         <div class="text-block-29">Have a general question about our product, plans, or something else?</div>
@@ -263,7 +262,7 @@
             </form>
         </div>
     </div>
-</section>
+</div>
 
 <!-- ======================= pricing end  ============================ -->
 @endsection
