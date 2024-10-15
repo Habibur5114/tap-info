@@ -66,13 +66,13 @@ class UserController extends Controller
 
     public function store(Admin $user, StoreUserRequest $request)
     {
-        
+
         DB::beginTransaction();
         try {
         CreateUser::create($request);
         Toastr::success(trans('Admin created Successfully!'), 'Success', ["positionClass" => "toast-top-right"]);
         } catch (\Throwable $th) {
-         // dd($th);
+         dd($th);
         Toastr::error(trans('An unexpected error occured while creating an Admin'), 'Error', ["positionClass" => "toast-top-right"]);
         DB::rollBack();
         return back();

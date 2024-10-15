@@ -24,7 +24,7 @@ class DashboardController extends Controller
     public function dashboard()
     {
         $data['title'] = __('messages.common.dashboard');
-        $data['users'] = User::get();
+        // $data['users'] = User::get();
         $data['totalcards'] = Card::count();
         $data['plan'] = Plan::count();
         $data['totalTransaction'] = Transaction::where('status', 1)->sum('amount');

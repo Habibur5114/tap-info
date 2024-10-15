@@ -54,7 +54,7 @@ class CustomerController extends Controller
                     $userData->where('email_verified_at', Null);
                     break;
                 case '5': // Verified
-                    $userData->where('email_verified_at', '1');
+                    $userData->whereNotNull('email_verified_at');
                     break;
                 case '6': // Publish
                     $userData->where('status', '1');

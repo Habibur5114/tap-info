@@ -8,7 +8,7 @@
                 <h1 class="text-white mb-4">{{ $home->home_title }}</h1>
                 <p class="text-white mb-4">{{ $home->home_description }}</p>
                 <a href="{{ route('register') }}" class="btn btn-primary m-2 ms-0">Sign up for</a>
-                <a href="#" class="btn btn-outline-light m-2">Contact Sales</a>
+                <a href="{{route('frontend.contact-sales')}}" class="btn btn-outline-light m-2">Contact Sales</a>
             </div>
         </div>
     </div>
@@ -34,13 +34,13 @@
         <div class="row d-flex justify-content-center">
             <div class="col-xl-10">
                 <div class="gy-2 gx-2 row row-cols-2 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-6 d-flex align-items-center text-center">
-                    @foreach ($partners as $key => $partner)                   
+                    @foreach ($partners as $key => $partner)
                     <div class="col">
                         <div class="brand_logo">
                             <img src="{{ asset($partner->logo)}}" class="img-fluid" width="100" alt="{{ $partner->title }}">
                         </div>
                     </div>
-                    @endforeach                   
+                    @endforeach
                 </div>
             </div>
         </div>
@@ -56,7 +56,7 @@
                     <div class="mb-5 mb-lg-0">
                         <div class="swiper mySwiper card_carousel">
                             <div class="swiper-wrapper">
-                                @foreach ($sliders as $key=> $slider )                                   
+                                @foreach ($sliders as $key=> $slider )
                                 <div class="swiper-slide">
                                     <div class="card text-center">
                                         <div class="dbc-video-wrapper swoosh">
@@ -68,7 +68,7 @@
                                     </div>
                                 </div>
                                 @endforeach
-                                
+
                             </div>
                         </div>
                     </div>
@@ -98,7 +98,7 @@
         <h4 class="text-center">Our Partner's Comments</h4>
         <div id="carouselTicker-destructor-example" class="carouselTicker">
             <ul class="carouselTicker__list">
-                @foreach ($partners as $key => $partner)  
+                @foreach ($partners as $key => $partner)
                 <li class="carouselTicker__item">
                     <div class="review_item card h-100 border-0 rounded-4">
                         <p>{{ $partner->comment }}</p>
@@ -171,7 +171,7 @@
                     </video>
                 </div>
 
-               
+
             </div>
         </div>
     </div>
@@ -198,7 +198,7 @@
                     <div class="col-lg-6 col-xl-5">
                         <div class="bento-text-box grid-1-2 mb-4">
                             <h2 class="above-title bento">{{ $blog4->title ?? '' }}</h2>
-                            
+
                             <div class="bento-text">
                                 <p>
                                     {!! $blog4->short_description ?? '' !!}
@@ -229,7 +229,7 @@
                 <div class="d-lg-flex align-items-center mb-5">
                     <div class="left_content mb-3 mb-lg-0">
                         <h3>{{ $blog6->title ?? '' }}</h3>
-                        <a href="{{ route('frontend.blogs.details',['cat_slug'=>$blog6->cat_slug,'slug'=>$blog6->slug]) }}">View pricing →</a>
+                        <a href="{{ route('frontend.pricing') }}">View pricing →</a>
                     </div>
                     <div class="right_desc">
                         <p>{!! $blog6->short_description ?? '' !!}</p>
@@ -319,7 +319,7 @@
                                     <a href="{{ route('frontend.blogs.details',['cat_slug'=>$blog7->cat_slug,'slug'=>$blog7->slug]) }}" style="color:#8f60de;"> Learn more about contact management →</a>
                                 </div>
                             </div>
-                            
+
                         </div>
                     </div>
                 </div>
@@ -334,7 +334,7 @@
         <div class="row gy-4 gy-xl-0 d-flex justify-content-center">
             <div class="col-xl-9">
                 <div class="heading_sec mb-5 text-center z-2 position-relative">
-                    <h3>Customer Reviews</h3>                
+                    <h3>Customer Reviews</h3>
                 </div>
                 <div class="row position-relative z-1">
 
@@ -353,7 +353,7 @@
                                 </div>
                             </li>
                             @endforeach
-                                                    
+
                         </ul>
                     </div>
                     <div class="col-12 d-none d-xl-block">
@@ -378,7 +378,8 @@
                     <span>‍Contact support</span>
                 </div>
                 <div class="contact_form">
-                    <form action="#" method="post">
+                    <form action="{{route('frontend.contact.submit')}}" method="post">
+                        @csrf
                         <div class="row gx-xl-5">
                             <div class="col-md-6">
                                 <div class="mb-3">
@@ -469,7 +470,7 @@
                                     <input type="text" name="jobtitle" id="jobtitle" class="form-control" required>
                                 </div>
                             </div>
-                       
+
                             <div class="col-12 text-center">
                                 <button type="submit" class="btn btn-primary">Schedule a Demo</button>
                             </div>
@@ -508,8 +509,8 @@
                     <h3>Frequently Asked Questions</h3>
                 </div>
                 <div class="accordion accordion-flush" id="accordionFlushExample">
-                    @foreach ($faqs as $key => $faq )                       
-                   
+                    @foreach ($faqs as $key => $faq )
+
                     <div class="accordion-item">
                         <h2 class="accordion-header">
                             <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseOne{{ $key }}" aria-expanded="false" aria-controls="flush-collapseOne{{ $key }}">
@@ -522,7 +523,7 @@
                     </div>
                     @endforeach
 
-                    
+
                 </div>
             </div>
         </div>

@@ -261,7 +261,7 @@
                                                                 <input type="text" class="form-control"
                                                                     name="paypal_client_key"
                                                                     value="{{ $config[4]->config_value }}"
-                                                                    placeholder="{{ __('Client Key') }}..." required>
+                                                                    placeholder="{{ __('Client Key') }}..." >
                                                             </div>
                                                         </div>
                                                         <div class="col-lg-12">
@@ -271,7 +271,7 @@
                                                                 <input type="text" class="form-control"
                                                                     name="paypal_secret"
                                                                     value="{{ $config[5]->config_value }}"
-                                                                    placeholder="{{ __('Secret') }}..." required>
+                                                                    placeholder="{{ __('Secret') }}..." >
                                                             </div>
                                                         </div>
                                                     </div>
@@ -294,7 +294,7 @@
                                                                     class="form-label required">{{ __('Mode') }}</label>
                                                                 <select type="text" class="form-select form-control"
                                                                     placeholder="Select a payment mode"
-                                                                    id="select-tags-advanced" name="paypal_mode" required>
+                                                                    id="select-tags-advanced" name="paypal_mode" >
                                                                     <option value="sandbox"
                                                                         {{ $config[3]->config_value == 'sandbox' ? 'selected' : '' }}>
                                                                         {{ __('Sandbox') }}</option>
@@ -312,7 +312,7 @@
                                                                 <input type="text" class="form-control"
                                                                     name="stripe_publishable_key"
                                                                     value="{{ $config[9]->config_value }}"
-                                                                    placeholder="{{ __('Publishable Key') }}..." required>
+                                                                    placeholder="{{ __('Publishable Key') }}..." >
                                                             </div>
                                                         </div>
                                                         <div class="col-lg-12">
@@ -322,7 +322,7 @@
                                                                 <input type="text" class="form-control"
                                                                     name="stripe_secret"
                                                                     value="{{ $config[10]->config_value }}"
-                                                                    placeholder="{{ __('Secret') }}..." required>
+                                                                    placeholder="{{ __('Secret') }}..." >
                                                             </div>
                                                         </div>
                                                     </div>
@@ -405,7 +405,7 @@
                                                                 <label class="form-label">{{ __('Office Address') }}</label>
                                                                 <input type="office_address" name="office_address"
                                                                     class="form-control"
-                                                                    value="{{ $settings->office_address }}">
+                                                                    value="{{ $settings->address }}">
                                                                 @error('office_address')
                                                                     <span
                                                                         class="help-block text-danger">{{ $message }}</span>

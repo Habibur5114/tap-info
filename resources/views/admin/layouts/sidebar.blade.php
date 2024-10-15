@@ -312,7 +312,7 @@
                         <p>{{ __('main.admin_role') }}</p>
                     </a>
                 </li>
-                @if (Auth::user()->can('admin.roles.index'))
+                {{-- @if (Auth::user()->can('admin.roles.index')) --}}
                     <li class="nav-item">
                         <a href="{{ route('admin.roles.index') }}" class="nav-link @yield('admin-roles')">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
@@ -328,7 +328,7 @@
                             <p>{{ __('main.admin_roles') }}</p>
                         </a>
                     </li>
-                @endif
+                {{-- @endif --}}
                 {{-- <li class="nav-item">
                     <a href="{{ route('admin.permissions.index') }}"
                         class="nav-link @yield('admin-permissions')">
@@ -340,9 +340,9 @@
                     </a>
                 </li> --}}
 
-                @if (Auth::user()->can('admin.settings.general') ||
+                {{-- @if (Auth::user()->can('admin.settings.general') ||
                         Auth::user()->can('admin.settings.home.content') ||
-                        Auth::user()->can('admin.settings.Smtp.mail'))
+                        Auth::user()->can('admin.settings.Smtp.mail')) --}}
                     <li class="nav-item @yield('settings_menu') ">
                         <a href="{{ route('admin.settings') }}" class="nav-link ">
                             <i class="nav-icon fa fa-gear"></i>
@@ -350,7 +350,7 @@
                         </a>
 
                         <ul class="nav nav-treeview @yield('settings_menu')">
-                            @if (Auth::user()->can('admin.settings.general'))
+                            {{-- @if (Auth::user()->can('admin.settings.general')) --}}
                                 <li class="nav-item">
                                     <a href="{{ route('admin.settings.general') }}"
                                         class="nav-link @yield('general')">
@@ -358,8 +358,8 @@
                                         <p>{{ __('main.general_settings') }}</p>
                                     </a>
                                 </li>
-                            @endif
-                            @if (Auth::user()->can('admin.settings.home.content'))
+                            {{-- @endif --}}
+                            {{-- @if (Auth::user()->can('admin.settings.home.content')) --}}
                                 <li class="nav-item">
                                     <a href="{{ route('admin.settings.home.content') }}"
                                         class="nav-link @yield('home')">
@@ -367,7 +367,7 @@
                                         <p>{{ __('main.home_page_content') }}</p>
                                     </a>
                                 </li>
-                            @endif
+                            {{-- @endif --}}
                             {{-- <li class="nav-item">
                             <a href="{{ route('admin.settings.language') }}" class="nav-link @yield('language')">
                                 <i class="fas fa-globe nav-icon"></i>
@@ -399,7 +399,7 @@
 
                         </ul>
                     </li>
-                @endif
+                {{-- @endif --}}
             </ul>
         </nav>
     </div>

@@ -41,7 +41,7 @@
                             </div>
                             <div class="align-self-start justify-content-start">
                                 <h5 class="mb-1">{{ __('messages.common.address') }}</h5>
-                                <address>{{ $setting->address ?? ''}}</address>
+                                <address>{!! nl2br(e($setting->address ?? '')) !!}</address>
                             </div>
                         </div>
                         <div class="d-flex flex-row mb-3">

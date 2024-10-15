@@ -32,12 +32,12 @@
                         <div class="card-header">
                             <div class="row align-items-center">
                                 <div class="col-6">
-                                    <h3 class="card-title">{{__('messages.crud.user_information')}}</h3>
+                                    <h3 class="card-title">{{__('main.user_information')}}</h3>
                                 </div>
                                 <div class="col-6">
                                     <div class="float-right">
                                         @if (Auth::user()->can('admin.customer.index'))
-                                        <a href="{{ route('admin.customer.index') }}"  class="btn btn-primary btn-sm">{{__('messages.common.back')}}</a>
+                                        <a href="{{ route('admin.customer.index') }}"  class="btn btn-primary btn-sm">{{__('main.back')}}</a>
                                         @endif
                                     </div>
                                 </div>
@@ -50,30 +50,30 @@
                                 <div class="row">
                                     <div class="col-lg-12">
                                         <div class="form-group">
-                                            <label for="image" class="form-lable">{{__('messages.customer.user_image')}}</label>
+                                            <label for="image" class="form-lable">{{__('main.user_image')}}</label>
                                             <input type="file" name="image" id="image" class="form-control" >
                                         </div>
                                     </div>
                                     <div class="col-lg-4">
                                         <div class="form-group">
-                                            <label for="name" class="form-lable">{{__('messages.customer.user_name')}}<span class="text-danger">*</span></label>
-                                            <input type="text" name="name" id="name" placeholder="{{__('messages.customer.enter_user_name')}}" class="form-control"
+                                            <label for="name" class="form-lable">{{__('main.user_name')}}<span class="text-danger">*</span></label>
+                                            <input type="text" name="name" id="name" placeholder="{{__('main.user_name')}}" class="form-control"
                                                 required value="{{ old('name') }}">
                                         </div>
                                     </div>
 
                                     <div class="col-lg-4">
                                         <div class="form-group">
-                                            <label for="email" class="form-lable">{{__('messages.customer.user_email')}}<span class="text-danger">*</span></label>
-                                            <input type="email" name="email" id="email" placeholder="{{__('messages.customer.enter_email_address')}}" class="form-control"
+                                            <label for="email" class="form-lable">{{__('main.user_email')}}<span class="text-danger">*</span></label>
+                                            <input type="email" name="email" id="email" placeholder="{{__('main.enter_email_address')}}" class="form-control"
                                                 required value="{{ old('email') }}">
                                         </div>
                                     </div>
                                     <div class="col-lg-4">
                                         <div class="form-group">
-                                            <label for="password" class="form-lable">{{__('messages.customer.user_password')}}<span class="text-danger">*</span></label>
+                                            <label for="password" class="form-lable">{{__('main.user_password')}}<span class="text-danger">*</span></label>
                                             <div class="input-group input-group-flat">
-                                                <input type="password" name="password" id="password" placeholder="{{__('messages.customer.enter_password')}}" class="form-control" required>
+                                                <input type="password" name="password" id="password" placeholder="{{__('main.enter_password')}}" class="form-control" required>
                                                 <span class="input-group-text">
                                                     <a href="javascript:void(0)"
                                                         class="link-secondary fa fa-fw fa-eye field-icon toggle-password"
@@ -86,32 +86,32 @@
                                     </div>
                                     <div class="col-lg-4">
                                         <div class="form-group">
-                                            <label for="phone" class="form-lable">{{__('messages.customer.user_phone')}}<span class="text-danger">*</span></label>
+                                            <label for="phone" class="form-lable">{{__('main.user_phone')}}<span class="text-danger">*</span></label>
                                             <input type="tel" name="phone" id="phone" value="{{ old('phone') }}" class="form-control" required
                                                 oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');"
-                                                placeholder="{{__('messages.customer.enter_phone_number')}}">
+                                                placeholder="{{__('main.enter_phone_number')}}">
                                         </div>
                                     </div>
                                      <div class="col-lg-4">
                                         <div class="form-group">
-                                            <label for="status" class="form-lable">{{__('messages.customer.published_status')}}<span class="text-danger">*</span></label>
+                                            <label for="status" class="form-lable">{{__('main.published_status')}}<span class="text-danger">*</span></label>
                                             <select name="status" id="status" class="form-control">
-                                                <option value="1" {{ old('status') == "1" ? 'selected' : '' }}>{{__('messages.customer.published')}}</option>
-                                                <option value="0" {{ old('address') == "0" ? 'selected' : '' }}>{{__('messages.customer.unpublished')}}</option>
+                                                <option value="1" {{ old('status') == "1" ? 'selected' : '' }}>{{__('main.published')}}</option>
+                                                <option value="0" {{ old('address') == "0" ? 'selected' : '' }}>{{__('main.unpublished')}}</option>
                                             </select>
                                         </div>
                                     </div>
                                     <div class="col-lg-12">
                                         <div class="form-group">
-                                            <label for="address" class="form-lable">{{__('messages.customer.user_address')}}</label>
-                                            <textarea name="address" id="address" class="form-control" placeholder="{{__('messages.customer.user_address')}}"
+                                            <label for="address" class="form-lable">{{__('main.user_address')}}</label>
+                                            <textarea name="address" id="address" class="form-control" placeholder="{{__('main.user_address')}}"
                                                  cols="30" rows="10"> {{ old('address') }} </textarea>
                                         </div>
                                     </div>
 
                                     <div class="col-lg-6">
                                         <div class="form-group">
-                                            <button type="submit" class="btn btn-success">{{__('messages.common.add_user')}}</button>
+                                            <button type="submit" class="btn btn-success">{{__('main.add_user')}}</button>
                                         </div>
                                     </div>
                                 </div>

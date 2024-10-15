@@ -302,19 +302,22 @@ class HomeController extends Controller
     public function contactSub(Request $request)
     {
         $this->validate($request, [
-            'first_name' => 'required|max:100|string',
-            'last_name'  => 'required|max:100|string',
-            'email'      => 'required|max:80|string',
-            'message'    => 'required|max:512|string'
+            'firstname'   => 'required|max:100|string',
+            'lastname'    => 'required|max:100|string',
+            'email'       => 'required|max:80|string',
+            'phone_number'=> 'required',
+            'jobtitle'    => 'required|max:512|string'
         ]);
-
+      
         DB::beginTransaction();
         try {
             $contact = new Contact();
-            $contact->name      = $request->first_name.' '.$request->last_name;
-            $contact->email     = $request->email;
-            $contact->reason    = 0;
-            $contact->message   = $request->message;
+            $contact->name         = $request->firstname.' '.$request->lastname;
+            $contact->email        = $request->email;
+            $contact->country_name = $request->country_name;
+            $contact->country_code = $request->country_code;
+            $contact->phone = $request->phone_number;
+            $contact->jobtitle     = $request->jobtitle;
             $contact->save();
 
             // Send Contact Mail
