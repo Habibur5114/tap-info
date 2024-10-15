@@ -1,4 +1,4 @@
-<div class="header_section bg-white py-2 sticky-top">
+<div class="header_section bg-white sticky-top">
     <div class="container">
         <nav class="navbar navbar-expand-lg p-0">
             <div class="container-fluid p-0">

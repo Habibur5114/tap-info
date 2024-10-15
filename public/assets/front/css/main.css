@@ -125,7 +125,7 @@ h6 {
 /* =============================  header ================================= */
 
 .header_section {
-    background: linear-gradient(193deg, #673ab721, #673ab700);
+    /* background: linear-gradient(193deg, #673ab721, #673ab700); */
     border-bottom: 1px solid #f7f7f7;
 }
 
@@ -155,8 +155,7 @@ h6 {
 .navbar_right .login {
     letter-spacing: .25px;
     border: 1px #000;
-    height: 48px;
-    padding: 10px 26px 8px;
+    height: 44px;
     font-family: 'Inter', sans-serif;
     font-size: 15px;
     font-weight: 600;
@@ -166,6 +165,10 @@ h6 {
     line-height: 25px;
     border-radius: 8px;
     text-transform: uppercase;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 5px 20px;
 }
 
 .navbar-toggler {
@@ -180,13 +183,12 @@ h6 {
     background-color: transparent;
     border: 0px solid rgb(0, 0, 0);
     border-radius: 6px;
-    margin: 5px;
-    padding: 10px;
     font-size: 15px;
     font-weight: 500;
     vertical-align: top;
     color: #222 !important;
     font-family: 'Inter', sans-serif;
+    padding: 25px 18px;
 }
 
 .header_section .navbar_left .dropdown:hover .nav-link,
@@ -220,16 +222,15 @@ h6 {
     letter-spacing: 0.25px;
     background-color: rgb(114, 57, 214);
     border: 1px rgb(0, 0, 0);
-    height: 48px;
-    margin-left: 0px;
-    padding: 13px 21px 8px;
+    height: 44px;
     font-family: 'Inter', sans-serif;
     font-size: 14px;
     font-weight: 600;
-    line-height: 20px;
-    border-radius: 5px;
+    border-radius: 8px;
     text-transform: uppercase;
-    box-shadow: 4px 6px 4px rgb(67 18 153 / 28%);
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .header_section .btn-primary:hover {
@@ -238,7 +239,7 @@ h6 {
 
 .header_section .dropdown-menu {
     border: none;
-    border-radius: 6px;
+    border-radius: 2px;
     width: 260px;
     padding: 20px 25px;
     box-shadow: 1px 1px 10px #362b4833;

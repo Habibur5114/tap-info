@@ -70,7 +70,7 @@
     }
 
     .dropdown_menu {
-        background: #f7f5fc;
+        background: transparent;
         padding: 15px 15px;
         padding-top: 0;
         width: 100% !important;
@@ -220,7 +220,7 @@
     }
 
     .heading_sec h3 {
-        font-size: 25px;
+        font-size: 20px;
     }
 
     .email_signatures .signature_1 {
@@ -240,7 +240,7 @@
     }
 
     .about_content h3 {
-        font-size: 26px;
+        font-size: 20px;
     }
 
     .about_content p {
@@ -302,6 +302,11 @@
 
     .faq_section .accordion-body {
         font-size: 14px;
+    }
+
+    .our_partner .heading h3{
+        font-size: 20px;
+        line-height: 32px;
     }
 
 
