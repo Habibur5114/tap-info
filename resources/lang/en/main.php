@@ -162,4 +162,5 @@ return [
     'test_mail' => 'Test Mail',
     'home_page_content' => 'Home page content',
     'logout' => 'Logout',
+    'login_with_google' => 'Login with Google',
 ];
