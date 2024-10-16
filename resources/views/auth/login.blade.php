@@ -24,7 +24,7 @@
             <div class="mb-4">
                 <form action="{{ route('login') }}" method="post">
                     @csrf
-                    <div class="form-group mb-2">
+                    <div class="form-group mb-3">
                         <label for="email" class="form-label">{{ __('main.Enter_your_email') }}</label>
                         <input type="email" name="email" id="email" class="form-control" required>
                     </div>
@@ -38,7 +38,7 @@
                     <div class="d-flex align-items-center justify-content-between mb-3">
                         <div class="">
                             <div class="form-check">
-                                <input class="form-check-input shadow-none" type="checkbox" value="" id="remember">
+                                <input class="form-check-input shadow-none" type="checkbox"  name="remember" value="1" id="remember">
                                 <label class="form-check-label" for="remember">
                                    Remember Me
                                 </label>
