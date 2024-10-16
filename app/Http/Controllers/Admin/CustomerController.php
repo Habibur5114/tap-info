@@ -102,8 +102,8 @@ class CustomerController extends Controller
         DB::beginTransaction();
         try {
 
-            $max_code = User::max('user_code');
-            $user_code = $max_code ? $max_code + 1 : 1001;
+            // $max_code = User::max('user_code');
+            // $user_code = $max_code ? $max_code + 1 : 1001;
             $paln = Plan::where('is_default','1')->first();
             if($paln == ''){
                 return false;
@@ -111,19 +111,23 @@ class CustomerController extends Controller
             $day = $paln->day;
             $currentDate = Carbon::now()->addDays($day);
 
+
             $customer = new User();
             $customer->name          = $request->name;
+            $customer->last_name     = $request->last_name;
             $customer->email         = $request->email;
             $customer->password      = Hash::make($request->password);
             $customer->phone         = $request->phone;
+            $customer->dial_code     = $request->country_code;
+            $customer->country_code  = $request->country_name;
             $customer->image         = $imageName;
             $customer->address       = $request->address;
             $customer->status        = $request->status;
-            $customer->user_code     = $user_code;
-            $customer->username       = rand();
-            $customer->current_pan_id = $paln->id;
-            $customer->current_pan_name = $paln->name;
-            $customer->current_pan_valid_date = $currentDate->format('Y-m-d');
+            // $customer->user_code     = $user_code;
+            // $customer->username       = rand();
+            // $customer->current_pan_id = $paln->id;
+            // $customer->current_pan_name = $paln->name;
+            // $customer->current_pan_valid_date = $currentDate->format('Y-m-d');
 
 
             if ($request->hasFile('image')) {
@@ -183,8 +187,11 @@ class CustomerController extends Controller
             ]);
 
             $customer->name          = $request->name;
+            $customer->last_name     = $request->last_name;
             $customer->email         = $request->email;
             $customer->phone         = $request->phone;
+            $customer->dial_code     = $request->country_code;
+            $customer->country_code  = $request->country_name;
             $customer->address       = $request->address;
             $customer->status        = $request->status;
 
@@ -211,6 +218,7 @@ class CustomerController extends Controller
             $customer->save();
 
         } catch (\Exception $e) {
+            dd($e);
             DB::rollback();
             Toastr::error(__('messages.toastr.update_error'), 'Error', ["positionClass" => "toast-top-center"]);
             return redirect()->route('admin.customer.index');

@@ -33,12 +33,12 @@
         <div class="row">
             <div class="col-6">
                 <div class="mt-2">
-                    <p class="above-title">Connect with your customerS, anytime, anywhere</p>
-                    <h2 class="heading-92">The Digital Business Card</h2>
-                    <p class="sub-heading">platform that helps you
+                    <p class="above-title text-start">Connect with your customerS, anytime, anywhere</p>
+                    <h2 class="heading-92 text-start">The Digital Business Card</h2>
+                    <p class="sub-heading text-start">platform that helps you
                         stand out. <br> look good.
                     </p>
-                    <p class="subheading---esig">Create, customize, and share digital business cards with HiHello, the
+                    <p class="subheading---esig text-start">Create, customize, and share digital business cards with HiHello, the
                         most trusted digital branding platform.</p>
                 </div>
                 <div class=" pb-3">

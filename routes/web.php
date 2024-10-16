@@ -17,6 +17,7 @@ use App\Http\Controllers\User\ContactController;
 use App\Http\Controllers\User\SupportController;
 use App\Http\Controllers\User\TransactionController;
 use App\Http\Controllers\User\UserDashboardController;
+use App\Models\HomeContent;
 use Illuminate\Support\Facades\Artisan;
 
 /*
@@ -47,6 +48,7 @@ Route::middleware('setLanguage')->group(function () {
     Route::get('about', [HomeController::class, 'about'])->name('frontend.about');
     Route::get('contact-sales', [HomeController::class, 'contactSales'])->name('frontend.contact-sales');
     Route::get('contact', [HomeController::class, 'contact'])->name('frontend.contact');
+    Route::post('contact-form-submit', [HomeController::class, 'contactFormSub'])->name('frontend.contact-form.submit');
     Route::post('contact-submit', [HomeController::class, 'contactSub'])->name('frontend.contact.submit');
     Route::get('pricing', [HomeController::class, 'pricing'])->name('frontend.pricing');
     Route::get('faq', [HomeController::class, 'faq'])->name('frontend.faq');
@@ -58,6 +60,7 @@ Route::middleware('setLanguage')->group(function () {
     Route::get('business-contact-manager', [HomeController::class, 'businessContactManager'])->name('frontend.business-contact-manager');
     Route::get('email-signature', [HomeController::class, 'emailsignature'])->name('frontend.email-signature');
     Route::get('nfc-business-cards', [HomeController::class, 'nfcbusinesscards'])->name('frontend.NFC-business-cards');
+    Route::post('sales-contactForm', [HomeController::class, 'salesContactSub'])->name('frontend.sales-contact');
     Route::get('sharing-business-card', [HomeController::class, 'sharingBusinessCard'])->name('frontend.sharing-business-card');
     Route::get('digital-business-cards', [HomeController::class, 'digitalBusinessCards'])->name('frontend.digital-business-cards');
 

@@ -4,7 +4,17 @@
 @section('title') {{ $data['title'] ?? '' }} @endsection
 
 @push('style')
-
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@24.5.0/build/css/intlTelInput.css">
+<style>
+    .iti.iti--allow-dropdown.iti--show-flags.iti--inline-dropdown {
+    width: 100%;
+}
+.iti__search-input {
+    padding: 5px;
+    outline: none;
+    box-shadow: none;
+}
+</style>
 @endpush
 @section('content')
 <div class="content-wrapper">
@@ -56,9 +66,16 @@
                                     </div>
                                     <div class="col-lg-4">
                                         <div class="form-group">
-                                            <label for="name" class="form-lable">{{__('main.user_name')}}<span class="text-danger">*</span></label>
+                                            <label for="name" class="form-lable">{{__('main.first_name')}}<span class="text-danger">*</span></label>
                                             <input type="text" name="name" id="name" placeholder="{{__('main.user_name')}}" class="form-control"
                                                 required value="{{ old('name') }}">
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4">
+                                        <div class="form-group">
+                                            <label for="last_name" class="form-lable">{{__('main.last_name')}}<span class="text-danger">*</span></label>
+                                            <input type="text" name="last_name" id="last_name" placeholder="{{__('main.last_name')}}" class="form-control"
+                                                required value="{{ old('last_name') }}">
                                         </div>
                                     </div>
 
@@ -90,6 +107,8 @@
                                             <input type="tel" name="phone" id="phone" value="{{ old('phone') }}" class="form-control" required
                                                 oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');"
                                                 placeholder="{{__('main.enter_phone_number')}}">
+                                                <input type="hidden" id="country_code" name="country_code">
+                                                <input type="hidden" id="country_name" name="country_name">
                                         </div>
                                     </div>
                                      <div class="col-lg-4">
@@ -125,6 +144,32 @@
 </div>
 @endsection
 @push('script')
+<script src="https://cdn.jsdelivr.net/npm/intl-tel-input@24.5.0/build/js/intlTelInput.min.js"></script>
+<script>
+    const input = document.querySelector("#phone");
+    const countryCodeInput = document.querySelector("#country_code");
+    const countryNameInput = document.querySelector("#country_name");
+
+    // Initialize intlTelInput
+    const iti = window.intlTelInput(input, {
+        initialCountry: "us", // Set your default country
+        separateDialCode: true,
+        autoPlaceholder: true,
+        utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@24.5.0/build/js/utils.js",
+    });
+
+    // Update hidden inputs on change
+    input.addEventListener("countrychange", function() {
+        const countryData = iti.getSelectedCountryData();
+        countryCodeInput.value = countryData.dialCode; // Country code
+        countryNameInput.value = countryData.iso2; // Country name
+    });
+
+    // Set initial values for hidden inputs
+    const initialCountryData = iti.getSelectedCountryData();
+    countryCodeInput.value = initialCountryData.dialCode;
+    countryNameInput.value = initialCountryData.iso2;
+</script>
     <script type="text/javascript">
         // password show hide
         $(".toggle-password").click(function() {

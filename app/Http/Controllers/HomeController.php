@@ -268,6 +268,63 @@ class HomeController extends Controller
         return view('frontend.nfcbusinesscards', $data);
     }
 
+    public function salesContactSub(Request $request)
+    {
+        $this->validate($request, [
+            'first_name'   => 'required|max:100|string',
+            'last_name'    => 'required|max:100|string',
+            'email'       => 'required|max:80|string',
+            'phone'=> 'required',
+            'jobtitle'    => 'required|max:512|string',
+            'employee_number' => 'required',
+        ]);
+
+        DB::beginTransaction();
+        try {
+            $contact = new Contact();
+            $contact->name         = $request->first_name.' '.$request->last_name;
+            $contact->email        = $request->email;
+            $contact->country_name = $request->country_name;
+            $contact->country_code = $request->country_code;
+            $contact->phone        = $request->phone;
+            $contact->jobtitle     = $request->jobtitle;
+            $contact->website_url  = $request->website_url;
+            $contact->employee_number  = $request->employee_number;
+            $contact->save();
+
+            // Send Contact Mail
+            // $data = [];
+            // $data = [
+            //     'greeting'    => 'Hello, Admin,',
+            //     'body'        => 'An user send a contact message to your system. Please review and respond to the users query as soon as possible.',
+            //     'name'        => 'User name- '.$request->first_name.' '.$request->last_name,
+            //     'email'       => 'User email- '.$request->email,
+            //     'link'        => route('admin.contact.index'),
+            //     'msg'         => 'Click here to navigate to the query',
+            //     'thanks'      => 'Thank you and stay with ' . ' ' . config('app.name'),
+            //     'site_url'    => route('home'),
+            //     'footer'      => '0',
+            //     'site_name'   => config('app.name'),
+            //     'copyright'   => ' © ' . ' ' . Carbon::now()->format('Y') . config('app.name') . ' ' . 'All rights reserved.',
+            // ];
+
+            // $setting =  Setting::first();
+            // //if mail exist
+            // $support_email = $setting->email ?? $setting->support_email;
+            // if ($support_email) {
+            //     Mail::to($support_email)->send(new SendContact($data));
+            // }
+        } catch (\Exception $e) {
+            dd($e);
+            DB::rollback();
+            Toastr::error(trans('An unexpected error occured while submit your query'), 'Error', ["positionClass" => "toast-top-right"]);
+            return redirect()->back();
+        }
+        DB::commit();
+        Toastr::success(trans('Your query is submitted'), 'Success', ["positionClass" => "toast-top-right"]);
+        return redirect()->back();
+    }
+
     public function emailsignature()
     {
         $setting = getSetting();
@@ -344,6 +401,55 @@ class HomeController extends Controller
         $data['setting']        = $setting;
         // $data['seo']            = Seo::where('page_slug', 'contact')->first();
         return view('frontend.contact', $data);
+    }
+    public function contactFormSub(Request $request)
+    {
+        $this->validate($request, [
+            'first_name'   => 'required|max:100|string',
+            'last_name'    => 'required|max:100|string',
+            'email'       => 'required|max:80|string',
+            'message'     => 'required',
+        ]);
+
+        DB::beginTransaction();
+        try {
+            $contact = new Contact();
+            $contact->name    = $request->first_name.' '.$request->last_name;
+            $contact->email   = $request->email;
+            $contact->message = $request->message;
+            $contact->save();
+
+            // Send Contact Mail
+            // $data = [];
+            // $data = [
+            //     'greeting'    => 'Hello, Admin,',
+            //     'body'        => 'An user send a contact message to your system. Please review and respond to the users query as soon as possible.',
+            //     'name'        => 'User name- '.$request->first_name.' '.$request->last_name,
+            //     'email'       => 'User email- '.$request->email,
+            //     'link'        => route('admin.contact.index'),
+            //     'msg'         => 'Click here to navigate to the query',
+            //     'thanks'      => 'Thank you and stay with ' . ' ' . config('app.name'),
+            //     'site_url'    => route('home'),
+            //     'footer'      => '0',
+            //     'site_name'   => config('app.name'),
+            //     'copyright'   => ' © ' . ' ' . Carbon::now()->format('Y') . config('app.name') . ' ' . 'All rights reserved.',
+            // ];
+
+            // $setting =  Setting::first();
+            // //if mail exist
+            // $support_email = $setting->email ?? $setting->support_email;
+            // if ($support_email) {
+            //     Mail::to($support_email)->send(new SendContact($data));
+            // }
+        } catch (\Exception $e) {
+            dd($e);
+            DB::rollback();
+            Toastr::error(trans('An unexpected error occured while submit your query'), 'Error', ["positionClass" => "toast-top-right"]);
+            return redirect()->back();
+        }
+        DB::commit();
+        Toastr::success(trans('Your query is submitted'), 'Success', ["positionClass" => "toast-top-right"]);
+        return redirect()->back();
     }
 
     public function contactSub(Request $request)

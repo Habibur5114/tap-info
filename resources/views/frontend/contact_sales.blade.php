@@ -38,18 +38,19 @@
                         <span>‍Contact support</span>
                     </div>
                     <div class="contact_form">
-                        <form action="#" method="post">
+                        <form action="{{route('frontend.sales-contact')}}" method="post">
+                            @csrf
                             <div class="row gx-xl-5">
                                 <div class="col-md-6">
                                     <div class="mb-3">
-                                        <label for="firstname" class="form-label">First name <span class="text-danger">*</span></label>
-                                        <input type="text" name="firstname" id="firstname" class="form-control" required>
+                                        <label for="first_name" class="form-label">First name <span class="text-danger">*</span></label>
+                                        <input type="text" name="first_name" id="first_name" class="form-control" required>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="mb-3">
-                                        <label for="lastname" class="form-label">Last name</label>
-                                        <input type="text" name="lastname" id="lastname" class="form-control" required>
+                                        <label for="last_name" class="form-label">Last name</label>
+                                        <input type="text" name="last_name" id="last_name" class="form-control" required>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
@@ -115,7 +116,7 @@
                                             <div class="col-8">
                                                 <div class="input-group">
                                                     <input id="country_code" name="country_code" class="form-control rounded-end-0 input-group-text text-start border-end-0" value="+880" readonly>
-                                                    <input type="text" name="phone_number" id="phone_number" class="form-control border-start-0 ps-1" required>
+                                                    <input type="text" name="phone" id="phone_number" class="form-control border-start-0 ps-1" required>
                                                 </div>
                                             </div>
                                         </div>
@@ -131,13 +132,13 @@
                                 </div>
                                 <div class="col-12">
                                     <div class="mb-3">
-                                        <label for="jobtitle" class="form-label">Website URL <span class="text-danger">*</span></label>
-                                        <input type="text" name="jobtitle" id="jobtitle" class="form-control" required>
+                                        <label for="website_url" class="form-label">Website URL <span class="text-danger">*</span></label>
+                                        <input type="text" name="website_url" id="website_url" class="form-control" required>
                                     </div>
                                 </div>
                                 <div class="col-md-12 mb-3">
-                                    <label for="panCard" class="form-label">Number of employees at company <span class="text-danger">*</span></label>
-                                    <select name="" id="" class="form-select form-control">
+                                    <label for="employee_number" class="form-label">Number of employees at company <span class="text-danger">*</span></label>
+                                    <select name="employee_number" id="" class="form-select form-control">
                                         <option disabled="" value="">What is the total number of employees at
                                             your company?</option>
                                         <option value="5-100">5-100</option>
