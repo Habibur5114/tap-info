@@ -1272,12 +1272,12 @@ h6 {
 
 /* login page */
 .login_form {
-    max-width: 28rem;
+    max-width: 26rem;
     margin: auto;
-    border-radius: 12px;
+    /* border-radius: 12px;
     padding: 29px;
     background: linear-gradient(#ffffff, #673ab71f), linear-gradient(to right, #ffffff, white);
-    border: 1px solid #eae6e6;
+    border: 1px solid #eae6e6; */
 }
 .login_page {
     background: #ffffff;
@@ -1317,7 +1317,7 @@ h6 {
 }
 
 .login_form .form-control {
-    border: 1px solid #EEE;
+    border: 1px solid #e2e8f0;
     border-radius: 7px !important;
     outline: 2px solid transparent;
     box-shadow: none !important;
@@ -1326,7 +1326,7 @@ h6 {
     -moz-transition: all 0.4s ease;
     -ms-transition: all 0.4s ease;
     -o-transition: all 0.4s ease;
-    padding: 12px 10px;
+    padding: 10px 10px;
 }
 
 .login_form .form-control:focus {
@@ -1334,15 +1334,16 @@ h6 {
 }
 
 .login_form .input-group .input-group-text {
-    right: 2px;
-    top: 10px;
-    font-size: 12px;
+    right: 8px;
+    top: 8px;
+    font-size: 16px;
     color: #444;
     z-index: 99;
-    width: 41px !important;
     display: inline-block;
-    height: 33px;
-    background: #fff !important;
+    width: 35px;
+    overflow: hidden;
+    clear: both;
+    background: #ffffff;
 }
 
 .login_form .btn-primary {
@@ -1372,12 +1373,13 @@ h6 {
     border-color: inherit;
     border-style: solid;
     width: 100%;
-    color: #c2c2c2;
+    color: #9f55d8;
 }
+
 .login_form .divider span {
     white-space: nowrap;
     font-size: 16px;
-    color: #000;
+    color: #9f55d8;
 }
 
 
@@ -1396,21 +1398,21 @@ h6 {
 }
 
 .social_provider {
-    border: 1px solid #E2E8F0;
+    border: 1px solid #f3f3f3;
     text-align: center;
-    padding: 0px 11px;
-    border-radius: 8px;
+    padding: 10px 10px;
     white-space: nowrap;
-    background-color: #fff;
+    background-color: #ffffff;
     transition: all 0.3s ease;
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 70px;
-    margin: auto;
+    border-radius: 6px;
+    font-weight: 600;
 }
-.social_provider:hover {
-    background: rgb(243, 248, 251);
+
+.social_provider a {
+    color: #222;
 }
 
 .social_provider .social_name {
@@ -1440,7 +1442,7 @@ h6 {
 }
 
 .login_page .form-check .form-check-input {
-    margin-top: 14px;
+    margin-top: 5px;
 }
 
 @media screen and (max-width:575px) {

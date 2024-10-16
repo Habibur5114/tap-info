@@ -16,7 +16,7 @@
         <div class="login_form">
             <div class="header text-center mb-4">
                 <div class="logo mb-4">
-                    <img src="{{ asset($setting->site_logo) }}" alt="Hi Hello">
+                    <img src="{{ asset($setting->site_logo) }}" class="img-fluid" alt="Hi Hello">
                 </div>
                 <div class="mb-2 title">{{ __('main.Create an account to get started!') }}</div>
                 <div class="account">{{ __('main.Already have an account?') }}<a href="{{ route('login') }}" class="text-primary"> {{ __('main.Log in') }}</a>
@@ -77,12 +77,13 @@
                 <hr aria-orientation="horizontal" class="chakra-divider">
             </div>
             <div class="social_login mb-4">
-                <div class="row g-2">
-                    <div class="col-3">
+                <div class="row g-2 d-flex justify-content-center">
+                    <div class="col-12">
                         <div class="social_provider position-relative overflow-hidden">
                             <div class="icon">
                                 <a href="{{ route('provider.login', 'google') }}" class="stretched-link">
-                                    <img src="{{ asset('assets/front/images/icons/google.svg') }}" width="22" alt="Google">
+                                    <img src="{{ asset('assets/front/images/icons/google.svg') }}" class="me-2" width="30" alt="Google">
+                                    <span>{{__('main.login_with_google')}}</span>
                                 </a>
                             </div>
                         </div>
