@@ -11,7 +11,7 @@
 @endpush
 
 @section('content')
-<div class="login_page">
+<div class="login_page my-5">
     <div class="container">
         <div class="login_form">
             <div class="header text-center mb-4">
@@ -24,7 +24,7 @@
             <div class="mb-4">
                 <form action="{{ route('login') }}" method="post">
                     @csrf
-                    <div class="form-group mb-3">
+                    <div class="form-group mb-2">
                         <label for="email" class="form-label">{{ __('main.Enter_your_email') }}</label>
                         <input type="email" name="email" id="email" class="form-control" required>
                     </div>
@@ -33,6 +33,19 @@
                         <div class="input-group position-relative">
                             <input type="password" name="password" id="password-field" class="form-control" required>
                             <button type="button" class="bg-white border-0 position-absolute input-group-text fa fa-fw fa-eye toggle-password" toggle="#password-field"></button>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <div class="">
+                            <div class="form-check">
+                                <input class="form-check-input shadow-none" type="checkbox" value="" id="remember">
+                                <label class="form-check-label" for="remember">
+                                   Remember Me
+                                </label>
+                            </div>
+                        </div>
+                        <div class="">
+                            <a href="#" class="text-primary forget_pass">Forgot password?</a>
                         </div>
                     </div>
                     <div class="">
@@ -51,7 +64,7 @@
                         <div class="social_provider position-relative overflow-hidden">
                             <div class="icon">
                                 <a href="{{ route('provider.login', 'google') }}" class="stretched-link">
-                                    <img src="{{ asset('assets/front/images/icons/google.svg') }}" class="me-2" width="30" alt="Google">
+                                    <img src="{{ asset('assets/front/images/icons/google.svg') }}" class="me-2" width="22" alt="Google">
                                     <span>{{__('main.login_with_google')}}</span>
                                 </a>
                             </div>

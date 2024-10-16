@@ -1272,14 +1272,20 @@ h6 {
 
 /* login page */
 .login_form {
-    max-width: 26rem;
+    max-width: 28rem;
     margin: auto;
-    /* border-radius: 12px;
-    padding: 29px;
-    background: linear-gradient(#ffffff, #673ab71f), linear-gradient(to right, #ffffff, white);
-    border: 1px solid #eae6e6; */
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
 }
-.login_page {
+.forget_pass {
+    color: #212121 !important;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* .login_page {
     background: #ffffff;
     min-height: 100vh;
     place-content: center;
@@ -1290,7 +1296,7 @@ h6 {
     -webkit-flex-direction: column;
     -ms-flex-direction: column;
     flex-direction: column;
-}
+} */
 
 .login_form .header .title {
     color: #171923;
@@ -1347,15 +1353,15 @@ h6 {
 }
 
 .login_form .btn-primary {
-    background: #8F60DE;
-    border-color: #8F60DE;
+    background: var(--bg-primary);
+    border-color: var(--bg-primary);
     font-size: 16px;
     padding: 12px 0px;
 }
 
 .login_form .btn-primary:hover {
-    background: var(--bg-primary) !important;
-    border-color: var(--bg-primary) !important;
+    background: #8F60DE !important;
+    border-color: #8F60DE !important;
 }
 
 .login_form .divider {
@@ -1400,7 +1406,7 @@ h6 {
 .social_provider {
     border: 1px solid #f3f3f3;
     text-align: center;
-    padding: 10px 10px;
+    padding: 12px 10px;
     white-space: nowrap;
     background-color: #ffffff;
     transition: all 0.3s ease;
@@ -1442,7 +1448,7 @@ h6 {
 }
 
 .login_page .form-check .form-check-input {
-    margin-top: 5px;
+    margin-top: 4px;
 }
 
 @media screen and (max-width:575px) {
@@ -1456,10 +1462,12 @@ h6 {
 
 
 }
+
 /* phone dial code  */
 .iti.iti--allow-dropdown.iti--show-flags.iti--inline-dropdown {
     width: 100%;
 }
+
 .iti__search-input {
     padding: 5px;
     outline: none;
@@ -1569,6 +1577,7 @@ button.accordion-button.collapsed {
     line-height: 32px;
     border: none;
 }
+
 .faq_section .accordion-item button:not(.collapsed) {
     font-weight: 800;
 }
@@ -1591,6 +1600,7 @@ button.accordion-button.collapsed {
     font-weight: 700;
     line-height: 44px
 }
+
 .heading-92 {
     color: #191847;
     margin-top: 0;
@@ -1599,10 +1609,12 @@ button.accordion-button.collapsed {
     line-height: 1em;
     text-align: center;
 }
+
 .sub-heading {
     font-size: 25px;
     text-align: center;
 }
+
 .subheading---esig {
     color: #5b5858;
     text-align: center;
@@ -1610,12 +1622,14 @@ button.accordion-button.collapsed {
     font-weight: 400;
     line-height: 30px
 }
+
 .vbg_body-text {
     color: #333;
     font-size: 17px;
     font-weight: 400;
     line-height: 30px
 }
+
 /* sharing page */
 .heading-5-0 {
     color: #333;
@@ -1678,6 +1692,7 @@ button.accordion-button.collapsed {
 .about-content {
     font-size: 17px;
 }
+
 /* back button */
 .back-btn {
     display: inline-flex;
@@ -1703,6 +1718,7 @@ button.accordion-button.collapsed {
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
     text-decoration: none;
 }
+
 .continue-btn {
     background: linear-gradient(90deg, #007bff, #0056b3);
     color: white;
