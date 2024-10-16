@@ -65,7 +65,7 @@
                                     </tr>
                                     <tr>
                                         <td>{{__('messages.common.name')}} : </td>
-                                        <td>{{ $user->name }}</td>
+                                        <td>{{ $user->name }} {{$user->last_name}}</td>
                                     </tr>
                                     {{-- <tr>
                                     <td>Customer Role :</td>
@@ -78,7 +78,7 @@
                                     @if ($user->phone)
                                         <tr>
                                             <td>{{__('messages.common.phone')}} : </td>
-                                            <td> <a href="tel:{{ $user->phone }}">+49{{ $user->phone }}</a></td>
+                                            <td> <a href="tel:{{ $user->phone }}">+{{$user->dial_code}}{{ $user->phone }}</a></td>
                                         </tr>
                                     @endif
                                     <tr>

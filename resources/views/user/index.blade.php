@@ -61,7 +61,7 @@
                             </span>
                             <div class="info-box-content">
                                 <span class="info-box-text">{{__('messages.user_dashboard.new_contacts')}}</span>
-                                <span class="info-box-number">02</span>
+                                <span class="info-box-number">{{$totalContact}}</span>
                             </div>
                         </div>
                     </div>

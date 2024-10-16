@@ -111,7 +111,7 @@
                                 </ul>
                             </div>
                             <li class="nav-item">
-                                <a class="nav-link" href="#">Pricing</a>
+                                <a class="nav-link" href="{{route('frontend.pricing')}}">Pricing</a>
                             </li>
                         @endif
                     </ul>

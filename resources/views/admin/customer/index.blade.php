@@ -80,9 +80,9 @@
                                                     <td>
                                                         <img src="{{getProfile($row->image)}}" alt="" height="40" >
                                                     </td>
-                                                    <td>{{ $row->name }}</td>
+                                                    <td>{{ $row->name }} {{$row->last_name}}</td>
                                                     <td> <a href="mailto:{{$row->email}}">{{ $row->email }}</a></td>
-                                                    <td> <a href="tel:{{$row->phone}}">{{ $row->phone ? '+49' .$row->phone : ''}}</a></td>
+                                                    <td> <a href="tel:{{$row->phone}}">{{ $row->phone ? '+'.$row->dial_code.$row->phone : ''}}</a></td>
                                                     <td><strong>TEST</strong>
                                                         ( {{$day}} {{ __('Days Left') }})</td>
                                                     <td>{{count($row->card)}}</td>

@@ -39,6 +39,7 @@ return [
     'custom_page' => 'Custom page',
     'admin_role' => 'Admin role',
     'manage' => 'Manage',
+    'update_user' => 'Update user',
     'name' => 'Name',
     'email' => 'Email',
     'phone' => 'Phone',

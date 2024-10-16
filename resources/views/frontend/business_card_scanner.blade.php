@@ -132,7 +132,8 @@
     </div>
     <div class="row d-flex justify-content-center">
         <div class="col-xl-6">
-            <form action="#" method="post">
+            <form action="{{route('frontend.sales-contact')}}" method="post">
+                @csrf
                 <div class="row">
                     <div class="col-md-6 mb-3">
                         <label for="firstName" class="form-label">First Name <span class="text-danger">*</span></label>
@@ -150,21 +151,23 @@
                     <div class="col-md-6 mb-3">
                         <label for="phone" class="form-label">Phone number <span class="text-danger">*</span></label>
                         <div class="input-group">
-                            <input type="text" class="form-control bg-transparent" id="phone"
+                            <input type="tel" class="form-control bg-transparent" id="phone"
                                 name="phone" required>
+                            <input type="hidden" id="country_code" name="country_code">
+                            <input type="hidden" id="country_name" name="country_name">
                         </div>
                     </div>
                     <div class="col-md-12 mb-3">
-                        <label for="address" class="form-label">Job title <span class="text-danger">*</span></label>
-                        <input type="text" class="form-control" id="address" name="address" required>
+                        <label for="jobtitle" class="form-label">Job title <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="jobtitle" name="jobtitle" required>
                     </div>
                     <div class="col-md-12 mb-3">
-                        <label for="panCard" class="form-label">Website URL</label>
-                        <input type="text" class="form-control" id="panCard" name="pan_card">
+                        <label for="website_url" class="form-label">Website URL</label>
+                        <input type="text" class="form-control" id="website_url" name="website_url">
                     </div>
                     <div class="col-md-12 mb-3">
-                        <label for="panCard" class="form-label">Number of employees at company <span class="text-danger">*</span></label>
-                        <select name="" id="" class="form-select form-control">
+                        <label for="employee_number" class="form-label">Number of employees at company <span class="text-danger">*</span></label>
+                        <select name="employee_number" id="employee_number" class="form-select form-control">
                             <option disabled="" value="">What is the total number of employees at
                                 your company?</option>
                             <option value="5-100">5-100</option>
@@ -187,5 +190,35 @@
 @endsection
 
 @push('script')
-<script></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+    const input = document.querySelector("#phone");
+    const countryCodeInput = document.querySelector("#country_code");
+    const countryNameInput = document.querySelector("#country_name");
+
+    // Initialize intl-tel-input
+    const iti = window.intlTelInput(input, {
+        initialCountry: "us",
+        separateDialCode: true,
+        autoPlaceholder: false,
+        utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@24.5.0/build/js/utils.js",
+    });
+
+    // Populate hidden inputs on load if a country is selected
+    if (iti.getSelectedCountryData()) {
+        const selectedCountryData = iti.getSelectedCountryData();
+        console.log(selectedCountryData);
+
+        countryCodeInput.value = selectedCountryData.dialCode;
+        countryNameInput.value = selectedCountryData.iso2;
+    }
+
+    // Update hidden inputs whenever the country changes
+    input.addEventListener("countrychange", function () {
+        const selectedCountryData = iti.getSelectedCountryData();
+        countryCodeInput.value = selectedCountryData.dialCode;
+        countryNameInput.value = selectedCountryData.iso2;
+    });
+});
+</script>
 @endpush

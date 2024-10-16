@@ -186,13 +186,13 @@ Route::middleware('setLanguage')->group(function () {
         // Route::delete('roles/{id}/destroy', [RolesController::class, 'destroy'])->name('roles.destroy');
 
 
-        // Route::get('permissions', [PermissionsController::class, 'index'])->name('permissions.index');
-        // Route::get('permissions/create', [PermissionsController::class, 'create'])->name('permissions.create');
-        // Route::post('permissions/store', [PermissionsController::class, 'store'])->name('permissions.store');
-        // Route::get('permissions/{id}/show', [PermissionsController::class, 'show'])->name('permissions.show');
-        // Route::get('permissions/{id}/edit', [PermissionsController::class, 'edit'])->name('permissions.edit');
-        // Route::post('permissions/{id}/update', [PermissionsController::class, 'update'])->name('permissions.update');
-        // Route::post('permissions/{id}/destroy', [PermissionsController::class, 'destroy'])->name('permissions.destroy');
+        Route::get('permissions', [PermissionsController::class, 'index'])->name('permissions.index');
+        Route::get('permissions/create', [PermissionsController::class, 'create'])->name('permissions.create');
+        Route::post('permissions/store', [PermissionsController::class, 'store'])->name('permissions.store');
+        Route::get('permissions/{id}/show', [PermissionsController::class, 'show'])->name('permissions.show');
+        Route::get('permissions/{id}/edit', [PermissionsController::class, 'edit'])->name('permissions.edit');
+        Route::post('permissions/{id}/update', [PermissionsController::class, 'update'])->name('permissions.update');
+        Route::post('permissions/{id}/destroy', [PermissionsController::class, 'destroy'])->name('permissions.destroy');
 
         Route::get('admins', [UserController::class, 'index'])->name('user.index');
         Route::get('/create', [UserController::class, 'create'])->name('user.create');

@@ -78,7 +78,7 @@
                             <h1>{{ __('messages.contact.leave_message') }}</h1>
                             <h5>{{ __('messages.contact.reach_out_us') }}</h5>
                         </div>
-                        <form action="{{route('frontend.contact.submit')}}" method="post">
+                        <form action="{{route('frontend.contact-form.submit')}}" method="post">
                             @csrf
                             <div class="row">
                                 <div class="col-md-6">
