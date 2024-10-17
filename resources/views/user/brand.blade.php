@@ -145,9 +145,28 @@
                                     </div>
                                     <hr>
                                 </div>
+                                <div>
+                                    <div class="pt-5">
+                                        <img src="{{ asset('assets/images/subscription.png') }}" class="w-100" alt="">
+                                    </div>
+                                    <div class="mt-4">
+                                        <h3 class="card_integration">{{ __('messages.common.unlock_your_personal_branding') }}</h3>
+                                        <p class="sub_title">With Taponlink Professional, you can personalize your experience and
+                                            strengthen your
+                                            branding with web app customization, custom QR Code logos, and much more!</p>
+                                        <button class="btn btn-outline-light border-1 text-dark">
+                                            {{ __('messages.common.learn_more') }} <i class="fa-solid fa-chevron-right"></i>
+                                        </button>
+                                    </div>
+                                    <div class="pt-4">
+                                        <button class="btn btn-primary">
+                                            {{ __('messages.common.upgrade_to_professional') }}
+                                        </button>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                        <div class="col-lg-5">
+                        {{-- <div class="col-lg-5">
                             <div class="pt-5">
                                 <img src="{{ asset('assets/images/subscription.png') }}" class="w-100" alt="">
                             </div>
@@ -165,7 +184,7 @@
                                     {{ __('messages.common.upgrade_to_professional') }}
                                 </button>
                             </div>
-                        </div>
+                        </div> --}}
                     </div>
 
                 </div>

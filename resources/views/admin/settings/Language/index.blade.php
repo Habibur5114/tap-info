@@ -12,7 +12,7 @@
                     </div>
                     <div class="col-sm-6">
                         <ol class="breadcrumb float-sm-right">
-                            <li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">Dashboard</a></li>
+                            <li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">{{__('main.dashboard')}}</a></li>
                             <li class="breadcrumb-item active">{{ $data['title'] ?? '' }}</li>
                         </ol>
                     </div>
@@ -28,13 +28,13 @@
                             <div class="card-header">
                                 <div class="row align-items-center">
                                     <div class="col-6">
-                                        <h3 class="card-title">Manage {{ $data['title'] ?? '' }} </h3>
+                                        <h3 class="card-title">{{__('main.manage')}} {{ $data['title'] ?? '' }} </h3>
                                     </div>
                                     <div class="col-6">
                                         <div class="float-right">
                                             @if (Auth::user()->can('admin.blog-category.index'))
                                                 <a href="javascript:void(0)" data-toggle="modal"
-                                                    data-target="#addLanguageModal" class="btn btn-primary btn-sm">Add New</a>
+                                                    data-target="#addLanguageModal" class="btn btn-primary btn-sm">{{__('main.add_new')}}</a>
                                             @endif
 
                                         </div>
@@ -47,11 +47,11 @@
                                     <thead>
                                         <tr>
                                             <th>SL</th>
-                                            <th>Name</th>
-                                            <th>Code</th>
-                                            <th>Flag</th>
-                                            <th>Direction</th>
-                                            <th>Action</th>
+                                            <th>{{__('main.name')}}</th>
+                                            <th>{{__('main.code')}}</th>
+                                            <th>{{__('main.flag')}}</th>
+                                            <th>{{__('main.direction')}}</th>
+                                            <th>{{__('main.action')}}</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -72,12 +72,12 @@
                                                         @if (Auth::user()->can('admin.settings.language.edit'))
                                                             <a href="javascript:void(0)"
                                                                 class="btn btn-secondary edit btn-xs"
-                                                                data-id="{{ $row->id }}">Edit</a>
+                                                                data-id="{{ $row->id }}">{{__('main.edit')}}</a>
                                                         @endif
 
                                                         @if (Auth::user()->can('admin.settings.language.delete'))
                                                             <a href="{{ route('admin.settings.language.delete', $row->id) }}"
-                                                                id="deleteData" class="btn btn-danger btn-xs">Delete</a>
+                                                                id="deleteData" class="btn btn-danger btn-xs">{{__('main.delete')}}</a>
                                                         @endif
                                                     </td>
                                                 </tr>
@@ -99,7 +99,7 @@
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="addLanguageModalLabel">Add Language</h5>
+                    <h5 class="modal-title" id="addLanguageModalLabel">{{__('main.add_language')}}</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
@@ -108,26 +108,31 @@
                     <form action="{{ route('admin.settings.language.store') }}" method="post">
                         @csrf
                         <div class="form-group">
-                            <label for="name" class="form-label">Language Name</label>
+                            <label for="name" class="form-label">{{__('main.language_name')}}</label>
                             <input type="text" name="name" id="name" value="{{ old('name') }}" class="form-control"
-                                placeholder="Language name" required>
+                                placeholder="{{__('main.language_name')}}" required>
                         </div>
                         <div class="form-group">
-                            <label for="code" class="form-label">Language Code</label>
+                            <label for="code" class="form-label">{{__('main.language_code')}}</label>
                             <input type="text" name="code" id="code" value="{{ old('code') }}" class="form-control"
-                                placeholder="Language Code" required>
+                                placeholder="{{__('main.language_code')}}" required>
                         </div>
                         <div class="form-group">
-                            <label for="direction" class="form-label">Direction</label>
+                            <label for="direction" class="form-label">{{__('main.direction')}}</label>
                             <select name="direction" id="direction" class="form-control">
                                 <option value="" class="d-none">--Select Direction--</option>
                                 <option value="ltr">ltr</option>
                                 <option value="rtl">rtl</option>
                             </select>
                         </div>
+                        <div class="form-group">
+                            <label for="icon" class="form-label">{{__('main.flag')}}</label>
+                            <input type="file" name="icon" id="icon" value="{{ old('icon') }}" class="form-control"
+                                placeholder="{{__('main.flag')}}" required>
+                        </div>
                         <div class="form-group float-right">
-                            <button type="button" class="btn btn-danger" data-dismiss="modal">Cancel</button>
-                            <button type="submit" class="btn btn-success">Add</button>
+                            <button type="button" class="btn btn-danger" data-dismiss="modal">{{__('main.cancel')}}</button>
+                            <button type="submit" class="btn btn-success">{{__('main.add_language')}}</button>
                         </div>
                     </form>
                 </div>

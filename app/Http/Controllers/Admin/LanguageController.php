@@ -83,7 +83,7 @@ class LanguageController extends Controller
 
     public function update(Request $request, $id)
     {
-        if (is_null($this->user) || !$this->user->can('admin.settings.language.update')) {
+        if (is_null($this->user) || !$this->user->can('admin.settings.language.edit')) {
             abort(403, 'Sorry !! You are Unauthorized.');
         }
 

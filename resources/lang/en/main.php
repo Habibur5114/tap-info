@@ -165,5 +165,13 @@ return [
     'login_with_google' => 'Login with Google',
     'create_card' => 'Create Card',
     'company' => 'Company',
-    'location' => 'Location'
+    'location' => 'Location',
+    'address' => 'Address',
+    'code' => 'Code',
+    'flag' => 'Flag',
+    'direction' => 'Direction',
+    'add_language' => 'Add Language',
+    'language_name' => 'Language Name',
+    'language_code' => 'Language Code',
+    'direction' => 'Direction',
 ];

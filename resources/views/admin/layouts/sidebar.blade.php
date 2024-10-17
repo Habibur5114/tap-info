@@ -376,12 +376,12 @@
                                     </a>
                                 </li>
                             @endif
-                            {{-- <li class="nav-item">
-                            <a href="{{ route('admin.settings.language') }}" class="nav-link @yield('language')">
-                                <i class="fas fa-globe nav-icon"></i>
-                                <p>Language</p>
-                            </a>
-                        </li> --}}
+                            <li class="nav-item">
+                                <a href="{{ route('admin.settings.language') }}" class="nav-link @yield('language')">
+                                    <i class="fa-solid fa-globe"></i>
+                                    <p>Language</p>
+                                </a>
+                            </li>
                             @if (Auth::user()->can('admin.settings.Smtp.mail'))
                                 <li class="nav-item">
                                     <a href="{{ route('admin.settings.Smtp.mail') }}"

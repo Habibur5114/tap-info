@@ -79,8 +79,26 @@
                                     </div>
                                 </div>
                             </div>
+                            <div>
+                                <div class="pt-5">
+                                    <img src="{{ asset('assets/images/subscription.png') }}" class="w-100" alt="">
+                                </div>
+                                <div class="mt-4">
+                                    <h3 class="card_integration">{{ __('main.unlock_your_personal_branding') }}</h3>
+                                    <p class="sub_title">With HiHello Professional, you can personalize your experience and strengthen your
+                                        branding with web app customization, custom QR Code logos, and much more!</p>
+                                    <button class="btn btn-outline-light border-1 text-dark">
+                                        {{__('main.learn_more')}} <i class="fa-solid fa-chevron-right"></i>
+                                    </button>
+                                </div>
+                                <div class="pt-4">
+                                    <button class="btn btn-primary">
+                                        {{__('main.upgrade_to_professional')}}
+                                    </button>
+                                </div>
+                            </div>
                         </div>
-                        <div class="col-lg-5">
+                        {{-- <div class="col-lg-5">
                             <div class="pt-5">
                                 <img src="{{ asset('assets/images/subscription.png') }}" class="w-100" alt="">
                             </div>
@@ -97,7 +115,7 @@
                                     {{__('main.upgrade_to_professional')}}
                                 </button>
                             </div>
-                        </div>
+                        </div> --}}
                     </div>
 
                 </div>

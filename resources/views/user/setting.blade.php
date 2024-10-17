@@ -109,7 +109,7 @@
                                         @csrf
                                         <div class="mb-3">
                                             <input type="file" class="dropify" name="image"
-                                                data-default-file="{{ getProfile($user->image) }}" class="" />
+                                                data-default-file="{{ getProfile($user->image) }}"  accept="image/*"/>
                                         </div>
                                         <div class="row">
                                             <div class="col-6">
@@ -149,7 +149,7 @@
                                                 value="">
                                         </div>
 
-                                        <div class="form-group">
+                                        {{-- <div class="form-group">
                                             <label for="" class="form-label">{{ __('main.language') }} <span
                                                     class="text-danger">*</span></label>
                                             <select class="custom-select">
@@ -173,9 +173,9 @@
                                                 <option value="th">Thai</option>
                                                 <option value="vi">Vietnamese</option>
                                             </select>
-                                        </div>
+                                        </div> --}}
                                         <div class="form-group">
-                                            <label for="" class="form-label">{{ __('main.user_address') }} <span
+                                            <label for="" class="form-label">{{ __('main.address') }} <span
                                                     class="text-danger">*</span></label>
                                             <textarea name="address" class="form-control" required>{{ $user->address ?? old('address') }}</textarea>
                                         </div>
@@ -336,8 +336,6 @@
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="col-lg-4">
                             <div class="card border border-danger">
                                 <div class="card-body">
                                     <h5 class="delete_title">
@@ -356,6 +354,25 @@
                                 </div>
                             </div>
                         </div>
+                        {{-- <div class="col-lg-4">
+                            <div class="card border border-danger">
+                                <div class="card-body">
+                                    <h5 class="delete_title">
+                                        {{ __('main.delete_account') }}
+                                    </h5>
+                                    <p class="delete_note text-muted">
+                                        {{ __('main.delete_note') }}
+                                    </p>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="text-right">
+                                        <button class="btn btn-danger delete_btn">
+                                            {{ __('main.delete') }}
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div> --}}
                     </div>
                 </div>
             </div>
