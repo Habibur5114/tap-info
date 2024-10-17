@@ -40,7 +40,7 @@
         </div>
 
         <div class="text-center pt-3">
-            <img src="{{asset('assets/images/digital_business_cards_hero.webp')}}" alt="">
+            <img src="{{asset('assets/images/digital_business_cards_hero.webp')}}" class="img-fluid" alt="">
         </div>
         <div class="text-center pb-3">
             <button class="btn btn-lg btn-primary px-5">

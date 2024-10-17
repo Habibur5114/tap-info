@@ -35,7 +35,7 @@
         <div class="row d-flex justify-content-center">
             <div class="col-xl-8">
                 <div class="row">
-                    <div class="col-8 p-3">
+                    <div class="col-md-8 p-3">
                         <div class="mt-2">
                             <p class="above-title text-start">NOT YOUR AVERAGE ADDRESS BOOK</p>
                             <h2 class="heading-92 text-start">Business Contact Manager</h2>
@@ -48,9 +48,9 @@
                             </button>
                         </div>
                     </div>
-                    <div class="col-4">
-                        <div class="text-start">
-                            <img src="{{ asset('assets/front/images/sharing-banner.png') }}" alt=""
+                    <div class="col-md-4">
+                        <div class="text-center text-md-start">
+                            <img src="{{ asset('assets/front/images/sharing-banner.png') }}" class="img-fluid" alt=""
                                 width="300">
                         </div>
                     </div>
@@ -118,12 +118,12 @@
         <div class="row d-flex justify-content-center">
             <div class="col-xl-8">
                 <div class="row">
-                    <div class="col-6 text-center">
+                    <div class="col-md-6 text-center">
                         <h2 class="fw-bold">
                             Track and nurture your professional relationships with a smart address book
                         </h2>
                     </div>
-                    <div class="col-6 text-start">
+                    <div class="col-md-6 text-center text-md-start">
                         <p class="fs-6">
                             HiHello’s smart address book is your free professional customer relationship management
                             tool. Effortlessly manage business contacts with custom organization tools, seamless contact
@@ -154,7 +154,7 @@
                     </div>
                     <div class="col-12 text-center">
                         <img src="{{ asset('assets/front/images/sharing_work_card_iphone-p-500.webp') }}" alt=""
-                            width="300">
+                           class="img-fluid" width="300">
                     </div>
                 </div>
             </div>
@@ -167,12 +167,12 @@
         <div class="row d-flex justify-content-center">
             <div class="col-xl-8">
                 <div class="row">
-                    <div class="col-6 text-center">
+                    <div class="col-md-6 text-center">
                         <h2 class="fw-bold">
                             Contact management software for teams
                         </h2>
                     </div>
-                    <div class="col-6 text-start">
+                    <div class="col-md-6 text-center text-md-start">
                         <p class="fs-6">
                             Capture the most important data for your company—leads. Turn each interaction into a
                             powerful lead-generation opportunity that integrates directly with your CRM. From Salesforce

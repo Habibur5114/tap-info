@@ -227,6 +227,10 @@
         width: 300px;
         height: auto;
     }
+    .heading-92{
+        font-size: 2.5rem;
+    }
+
 }
 
 
@@ -307,6 +311,12 @@
     .our_partner .heading h3{
         font-size: 20px;
         line-height: 32px;
+    }
+    .above-title{
+        font-size: 16px;
+    }
+    .heading-92{
+        font-size: 2rem;
     }
 
 

@@ -33,7 +33,7 @@
         <div class="row d-flex justify-content-center">
             <div class="col-xl-8">
                 <div class="row">
-                    <div class="col-8 p-3">
+                    <div class="col-md-8 p-3">
                         <div class="mt-2">
                             <p class="above-title text-start">NEVER MISS AN OPPORTUNITY</p>
                             <h2 class="heading-92 text-start">Business Card Scanner</h2>
@@ -46,9 +46,9 @@
                             </button>
                         </div>
                     </div>
-                    <div class="col-4">
-                        <div class="text-start">
-                            <img src="{{ asset('assets/front/images/card_scanner_banner.png') }}" alt=""
+                    <div class="col-md-4">
+                        <div class="text-center text-lg-start">
+                            <img src="{{ asset('assets/front/images/card_scanner_banner.png') }}" class="img-fluid" alt=""
                                 width="400">
                         </div>
                     </div>
@@ -63,10 +63,10 @@
         <div class="row justify-content-center">
             <div class="col-xl-8">
                 <div class="row d-flex align-items-center">
-                    <div class="col-7">
-                        <img src="{{ asset('assets/front/images/website1.webp') }}" alt="" width="300">
+                    <div class="col-md-7">
+                        <img src="{{ asset('assets/front/images/website1.webp') }}" class="img-fluid" alt="" width="300">
                     </div>
-                    <div class="col-5 text-start">
+                    <div class="col-md-5 text-center text-md-start">
                         <h1>Capture leads in seconds</h1>
                         <p class="heading-5-0">
                             You can text or email your digital business card from within the HiHello app. Either enter
@@ -85,7 +85,7 @@
         <div class="row justify-content-center">
             <div class="col-xl-8">
                 <div class="row d-flex align-items-center">
-                    <div class="col-5">
+                    <div class="col-md-5">
                         <h1>Powered by AI, verified by humans</h1>
                         <p class="heading-5-0">
                             Built on multiple AI models, HiHello’s business card scanner captures information in
@@ -94,8 +94,8 @@
                             error when it comes to your contacts.
                         </p>
                     </div>
-                    <div class="col-7 text-center">
-                        <img src="{{ asset('assets/front/images/website2.webp') }}" alt="" width="400">
+                    <div class="col-md-7 text-center">
+                        <img src="{{ asset('assets/front/images/website2.webp') }}" class="img-fluid" alt="" width="400">
                     </div>
                 </div>
             </div>
@@ -107,10 +107,10 @@
         <div class="row justify-content-center">
             <div class="col-xl-8">
                 <div class="row d-flex align-items-center">
-                    <div class="col-7">
+                    <div class="col-md-7 text-center text-md-start">
                         <img src="{{ asset('assets/front/images/website3.webp') }}" alt="" width="300">
                     </div>
-                    <div class="col-5 text-start">
+                    <div class="col-md-5 text-start">
                         <h1>Powered by AI, verified by humans</h1>
                         <p class="heading-5-0">
                             Built on multiple AI models, HiHello’s business card scanner captures information in

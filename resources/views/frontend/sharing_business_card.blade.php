@@ -31,7 +31,7 @@
 <div class="sharing-card-content pt-5">
     <div class="container">
         <div class="row">
-            <div class="col-6">
+            <div class="col-md-6">
                 <div class="mt-2">
                     <p class="above-title text-start">Connect with your customerS, anytime, anywhere</p>
                     <h2 class="heading-92 text-start">The Digital Business Card</h2>
@@ -47,9 +47,9 @@
                     </button>
                 </div>
             </div>
-            <div class="col-6">
+            <div class="col-md-6">
                 <div class="text-center">
-                    <img src="{{ asset('assets/front/images/sharing-banner.png') }}" alt="" width="300">
+                    <img src="{{ asset('assets/front/images/sharing-banner.png') }}" class="img-fluid" alt="" width="300">
                 </div>
             </div>
         </div>
@@ -58,10 +58,10 @@
 <div class="our_partner pt-5 pb-8 bg-white">
     <div class="container">
         <div class="row align-items-center">
-            <div class="col-7 text-center">
-                <img src="{{ asset('assets/front/images/share-sec1.jpg') }}" alt="">
+            <div class="col-md-7 text-center">
+                <img src="{{ asset('assets/front/images/share-sec1.jpg') }}" class="img-fluid" alt="">
             </div>
-            <div class="col-5 text-start">
+            <div class="col-md-5 text-start">
                 <h1>Share your card with anyone.</h1>
                 <p class="heading-5-0">
                     You can share your digital business card with anyone, even if they don’t have the app. We’ll even
@@ -79,7 +79,7 @@
 <div class="pt-5 pb-8 mt-5">
     <div class="container">
         <div class="row align-items-center">
-            <div class="col-5 text-start">
+            <div class="col-md-5 text-start">
                 <h1>Share your card with anyone.</h1>
                 <p class="heading-5-0">
                     Easily share your digital business card with anyone with your unique HiHello QR code. You can even
@@ -87,9 +87,9 @@
                     digital business card.
                 </p>
             </div>
-            <div class="col-7 text-center">
+            <div class="col-md-7 text-center">
                 <img src="{{ asset('assets/front/images/sharing-Digital-Business-Card_QR-Code-p-500.webp') }}"
-                    alt="">
+                    alt="" class="img-fluid">
             </div>
         </div>
     </div>
@@ -98,11 +98,11 @@
 <div class="our_partner pt-5 pb-8 mt-5">
     <div class="container">
         <div class="row align-items-center">
-            <div class="col-7 text-center">
+            <div class="col-md-7 text-center">
                 <img src="{{ asset('assets/front/images/sharing-Digital-Business-Card_email-text.webp') }}"
-                    alt="">
+                    alt="" class="img-fluid">
             </div>
-            <div class="col-5 text-start">
+            <div class="col-md-5 text-start">
                 <h1>Text or email your digital business card.</h1>
                 <p class="heading-5-0">
                     You can text or email your digital business card from within the HiHello app. Either enter in an
@@ -116,16 +116,16 @@
 <div class="pt-5 pb-8 mt-5">
     <div class="container">
         <div class="row align-items-center">
-            <div class="col-5 text-start">
+            <div class="col-md-5 text-start">
                 <h1>Send your card's link.</h1>
                 <p class="heading-5-0">
                     Want to share your card with someone, but they’re not around to scan your HiHello code? Easily send
                     the link to your card via email, SMS, Slack, and more.
                 </p>
             </div>
-            <div class="col-7 text-center">
+            <div class="col-md-7 text-center">
                 <img src="{{ asset('assets/front/images/sharing_work_card_iphone-p-500.webp') }}" alt=""
-                    width="300">
+                    width="300" class="img-fluid">
             </div>
         </div>
     </div>
@@ -150,7 +150,7 @@
                 <div class="col-4">
                     <div class="card border-0 bg-transparent">
                         <div class="text-center mb-2">
-                            <img src="{{asset('assets/front/images/icons/1.svg')}}" alt="" width="50">
+                            <img src="{{asset('assets/front/images/icons/1.svg')}}" alt="" width="50" class="img-fluid">
                         </div>
                         <div class="fs-5 text-center">
                             <p>Swipe up on the card you want to share</p>
@@ -160,7 +160,7 @@
                 <div class="col-4">
                     <div class="card border-0 bg-transparent">
                         <div class="text-center mb-2">
-                            <img src="{{asset('assets/front/images/icons/2.svg')}}" alt="" width="50">
+                            <img src="{{asset('assets/front/images/icons/2.svg')}}" alt="" width="50" class="img-fluid">
                         </div>
                         <div class="fs-5 text-center">
                             <p>Ask your new contact to aim their camera at your HiHello code</p>
@@ -170,7 +170,7 @@
                 <div class="col-4">
                     <div class="card border-0 bg-transparent">
                         <div class="text-center mb-2">
-                            <img src="{{asset('assets/front/images/icons/3.svg')}}" alt="" width="50">
+                            <img src="{{asset('assets/front/images/icons/3.svg')}}" alt="" width="50" class="img-fluid">
                         </div>
                         <div class="fs-5 text-center">
                             <p>OR send them the link to your card</p>
@@ -180,7 +180,7 @@
                 <div class="col-4">
                     <div class="card border-0 bg-transparent">
                         <div class="text-center mb-2">
-                            <img src="{{asset('assets/front/images/icons/4.svg')}}" alt="" width="50">
+                            <img src="{{asset('assets/front/images/icons/4.svg')}}" alt="" width="50" class="img-fluid">
                         </div>
                         <div class="fs-5 text-center">
                             <p>It’s as easy as that—your card has been shared!</p>
@@ -198,7 +198,7 @@
                 <h3 class="text-white">See what it's like to receive a HiHello card</h3>
             </div>
             <div class="text-center">
-                <img src="{{asset('assets/front/images/qr_code.webp')}}" alt="" style="max-width: 150px">
+                <img src="{{asset('assets/front/images/qr_code.webp')}}" class="img-fluid" alt="" style="max-width: 150px">
             </div>
         </div>
     </div>

@@ -34,6 +34,7 @@
         width: 110px;
         background: #28448e;
     }
+    
     /* .slim {
         border-radius: 200px;
         width: 150px;

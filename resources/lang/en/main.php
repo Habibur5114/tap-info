@@ -164,4 +164,6 @@ return [
     'logout' => 'Logout',
     'login_with_google' => 'Login with Google',
     'create_card' => 'Create Card',
+    'company' => 'Company',
+    'location' => 'Location'
 ];

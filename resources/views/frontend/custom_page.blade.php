@@ -13,6 +13,11 @@
 @endsection
 
 @push('style')
+<style>
+    .section-custom{
+        min-height: 400px;
+    }
+</style>
 @endpush
 
 @section('content')
@@ -23,7 +28,7 @@
     <!-- ======================= breadcrumb end  ============================ -->
 
     <!-- ======================= content start  ============================ -->
-
+<div class="section-custom">
     <div class="container mt-5 mb-5">
         <div class="row justify-content-center">
             <div class="col-lg-8 text-center">
@@ -50,6 +55,7 @@
             </div>
         </div>
     </div>
+</div>
 
 
 
