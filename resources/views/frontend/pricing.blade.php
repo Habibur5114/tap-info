@@ -8,12 +8,12 @@
     <meta property="og:title" content="{{ $seo->title ?? $og_title }}" />
     <meta property="og:description" content="{{ $seo->description ?? $og_description }}" />
     <meta property="og:image" content="{{ asset($seo->image ?? $og_image) }}" />
-    <meta name="description" content="{{$seo->meta_description ?? $og_description}}">
-    <meta name="keywords" content="{{$seo->keywords ?? $meta_keywords}}">
+    <meta name="description" content="{{ $seo->meta_description ?? $og_description }}">
+    <meta name="keywords" content="{{ $seo->keywords ?? $meta_keywords }}">
 @endsection
 
 @push('style')
-{{-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@24.5.0/build/css/intlTelInput.css"> --}}
+    {{-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@24.5.0/build/css/intlTelInput.css"> --}}
     <style>
 
     </style>
@@ -87,52 +87,73 @@
         <section class="pricing-hero mb-5">
             <div class="row justify-content-center">
                 <!-- Plan 1 -->
-                <div class="col-lg-3 col-md-6">
-                    <div class="card h-100 pricing-header-wrapper">
-                        <div class="pricing-header">
-                            <div class="pricing-name">Free</div>
-                            <div class="pricing-users">
-                                <img src="https://cdn.prod.website-files.com/5e26302469ca1d0fbae4a601/6488af4213619caf769b5e47_Single-user_drk-gray-icon.svg"
-                                     alt="User Icon">
-                                <div class="plan-user-count">1 user</div>
-                            </div>
-                        </div>
-                        <div class="pricing-description my-3">Get started with digital business cards</div>
-                        <div class="pricing-price-wrapper">
-                            <div class="pricing-plan-price">$0</div>
-                            <div class="pricing-price-monthly">/ mo</div>
-                        </div>
-                        <div class="pricing-list-wrapper mt-4">
-                            <div class="pricing-feature-heading mb-3">
-                                <div class="pricing-list-header">Includes:</div>
-                            </div>
-                            <div class="pricing-feature">
-                                <div class="checkmark-wrapper">
-                                    <img src="https://cdn.prod.website-files.com/5e26302469ca1d0fbae4a601/647e97abd4101672380d5c61_pricing-list-checkmark.svg" alt="Checkmark">
+                @foreach ($plans as $item)
+                    <div class="col-lg-3 col-md-6">
+                        <div class="card h-100 pricing-header-wrapper">
+                            <div class="pricing-header">
+                                <div class="pricing-name">{{ $item->name }}</div>
+                                <div class="pricing-users">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-id-card">
+                                        <path d="M16 10h2" />
+                                        <path d="M16 14h2" />
+                                        <path d="M6.17 15a3 3 0 0 1 5.66 0" />
+                                        <circle cx="9" cy="11" r="2" />
+                                        <rect x="2" y="5" width="20" height="14" rx="2" />
+                                    </svg>
+                                    {{-- <img src="https://cdn.prod.website-files.com/5e26302469ca1d0fbae4a601/6488af4213619caf769b5e47_Single-user_drk-gray-icon.svg"
+                                        alt="User Icon"> --}}
+                                    <div class="plan-user-count ms-3"> {{$item->no_of_vcards}} Card</div>
                                 </div>
-                                <div class="pricing-listed-feature">Create unique digital business cards</div>
                             </div>
-                            <div class="pricing-feature">
-                                <div class="checkmark-wrapper">
-                                    <img src="https://cdn.prod.website-files.com/5e26302469ca1d0fbae4a601/647e97abd4101672380d5c61_pricing-list-checkmark.svg" alt="Checkmark">
+                            <div class="pricing-description my-3">Get started with digital business cards</div>
+                            <div class="pricing-price-wrapper">
+                                <div class="pricing-plan-price">${{$item->price}}</div>
+                                <div class="pricing-price-monthly">/
+                                    @if ($item->frequency == '2')
+                                        Yearly
+                                    @else
+                                    Monthly
+                                    @endif
                                 </div>
-                                <div class="pricing-listed-feature">Add your photo, contact details, logo, and links</div>
                             </div>
-                            <div class="pricing-feature">
-                                <div class="checkmark-wrapper">
-                                    <img src="https://cdn.prod.website-files.com/5e26302469ca1d0fbae4a601/647e97abd4101672380d5c61_pricing-list-checkmark.svg" alt="Checkmark">
+                            <div class="pricing-list-wrapper mt-4">
+                                <div class="pricing-feature-heading mb-3">
+                                    <div class="pricing-list-header">Includes:</div>
                                 </div>
-                                <div class="pricing-listed-feature">Unlimited card sharing</div>
+                                <div class="pricing-feature">
+                                    <div class="checkmark-wrapper">
+                                        <img src="https://cdn.prod.website-files.com/5e26302469ca1d0fbae4a601/647e97abd4101672380d5c61_pricing-list-checkmark.svg"
+                                            alt="Checkmark">
+                                    </div>
+                                    <div class="pricing-listed-feature">Create unique digital business cards</div>
+                                </div>
+                                <div class="pricing-feature">
+                                    <div class="checkmark-wrapper">
+                                        <img src="https://cdn.prod.website-files.com/5e26302469ca1d0fbae4a601/647e97abd4101672380d5c61_pricing-list-checkmark.svg"
+                                            alt="Checkmark">
+                                    </div>
+                                    <div class="pricing-listed-feature">Add your photo, contact details, logo, and links
+                                    </div>
+                                </div>
+                                <div class="pricing-feature">
+                                    <div class="checkmark-wrapper">
+                                        <img src="https://cdn.prod.website-files.com/5e26302469ca1d0fbae4a601/647e97abd4101672380d5c61_pricing-list-checkmark.svg"
+                                            alt="Checkmark">
+                                    </div>
+                                    <div class="pricing-listed-feature">Unlimited card sharing</div>
+                                </div>
                             </div>
-                        </div>
-                        <div class="pricing-footer">
-                            <a href="#" class="pricing-table-button mt-auto">Create a free card</a>
+                            <div class="pricing-footer">
+                                <a href="#" class="pricing-table-button mt-auto">Create a free card</a>
+                            </div>
                         </div>
                     </div>
-                </div>
+                @endforeach
 
                 <!-- Plan 2 -->
-                <div class="col-lg-3 col-md-6">
+                {{-- <div class="col-lg-3 col-md-6">
                     <div class="card h-100 pricing-header-wrapper">
                         <div class="pricing-header">
                             <div class="pricing-name">Basic</div>
@@ -264,7 +285,7 @@
                             <a href="#" class="pricing-table-button">Contact Sales</a>
                         </div>
                     </div>
-                </div>
+                </div> --}}
             </div>
         </section>
         <section class="mt-2 mb-5">
@@ -277,27 +298,31 @@
                     <form action="#" method="post">
                         <div class="row">
                             <div class="col-md-6 mb-3">
-                                <label for="firstName" class="form-label">First Name <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control" id="firstName" name="first_name"
-                                    required>
+                                <label for="firstName" class="form-label">First Name <span
+                                        class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="firstName" name="first_name" required>
                             </div>
                             <div class="col-md-6 mb-3">
-                                <label for="lastName" class="form-label">Last Name <span class="text-danger">*</span></label>
+                                <label for="lastName" class="form-label">Last Name <span
+                                        class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="lastName" name="last_name" required>
                             </div>
                             <div class="col-md-6 mb-3">
-                                <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
+                                <label for="email" class="form-label">Email <span
+                                        class="text-danger">*</span></label>
                                 <input type="email" class="form-control" id="email" name="email" required>
                             </div>
                             <div class="col-md-6 mb-3">
-                                <label for="phone" class="form-label">Phone number <span class="text-danger">*</span></label>
+                                <label for="phone" class="form-label">Phone number <span
+                                        class="text-danger">*</span></label>
                                 <div class="input-group">
                                     <input type="text" class="form-control border-start-0" id="phone"
                                         name="phone" required>
                                 </div>
                             </div>
                             <div class="col-md-12 mb-3">
-                                <label for="address" class="form-label">Job title <span class="text-danger">*</span></label>
+                                <label for="address" class="form-label">Job title <span
+                                        class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="address" name="address" required>
                             </div>
                             <div class="col-md-12 mb-3">
@@ -305,7 +330,8 @@
                                 <input type="text" class="form-control" id="panCard" name="pan_card">
                             </div>
                             <div class="col-md-12 mb-3">
-                                <label for="panCard" class="form-label">Number of employees at company <span class="text-danger">*</span></label>
+                                <label for="panCard" class="form-label">Number of employees at company <span
+                                        class="text-danger">*</span></label>
                                 <select name="" id="" class="form-select form-control">
                                     <option disabled="" value="">What is the total number of employees at
                                         your company?</option>

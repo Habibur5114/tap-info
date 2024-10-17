@@ -199,7 +199,7 @@ class HomeController extends Controller
         $data['og_image']       = $setting->site_logo;
         $data['meta_keywords']  = $setting->seo_keywords;
         // $data['seo']            = Seo::where('page_slug', 'pricing')->first();
-        // $data['plans']          = Plan::where('status', '1')->get();
+        $data['plans']          = Plan::where('status', '1')->get();
         return view('frontend.pricing', $data);
     }
     public function helpCenter()
