@@ -138,11 +138,11 @@ Route::middleware('setLanguage')->group(function () {
             Route::get('{id}/view', [SupportController::class, 'view'])->name('view');
 
         });
-        // Route::group(['as' => 'email_signatures.', 'prefix' => 'email-signatures'], function () {
-        //     Route::get('/', [EmailSignaturesController::class, 'index'])->name('index');
-        //     Route::get('{id}/view', [EmailSignaturesController::class, 'view'])->name('view');
+        Route::group(['as' => 'email_signatures.', 'prefix' => 'email-signatures'], function () {
+            Route::get('/', [EmailSignaturesController::class, 'index'])->name('index');
+            Route::get('{id}/view', [EmailSignaturesController::class, 'view'])->name('view');
 
-        // });
+        });
 
         Route::group(['as' => 'contact.', 'prefix' => 'contact'], function () {
             Route::get('/', [ContactController::class, 'index'])->name('index');
@@ -158,11 +158,11 @@ Route::middleware('setLanguage')->group(function () {
             // Route::get('{id}/delete', [ContactController::class, 'getDelete'])->name('delete');
         });
 
-        // Route::group(['as' => 'subscription.', 'prefix' => 'subscription'], function () {
-        //     Route::get('/', [SubscriptionController::class, 'index'])->name('index');
-        //     Route::get('{id}/view', [SubscriptionController::class, 'view'])->name('view');
-        //     Route::get('{id}/delete', [SubscriptionController::class, 'getDelete'])->name('delete');
-        // });
+        Route::group(['as' => 'subscription.', 'prefix' => 'subscription'], function () {
+            Route::get('/', [SubscriptionController::class, 'index'])->name('index');
+            Route::get('{id}/view', [SubscriptionController::class, 'view'])->name('view');
+            Route::get('{id}/delete', [SubscriptionController::class, 'getDelete'])->name('delete');
+        });
 
         Route::group(['as' => 'transaction.', 'prefix' => 'transaction'], function () {
             Route::get('/', [TransactionController::class, 'index'])->name('index');
