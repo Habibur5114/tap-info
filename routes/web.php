@@ -100,77 +100,79 @@ Route::middleware('setLanguage')->group(function () {
 
         });
 
+        Route::middleware('card_check')->group(function () {
 
-        Route::get('/dashboard', [UserDashboardController::class, 'index'])->name('dashboard');
-        Route::get('/profile', [UserDashboardController::class, 'profile'])->name('profile');
-        Route::get('/setting', [UserDashboardController::class, 'setting'])->name('setting');
-        Route::get('/setting/integrations', [UserDashboardController::class, 'integrations'])->name('integrations');
-        Route::get('/setting/exportContacts', [UserDashboardController::class, 'exportContacts'])->name('exportContacts');
-        Route::post('/export-contacts/mail', [UserDashboardController::class, 'export'])->name('export.contacts');
-        Route::get('/setting/subscription', [UserDashboardController::class, 'subscription'])->name('subscription');
-        Route::get('/setting/branding', [UserDashboardController::class, 'brand'])->name('brand');
-        Route::get('/setting/products', [UserDashboardController::class, 'product'])->name('product');
-        Route::post('/profile/update', [UserDashboardController::class, 'profileUpdate'])->name('profile.update');
-        Route::post('/password/update', [UserDashboardController::class, 'passwordUpdate'])->name('password.update');
-        Route::get('/upgrade-plan', [UserDashboardController::class, 'upgradePlan'])->name('upgrade.plan');
+            Route::get('/dashboard', [UserDashboardController::class, 'index'])->name('dashboard');
+            Route::get('/profile', [UserDashboardController::class, 'profile'])->name('profile');
+            Route::get('/setting', [UserDashboardController::class, 'setting'])->name('setting');
+            Route::get('/setting/integrations', [UserDashboardController::class, 'integrations'])->name('integrations');
+            Route::get('/setting/exportContacts', [UserDashboardController::class, 'exportContacts'])->name('exportContacts');
+            Route::post('/export-contacts/mail', [UserDashboardController::class, 'export'])->name('export.contacts');
+            Route::get('/setting/subscription', [UserDashboardController::class, 'subscription'])->name('subscription');
+            Route::get('/setting/branding', [UserDashboardController::class, 'brand'])->name('brand');
+            Route::get('/setting/products', [UserDashboardController::class, 'product'])->name('product');
+            Route::post('/profile/update', [UserDashboardController::class, 'profileUpdate'])->name('profile.update');
+            Route::post('/password/update', [UserDashboardController::class, 'passwordUpdate'])->name('password.update');
+            Route::get('/upgrade-plan', [UserDashboardController::class, 'upgradePlan'])->name('upgrade.plan');
 
-        // Route::get('create-transaction', [PayPalController::class, 'createTransaction'])->name('createTransaction');
-        Route::get('process-transaction', [PayPalController::class, 'processTransaction'])->name('processTransaction');
-        Route::get('success-transaction', [PayPalController::class, 'successTransaction'])->name('successTransaction');
-        Route::get('cancel-transaction', [PayPalController::class, 'cancelTransaction'])->name('cancelTransaction');
+            // Route::get('create-transaction', [PayPalController::class, 'createTransaction'])->name('createTransaction');
+            Route::get('process-transaction', [PayPalController::class, 'processTransaction'])->name('processTransaction');
+            Route::get('success-transaction', [PayPalController::class, 'successTransaction'])->name('successTransaction');
+            Route::get('cancel-transaction', [PayPalController::class, 'cancelTransaction'])->name('cancelTransaction');
 
-        Route::group(['as' => 'card.', 'prefix' => 'card'], function () {
-            Route::get('/', [CardController::class, 'index'])->name('index');
-            Route::get('theme', [CardController::class, 'theme'])->name('theme');
-            Route::get('create', [CardController::class, 'create'])->name('create');
-            Route::post('store', [CardController::class, 'store'])->name('store');
-            // Route::get('{id}/view', [CardController::class, 'view'])->name('view');
-            Route::get('{id}/edit', [CardController::class, 'edit'])->name('edit');
-            Route::post('{id}/update', [CardController::class, 'update'])->name('update');
-            Route::get('{id}/delete', [CardController::class, 'getDelete'])->name('delete');
-            Route::post('upload/profie', [CardController::class, 'uploadImage'])->name('upload.image');
-            Route::post('upload/cover', [CardController::class, 'uploadCover'])->name('upload.cover');
-            Route::get('preview/template', [CardController::class, 'previewTemplate'])->name('preview.template');
-        });
+            Route::group(['as' => 'card.', 'prefix' => 'card'], function () {
+                Route::get('/', [CardController::class, 'index'])->name('index');
+                Route::get('theme', [CardController::class, 'theme'])->name('theme');
+                Route::get('create', [CardController::class, 'create'])->name('create');
+                Route::post('store', [CardController::class, 'store'])->name('store');
+                // Route::get('{id}/view', [CardController::class, 'view'])->name('view');
+                Route::get('{id}/edit', [CardController::class, 'edit'])->name('edit');
+                Route::post('{id}/update', [CardController::class, 'update'])->name('update');
+                Route::get('{id}/delete', [CardController::class, 'getDelete'])->name('delete');
+                Route::post('upload/profie', [CardController::class, 'uploadImage'])->name('upload.image');
+                Route::post('upload/cover', [CardController::class, 'uploadCover'])->name('upload.cover');
+                Route::get('preview/template', [CardController::class, 'previewTemplate'])->name('preview.template');
+            });
 
-        Route::group(['as' => 'support.', 'prefix' => 'support'], function () {
-            Route::get('/', [SupportController::class, 'index'])->name('index');
-            Route::get('{id}/view', [SupportController::class, 'view'])->name('view');
+            Route::group(['as' => 'support.', 'prefix' => 'support'], function () {
+                Route::get('/', [SupportController::class, 'index'])->name('index');
+                Route::get('{id}/view', [SupportController::class, 'view'])->name('view');
 
-        });
-        Route::group(['as' => 'email_signatures.', 'prefix' => 'email-signatures'], function () {
-            Route::get('/', [EmailSignaturesController::class, 'index'])->name('index');
-            Route::get('{id}/view', [EmailSignaturesController::class, 'view'])->name('view');
+            });
+            Route::group(['as' => 'email_signatures.', 'prefix' => 'email-signatures'], function () {
+                Route::get('/', [EmailSignaturesController::class, 'index'])->name('index');
+                Route::get('{id}/view', [EmailSignaturesController::class, 'view'])->name('view');
 
-        });
+            });
 
-        Route::group(['as' => 'contact.', 'prefix' => 'contact'], function () {
-            Route::get('/', [ContactController::class, 'index'])->name('index');
-            Route::get('/create-contact', [ContactController::class, 'create'])->name('create');
-            Route::post('/contact-store', [ContactController::class, 'store'])->name('store');
-            Route::get('{id}/view', [ContactController::class, 'view'])->name('view');
-            Route::post('{id}/update-contact', [ContactController::class, 'update'])->name('update');
-            Route::get('{id}/delete', [ContactController::class, 'destroy'])->name('destroy');
-            Route::get('{id}/download-vcf', [ContactController::class, 'downloadVcf'])->name('downloadVcf');
-            Route::get('contacts/export', [ContactController::class, 'export'])->name('export');
-            Route::post('scan-business-card', [ContactController::class, 'scanBusinessCard'])->name('business-card.scan');
-            Route::get('/contact-suggestions', [ContactController::class, 'getSuggestions'])->name('suggestions');
-            // Route::get('{id}/delete', [ContactController::class, 'getDelete'])->name('delete');
-        });
+            Route::group(['as' => 'contact.', 'prefix' => 'contact'], function () {
+                Route::get('/', [ContactController::class, 'index'])->name('index');
+                Route::get('/create-contact', [ContactController::class, 'create'])->name('create');
+                Route::post('/contact-store', [ContactController::class, 'store'])->name('store');
+                Route::get('{id}/view', [ContactController::class, 'view'])->name('view');
+                Route::post('{id}/update-contact', [ContactController::class, 'update'])->name('update');
+                Route::get('{id}/delete', [ContactController::class, 'destroy'])->name('destroy');
+                Route::get('{id}/download-vcf', [ContactController::class, 'downloadVcf'])->name('downloadVcf');
+                Route::get('contacts/export', [ContactController::class, 'export'])->name('export');
+                Route::post('scan-business-card', [ContactController::class, 'scanBusinessCard'])->name('business-card.scan');
+                Route::get('/contact-suggestions', [ContactController::class, 'getSuggestions'])->name('suggestions');
+                // Route::get('{id}/delete', [ContactController::class, 'getDelete'])->name('delete');
+            });
 
-        Route::group(['as' => 'subscription.', 'prefix' => 'subscription'], function () {
-            Route::get('/', [SubscriptionController::class, 'index'])->name('index');
-            Route::get('{id}/view', [SubscriptionController::class, 'view'])->name('view');
-            Route::get('{id}/delete', [SubscriptionController::class, 'getDelete'])->name('delete');
-        });
+            Route::group(['as' => 'subscription.', 'prefix' => 'subscription'], function () {
+                Route::get('/', [SubscriptionController::class, 'index'])->name('index');
+                Route::get('{id}/view', [SubscriptionController::class, 'view'])->name('view');
+                Route::get('{id}/delete', [SubscriptionController::class, 'getDelete'])->name('delete');
+            });
 
-        Route::group(['as' => 'transaction.', 'prefix' => 'transaction'], function () {
-            Route::get('/', [TransactionController::class, 'index'])->name('index');
-            Route::get('{id}/invoice-download', [TransactionController::class, 'invoiceDownload'])->name('invoice.download');
-        });
+            Route::group(['as' => 'transaction.', 'prefix' => 'transaction'], function () {
+                Route::get('/', [TransactionController::class, 'index'])->name('index');
+                Route::get('{id}/invoice-download', [TransactionController::class, 'invoiceDownload'])->name('invoice.download');
+            });
 
-        Route::group(['as' => 'analytics.', 'prefix' => 'analytics'], function () {
-            Route::get('/', [CardController::class, 'analytics'])->name('index');
+            Route::group(['as' => 'analytics.', 'prefix' => 'analytics'], function () {
+                Route::get('/', [CardController::class, 'analytics'])->name('index');
+            });
         });
     });
 
