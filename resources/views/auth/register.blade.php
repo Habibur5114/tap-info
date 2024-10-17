@@ -35,22 +35,22 @@
                 {{-- {{ $errors }} --}}
                 <form action="{{ route('register') }}" method="post">
                     @csrf
-                    <div class="form-group mb-2">
+                    <div class="form-group mb-3">
                         <label for="name" class="form-label">{{ __('main.name') }}</label>
                         <input type="name" name="name" id="name" class="form-control" required>
                     </div>
-                    <div class="form-group mb-2">
+                    <div class="form-group mb-3">
                         <label for="email" class="form-label">{{ __('main.email') }}</label>
                         <input type="email" name="email" id="email" class="form-control" required>
                     </div>
-                    <div class="form-group mb-2">
+                    <div class="form-group mb-3">
                         <label for="password" class="form-label">{{ __('main.Password') }}</label>
                         <div class="input-group position-relative">
                             <input type="password" name="password" id="password-field" class="form-control" required>
                             <button type="button" class="bg-white border-0 position-absolute input-group-text fa fa-fw fa-eye toggle-password" toggle="#password-field"></button>
                         </div>
                     </div>
-                    <div class="form-group mb-2">
+                    <div class="form-group mb-3">
                         <label for="password_confirmation" class="form-label">{{ __('main.Verify password') }}</label>
                         <div class="input-group position-relative">
                             <input type="password" name="password_confirmation" id="password_confirmation-field" class="form-control" required>
@@ -58,7 +58,7 @@
                         </div>
                     </div>
 
-                    <div class="mb-2">
+                    <div class="mb-3">
                         <div class="form-check">
                             <input class="form-check-input shadow-none" type="checkbox" value="" id="agree">
                             <label class="form-check-label" for="agree">

@@ -126,7 +126,7 @@
                             </div>
                         </div>
                         <div class="pricing-footer">
-                            <a href="#" class="pricing-table-button">Create a free card</a>
+                            <a href="#" class="pricing-table-button mt-auto">Create a free card</a>
                         </div>
                     </div>
                 </div>
