@@ -60,7 +60,7 @@
 
                     <div class="mb-3">
                         <div class="form-check">
-                            <input class="form-check-input shadow-none" type="checkbox" value="" id="agree">
+                            <input class="form-check-input shadow-none" type="checkbox" value="" id="agree" required>
                             <label class="form-check-label" for="agree">
                                 I agree to the <a target="_blank" href="{{ route('frontend.terms-condition') }}" class="text-primary">{{ __('main.Terms of Service') }}</a> {{ __('main.and') }} <a target="_blank" href="{{ route('frontend.privacy-policy') }}" class="text-primary">{{ __('main.Acceptable Use Policy.') }}</a>
                             </label>

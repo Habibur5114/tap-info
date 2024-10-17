@@ -9,7 +9,6 @@
         margin: 0px;
         width: 100%;
         text-align: left;
-
     }
 
     .header_section .dropdown-menu {
@@ -80,6 +79,7 @@
     .header_section .navbar_left .nav-link {
         border-radius: 12px 12px 0px 0px !important;
         margin: 0 !important;
+        padding: 15px 18px;
     }
 
     .header_section .dropdown-menu {
@@ -340,7 +340,7 @@
     }
 
     .navbar-brand img {
-        height: 35px;
+        height: 42px;
     }
 
 
