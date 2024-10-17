@@ -1,4 +1,4 @@
-@extends('frontend.layouts.app')
+@extends('frontend.layouts2.master')
 
 @section('title')
 {{ $data['title'] ?? __('auth.forgot_password.reset_password') }}
@@ -29,7 +29,7 @@
     <!-- ======================= Reset password start  ============================ -->
     <div class="login-section pt-8 pb-8" style="min-height: 82vh;">
         <div class="container">
-            <div class="card login_form p-2 p-lg-4 shadow-sm">
+            <div class="card login_form p-2 p-lg-4 shadow-sm border-0">
                 <div class="card-body">
                     <h2 class="h2 text-center mb-4">{{__('auth.forgot_password.reset_password')}}</h2>
                     {{-- <p class="mb-4">Enter your email address and your password will be reset and emailed to you.</p> --}}
@@ -84,4 +84,25 @@
 @endsection
 
 @push('script')
+<script>
+    // password show hide
+    $(".toggle-password").click(function() {
+        $(this).toggleClass("fa-eye fa-eye-slash");
+        var input = $($(this).attr("toggle"));
+        if (input.attr("type") === "password") {
+            input.attr("type", "text");
+        } else {
+            input.attr("type", "password");
+        }
+    });
+    $(".confirm-toggle-password").click(function() {
+        $(this).toggleClass("fa-eye fa-eye-slash");
+        var input = $($(this).attr("toggle"));
+        if (input.attr("type") === "password") {
+            input.attr("type", "text");
+        } else {
+            input.attr("type", "password");
+        }
+    });
+</script>
 @endpush

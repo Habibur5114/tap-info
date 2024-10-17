@@ -64,7 +64,7 @@
                         <div class="footer_links">
                             <ul>
                                 <li><a href="{{route('frontend.privacy-notice')}}">Privacy Notice</a></li>
-                                <li><a href="{{route('frontend.terms-of-service')}}">Terms of Service</a></li>
+                                <li><a href="{{route('frontend.terms-condition')}}">Terms of Service</a></li>
                                 <li><a href="{{route('frontend.data-privacy-addendum')}}">Data Privacy Addendum</a></li>
                                 <li><a href="{{route('frontend.refund-policy')}}">Refund Policy</a></li>
                                 <li><a href="{{route('frontend.shipping-policy')}}">Shipping Policy</a></li>

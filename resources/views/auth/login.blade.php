@@ -45,7 +45,7 @@
                             </div>
                         </div>
                         <div class="">
-                            <a href="#" class="text-primary forget_pass">Forgot password?</a>
+                            <a href="{{route('password.request')}}" class="text-primary forget_pass">Forgot password?</a>
                         </div>
                     </div>
                     <div class="">

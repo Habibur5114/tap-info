@@ -73,7 +73,7 @@ Route::middleware('setLanguage')->group(function () {
 
     Route::get('privacy-policy', [HomeController::class, 'privacyPolicy'])->name('frontend.privacy-policy');
     Route::get('privacy-notice', [HomeController::class, 'privacyNotice'])->name('frontend.privacy-notice');
-    Route::get('terms-of-service', [HomeController::class, 'termsCondition'])->name('frontend.terms-of-service');
+    Route::get('terms-of-service', [HomeController::class, 'termsCondition'])->name('frontend.terms-condition');
     Route::get('data-privacy-addendum', [HomeController::class, 'dataPrivacy'])->name('frontend.data-privacy-addendum');
     Route::get('refund-policy', [HomeController::class, 'refundPolicy'])->name('frontend.refund-policy');
     Route::get('shipping-policy', [HomeController::class, 'shippingPolicy'])->name('frontend.shipping-policy');
@@ -138,11 +138,11 @@ Route::middleware('setLanguage')->group(function () {
             Route::get('{id}/view', [SupportController::class, 'view'])->name('view');
 
         });
-        Route::group(['as' => 'email_signatures.', 'prefix' => 'email-signatures'], function () {
-            Route::get('/', [EmailSignaturesController::class, 'index'])->name('index');
-            Route::get('{id}/view', [EmailSignaturesController::class, 'view'])->name('view');
+        // Route::group(['as' => 'email_signatures.', 'prefix' => 'email-signatures'], function () {
+        //     Route::get('/', [EmailSignaturesController::class, 'index'])->name('index');
+        //     Route::get('{id}/view', [EmailSignaturesController::class, 'view'])->name('view');
 
-        });
+        // });
 
         Route::group(['as' => 'contact.', 'prefix' => 'contact'], function () {
             Route::get('/', [ContactController::class, 'index'])->name('index');
@@ -158,11 +158,11 @@ Route::middleware('setLanguage')->group(function () {
             // Route::get('{id}/delete', [ContactController::class, 'getDelete'])->name('delete');
         });
 
-        Route::group(['as' => 'subscription.', 'prefix' => 'subscription'], function () {
-            Route::get('/', [SubscriptionController::class, 'index'])->name('index');
-            Route::get('{id}/view', [SubscriptionController::class, 'view'])->name('view');
-            Route::get('{id}/delete', [SubscriptionController::class, 'getDelete'])->name('delete');
-        });
+        // Route::group(['as' => 'subscription.', 'prefix' => 'subscription'], function () {
+        //     Route::get('/', [SubscriptionController::class, 'index'])->name('index');
+        //     Route::get('{id}/view', [SubscriptionController::class, 'view'])->name('view');
+        //     Route::get('{id}/delete', [SubscriptionController::class, 'getDelete'])->name('delete');
+        // });
 
         Route::group(['as' => 'transaction.', 'prefix' => 'transaction'], function () {
             Route::get('/', [TransactionController::class, 'index'])->name('index');
