@@ -68,6 +68,23 @@
             $('#country_code').val(countryCode);
         });
 
+        $(document).on('click','.languageSelection', function () {
+        var languageName = $(this).data('prefix-value');
+        $.ajax({
+            type: 'POST',
+            url: "{{ route('change.language') }}",
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+            data: {
+                languageName: languageName
+            },
+            success: function success() {
+                location.reload();
+            }
+        });
+    });
+
     </script>
     <script>
         var swiper = new Swiper(".mySwiper", {

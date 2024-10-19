@@ -84,14 +84,14 @@
                 <li class="nav-item @yield('blogDropdown')">
                     <a href="#" class="nav-link">
                         <i class="nav-icon fa fa-file-pen"></i>
-                        <p> Blog <i class="fas fa-angle-left right"></i> </p>
+                        <p> {{__('main.blog')}} <i class="fas fa-angle-left right"></i> </p>
                     </a>
                     <ul class="nav nav-treeview @yield('blockDropdownMenu')">
                         @if (Auth::user()->can('admin.blog-category.index'))
                             <li class="nav-item">
                                 <a href="{{ route('admin.blog-category.index') }}" class="nav-link @yield('blog-category')">
                                     <i class="far fa-circle nav-icon"></i>
-                                    <p>Blog Category</p>
+                                    <p>{{__('main.blog_category')}}</p>
                                 </a>
                             </li>
                         @endif
@@ -100,7 +100,7 @@
                             <li class="nav-item">
                                 <a href="{{ route('admin.blog-post.index') }}" class="nav-link  @yield('blog-post')">
                                     <i class="far fa-circle nav-icon"></i>
-                                    <p>Blog Post</p>
+                                    <p>{{__('main.blog_post')}}</p>
                                 </a>
                             </li>
                         @endif
@@ -211,7 +211,7 @@
                             <path d="M12 21l.01 0" />
                             <path d="M16 21l.01 0" />
                         </svg>
-                        {{ __('Sliders') }}
+                        {{ __('main.sliders') }}
                     </a>
                 </li>
                 <li class="nav-item">
@@ -226,7 +226,7 @@
                             <path d="M6 15v-1a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v1" />
                             <path d="M12 9l0 3" />
                         </svg>
-                        {{ __('Partners') }}
+                        {{ __('main.partners') }}
                     </a>
                 </li>
                 {{-- @endif --}}
@@ -379,7 +379,7 @@
                             <li class="nav-item">
                                 <a href="{{ route('admin.settings.language') }}" class="nav-link @yield('language')">
                                     <i class="fa-solid fa-globe"></i>
-                                    <p>Language</p>
+                                    <p>{{__('main.language')}}</p>
                                 </a>
                             </li>
                             @if (Auth::user()->can('admin.settings.Smtp.mail'))

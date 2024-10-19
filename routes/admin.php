@@ -105,6 +105,8 @@ Route::middleware('setLanguage')->group(function () {
             Route::get('language/{id}/edit', [AdminLanguageController::class, 'edit'])->name('language.edit');
             Route::post('language/{id}/update', [AdminLanguageController::class, 'update'])->name('language.update');
             Route::get('language/{id}/delete', [AdminLanguageController::class, 'delete'])->name('language.delete');
+            Route::get('language/download/{file}', [AdminLanguageController::class, 'downloadMainFile'])->name('language.download');
+            Route::post('language/upload', [AdminLanguageController::class, 'upload'])->name('language.upload');
 
             Route::get('home-content', [HomeContentController::class, 'index'])->name('home.content');
             Route::post('home-content/update', [HomeContentController::class, 'update'])->name('homeContent.update');

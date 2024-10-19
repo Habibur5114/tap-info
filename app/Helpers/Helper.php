@@ -20,7 +20,7 @@ function checkFrontLanguageSession()
     if (Session::has('languageName')) {
         return Session::get('languageName');
     }
-    return 'de';
+    return 'en';
 }
 
 function checkCardLanguageSession()

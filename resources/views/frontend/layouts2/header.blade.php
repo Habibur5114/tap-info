@@ -115,8 +115,31 @@
                             </li>
                         @endif
                     </ul>
-                    <ul
-                        class="navbar-nav ms-2 me-2 me-lg-0 ms-lg-auto navbar_right text-end d-lg-flex align-items-lg-center">
+                    <ul class="navbar-nav ms-2 me-2 me-lg-0 ms-lg-auto navbar_right text-end d-lg-flex align-items-lg-center">
+                        @php
+                            $lang_code = checkFrontLanguageSession() ?? geDefaultLanguage()->iso_code;
+                            $languages = getAllLanguageWithFullData();
+                            // Find the selected language from the collection
+                            $selectedLanguage = $languages->firstWhere('iso_code', $lang_code);
+                        @endphp
+                       <li class="nav-link">
+                            <div class="dropdown">
+                                <a class="dropdown-toggle px-0 text-dark" href="#" role="button" id="dropdownMenuLink"
+                                    data-bs-toggle="dropdown" aria-expanded="false">
+                                    <img class="flag" src="{{ asset($selectedLanguage->icon) }}"
+                                        alt="{{ $selectedLanguage->name }}" height="20" width="20">
+                                    {{ getLanguageByKey($lang_code) }}
+                                </a>
+                                <ul class="dropdown-menu p-2" aria-labelledby="dropdownMenuLink">
+                                    @foreach ($languages as $language)
+                                    <li class="languageSelection m-2" data-prefix-value="{{ $language->iso_code }}">
+                                        <img class="flag" src="{{ asset($language->icon) }}" alt="{{ $language->name }}" height="20" width="20">
+                                        <span style="cursor: pointer;">{{ $language->name }}</span>
+                                    </li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        </li>
                         @if (request()->is('user/onboarding/*'))
                             <a href="{{ route('logout') }}"
                                 onclick="event.preventDefault(); document.getElementById('logout-form').submit();"
