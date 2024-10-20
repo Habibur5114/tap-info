@@ -17,32 +17,29 @@
                             </div>
                             <div class="footer_links">
                                 <ul>
-                                    <li><a href="{{ route('frontend.pricing') }}">Pricing</a></li>
-                                    <li><a href="{{ route('frontend.blogs') }}">Blog</a></li>
-                                    <li><a href="{{ route('frontend.faq') }}">FAQ</a></li>
-                                    <li><a href="{{ route('frontend.help.center') }}">Help Center</a></li>
-                                    <li><a href="{{ route('login') }}">Profile Login</a></li>
-                                    <li><a href="{{ route('frontend.shop') }}">Shop</a></li>
+                                    <li><a href="{{ route('frontend.pricing') }}">{{__('main.pricing')}}</a></li>
+                                    <li><a href="{{ route('frontend.blogs') }}">{{__('main.blog')}}</a></li>
+                                    <li><a href="{{ route('frontend.faq') }}">{{__('main.faq')}}</a></li>
+                                    <li><a href="{{ route('frontend.help.center') }}">{{__('main.help_center')}}</a></li>
+                                    <li><a href="{{ route('login') }}">{{__('main.Profile_Login')}}</a></li>
+                                    <li><a href="{{ route('frontend.shop') }}">{{__('main.shop')}}</a></li>
                                 </ul>
                             </div>
                         </div>
                         <div class="col">
                             <div class="footer_widget">
-                                <h3>Explore</h3>
+                                <h3>{{__('main.Explore')}}</h3>
                             </div>
                             <div class="footer_links">
                                 <ul>
-                                    <li><a href="{{ route('frontend.digital-business-cards') }}">Digital Business
-                                            Cards</a></li>
-                                    <li><a href="{{ route('frontend.sharing-business-card') }}">Sharing Business
-                                            Card</a></li>
-                                    <li><a href="{{ route('frontend.NFC-business-cards') }}">NFC Business Cards</a>
+                                    <li><a href="{{ route('frontend.digital-business-cards') }}">{{__('main.digital_business_cards')}}</a></li>
+                                    <li><a href="{{ route('frontend.sharing-business-card') }}">{{__('main.sharing_business_card')}}</a></li>
+                                    <li><a href="{{ route('frontend.NFC-business-cards') }}">{{__('main.nFC_business_cards')}}</a>
                                     </li>
-                                    <li><a href="{{ route('frontend.email-signature') }}">Email Signature</a></li>
-                                    <li><a href="{{ route('frontend.business-contact-manager') }}">Contact Manager</a>
+                                    <li><a href="{{ route('frontend.email-signature') }}">{{__('main.email_signature')}}</a></li>
+                                    <li><a href="{{ route('frontend.business-contact-manager') }}">{{__('main.Contact_Manager')}}</a>
                                     </li>
-                                    <li><a href="{{ route('frontend.business-card-scanner') }}">Business Card
-                                            Scanner</a></li>
+                                    <li><a href="{{ route('frontend.business-card-scanner') }}">{{__('main.business_card_scanner')}}</a></li>
 
 
                                 </ul>
@@ -50,32 +47,31 @@
                         </div>
                         <div class="col">
                             <div class="footer_widget">
-                                <h3>Company</h3>
+                                <h3>{{__('main.company')}}</h3>
                             </div>
                             <div class="footer_links">
                                 <ul>
-                                    <li><a href="{{ route('frontend.about') }}">About Us</a></li>
-                                    <li><a href="#">Press</a></li>
-                                    <li><a href="#">Careers</a></li>
-                                    <li><a href="{{ route('frontend.contact') }}">Contact Us</a></li>
-                                    <li><a href="{{ route('frontend.trust-report') }}">Trust Report</a></li>
-                                    <li><a href="{{ route('frontend.privacy-policy') }}">Privacy Policy</a></li>
+                                    <li><a href="{{ route('frontend.about') }}">{{__('main.aboutus')}}</a></li>
+                                    <li><a href="#">{{__('main.Press')}}</a></li>
+                                    <li><a href="#">{{__('main.Careers')}}</a></li>
+                                    <li><a href="{{ route('frontend.contact') }}">{{__('main.contactus')}}</a></li>
+                                    <li><a href="{{ route('frontend.trust-report') }}">{{__('main.Trust_Report')}}</a></li>
+                                    <li><a href="{{ route('frontend.privacy-policy') }}">{{__('main.Privacy_Policy')}}</a></li>
                                 </ul>
                             </div>
                         </div>
                         <div class="col">
                             <div class="footer_widget">
-                                <h3>Legal</h3>
+                                <h3>{{__('main.Legal')}}</h3>
                             </div>
                             <div class="footer_links">
                                 <ul>
-                                    <li><a href="{{ route('frontend.privacy-notice') }}">Privacy Notice</a></li>
-                                    <li><a href="{{ route('frontend.terms-condition') }}">Terms of Service</a></li>
-                                    <li><a href="{{ route('frontend.data-privacy-addendum') }}">Data Privacy
-                                            Addendum</a></li>
-                                    <li><a href="{{ route('frontend.refund-policy') }}">Refund Policy</a></li>
-                                    <li><a href="{{ route('frontend.shipping-policy') }}">Shipping Policy</a></li>
-                                    <li><a href="#">Contact Information</a></li>
+                                    <li><a href="{{ route('frontend.privacy-notice') }}">{{__('main.Privacy_Notice')}}</a></li>
+                                    <li><a href="{{ route('frontend.terms-condition') }}">{{__('main.Terms_of_Service')}}</a></li>
+                                    <li><a href="{{ route('frontend.data-privacy-addendum') }}">{{__('main.Data_Privacy_Addendum')}}</a></li>
+                                    <li><a href="{{ route('frontend.refund-policy') }}">{{__('main.Refund_Policy')}}</a></li>
+                                    <li><a href="{{ route('frontend.shipping-policy') }}">{{__('main.Shipping_Policy')}}</a></li>
+                                    {{-- <li><a href="#">Contact Information</a></li> --}}
 
 
 

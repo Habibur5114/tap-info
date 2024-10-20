@@ -1,7 +1,7 @@
 @extends('frontend.layouts2.master')
 
 @section('title')
-    {{ $title ?? 'Venmeo.de' }}
+    {{ $title ?? 'Taponlink' }}
 @endsection
 
 @section('meta')
@@ -23,7 +23,7 @@
 @section('content')
     <!-- ======================= breadcrumb start  ============================ -->
 @section('breadcrumb')
-    <li class="breadcrumb-item">{{ __('messages.common.pricing') }}</li>
+    <li class="breadcrumb-item">{{ __('main.digital_business_cards') }}</li>
 @endsection
 <!-- ======================= breadcrumb end  ============================ -->
 
@@ -44,7 +44,7 @@
         </div>
         <div class="text-center pb-3">
             <button class="btn btn-lg btn-primary px-5">
-                Create Card
+                {{__('main.create_card')}}
             </button>
         </div>
 
@@ -84,7 +84,7 @@
         <div class="our_partner pt-5 pb-8 mt-3">
             <div class="container">
                 <div class="heading text-center pb-5">
-                    <h3>Our Partner's</h3>
+                    <h3>{{__('main.our_partner')}}</h3>
                 </div>
                 <div class="row d-flex justify-content-center">
                     <div class="col-xl-10">

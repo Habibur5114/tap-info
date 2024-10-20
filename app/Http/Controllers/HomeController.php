@@ -156,19 +156,19 @@ class HomeController extends Controller
     public function faq()
     {
         $setting = getSetting();
-        $data['title']          = 'FAQ';
+        $data['title']          = __('main.FAQ');
         $data['og_title']       = 'FAQ | TaponLink';
         $data['og_description'] = $setting->seo_meta_description;
         $data['og_image']       = $setting->site_logo;
         $data['meta_keywords']  = $setting->seo_keywords;
-        // $data['faqs']           = Faq::where('is_active', 1)->orderBy('order_id','asc')->get();
+        $data['faqs']           = Faq::where('status', 1)->orderBy('order_id','asc')->get();
         // $data['seo']            = Seo::where('page_slug', 'faq')->first();
         return view('frontend.faq', $data);
     }
     public function blogs()
     {
         $setting = getSetting();
-        $data['title']          = 'Blogs';
+        $data['title']          = __('main.blog');
         $data['og_title']       = 'Blogs | TaponLink';
         $data['og_description'] = $setting->seo_meta_description;
         $data['og_image']       = $setting->site_logo;
@@ -181,7 +181,7 @@ class HomeController extends Controller
     public function about()
     {
         $setting = getSetting();
-        $data['title']          = 'About';
+        $data['title']          = __('main.aboutus');
         $data['og_title']       = 'About-Us | TaponLink';
         $data['og_description'] = $setting->seo_meta_description;
         $data['og_image']       = $setting->site_logo;
@@ -193,7 +193,7 @@ class HomeController extends Controller
     public function pricing()
     {
         $setting = getSetting();
-        $data['title']          = 'Pricing';
+        $data['title']          = __('main.pricing');
         $data['og_title']       = 'Pricing | TaponLink';
         $data['og_description'] = $setting->seo_meta_description;
         $data['og_image']       = $setting->site_logo;
@@ -205,7 +205,7 @@ class HomeController extends Controller
     public function helpCenter()
     {
         $setting = getSetting();
-        $data['title']          = 'Help Center';
+        $data['title']          = __('main.help_center');
         $data['og_title']       = 'Help Center | TaponLink';
         $data['og_description'] = $setting->seo_meta_description;
         $data['og_image']       = $setting->site_logo;
@@ -218,7 +218,7 @@ class HomeController extends Controller
     public function digitalBusinessCards()
     {
         $setting = getSetting();
-        $data['title']          = 'Digital Business Cards';
+        $data['title']          = __('main.digital_business_cards');
         $data['og_title']       = 'Digital Business Cards | TaponLink';
         $data['partners']       = DB::table('partners')->where('status',1)->orderBy('order_id','ASC')->get();
         $data['og_description'] = $setting->seo_meta_description;
@@ -231,7 +231,7 @@ class HomeController extends Controller
     public function businessContactManager()
     {
         $setting = getSetting();
-        $data['title']          = 'Digital Business Cards';
+        $data['title']          = __('main.business_contact_manager');
         $data['og_title']       = 'Digital Business Cards | TaponLink';
         $data['partners']       = DB::table('partners')->where('status',1)->orderBy('order_id','ASC')->get();
         $data['og_description'] = $setting->seo_meta_description;
@@ -244,7 +244,7 @@ class HomeController extends Controller
     public function sharingBusinessCard()
     {
         $setting = getSetting();
-        $data['title']          = 'Sharing Business Card';
+        $data['title']          = __('main.sharing_business_card');
         $data['og_title']       = 'Sharing Business Card | TaponLink';
         $data['faqs']           = DB::table('faqs')->where('status',1)->orderBy('order_id','asc')->get();
         $data['og_description'] = $setting->seo_meta_description;
@@ -257,7 +257,7 @@ class HomeController extends Controller
     public function nfcbusinesscards()
     {
         $setting = getSetting();
-        $data['title']          = 'NFC Business Cards';
+        $data['title']          = __('main.nFC_business_cards');
         $data['og_title']       = 'NFC Business Cards | TaponLink';
         $data['og_description'] = $setting->seo_meta_description;
         $data['og_image']       = $setting->site_logo;
@@ -328,7 +328,7 @@ class HomeController extends Controller
     public function emailsignature()
     {
         $setting = getSetting();
-        $data['title']          = 'Email Signature';
+        $data['title']          = __('main.email_signature');
         $data['og_title']       = 'Email Signature | TaponLink';
         $data['og_description'] = $setting->seo_meta_description;
         $data['og_image']       = $setting->site_logo;
@@ -341,7 +341,7 @@ class HomeController extends Controller
     public function businesscardscanner()
     {
         $setting = getSetting();
-        $data['title']          = 'Business Card Scanner';
+        $data['title']          = __('main.business_card_scanner');
         $data['og_title']       = 'Business Card Scanner | TaponLink';
         $data['og_description'] = $setting->seo_meta_description;
         $data['og_image']       = $setting->site_logo;
@@ -354,7 +354,7 @@ class HomeController extends Controller
     public function shop()
     {
         $setting = getSetting();
-        $data['title']          = 'Shop';
+        $data['title']          = __('main.shop');
         $data['og_title']       = 'Shop | TaponLink';
         $data['og_description'] = $setting->seo_meta_description;
         $data['og_image']       = $setting->site_logo;
@@ -366,22 +366,22 @@ class HomeController extends Controller
     public function trustReport()
     {
         $setting = getSetting();
-        $data['title']          = 'trust-report';
-        $data['og_title']       = 'trust-report | TaponLink';
+        $data['title']          = 'Trust Report';
+        $data['og_title']       = 'Trust Report | TaponLink';
         $data['og_description'] = $setting->seo_meta_description;
         $data['og_image']       = $setting->site_logo;
         $data['meta_keywords']  = $setting->seo_keywords;
+        $data['row']            = CustomPage::where('url_slug', 'trust-report')->where('is_active', 1)->firstOrFail();
         // $data['seo']            = Seo::where('page_slug', 'pricing')->first();
         // $data['plans']          = Plan::where('status', '1')->get();
         // return view('frontend.trust_report', $data);
-        $data['row']            = CustomPage::where('url_slug', 'trust-report')->where('is_active', 1)->firstOrFail();
         return view('frontend.custom_page', $data);
     }
 
     public function contactSales()
     {
         $setting = getSetting();
-        $data['title']          = 'Contact Sales';
+        $data['title']          = __('main.contact_sales');
         $data['og_title']       = 'Contact Sales | TaponLink';
         $data['og_description'] = $setting->seo_meta_description;
         $data['og_image']       = $setting->site_logo;
@@ -393,7 +393,7 @@ class HomeController extends Controller
     public function contact()
     {
         $setting = getSetting();
-        $data['title']          = 'Contact';
+        $data['title']          = __('main.contact');
         $data['og_title']       = 'Contact | TaponLink';
         $data['og_description'] = $setting->seo_meta_description;
         $data['og_image']       = $setting->site_logo;

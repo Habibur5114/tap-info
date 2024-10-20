@@ -109,7 +109,7 @@
                                         @csrf
                                         <div class="mb-3">
                                             <input type="file" class="dropify" name="image"
-                                                data-default-file="{{ getProfile($user->image) }}"  accept="image/*"/>
+                                                data-default-file="{{ getProfile($user->image) }}" accept="image/*" />
                                         </div>
                                         <div class="row">
                                             <div class="col-6">
@@ -126,8 +126,8 @@
                                                     <label for="" class="form-label">{{ __('main.last_name') }}
                                                         <span class="text-danger">*</span></label>
                                                     <input type="text" name="last_name"
-                                                        value="{{ $user->last_name ?? old('last_name') }}" class="form-control"
-                                                        required>
+                                                        value="{{ $user->last_name ?? old('last_name') }}"
+                                                        class="form-control" required>
                                                 </div>
                                             </div>
                                         </div>
@@ -145,8 +145,7 @@
                                                 value="{{ $user->phone ?? old('phone') }}" class="form-control" required>
                                             <input type="hidden" name="country_code" id="country_code"
                                                 value="{{ $user ? $user->country_code : '' }}">
-                                            <input type="hidden" name="dial_code" id="dial_code"
-                                                value="">
+                                            <input type="hidden" name="dial_code" id="dial_code" value="">
                                         </div>
 
                                         {{-- <div class="form-group">
@@ -222,8 +221,8 @@
                                             <label for="" class="form-label">{{ __('main.new_password') }} <span
                                                     class="text-danger">*</span></label>
                                             <div class="input-group input-group-flat">
-                                                <input type="password" name="newpassword" id="password-field"
-                                                    value="" class="form-control" required>
+                                                <input type="password" name="newpassword" id="password-field" value=""
+                                                    class="form-control" required>
                                                 <span class="input-group-text px-3">
                                                     <a href="javascript:void(0)"
                                                         class="link-secondary fa fa-fw fa-eye field-icon toggle-password"
@@ -386,20 +385,64 @@
     <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@24.5.0/build/js/intlTelInput.min.js"></script>
 
     <script>
+        // document.addEventListener("DOMContentLoaded", function() {
+        //     const input = document.querySelector("#phone");
+        //     const countryCodeInput = document.querySelector("#country_code");
+        //     const dialCodeInput = document.querySelector("#dial_code");
+
+        //     // Set initial country based on the user's stored country code, default to 'us' if not present
+        //     const initialCountry = countryCodeInput.value ? countryCodeInput.value : 'us';
+
+        //     if (input) {
+        //         // Initialize intlTelInput with the country code from the user data
+        //         const iti = window.intlTelInput(input, {
+        //             initialCountry: initialCountry,
+        //             separateDialCode: false, // Set to true to show the dial code separately
+        //             autoPlaceholder: false,
+        //             utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@24.5.0/build/js/utils.js",
+        //         });
+
+        //         // Set the dial code if the user has a stored value
+        //         if (dialCodeInput.value) {
+        //             iti.setNumber("+" + dialCodeInput.value + input.value);
+        //         }
+
+        //         $('form').on('submit', function(e) {
+        //             const countryData = iti.getSelectedCountryData();
+        //             countryCodeInput.value = countryData.iso2;
+        //             dialCodeInput.value = countryData.dialCode;
+        //         });
+
+        //         window.addEventListener("load", function() {
+        //             const initialCountryData = iti.getSelectedCountryData();
+        //             countryCodeInput.value = initialCountryData.iso2;
+        //             dialCodeInput.value = initialCountryData.dialCode;
+        //         });
+        //     }
+        // });
+
+
         document.addEventListener("DOMContentLoaded", function() {
-    const input = document.querySelector("#phone");
-    const countryCodeInput = document.querySelector("#country_code");
-    const dialCodeInput = document.querySelector("#dial_code");
+        const input = document.querySelector("#phone");
+        const countryCodeInput = document.querySelector("#country_code");
+        const dialCodeInput = document.querySelector("#dial_code");
 
-    // Set initial country based on the user's stored country code, default to 'us' if not present
-    const initialCountry = countryCodeInput.value ? countryCodeInput.value : 'us';
-
-    if (input) {
-        // Initialize intlTelInput with the country code from the user data
+        // Initialize intlTelInput with geoIpLookup
         const iti = window.intlTelInput(input, {
-            initialCountry: initialCountry,
-            separateDialCode: false, // Set to true to show the dial code separately
+            initialCountry: "auto",
+            separateDialCode: false, // Set to true if you want to show dial code separately
             autoPlaceholder: false,
+            geoIpLookup: function(callback) {
+                fetch('https://ipinfo.io?token=004e35e9856277') // Replace with your IPInfo token
+                    .then(response => response.json())
+                    .then(data => {
+                        const countryCode = data && data.country ? data.country.toLowerCase() : 'us';
+                        callback(countryCode);
+                    })
+                    .catch(() => {
+                        callback('us'); // Fallback to 'us' if there's an error
+                    });
+            },
             utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@24.5.0/build/js/utils.js",
         });
 
@@ -408,19 +451,20 @@
             iti.setNumber("+" + dialCodeInput.value + input.value);
         }
 
+        // On form submit
         $('form').on('submit', function(e) {
             const countryData = iti.getSelectedCountryData();
             countryCodeInput.value = countryData.iso2;
             dialCodeInput.value = countryData.dialCode;
         });
 
+        // Update hidden inputs on page load
         window.addEventListener("load", function() {
             const initialCountryData = iti.getSelectedCountryData();
             countryCodeInput.value = initialCountryData.iso2;
             dialCodeInput.value = initialCountryData.dialCode;
         });
-    }
-});
+    });
 
         // const phoneInput = document.querySelector("#phone");
         // const iti = window.intlTelInput(phoneInput, {

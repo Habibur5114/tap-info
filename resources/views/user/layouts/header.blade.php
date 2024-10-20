@@ -16,6 +16,38 @@
     <ul class="navbar-nav ml-auto">
         @php
             $lang_code = checkFrontLanguageSession() ?? geDefaultLanguage()->iso_code;
+            $languages = getAllLanguageWithFullData();
+            // Find the selected language from the collection
+            $selectedLanguage = $languages->firstWhere('iso_code', $lang_code);
+        @endphp
+        <li class="nav-link">
+            <div class="dropdown">
+                <a class="dropdown-toggle px-0 text-dark" href="#" role="button" id="dropdownMenuLink"
+                    data-toggle="dropdown" aria-expanded="false">
+                     <img class="flag" src="{{ asset($selectedLanguage->icon) }}"
+                                alt="{{ $lang_code == 'en' ? 'English' : ($lang_code == 'de' ? 'German' : 'German') }}">
+                    {{-- <img class="flag" src="{{ asset('assets/images/flags/' . ($lang_code == 'en' ? 'english' :
+                                ($lang_code == 'de' ? 'german' : 'german')) . '.png') }}"
+                                alt="{{ $lang_code == 'en' ? 'English' : ($lang_code == 'de' ? 'German' : 'German') }}"> --}}
+                    {{ getLanguageByKey(checkFrontLanguageSession()) }}
+                </a>
+                <ul class="dropdown-menu p-2" aria-labelledby="dropdownMenuLink">
+                    @foreach (getAllLanguageWithFullData() as $key => $language)
+                    <li class="languageSelection m-2" data-prefix-value="{{ $language->iso_code }}">
+                       {{-- @if($language->iso_code == 'en')
+                            <img class="flag" src="{{asset('assets/images/flags/english.png')}}" alt="English">
+                        @elseif ($language->iso_code == 'de')
+                            <img class="flag" src="{{asset('assets/images/flags/german.png')}}" alt="German">
+                        @endif --}}
+                        <img class="flag" src="{{asset($language->icon)}}" alt="">
+                       <span style="cursor: pointer;">{{ $language->name }}</span>
+                    </li>
+                    @endforeach
+                </ul>
+            </div>
+        </li>
+        {{-- @php
+            $lang_code = checkFrontLanguageSession() ?? geDefaultLanguage()->iso_code;
             // dd(getLanguageByKey($lang_code),getLanguageByKey(checkFrontLanguageSession()) );
         @endphp
         <li class="nav-link mr-3">
@@ -40,7 +72,7 @@
                     @endforeach
                 </ul>
             </div>
-        </li>
+        </li> --}}
         <li class="nav-item">
             <a class="nav-link p-0 mr-3" data-toggle="dropdown" href="#">
                 <img src="{{getProfile(auth()->user()->image)}}" width="35" alt="" class="rounded border">

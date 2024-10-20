@@ -1,7 +1,7 @@
 @extends('frontend.layouts2.master')
 
 @section('title')
-    {{ $title ?? 'Venmeo.de' }}
+    {{ $title ?? 'Taponlink' }}
 @endsection
 
 @section('meta')
@@ -32,14 +32,13 @@
                     <div class="col-md-8 p-3">
                         <div class="mt-2">
                             <p class="above-title text-start">NOT YOUR AVERAGE ADDRESS BOOK</p>
-                            <h2 class="heading-92 text-start">Business Contact
-                                Manager</h2>
+                            <h2 class="heading-92 text-start">{{__('main.business_contact_manager')}}</h2>
                             <p class="subheading---esig text-start">Treat your business contacts like business contacts
                                 with a contact manager made for professionals.</p>
                         </div>
                         <div class="pb-3">
                             <button class="btn btn-lg btn-primary px-5">
-                                Create Card
+                                {{__('main.create_card')}}
                             </button>
                         </div>
                     </div>
@@ -79,8 +78,8 @@
 <div class="pt-5 pb-8 mt-5">
     <div class="container">
         <div class="heading text-center">
-            <h2>Discover more about your contact manager</h2>
-            <p class="fs-6">Get the most out of your HiHello address book with these in-depth resources and guides.</p>
+            <h2>{{__('main.discover_more_about_your_contact_manager')}}</h2>
+            <p class="fs-6">{{__('main.get_the_most_out_of_your_Taponlink_address_book_with_these_in-depth_resources_and_guides')}}</p>
         </div>
         <div class="row d-flex justify-content-center">
             <div class="col-xl-10">
@@ -111,7 +110,7 @@
                     </div>
                 </div>
                 <div class="text-center">
-                    <button class="btn btn-primary">Learn More</button>
+                    <button class="btn btn-primary">{{__('main.learn_more')}}</button>
                 </div>
             </div>
         </div>

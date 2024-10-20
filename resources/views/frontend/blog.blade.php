@@ -101,7 +101,7 @@
                         <h4 class="card-title">Featured Blog Post Title</h4>
                         <p class="card-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque luctus...
                         </p>
-                        <a href="#" class="">Read More
+                        <a href="#" class="">{{__('main.read_more')}}
                             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
                                 stroke-linejoin="round" class="lucide lucide-move-right">
@@ -121,11 +121,11 @@
                 <div class="card blog-card h-100 border-0">
                     <img src="https://via.placeholder.com/600x400" class="card-img-top" alt="Blog Post 1">
                     <div class="card-body">
-                        <p class="text-muted">Posted on: January 1, 2024</p>
+                        <p class="text-muted">{{__('main.posted_on')}}: January 1, 2024</p>
                         <h5 class="card-title">Blog Post Title 1</h5>
                         <p class="card-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque luctus...
                         </p>
-                        <a href="#" class="">Read More
+                        <a href="#" class="">{{__('main.read_more')}}
                             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
                                 stroke-linejoin="round" class="lucide lucide-move-right">
@@ -142,11 +142,11 @@
                 <div class="card blog-card h-100 border-0">
                     <img src="https://via.placeholder.com/600x400" class="card-img-top" alt="Blog Post 2">
                     <div class="card-body">
-                        <p class="text-muted">Posted on: February 5, 2024</p>
+                        <p class="text-muted">{{__('main.posted_on')}}: February 5, 2024</p>
                         <h5 class="card-title">Blog Post Title 2</h5>
                         <p class="card-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin quis
                             risus...</p>
-                        <a href="#" class="">Read More
+                        <a href="#" class="">{{__('main.read_more')}}
                             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
                                 stroke-linejoin="round" class="lucide lucide-move-right">
@@ -163,11 +163,11 @@
                 <div class="card blog-card h-100 border-0">
                     <img src="https://via.placeholder.com/600x400" class="card-img-top" alt="Blog Post 3">
                     <div class="card-body">
-                        <p class="text-muted">Posted on: March 10, 2024</p>
+                        <p class="text-muted">{{__('main.posted_on')}}: March 10, 2024</p>
                         <h5 class="card-title">Blog Post Title 3</h5>
                         <p class="card-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc molestie...
                         </p>
-                        <a href="#" class="">Read More
+                        <a href="#" class="">{{__('main.read_more')}}
                             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
                                 stroke-linejoin="round" class="lucide lucide-move-right">
@@ -189,7 +189,7 @@
                 <div class="card-body">
                     <h5 class="card-title">Blog Post Title 1</h5>
                     <p class="card-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque luctus...</p>
-                    <a href="#" class="btn btn-primary">Read More</a>
+                    <a href="#" class="btn btn-primary">{{__('main.read_more')}}</a>
                 </div>
             </div>
         </div>
@@ -202,7 +202,7 @@
                     <h5 class="card-title">Blog Post Title 2</h5>
                     <p class="card-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin quis risus...
                     </p>
-                    <a href="#" class="btn btn-primary">Read More</a>
+                    <a href="#" class="btn btn-primary">{{__('main.read_more')}}</a>
                 </div>
             </div>
         </div>
@@ -214,7 +214,7 @@
                 <div class="card-body">
                     <h5 class="card-title">Blog Post Title 3</h5>
                     <p class="card-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc molestie...</p>
-                    <a href="#" class="btn btn-primary">Read More</a>
+                    <a href="#" class="btn btn-primary">{{__('main.read_more')}}</a>
                 </div>
             </div>
         </div>

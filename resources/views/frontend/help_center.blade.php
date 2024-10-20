@@ -1,6 +1,6 @@
 @extends('frontend.layouts2.master')
 @section('title')
-    {{ $title ?? 'Venmeo.de' }}
+    {{ $title ?? 'Taponlink' }}
 @endsection
 
 @section('meta')
@@ -28,7 +28,7 @@
 @section('content')
     <!-- ======================= breadcrumb start  ============================ -->
 @section('breadcrumb')
-    <li class="breadcrumb-item">Faq</li>
+    <li class="breadcrumb-item">{{__('main.help_center')}}</li>
 @endsection
 <!-- ======================= breadcrumb end  ============================ -->
 <!-- ======================= faq start  ============================ -->
@@ -41,7 +41,7 @@
 <section class="home__categories mt-5 mb-5">
     <div class="container">
         <section class="knowledge-base">
-            <h3 class="fw-bolder">Categories</h3>
+            <h3 class="fw-bolder">{{__('main.categories')}}</h3>
             <section class="">
                 <div class="row gy-3">
                     <div class="col-xl-4 col-lg-4 col-md-6">

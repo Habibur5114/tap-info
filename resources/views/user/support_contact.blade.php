@@ -3,7 +3,7 @@
 @section('title')
     {{ $title ?? 'Taponlink' }}
 @endsection
-@section('contact', 'active')
+@section('support', 'active')
 
 @push('style')
     <style>

@@ -1,6 +1,6 @@
 @extends('frontend.layouts2.master')
 @section('title')
-{{ $title ?? 'Venmeo.de' }}
+{{ $title ?? 'Taponlink' }}
 @endsection
 
 @section('meta')
@@ -40,7 +40,7 @@
                                 </div>
                             </div>
                             <div class="align-self-start justify-content-start">
-                                <h5 class="mb-1">{{ __('messages.common.address') }}</h5>
+                                <h5 class="mb-1">{{ __('main.address') }}</h5>
                                 <address>{!! nl2br(e($setting->address ?? '')) !!}</address>
                             </div>
                         </div>
@@ -51,7 +51,7 @@
                                 </div>
                             </div>
                             <div>
-                                <h5 class="mb-1">{{ __('messages.common.phone') }}</h5>
+                                <h5 class="mb-1">{{ __('main.phone') }}</h5>
                                 <p class="mb-0">
                                     <a href="tel:{{ $setting->phone_no ?? '' }}" class="link-body">{{ $setting->phone_no ?? '' }}</a>
                                 </p>
@@ -64,7 +64,7 @@
                                 </div>
                             </div>
                             <div>
-                                <h5 class="mb-1">{{ __('messages.common.email') }}</h5>
+                                <h5 class="mb-1">{{ __('main.email') }}</h5>
                                 <p class="mb-0">
                                     <a href="mailto:{{ $setting->email ?? '' }}" class="link-body">{{ $setting->email ?? '' }}</a>
                                 </p>
@@ -75,39 +75,39 @@
                 <div class="col-lg-7">
                     <div class="contact-form ">
                         <div class="mb-5">
-                            <h1>{{ __('messages.contact.leave_message') }}</h1>
-                            <h5>{{ __('messages.contact.reach_out_us') }}</h5>
+                            <h1>{{ __('main.leave_message')}}</h1>
+                            <h5>{{ __('main.reach_out_us') }}</h5>
                         </div>
                         <form action="{{route('frontend.contact-form.submit')}}" method="post">
                             @csrf
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="mb-3">
-                                        <label for="first_name" class="form-label">{{ __('messages.common.first_name') }} <span
+                                        <label for="first_name" class="form-label">{{ __('main.first_name') }} <span
                                                 class="text-danger">*</span></label>
                                         <input type="text" name="first_name" autofocus id="first_name" value="{{old('first_name')}}"
-                                            class="form-control" required placeholder="{{ __('messages.placeholder.your_first_name') }}">
+                                            class="form-control" required placeholder="{{ __('main.first_name') }}">
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="mb-3">
-                                        <label for="last_name" class="form-label">{{ __('messages.common.last_name') }} <span
+                                        <label for="last_name" class="form-label">{{ __('main.last_name') }} <span
                                                 class="text-danger">*</span></label>
                                         <input type="text" name="last_name" id="last_name" class="form-control" required
-                                            placeholder="{{ __('messages.placeholder.your_last_name') }}" value="{{old('last_name')}}">
+                                            placeholder="{{ __('main.last_name') }}" value="{{old('last_name')}}">
                                     </div>
                                 </div>
                                 <div class="col-12">
                                     <div class="mb-3">
-                                        <label for="email" class="form-label">{{ __('messages.common.email') }} <span
+                                        <label for="email" class="form-label">{{ __('main.email') }} <span
                                                 class="text-danger">*</span></label>
                                         <input type="email" name="email" id="email" class="form-control" required
-                                            placeholder="{{ __('messages.placeholder.your_email') }}" value="{{old('email')}}">
+                                            placeholder="{{ __('main.email') }}" value="{{old('email')}}">
                                     </div>
                                 </div>
                                 <div class="col-12">
                                     <div class="mb-3">
-                                        <label for="message" class="form-label">{{ __('messages.common.message') }} <span
+                                        <label for="message" class="form-label">{{ __('main.message') }} <span
                                                 class="text-danger">*</span></label>
                                         <textarea name="message" id="message" class="form-control"
                                             placeholder="{{ __('messages.placeholder.your_message') }}" cols="30" rows="5">{{old('message')}}</textarea>
@@ -115,7 +115,7 @@
                                 </div>
                                 <div class="col-12">
                                     <button type="submit" class="btn btn-primary px-4">
-                                        {{ __('messages.common.submit') }}
+                                        {{ __('main.submit') }}
                                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
                                             viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                             stroke-linecap="round" stroke-linejoin="round"
