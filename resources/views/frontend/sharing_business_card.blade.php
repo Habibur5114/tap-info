@@ -1,7 +1,7 @@
 @extends('frontend.layouts2.master')
 
 @section('title')
-    {{ $title ?? 'Venmeo.de' }}
+    {{ $title ?? 'Taponlink' }}
 @endsection
 
 @section('meta')
@@ -23,7 +23,7 @@
 @section('content')
     <!-- ======================= breadcrumb start  ============================ -->
 @section('breadcrumb')
-    <li class="breadcrumb-item">{{ __('messages.common.pricing') }}</li>
+    <li class="breadcrumb-item">{{ __('main.sharing_business_card') }}</li>
 @endsection
 <!-- ======================= breadcrumb end  ============================ -->
 
@@ -43,7 +43,7 @@
                 </div>
                 <div class=" pb-3">
                     <button class="btn btn-lg btn-primary px-5">
-                        Create Card
+                        {{__('main.create_card')}}
                     </button>
                 </div>
             </div>
@@ -144,7 +144,7 @@
                     <path d="M8.7 10.7l6.6 -3.4" />
                     <path d="M8.7 13.3l6.6 3.4" />
                 </svg>
-                <h3>How to share your digital business card</h3>
+                <h3>{{__('main.how_to_share_your_digital_business_card')}}</h3>
             </div>
            <div class="row d-flex justify-content-center gy-3">
                 <div class="col-4">
@@ -163,7 +163,7 @@
                             <img src="{{asset('assets/front/images/icons/2.svg')}}" alt="" width="50" class="img-fluid">
                         </div>
                         <div class="fs-5 text-center">
-                            <p>Ask your new contact to aim their camera at your HiHello code</p>
+                            <p>Ask your new contact to aim their camera at your Taponlink code</p>
                         </div>
                     </div>
                 </div>
@@ -195,7 +195,7 @@
     <div class="our_partner pt-5 pb-8 bg-primary">
         <div class="container">
             <div class="heading text-center pb-5">
-                <h3 class="text-white">See what it's like to receive a HiHello card</h3>
+                <h3 class="text-white">{{__('main.see_what_it_like_to_receive_a_taponlink_card')}}</h3>
             </div>
             <div class="text-center">
                 <img src="{{asset('assets/front/images/qr_code.webp')}}" class="img-fluid" alt="" style="max-width: 150px">
@@ -209,7 +209,7 @@
         <div class="row gy-4 gy-xl-0 d-flex justify-content-center">
             <div class="col-xl-9 position-relative">
                 <div class="heading_sec mb-5 text-center">
-                    <h3>Frequently Asked Questions</h3>
+                    <h3>{{__('main.frequently_asked_questions')}}</h3>
                 </div>
                 <div class="accordion accordion-flush" id="accordionFlushExample">
                     @foreach ($faqs as $key => $faq )

@@ -48,7 +48,7 @@
         const input = document.querySelector("#phone");
         window.intlTelInput(input, {
             initialCountry: "us",
-            separateDialCode: true,
+            separateDialCode: false,
             autoPlaceholder: false,
             utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@24.5.0/build/js/utils.js",
         });

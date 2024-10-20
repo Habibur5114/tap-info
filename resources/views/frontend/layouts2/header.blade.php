@@ -31,30 +31,49 @@
                             <div class="dropdown">
                                 <button class="nav-link bg-transparent border-0 dropdown-toggle" type="button"
                                     data-bs-toggle="dropdown" aria-expanded="false">
-                                    Platform
+                                    {{__('main.Platform')}}
                                     <i class="dropdown_icon fa-solid fa-angle-down"></i>
                                 </button>
                                 <ul class="dropdown-menu">
                                     <div class="dropdown_menu">
                                         <div class="bg-white p-4 w-auto p-lg-0">
-                                            <h6 class="text-uppercase">Features</h6>
-                                            <li><a class="dropdown-item" href="#">Digital
-                                                    Business Cards</a> </li>
-                                            <li><a class="dropdown-item" href="#">Email
-                                                    Signatures</a> </li>
-                                            <li><a class="dropdown-item" href="#">Virtual
-                                                    Backgrounds</a> </li>
+                                            <h6 class="text-uppercase">{{__('main.Features')}}</h6>
+                                            <li>
+                                                <a class="dropdown-item" href="{{route('frontend.digital-business-cards')}}">
+                                                    {{__('main.digital_business_cards')}}
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a class="dropdown-item" href="{{route('frontend.email-signature')}}">
+                                                    {{__('main.email_signature')}}
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a class="dropdown-item" href="#">
+                                                    {{__('main.virtual_backgrounds')}}
+                                                </a>
+                                             </li>
                                             <div class="border-bottom border-light-subtle py-2 mb-3"></div>
-                                            <h6 class="text-uppercase">Tools</h6>
-                                            <li><a class="dropdown-item" href="#">Sharing Your
-                                                    Card</a> </li>
-                                            <li><a class="dropdown-item" href="#">Business
-                                                    Contact Manager</a>
+                                            <h6 class="text-uppercase">{{__('main.Tools')}}</h6>
+                                            <li>
+                                                <a class="dropdown-item" href="">
+                                                    {{__('main.sharing_your_card')}}
+                                                </a>
                                             </li>
-                                            <li><a class="dropdown-item" href="#">Business Card
-                                                    Scanner</a> </li>
-                                            <li><a class="dropdown-item" href="#">NFC Business
-                                                    Cards</a> </li>
+                                            <li>
+                                                <a class="dropdown-item" href="{{route('frontend.business-contact-manager')}}">{{__('main.business_contact_manager')}}
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a class="dropdown-item" href="{{route('frontend.business-card-scanner')}}">
+                                                    {{__('main.business_card_scanner')}}
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a class="dropdown-item" href="{{route('frontend.NFC-business-cards')}}">
+                                                    {{__('main.nFC_business_cards')}}
+                                                </a>
+                                            </li>
                                         </div>
                                     </div>
                                 </ul>
@@ -62,19 +81,18 @@
                             <div class="dropdown">
                                 <button class="nav-link bg-transparent border-0 dropdown-toggle" type="button"
                                     data-bs-toggle="dropdown" aria-expanded="false">
-                                    Solutions
+                                    {{__('main.Solutions')}}
                                     <i class="dropdown_icon fa-solid fa-angle-down"></i>
                                 </button>
                                 <ul class="dropdown-menu">
                                     <div class="dropdown_menu">
                                         <div class="bg-white p-4 w-auto p-lg-0">
-                                            <h6 class="text-uppercase">Plans
-                                                for</h6>
-                                            <li><a class="dropdown-item" href="#">Individuals</a></li>
-                                            <li><a class="dropdown-item" href="#">Small and
-                                                    Mid-Sized Businesses</a>
+                                            <h6 class="text-uppercase">{{__('main.plans_for')}}</h6>
+                                            <li><a class="dropdown-item" href="#">{{__('main.Individuals')}}</a></li>
+                                            <li>
+                                                <a class="dropdown-item" href="#">{{__('main.Small_and_Mid-Sized_Businesses')}}</a>
                                             </li>
-                                            <li><a class="dropdown-item" href="#">Enterprise</a>
+                                            <li><a class="dropdown-item" href="#">{{__('main.Enterprise')}}</a>
                                             </li>
                                         </div>
                                     </div>
@@ -83,35 +101,39 @@
                             <div class="dropdown">
                                 <button class="nav-link bg-transparent border-0 dropdown-toggle" type="button"
                                     data-bs-toggle="dropdown" aria-expanded="false">
-                                    Resources
+                                    {{__('main.Resources')}}
                                     <i class="dropdown_icon fa-solid fa-angle-down"></i>
                                 </button>
                                 <ul class="dropdown-menu resource_menu">
                                     <div class="dropdown_menu">
                                         <div class="bg-white p-4 w-auto p-lg-0">
-                                            <h6 class="text-uppercase">Learn</h6>
-                                            <li><a class="dropdown-item" href="#">Blog</a> </li>
-                                            <li><a class="dropdown-item" href="#">Help Center</a>
+                                            <h6 class="text-uppercase">{{__('main.Learn')}}</h6>
+                                            <li>
+                                                <a class="dropdown-item" href="{{route('frontend.blogs')}}">
+                                                    {{__('main.blog')}}
+                                                </a>
                                             </li>
-                                            <li><a class="dropdown-item" href="#">Security</a>
+                                            <li><a class="dropdown-item" href="{{route('frontend.help.center')}}">{{__('main.help_center')}}</a>
                                             </li>
-                                            <li><a class="dropdown-item" href="#">Privacy</a>
+                                            <li><a class="dropdown-item" href="#">{{__('main.Security')}}</a>
                                             </li>
-                                            <li><a class="dropdown-item" href="#">FAQ</a> </li>
+                                            <li><a class="dropdown-item" href="#">{{__('main.Privacy')}}</a>
+                                            </li>
+                                            <li><a class="dropdown-item" href="{{route('frontend.faq')}}">{{__('main.faq')}}</a> </li>
                                             <div class="border-bottom border-light-subtle py-2 mb-3"></div>
-                                            <h6 class="text-uppercase">company</h6>
-                                            <li><a class="dropdown-item" href="#">About Us</a>
+                                            <h6 class="text-uppercase">{{__('main.company')}}</h6>
+                                            <li><a class="dropdown-item" href="{{route('frontend.about')}}">{{__('main.aboutus')}}</a>
                                             </li>
-                                            <li><a class="dropdown-item" href="#">Careers</a>
+                                            <li><a class="dropdown-item" href="#">{{__('main.Careers')}}</a>
                                             </li>
-                                            <li><a class="dropdown-item" href="#">Press</a> </li>
-                                            <li><a class="dropdown-item" href="#">Legal</a> </li>
+                                            <li><a class="dropdown-item" href="#">{{__('main.Press')}}</a> </li>
+                                            <li><a class="dropdown-item" href="#">{{__('main.Legal')}}</a> </li>
                                         </div>
                                     </div>
                                 </ul>
                             </div>
                             <li class="nav-item">
-                                <a class="nav-link" href="{{route('frontend.pricing')}}">Pricing</a>
+                                <a class="nav-link" href="{{route('frontend.pricing')}}">{{__('main.pricing')}}</a>
                             </li>
                         @endif
                     </ul>
@@ -144,7 +166,7 @@
                             <a href="{{ route('logout') }}"
                                 onclick="event.preventDefault(); document.getElementById('logout-form').submit();"
                                 class="btn btn-light login mb-3 mb-lg-0 me-0 me-lg-2 me-xl-3">
-                                Logout
+                                {{__('main.logout')}}
                             </a>
 
                             <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
@@ -152,17 +174,17 @@
                             </form>
                         @else
                             <li class="nav-item me-0 me-lg-2 me-xl-3 d-none d-lg-block">
-                                <a class="nav-link" href="{{route('frontend.contact-sales')}}">Contact Sales</a>
+                                <a class="nav-link" href="{{route('frontend.contact-sales')}}">{{__('main.contact_sales')}}</a>
                             </li>
                             <li class="nav-item">
                                 @guest
                                     <a href="{{ route('login') }}"
                                         class="btn btn-light login mb-3 mb-lg-0 me-0 me-lg-2 me-xl-3">
-                                        Log In
+                                        {{__('main.Log in')}}
                                     </a>
                                 @endguest
                                 <a href="{{auth()->check() ? route('user.card.create') : route('register') }}" class="btn btn-primary">
-                                    Create a FREE Card
+                                    {{__('main.Create_a_FREE_Card')}}
                                 </a>
                             </li>
                         @endif

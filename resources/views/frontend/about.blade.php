@@ -1,7 +1,7 @@
 @extends('frontend.layouts2.master')
 
 @section('title')
-    {{ $title ?? 'Venmeo.de' }}
+    {{ $title ?? 'Taponlink' }}
 @endsection
 
 @section('meta')
@@ -14,14 +14,14 @@
 
 @push('style')
     <style>
-        
+
     </style>
 @endpush
 
 @section('content')
     <!-- ======================= breadcrumb start  ============================ -->
 @section('breadcrumb')
-    <li class="breadcrumb-item">About Us</li>
+    <li class="breadcrumb-item">{{__('main.aboutus')}}</li>
 @endsection
 <!-- ======================= breadcrumb end  ============================ -->
 
@@ -33,16 +33,15 @@
             class="about-banner-image img-fluid w-100">
         <!-- Mission Text -->
         <div class="mission-text position-absolute">
-            <h2 class="text-white text-center">Our Mission</h2>
-            <p class="text-white text-center">We aim to help people strengthen relationships and amplify the power of
-                their network.</p>
+            <h2 class="text-white text-center">{{__('main.our_mission')}}</h2>
+            <p class="text-white text-center">{{__('main.we_aim_to_help_people_strengthen_relationships_and_amplify_the_power_of_their_network')}}</p>
         </div>
     </div>
 </div>
 <div class="pt-5 pb-8 mt-3">
     <div class="container">
         <div class="heading text-center">
-            <h3 class="fw-bold">The Story Behind HiHello</h3>
+            <h3 class="fw-bold">The Story Behind Taponlink</h3>
         </div>
         <div class="row d-flex justify-content-center mt-3">
             <div class="col-xl-8 about-content">
@@ -81,7 +80,7 @@
     <div class="pt-5 pb-8 mt-3">
         <div class="container">
             <div class="heading text-center">
-                <h3 class="fw-bold">HiHello Co-founders</h3>
+                <h3 class="fw-bold">Taponlink Co-founders</h3>
             </div>
             <div class="row d-flex justify-content-center mt-3">
                 <div class="col-xl-8 about-content">

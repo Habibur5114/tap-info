@@ -1,7 +1,7 @@
 @extends('frontend.layouts2.master')
 
 @section('title')
-    {{ $title ?? 'Venmeo.de' }}
+    {{ $title ?? 'Taponlink' }}
 @endsection
 
 @section('meta')
@@ -25,7 +25,7 @@
 @section('content')
     <!-- ======================= breadcrumb start  ============================ -->
 @section('breadcrumb')
-    <li class="breadcrumb-item">{{ __('messages.common.pricing') }}</li>
+    <li class="breadcrumb-item">{{ __('main.nFC_business_cards') }}</li>
 @endsection
 <!-- ======================= breadcrumb end  ============================ -->
 
@@ -44,7 +44,7 @@
                         </div>
                         <div class="pb-3">
                             <button class="btn btn-lg btn-primary px-5">
-                                Create Card
+                                {{__('main.create_card')}}
                             </button>
                         </div>
                     </div>
@@ -62,7 +62,7 @@
 <div class="pt-5 pb-8 mt-5">
     <div class="container">
         <div class="heading text-center mb-5">
-            <h3>Our NFC Card Range</h3>
+            <h3>{{__('main.our_nfc_card_range')}}</h3>
         </div>
         <div class="row">
             <!-- NFC Card 1 -->
@@ -188,7 +188,7 @@
 @if ($partners && count($partners) > 0)
 <div class="reviews-section pt-5 pb-5 position-relative overflow-hidden">
     <div class="reviews_wrapper">
-        <h4 class="text-center">Our Partner's Comments</h4>
+        <h4 class="text-center">{{__('main.our_partner_comments')}}</h4>
         <div id="carouselTicker-destructor-example" class="carouselTicker">
             <ul class="carouselTicker__list">
                 @foreach ($partners as $key => $partner)
@@ -209,8 +209,8 @@
 
 <div class="mt-2 mb-5">
     <div class="hero-header text-center mt-5 mb-5">
-        <h1 class="heading-53">Get in touch with our sales team</h1>
-        <div class="text-block-29">Have a general question about our product, plans, or something else?</div>
+        <h1 class="heading-53">{{__('main.get_in_touch_with_our_sales_team')}}</h1>
+        <div class="text-block-29">{{__('main.have_a_general_question_about_our_product_plans_or_something_else')}}</div>
     </div>
     <div class="row d-flex justify-content-center">
         <div class="col-xl-6">
@@ -218,20 +218,20 @@
                 @csrf
                 <div class="row">
                     <div class="col-md-6 mb-3">
-                        <label for="firstName" class="form-label">First Name <span class="text-danger">*</span></label>
+                        <label for="firstName" class="form-label">{{__('main.first_name')}} <span class="text-danger">*</span></label>
                         <input type="text" class="form-control" id="firstName" name="first_name"
                             required>
                     </div>
                     <div class="col-md-6 mb-3">
-                        <label for="lastName" class="form-label">Last Name <span class="text-danger">*</span></label>
+                        <label for="lastName" class="form-label">{{__('main.last_name')}}<span class="text-danger">*</span></label>
                         <input type="text" class="form-control" id="lastName" name="last_name" required>
                     </div>
                     <div class="col-md-6 mb-3">
-                        <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
+                        <label for="email" class="form-label">{{__('main.email')}}<span class="text-danger">*</span></label>
                         <input type="email" class="form-control" id="email" name="email" required>
                     </div>
                     <div class="col-md-6 mb-3">
-                        <label for="phone" class="form-label">Phone number <span class="text-danger">*</span></label>
+                        <label for="phone" class="form-label">{{__('main.phone_number')}}<span class="text-danger">*</span></label>
                         <div class="input-group">
                             <input type="tel" class="form-control bg-transparent" id="phone"
                                 name="phone" required>
@@ -240,18 +240,17 @@
                         </div>
                     </div>
                     <div class="col-md-12 mb-3">
-                        <label for="jobtitle" class="form-label">Job title <span class="text-danger">*</span></label>
+                        <label for="jobtitle" class="form-label">{{__('main.job_title')}}<span class="text-danger">*</span></label>
                         <input type="text" class="form-control" id="jobtitle" name="jobtitle" required>
                     </div>
                     <div class="col-md-12 mb-3">
-                        <label for="website_url" class="form-label">Website URL</label>
+                        <label for="website_url" class="form-label">{{__('main.website_url')}}</label>
                         <input type="text" class="form-control" id="website_url" name="website_url">
                     </div>
                     <div class="col-md-12 mb-3">
-                        <label for="employee_number" class="form-label">Number of employees at company <span class="text-danger">*</span></label>
+                        <label for="employee_number" class="form-label">{{__('main.number_of_employees_at_company')}} <span class="text-danger">*</span></label>
                         <select name="employee_number" id="employee_number" class="form-select form-control">
-                            <option disabled="" value="">What is the total number of employees at
-                                your company?</option>
+                            <option disabled="" value="">{{__('main.what_is_the_total_number_of_employees_at_your_company')}}</option>
                             <option value="5-100">5-100</option>
                             <option value="101-1000">101-1000</option>
                             <option value="1001-5000">1001-5000</option>
@@ -259,7 +258,7 @@
                         </select>
                     </div>
                     <div class="col-md-12 mb-5 d-flex justify-content-center">
-                        <button class="btn btn-primary" type="submit">Schedule a Demo</button>
+                        <button class="btn btn-primary" type="submit">{{__('main.schedule_a_demo')}}</button>
                     </div>
                 </div>
             </form>
@@ -273,35 +272,73 @@
 @push('script')
 {{-- <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@24.5.0/build/js/intlTelInput.min.js"></script> --}}
 <script>
-    document.addEventListener("DOMContentLoaded", function () {
-    const input = document.querySelector("#phone");
-    const countryCodeInput = document.querySelector("#country_code");
-    const countryNameInput = document.querySelector("#country_name");
+//     document.addEventListener("DOMContentLoaded", function () {
+//     const input = document.querySelector("#phone");
+//     const countryCodeInput = document.querySelector("#country_code");
+//     const countryNameInput = document.querySelector("#country_name");
 
-    // Initialize intl-tel-input
-    const iti = window.intlTelInput(input, {
-        initialCountry: "us",
-        separateDialCode: true,
-        autoPlaceholder: false,
-        utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@24.5.0/build/js/utils.js",
+//     // Initialize intl-tel-input
+//     const iti = window.intlTelInput(input, {
+//         initialCountry: "us",
+//         separateDialCode: true,
+//         autoPlaceholder: false,
+//         utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@24.5.0/build/js/utils.js",
+//     });
+
+//     // Populate hidden inputs on load if a country is selected
+//     if (iti.getSelectedCountryData()) {
+//         const selectedCountryData = iti.getSelectedCountryData();
+//         console.log(selectedCountryData);
+
+//         countryCodeInput.value = selectedCountryData.dialCode;
+//         countryNameInput.value = selectedCountryData.iso2;
+//     }
+
+//     // Update hidden inputs whenever the country changes
+//     input.addEventListener("countrychange", function () {
+//         const selectedCountryData = iti.getSelectedCountryData();
+//         countryCodeInput.value = selectedCountryData.dialCode;
+//         countryNameInput.value = selectedCountryData.iso2;
+//     });
+// });
+document.addEventListener("DOMContentLoaded", function () {
+        const input = document.querySelector("#phone");
+        const countryCodeInput = document.querySelector("#country_code");
+        const countryNameInput = document.querySelector("#country_name");
+
+        // Initialize intl-tel-input with user's location-based initial country
+        const iti = window.intlTelInput(input, {
+            initialCountry: "auto",
+            separateDialCode: true,
+            autoPlaceholder: false,
+            geoIpLookup: function(callback) {
+                fetch('https://ipinfo.io?token=004e35e9856277') // Replace with your IPInfo token
+                    .then(response => response.json())
+                    .then(data => {
+                        const countryCode = data && data.country ? data.country.toLowerCase() : 'us';
+                        callback(countryCode);
+                    })
+                    .catch(() => {
+                        callback('us'); // Default to 'us' if there's an error
+                    });
+            },
+            utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@24.5.0/build/js/utils.js",
+        });
+
+        // Populate hidden inputs on load if a country is selected
+        if (iti.getSelectedCountryData()) {
+            const selectedCountryData = iti.getSelectedCountryData();
+            countryCodeInput.value = selectedCountryData.dialCode;
+            countryNameInput.value = selectedCountryData.iso2;
+        }
+
+        // Update hidden inputs whenever the country changes
+        input.addEventListener("countrychange", function () {
+            const selectedCountryData = iti.getSelectedCountryData();
+            countryCodeInput.value = selectedCountryData.dialCode;
+            countryNameInput.value = selectedCountryData.iso2;
+        });
     });
-
-    // Populate hidden inputs on load if a country is selected
-    if (iti.getSelectedCountryData()) {
-        const selectedCountryData = iti.getSelectedCountryData();
-        console.log(selectedCountryData);
-
-        countryCodeInput.value = selectedCountryData.dialCode;
-        countryNameInput.value = selectedCountryData.iso2;
-    }
-
-    // Update hidden inputs whenever the country changes
-    input.addEventListener("countrychange", function () {
-        const selectedCountryData = iti.getSelectedCountryData();
-        countryCodeInput.value = selectedCountryData.dialCode;
-        countryNameInput.value = selectedCountryData.iso2;
-    });
-});
 
 </script>
 @endpush

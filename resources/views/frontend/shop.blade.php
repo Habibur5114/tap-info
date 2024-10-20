@@ -1,7 +1,7 @@
 @extends('frontend.layouts2.master')
 
 @section('title')
-    {{ $title ?? 'Venmeo.de' }}
+    {{ $title ?? 'Taponlink' }}
 @endsection
 
 @section('meta')
@@ -39,13 +39,13 @@
 @section('content')
     <!-- ======================= breadcrumb start  ============================ -->
 @section('breadcrumb')
-    <li class="breadcrumb-item">{{ __('messages.common.pricing') }}</li>
+    <li class="breadcrumb-item">{{ __('main.shop') }}</li>
 @endsection
 <!-- ======================= breadcrumb end  ============================ -->
 <div class="container py-5">
     <div class="text-center mb-4">
-        <h1 class="fw-bold">Our Shop</h1>
-        <p class="fs-6">Discover our collection of products</p>
+        <h1 class="fw-bold">{{__('main.our_shop')}}</h1>
+        <p class="fs-6">{{__('main.discover_our_collection_of_products')}}</p>
     </div>
 
     <div class="row gy-3">
@@ -65,7 +65,7 @@
                             <path
                                 d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
                         </svg>
-                        Add to Cart
+                        {{__('main.add_to_cart')}}
                     </a>
                 </div>
             </div>
@@ -87,7 +87,7 @@
                             <path
                                 d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
                         </svg>
-                        Add to Cart
+                       {{__('main.add_to_cart')}}
                     </a>
                 </div>
             </div>
@@ -109,7 +109,7 @@
                             <path
                                 d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
                         </svg>
-                        Add to Cart
+                       {{__('main.add_to_cart')}}
                     </a>
                 </div>
             </div>
@@ -131,7 +131,7 @@
                             <path
                                 d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
                         </svg>
-                        Add to Cart
+                       {{__('main.add_to_cart')}}
                     </a>
                 </div>
             </div>
@@ -151,7 +151,7 @@
                             <path
                                 d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
                         </svg>
-                        Add to Cart
+                       {{__('main.add_to_cart')}}
                     </a>
                 </div>
             </div>
@@ -171,7 +171,7 @@
                             <path
                                 d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
                         </svg>
-                        Add to Cart
+                       {{__('main.add_to_cart')}}
                     </a>
                 </div>
             </div>
@@ -191,7 +191,7 @@
                             <path
                                 d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
                         </svg>
-                        Add to Cart
+                       {{__('main.add_to_cart')}}
                     </a>
                 </div>
             </div>
@@ -211,7 +211,7 @@
                             <path
                                 d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
                         </svg>
-                        Add to Cart
+                       {{__('main.add_to_cart')}}
                     </a>
                 </div>
             </div>

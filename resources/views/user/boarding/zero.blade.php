@@ -105,31 +105,69 @@
 @push('script')
     <script>
         document.addEventListener("DOMContentLoaded", function() {
-            const input = document.querySelector("#phone_number");
-            const countryCodeInput = document.querySelector("#country_code");
-            const dialCodeInput = document.querySelector("#dial_code");
-            const initialCountry = "{{ $card ? $card['country_code'] : 'us' }}";
+        const input = document.querySelector("#phone_number");
+        const countryCodeInput = document.querySelector("#country_code");
+        const dialCodeInput = document.querySelector("#dial_code");
+        const initialCountry = "{{ $card ? $card['country_code'] : 'us' }}";
 
-            if (input) {
-                // Initialize intlTelInput with the country code from the card data
-                const iti = window.intlTelInput(input, {
-                    initialCountry: initialCountry,
-                    separateDialCode: false,
-                    autoPlaceholder: false,
-                    utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@24.5.0/build/js/utils.js",
-                });
-                // On form submit
-                $('form').on('submit', function(e) {
-                    // Get the selected country data
-                    const countryData = iti.getSelectedCountryData();
-                    // Store the selected country code (ISO code) and dial code
-                    countryCodeInput.value = countryData.iso2;
-                    dialCodeInput.value = countryData.dialCode;
-                    // Continue to submit the form
-                    this.submit();
-                });
-            }
-        });
+        if (input) {
+            // Initialize intlTelInput with geoIpLookup
+            const iti = window.intlTelInput(input, {
+                initialCountry: "auto",
+                separateDialCode: false,
+                autoPlaceholder: false,
+                geoIpLookup: function(callback) {
+                    fetch('https://ipinfo.io?token=004e35e9856277') // Replace with your IPInfo token
+                        .then(response => response.json())
+                        .then(data => {
+                            const countryCode = data && data.country ? data.country.toLowerCase() : initialCountry;
+                            callback(countryCode);
+                        })
+                        .catch(() => {
+                            callback(initialCountry); // Fallback to the initial country if there's an error
+                        });
+                },
+                utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@24.5.0/build/js/utils.js",
+            });
+
+            // On form submit
+            $('form').on('submit', function(e) {
+                // Get the selected country data
+                const countryData = iti.getSelectedCountryData();
+                // Store the selected country code (ISO code) and dial code
+                countryCodeInput.value = countryData.iso2;
+                dialCodeInput.value = countryData.dialCode;
+                // Continue to submit the form
+                this.submit();
+            });
+        }
+    });
+        // document.addEventListener("DOMContentLoaded", function() {
+        //     const input = document.querySelector("#phone_number");
+        //     const countryCodeInput = document.querySelector("#country_code");
+        //     const dialCodeInput = document.querySelector("#dial_code");
+        //     const initialCountry = "{{ $card ? $card['country_code'] : 'us' }}";
+
+        //     if (input) {
+        //         // Initialize intlTelInput with the country code from the card data
+        //         const iti = window.intlTelInput(input, {
+        //             initialCountry: initialCountry,
+        //             separateDialCode: false,
+        //             autoPlaceholder: false,
+        //             utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@24.5.0/build/js/utils.js",
+        //         });
+        //         // On form submit
+        //         $('form').on('submit', function(e) {
+        //             // Get the selected country data
+        //             const countryData = iti.getSelectedCountryData();
+        //             // Store the selected country code (ISO code) and dial code
+        //             countryCodeInput.value = countryData.iso2;
+        //             dialCodeInput.value = countryData.dialCode;
+        //             // Continue to submit the form
+        //             this.submit();
+        //         });
+        //     }
+        // });
     </script>
 
     {{-- <script>

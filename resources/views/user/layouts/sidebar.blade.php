@@ -127,7 +127,7 @@
                         </p>
                     </a>
                 </li>
-                <li class="nav-item mb-2"><a href="{{ route('user.support.index') }}" class="nav-link"><p><i class="fa fa-message"></i> {{__('main.Support')}}</p></a></li>
+                <li class="nav-item mb-2"><a href="{{ route('user.support.index') }}" class="nav-link @yield('support')"><p><i class="fa fa-message"></i> {{__('main.Support')}}</p></a></li>
                 <li class="nav-item mb-2"><a href="{{ route('frontend.help.center') }}"  target="_blank" class="nav-link"><p><i class="fa fa-question-circle"></i> {{__('main.help_center')}}</p></a></li>
                 {{-- <li class="nav-item mb-2">
                     <a href="{{ route('logout') }}" class="nav-link" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">

@@ -40,12 +40,12 @@
                             <div class="form-check">
                                 <input class="form-check-input shadow-none" type="checkbox"  name="remember" value="1" id="remember">
                                 <label class="form-check-label" for="remember">
-                                   Remember Me
+                                   {{__('main.remember_me')}}
                                 </label>
                             </div>
                         </div>
                         <div class="">
-                            <a href="{{route('password.request')}}" class="text-primary forget_pass">Forgot password?</a>
+                            <a href="{{route('password.request')}}" class="text-primary forget_pass">{{__('main.forgot_password')}}</a>
                         </div>
                     </div>
                     <div class="">
@@ -101,7 +101,7 @@
             </div>
             <div class="footer text-center mb-4">
                 <p>{{ __('main.Having_trouble_logging_in?') }}</p>
-                <a href="{{ route('frontend.contact') }}">Contact Us</a>
+                <a href="{{ route('frontend.contact') }}">{{__('main.contactus')}}</a>
             </div>
             <div class="agree_terms text-center">
                 <p class="m-0">{{ __('main.By proceeding, you confirm that you have reviewed, comprehended, and accepted our terms and conditions.') }}</p>

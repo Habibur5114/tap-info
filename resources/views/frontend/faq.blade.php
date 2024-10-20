@@ -1,14 +1,14 @@
 @extends('frontend.layouts2.master')
 @section('title')
-    {{ $title ?? 'Venmeo.de' }}
+    {{ $title ?? 'Taponlink' }}
 @endsection
 
 @section('meta')
     <meta property="og:title" content="{{ $seo->title ?? $og_title }}" />
     <meta property="og:description" content="{{ $seo->description ?? $og_description }}" />
     <meta property="og:image" content="{{ asset($seo->image ?? $og_image) }}" />
-    <meta name="description" content="{{$seo->meta_description ?? $og_description}}">
-    <meta name="keywords" content="{{$seo->keywords ?? $meta_keywords}}">
+    <meta name="description" content="{{ $seo->meta_description ?? $og_description }}">
+    <meta name="keywords" content="{{ $seo->keywords ?? $meta_keywords }}">
 @endsection
 
 @push('style')
@@ -22,7 +22,7 @@
 @section('content')
     <!-- ======================= breadcrumb start  ============================ -->
 @section('breadcrumb')
-    <li class="breadcrumb-item">Faq</li>
+    <li class="breadcrumb-item">{{ __('main.faq') }}</li>
 @endsection
 <!-- ======================= breadcrumb end  ============================ -->
 <!-- ======================= faq start  ============================ -->
@@ -30,30 +30,31 @@
     <div class="container">
         <div class="section-header">
             <h3 class="fw-bolder">
-                General Questions
+                {{ __('main.general_questions') }}
             </h3>
             <p>
-                Answers to your most frequently asked questions about Wave.
+                {{ __('main.answers_to_your_most_frequently_asked_questions_about_wave') }}
             </p>
         </div>
         <div class="accordion accordion-flush" id="accordionFlushExample">
-            <div class="accordion-item">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                        data-bs-target="#flush-collapseOne_1" aria-expanded="false" aria-controls="flush-collapseOne_1">
-                        Who is Hihello?
-                    </button>
-                </h2>
-                <div id="flush-collapseOne_1" class="accordion-collapse collapse"
-                    data-bs-parent="#accordionFlushExample">
-                    <div class="accordion-body">
-                        We're your partner for digital business cards, ensuring an unforgettable first impression. Our
-                        goal is to transform paper business cards into exceptional digital identities.
-                        Read more about Hihello.
+            @foreach ($faqs as $key => $row)
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="heading_{{ $key }}">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#flush-collapse_{{ $key }}" aria-expanded="false"
+                            aria-controls="flush-collapse_{{ $key }}">
+                            {{ $row->title }}
+                        </button>
+                    </h2>
+                    <div id="flush-collapse_{{ $key }}" class="accordion-collapse collapse"
+                        data-bs-parent="#accordionFlushExample">
+                        <div class="accordion-body">
+                            {{ $row->body }}
+                        </div>
                     </div>
                 </div>
-            </div>
-            <div class="accordion-item">
+            @endforeach
+            {{-- <div class="accordion-item">
                 <h2 class="accordion-header">
                     <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                         data-bs-target="#flush-collapseOne_2" aria-expanded="false" aria-controls="flush-collapseOne_2">
@@ -116,16 +117,15 @@
                         profile will automatically link to that card.
                     </div>
                 </div>
-            </div>
+            </div> --}}
         </div>
 
         <div class="section-header mt-5">
             <h3 class="fw-bolder">
-                About Digital Business Cards
+                {{__('main.about_digital_business_cards')}}
             </h3>
             <p>
-                Learn more about the future of networking with digital business cards. Connect seamlessly, share your
-                contact information instantly, and make a lasting impression in today’s digital age.
+                {{__('main.about_faq_section')}}
             </p>
         </div>
         <div class="accordion accordion-flush" id="accordionFlushExampleAbout">
