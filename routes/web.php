@@ -11,6 +11,7 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Auth\SocialLoginController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\PayPalController;
+use App\Http\Controllers\User\BackgroundController;
 use App\Http\Controllers\User\CardController;
 use App\Http\Controllers\User\OnboardingController;
 use App\Http\Controllers\User\ContactController;
@@ -63,6 +64,7 @@ Route::middleware('setLanguage')->group(function () {
     Route::post('sales-contactForm', [HomeController::class, 'salesContactSub'])->name('frontend.sales-contact');
     Route::get('sharing-business-card', [HomeController::class, 'sharingBusinessCard'])->name('frontend.sharing-business-card');
     Route::get('digital-business-cards', [HomeController::class, 'digitalBusinessCards'])->name('frontend.digital-business-cards');
+    Route::get('virtual-backgrounds', [HomeController::class, 'virtualBackgrounds'])->name('frontend.virtual-backgrounds');
 
 
 
@@ -157,6 +159,10 @@ Route::middleware('setLanguage')->group(function () {
                 Route::post('scan-business-card', [ContactController::class, 'scanBusinessCard'])->name('business-card.scan');
                 Route::get('/contact-suggestions', [ContactController::class, 'getSuggestions'])->name('suggestions');
                 // Route::get('{id}/delete', [ContactController::class, 'getDelete'])->name('delete');
+            });
+
+            Route::group(['as' => 'background.', 'prefix' => 'background'], function(){
+                Route::get('/', [BackgroundController::class, 'index'])->name('index');
             });
 
             Route::group(['as' => 'subscription.', 'prefix' => 'subscription'], function () {

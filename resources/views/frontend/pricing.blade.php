@@ -84,7 +84,7 @@
                 prices are in U.S. Dollars (USD).</div>
         </div>
 
-        <section class="pricing-hero mb-5">
+        <div class="pricing-hero mb-5">
             <div class="row justify-content-center">
                 <!-- Plan 1 -->
                 @foreach ($plans as $item)
@@ -287,8 +287,8 @@
                     </div>
                 </div> --}}
             </div>
-        </section>
-        <section class="mt-2 mb-5">
+        </div>
+        <div class="mt-2 mb-5">
             <div class="hero-header text-center mt-5 mb-5">
                 <h1 class="heading-53">{{__('main.get_in_touch_with_our_sales_team')}}</h1>
                 <div class="text-block-29">{{__('main.have_a_general_question_about_our_product_plans_or_something_else')}}</div>
@@ -345,7 +345,7 @@
                     </form>
                 </div>
             </div>
-        </section>
+        </div>
     </div>
 </div>
 

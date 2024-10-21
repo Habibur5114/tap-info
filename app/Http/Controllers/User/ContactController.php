@@ -20,13 +20,13 @@ class ContactController extends Controller
 {
     public function index()
     {
-        $title = __('messages.common.contacts');
+        $title = __('main.contacts');
         $contacts = UserContacts::where('user_id', auth()->user()->id)->orderBy('id', 'desc')->get();
         return view('user.contact.index', compact('title', 'contacts'));
     }
     public function create()
     {
-        $title = __('messages.common.create_contact');
+        $title = __('main.create_contact');
         return view('user.contact.create', compact('title'));
     }
 
@@ -64,7 +64,7 @@ class ContactController extends Controller
 
     public function view($id)
     {
-        $title = __('messages.common.edit_contact');
+        $title = __('main.edit_contact');
         $contact = UserContacts::find($id);
         return view('user.contact.view', compact('title', 'contact'));
     }

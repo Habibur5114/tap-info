@@ -27,6 +27,8 @@ use App\Http\Controllers\Admin\PermissionsController;
 use App\Http\Controllers\Admin\TransactionController;
 use App\Http\Controllers\Admin\BlogCategoryController;
 use App\Http\Controllers\Admin\Auth\LoginController as AdminLoginController;
+use App\Http\Controllers\Admin\BackgroundCategoryController;
+use App\Http\Controllers\Admin\BackgroundImageController;
 use App\Http\Controllers\Admin\HomeContentController;
 use App\Http\Controllers\Admin\LanguageController as AdminLanguageController;
 use App\Http\Controllers\Admin\SeoController;
@@ -318,6 +320,23 @@ Route::middleware('setLanguage')->group(function () {
             Route::post('{id}/update', [ContactController::class, 'update'])->name('update');
             Route::get('{id}/view', [ContactController::class, 'view'])->name('view');
             Route::get('{id}/delete', [ContactController::class, 'delete'])->name('delete');
+        });
+        // background Category
+        Route::group(['prefix' => 'background-category', 'as' => 'background-category.'], function(){
+            Route::get('/', [BackgroundCategoryController::class, 'index'])->name('index');
+            Route::post('/store', [BackgroundCategoryController::class, 'store'])->name('store');
+            Route::get('/{id}/edit', [BackgroundCategoryController::class, 'edit'])->name('edit');
+            Route::post('/{id}/update', [BackgroundCategoryController::class, 'update'])->name('update');
+            Route::get('/{id}/delete', [BackgroundCategoryController::class, 'delete'])->name('delete');
+        });
+        //background image
+        Route::group(['prefix' => 'background-image', 'as' => 'background-image.'], function(){
+            Route::get('/', [BackgroundImageController::class, 'index'])->name('index');
+            Route::get('/create', [BackgroundImageController::class, 'create'])->name('create');
+            Route::post('/store', [BackgroundImageController::class, 'store'])->name('store');
+            Route::get('/edit/{id}', [BackgroundImageController::class, 'edit'])->name('edit');
+            Route::post('/update/{id}', [BackgroundImageController::class, 'update'])->name('update');
+            Route::get('/delete/{id}', [BackgroundImageController::class, 'delete'])->name('delete');
         });
 
         //Seo

@@ -49,7 +49,7 @@
                                                 </a>
                                             </li>
                                             <li>
-                                                <a class="dropdown-item" href="#">
+                                                <a class="dropdown-item" href="{{route('frontend.virtual-backgrounds')}}">
                                                     {{__('main.virtual_backgrounds')}}
                                                 </a>
                                              </li>

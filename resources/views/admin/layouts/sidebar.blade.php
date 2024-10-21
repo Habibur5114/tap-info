@@ -84,14 +84,14 @@
                 <li class="nav-item @yield('blogDropdown')">
                     <a href="#" class="nav-link">
                         <i class="nav-icon fa fa-file-pen"></i>
-                        <p> {{__('main.blog')}} <i class="fas fa-angle-left right"></i> </p>
+                        <p> {{ __('main.blog') }} <i class="fas fa-angle-left right"></i> </p>
                     </a>
                     <ul class="nav nav-treeview @yield('blockDropdownMenu')">
                         @if (Auth::user()->can('admin.blog-category.index'))
                             <li class="nav-item">
                                 <a href="{{ route('admin.blog-category.index') }}" class="nav-link @yield('blog-category')">
                                     <i class="far fa-circle nav-icon"></i>
-                                    <p>{{__('main.blog_category')}}</p>
+                                    <p>{{ __('main.blog_category') }}</p>
                                 </a>
                             </li>
                         @endif
@@ -100,7 +100,7 @@
                             <li class="nav-item">
                                 <a href="{{ route('admin.blog-post.index') }}" class="nav-link  @yield('blog-post')">
                                     <i class="far fa-circle nav-icon"></i>
-                                    <p>{{__('main.blog_post')}}</p>
+                                    <p>{{ __('main.blog_post') }}</p>
                                 </a>
                             </li>
                         @endif
@@ -137,6 +137,41 @@
                     </li>
                 @endif
 
+                <li class="nav-item @yield('backgroundDropdown')">
+                    <a href="#" class="nav-link">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" class="lucide lucide-images nav-icon">
+                            <path d="M18 22H4a2 2 0 0 1-2-2V6" />
+                            <path d="m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18" />
+                            <circle cx="12" cy="8" r="2" />
+                            <rect width="16" height="16" x="6" y="2" rx="2" />
+                        </svg>
+                        {{-- <i class="nav-icon fa fa-file-pen"></i> --}}
+                        <p> {{ __('main.backgrounds') }} <i class="fas fa-angle-left right"></i> </p>
+                    </a>
+                    <ul class="nav nav-treeview @yield('blockDropdownMenu')">
+                        {{-- @if (Auth::user()->can('admin.blog-category.index')) --}}
+                        <li class="nav-item">
+                            <a href="{{ route('admin.background-category.index') }}" class="nav-link @yield('background-category')">
+                                <i class="far fa-circle nav-icon"></i>
+                                <p>{{ __('main.background_category') }}</p>
+                            </a>
+                        </li>
+                        {{-- @endif --}}
+
+                        {{-- @if (Auth::user()->can('admin.blog-post.index')) --}}
+                            <li class="nav-item">
+                                <a href="{{ route('admin.background-image.index') }}" class="nav-link  @yield('background-image')">
+                                    <i class="far fa-circle nav-icon"></i>
+                                    <p>{{ __('main.background_image') }}</p>
+                                </a>
+                            </li>
+                        {{-- @endif --}}
+
+                    </ul>
+                </li>
+
 
 
                 @if (Auth::user()->can('admin.faq.index'))
@@ -148,12 +183,12 @@
                     </li>
                 @endif
                 {{-- @if (Auth::user()->can('admin.faq.index')) --}}
-                    <li class="nav-item">
-                        <a href="{{ route('admin.plan.index') }}" class="nav-link @yield('plan')">
-                            <i class="nav-icon fas fa-cubes"></i>
-                            <p>{{ __('main.plan') }}</p>
-                        </a>
-                    </li>
+                <li class="nav-item">
+                    <a href="{{ route('admin.plan.index') }}" class="nav-link @yield('plan')">
+                        <i class="nav-icon fas fa-cubes"></i>
+                        <p>{{ __('main.plan') }}</p>
+                    </a>
+                </li>
                 {{-- @endif --}}
 
                 @if (Auth::user()->can('admin.cpage.index'))
@@ -177,8 +212,8 @@
                 @if (Auth::user()->can('admin.seo.index'))
                     <li class="nav-item">
                         <a href="{{ route('admin.seo.index') }}" class="nav-link @yield('seo')">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                class="nav-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                viewBox="0 0 24 24" class="nav-icon">
                                 <path fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round"
                                     stroke-width="2" d="M7
                             8H4a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H3m11 0h-4V8h4m-3 4h2m4-3a1 1 0 0 1 1-1h2a1 1 0 0 1
@@ -201,7 +236,8 @@
                     <a href="{{ route('admin.slider.index') }}" class="nav-link  @yield('slider')">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                            stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-slideshow">
+                            stroke-linejoin="round"
+                            class="icon icon-tabler icons-tabler-outline icon-tabler-slideshow">
                             <path stroke="none" d="M0 0h24v24H0z" fill="none" />
                             <path d="M15 6l.01 0" />
                             <path d="M3 3m0 3a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3z" />
@@ -379,7 +415,7 @@
                             <li class="nav-item">
                                 <a href="{{ route('admin.settings.language') }}" class="nav-link @yield('language')">
                                     <i class="fa-solid fa-globe"></i>
-                                    <p>{{__('main.language')}}</p>
+                                    <p>{{ __('main.language') }}</p>
                                 </a>
                             </li>
                             @if (Auth::user()->can('admin.settings.Smtp.mail'))

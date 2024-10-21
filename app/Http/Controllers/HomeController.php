@@ -228,6 +228,19 @@ class HomeController extends Controller
         // $data['plans']          = Plan::where('status', '1')->get();
         return view('frontend.digital_business_card', $data);
     }
+    public function virtualBackgrounds()
+    {
+        $setting = getSetting();
+        $data['title']          = __('main.virtual_backgrounds');
+        $data['og_title']       = 'virtual Backgrounds | TaponLink';
+        $data['partners']       = DB::table('partners')->where('status',1)->orderBy('order_id','ASC')->get();
+        $data['og_description'] = $setting->seo_meta_description;
+        $data['og_image']       = $setting->site_logo;
+        $data['meta_keywords']  = $setting->seo_keywords;
+        // $data['seo']            = Seo::where('page_slug', 'pricing')->first();
+        // $data['plans']          = Plan::where('status', '1')->get();
+        return view('frontend.virtual_backgrounds', $data);
+    }
     public function businessContactManager()
     {
         $setting = getSetting();
