@@ -10,22 +10,202 @@
     <link rel="stylesheet" href="{{ asset('assets/css/dropify.min.css') }}">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
     <style>
-        .swiper-next{
-            float: right;
+        .card-carousel {
+            display: flex;
+            gap: 20px;
+            align-items: center;
         }
-        .pre_next_btn{
-            top: 96px;
+
+        .mini-card {
+            width: 120px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            cursor: pointer;
+            text-align: center;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .mini-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .mini-card .media {
+            position: relative;
+            /* height: 100px; */
+            background-size: cover;
+            background-position: center;
+        }
+
+        .mini-card img {
+            width: 100%;
+            border-bottom: 5px solid #8F60DE;
+            /* Bottom border color for the first card */
+        }
+
+        .mini-card svg {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: auto;
             z-index: 1;
         }
-        .swiper-next,.swiper-prev{
-            height: 40px;
-            width: 40px;
+
+        .mini-card h1 {
+            font-family: 'Nunito', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            margin: 10px 0;
+            color: #333;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Adjustments for the "Personal" card */
+        .mini-card.personal .media {
+            background-color: #628AF8;
+            height: 125px;
+            /* Background color for "Personal" card */
+        }
+
+        .mini-card.personal img {
+            display: none;
+            /* Hide image for the "Personal" card */
+        }
+
+        .background_img_show {
+            /* height: 280px;
+                                width: 500px; */
+            height: 80%;
+            width: 80%;
+        }
+
+        .background-image-container {
+            width: 80%;
+            height: 300px;
+            /* Set your desired height */
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            /* Optional: for absolute positioning of inner elements */
+        }
+
+        .download_btn {
+            padding: 8px 60px;
+            font-size: 20px;
+            background: #8f60de;
+            color: #fff !important;
+        }
+
+        .upload-btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 60px 70px;
+            background-color: #fff;
+            /* Chakra's default blue */
+            color: #000;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background-color 0.2s ease-in-out;
+            position: relative;
+        }
+
+        .upload-btn svg {
+            width: 30px;
+            height: 30px;
+            margin-right: 8px;
+            fill: currentColor;
+        }
+
+        .upload-btn input[type="file"] {
+            display: none;
+            /* Hide the original file input */
+        }
+
+        .swiper-wrapper {
+            display: flex;
+        }
+
+        .swiper-slide {
+            object-fit: cover;
+            /* Maintain the aspect ratio */
+        }
+
+        .swiper-slide img {
+            width: 100%;
+            /* height: 120px; */
+            /* Adjust height as needed */
+            object-fit: cover;
+        }
+
+        .swiper-next {
+            float: right;
+        }
+
+        .pre_next_btn {
+            top: 53px;
+            z-index: 1;
+        }
+
+        .swiper-next,
+        .swiper-prev {
+            height: 35px;
+            width: 35px;
             border-radius: 100px;
-            background: #000;
+            background: #000000b3;
             color: #fff;
             display: flex;
             justify-content: center;
             align-items: center;
+        }
+
+        .sticky-section {
+            position: sticky;
+            top: 0;
+            /* Adjust this value if needed */
+            background-color: #f4f6f9;
+            /* Ensure the background is visible */
+            z-index: 1000;
+            /* Make sure it is above other content */
+            box-shadow: 0 0 1px rgba(0, 0, 0, 0.1);
+            /* Optional: add shadow for better visibility */
+            padding: 25px 0px;
+        }
+
+        .card_info {
+            position: relative;
+            padding: 12px;
+            margin: 14px 8px 0 17px;
+            color: #fff;
+            font-size: 14px;
+        }
+
+        .card_info::before {
+            content: '';
+            position: absolute;
+            left: 2px;
+            /* Position it on the left */
+            top: 15px;
+            bottom: 17px;
+            /* Stretch it from top to bottom */
+            width: 2px;
+            /* Thickness of the border */
+            border-left: 1px dashed #fff;
+            /* Dashed border */
+        }
+
+        .create_section {
+            position: absolute;
+            right: 12px;
+            bottom: 6px;
+            color: #fff;
+            font-size: 10px;
         }
     </style>
 @endpush
@@ -39,43 +219,166 @@
         <div class="container-fluid pt-3">
             <div class="row">
                 <div class="col-12">
-                    <div class="swiper mySwiper position-relative">
-                        @foreach ($categories as $category)
-                        @if ($category->backgroundImages->isNotEmpty())  <!-- Check if the category has images -->
-                            <h3>{{ $category->name }}</h3>
-                            <div class="swiper-wrapper">
-                                @foreach ($category->backgroundImages as $image)
-                                    <div class="swiper-slide">
-                                        <img src="{{ asset($image->image) }}" alt="{{ $category->name }}" class="img-fluid rounded">
+                    {{-- ----------------------- Preview Section  ----------------------- --}}
+                    <div class="preview_background_section">
+                        <div>
+                            <div class="card-carousel mb-3">
+                                <!-- First Card -->
+                                <div class="mini-card">
+                                    <div class="media">
+                                        <img src="https://cdn.hihello.me/v/38fa6d7d-daca-4f6b-8457-25174431a5fb.png-small-preserve-ratio"
+                                            alt="sh shuvo">
+                                        <svg preserveAspectRatio="xMinYMax meet" viewBox="0 0 246 57"
+                                            xmlns="http://www.w3.org/2000/svg">
+                                            <path
+                                                d="M 214.7168,6.1113281 C 195.65271,5.9023124 172.37742,11.948182 137.87305,32.529297 110.16613,49.05604 86.980345,56.862784 65.015625,57 H 65 v 1 H 246 V 11.453125 C 236.0775,8.6129313 226.15525,6.2367376 214.7168,6.1113281 Z"
+                                                fill="#ffffff" clip-rule="evenodd" fill-rule="evenodd"></path>
+                                            <path
+                                                d="M 0,35.773438 V 58 H 65 L 64.97852,57 C 43.192081,57.127508 22.605139,49.707997 0,35.773438 Z "
+                                                fill="#ffffff" clip-rule="evenodd" fill-rule="evenodd"></path>
+                                            <path fill="#8F60DE" clip-rule="evenodd" fill-rule="evenodd"
+                                                d="m 0,16.7221 v 19.052 C 45.4067,63.7643 82.6667,65.4583 137.873,32.5286 193.08,-0.401184 219.54,3.87965 246,11.4535 V 6.51403 C 185.24,-16.8661 135.913,29.331 97.6933,40.8564 59.4733,52.3818 33.6467,44.1494 0,16.7221 Z ">
+                                            </path>
+                                        </svg>
                                     </div>
-                                @endforeach
-                            </div>
-                            <div class="pre_next_btn position-absolute w-100">
-                                <div class="swiper-next">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
-                                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                         stroke-linejoin="round" class="lucide lucide-chevron-right">
-                                        <path d="m9 18 6-6-6-6" />
-                                    </svg>
+                                    <h1>Work</h1>
                                 </div>
-                                <div class="swiper-prev">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
-                                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                         stroke-linejoin="round" class="lucide lucide-chevron-left">
-                                        <path d="m15 18-6-6 6-6" />
-                                    </svg>
+
+                                <!-- Second Card -->
+                                <div class="mini-card personal">
+                                    <div class="media">
+                                        <svg preserveAspectRatio="xMinYMax meet" viewBox="0 0 246 57"
+                                            xmlns="http://www.w3.org/2000/svg">
+                                            <path
+                                                d="M 214.7168,6.1113281 C 195.65271,5.9023124 172.37742,11.948182 137.87305,32.529297 110.16613,49.05604 86.980345,56.862784 65.015625,57 H 65 v 1 H 246 V 11.453125 C 236.0775,8.6129313 226.15525,6.2367376 214.7168,6.1113281 Z"
+                                                fill="#ffffff" clip-rule="evenodd" fill-rule="evenodd"></path>
+                                            <path
+                                                d="M 0,35.773438 V 58 H 65 L 64.97852,57 C 43.192081,57.127508 22.605139,49.707997 0,35.773438 Z "
+                                                fill="#ffffff" clip-rule="evenodd" fill-rule="evenodd"></path>
+                                            <path fill="#628AF8" clip-rule="evenodd" fill-rule="evenodd"
+                                                d="m 0,16.7221 v 19.052 C 45.4067,63.7643 82.6667,65.4583 137.873,32.5286 193.08,-0.401184 219.54,3.87965 246,11.4535 V 6.51403 C 185.24,-16.8661 135.913,29.331 97.6933,40.8564 59.4733,52.3818 33.6467,44.1494 0,16.7221 Z ">
+                                            </path>
+                                        </svg>
+                                    </div>
+                                    <h1>Personal</h1>
+                                </div>
+
+                                <!-- 3rd Card -->
+                                <div class="mini-card personal">
+                                    <div class="media">
+                                        <svg preserveAspectRatio="xMinYMax meet" viewBox="0 0 246 57"
+                                            xmlns="http://www.w3.org/2000/svg">
+                                            <path
+                                                d="M 214.7168,6.1113281 C 195.65271,5.9023124 172.37742,11.948182 137.87305,32.529297 110.16613,49.05604 86.980345,56.862784 65.015625,57 H 65 v 1 H 246 V 11.453125 C 236.0775,8.6129313 226.15525,6.2367376 214.7168,6.1113281 Z"
+                                                fill="#ffffff" clip-rule="evenodd" fill-rule="evenodd"></path>
+                                            <path
+                                                d="M 0,35.773438 V 58 H 65 L 64.97852,57 C 43.192081,57.127508 22.605139,49.707997 0,35.773438 Z "
+                                                fill="#ffffff" clip-rule="evenodd" fill-rule="evenodd"></path>
+                                            <path fill="#628AF8" clip-rule="evenodd" fill-rule="evenodd"
+                                                d="m 0,16.7221 v 19.052 C 45.4067,63.7643 82.6667,65.4583 137.873,32.5286 193.08,-0.401184 219.54,3.87965 246,11.4535 V 6.51403 C 185.24,-16.8661 135.913,29.331 97.6933,40.8564 59.4733,52.3818 33.6467,44.1494 0,16.7221 Z ">
+                                            </path>
+                                        </svg>
+                                    </div>
+                                    <h1>Personal</h1>
                                 </div>
                             </div>
-                        @endif
-                    @endforeach
-                        {{-- <div class="swiper-wrapper">
-                          <div class="swiper-slide">Slide 1</div>
                         </div>
-                        <div class="swiper-button-next"></div>
-                        <div class="swiper-button-prev"></div> --}}
+                    </div>
+                    {{-- backgroud image shows with card info --}}
+                    <div class="sticky-section sticky-top">
+                        <div class="row align-items-center">
+                            <div class="col-md-6">
+                                {{-- <div style="background-image: url('{{ asset($categories->first()->backgroundImages->first()->image) }}')"
+                                    id="selected-image" class="background-image-container"> --}}
+                                <div class="background-image-container">
+                                    <div class="card_info">
+                                        <div class="name">John Doe</div>
+                                        <div class="accreditations">Gulshan-2,Dhaka-1212</div>
+                                        <div class="title">Arobil ltd</div>
+                                        <div class="department">software development</div>
+                                    </div>
+                                    <img src="{{ asset('assets/front/images/card1.png') }}" alt=""
+                                        id="selected-image" class="img-fluid background-image-container">
+                                    <div class="create_section">
+                                        <p class="m-0">Created with</p>
+                                        <p class="m-0">Taponlink</p>
+                                    </div>
+                                </div>
+                                {{-- <img src="{{asset($categories->first()->backgroundImages->first()->image)}}" alt="" id="selected-image" class="img-fluid background_img_show"> --}}
+                            </div>
+                            <div class="col-md-6">
+                                <div class="text-center">
+                                    <a href="" class="btn download_btn">
+                                        Download
+                                    </a>
+                                    <p class="mt-3">Your custom background will save as a 1920x1080 image.</p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    {{-- ---------------- Background Image Section ------------ --}}
+                    <div class="backgoround_section">
+                        <div class="upload_img mb-3">
+                            <h4>Use Your Own</h4>
+                            <label class="upload-btn">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M19 6V18H11V20H19C20.103 20 21 19.103 21 18V6C21 4.897 20.103 4 19 4L6 4C4.897 4 4 4.897 4 6V13H6L6 6L19 6Z">
+                                    </path>
+                                    <path d="M10.4545 11.6667L8 15H17L13.7273 10L11.2727 13.3333L10.4545 11.6667Z"></path>
+                                    <path d="M6.75 15H5.25V17.25H3V18.75H5.25V21H6.75V18.75H9V17.25H6.75V15Z"></path>
+                                </svg>
+                                Upload Image
+                                <input type="file" accept="image/png, image/jpeg, image/jpg">
+                            </label>
+                        </div>
+                        <div class="swiper mySwiper position-relative">
+                            @foreach ($categories as $category)
+                                @if ($category->backgroundImages->isNotEmpty())
+                                    <h3>{{ $category->name }}</h3>
+                                    <div class="swiper mySwiper-{{ $category->id }} position-relative mb-3"
+                                        data-category-id="{{ $category->id }}">
+                                        <div class="swiper-wrapper">
+                                            @foreach ($category->backgroundImages as $image)
+                                                <div class="swiper-slide">
+                                                    <img src="{{ asset($image->image) }}" alt="{{ $category->name }}"
+                                                        class="img-fluid slider_img rounded">
+                                                </div>
+                                            @endforeach
+                                        </div>
+                                        @if ($category->backgroundImages->count() >= 6)
+                                            <div class="pre_next_btn position-absolute w-100">
+                                                <div class="swiper-next next-{{ $category->id }}">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                                                        viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                                        class="lucide lucide-chevron-right">
+                                                        <path d="m9 18 6-6-6-6" />
+                                                    </svg>
+                                                </div>
+                                                <div class="swiper-prev prev-{{ $category->id }}">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                                                        viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                                        class="lucide lucide-chevron-left">
+                                                        <path d="m15 18-6-6 6-6" />
+                                                    </svg>
+                                                </div>
+                                            </div>
+                                        @endif
+                                    </div>
+                                @endif
+                            @endforeach
+                            {{-- <div class="swiper-wrapper">
+                              <div class="swiper-slide">Slide 1</div>
+                            </div>
+                            <div class="swiper-button-next"></div>
+                            <div class="swiper-button-prev"></div> --}}
+                        </div>
                     </div>
                 </div>
-
             </div>
         </div>
     </div>
@@ -89,14 +392,37 @@
 
     <!-- Initialize Swiper -->
     <script>
-        var swiper = new Swiper(".mySwiper", {
-            slidesPerView: 6,
-            spaceBetween: 30,
-            freeMode: true,
-            navigation: {
-                nextEl: ".swiper-next",
-                prevEl: ".swiper-prev",
-            },
+        document.addEventListener("DOMContentLoaded", function() {
+            @foreach ($categories as $category)
+                new Swiper(".mySwiper-{{ $category->id }}", {
+                    slidesPerView: 6,
+                    spaceBetween: 30,
+                    freeMode: true,
+                    navigation: {
+                        nextEl: ".next-{{ $category->id }}",
+                        prevEl: ".prev-{{ $category->id }}",
+                    },
+                });
+            @endforeach
         });
+        $(document).ready(function() {
+            // Target all swiper slides
+            $('.swiper-slide').on('click', function() {
+                // Get the src of the clicked image
+                const imgSrc = $(this).find('img').attr('src');
+                // Update the src of the image in the sticky section
+                $('#selected-image').attr('src', imgSrc);
+            });
+        });
+        // $(document).ready(function() {
+        //     // Use event delegation to handle clicks on all swiper slides across categories
+        //     $(document).on('click', '.swiper-slide', function() {
+        //         // Get the src of the clicked image
+        //         const categoryId = $(this).closest('.swiper').data('category-id'); // Assuming you're storing the category ID
+        //         const imgSrc = $(this).find('img.slider_img').attr('src');
+        //         // Check if imgSrc is valid and not empty
+        //         $('#selected-image').css('background-image', 'url(' + imgSrc + ')'); // Set the new one
+        //     });
+        // });
     </script>
 @endpush
