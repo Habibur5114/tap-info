@@ -27,10 +27,12 @@ body {
         padding-top: 15px !important;
     }
 
+
+}
+
+
     /* ================== */
-
-
-
+  
     .card-container {
         width: 400px;
         height: 250px;
@@ -40,8 +42,7 @@ body {
         position: relative;
         box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
         margin: 20px 0;
-        cursor: pointer;
-
+        cursor: pointer; 
     }
 
     .wave {
@@ -272,9 +273,9 @@ body {
         padding: 10px;
     }
 
+@media only screen and (max-device-width: 480px) {
+    
 }
-
-@media only screen and (max-device-width: 480px) {}
 </style>
 @endpush
 
