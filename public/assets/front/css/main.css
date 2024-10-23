@@ -127,6 +127,7 @@ h6 {
 .header_section {
     /* background: linear-gradient(193deg, #673ab721, #673ab700); */
     border-bottom: 1px solid #f7f7f7;
+    z-index:9999;
 }
 
 .navbar-brand img {
@@ -1820,7 +1821,7 @@ button.accordion-button.collapsed {
 
 .blog_seciton .post_date {
     font-size: 16px;
-    color: #212121;
+    color: #2b2b2b;
 }
 
 .blog_seciton .post_title{
@@ -1854,4 +1855,46 @@ button.accordion-button.collapsed {
 .pagination_nav .page-link.active {
     background: var(--bg-primary);
     border-color: var(--bg-primary);
+    color:#fff !important;
 }
+
+.blog_sidebar .categorie_list {
+    height: 500px;
+    overflow: hidden;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+.blog_sidebar .header h4 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #212121;
+}
+
+.blog_sidebar .categorie_list .cat_name {
+    font-size: 16px;
+    display: block;
+    padding: 10px 0px;
+    color: #212121;
+    border-bottom: 1px solid #f8f6f6;
+    transition: all 0.2s ease;
+}
+
+.blog_sidebar .cat_count {
+    background: #673ab714;
+    width: 30px;
+    text-align: center;
+    border-radius: 50px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 15px;
+    color: var(--bg-primary);
+    font-weight: 600;
+}
+
+.blog_sidebar .categorie_list .cat_name:hover {
+    color: var(--bg-primary);
+}
+
