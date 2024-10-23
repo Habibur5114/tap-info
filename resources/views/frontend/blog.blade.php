@@ -25,8 +25,9 @@
 @endsection
 <!-- ======================= breadcrumb end  ============================ -->
 
+<div class="blog_section">
 <div class="container">
-    <div class="blog_section py-5 text-center">
+    <div class="py-5 text-center">
         <h1 class="fw-bold">{{ __('main.our_blog') }}</h1>
         <p class="fs-6">{{ __('main.read_the_Taponlink_blog_to_learn_more_about') }}</p>
         <div class="mt-4">
@@ -166,6 +167,7 @@
     </div> --}}
 
     <!-- Pagination (optional) -->
+    <div class="pagination_nav">
     <nav aria-label="Page navigation">
         <ul class="pagination justify-content-center mt-4 mb-5">
             <li class="page-item disabled">
@@ -179,6 +181,8 @@
             </li>
         </ul>
     </nav>
+</div>
+</div>
 </div>
 
 @endsection

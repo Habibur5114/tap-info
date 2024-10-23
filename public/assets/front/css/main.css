@@ -1839,3 +1839,19 @@ button.accordion-button.collapsed {
     font-size: 16px;
     color: var(--bg-primary);
 }
+
+.pagination_nav .page-link {
+    padding: 6px 16px;
+    font-size: 16px;
+    color: #212121;
+    border: 1px solid #EEE;
+    margin: 0px 7px;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+}
+
+.pagination_nav .active>.page-link,
+.pagination_nav .page-link.active {
+    background: var(--bg-primary);
+    border-color: var(--bg-primary);
+}
