@@ -15,6 +15,7 @@ use App\Http\Controllers\User\BackgroundController;
 use App\Http\Controllers\User\CardController;
 use App\Http\Controllers\User\OnboardingController;
 use App\Http\Controllers\User\ContactController;
+use App\Http\Controllers\User\EmailSignaturesController;
 use App\Http\Controllers\User\SupportController;
 use App\Http\Controllers\User\TransactionController;
 use App\Http\Controllers\User\UserDashboardController;

@@ -3,6 +3,7 @@
 @section('title')
     {{ $data['title'] ?? 'Taponlink' }}
 @endsection
+@section('setting', 'active')
 @section('exportContacts', 'active')
 
 @push('style')
