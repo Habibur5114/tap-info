@@ -1490,10 +1490,15 @@ h6 {
     font-size: 16px;
 }
 
-
-
-
-
+.btn-primary {
+    color: rgb(255, 255, 255);
+    background-color: rgb(114, 57, 214) !important;
+    border: 1px rgb(0, 0, 0);
+    height: 44px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    border-radius: 6px;
+}
 
 
 .pricing-header-wrapper {
@@ -1803,4 +1808,34 @@ button.accordion-button.collapsed {
     position: relative;
     display: inline-block;
     width: 100%;
+}
+
+
+
+
+
+
+
+/* blog page */
+
+.blog_seciton .post_date {
+    font-size: 16px;
+    color: #212121;
+}
+
+.blog_seciton .post_title{
+    font-size: 20px;
+    font-weight: 600;
+    color: #000;
+    margin-bottom: 18px;
+}
+
+.blog_seciton .post_desc {
+    font-size: 16px;
+    color: #333;
+}
+
+.blog_seciton .read_more {
+    font-size: 16px;
+    color: var(--bg-primary);
 }
