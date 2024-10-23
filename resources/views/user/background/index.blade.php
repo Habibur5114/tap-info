@@ -33,7 +33,6 @@
 
         .mini-card .media {
             position: relative;
-            /* height: 100px; */
             background-size: cover;
             background-position: center;
         }
@@ -41,7 +40,6 @@
         .mini-card img {
             width: 100%;
             border-bottom: 5px solid #8F60DE;
-            /* Bottom border color for the first card */
         }
 
         .mini-card svg {
@@ -63,34 +61,18 @@
             overflow: hidden;
             text-overflow: ellipsis;
         }
-
-        /* Adjustments for the "Personal" card */
         .mini-card.personal .media {
             background-color: #628AF8;
             height: 125px;
-            /* Background color for "Personal" card */
         }
 
         .mini-card.personal img {
             display: none;
-            /* Hide image for the "Personal" card */
         }
 
         .background_img_show {
-            /* height: 280px;
-                                width: 500px; */
             height: 80%;
             width: 80%;
-        }
-
-        .background-image-container {
-            width: 80%;
-            height: 300px;
-            /* Set your desired height */
-            background-size: cover;
-            background-position: center;
-            position: relative;
-            /* Optional: for absolute positioning of inner elements */
         }
 
         .download_btn {
@@ -105,7 +87,6 @@
             align-items: center;
             padding: 60px 70px;
             background-color: #fff;
-            /* Chakra's default blue */
             color: #000;
             border: none;
             border-radius: 4px;
@@ -125,7 +106,6 @@
 
         .upload-btn input[type="file"] {
             display: none;
-            /* Hide the original file input */
         }
 
         .swiper-wrapper {
@@ -134,13 +114,10 @@
 
         .swiper-slide {
             object-fit: cover;
-            /* Maintain the aspect ratio */
         }
 
         .swiper-slide img {
             width: 100%;
-            /* height: 120px; */
-            /* Adjust height as needed */
             object-fit: cover;
         }
 
@@ -168,44 +145,51 @@
         .sticky-section {
             position: sticky;
             top: 0;
-            /* Adjust this value if needed */
             background-color: #f4f6f9;
-            /* Ensure the background is visible */
             z-index: 1000;
-            /* Make sure it is above other content */
             box-shadow: 0 0 1px rgba(0, 0, 0, 0.1);
-            /* Optional: add shadow for better visibility */
             padding: 25px 0px;
-        }
-
-        .card_info {
-            position: relative;
-            padding: 12px;
-            margin: 14px 8px 0 17px;
-            color: #fff;
-            font-size: 14px;
         }
 
         .card_info::before {
             content: '';
             position: absolute;
             left: 2px;
-            /* Position it on the left */
             top: 15px;
             bottom: 17px;
-            /* Stretch it from top to bottom */
             width: 2px;
-            /* Thickness of the border */
             border-left: 1px dashed #fff;
-            /* Dashed border */
+        }
+
+        .background-image-container {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            overflow: hidden;
+        }
+
+        .background-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .card_info {
+            position: absolute;
+            top: 0px;
+            left: 8px;
+            color: #fff;
+            padding: 9px;
+            font-size: 11px;
         }
 
         .create_section {
             position: absolute;
-            right: 12px;
-            bottom: 6px;
+            bottom: 5px;
+            right: 6px;
             color: #fff;
-            font-size: 10px;
+            padding: 3px 6px;
+            font-size: 9px;
         }
     </style>
 @endpush
@@ -290,15 +274,17 @@
                             <div class="col-md-6">
                                 {{-- <div style="background-image: url('{{ asset($categories->first()->backgroundImages->first()->image) }}')"
                                     id="selected-image" class="background-image-container"> --}}
-                                <div class="background-image-container">
+                                <div class="background-image-container position-relative">
                                     <div class="card_info">
-                                        <div class="name">John Doe</div>
-                                        <div class="accreditations">Gulshan-2,Dhaka-1212</div>
-                                        <div class="title">Arobil ltd</div>
-                                        <div class="department">software development</div>
+                                        <div class="name font-weight-bold">John Doe</div>
+                                        <div class="accreditations">Gulshan-2, Dhaka-1212</div>
+                                        <div class="title">Arobil Ltd</div>
+                                        <div class="department">Software Development</div>
                                     </div>
-                                    <img src="{{ asset('assets/front/images/card1.png') }}" alt=""
-                                        id="selected-image" class="img-fluid background-image-container">
+                                    <div class="">
+                                        <img src="{{ asset($categories->first()->backgroundImages->first()->image) }}"
+                                            alt="" id="selected-image" class="img-fluid background-image">
+                                    </div>
                                     <div class="create_section">
                                         <p class="m-0">Created with</p>
                                         <p class="m-0">Taponlink</p>
@@ -309,9 +295,9 @@
                             <div class="col-md-6">
                                 <div class="text-center">
                                     <a href="" class="btn download_btn">
-                                        Download
+                                        {{__('main.download')}}
                                     </a>
-                                    <p class="mt-3">Your custom background will save as a 1920x1080 image.</p>
+                                    <p class="mt-3">{{__('main.Your_custom_background_will_save_as_a_1920x1080_image')}}</p>
                                 </div>
                             </div>
 
@@ -321,7 +307,7 @@
                     {{-- ---------------- Background Image Section ------------ --}}
                     <div class="backgoround_section">
                         <div class="upload_img mb-3">
-                            <h4>Use Your Own</h4>
+                            <h4>{{__('main.Use_Your_Own')}}</h4>
                             <label class="upload-btn">
                                 <svg viewBox="0 0 24 24">
                                     <path
@@ -330,7 +316,7 @@
                                     <path d="M10.4545 11.6667L8 15H17L13.7273 10L11.2727 13.3333L10.4545 11.6667Z"></path>
                                     <path d="M6.75 15H5.25V17.25H3V18.75H5.25V21H6.75V18.75H9V17.25H6.75V15Z"></path>
                                 </svg>
-                                Upload Image
+                                {{__('main.Upload_Image')}}
                                 <input type="file" accept="image/png, image/jpeg, image/jpg">
                             </label>
                         </div>
@@ -388,6 +374,7 @@
 @push('script')
     <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@24.5.0/build/js/intlTelInput.min.js"></script>
     <script src="{{ asset('assets/js/dropify.min.js') }}"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 
     <!-- Initialize Swiper -->
@@ -424,5 +411,25 @@
         //         $('#selected-image').css('background-image', 'url(' + imgSrc + ')'); // Set the new one
         //     });
         // });
+    </script>
+    <script>
+        $(document).ready(function() {
+            $('.download_btn').on('click', function(event) {
+                event.preventDefault(); // Prevent the default behavior of the link
+
+                html2canvas($('.background-image-container')[0]).then(function(canvas) {
+                    // Convert the canvas to a Blob and download it as a .jpg file
+                    canvas.toBlob(function(blob) {
+                        const link = document.createElement('a');
+                        link.href = URL.createObjectURL(blob);
+                        link.download = 'custom-background.jpg';
+                        link.click();
+
+                        // Release the object URL after the download
+                        URL.revokeObjectURL(link.href);
+                    }, 'image/jpeg', 0.95); // 'image/jpeg' for JPEG format, 0.95 for quality
+                });
+            });
+        });
     </script>
 @endpush
