@@ -4,6 +4,7 @@
     {{ $data['title'] ?? 'Taponlink' }}
 @endsection
 @section('setting', 'active')
+@section('settings', 'active')
 
 @push('style')
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@24.5.0/build/css/intlTelInput.css">

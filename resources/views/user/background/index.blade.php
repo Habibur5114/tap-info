@@ -61,6 +61,7 @@
             overflow: hidden;
             text-overflow: ellipsis;
         }
+
         .mini-card.personal .media {
             background-color: #628AF8;
             height: 125px;
@@ -208,27 +209,49 @@
                         <div>
                             <div class="card-carousel mb-3">
                                 <!-- First Card -->
-                                <div class="mini-card">
-                                    <div class="media">
-                                        <img src="https://cdn.hihello.me/v/38fa6d7d-daca-4f6b-8457-25174431a5fb.png-small-preserve-ratio"
-                                            alt="sh shuvo">
-                                        <svg preserveAspectRatio="xMinYMax meet" viewBox="0 0 246 57"
-                                            xmlns="http://www.w3.org/2000/svg">
-                                            <path
-                                                d="M 214.7168,6.1113281 C 195.65271,5.9023124 172.37742,11.948182 137.87305,32.529297 110.16613,49.05604 86.980345,56.862784 65.015625,57 H 65 v 1 H 246 V 11.453125 C 236.0775,8.6129313 226.15525,6.2367376 214.7168,6.1113281 Z"
-                                                fill="#ffffff" clip-rule="evenodd" fill-rule="evenodd"></path>
-                                            <path
-                                                d="M 0,35.773438 V 58 H 65 L 64.97852,57 C 43.192081,57.127508 22.605139,49.707997 0,35.773438 Z "
-                                                fill="#ffffff" clip-rule="evenodd" fill-rule="evenodd"></path>
-                                            <path fill="#8F60DE" clip-rule="evenodd" fill-rule="evenodd"
-                                                d="m 0,16.7221 v 19.052 C 45.4067,63.7643 82.6667,65.4583 137.873,32.5286 193.08,-0.401184 219.54,3.87965 246,11.4535 V 6.51403 C 185.24,-16.8661 135.913,29.331 97.6933,40.8564 59.4733,52.3818 33.6467,44.1494 0,16.7221 Z ">
-                                            </path>
-                                        </svg>
+                                @foreach ($cards as $card)
+                                    <div class="mini-card {{ $card->profile_image == null ? 'personal' : '' }}">
+                                        <div class="media">
+                                            @if (isset($card->profile_image))
+                                                <img src="{{asset($card->profile_image)}}"
+                                                    alt="sh shuvo">
+                                                <svg preserveAspectRatio="xMinYMax meet" viewBox="0 0 246 57"
+                                                    xmlns="http://www.w3.org/2000/svg">
+                                                    <path
+                                                        d="M 214.7168,6.1113281 C 195.65271,5.9023124 172.37742,11.948182 137.87305,32.529297 110.16613,49.05604 86.980345,56.862784 65.015625,57 H 65 v 1 H 246 V 11.453125 C 236.0775,8.6129313 226.15525,6.2367376 214.7168,6.1113281 Z"
+                                                        fill="#ffffff" clip-rule="evenodd" fill-rule="evenodd"></path>
+                                                    <path
+                                                        d="M 0,35.773438 V 58 H 65 L 64.97852,57 C 43.192081,57.127508 22.605139,49.707997 0,35.773438 Z "
+                                                        fill="#ffffff" clip-rule="evenodd" fill-rule="evenodd"></path>
+                                                    <path fill="#8F60DE" clip-rule="evenodd" fill-rule="evenodd"
+                                                        d="m 0,16.7221 v 19.052 C 45.4067,63.7643 82.6667,65.4583 137.873,32.5286 193.08,-0.401184 219.54,3.87965 246,11.4535 V 6.51403 C 185.24,-16.8661 135.913,29.331 97.6933,40.8564 59.4733,52.3818 33.6467,44.1494 0,16.7221 Z ">
+                                                    </path>
+                                                </svg>
+                                            @else
+                                                <svg preserveAspectRatio="xMinYMax meet" viewBox="0 0 246 57"
+                                                    xmlns="http://www.w3.org/2000/svg">
+                                                    <path
+                                                        d="M 214.7168,6.1113281 C 195.65271,5.9023124 172.37742,11.948182 137.87305,32.529297 110.16613,49.05604 86.980345,56.862784 65.015625,57 H 65 v 1 H 246 V 11.453125 C 236.0775,8.6129313 226.15525,6.2367376 214.7168,6.1113281 Z"
+                                                        fill="#ffffff" clip-rule="evenodd" fill-rule="evenodd"></path>
+                                                    <path
+                                                        d="M 0,35.773438 V 58 H 65 L 64.97852,57 C 43.192081,57.127508 22.605139,49.707997 0,35.773438 Z "
+                                                        fill="#ffffff" clip-rule="evenodd" fill-rule="evenodd"></path>
+                                                    <path fill="#628AF8" clip-rule="evenodd" fill-rule="evenodd"
+                                                        d="m 0,16.7221 v 19.052 C 45.4067,63.7643 82.6667,65.4583 137.873,32.5286 193.08,-0.401184 219.54,3.87965 246,11.4535 V 6.51403 C 185.24,-16.8661 135.913,29.331 97.6933,40.8564 59.4733,52.3818 33.6467,44.1494 0,16.7221 Z ">
+                                                    </path>
+                                                </svg>
+                                            @endif
+                                            <input type="hidden" name="name"
+                                                value="{{ $card->first_name }} {{ $card->last_name }}">
+                                            <input type="hidden" name="address" value="{{ $card->location }}">
+                                            <input type="hidden" name="company" value="{{ $card->company }}">
+                                            <input type="hidden" name="job_title" value="{{ $card->job_title }}">
+                                        </div>
+                                        <h1>Work</h1>
                                     </div>
-                                    <h1>Work</h1>
-                                </div>
+                                @endforeach
 
-                                <!-- Second Card -->
+                                {{-- <!-- Second Card -->
                                 <div class="mini-card personal">
                                     <div class="media">
                                         <svg preserveAspectRatio="xMinYMax meet" viewBox="0 0 246 57"
@@ -264,7 +287,7 @@
                                         </svg>
                                     </div>
                                     <h1>Personal</h1>
-                                </div>
+                                </div> --}}
                             </div>
                         </div>
                     </div>
@@ -276,10 +299,10 @@
                                     id="selected-image" class="background-image-container"> --}}
                                 <div class="background-image-container position-relative">
                                     <div class="card_info">
-                                        <div class="name font-weight-bold">John Doe</div>
-                                        <div class="accreditations">Gulshan-2, Dhaka-1212</div>
-                                        <div class="title">Arobil Ltd</div>
-                                        <div class="department">Software Development</div>
+                                        <div class="name font-weight-bold"></div>
+                                        <div class="accreditations"></div>
+                                        <div class="title"></div>
+                                        <div class="department"></div>
                                     </div>
                                     <div class="">
                                         <img src="{{ asset($categories->first()->backgroundImages->first()->image) }}"
@@ -287,7 +310,7 @@
                                     </div>
                                     <div class="create_section">
                                         <p class="m-0">Created with</p>
-                                        <p class="m-0">Taponlink</p>
+                                        <p class="m-0">{{ getSetting()->site_name }}</p>
                                     </div>
                                 </div>
                                 {{-- <img src="{{asset($categories->first()->backgroundImages->first()->image)}}" alt="" id="selected-image" class="img-fluid background_img_show"> --}}
@@ -295,9 +318,10 @@
                             <div class="col-md-6">
                                 <div class="text-center">
                                     <a href="" class="btn download_btn">
-                                        {{__('main.download')}}
+                                        {{ __('main.download') }}
                                     </a>
-                                    <p class="mt-3">{{__('main.Your_custom_background_will_save_as_a_1920x1080_image')}}</p>
+                                    <p class="mt-3">
+                                        {{ __('main.Your_custom_background_will_save_as_a_1920x1080_image') }}</p>
                                 </div>
                             </div>
 
@@ -307,7 +331,7 @@
                     {{-- ---------------- Background Image Section ------------ --}}
                     <div class="backgoround_section">
                         <div class="upload_img mb-3">
-                            <h4>{{__('main.Use_Your_Own')}}</h4>
+                            <h4>{{ __('main.Use_Your_Own') }}</h4>
                             <label class="upload-btn">
                                 <svg viewBox="0 0 24 24">
                                     <path
@@ -316,7 +340,7 @@
                                     <path d="M10.4545 11.6667L8 15H17L13.7273 10L11.2727 13.3333L10.4545 11.6667Z"></path>
                                     <path d="M6.75 15H5.25V17.25H3V18.75H5.25V21H6.75V18.75H9V17.25H6.75V15Z"></path>
                                 </svg>
-                                {{__('main.Upload_Image')}}
+                                {{ __('main.Upload_Image') }}
                                 <input type="file" accept="image/png, image/jpeg, image/jpg">
                             </label>
                         </div>
@@ -429,6 +453,32 @@
                         URL.revokeObjectURL(link.href);
                     }, 'image/jpeg', 0.95); // 'image/jpeg' for JPEG format, 0.95 for quality
                 });
+            });
+        });
+
+
+        $(document).ready(function() {
+            // Function to update card_info based on given card element
+            function updateCardInfo(card) {
+                var name = card.find('input[name="name"]').val();
+                var address = card.find('input[name="address"]').val();
+                var company = card.find('input[name="company"]').val();
+                var jobTitle = card.find('input[name="job_title"]').val();
+
+                // Update the card_info section with the retrieved values
+                $('.card_info .name').text(name);
+                $('.card_info .accreditations').text(address);
+                $('.card_info .title').text(company);
+                $('.card_info .department').text(jobTitle);
+            }
+
+            // Set default values from the first mini-card
+            var firstCard = $('.mini-card').first();
+            updateCardInfo(firstCard);
+
+            // Handle the click event on each mini-card
+            $(document).on('click', '.mini-card', function() {
+                updateCardInfo($(this));
             });
         });
     </script>

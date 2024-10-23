@@ -16,7 +16,7 @@
     <h3 class="menu_heading">Personal Settings</h3>
     <ul>
         <li>
-            <a href="{{route('user.setting')}}" class="nav-link @yield('setting')">
+            <a href="{{route('user.setting')}}" class="nav-link @yield('settings')">
                 Account
             </a>
         </li>
