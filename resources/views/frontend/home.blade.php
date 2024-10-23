@@ -280,11 +280,7 @@
             </div>
         </div>
     </div>
-    <div class="">
-        <svg class="section-divider section-divider-auto" fill="#f8fafc" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 80">
-            <path d="M1920,80 L0,80 L0,0 C0,0 387,59 960,59 C1533,59 1920,0 1920,0 L1920,80 Z"></path>
-        </svg>
-    </div>
+    
 </div>
 
 <div class="home-feature-section pb-8">
@@ -329,6 +325,11 @@
 </div>
 
 @if($reviews  && count($reviews)>0)
+<div class="">
+    <svg class="section-divider section-divider-auto" fill="#f8fafc" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 80">
+        <path d="M1920,80 L0,80 L0,0 C0,0 387,59 960,59 C1533,59 1920,0 1920,0 L1920,80 Z"></path>
+    </svg>
+</div>
 <div class="testimonial_sec pt-5 pb-5 pb-xl-0">
     <div class="container">
         <div class="row gy-4 gy-xl-0 d-flex justify-content-center">

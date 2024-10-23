@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -18,13 +19,16 @@
     @if (View::hasSection('meta'))
         @yield('meta')
     @else
-    <meta property="og:title" content="{{ $settings->site_name ?? config('app.name') }} - @yield('title')" />
-    <meta property="og:description" content="Welcome to venmeo" />
-    <meta property="og:image" content="" />
+        <meta property="og:title" content="{{ $settings->site_name ?? config('app.name') }} - @yield('title')" />
+        <meta property="og:description" content="Welcome to venmeo" />
+        <meta property="og:image" content="" />
     @endif
 
     <!-- favicon -->
     <link rel="icon" type="image/png" href="{{ asset('assets/front/images/fav.png') }}">
+
+   
+
     <!-- css -->
     @include('frontend.layouts2.style')
     @stack('style')
@@ -57,8 +61,8 @@
     <script>
         // animation
         AOS.init({
-            once: true
-            , offset: 200
+            once: true,
+            offset: 200
         });
 
         // mobile code
@@ -68,35 +72,33 @@
             $('#country_code').val(countryCode);
         });
 
-        $(document).on('click','.languageSelection', function () {
-        var languageName = $(this).data('prefix-value');
-        $.ajax({
-            type: 'POST',
-            url: "{{ route('change.language') }}",
-            headers: {
-                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            },
-            data: {
-                languageName: languageName
-            },
-            success: function success() {
-                location.reload();
-            }
+        $(document).on('click', '.languageSelection', function() {
+            var languageName = $(this).data('prefix-value');
+            $.ajax({
+                type: 'POST',
+                url: "{{ route('change.language') }}",
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                data: {
+                    languageName: languageName
+                },
+                success: function success() {
+                    location.reload();
+                }
+            });
         });
-    });
-
     </script>
     <script>
         var swiper = new Swiper(".mySwiper", {
-            effect: 'cards'
-            , autoplay: true
-            , loop: true
-            , mousewheel: true
-            , slideShadows: true
-            , perSlideOffset: 100
-            , perSlideRotate: 30
+            effect: 'cards',
+            autoplay: true,
+            loop: true,
+            mousewheel: true,
+            slideShadows: true,
+            perSlideOffset: 100,
+            perSlideRotate: 30
         });
-
     </script>
     {!! Toastr::message() !!}
     <script>
@@ -111,4 +113,5 @@
     </script>
     @stack('script')
 </body>
+
 </html>

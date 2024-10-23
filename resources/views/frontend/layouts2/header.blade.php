@@ -1,17 +1,37 @@
+
+@php
+    $lang_code = checkFrontLanguageSession() ?? geDefaultLanguage()->iso_code;
+    $languages = getAllLanguageWithFullData();
+    $selectedLanguage = $languages->firstWhere('iso_code', $lang_code);
+@endphp
 <div class="header_section bg-white sticky-top">
     <div class="container">
         <nav class="navbar navbar-expand-lg p-0">
             <div class="container-fluid p-0">
-                <a class="navbar-brand" href="{{ route('home') }}">
+                <a class="navbar-brand p-0" href="{{ route('home') }}">
                     <img src="{{ getSetting()->site_logo ? getSetting()->site_logo : asset('assets/front/images/logo.png ') }}" alt="Logo">
                 </a>
                 <div class="d-block d-lg-none">
                     <div class="d-flex align-items-center navbar_right">
-                        <ul class="me-3">
-                            <li class="nav-item me-0 me-lg-2 me-xl-3">
-                                <a class="nav-link" href="#">Contact Sales</a>
-                            </li>
-                        </ul>
+                        <div class="dropdown me-3">
+                            <button class="nav-link py-3 bg-transparent border-0 dropdown-toggle" type="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                <img class="flag" src="{{ asset($selectedLanguage->icon) }}"
+                                        alt="{{ $selectedLanguage->name }}" height="20" width="20">
+                                    {{ getLanguageByKey($lang_code) }}
+                                <i class="dropdown_icon fa-solid fa-angle-down"></i>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end resource_menu">
+                                <div class="dropdown_menu p-3 py-2">
+                                    @foreach ($languages as $language)
+                                        <li class="languageSelection mb-2 dropdown-item" data-prefix-value="{{ $language->iso_code }}">
+                                            <img class="flag me-2" src="{{ asset($language->icon) }}" alt="{{ $language->name }}" height="20" width="20">
+                                            <span style="cursor: pointer;">{{ $language->name }}</span>
+                                        </li>
+                                    @endforeach
+                                </div>
+                            </ul>
+                        </div>
                         <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                             data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false"
                             aria-label="Toggle navigation">
@@ -137,14 +157,28 @@
                             </li>
                         @endif
                     </ul>
-                    <ul class="navbar-nav ms-2 me-2 me-lg-0 ms-lg-auto navbar_right text-end d-lg-flex align-items-lg-center">
-                        @php
-                            $lang_code = checkFrontLanguageSession() ?? geDefaultLanguage()->iso_code;
-                            $languages = getAllLanguageWithFullData();
-                            // Find the selected language from the collection
-                            $selectedLanguage = $languages->firstWhere('iso_code', $lang_code);
-                        @endphp
-                       <li class="nav-link">
+                    <ul class="navbar-nav navbar_left ms-2 me-2 me-lg-0 ms-lg-auto navbar_right text-end d-lg-flex align-items-lg-center">
+                        <div class="dropdown d-none d-lg-block">
+                            <button class="nav-link bg-transparent border-0 dropdown-toggle" type="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                <img class="flag" src="{{ asset($selectedLanguage->icon) }}"
+                                        alt="{{ $selectedLanguage->name }}" height="20" width="20">
+                                    {{ getLanguageByKey($lang_code) }}
+                                <i class="dropdown_icon fa-solid fa-angle-down"></i>
+                            </button>
+                            <ul class="dropdown-menu resource_menu p-3 py-2">
+                                <div class="dropdown_menu">
+                                    @foreach ($languages as $language)
+                                        <li class="languageSelection m-2 dropdown-item" data-prefix-value="{{ $language->iso_code }}">
+                                            <img class="flag me-2" src="{{ asset($language->icon) }}" alt="{{ $language->name }}" height="20" width="20">
+                                            <span style="cursor: pointer;">{{ $language->name }}</span>
+                                        </li>
+                                    @endforeach
+                                </div>
+                            </ul>
+                        </div>
+
+                       {{-- <li class="nav-link me-0 me-lg-2 me-xl-3">
                             <div class="dropdown">
                                 <a class="dropdown-toggle px-0 text-dark" href="#" role="button" id="dropdownMenuLink"
                                     data-bs-toggle="dropdown" aria-expanded="false">
@@ -153,15 +187,17 @@
                                     {{ getLanguageByKey($lang_code) }}
                                 </a>
                                 <ul class="dropdown-menu p-2" aria-labelledby="dropdownMenuLink">
+                                    <div class="dropdown_menu">
                                     @foreach ($languages as $language)
                                     <li class="languageSelection m-2" data-prefix-value="{{ $language->iso_code }}">
                                         <img class="flag" src="{{ asset($language->icon) }}" alt="{{ $language->name }}" height="20" width="20">
                                         <span style="cursor: pointer;">{{ $language->name }}</span>
                                     </li>
                                     @endforeach
+                                </div>
                                 </ul>
                             </div>
-                        </li>
+                        </li> --}}
                         @if (request()->is('user/onboarding/*'))
                             <a href="{{ route('logout') }}"
                                 onclick="event.preventDefault(); document.getElementById('logout-form').submit();"
@@ -173,10 +209,10 @@
                                 @csrf
                             </form>
                         @else
-                            <li class="nav-item me-0 me-lg-2 me-xl-3 d-none d-lg-block">
+                            {{-- <li class="nav-item me-0 me-lg-2 me-xl-3 d-none d-lg-block">
                                 <a class="nav-link" href="{{route('frontend.contact-sales')}}">{{__('main.contact_sales')}}</a>
-                            </li>
-                            <li class="nav-item">
+                            </li> --}}
+                            <li class="nav-item pb-4 pb-lg-0">
                                 @guest
                                     <a href="{{ route('login') }}"
                                         class="btn btn-light login mb-3 mb-lg-0 me-0 me-lg-2 me-xl-3">

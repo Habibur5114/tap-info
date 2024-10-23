@@ -85,7 +85,7 @@
         </div>
 
         <div class="pricing-hero mb-5">
-            <div class="row justify-content-center">
+            <div class="row gy-4 justify-content-center">
                 <!-- Plan 1 -->
                 @foreach ($plans as $item)
                     <div class="col-lg-3 col-md-6">
@@ -288,6 +288,7 @@
                 </div> --}}
             </div>
         </div>
+        
         <div class="mt-2 mb-5">
             <div class="hero-header text-center mt-5 mb-5">
                 <h1 class="heading-53">{{__('main.get_in_touch_with_our_sales_team')}}</h1>

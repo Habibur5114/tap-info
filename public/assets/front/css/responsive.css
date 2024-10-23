@@ -9,6 +9,7 @@
         margin: 0px;
         width: 100%;
         text-align: left;
+        padding: 12px 12px !important;
     }
 
     .header_section .dropdown-menu {
@@ -23,9 +24,8 @@
         padding: 10px 16px 8px;
     }
 
-    .header_section .btn-primary {
-        padding: 14px 16px 8px;
-    }
+
+
 }
 
 
@@ -51,6 +51,10 @@
         left: 70px;
     }
 
+    .header_section .navbar_left .dropdown:hover .dropdown-menu {
+        display: block;
+    }
+
 }
 
 
@@ -67,6 +71,8 @@
     .navbar_right .btn {
         width: 100%;
     }
+
+
 
     .dropdown_menu {
         background: transparent;
@@ -220,15 +226,20 @@
     }
 
     .heading_sec h3 {
-        font-size: 20px;
+        font-size: 25px;
     }
 
     .email_signatures .signature_1 {
         width: 300px;
         height: auto;
     }
-    .heading-92{
+
+    .heading-92 {
         font-size: 2.5rem;
+    }
+
+    .heading-53 {
+        font-size: 25px;
     }
 
 }
@@ -301,22 +312,32 @@
     }
 
     .faq_section .accordion-item button {
-        font-size: 15px;
+        font-size: 16px;
     }
 
     .faq_section .accordion-body {
         font-size: 14px;
     }
 
-    .our_partner .heading h3{
-        font-size: 20px;
+    .our_partner .heading h3 {
+        font-size: 25px;
         line-height: 32px;
     }
-    .above-title{
+
+    .above-title {
         font-size: 16px;
     }
-    .heading-92{
+
+    .heading-92 {
         font-size: 2rem;
+    }
+
+    .card_steps .card_form .header .title {
+        font-size: 20px;
+    }
+
+    .heading-53 {
+        font-size: 20px;
     }
 
 

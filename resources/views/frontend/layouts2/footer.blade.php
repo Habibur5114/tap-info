@@ -1,5 +1,5 @@
 {{-- footer start --}}
-<div class="footer_section pt-5 pb-3 @if (Auth::user() && count(Auth::user()->card) == 0) fixed-bottom @endif">
+<div class="footer_section pb-3 @if (Auth::user() && count(Auth::user()->card) == 0)  pt-3 @else pt-5 @endif">
     <div class="container">
         <div class="row d-flex justify-content-center">
             <div class="col-xl-9">

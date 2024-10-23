@@ -183,7 +183,7 @@ h6 {
     background-color: transparent;
     border: 0px solid rgb(0, 0, 0);
     border-radius: 6px;
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 500;
     vertical-align: top;
     color: #222 !important;
@@ -194,8 +194,6 @@ h6 {
 .header_section .navbar_left .dropdown:hover .nav-link,
 .header_section .navbar_left .dropdown:hover .nav-link:focus,
 .header_section .navbar_left .nav-link:hover {
-    /* border: 0px solid #ece1ff; */
-    /* background-color: #673ab71a !important; */
     border-radius: 6px;
     text-decoration: none;
 }
@@ -261,15 +259,20 @@ h6 {
     line-height: 1.4;
     padding: 5px 0px;
     background: transparent !important;
+    word-break: break-all;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    white-space: normal;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
 }
 
 .header_section .dropdown-menu .dropdown-item:hover {
     color: var(--bg-primary);
 }
 
-.header_section .navbar_left .dropdown:hover .dropdown-menu {
-    display: block;
-}
+
 
 /* =============================  Banner ================================= */
 
@@ -305,13 +308,14 @@ h6 {
     display: inline-block;
     margin-bottom: 10px;
     font-weight: 700;
+
 }
 
 .banner_content p {
     color: #333;
     white-space: normal;
     padding-bottom: 18px;
-    font-size: 17px;
+    font-size: 16px;
     font-weight: 300;
     line-height: 30px;
     display: block;
@@ -338,6 +342,7 @@ h6 {
     border: none;
     font-weight: 700;
     padding: 14px 25px;
+    font-size: 16px;
 }
 
 /* =============================  Our Partner ================================= */
@@ -616,7 +621,7 @@ h6 {
 
 .left_content a {
     color: #8f60de;
-    font-size: .938rem;
+    font-size: 16px;
     font-weight: 700;
 }
 
@@ -631,8 +636,7 @@ h6 {
     margin: 0;
     color: #121212;
     font-size: 16px;
-    font-weight: 300;
-    line-height: 142%;
+    font-weight: 500;
     display: block;
 }
 
@@ -820,7 +824,7 @@ h6 {
     text-transform: uppercase;
     font-size: 18px;
     font-weight: 800;
-    line-height: 44px;
+    text-align: left;
 }
 
 .bento-header.share {
@@ -1054,13 +1058,13 @@ h6 {
 
 .about_card h4 {
     color: #000000;
-    font-size: 16px;
+    font-size: 18px;
     font-weight: 600;
 }
 
 .about_card p {
     color: #333;
-    font-size: 15px;
+    font-size: 16px;
     line-height: 20px;
 }
 
@@ -1118,7 +1122,7 @@ h6 {
 }
 
 .review {
-    font-size: 15px;
+    font-size: 16px;
 }
 
 .review_bg img {
@@ -1276,6 +1280,7 @@ h6 {
     border-radius: 8px;
     box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
 }
+
 .forget_pass {
     color: #212121 !important;
     font-size: 14px;
@@ -1304,7 +1309,7 @@ h6 {
 
 .login_form .account {
     color: #4A5568;
-    font-size: 0.875rem;
+    font-size: 16px;
 }
 
 .login_form .account .text-primary {
@@ -1312,17 +1317,17 @@ h6 {
 }
 
 
-.login_form .form-label {
-    font-size: 0.875rem;
+.form-label {
+    font-size: 16px;
     color: #000000;
-    font-weight: 600;
     margin-bottom: 4px;
 }
 
-.login_form .form-control {
+.form-control {
     border: 1px solid #e2e8f0;
     border-radius: 7px !important;
     outline: 2px solid transparent;
+    border: 1px solid #ddd !important;
     box-shadow: none !important;
     transition: all 0.4s ease;
     -webkit-transition: all 0.4s ease;
@@ -1330,9 +1335,10 @@ h6 {
     -ms-transition: all 0.4s ease;
     -o-transition: all 0.4s ease;
     padding: 10px 10px;
+    box-shadow: none !important;
 }
 
-.login_form .form-control:focus {
+.form-control:focus {
     outline: 2px solid var(--bg-primary);
 }
 
@@ -1471,6 +1477,25 @@ h6 {
 }
 
 /* Pricing page css */
+.heading-53 {
+    margin-top: 20px;
+    margin-bottom: 10px;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 36px;
+    color: #212121;
+}
+
+.text-block-29 {
+    font-size: 16px;
+}
+
+
+
+
+
+
+
 .pricing-header-wrapper {
     padding: 20px;
     border: 1px solid #ddd;
@@ -1716,28 +1741,66 @@ button.accordion-button.collapsed {
 }
 
 .continue-btn {
-    background: linear-gradient(90deg, #007bff, #0056b3);
-    color: white;
-    font-size: 18px;
-    font-weight: bold;
-    padding: 12px 25px;
-    border-radius: 50px;
+    background: #673AB7;
+    border-color: #673AB7;
+    color: rgb(255, 255, 255) !important;
+    letter-spacing: 0.25px;
+    border: 1px rgb(0, 0, 0);
+    height: 48px;
+    margin-left: 0px;
+    padding: 10px 21px 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    border-radius: 5px;
     text-transform: uppercase;
-    border: none;
-    cursor: pointer;
-    transition: background 0.3s ease, box-shadow 0.3s ease;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
 .continue-btn:hover {
-    background: linear-gradient(90deg, #0056b3, #004080);
-    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
-    color: #fff;
+    background: #673AB7 !important;
+    border-color: #673AB7 !important;
 }
 
-.continue-btn:active {
-    background: linear-gradient(90deg, #004080, #002d66);
-    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
-    transform: scale(0.98);
+.card_steps{
+    min-height: calc(101vh - 214px);
 }
 
+.card_steps .btn-light {
+    background-color: #f9f9f9;
+    padding: 0px 20px;
+    color: #772ab1;
+    border-color: #EEE;
+}
+.card_steps .card_form {
+    max-width: 25rem;
+    padding: 0px 10px;
+    margin: auto;
+}
+
+.card_steps .card_form .header .title {
+    color: #171923;
+    font-size: 25px;
+    font-weight: 800;
+    font-family: 'Nunito Sans', sans-serif;
+}
+
+.card_steps .step {
+    width: 30px;
+    height: 6px;
+    margin: 0 5px;
+    border-radius: 50px;
+    background: #d8d8d8;
+    display: inline-flex;
+}
+
+.card_steps .step.active {
+    width: 70px;
+    background: #772ab1;
+}
+
+.iti {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+}

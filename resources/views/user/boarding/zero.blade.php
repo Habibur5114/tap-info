@@ -10,63 +10,22 @@
     <meta name="keywords" content="{{ $setting->seo_keywords }}">
 @endsection
 @push('style')
-    <style>
-        .card_login_form {
-            max-width: 28rem;
-            margin: auto;
-            border-radius: 12px;
-            padding: 29px;
-        }
-
-        .card_login_form .header .title {
-            color: #171923;
-            font-size: 25px;
-            font-weight: 800;
-            font-family: 'Nunito Sans', sans-serif;
-        }
-
-        .step {
-            width: 35px;
-            height: 10px;
-            margin: 0 3px;
-            border-radius: 50px;
-            background: #1818e64d;
-            display: inline-flex;
-        }
-
-        .step.active {
-            width: 110px;
-            background: #28448e;
-        }
-    </style>
+  
 @endpush
 
 @section('content')
-    <div class="mb-5">
-        <div class="container">
-            <div class="step-div mt-5 d-flex justify-content-center">
-                <div class="step active">
-
-                </div>
-                <div class="step">
-
-                </div>
-                <div class="step">
-
-                </div>
-                <div class="step">
-
-                </div>
-                <div class="step">
-
-                </div>
+    <div class="container">
+        <div class="card_steps mt-5 mb-5">
+            <div class="step-div pt-0 pt-sm-5 d-flex justify-content-center">
+                <div class="step active"></div>
+                <div class="step"></div>
+                <div class="step"></div>
+                <div class="step"></div>
+                <div class="step"></div>
             </div>
-            <div class="card_login_form">
-                <div class="header text-center mb-4">
-                    {{-- <div class="logo mb-4">
-                    <img src="{{ asset($setting->site_logo) }}" alt="Hi Hello">
-                </div> --}}
-                    <div class="mb-2 title">{{ __('main.cerate_your_account') }}</div>
+            <div class="card_form">
+                <div class="header text-center mb-5 pt-5">
+                    <div class="title">{{ __('main.cerate_your_account') }}</div>
                     <div class="account">{{ __('main.tell_us_more_about_you') }}</div>
                 </div>
                 <div class="mb-4">
@@ -94,7 +53,10 @@
                                 value="{{ $card ? $card['dial_code'] : '' }}">
                         </div>
                         <div class="mt-5">
-                            <button type="submit" class="btn continue-btn">{{ __('main.continue') }}</button>
+                            <button type="submit" class="btn continue-btn d-flex align-items-center justify-content-center w-100">
+                                <span>{{ __('main.continue') }}</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right"><path d="m9 18 6-6-6-6"/></svg>
+                            </button>
                         </div>
                     </form>
                 </div>
@@ -102,46 +64,52 @@
         </div>
     </div>
 @endsection
+
 @push('script')
     <script>
         document.addEventListener("DOMContentLoaded", function() {
-        const input = document.querySelector("#phone_number");
-        const countryCodeInput = document.querySelector("#country_code");
-        const dialCodeInput = document.querySelector("#dial_code");
-        const initialCountry = "{{ $card ? $card['country_code'] : 'us' }}";
+            const input = document.querySelector("#phone_number");
+            const countryCodeInput = document.querySelector("#country_code");
+            const dialCodeInput = document.querySelector("#dial_code");
+            const initialCountry = "{{ $card ? $card['country_code'] : 'us' }}";
 
-        if (input) {
-            // Initialize intlTelInput with geoIpLookup
-            const iti = window.intlTelInput(input, {
-                initialCountry: "auto",
-                separateDialCode: false,
-                autoPlaceholder: false,
-                geoIpLookup: function(callback) {
-                    fetch('https://ipinfo.io?token=004e35e9856277') // Replace with your IPInfo token
-                        .then(response => response.json())
-                        .then(data => {
-                            const countryCode = data && data.country ? data.country.toLowerCase() : initialCountry;
-                            callback(countryCode);
-                        })
-                        .catch(() => {
-                            callback(initialCountry); // Fallback to the initial country if there's an error
-                        });
-                },
-                utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@24.5.0/build/js/utils.js",
-            });
+            if (input) {
+                // Initialize intlTelInput with geoIpLookup
+                const iti = window.intlTelInput(input, {
+                    initialCountry: "auto",
+                    separateDialCode: false,
+                    autoPlaceholder: false,
+                    geoIpLookup: function(callback) {
+                        fetch(
+                                'https://ipinfo.io?token=004e35e9856277'
+                            ) // Replace with your IPInfo token
+                            .then(response => response.json())
+                            .then(data => {
+                                const countryCode = data && data.country ? data.country
+                                    .toLowerCase() : initialCountry;
+                                callback(countryCode);
+                            })
+                            .catch(() => {
+                                callback(
+                                    initialCountry
+                                ); // Fallback to the initial country if there's an error
+                            });
+                    },
+                    utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@24.5.0/build/js/utils.js",
+                });
 
-            // On form submit
-            $('form').on('submit', function(e) {
-                // Get the selected country data
-                const countryData = iti.getSelectedCountryData();
-                // Store the selected country code (ISO code) and dial code
-                countryCodeInput.value = countryData.iso2;
-                dialCodeInput.value = countryData.dialCode;
-                // Continue to submit the form
-                this.submit();
-            });
-        }
-    });
+                // On form submit
+                $('form').on('submit', function(e) {
+                    // Get the selected country data
+                    const countryData = iti.getSelectedCountryData();
+                    // Store the selected country code (ISO code) and dial code
+                    countryCodeInput.value = countryData.iso2;
+                    dialCodeInput.value = countryData.dialCode;
+                    // Continue to submit the form
+                    this.submit();
+                });
+            }
+        });
         // document.addEventListener("DOMContentLoaded", function() {
         //     const input = document.querySelector("#phone_number");
         //     const countryCodeInput = document.querySelector("#country_code");
