@@ -31,7 +31,7 @@ class ContactController extends Controller
             abort(403, 'Sorry !! You are Unauthorized.');
        }
 
-        $data['title']  = __('messages.common.contact');
+        $data['title']  = __('main.contact');
         $data['rows']   =  Contact::orderBy('id', 'desc')->get();
         return view('admin.contact.index',compact('data'));
    }

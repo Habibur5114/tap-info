@@ -32,14 +32,14 @@
                             <div class="card-header">
                                 <h5 class="m-0">{{ __('Admin create') }}
                                     <span class="float-right">
-                                        <a href="{{ route('admin.user.index') }}" class="btn btn-sm btn-primary"> <i
+                                        <a href="{{ route('admin.admins.index') }}" class="btn btn-sm btn-primary"> <i
                                             class="fa fa-angle-left"></i> back</a>
                                     </span>
                                 </h5>
                             </div>
                             <div class="card-body">
 
-                                <form method="POST" action="{{ route('admin.user.store') }}" enctype="multipart/form-data">
+                                <form method="POST" action="{{ route('admin.admins.store') }}" enctype="multipart/form-data">
                                     @csrf
                                     <div class="mb-3">
                                         <div class="form-group">

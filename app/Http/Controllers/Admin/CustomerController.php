@@ -67,7 +67,7 @@ class CustomerController extends Controller
             }
         }
 
-        $data['title'] = __('messages.common.user');
+        $data['title'] = __('main.customer_list');
         $data['rows'] = $userData->orderby('id', 'desc')->get();
         // dd(($data['rows']) );
         return view('admin.customer.index', compact('data'));
@@ -77,7 +77,7 @@ class CustomerController extends Controller
         if (is_null($this->user) || !$this->user->can('admin.customer.create')) {
             abort(403, 'Sorry !! You are Unauthorized.');
         }
-        $data['title'] = __('messages.common.user');
+        $data['title'] = __('main.user');
         $data['roles'] = Role::orderBy('name', 'asc')->get();
         return view('admin.customer.create', compact('data'));
     }

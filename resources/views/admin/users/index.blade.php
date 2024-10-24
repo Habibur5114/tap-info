@@ -1,7 +1,7 @@
 @extends('admin.layouts.master')
 
 @section('admin-user', 'active')
-@section('title') Admins @endsection
+@section('title') {{ __($title) }} @endsection
 
 @push('style')
 @endpush
@@ -12,32 +12,15 @@ $userr = Auth::user();
 
 @section('content')
 <div class="content-wrapper">
-    <div class="content-header">
-        <div class="container-fluid">
-            <div class="row mb-2">
-                <div class="col-sm-6">
-                    <h1 class="m-0">{{ __('Admins') }}</h1>
-                </div>
-                <div class="col-sm-6">
-                    <ol class="breadcrumb float-sm-right">
-                        <li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">{{ __('Dashboard') }}</a>
-                        </li>
-                        <li class="breadcrumb-item active">{{ __('Admin') }}</li>
-                    </ol>
-                </div>
-            </div>
-        </div>
-    </div>
     <div class="content">
-        <div class="container-fluid">
+        <div class="container-fluid pt-3">
             <div class="row">
                 <div class="col-lg-12">
                     <div class="card">
                         <div class="card-header">
-                            <h5 class="m-0">{{ __('Admin List') }}
+                            <h5 class="m-0">{{ __($title) }}
                                 <span class="float-right">
-                                    <a href="{{ route('admin.user.create') }}" class="btn btn-sm btn-primary">+ Create
-                                        Admin</a>
+                                    <a href="{{ route('admin.admins.create') }}" class="btn btn-sm btn-primary">+ Create Admin</a>
                                 </span>
                             </h5>
                         </div>
@@ -53,8 +36,18 @@ $userr = Auth::user();
                                         <th width="15%">Action</th>
                                     </tr>
                                 </thead>
+                                <tfoot>
+                                    <tr>
+                                        <th width="5%">Sl</th>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Role</th>
+                                        <th>Status</th>
+                                        <th width="15%">Action</th>
+                                    </tr>
+                                </tfoot>
                                 <tbody>
-                                    @forelse ($users as $key=> $row)
+                                    @forelse ($rows as $key=> $row)
                
                                         <tr>
                                             <td>{{ ++$key }}</td>
@@ -73,8 +66,8 @@ $userr = Auth::user();
                                                 @endif
                                             </td>
                                             <td>
-                                                <a  href="{{ route('admin.user.password.edit', $row->id) }}" class="btn btn-info btn-xs">Password</a>
-                                                <a  href="{{ route('admin.user.edit', $row->id) }}" class="btn btn-secondary btn-xs">Edit</a>
+                                                <a  href="{{ route('admin.admins.password.edit', $row->id) }}" class="btn btn-info btn-xs">Password</a>
+                                                <a  href="{{ route('admin.admins.edit', $row->id) }}" class="btn btn-secondary btn-xs">Edit</a>
                                                 {{-- <a  href="{{ route('admin.user.destroy', $row->id) }}" id="deleteData" class="btn btn-danger btn-xs">Delete</a> --}}
                                             </td>
                                         </tr>

@@ -19,7 +19,7 @@
                             <div class="card-header">
                                 <div class="d-sm-flex align-items-center justify-content-between">
                                     <div class="mb-3 mb-sm-0">
-                                        <h3 class="">{{ __('main.manage') }} {{ __('main.user') }} </h3>
+                                        <h3 class="">{{ __('main.customer_list') }} </h3>
                                     </div>
                                     <div class="">
                                         <div class="d-flex align-items-center">
@@ -56,11 +56,11 @@
                                         <tr>
                                             <th>SL</th>
                                             <th >{{ __('main.image') }}</th>
-                                            <th>{{ __('main.name') }}</th>
-                                            <th>{{ __('main.email') }}</th>
-                                            <th>{{ __('main.phone') }}</th>
-                                            <th>{{ __('main.plan') }}</th>
-                                            <th>{{ __('main.total_cards') }}</th>
+                                            <th>{{ __('main.contact') }}</th>
+                                            {{-- <th>{{ __('main.email') }}</th>
+                                            <th>{{ __('main.phone') }}</th> --}}
+                                            <th>{{ __('main.current_plan') }}</th>
+                                            <th>{{ __('main.data') }}</th>
                                             <th>{{ __('main.status') }}</th>
                                             <th>{{ __('main.register_at') }}</th>
                                             <th>{{ __('main.action') }}</th>
@@ -80,12 +80,24 @@
                                                     <td>
                                                         <img src="{{getProfile($row->image)}}" alt="" height="40" >
                                                     </td>
-                                                    <td>{{ $row->name }} {{$row->last_name}}</td>
-                                                    <td> <a href="mailto:{{$row->email}}">{{ $row->email }}</a></td>
-                                                    <td> <a href="tel:{{$row->phone}}">{{ $row->phone ? '+'.$row->dial_code.$row->phone : ''}}</a></td>
+                                                    <td>
+                                                        <div>
+                                                            <p class="mb-0 pb-1">{{ $row->name }} {{$row->last_name}}</p>
+                                                            <p class="mb-0 pb-1"><a href="mailto:{{$row->email}}">{{ $row->email }}</a></p>
+                                                            <p class="mb-0 pb-1"><a href="tel:{{$row->phone}}">{{ $row->phone ? '+'.$row->dial_code.$row->phone : ''}}</a></p>
+                                                        </div>
+                                                        
+                                                    </td>
+                                                    
                                                     <td><strong>TEST</strong>
                                                         ( {{$day}} {{ __('Days Left') }})</td>
-                                                    <td>{{count($row->card)}}</td>
+                                                    <td>
+                                                        <div>
+                                                            <p class="mb-0 pb-1"> {{ __('main.card') }} - {{count($row->card)}} </p>
+                                                            <p class="mb-0 pb-1"> {{ __('main.contact') }} - 0 </p>
+                                                            <p class="mb-0 pb-1"> {{ __('main.contact_message') }} - 0 </p>
+                                                        </div>
+                                                    </td>
                                                     <td>
                                                         @if ($row->status == 1)
                                                             <span

@@ -16,6 +16,7 @@ use App\Http\Controllers\Admin\PlanController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\NewsLetterController;
 use App\Http\Controllers\Admin\RolesController;
+use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\RegionController;
 use App\Http\Controllers\Admin\ContactController;
 use App\Http\Controllers\Admin\CountryController;
@@ -196,14 +197,19 @@ Route::middleware('setLanguage')->group(function () {
         Route::get('permissions/{id}/edit', [PermissionsController::class, 'edit'])->name('permissions.edit');
         Route::post('permissions/{id}/update', [PermissionsController::class, 'update'])->name('permissions.update');
         Route::post('permissions/{id}/destroy', [PermissionsController::class, 'destroy'])->name('permissions.destroy');
+        
+        Route::group(['prefix' => 'admins', 'as' => 'admins.'], function () {
+            Route::get('/', [AdminController::class, 'index'])->name('index');
+            Route::get('/create', [AdminController::class, 'create'])->name('create');
+            Route::post('/store', [AdminController::class, 'store'])->name('store');
+            Route::get('/{id}/edit', [AdminController::class, 'edit'])->name('edit');
+            Route::get('/{id}/password-edit', [AdminController::class, 'passwordEdit'])->name('password.edit');
+            Route::post('/{id}/password-update', [AdminController::class, 'passwordUpdate'])->name('password.update');
+            Route::post('/{id}/update', [AdminController::class, 'update'])->name('update');
 
-        Route::get('admins', [UserController::class, 'index'])->name('user.index');
-        Route::get('/create', [UserController::class, 'create'])->name('user.create');
-        Route::post('/store', [UserController::class, 'store'])->name('user.store');
-        Route::get('/{id}/edit', [UserController::class, 'edit'])->name('user.edit');
-        Route::get('/{id}/password-edit', [UserController::class, 'passwordEdit'])->name('user.password.edit');
-        Route::post('/{id}/password-update', [UserController::class, 'passwordUpdate'])->name('user.password.update');
-        Route::post('/{id}/update', [UserController::class, 'update'])->name('user.update');
+        });
+      
+
         // Route::get('/{id}/destroy', [UserController::class, 'destroy'])->name('user.destroy');
 
         // Route::resource('roles', RolesController::class);

@@ -1,6 +1,13 @@
 <?php
 
 return [
+    'Select a paypal status'=>'Select a paypal status',
+    'Select a stripe status'=>'Select a stripe status',
+    'contact_message'=>'Contact message',
+    'current_plan'=>'Current plan',
+    'customer_list' => 'Customer list',
+    'Admin List'=>'Admin List',
+    'admins'=>'Admins',
     'Site Settings'=>'Site Settings',
     'total_transaction'=>'Total transaction',
     'total_package'=>'Total package',

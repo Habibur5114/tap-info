@@ -32,7 +32,7 @@
                             <div class="card-header">
                                 <h5 class="m-0">{{ __('Admin roles list') }}
                                     <span class="float-right">
-                                        <a href="{{ route('admin.user.index') }}" class="btn btn-sm btn-primary">All
+                                        <a href="{{ route('admin.admins.index') }}" class="btn btn-sm btn-primary">All
                                             Admins</a>
                                         <a href="{{ route('admin.roles.create') }}" class="btn btn-sm btn-primary">+ Create
                                             Role</a>

@@ -33,13 +33,13 @@ class UserDashboardController extends Controller
 
     public function profile()
     {
-        $title = __('messages.common.profile');
+        $title = __('main.profile');
         $user = Auth::user();
         return view('user.profile', compact('user', 'title'));
     }
     public function setting()
     {
-        $title = __('messages.common.settings');
+        $title = __('main.settings');
         $user = Auth::user();
         return view('user.setting', compact('user', 'title'));
     }

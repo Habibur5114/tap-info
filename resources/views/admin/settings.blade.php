@@ -42,7 +42,7 @@
                                                 <div class="card-body">
                                                     <div class="row">
                                                         <div class="col-lg-6">
-                                                            <img src="{{ getLogo($settings->site_logo) }}" height="50px" />
+                                                            <img src="{{ getLogo($setting->site_logo) }}" height="50px" />
                                                             <div class="mb-3">
                                                                 <label class="form-label">{{ __('Site Logo') }} <span
                                                                         class="text-danger">
@@ -54,7 +54,7 @@
                                                             </div>
                                                         </div>
                                                         <div class="col-lg-6">
-                                                            <img src="{{ getLogo($settings->admin_logo) }}" height="50px" />
+                                                            <img src="{{ getLogo($setting->admin_logo) }}" height="50px" />
 
                                                             <div class="mb-3">
                                                                 <label class="form-label">{{ __('Admin Logo') }} <span
@@ -67,7 +67,7 @@
                                                         </div>
                                                         <div class="col-lg-6">
 
-                                                            <img src="{{ getSeoImage($settings->seo_image) }}"
+                                                            <img src="{{ getSeoImage($setting->seo_image) }}"
                                                                 height="50px" />
 
                                                             <div class="mb-3">
@@ -82,8 +82,8 @@
                                                         </div>
 
                                                         <div class="col-lg-6">
-                                                            @if ($settings->favicon)
-                                                                <img src="{{ getIcon($settings->favicon) }}"
+                                                            @if ($setting->favicon)
+                                                                <img src="{{ getIcon($setting->favicon) }}"
                                                                     height="50px" />
                                                             @endif
                                                             <div class="mb-3">
@@ -110,7 +110,7 @@
                                                                 <label
                                                                     class="form-label required">{{ __('Site Name') }}</label>
                                                                 <input type="text" class="form-control" name="site_name"
-                                                                    value="{{ $settings->site_name }}"
+                                                                    value="{{ $setting->site_name }}"
                                                                     placeholder="{{ __('Site Name') }}..." required>
                                                             </div>
                                                         </div>
@@ -119,7 +119,7 @@
                                                                 <label
                                                                     class="form-label required">{{ __('Site Title') }}</label>
                                                                 <input type="text" class="form-control"
-                                                                    name="site_name" value="{{ $settings->site_name }}"
+                                                                    name="site_name" value="{{ $setting->site_name }}"
                                                                     placeholder="{{ __('Site Title') }}..." required>
                                                             </div>
                                                         </div>
@@ -128,21 +128,21 @@
                                                                 <label
                                                                     class="form-label required">{{ __('SEO Meta Description') }}</label>
                                                                 <textarea class="form-control" name="seo_meta_desc" rows="3" placeholder="{{ __('SEO Meta Description') }}"
-                                                                    style="height: 120px !important;" required>{{ $settings->seo_meta_description }}</textarea>
+                                                                    style="height: 120px !important;" required>{{ $setting->seo_meta_description }}</textarea>
                                                             </div>
                                                         </div>
                                                         <div class="col-12">
                                                             <div class="mb-3">
                                                                 <label class="form-label">{{ __('SEO Keywords') }}</label>
                                                                 <textarea class="form-control required" name="meta_keywords" rows="3"
-                                                                    placeholder="{{ __('SEO Keywords (Keyword 1, Keyword 2)') }}" style="height: 120px !important;" required>{{ $settings->seo_keywords }}</textarea>
+                                                                    placeholder="{{ __('SEO Keywords (Keyword 1, Keyword 2)') }}" style="height: 120px !important;" required>{{ $setting->seo_keywords }}</textarea>
                                                             </div>
                                                         </div>
                                                         {{-- <div class="col-12">
                                                             <div class="mb-3">
                                                                 <label class="form-label">{{ __('Main Motto') }}</label>
                                                                 <textarea class="form-control required" name="main_motto" rows="3" placeholder="{{ __('Main moto') }}"
-                                                                    style="height: 120px !important;" required>{{ $settings->main_motto }}</textarea>
+                                                                    style="height: 120px !important;" required>{{ $setting->main_motto }}</textarea>
                                                             </div>
                                                         </div> --}}
                                                     </div>
@@ -164,7 +164,7 @@
                                                             <div class="mb-3">
                                                                 <label class="form-label">{{ __('Mailer Host') }}</label>
                                                                 <input type="text" class="form-control"
-                                                                    name="mail_host" value="{{ $settings->host }}"
+                                                                    name="mail_host" value="{{ $setting->host }}"
                                                                     placeholder="{{ __('Mailer Host') }}...">
                                                             </div>
                                                         </div>
@@ -172,7 +172,7 @@
                                                             <div class="mb-3">
                                                                 <label class="form-label">{{ __('Mailer Port') }}</label>
                                                                 <input type="text" class="form-control"
-                                                                    name="mail_port" value="{{ $settings->port }}"
+                                                                    name="mail_port" value="{{ $setting->port }}"
                                                                     placeholder="{{ __('Mailer Port') }}...">
                                                             </div>
                                                         </div>
@@ -182,7 +182,7 @@
                                                                     class="form-label">{{ __('Mailer Encryption') }}</label>
                                                                 <input type="text" class="form-control"
                                                                     name="mail_encryption"
-                                                                    value="{{ $settings->encryption }}"
+                                                                    value="{{ $setting->encryption }}"
                                                                     placeholder="{{ __('Mailer Encryption') }}...">
                                                             </div>
                                                         </div>
@@ -193,7 +193,7 @@
                                                                     class="form-label">{{ __('Mailer Username') }}</label>
                                                                 <input type="text" class="form-control"
                                                                     name="mail_username"
-                                                                    value="{{ $settings->username }}"
+                                                                    value="{{ $setting->username }}"
                                                                     placeholder="{{ __('Mailer Username') }}...">
                                                             </div>
                                                         </div>
@@ -203,7 +203,7 @@
                                                                     class="form-label">{{ __('Mailer Password') }}</label>
                                                                 <input type="password" class="form-control"
                                                                     name="mail_password"
-                                                                    value="{{ $settings->password }}"
+                                                                    value="{{ $setting->password }}"
                                                                     placeholder="{{ __('Mailer Password') }}...">
                                                             </div>
                                                         </div>
@@ -221,6 +221,23 @@
                                                 <div class="card-body">
 
                                                     <div class="row">
+                                                        <div class="col-lg-12">
+                                                            <div class="mb-3">
+                                                                <label
+                                                                    class="form-label required">{{ __('Status') }}</label>
+                                                                <select type="text" class="form-select form-control"
+                                                                    placeholder="{{ _('Select a paypal status') }}"
+                                                                    id="select-tags-advanced" name="paypal_status" required>
+                                                                    <option value="on"
+                                                                        {{ $config[12]->config_value == 'on' ? 'selected' : '' }}>
+                                                                        {{ __('ON') }}</option>
+                                                                    <option value="off"
+                                                                        {{ $config[12]->config_value == 'off' ? 'selected' : '' }}>
+                                                                        {{ __('OFF') }}</option>
+                                                                </select>
+                                                            </div>
+                                                        </div>
+
                                                         <div class="col-lg-12">
                                                             <div class="mb-3">
                                                                 <label
@@ -271,6 +288,22 @@
                                                 <div class="card-body">
 
                                                     <div class="row">
+                                                        <div class="col-lg-12">
+                                                            <div class="mb-3">
+                                                                <label
+                                                                    class="form-label required">{{ __('Status') }}</label>
+                                                                <select type="text" class="form-select form-control"
+                                                                    placeholder="{{ _('Select a striple status') }}"
+                                                                    id="select-tags-advanced" name="stripe_status" required>
+                                                                    <option value="on"
+                                                                        {{ $config[13]->config_value == 'on' ? 'selected' : '' }}>
+                                                                        {{ __('ON') }}</option>
+                                                                    <option value="off"
+                                                                        {{ $config[13]->config_value == 'off' ? 'selected' : '' }}>
+                                                                        {{ __('OFF') }}</option>
+                                                                </select>
+                                                            </div>
+                                                        </div>
                                                         <div class="col-lg-12">
                                                             <div class="mb-3">
                                                                 <label
@@ -364,7 +397,7 @@
                                                             <div class="mb-3">
                                                                 <label class="form-label">{{ __('Email') }}</label>
                                                                 <input type="email" name="email" class="form-control"
-                                                                    value="{{ $settings->email }}">
+                                                                    value="{{ $setting->email }}">
                                                                 @error('email')
                                                                     <span
                                                                         class="help-block text-danger">{{ $message }}</span>
@@ -376,7 +409,7 @@
                                                                 <label class="form-label">{{ __('Phone No') }}</label>
                                                                 <input type="phone_no" name="phone_no"
                                                                     class="form-control"
-                                                                    value="{{ $settings->phone_no }}">
+                                                                    value="{{ $setting->phone_no }}">
                                                                 @error('phone_no')
                                                                     <span
                                                                         class="help-block text-danger">{{ $message }}</span>
@@ -386,7 +419,7 @@
                                                         <div class="col-lg-6">
                                                             <div class="mb-3">
                                                                 <label class="form-label">{{ __('Office Address') }}</label>
-                                                                <textarea class="form-control" name="office_address" cols="1" rows="2">{{ $settings->address }}</textarea>
+                                                                <textarea class="form-control" name="office_address" cols="1" rows="2">{{ $setting->address }}</textarea>
                                                                 
                                                                 @error('office_address')
                                                                     <span
@@ -399,7 +432,7 @@
                                                                 <label class="form-label">{{ __('Support Email') }}</label>
                                                                 <input type="support_email" name="support_email"
                                                                     class="form-control"
-                                                                    value="{{ $settings->support_email }}">
+                                                                    value="{{ $setting->support_email }}">
                                                                 @error('support_email')
                                                                     <span
                                                                         class="help-block text-danger">{{ $message }}</span>
@@ -411,7 +444,7 @@
                                                                 <label class="form-label">{{ __('Map Link') }}</label>
                                                                 <input type="map_link" name="map_link"
                                                                     class="form-control"
-                                                                    value="{{ $settings->map_link }}">
+                                                                    value="{{ $setting->map_link }}">
                                                                 @error('map_link')
                                                                     <span
                                                                         class="help-block text-danger">{{ $message }}</span>
@@ -437,7 +470,7 @@
                                                                     class="form-label">{{ __('Facebook URL') }}</label>
                                                                 <input type="url" class="form-control"
                                                                     name="facebook_url"
-                                                                    value="{{ $settings->facebook_url }}"
+                                                                    value="{{ $setting->facebook_url }}"
                                                                     placeholder="{{ __('Facebook URL') }}...">
                                                                 @error('facebook_url')
                                                                     <span
@@ -450,7 +483,7 @@
                                                                 <label class="form-label">{{ __('Youtube Url') }}</label>
                                                                 <input type="url" class="form-control"
                                                                     name="youtube_url"
-                                                                    value="{{ $settings->youtube_url }}"
+                                                                    value="{{ $setting->youtube_url }}"
                                                                     placeholder="{{ __('Youtube Url') }}...">
                                                                 @error('youtube_url')
                                                                     <span
@@ -463,7 +496,7 @@
                                                                 <label class="form-label">{{ __('Twitter Url') }}</label>
                                                                 <input type="url" class="form-control"
                                                                     name="twitter_url"
-                                                                    value="{{ $settings->twitter_url }}"
+                                                                    value="{{ $setting->twitter_url }}"
                                                                     placeholder="{{ __('Twitter Url') }}...">
                                                                 @error('twitter_url')
                                                                     <span
@@ -477,7 +510,7 @@
                                                                     class="form-label">{{ __('Linkedin url') }}</label>
                                                                 <input type="url" class="form-control"
                                                                     name="linkedin_url"
-                                                                    value="{{ $settings->linkedin_url }}"
+                                                                    value="{{ $setting->linkedin_url }}"
                                                                     placeholder="{{ __('Linkedin url') }}...">
                                                                 @error('linkedin_url')
                                                                     <span
@@ -491,7 +524,7 @@
                                                                     class="form-label">{{ __('Telegram url') }}</label>
                                                                 <input type="url" class="form-control"
                                                                     name="telegram_url"
-                                                                    value="{{ $settings->telegram_url }}"
+                                                                    value="{{ $setting->telegram_url }}"
                                                                     placeholder="{{ __('Linkedin url') }}...">
                                                                 @error('telegram_url')
                                                                     <span
@@ -506,7 +539,7 @@
                                                                     class="form-label">{{ __('WhatsApp Number') }}</label>
                                                                 <input type="text" class="form-control"
                                                                     name="whatsapp_number"
-                                                                    value="{{ $settings->whatsapp_number }}"
+                                                                    value="{{ $setting->whatsapp_number }}"
                                                                     placeholder="{{ __('WhatsApp Number') }}...">
                                                                 @error('whatsapp_number')
                                                                     <span
@@ -533,7 +566,7 @@
                                                                     class="form-label">{{ __('Google client id') }}</label>
                                                                 <input type="text" class="form-control"
                                                                     name="google_client_id"
-                                                                    value="{{ $settings->google_client_id }}"
+                                                                    value="{{ $setting->google_client_id }}"
                                                                     placeholder="{{ __('Google client id') }}...">
                                                                 @error('google_client_id')
                                                                     <span
@@ -547,7 +580,7 @@
                                                                     class="form-label">{{ __('Google client secret') }}</label>
                                                                 <input type="text" class="form-control"
                                                                     name="google_client_secret"
-                                                                    value="{{ $settings->google_client_secret }}"
+                                                                    value="{{ $setting->google_client_secret }}"
                                                                     placeholder="{{ __('Google client secret') }}...">
                                                                 @error('google_client_secret')
                                                                     <span
@@ -574,7 +607,7 @@
                                                                     class="form-label">{{ __('Facebook client id') }}</label>
                                                                 <input type="text" class="form-control"
                                                                     name="facebook_client_id"
-                                                                    value="{{ $settings->facebook_client_id }}"
+                                                                    value="{{ $setting->facebook_client_id }}"
                                                                     placeholder="{{ __('Facebook client id') }}...">
                                                                 @error('facebook_client_id')
                                                                     <span
@@ -588,7 +621,7 @@
                                                                     class="form-label">{{ __('Facebook client secret') }}</label>
                                                                 <input type="text" class="form-control"
                                                                     name="facebook_client_secret"
-                                                                    value="{{ $settings->facebook_client_secret }}"
+                                                                    value="{{ $setting->facebook_client_secret }}"
                                                                     placeholder="{{ __('Facebook client secret') }}...">
                                                                 @error('facebook_client_secret')
                                                                     <span

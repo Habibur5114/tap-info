@@ -12,7 +12,7 @@ class HomeContentController extends Controller
 {
     public function index()
     {
-        $data['title'] =  __('messages.common.home_page_content');
+        $data['title'] =  __('main.home_page_content');
         $home = HomeContent::first();
         return view('admin.home_content.index' ,compact('data', 'home'));
     }

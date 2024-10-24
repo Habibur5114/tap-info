@@ -19,7 +19,7 @@ class CardController extends Controller
     public  function index(){
 
 
-        $data['title'] = __('messages.common.cards');
+        $data['title'] = __('main.cards');
 
         $query = Card::with(['user' => function ($query) {
             return $query->where('status', 1);
@@ -62,7 +62,7 @@ class CardController extends Controller
 
     public function edit($id)
     {
-        $data['title'] = __('messages.common.edit_card');
+        $data['title'] = __('main.edit_card');
         $data['card'] = Card::with('icons')->findOrFail($id);
 
         return view('admin.card.edit', $data);

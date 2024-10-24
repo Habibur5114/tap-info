@@ -13,7 +13,7 @@ class TransactionController extends Controller
 {
     public function index()
     {
-        $title = __('messages.common.transactions');
+        $title = __('main.transactions');
         $user_id = Auth::user()->id;
         $transactions = Transaction::with('plan', 'user')->where('user_id', $user_id)->orderBy('id', 'desc')->get();
         // dd($transactions);

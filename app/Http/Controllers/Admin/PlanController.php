@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\DB;
 class PlanController extends Controller
 {
     public  function index(){
-        $data['title'] = __('messages.common.plan');
+        $data['title'] = __('main.plan');
         $data['plan'] = Plan::get();
         return view('admin.plan.index', $data);
     }

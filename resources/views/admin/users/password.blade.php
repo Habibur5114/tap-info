@@ -32,14 +32,14 @@
                             <div class="card-header">
                                 <h5 class="m-0">{{ __('Password Edit') }}
                                     <span class="float-right">
-                                        <a href="{{ route('admin.user.index') }}" class="btn btn-sm btn-primary"> <i
+                                        <a href="{{ route('admin.admins.index') }}" class="btn btn-sm btn-primary"> <i
                                             class="fa fa-angle-left"></i> back</a>
                                     </span>
                                 </h5>
                             </div>
                             <div class="card-body">
 
-                                <form method="post" action="{{ route('admin.user.password.update', $user->id) }}">
+                                <form method="post" action="{{ route('admin.admins.password.update', $user->id) }}">
                                     @csrf
                                     <input type="hidden" name="id" value="{{ $user->id }}" />
                                     <div class="form-group mb-3">

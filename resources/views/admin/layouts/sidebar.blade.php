@@ -330,7 +330,7 @@
 
 
                 <li class="nav-item">
-                    <a href="{{ route('admin.user.index') }}" class="nav-link @yield('admin-user')">
+                    <a href="{{ route('admin.admins.index') }}" class="nav-link @yield('admin-user')">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 36 36"
                             class="nav-icon">
                             <path fill="white" d="M14.68 14.81a6.76 6.76 0 1 1 6.76-6.75a6.77 6.77
@@ -350,7 +350,7 @@
                                 class="clr-i-outline clr-i-outline-path-4" />
                             <path fill="none" d="M0 0h36v36H0z" />
                         </svg>
-                        <p>{{ __('main.admin_role') }}</p>
+                        <p>{{ __('main.admins') }}</p>
                     </a>
                 </li>
 
