@@ -295,4 +295,5 @@ return [
     'Your_custom_background_will_save_as_a_1920x1080_image' => 'Your custom background will save as a 1920x1080 image.',
     'Use_Your_Own' => 'Use Your Own',
     'Upload_Image' => 'Upload Image',
+    'save_contact' => 'Save Contact',
 ];

@@ -106,6 +106,8 @@
             background-position: 50% 50%;
             background-size: cover;
             background-repeat: no-repeat;
+            margin: auto;
+            /* margin-right: 20px; */
         }
 
         .card_info {
@@ -124,6 +126,146 @@
             color: #fff;
             padding: 3px 6px;
             font-size: 9px;
+        }
+
+        .sqaure_qr_preview {
+            -webkit-box-align: center;
+            align-items: center;
+            background-color: rgb(143, 96, 222);
+            border-radius: 1rem;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            height: 12.5rem;
+            padding: 1rem;
+            position: relative;
+            width: 12.5rem;
+            background-position: center;
+            background-size: 70%;
+            background-repeat: no-repeat;
+            margin: auto;
+        }
+
+        .qr_code_section {
+            background-color: rgb(255, 255, 255);
+            border: 0.0625rem solid rgba(0, 0, 0, 0.38);
+            border-radius: 0.75rem;
+            box-sizing: border-box;
+            max-width: 30rem;
+            min-width: 20rem;
+            object-position: center top;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .logo_code_section {
+            background-color: rgb(255, 255, 255);
+            border: 0.0625rem solid rgba(0, 0, 0, 0.38);
+            border-radius: 0.75rem;
+            box-sizing: border-box;
+            max-width: 30rem;
+            min-width: 24rem;
+            object-position: center top;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .qr_code_heading {
+            display: flex;
+        }
+
+        .qr_image {
+            border-bottom-right-radius: 0.75rem;
+            height: 5.625rem;
+            object-fit: cover;
+            width: 5.625rem;
+        }
+
+        .contact_info p {
+            display: flex;
+            align-items: center;
+            margin: 0;
+            padding: 5px 20px;
+            font-size: 12px;
+        }
+
+        .logo_contact_info p {
+            display: flex;
+            align-items: center;
+            margin: 0;
+            font-size: 12px;
+        }
+
+        .contact_name p {
+            text-align: start !important;
+        }
+        .contact_name .address,.contact_name .title, .contact_name{
+            
+        }
+
+        .user_name {
+            font-weight: 600;
+        }
+
+        .icon-bg {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #007bff;
+            color: #fff;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            margin-right: 0.5rem;
+            font-size: 11px;
+        }
+
+        .qr_code_section button {
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            padding: 6px 25px;
+            border-radius: 14px 2px 0 0;
+            font-size: 13px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .logo_code_section button {
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            padding: 8px 25px;
+            border-radius: 14px 2px 0 0;
+            font-size: 13px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .email_nav_pills .email_nav_item {
+            margin: 10px 10px;
+        }
+
+        .email_nav_pills .nav-link {
+            background: rgb(255, 255, 255);
+            box-shadow: rgba(0, 0, 0, 0.07) 0px 4px 44px;
+            color: rgb(18, 18, 18);
+            font-weight: 400;
+            border: none;
+            border-radius: 25px;
+        }
+        .email_nav_pills.nav-pills .nav-link.active{
+            font-weight: 700;
+        }
+        .nav-pills .nav-link:hover {
+            background-color: #f4f6f9;
+            color: #000 !important;
+
+        }
+        .nav-pills .nav-link.active:hover {
+            background-color: #007bff;
+            color: #fff !important;
+
         }
     </style>
 @endpush
@@ -185,60 +327,207 @@
                     </div>
                     {{-- -----------------email signatures Templates----------------------- --}}
                     <div class="">
-                        <ul class="nav nav-pills mb-3 justify-content-center" id="pills-tab" role="tablist">
-                            <li class="nav-item" role="presentation">
+                        <ul class="nav nav-pills email_nav_pills mb-3 justify-content-center" id="pills-tab" role="tablist">
+                            <li class="nav-item email_nav_item" role="presentation">
                                 <button class="nav-link active" id="pills-home-tab" data-toggle="pill"
                                     data-target="#pills-square" type="button" role="tab" aria-controls="pills-square"
                                     aria-selected="true">Square</button>
                             </li>
-                            <li class="nav-item" role="presentation">
+                            <li class="nav-item email_nav_item" role="presentation">
                                 <button class="nav-link" id="pills-profile-tab" data-toggle="pill"
                                     data-target="#pills-qrcode" type="button" role="tab" aria-controls="pills-qrcode"
                                     aria-selected="false">QR Code</button>
                             </li>
-                            <li class="nav-item" role="presentation">
+                            <li class="nav-item email_nav_item" role="presentation">
                                 <button class="nav-link" id="pills-contact-tab" data-toggle="pill"
                                     data-target="#pills-image" type="button" role="tab" aria-controls="pills-image"
                                     aria-selected="false">Image + Logo</button>
                             </li>
-                            <li class="nav-item" role="presentation">
+                            <li class="nav-item email_nav_item" role="presentation">
                                 <button class="nav-link" id="pills-contact-tab" data-toggle="pill" data-target="#pills-logo"
                                     type="button" role="tab" aria-controls="pills-logo"
                                     aria-selected="false">Logo</button>
                             </li>
-                            <li class="nav-item" role="presentation">
+                            <li class="nav-item email_nav_item" role="presentation">
                                 <button class="nav-link" id="pills-contact-tab" data-toggle="pill" data-target="#pills-text"
                                     type="button" role="tab" aria-controls="pills-text"
                                     aria-selected="false">Text</button>
                             </li>
                         </ul>
+
                         <div class="tab-content text-center" id="pills-tabContent">
+                            {{-- --------------------------  Square Tab ------------------------- --}}
                             <div class="tab-pane fade show active" id="pills-square" role="tabpanel"
                                 aria-labelledby="pills-square-tab">
-                                <div class="d-flex justify-content-center">
-                                    <div class="sqaure_preview">
-                                        <div class="sqaure_preview_image"
-                                            style="background-image:url('{{ asset('assets/front/images/poster.jpg') }}')">
-                                            {{-- <img src="{{asset('assets/front/images/poster.jpg')}}" class="img-fluid" alt=""> --}}
-                                            <div class="card_info">
-                                                <div class="name font-weight-bold">name</div>
-                                                <div class="accreditations">Gulshan-2,Dhaka</div>
-                                                <div class="title">Arobil ltd</div>
-                                                <div class="department">Software Developer</div>
+                                <div class="d-sm-flex justify-content-center">
+                                    <div class="sqaure_preview mb-3 mb-sm-0">
+                                        <div class="sqaure_preview_image">
+                                            <img src="{{ asset('assets/front/images/poster.jpg') }}" class="img-fluid"
+                                                alt="">
+                                            <div class="card_info text-left">
+                                                <div class="name font-weight-bold"></div>
+                                                <div class="address"></div>
+                                                <div class="title"></div>
+                                                <div class="department"></div>
                                             </div>
                                         </div>
                                     </div>
-                                    <div></div>
+                                    <div class="sqaure_qr pl-0 pl-sm-3">
+                                        <div>
+                                            <div class="sqaure_qr_preview"
+                                                style="background-image: url('{{ asset('assets/front/images/qr_code.webp') }}')">
+
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
+                            {{-- -----------------------------------  Qr code Tab    ----------------------------------- --}}
                             <div class="tab-pane fade" id="pills-qrcode" role="tabpanel"
-                                aria-labelledby="pills-qrcode-tab">...2</div>
+                                aria-labelledby="pills-qrcode-tab">
+                                <div class="d-flex justify-content-center">
+                                    <div class="qr_code_section">
+                                        <div class="qr_code_heading align-items-center">
+                                            <div class="mr-3">
+                                                <img src="{{ asset('assets/front/images/poster.jpg') }}" class="qr_image"
+                                                    alt="">
+                                            </div>
+                                            <div class="">
+                                                <div class="contact_name">
+                                                    <p class="user_name name m-0"></p>
+                                                    <p class="address m-0"></p>
+                                                    <p class="title m-0"></p>
+                                                    <p class="department m-0"></p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex justify-content-between m-2">
+                                            <div class="contact_info">
+                                                <p><span class="icon-bg"><i class="fa-solid fa-envelope"></i></span>
+                                                    shuvo.bg7@gmail.com</p>
+                                                <p><span class="icon-bg"><i class="fa-solid fa-phone"></i></span>
+                                                    0178475784
+                                                </p>
+                                            </div>
+                                            <div>
+                                                <img src="{{ asset('assets/front/images/qr_code.webp') }}" alt=""
+                                                    height="100" width="100" class="img-fluid">
+                                            </div>
+                                        </div>
+                                        <div class="text-right">
+                                            <button>{{ __('main.save_contact') }}</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            {{-- -----------------------------------  Image Tab    ----------------------------------- --}}
                             <div class="tab-pane fade" id="pills-image" role="tabpanel"
-                                aria-labelledby="pills-image-tab">...3</div>
+                                aria-labelledby="pills-image-tab">
+                                <div class="d-flex justify-content-center">
+                                    <div class="qr_code_section">
+                                        <div class="qr_code_heading align-items-center">
+                                            <div class="mr-3">
+                                                <img src="{{ asset('assets/front/images/poster.jpg') }}" class="qr_image"
+                                                    alt="">
+                                            </div>
+                                            <div class="">
+                                                <div class="contact_name">
+                                                    <p class="user_name name m-0">sh shuvo</p>
+                                                    <p class="address m-0">Quaerat quod quo dol</p>
+                                                    <p class="title m-0">Bartlett Mcbride Co</p>
+                                                    <p class="department m-0"></p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex justify-content-between m-2">
+                                            <div class="contact_info">
+                                                <p>
+                                                    <span class="icon-bg"><i class="fa-solid fa-envelope"></i></span>
+                                                    shuvo.bg7@gmail.com
+                                                </p>
+                                            </div>
+                                            <div class="contact_info">
+                                                <p>
+                                                    <span class="icon-bg"><i class="fa-solid fa-phone"></i></span>
+                                                    0178475784
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <div class="text-right">
+                                            <button>{{ __('main.save_contact') }}</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                            {{-- -----------------------------------  Logo Tab    ----------------------------------- --}}
                             <div class="tab-pane fade" id="pills-logo" role="tabpanel" aria-labelledby="pills-logo-tab">
-                                ...4</div>
+                                <div class="d-flex justify-content-center m-2">
+                                    <div class="logo_code_section">
+                                        <div class="qr_code_heading align-items-center p-3">
+                                            <div class="">
+                                                <div class="contact_name">
+                                                    <p class="user_name name m-0">sh shuvo</p>
+                                                    <p class="address m-0">Quaerat quod quo dol</p>
+                                                    <p class="title m-0">Bartlett Mcbride Co</p>
+                                                    <p class="department m-0"></p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex pr-3 pl-3 pb-3">
+                                            <div class="logo_contact_info mr-3">
+                                                <p>
+                                                    <span class="icon-bg"><i class="fa-solid fa-envelope"></i></span>
+                                                    shuvo.bg7@gmail.com
+                                                </p>
+                                            </div>
+                                            <div class="logo_contact_info">
+                                                <p>
+                                                    <span class="icon-bg"><i class="fa-solid fa-phone"></i></span>
+                                                    0178475784
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <div class="text-right">
+                                            <button>{{ __('main.save_contact') }}</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            {{-- ----------------------------------- Text Tab ----------------------------------- --}}
                             <div class="tab-pane fade" id="pills-text" role="tabpanel" aria-labelledby="pills-text-tab">
-                                ...5</div>
+                                <div class="d-flex justify-content-center m-2">
+                                    <div class="logo_code_section">
+                                        <div class="qr_code_heading align-items-center p-3">
+                                            <div class="">
+                                                <div class="contact_name">
+                                                    <p class="user_name name m-0">sh shuvo</p>
+                                                    <p class="address m-0">Quaerat quod quo dol</p>
+                                                    <p class="title m-0">Bartlett Mcbride Co</p>
+                                                    <p class="department m-0"></p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex pr-3 pl-3 pb-3">
+                                            <div class="logo_contact_info mr-3">
+                                                <p>
+                                                    <span class="icon-bg"><i class="fa-solid fa-envelope"></i></span>
+                                                    shuvo.bg7@gmail.com
+                                                </p>
+                                            </div>
+                                            <div class="logo_contact_info">
+                                                <p>
+                                                    <span class="icon-bg"><i class="fa-solid fa-phone"></i></span>
+                                                    0178475784
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <div class="text-right">
+                                            <button>{{ __('main.save_contact') }}</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -283,9 +572,14 @@
 
                 // Update the card_info section with the retrieved values
                 $('.card_info .name').text(name);
-                $('.card_info .accreditations').text(address);
+                $('.card_info .address').text(address);
                 $('.card_info .title').text(company);
                 $('.card_info .department').text(jobTitle);
+
+                $('.contact_name .name').text(name);
+                $('.contact_name .address').text(address);
+                $('.contact_name .title').text(company);
+                $('.contact_name .department').text(jobTitle);
             }
 
             // Set default values from the first mini-card
