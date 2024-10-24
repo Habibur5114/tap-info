@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'Site Settings'=>'Site Settings',
     'total_transaction'=>'Total transaction',
     'total_package'=>'Total package',
     'add_new' => 'Add New',

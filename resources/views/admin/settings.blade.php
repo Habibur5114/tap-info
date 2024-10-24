@@ -4,31 +4,15 @@
 @section('settings_menu', 'menu-open')
 @section('general', 'active')
 
-@section('title') {{ $data['title'] ?? '' }} @endsection
+@section('title') {{  __($data['title'] ?? '') }} @endsection
 
 @push('style')
 @endpush
 
 @section('content')
-    <div class="content-wrapper">
-        <div class="content-header">
-            <div class="container-fluid">
-                <div class="row mb-2">
-                    <div class="col-sm-6">
-                        <h1 class="m-0">{{ $data['title'] ?? 'Page Header' }}</h1>
-                    </div>
-                    <div class="col-sm-6">
-                        <ol class="breadcrumb float-sm-right">
-                            <li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">{{ __('Dashboard') }}</a>
-                            </li>
-                            <li class="breadcrumb-item active">{{ __('Settings') }}</li>
-                        </ol>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <div class="content-wrapper">     
         <div class="content">
-            <div class="container-fluid">
+            <div class="container-fluid pt-3">
                 <div class="row">
                     @if (Session::get('success'))
                         <div class="col-lg-12">
@@ -46,14 +30,14 @@
                             @csrf
                             <div class="card">
                                 <div class="card-header">
-                                    <h5 class="m-0">{{ __('Settings') }}</h5>
+                                    <h5 class="m-0">{{  __($data['title'] ?? '') }}</h5>
                                 </div>
                                 <div class="card-body">
                                     <div class="row">
                                         <div class="col-12">
                                             <div class="card">
                                                 <div class="card-header">
-                                                    <h3 class="card-title">Site Settings</h3>
+                                                    <h3 class="card-title">{{ __('main.Site Settings') }}</h3>
                                                 </div>
                                                 <div class="card-body">
                                                     <div class="row">
@@ -70,8 +54,7 @@
                                                             </div>
                                                         </div>
                                                         <div class="col-lg-6">
-                                                            <img src="{{ getLogo($settings->admin_logo) }}"
-                                                                height="50px" />
+                                                            <img src="{{ getLogo($settings->admin_logo) }}" height="50px" />
 
                                                             <div class="mb-3">
                                                                 <label class="form-label">{{ __('Admin Logo') }} <span
@@ -403,9 +386,8 @@
                                                         <div class="col-lg-6">
                                                             <div class="mb-3">
                                                                 <label class="form-label">{{ __('Office Address') }}</label>
-                                                                <input type="office_address" name="office_address"
-                                                                    class="form-control"
-                                                                    value="{{ $settings->address }}">
+                                                                <textarea class="form-control" name="office_address" cols="1" rows="2">{{ $settings->address }}</textarea>
+                                                                
                                                                 @error('office_address')
                                                                     <span
                                                                         class="help-block text-danger">{{ $message }}</span>

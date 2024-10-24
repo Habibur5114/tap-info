@@ -105,9 +105,7 @@ label:not(.form-check-label):not(.custom-file-label) {
     font-weight: 400 !important;
 }
 
-.form-control {
-    height: calc(44px + 2px) !important;
-}
+
 
 table.dataTable tbody th,
 table.dataTable tbody td {
@@ -115,9 +113,6 @@ table.dataTable tbody td {
     vertical-align: middle;
 }
 
-textarea.form-control {
-    height: 150px !important;
-}
 
 body:not(.layout-fixed) .main-sidebar {
     position: fixed !important;

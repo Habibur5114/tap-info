@@ -34,7 +34,7 @@ class SettingsController extends Controller
     // Setting
     public function general()
     {
-        $data['title']  = 'Settings';
+        $data['title']  = 'main.general_settings';
         $timezonelist   = DateTimeZone::listIdentifiers(DateTimeZone::ALL);
         $currencies     = Currency::get();
         $settings       = Setting::first();
@@ -71,7 +71,7 @@ class SettingsController extends Controller
         $settings['recaptcha_configuration']    = $recaptcha_configuration;
 
 
-        return view('admin.settings', compact('data', 'settings', 'timezonelist', 'currencies', 'config'));
+        return view('admin.settings', compact('data', 'timezonelist', 'currencies', 'config'));
     }
 
     // Update Setting

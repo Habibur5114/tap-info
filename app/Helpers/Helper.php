@@ -9,11 +9,6 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Session;
 use Intervention\Image\Facades\Image;
 
-if (!function_exists('getSetting')) {
-    function getSetting(){
-        return DB::table('settings')->orderBy('id','DESC')->first();
-    }
-}
 
 function checkFrontLanguageSession()
 {
