@@ -32,6 +32,7 @@ use Illuminate\Support\Facades\Artisan;
 | contains the "web" middleware group. Now create something great!
 |
 */
+Route::get('/cc', [HomeController::class, 'cacheClear'])->name('cacheClear');
 
 Route::get('test-email', [HomeController::class, 'testEmail'])->name('test.email');
 Route::get('auth/validate-code', [LoginController::class, 'authValidate'])->name('auth.validate-code');

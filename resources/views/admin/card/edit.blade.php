@@ -42,7 +42,7 @@
                     <div class="col-sm-6">
                         <ol class="breadcrumb float-sm-right">
                             <li class="breadcrumb-item"><a
-                                    href="{{ route('admin.dashboard') }}">{{__('messages.common.dashboard')}}</a></li>
+                                    href="{{ route('admin.dashboard') }}">{{__('main.dashboard')}}</a></li>
                             <li class="breadcrumb-item active">{{$title}}</li>
                         </ol>
                     </div>
@@ -59,7 +59,7 @@
 
                                 <div class="d-flex align-items-center justify-content-between">
                                     <div class="">
-                                        <h4 class="card-title">{{__('messages.common.edit_card')}}</h4>
+                                        <h4 class="card-title">{{__('main.edit_card')}}</h4>
                                     </div>
                                     <div class="">
                                         <a href="{{route('admin.card.index')}}" class="btn btn-sm btn-primary">Back</a>
@@ -102,88 +102,88 @@
                                         </div>
                                         <div class="col-md-6">
                                             <div class="form-group">
-                                                <label for="" class="form-label">{{__('messages.common.first_name')}}
+                                                <label for="" class="form-label">{{__('main.first_name')}}
                                                     <span
                                                         class="text-danger">*</span></label>
                                                 <input type="text" name="first_name" value="{{$card->first_name}}"
                                                        class="form-control cin preview_name" data-preview="preview_name"
                                                        data-concat="preview_name"
-                                                       placeholder="{{__('messages.common.first_name')}}" required>
+                                                       placeholder="{{__('main.first_name')}}" required>
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="form-group">
-                                                <label for="" class="form-label">{{__('messages.common.last_name')}}
+                                                <label for="" class="form-label">{{__('main.last_name')}}
                                                     <span
                                                         class="text-danger">*</span></label>
                                                 <input type="text" name="last_name" value="{{$card->last_name}}"
                                                        class="form-control cin preview_name" data-preview="preview_name"
                                                        data-concat="preview_name"
-                                                       placeholder="{{__('messages.common.last_name')}}" required>
+                                                       placeholder="{{__('main.last_name')}}" required>
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="form-group">
-                                                <label for="" class="form-label">{{__('messages.common.email')}} <span
+                                                <label for="" class="form-label">{{__('main.email')}} <span
                                                         class="text-danger">*</span></label>
                                                 <input type="email" name="email" value="{{$card->email}}"
                                                        class="form-control cin preview_email"
                                                        data-preview="preview_email"
-                                                       placeholder="{{__('messages.common.email')}}" required>
+                                                       placeholder="{{__('main.email')}}" required>
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="form-group">
-                                                <label for="" class="form-label">{{__('messages.common.phone')}} <span
+                                                <label for="" class="form-label">{{__('main.phone')}} <span
                                                         class="text-danger">*</span></label>
                                                 <input type="tel" name="phone" value="{{$card->phone}}"
                                                        class="form-control cin preview_phone"
                                                        data-preview="preview_phone"
-                                                       placeholder="{{__('messages.common.phone')}}"
+                                                       placeholder="{{__('main.phone')}}"
                                                        oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');"
                                                        required>
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="form-group">
-                                                <label for="" class="form-label">{{__('messages.common.designation')}}
+                                                <label for="" class="form-label">{{__('main.designation')}}
                                                     <span
                                                         class="text-danger">*</span></label>
                                                 <input type="text" name="designation" value="{{$card->job_title}}"
                                                        class="form-control cin preview_designation"
                                                        data-preview="preview_designation"
-                                                       placeholder="{{__('messages.common.designation')}}" required>
+                                                       placeholder="{{__('main.designation')}}" required>
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="form-group">
-                                                <label for="" class="form-label">{{__('messages.common.company_name')}}
+                                                <label for="" class="form-label">{{__('main.company_name')}}
                                                     <span
                                                         class="text-danger">*</span></label>
                                                 <input type="text" name="company_name" value="{{$card->company}}"
                                                        class="form-control cin preview_company"
                                                        data-preview="preview_company"
-                                                       placeholder="{{__('messages.common.company_name')}}" required>
+                                                       placeholder="{{__('main.company_name')}}" required>
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="form-group">
-                                                <label for="" class="form-label">{{__('messages.common.address')}} <span
+                                                <label for="" class="form-label">{{__('main.address')}} <span
                                                         class="text-danger">*</span></label>
                                                 <input type="text" name="address" value="{{$card->location}}"
                                                        class="form-control cin preview_address"
                                                        data-preview="preview_address"
-                                                       placeholder="{{__('messages.common.address')}}" required>
+                                                       placeholder="{{__('main.address')}}" required>
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="form-group">
                                                 <label for=""
-                                                       class="form-label">{{__('messages.common.website')}}</label>
+                                                       class="form-label">{{__('main.website')}}</label>
                                                 <input type="url" name="website" value="{{$card->icons->website}}"
                                                        class="form-control cin preview_website icon_in"
                                                        data-preview="preview_website"
-                                                       placeholder="{{__('messages.common.website')}}"
+                                                       placeholder="{{__('main.website')}}"
                                                        data-icon="website">
                                             </div>
                                         </div>

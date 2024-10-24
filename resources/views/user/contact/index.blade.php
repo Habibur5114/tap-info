@@ -73,7 +73,7 @@
 @endpush
 
 @section('breadcrumb')
-    <li class="breadcrumb-item active">{{ __('messages.common.contacts') }}</li>
+    <li class="breadcrumb-item active">{{ __('main.contacts') }}</li>
 @endsection
 
 @section('content')
@@ -85,22 +85,22 @@
                         <div class="card-header">
                             <div class="d-flex align-items-center justify-content-between">
                                 <div>
-                                    <h3>{{ __('messages.common.contacts') }}</h3>
+                                    <h3>{{ __('main.contacts') }}</h3>
                                 </div>
                                 <div class="d-flex">
                                     <div class="dropdown">
                                         <button class="btn btn-md dropdown-btn dropdown-toggle" type="button" data-toggle="dropdown" aria-expanded="false">
-                                            {{ __('messages.common.create') }}
+                                            {{ __('main.create') }}
                                         </button>
                                         {{-- <button class="btn btn-md dropdown-btn dropdown-toggle" type="button"
                                             data-toggle="dropdown" aria-expanded="false">
-                                            {{ __('messages.common.create') }}
+                                            {{ __('main.create') }}
                                         </button> --}}
                                         <div class="dropdown-menu dropdown-menu-right">
                                             <a href="{{ route('user.contact.create') }}" id="createCardLink"
                                                 class="dropdown-item" data-toggle="modal" data-target="#createContactModal">
                                                 <i class="fa-solid fa-plus fa-lg"></i>
-                                                {{ __('messages.common.create_card') }}
+                                                {{ __('main.create_card') }}
                                             </a>
                                             <a href="" class="dropdown-item" data-toggle="modal" data-target="#scanBusinessCardModal">
                                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
@@ -114,7 +114,7 @@
                                                     <path d="M16 20h2a2 2 0 0 0 2 -2v-1" />
                                                     <path d="M5 12l14 0" />
                                                 </svg>
-                                                {{ __('messages.common.scan_business_card') }}
+                                                {{ __('main.scan_business_card') }}
                                             </a>
                                         </div>
                                     </div>
@@ -152,20 +152,20 @@
                 <div class="col-12">
                     <div class="card">
                         <div class="card-header">
-                            <h4 class="card-title">{{ __('messages.common.contacts') }}</h4>
+                            <h4 class="card-title">{{ __('main.contacts') }}</h4>
                         </div>
                         <div class="card-body table-responsive">
                             <table id="dataTables" class="table table-striped">
                                 <thead>
                                     <tr>
                                         <th>SN</th>
-                                        <th>{{ __('messages.common.name') }}</th>
+                                        <th>{{ __('main.name') }}</th>
                                         <th>{{ __('main.email') }}</th>
                                         <th>{{ __('main.phone') }}</th>
-                                        <th>{{ __('messages.common.job_title') }}</th>
-                                        <th>{{ __('messages.common.company_name') }}</th>
-                                        <th>{{ __('messages.common.message') }}</th>
-                                        <th>{{ __('messages.common.actions') }}</th>
+                                        <th>{{ __('main.job_title') }}</th>
+                                        <th>{{ __('main.company_name') }}</th>
+                                        <th>{{ __('main.message') }}</th>
+                                        <th>{{ __('main.actions') }}</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -202,7 +202,7 @@
                                                         <a href="{{ route('user.contact.view', $row->id) }}"
                                                             class="dropdown-item view button-link position-relative"
                                                             data-id="{{ $row->id }}"><i class="fa-solid fa-eye"></i>
-                                                            {{ __('messages.common.view_contact') }}</a>
+                                                            {{ __('main.view_contact') }}</a>
                                                         <button class="dropdown-item btn btn-danger delete-btn text-danger"
                                                             data-id="{{ $row->id }}">
                                                             <i class="fa-solid fa-trash-can"></i> Delete
@@ -211,7 +211,7 @@
                                                             class="dropdown-item button-link position-relative text-danger"
                                                             data-id="{{ $row->id }}">
                                                             <i class="fa-solid fa-trash-can"></i>
-                                                            {{ __('messages.common.delete') }}
+                                                            {{ __('main.delete') }}
                                                         </a> --}}
                                                     </div>
                                                 </div>
@@ -257,7 +257,7 @@
         <div class="modal-dialog modal-lg modal-dialog-centered">
             <div class="modal-content shadow-sm">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="viewContactModalLabel">{{ __('messages.common.contact_view') }}</h5>
+                    <h5 class="modal-title" id="viewContactModalLabel">{{ __('main.contact_view') }}</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
@@ -275,7 +275,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="createContactModalLabel">{{ __('messages.common.create_contact') }}</h5>
+                    <h5 class="modal-title" id="createContactModalLabel">{{ __('main.create_contact') }}</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
@@ -329,7 +329,7 @@
                                 placeholder="Enter job title">
                         </div>
                         <div class="form-group">
-                            <label for="note">{{ __('messages.common.note') }}</label>
+                            <label for="note">{{ __('main.note') }}</label>
                             <textarea class="form-control" id="note" name="note" rows="4" placeholder="Enter any notes"></textarea>
                         </div>
                         <!-- Buttons moved to the modal footer -->

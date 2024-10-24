@@ -21,7 +21,7 @@
 
     <!-- ======================= breadcrumb start  ============================ -->
 @section('breadcrumb')
-    <li class="breadcrumb-item">{{ __('messages.common.pricing') }}</li>
+    <li class="breadcrumb-item">{{ __('main.pricing') }}</li>
 @endsection
 <!-- ======================= breadcrumb end  ============================ -->
 

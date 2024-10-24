@@ -17,7 +17,7 @@
                     <div class="col-sm-6">
                         <ol class="breadcrumb float-sm-right">
                             <li class="breadcrumb-item"><a
-                                    href="{{ route('admin.dashboard') }}">{{ __('messages.common.dashboard') }}</a></li>
+                                    href="{{ route('admin.dashboard') }}">{{ __('main.dashboard') }}</a></li>
                             <li class="breadcrumb-item active">{{ $title }}</li>
                         </ol>
                     </div>
@@ -41,10 +41,10 @@
                                             <th>{{ __('messages.transaction.customer_name') }}</th>
                                             <th>{{__('messages.transaction.plan_name')}}</th>
                                             <th>{{ __('messages.transaction.payment_gateway') }}</th>
-                                            <th>{{ __('messages.common.amount') }}</th>
+                                            <th>{{ __('main.amount') }}</th>
                                             <th>{{__('messages.transaction.transactions_date')}}</th>
-                                            <th>{{ __('messages.common.status') }}</th>
-                                            <th>{{ __('messages.common.actions') }}</th>
+                                            <th>{{ __('main.status') }}</th>
+                                            <th>{{ __('main.actions') }}</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -59,14 +59,14 @@
                                                 <td>{{date('d F, Y',strtotime($item->pay_date))}}</td>
                                                 <td>
                                                     @if ($item->status == '1')
-                                                    <span class="badge badge-success">{{__('messages.common.paid')}}</span>
+                                                    <span class="badge badge-success">{{__('main.paid')}}</span>
                                                     @else
-                                                    <span class="badge badge-warning">{{__('messages.common.due')}}</span>
+                                                    <span class="badge badge-warning">{{__('main.due')}}</span>
                                                     @endif
                                                 </td>
                                                 <td>
                                                     <a href="{{route('admin.transaction.invoice', $item->id)}}"
-                                                        class="btn btn-xs btn-primary">{{ __('messages.common.invoice') }}
+                                                        class="btn btn-xs btn-primary">{{ __('main.invoice') }}
                                                         <i class="fa fa-download"></i></a>
                                                 </td>
                                             </tr>

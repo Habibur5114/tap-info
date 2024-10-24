@@ -115,7 +115,7 @@ $localLanguage = Session::get('languageName');
                     <tr>
                         <th class="text-center" style="width: 1%">{{__('messages.transaction.plan_name')}}</th>
                         <th class="text-center" style="width: 1%">{{__('messages.transaction.plan_validity')}}</th>
-                        <th class="text-end" style="width: 1%">{{__('messages.common.amount')}}</th>
+                        <th class="text-end" style="width: 1%">{{__('main.amount')}}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -124,13 +124,13 @@ $localLanguage = Session::get('languageName');
                             {{$localLanguage == 'en' ? $row->plan->name : $row->plan->name_de}}
                         </td>
                         <td class="text-center">
-                            {{$row->plan->day}} {{__('messages.common.days')}}
+                            {{$row->plan->day}} {{__('main.days')}}
                         </td>
                         <td class="text-end">{{getDefaultCurrencySymbol()}}{{$row->amount }}</td>
                     </tr>
 
                     <tr>
-                        <td colspan="2" class="font-weight-bold text-uppercase text-end">{{__('messages.common.total_amount')}}</td>
+                        <td colspan="2" class="font-weight-bold text-uppercase text-end">{{__('main.total_amount')}}</td>
                         <td class="font-weight-bold text-end">{{getDefaultCurrencySymbol()}}{{$row->amount }}</td>
                     </tr>
                 </tbody>

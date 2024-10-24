@@ -24,7 +24,7 @@
 @section('content')
     <!-- ======================= breadcrumb start  ============================ -->
 @section('breadcrumb')
-    <li class="breadcrumb-item">{{ __('messages.common.pricing') }}</li>
+    <li class="breadcrumb-item">{{ __('main.pricing') }}</li>
 @endsection
 <!-- ======================= breadcrumb end  ============================ -->
 
@@ -32,7 +32,7 @@
 {{-- <div class="pricing-section pt-5 pb-5">
         <div class="container">
             <div class="section-header text-center pb-5">
-                <h3 class="title mb-4">{{ __('messages.common.pricing') }}</h3>
+                <h3 class="title mb-4">{{ __('main.pricing') }}</h3>
                 <h4 class="subheading">Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptatum, commodi
                     fugiat sed amet saepe officiis. Ratione excepturi eius perspiciatis corrupti.</h4>
             </div>

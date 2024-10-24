@@ -51,7 +51,7 @@
                                     <div class="col-6">
                                         <div class="float-right">
                                             <a href="{{ route('admin.customer.index') }}"
-                                                class="btn btn-primary btn-sm">{{ __('messages.common.back') }}</a>
+                                                class="btn btn-primary btn-sm">{{ __('main.back') }}</a>
                                         </div>
                                     </div>
                                 </div>
@@ -60,11 +60,11 @@
                             <div class="card-body p-0 table-responsive p-4">
                                 <table class="table">
                                     <tr>
-                                        <td style="width:10%;">{{__('messages.common.image')}} :</td>
+                                        <td style="width:10%;">{{__('main.image')}} :</td>
                                         <td><img src="{{ getProfile($user->image) }}" width="100" alt=""></td>
                                     </tr>
                                     <tr>
-                                        <td>{{__('messages.common.name')}} : </td>
+                                        <td>{{__('main.name')}} : </td>
                                         <td>{{ $user->name }} {{$user->last_name}}</td>
                                     </tr>
                                     {{-- <tr>
@@ -72,17 +72,17 @@
                                     <td>{{ $user->role->name }}</td>
                                 </tr> --}}
                                     <tr>
-                                        <td>{{__('messages.common.email')}} : </td>
+                                        <td>{{__('main.email')}} : </td>
                                         <td><a href="mailto:{{ $user->email }}">{{ $user->email }}</a></td>
                                     </tr>
                                     @if ($user->phone)
                                         <tr>
-                                            <td>{{__('messages.common.phone')}} : </td>
+                                            <td>{{__('main.phone')}} : </td>
                                             <td> <a href="tel:{{ $user->phone }}">+{{$user->dial_code}}{{ $user->phone }}</a></td>
                                         </tr>
                                     @endif
                                     <tr>
-                                        <td>{{__('messages.common.status')}} :</td>
+                                        <td>{{__('main.status')}} :</td>
                                         <td>
                                             @if ($user->status == 1)
                                                 <span class="badge badge-success">Active</span>
@@ -94,7 +94,7 @@
                                     </tr>
                                     @if ($user->address)
                                         <tr>
-                                            <td> {{__('messages.common.address')}} :</td>
+                                            <td> {{__('main.address')}} :</td>
                                             <td>{{ $user->address }}</td>
                                         </tr>
                                     @endif
@@ -129,7 +129,7 @@
                         @if (isset($cards) && count($cards) > 0)
                         <div class="card">
                             <div class="card-header">
-                                <h4 class="card-title">{{__('messages.common.cards')}}</h4>
+                                <h4 class="card-title">{{__('main.cards')}}</h4>
                             </div>
                             <div class="card-body">
                                 <div class="card-body p-0 table-responsive">
@@ -137,13 +137,13 @@
                                         <thead>
                                             <tr>
                                                 <th>SN</th>
-                                                <th>{{__('messages.common.image')}}</th>
-                                                <th>{{__('messages.common.card_name')}}</th>
-                                                <th>{{__('messages.common.link')}}</th>
-                                                <th>{{__('messages.common.views')}}</th>
-                                                <th>{{__('messages.common.date')}}</th>
-                                                <th>{{__('messages.common.status')}}</th>
-                                                <th>{{__('messages.common.actions')}}</th>
+                                                <th>{{__('main.image')}}</th>
+                                                <th>{{__('main.card_name')}}</th>
+                                                <th>{{__('main.link')}}</th>
+                                                <th>{{__('main.views')}}</th>
+                                                <th>{{__('main.date')}}</th>
+                                                <th>{{__('main.status')}}</th>
+                                                <th>{{__('main.actions')}}</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -160,22 +160,22 @@
                                                 <td>{{date('d F, Y',strtotime($card->created_at))}}</td>
                                                 <td>
                                                     <span class="badge badge-{{$card->status == '1' ? 'success' : 'danger' }}">
-                                                        {{$card->status == '1' ? __('messages.common.active') : __('messages.common.inactive') }}
+                                                        {{$card->status == '1' ? __('main.active') : __('main.inactive') }}
                                                     </span>
                                                 </td>
                                                 <td>
-                                                    <a href="{{route('card.preview', $card->url_alias)}}" class="btn btn-info">{{__('messages.common.preview')}}</a>
+                                                    <a href="{{route('card.preview', $card->url_alias)}}" class="btn btn-info">{{__('main.preview')}}</a>
                                                     {{-- <div class="dropdown">
                                                         <button class="btn btn-xs btn-secondary dropdown-toggle btn-sm" type="button"
                                                             data-toggle="dropdown" aria-expanded="false">
-                                                            {{__('messages.common.actions')}}
+                                                            {{__('main.actions')}}
                                                         </button>
                                                         <div class="dropdown-menu">
-                                                            <a href="#" target="_blank" class="dropdown-item">{{__('messages.common.preview')}}</a>
+                                                            <a href="#" target="_blank" class="dropdown-item">{{__('main.preview')}}</a>
                                                             <a href="#"
                                                                 onclick="return confirm('Are you sure to change status?')"
-                                                                class="dropdown-item">{{__('messages.common.active')}}</a>
-                                                            <a href="#" id="deleteData" class="dropdown-item text-danger">{{__('messages.common.delete')}}</a>
+                                                                class="dropdown-item">{{__('main.active')}}</a>
+                                                            <a href="#" id="deleteData" class="dropdown-item text-danger">{{__('main.delete')}}</a>
                                                         </div>
                                                     </div> --}}
                                                 </td>

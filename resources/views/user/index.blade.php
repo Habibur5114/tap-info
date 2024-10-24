@@ -10,7 +10,7 @@
 @endpush
 
 @section('breadcrumb')
-    <li class="breadcrumb-item active">{{__('messages.common.dashboard')}}</li>
+    <li class="breadcrumb-item active">{{__('main.dashboard')}}</li>
 @endsection
 
 @section('content')
@@ -24,7 +24,7 @@
                                 <img src="{{ asset('assets/images/icons/card.svg')}}" alt="Cards">
                             </span>
                             <div class="info-box-content">
-                                <span class="info-box-text">{{__('messages.common.cards')}}</span>
+                                <span class="info-box-text">{{__('main.cards')}}</span>
                                 <span class="info-box-number">
                                     {{$totalCard}}
                                 </span>
@@ -98,12 +98,12 @@
                                         <tr>
                                             <th>SN</th>
                                             <th>{{__('messages.user_dashboard.card_name')}}</th>
-                                            <th>{{__('messages.common.image')}}</th>
-                                            <th>{{__('messages.common.link')}}</th>
-                                            <th>{{__('messages.common.views')}}</th>
-                                            <th>{{__('messages.common.date')}}</th>
-                                            <th>{{__('messages.common.status')}}</th>
-                                            <th>{{__('messages.common.actions')}}</th>
+                                            <th>{{__('main.image')}}</th>
+                                            <th>{{__('main.link')}}</th>
+                                            <th>{{__('main.views')}}</th>
+                                            <th>{{__('main.date')}}</th>
+                                            <th>{{__('main.status')}}</th>
+                                            <th>{{__('main.actions')}}</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -119,21 +119,21 @@
                                             <td>{{ \Carbon\Carbon::parse($row->created_at)->format('d M, Y') }}</td>
                                             <td>
                                                 <span class="badge badge-{{$row->status == '1' ? 'success' : 'danger' }}">
-                                                    {{$row->status == '1' ? __('messages.common.active') : __('messages.common.inactive') }}
+                                                    {{$row->status == '1' ? __('main.active') : __('main.inactive') }}
                                                 </span>
                                             </td>
                                             <td>
                                                 <div class="dropdown">
                                                     <button class="btn btn-secondary dropdown-toggle btn-sm" type="button"
                                                         data-toggle="dropdown" aria-expanded="false">
-                                                       {{__('messages.common.actions')}}
+                                                       {{__('main.actions')}}
                                                     </button>
                                                     <div class="dropdown-menu">
-                                                        <a href="{{route('card.preview', $row->url_alias)}}" target="_blank" class="dropdown-item">{{__('messages.common.preview')}}</a>
-                                                        <a href="#" class="dropdown-item">{{__('messages.common.share')}}</a>
-                                                        <a href="#" class="dropdown-item text-success">{{__('messages.common.set_as_live')}}</a>
-                                                        <a href="{{route('user.card.edit', $row->id)}}" class="dropdown-item text-primary">{{__('messages.common.edit')}}</a>
-                                                        <a href="#" onclick="return confirm('Are you sure you want to delete this card?')" class="dropdown-item text-danger">{{__('messages.common.delete')}}</a>
+                                                        <a href="{{route('card.preview', $row->url_alias)}}" target="_blank" class="dropdown-item">{{__('main.preview')}}</a>
+                                                        <a href="#" class="dropdown-item">{{__('main.share')}}</a>
+                                                        <a href="#" class="dropdown-item text-success">{{__('main.set_as_live')}}</a>
+                                                        <a href="{{route('user.card.edit', $row->id)}}" class="dropdown-item text-primary">{{__('main.edit')}}</a>
+                                                        <a href="#" onclick="return confirm('Are you sure you want to delete this card?')" class="dropdown-item text-danger">{{__('main.delete')}}</a>
                                                     </div>
                                                 </div>
                                             </td>

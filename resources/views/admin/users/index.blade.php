@@ -67,9 +67,9 @@ $userr = Auth::user();
                                             </td>
                                             <td>
                                                 @if($row->status == 1)
-                                                    <span class="badge badge-success">{{__('messages.common.active')}}</span>
+                                                    <span class="badge badge-success">{{__('main.active')}}</span>
                                                 @else
-                                                    <span class="badge badge-danger">{{__('messages.common.inactive')}}</span>
+                                                    <span class="badge badge-danger">{{__('main.inactive')}}</span>
                                                 @endif
                                             </td>
                                             <td>

@@ -280,7 +280,7 @@ body {
 @endpush
 
 @section('breadcrumb')
-<li class="breadcrumb-item active">{{__('messages.common.create_card')}}</li>
+<li class="breadcrumb-item active">{{__('main.create_card')}}</li>
 @endsection
 
 @section('content')
@@ -645,7 +645,7 @@ body {
                                         <div class="col-xl-8">
                                             <div class="form-group">
                                                 <label for=""
-                                                    class="form-label">{{__('messages.common.company_name')}}</label>
+                                                    class="form-label">{{__('main.company_name')}}</label>
                                                 <input type="text" name="company_name"
                                                     class="form-control cin preview_company"
                                                     data-preview="preview_company" value="{{old('company_name')}}"

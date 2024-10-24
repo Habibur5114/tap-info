@@ -9,7 +9,7 @@
 @endpush
 
 @section('breadcrumb')
-    <li class="breadcrumb-item active">{{__('messages.common.transactions')}}</li>
+    <li class="breadcrumb-item active">{{__('main.transactions')}}</li>
 @endsection
 
 @php
@@ -24,7 +24,7 @@
             <div class="col-12">
                 <div class="card">
                     <div class="card-header">
-                        <h4 class="card-title">{{__('messages.common.transactions')}}</h4>
+                        <h4 class="card-title">{{__('main.transactions')}}</h4>
                     </div>
                     <div class="card-body table-responsive">
                         <table id="dataTables" class="table table-bordered table-striped">
@@ -34,12 +34,12 @@
                                     <th>{{__('messages.transaction.plan_name')}}</th>
                                     {{-- <th>{{__('messages.transaction.payment_id')}}</th> --}}
                                     <th>{{__('messages.transaction.trans_id')}}</th>
-                                    {{-- <th>{{__('messages.common.description')}}</th> --}}
-                                    <th>{{__('messages.common.amount')}}</th>
-                                    <th>{{__('messages.common.validity')}}</th>
+                                    {{-- <th>{{__('main.description')}}</th> --}}
+                                    <th>{{__('main.amount')}}</th>
+                                    <th>{{__('main.validity')}}</th>
                                     <th>{{__('messages.transaction.transactions_date')}}</th>
-                                    <th>{{__('messages.common.status')}}</th>
-                                    <th>{{__('messages.common.actions')}}</th>
+                                    <th>{{__('main.status')}}</th>
+                                    <th>{{__('main.actions')}}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -56,13 +56,13 @@
                                     {{-- <td>Enterprise</td> --}}
                                     <td>
                                         @if ($item->status == '1')
-                                        <span class="badge badge-success">{{__('messages.common.paid')}}</span>
+                                        <span class="badge badge-success">{{__('main.paid')}}</span>
                                         @else
-                                        <span class="badge badge-warning">{{__('messages.common.due')}}</span>
+                                        <span class="badge badge-warning">{{__('main.due')}}</span>
                                         @endif
                                     </td>
                                     <td>
-                                        <a href="{{route('user.transaction.invoice.download', $item->id)}}" class="btn btn-sm btn-primary">{{__('messages.common.invoice')}} <i class="fa fa-download"></i></a>
+                                        <a href="{{route('user.transaction.invoice.download', $item->id)}}" class="btn btn-sm btn-primary">{{__('main.invoice')}} <i class="fa fa-download"></i></a>
                                     </td>
                                 </tr>
                                 @endforeach
@@ -75,10 +75,10 @@
                                     <td>Standard</td>
                                     <td>EUR 149.95</td>
                                     <td>
-                                        <span class="badge badge-success">{{__('messages.common.active')}}</span>
+                                        <span class="badge badge-success">{{__('main.active')}}</span>
                                     </td>
                                     <td>
-                                        <a href="#" class="btn btn-sm btn-primary">{{__('messages.common.invoice')}} <i class="fa fa-download"></i></a>
+                                        <a href="#" class="btn btn-sm btn-primary">{{__('main.invoice')}} <i class="fa fa-download"></i></a>
                                     </td>
                                 </tr>
                                 <tr>
@@ -89,10 +89,10 @@
                                     <td>Free</td>
                                     <td>EUR 149.95</td>
                                     <td>
-                                        <span class="badge badge-success">{{__('messages.common.active')}}</span>
+                                        <span class="badge badge-success">{{__('main.active')}}</span>
                                     </td>
                                     <td>
-                                        <a href="#" class="btn btn-sm btn-primary">{{__('messages.common.invoice')}} <i class="fa fa-download"></i></a>
+                                        <a href="#" class="btn btn-sm btn-primary">{{__('main.invoice')}} <i class="fa fa-download"></i></a>
                                     </td>
                                 </tr>
                                 <tr>
@@ -103,10 +103,10 @@
                                     <td>Enterprise</td>
                                     <td>EUR 149.95</td>
                                     <td>
-                                        <span class="badge badge-success">{{__('messages.common.active')}}</span>
+                                        <span class="badge badge-success">{{__('main.active')}}</span>
                                     </td>
                                     <td>
-                                        <a href="#" class="btn btn-sm btn-primary">{{__('messages.common.invoice')}} <i class="fa fa-download"></i></a>
+                                        <a href="#" class="btn btn-sm btn-primary">{{__('main.invoice')}} <i class="fa fa-download"></i></a>
                                     </td>
                                 </tr> --}}
                             </tbody>

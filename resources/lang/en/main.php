@@ -1,7 +1,8 @@
 <?php
 
 return [
-
+    'total_transaction'=>'Total transaction',
+    'total_package'=>'Total package',
     'add_new' => 'Add New',
     'cancel' => 'Cancel',
     'save' => 'Save',

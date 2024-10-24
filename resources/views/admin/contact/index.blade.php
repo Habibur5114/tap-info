@@ -1,7 +1,7 @@
 @extends('admin.layouts.master')
 
 @section('contact', 'active')
-@section('title') {{ $data['title'] ?? __('messages.common.contact') }} @endsection
+@section('title') {{ $data['title'] ?? __('main.contact') }} @endsection
 
 @section('content')
     <div class="content-wrapper">
@@ -9,12 +9,12 @@
             <div class="container-fluid">
                 <div class="row mb-2">
                     <div class="col-sm-6">
-                        <h1 class="m-0">{{__('messages.common.contact')}}</h1>
+                        <h1 class="m-0">{{__('main.contact')}}</h1>
                     </div>
                     <div class="col-sm-6">
                         <ol class="breadcrumb float-sm-right">
-                            <li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">{{__('messages.common.dashboard')}}</a></li>
-                            <li class="breadcrumb-item active">{{__('messages.common.contact')}}</li>
+                            <li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">{{__('main.dashboard')}}</a></li>
+                            <li class="breadcrumb-item active">{{__('main.contact')}}</li>
                         </ol>
                     </div>
                 </div>
@@ -40,13 +40,13 @@
                                     <thead>
                                         <tr>
                                             <th width="5%">SN</th>
-                                            <th width="10%">{{__('messages.common.name')}}</th>
-                                            <th width="10%">{{__('messages.common.email')}}</th>
+                                            <th width="10%">{{__('main.name')}}</th>
+                                            <th width="10%">{{__('main.email')}}</th>
                                             {{-- <th width="10%">Phone</th> --}}
                                             {{-- <th width="15%">Reason for Inquiry</th> --}}
-                                            <th width="15%">{{__('messages.common.message')}}</th>
-                                            <th width="10%">{{__('messages.common.date')}}</th>
-                                            <th width="10%">{{__('messages.common.action')}}</th>
+                                            <th width="15%">{{__('main.message')}}</th>
+                                            <th width="10%">{{__('main.date')}}</th>
+                                            <th width="10%">{{__('main.action')}}</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -66,7 +66,7 @@
                                                     <td>
 
                                                         @if (Auth::user()->can('admin.contact.view'))
-                                                            <a href="javascript:void(0)" class="btn btn-primary btn-xs view" data-id="{{$row->id}}">{{__('messages.common.view')}}</a>
+                                                            <a href="javascript:void(0)" class="btn btn-primary btn-xs view" data-id="{{$row->id}}">{{__('main.view')}}</a>
                                                         @endif
 
                                                         {{-- @if (Auth::user()->can('admin.contact.edit'))
@@ -76,7 +76,7 @@
 
 
                                                         @if (Auth::user()->can('admin.contact.delete'))
-                                                        <a href="{{ route('admin.contact.delete',$row->id) }}" id="deleteData" class="btn btn-danger btn-xs">{{__('messages.common.delete')}}</a>
+                                                        <a href="{{ route('admin.contact.delete',$row->id) }}" id="deleteData" class="btn btn-danger btn-xs">{{__('main.delete')}}</a>
                                                         @endif
 
                                                     </td>

@@ -139,7 +139,7 @@
                                             </div>
                                             <div>
                                                 <button class="add_btn">
-                                                    <i class="fa-solid fa-plus"></i> {{__('messages.common.add')}}
+                                                    <i class="fa-solid fa-plus"></i> {{__('main.add')}}
                                                 </button>
                                             </div>
                                         </div>
@@ -151,17 +151,17 @@
                                         <img src="{{ asset('assets/images/subscription.png') }}" class="w-100" alt="">
                                     </div>
                                     <div class="mt-4">
-                                        <h3 class="card_integration">{{ __('messages.common.unlock_your_personal_branding') }}</h3>
+                                        <h3 class="card_integration">{{ __('main.unlock_your_personal_branding') }}</h3>
                                         <p class="sub_title">With Taponlink Professional, you can personalize your experience and
                                             strengthen your
                                             branding with web app customization, custom QR Code logos, and much more!</p>
                                         <button class="btn btn-outline-light border-1 text-dark">
-                                            {{ __('messages.common.learn_more') }} <i class="fa-solid fa-chevron-right"></i>
+                                            {{ __('main.learn_more') }} <i class="fa-solid fa-chevron-right"></i>
                                         </button>
                                     </div>
                                     <div class="pt-4">
                                         <button class="btn btn-primary">
-                                            {{ __('messages.common.upgrade_to_professional') }}
+                                            {{ __('main.upgrade_to_professional') }}
                                         </button>
                                     </div>
                                 </div>
@@ -172,17 +172,17 @@
                                 <img src="{{ asset('assets/images/subscription.png') }}" class="w-100" alt="">
                             </div>
                             <div class="mt-4">
-                                <h3 class="card_integration">{{ __('messages.common.unlock_your_personal_branding') }}</h3>
+                                <h3 class="card_integration">{{ __('main.unlock_your_personal_branding') }}</h3>
                                 <p class="sub_title">With Taponlink Professional, you can personalize your experience and
                                     strengthen your
                                     branding with web app customization, custom QR Code logos, and much more!</p>
                                 <button class="btn btn-outline-light border-1 text-dark">
-                                    {{ __('messages.common.learn_more') }} <i class="fa-solid fa-chevron-right"></i>
+                                    {{ __('main.learn_more') }} <i class="fa-solid fa-chevron-right"></i>
                                 </button>
                             </div>
                             <div class="pt-4">
                                 <button class="btn btn-primary">
-                                    {{ __('messages.common.upgrade_to_professional') }}
+                                    {{ __('main.upgrade_to_professional') }}
                                 </button>
                             </div>
                         </div> --}}

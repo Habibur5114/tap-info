@@ -12,48 +12,33 @@ use App\Models\User;
 use Brian2694\Toastr\Facades\Toastr;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Hash;
 
 class DashboardController extends Controller
 {
-    //
+
 
     public function dashboard()
     {
-        $data['title'] = __('messages.common.dashboard');
-        // $data['users'] = User::get();
+        $data['title'] = __('main.dashboard');
         $data['totalcards'] = Card::count();
         $data['plan'] = Plan::count();
         $data['totalTransaction'] = Transaction::where('status', 1)->sum('amount');
         $data['users'] = User::latest()->take(10)->get();
         $data['cards'] = Card::latest()->take(10)->get();
-        return view('admin.dashboard',compact('data'));
+        return view('admin.dashboard',$data);
     }
 
     public function dashboard2()
     {
-        $data['title'] = __('messages.common.dashboard');
+        $data['title'] = __('main.dashboard');
         return view('admin.dashboard2',compact('data'));
     }
 
 
-    public function cacheClear(){
-        // \Artisan::call('php artisan cache:forget spatie.permission.cache');
-        Artisan::call('route:clear');
-        Artisan::call('optimize');
-        Artisan::call('optimize:clear');
-        Artisan::call('view:clear');
-        Artisan::call('config:clear');
-        Artisan::call('storage:link');
-        Artisan::call('cache:forget spatie.permission.cache');
-        Artisan::call('config:cache');
 
-        echo 'Done';
-        die();
-    }
 
     public function adminProfile()
     {

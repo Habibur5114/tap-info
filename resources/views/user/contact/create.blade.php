@@ -22,7 +22,7 @@
 @endpush
 
 @section('breadcrumb')
-    <li class="breadcrumb-item active">{{ __('messages.common.contacts') }}</li>
+    <li class="breadcrumb-item active">{{ __('main.contacts') }}</li>
 @endsection
 
 @section('content')
@@ -33,7 +33,7 @@
             <div class="col-12">
                 <div class="card">
                     <div class="card-header">
-                        <h4 class="card-title">{{ __('messages.common.create_contact') }}</h4>
+                        <h4 class="card-title">{{ __('main.create_contact') }}</h4>
                     </div>
                     <div class="card-body table-responsive">
                         <div class="row d-flex justify-content-center">
@@ -79,7 +79,7 @@
                                                 placeholder="Enter job title">
                                         </div>
                                         <div class="form-group col-md-6">
-                                            <label for="note">{{ __('messages.common.note') }}</label>
+                                            <label for="note">{{ __('main.note') }}</label>
                                             <textarea class="form-control" id="note" name="note" rows="4" placeholder="Enter any notes"></textarea>
                                         </div>
                                     </div>

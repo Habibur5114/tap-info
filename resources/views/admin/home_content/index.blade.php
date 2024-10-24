@@ -461,7 +461,7 @@
                                     <div class="row">
                                         <div class="col-md-12 text-center">
                                             <button type="submit" class="btn btn-success"
-                                                id="updateButton">{{__('messages.common.update')}}</button>
+                                                id="updateButton">{{__('main.update')}}</button>
                                         </div>
                                     </div>
                                 </div>

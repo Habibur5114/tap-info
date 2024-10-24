@@ -13,7 +13,7 @@
                     </div>
                     <div class="col-sm-6">
                         <ol class="breadcrumb float-sm-right">
-                            <li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">{{__('messages.common.dashboard')}}</a></li>
+                            <li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">{{__('main.dashboard')}}</a></li>
                             <li class="breadcrumb-item active">{{$data['title']}}</li>
                         </ol>
                     </div>
@@ -29,11 +29,11 @@
                             <div class="card-header">
                                 <div class="row align-items-center">
                                     <div class="col-6">
-                                        <h3 class="card-title">{{__('messages.common.edit')}} - {{ $data['seo']->page_slug }}</h3>
+                                        <h3 class="card-title">{{__('main.edit')}} - {{ $data['seo']->page_slug }}</h3>
                                     </div>
                                     <div class="col-6">
                                         <div class="float-right">
-                                            <a href="{{ route('admin.seo.index') }}" class="btn btn-primary btn-sm">{{__('messages.common.back')}}</a>
+                                            <a href="{{ route('admin.seo.index') }}" class="btn btn-primary btn-sm">{{__('main.back')}}</a>
                                         </div>
                                     </div>
                                 </div>
@@ -71,7 +71,7 @@
                                     </div>
                                     <div class="row">
                                         <div class="col px-0">
-                                            <button type="submit" class="btn btn-info">{{__('messages.common.update')}}</button>
+                                            <button type="submit" class="btn btn-info">{{__('main.update')}}</button>
                                         </div>
                                     </div>
                                 </form>

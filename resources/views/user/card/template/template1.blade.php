@@ -189,7 +189,7 @@
                         <path d="M7 11l5 5l5 -5" />
                         <path d="M12 4l0 12" />
                     </svg>
-                    {{__('messages.common.add_contact')}}
+                    {{__('main.add_contact')}}
                 </a>
             </div>
             <div class="">
@@ -200,7 +200,7 @@
                                 <i class="fas fa-briefcase"></i>
                             </div>
                             <div class="">
-                                <div class="title">{{__('messages.common.company')}}</div>
+                                <div class="title">{{__('main.company')}}</div>
                                 <div class="description" id="preview_company">{{$card->company ?? 'Taponlink'}}</div>
                             </div>
                         </div>
@@ -213,7 +213,7 @@
                                 <i class="fas fa-envelope"></i>
                             </div>
                             <div class="">
-                                <div class="title">{{__('main.email')}} ({{__('messages.common.business')}})</div>
+                                <div class="title">{{__('main.email')}} ({{__('main.business')}})</div>
                                 <div class="description" id="preview_email">{{$card->email ?? 'info@gmail.com'}}</div>
                             </div>
                         </div>
@@ -226,7 +226,7 @@
                                 <i class="fas fa-phone"></i>
                             </div>
                             <div class="">
-                                <div class="title">{{__('main.phone')}} ({{__('messages.common.business')}})</div>
+                                <div class="title">{{__('main.phone')}} ({{__('main.business')}})</div>
                                 <div class="description" id="preview_phone">{{$card->phone ?? '+4998683819705'}}</div>
                             </div>
                         </div>
@@ -239,7 +239,7 @@
                                 <i class="fas fa-map"></i>
                             </div>
                             <div class="">
-                                <div class="title">{{__('messages.common.address')}}</div>
+                                <div class="title">{{__('main.address')}}</div>
                                 <div class="description" id="preview_address">{{$card->location ?? 'Hammerstatt 3, 91637 Wörnitz'}}</div>
                             </div>
                         </div>
@@ -253,7 +253,7 @@
                                 <i class="fas fa-globe"></i>
                             </div>
                             <div class="">
-                                <div class="title">{{__('messages.common.website')}}</div>
+                                <div class="title">{{__('main.website')}}</div>
                                 <div class="description" id="preview_website">{{$card->location ?? 'https://www.venmeo.de'}}</div>
                             </div>
                         </div>
@@ -267,7 +267,7 @@
                                 <i class="fas fa-globe"></i>
                             </div>
                             <div class="">
-                                <div class="title">{{__('messages.common.website')}}</div>
+                                <div class="title">{{__('main.website')}}</div>
                                 <div class="description" id="preview_website">https://www.venmeo.de</div>
                             </div>
                         </div>

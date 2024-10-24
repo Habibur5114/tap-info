@@ -14,7 +14,7 @@
 @endpush
 
 @section('breadcrumb')
-    <li class="breadcrumb-item active">{{ __('messages.common.profile') }}</li>
+    <li class="breadcrumb-item active">{{ __('main.profile') }}</li>
 @endsection
 @php
     $localLanguage = Session::get('languageName');
@@ -48,7 +48,7 @@
                                     </li>
                                 @endif
                             </ul>
-                            {{-- <a href="{{route('user.setting')}}" class="btn btn-success btn-block"><b>{{__('messages.common.edit')}}</b></a> --}}
+                            {{-- <a href="{{route('user.setting')}}" class="btn btn-success btn-block"><b>{{__('main.edit')}}</b></a> --}}
                         </div>
                     </div>
                 </div>

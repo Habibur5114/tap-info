@@ -356,7 +356,7 @@
                         <p>{{ __('main.admin_role') }}</p>
                     </a>
                 </li>
-                @if (Auth::user()->can('admin.roles.index'))
+
                     <li class="nav-item">
                         <a href="{{ route('admin.roles.index') }}" class="nav-link @yield('admin-roles')">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
@@ -372,7 +372,7 @@
                             <p>{{ __('main.admin_roles') }}</p>
                         </a>
                     </li>
-                @endif
+        
                 {{-- <li class="nav-item">
                     <a href="{{ route('admin.permissions.index') }}"
                         class="nav-link @yield('admin-permissions')">

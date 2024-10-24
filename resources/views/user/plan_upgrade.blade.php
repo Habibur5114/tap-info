@@ -66,10 +66,10 @@
                 <div class="card-header">
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
-                            <h4 class="card-title">{{__('messages.common.cards')}}</h4>
+                            <h4 class="card-title">{{__('main.cards')}}</h4>
                         </div>
                         <div>
-                            <a href="{{route('user.profile')}}" class="btn btn-sm btn-primary">{{__('messages.common.back')}} </a>
+                            <a href="{{route('user.profile')}}" class="btn btn-sm btn-primary">{{__('main.back')}} </a>
                         </div>
                     </div>
                 </div>

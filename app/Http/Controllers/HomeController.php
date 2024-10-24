@@ -26,6 +26,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\Artisan;
 
 class HomeController extends Controller
 {
@@ -39,6 +40,20 @@ class HomeController extends Controller
     {
         Session::put('cardLang', $request->input('locale'));
         return redirect()->back();
+    }
+
+    public function cacheClear(){
+        // \Artisan::call('php artisan cache:forget spatie.permission.cache');
+        Artisan::call('route:clear');
+        Artisan::call('optimize');
+        Artisan::call('optimize:clear');
+        Artisan::call('view:clear');
+        Artisan::call('config:clear');
+        Artisan::call('storage:link');
+        Artisan::call('cache:forget spatie.permission.cache');
+        Artisan::call('config:cache');
+
+      return redirect()->back();
     }
 
     public function home2()

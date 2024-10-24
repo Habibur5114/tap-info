@@ -188,7 +188,7 @@
                         <path d="M7 11l5 5l5 -5" />
                         <path d="M12 4l0 12" />
                     </svg>
-                    {{__('messages.common.add_contact')}}
+                    {{__('main.add_contact')}}
                 </a>
             </div>
             <div class="">
@@ -199,7 +199,7 @@
                                 <i class="fas fa-briefcase"></i>
                             </div>
                             <div class="">
-                                <div class="title">{{__('messages.common.company')}}</div>
+                                <div class="title">{{__('main.company')}}</div>
                                 <div class="description" id="preview_company">{{$card->company}}</div>
                             </div>
                         </div>
@@ -212,7 +212,7 @@
                                 <i class="fas fa-envelope"></i>
                             </div>
                             <div class="">
-                                <div class="title">{{__('main.email')}} ({{__('messages.common.business')}})</div>
+                                <div class="title">{{__('main.email')}} ({{__('main.business')}})</div>
                                 <div class="description" id="preview_email">{{$card->email}}</div>
                             </div>
                         </div>
@@ -225,7 +225,7 @@
                                 <i class="fas fa-phone"></i>
                             </div>
                             <div class="">
-                                <div class="title">{{__('main.phone')}} ({{__('messages.common.business')}})</div>
+                                <div class="title">{{__('main.phone')}} ({{__('main.business')}})</div>
                                 <div class="description" id="preview_phone">{{$card->phone}}</div>
                             </div>
                         </div>
@@ -238,7 +238,7 @@
                                 <i class="fas fa-map"></i>
                             </div>
                             <div class="">
-                                <div class="title">{{__('messages.common.address')}}</div>
+                                <div class="title">{{__('main.address')}}</div>
                                 <div class="description" id="preview_address">{{$card->location}}</div>
                             </div>
                         </div>
@@ -252,7 +252,7 @@
                                 <i class="fas fa-globe"></i>
                             </div>
                             <div class="">
-                                <div class="title">{{__('messages.common.website')}}</div>
+                                <div class="title">{{__('main.website')}}</div>
                                 <div class="description" id="preview_website">{{$icons->website}}</div>
                             </div>
                         </div>
@@ -360,7 +360,7 @@
                             placeholder="{{__('messages.placeholder.enter_company')}}">
                     </div>
                     <div class="mb-3">
-                        <label for="message" class="form-label">{{__('messages.common.message')}} <span class="text-danger">*</span></label>
+                        <label for="message" class="form-label">{{__('main.message')}} <span class="text-danger">*</span></label>
                         <textarea class="form-control" id="message" name="message"
                             style="height:80px;" cols="30" rows="5"
                             placeholder="{{__('messages.placeholder.enter_question')}}" required=""></textarea>

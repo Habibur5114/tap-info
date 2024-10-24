@@ -8,12 +8,12 @@
             <div class="container-fluid">
                 <div class="row mb-2">
                     <div class="col-sm-6">
-                        <h1 class="m-0">{{ $title ?? __('messages.common.plan') }}</h1>
+                        <h1 class="m-0">{{ $title ?? __('main.plan') }}</h1>
                     </div>
                     <div class="col-sm-6">
                         <ol class="breadcrumb float-sm-right">
-                            <li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">{{__('messages.common.dashboard')}}</a></li>
-                            <li class="breadcrumb-item active">{{__('messages.common.plan')}}</li>
+                            <li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">{{__('main.dashboard')}}</a></li>
+                            <li class="breadcrumb-item active">{{__('main.plan')}}</li>
                         </ol>
                     </div>
                 </div>
@@ -28,7 +28,7 @@
                             <div class="card-header">
                                 <div class="d-flex align-items-center justify-content-between">
                                     <div class="">
-                                        <h4 class="card-title">{{ $title ?? __('messages.common.plan') }}</h4>
+                                        <h4 class="card-title">{{ $title ?? __('main.plan') }}</h4>
                                     </div>
                                     <div class="">
                                         <a href="{{ route('admin.plan.create') }}" class="btn btn-sm btn-primary">{{__('messages.plan.add_plan')}}</a>
@@ -41,14 +41,14 @@
                                         <tr>
                                             <th>SN</th>
                                             <th>{{__('messages.plan.plan_name')}}</th>
-                                            <th>{{__('messages.common.price')}}</th>
+                                            <th>{{__('main.price')}}</th>
                                             <th>{{__('messages.plan.no_of_vcards')}}</th>
                                             <th>{{__('messages.plan.package_limitations')}}</th>
-                                            <th>{{__('messages.common.digital_wallet')}}</th>
-                                            <th>{{__('messages.common.self_branding')}}</th>
-                                            <th>{{__('messages.common.analytics')}}</th>
-                                            <th>{{__('messages.common.status')}}</th>
-                                            <th>{{__('messages.common.actions')}}</th>
+                                            <th>{{__('main.digital_wallet')}}</th>
+                                            <th>{{__('main.self_branding')}}</th>
+                                            <th>{{__('main.analytics')}}</th>
+                                            <th>{{__('main.status')}}</th>
+                                            <th>{{__('main.actions')}}</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -64,20 +64,20 @@
                                             </td>
                                             <td>{{$row->currency}}{{ number_format($row->price, 2)}}</td>
                                             <td>{{$row->no_of_vcards}}</td>
-                                            <td>{{$row->day}} {{__('messages.common.days')}}</td>
-                                            <td>{{$row->digital_wallet == 1 ? __('messages.common.yess') : __('messages.common.noo')}}</td>
-                                            <td>{{$row->self_branding == 1 ? __('messages.common.yess') : __('messages.common.noo')}}</td>
-                                            <td>{{$row->analytics == 1 ? __('messages.common.yess') : __('messages.common.noo')}}</td>
+                                            <td>{{$row->day}} {{__('main.days')}}</td>
+                                            <td>{{$row->digital_wallet == 1 ? __('main.yess') : __('main.noo')}}</td>
+                                            <td>{{$row->self_branding == 1 ? __('main.yess') : __('main.noo')}}</td>
+                                            <td>{{$row->analytics == 1 ? __('main.yess') : __('main.noo')}}</td>
                                             <td>
                                                 @if($row->status == 1)
-                                                    <span class="badge badge-success">{{__('messages.common.active')}}</span>
+                                                    <span class="badge badge-success">{{__('main.active')}}</span>
                                                 @else
-                                                    <span class="badge badge-danger">{{__('messages.common.deactive')}}</span>
+                                                    <span class="badge badge-danger">{{__('main.deactive')}}</span>
                                                 @endif
                                             </td>
                                             <td>
-                                                <a href="{{ route('admin.plan.edit', $row->id) }}" class="btn btn-xs btn-primary">{{__('messages.common.edit')}}</a>
-                                                <a href="#" id="deleteData" class="btn btn-xs btn-danger">{{__('messages.common.delete')}}</a>
+                                                <a href="{{ route('admin.plan.edit', $row->id) }}" class="btn btn-xs btn-primary">{{__('main.edit')}}</a>
+                                                <a href="#" id="deleteData" class="btn btn-xs btn-danger">{{__('main.delete')}}</a>
                                             </td>
                                         </tr>
                                         @endforeach

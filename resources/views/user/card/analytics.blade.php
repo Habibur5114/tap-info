@@ -10,7 +10,7 @@
 @endpush
 
 @section('breadcrumb')
-    <li class="breadcrumb-item active">{{__('messages.common.analytics')}}</li>
+    <li class="breadcrumb-item active">{{__('main.analytics')}}</li>
 @endsection
 
 @section('content')

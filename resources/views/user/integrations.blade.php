@@ -167,15 +167,15 @@
                                         <img src="{{asset('assets/images/integrations.png')}}" class="w-100" alt="">
                                     </div>
                                     <div class="p-3">
-                                        <p class="card_integration">{{ __('messages.common.unlock_integrations_professional') }}</p>
-                                        <p>{{__('messages.common.Sync_your_contacts_seamlessly')}}</p>
+                                        <p class="card_integration">{{ __('main.unlock_integrations_professional') }}</p>
+                                        <p>{{__('main.Sync_your_contacts_seamlessly')}}</p>
                                         <button class="btn btn-outline-light border-1 text-dark">
-                                            {{__('messages.common.learn_more')}} <i class="fa-solid fa-chevron-right"></i>
+                                            {{__('main.learn_more')}} <i class="fa-solid fa-chevron-right"></i>
                                         </button>
                                     </div>
                                     <div class="p-3">
                                         <button class="btn btn-primary">
-                                            {{__('messages.common.upgrade_to_professional')}}
+                                            {{__('main.upgrade_to_professional')}}
                                         </button>
                                     </div>
                                 </div>

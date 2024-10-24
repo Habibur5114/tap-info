@@ -57,12 +57,15 @@ Route::middleware('setLanguage')->group(function () {
 
     Route::group(['as' => 'admin.', 'prefix' => 'admin', 'namespace' => 'Admin', 'middleware' => ['auth:admin'], 'where' => ['locale' => '[a-zA-Z]{2}']], function () {
         // {{--('BRAND')--}}
+        Route::get('/', ['as' => 'dashboard', 'uses' => 'DashboardController@dashboard']);
+        Route::get('/dashboard2', ['as' => 'dashboard2', 'uses' => 'DashboardController@dashboard2']);
+
         Route::get('/view', [NewsLetterController::class, 'index'])->name('newsletter.list');
 
 
-        Route::get('/partners',[BrandController::class,'view'])->name('brand.index');
-        Route::get('/add', [BrandController::class, 'create'])->name('brand.create');
-        Route::post('/add', [BrandController::class, 'store'])->name('brand.store');
+        Route::get('/brand',[BrandController::class,'view'])->name('brand.index');
+        Route::get('/brand/create', [BrandController::class, 'create'])->name('brand.create');
+        Route::post('/brand/store', [BrandController::class, 'store'])->name('brand.store');
         Route::get('/edit/{id}', [BrandController::class, 'edit'])->name('brand.edit');
         Route::post('/update/{id}', [BrandController::class, 'update'])->name('brand.update');
         // Route::get('/{brand:slug}/ads', [BrandController::class, 'show'])->name('admin.brand.show');
@@ -80,11 +83,7 @@ Route::middleware('setLanguage')->group(function () {
         Route::post('/test-mail', [MailController::class, 'testMail'])->name('settings.test.mail');
 
 
-        Route::get('/dashboard', ['as' => 'dashboard', 'uses' => 'DashboardController@dashboard']);
-        Route::get('/dashboard2', ['as' => 'dashboard2', 'uses' => 'DashboardController@dashboard2']);
 
-
-        Route::get('/cc', 'DashboardController@cacheClear')->name('cacheClear');
         Route::get('settings', ['as' => 'settings', 'uses' => 'SettingsController@settings']);
 
         //Slider

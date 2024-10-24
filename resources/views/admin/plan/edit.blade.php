@@ -12,7 +12,7 @@
                     </div>
                     <div class="col-sm-6">
                         <ol class="breadcrumb float-sm-right">
-                            <li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">{{__('messages.common.dashboard')}}</a></li>
+                            <li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">{{__('main.dashboard')}}</a></li>
                             <li class="breadcrumb-item active">{{__('messages.plan.edit_plan')}}</li>
                         </ol>
                     </div>
@@ -31,7 +31,7 @@
                                         <h4 class="card-title">{{ $title ?? __('messages.plan.edit_plan') }}</h4>
                                     </div>
                                     <div class="">
-                                        <a href="{{ route('admin.plan.index') }}" class="btn btn-sm btn-primary">{{__('messages.common.back')}}</a>
+                                        <a href="{{ route('admin.plan.index') }}" class="btn btn-sm btn-primary">{{__('main.back')}}</a>
                                     </div>
                                 </div>
                             </div>
@@ -67,11 +67,11 @@
                                                 </div>
                                                 <div class="col-6">
                                                     <div class="form-group">
-                                                        <label for="" class="form-label">{{__('messages.common.currency')}} <span
+                                                        <label for="" class="form-label">{{__('main.currency')}} <span
                                                                 class="text-danger">*</span></label>
                                                         <select name="currency_id" id="" class="form-control"
                                                             required>
-                                                            <option value="" class="d-none">{{__('messages.common.select')}}</option>
+                                                            <option value="" class="d-none">{{__('main.select')}}</option>
                                                             @foreach ($currency as $data)
                                                                 <option value="{{$data->id}}" {{$row->currency_id == $data->id ? 'selected' : ''}}>
                                                                     {{$data->symbol}}
@@ -95,7 +95,7 @@
                                                                 class="text-danger">*</span></label>
                                                         <select name="frequency" id="" class="form-control"
                                                             required>
-                                                            <option value="" class="d-none">{{__('messages.common.select')}}</option>
+                                                            <option value="" class="d-none">{{__('main.select')}}</option>
                                                             <option value="1" {{$row->frequency == '1' ? 'selected' : ''}}>{{__('messages.plan.monthly')}}</option>
                                                             <option value="2" {{$row->frequency == '2' ? 'selected' : ''}}>{{__('messages.plan.yearly')}}</option>
                                                         </select>
@@ -103,42 +103,42 @@
                                                 </div>
                                                 <div class="col-6">
                                                     <div class="form-group">
-                                                        <label for="" class="form-label">{{__('messages.common.days')}} <span
+                                                        <label for="" class="form-label">{{__('main.days')}} <span
                                                                 class="text-danger">*</span></label>
-                                                        <input type="number" name="day" id="" placeholder="{{__('messages.common.no_of_days')}}"
+                                                        <input type="number" name="day" id="" placeholder="{{__('main.no_of_days')}}"
                                                             class="form-control" value="{{$row->day}}" required>
                                                     </div>
                                                 </div>
                                                 <div class="col-6">
                                                     <div class="form-group">
-                                                        <label for="" class="form-label">{{__('messages.common.digital_wallet')}}</label>
+                                                        <label for="" class="form-label">{{__('main.digital_wallet')}}</label>
                                                         <select name="digital_wallet" id="" class="form-control"
                                                             required>
-                                                            <option value="" class="d-none">{{__('messages.common.select')}}</option>
-                                                            <option value="1" {{$row->digital_wallet == '1' ? 'selected' : ''}}>{{__('messages.common.yess')}}</option>
-                                                            <option value="0" {{$row->digital_wallet == '0' ? 'selected' : ''}}>{{__('messages.common.noo')}}</option>
+                                                            <option value="" class="d-none">{{__('main.select')}}</option>
+                                                            <option value="1" {{$row->digital_wallet == '1' ? 'selected' : ''}}>{{__('main.yess')}}</option>
+                                                            <option value="0" {{$row->digital_wallet == '0' ? 'selected' : ''}}>{{__('main.noo')}}</option>
                                                         </select>
                                                     </div>
                                                 </div>
                                                 <div class="col-6">
                                                     <div class="form-group">
-                                                        <label for="" class="form-label">{{__('messages.common.self_branding')}}</label>
+                                                        <label for="" class="form-label">{{__('main.self_branding')}}</label>
                                                         <select name="self_branding" id="" class="form-control"
                                                             required>
-                                                            <option value="" class="d-none">{{__('messages.common.select')}}</option>
-                                                            <option value="1" {{$row->self_branding == '1' ? 'selected' : ''}}>{{__('messages.common.yess')}}</option>
-                                                            <option value="0" {{$row->self_branding == '0' ? 'selected' : ''}}>{{__('messages.common.noo')}}</option>
+                                                            <option value="" class="d-none">{{__('main.select')}}</option>
+                                                            <option value="1" {{$row->self_branding == '1' ? 'selected' : ''}}>{{__('main.yess')}}</option>
+                                                            <option value="0" {{$row->self_branding == '0' ? 'selected' : ''}}>{{__('main.noo')}}</option>
                                                         </select>
                                                     </div>
                                                 </div>
                                                 <div class="col-6">
                                                     <div class="form-group">
-                                                        <label for="" class="form-label">{{__('messages.common.analytics')}}</label>
+                                                        <label for="" class="form-label">{{__('main.analytics')}}</label>
                                                         <select name="analytics" id="" class="form-control"
                                                             required>
-                                                            <option value="" class="d-none">{{__('messages.common.select')}}</option>
-                                                            <option value="1" {{$row->analytics == '1' ? 'selected' : ''}}>{{__('messages.common.yess')}}</option>
-                                                            <option value="0" {{$row->analytics == '0' ? 'selected' : ''}}>{{__('messages.common.noo')}}</option>
+                                                            <option value="" class="d-none">{{__('main.select')}}</option>
+                                                            <option value="1" {{$row->analytics == '1' ? 'selected' : ''}}>{{__('main.yess')}}</option>
+                                                            <option value="0" {{$row->analytics == '0' ? 'selected' : ''}}>{{__('main.noo')}}</option>
                                                         </select>
                                                     </div>
                                                 </div>
@@ -151,10 +151,10 @@
                                                 </div>
                                                 <div class="col-6">
                                                     <div class="form-group">
-                                                        <label for="" class="form-label">{{__('messages.common.status')}}</label>
+                                                        <label for="" class="form-label">{{__('main.status')}}</label>
                                                         <select name="status" id="" class="form-control">
-                                                            <option value="1" {{$row->status == '1' ? 'selected' : ''}}>{{__('messages.common.active')}}</option>
-                                                            <option value="0" {{$row->status == '0' ? 'selected' : ''}}>{{__('messages.common.deactive')}}</option>
+                                                            <option value="1" {{$row->status == '1' ? 'selected' : ''}}>{{__('main.active')}}</option>
+                                                            <option value="0" {{$row->status == '0' ? 'selected' : ''}}>{{__('main.deactive')}}</option>
                                                         </select>
                                                     </div>
                                                 </div>
@@ -191,7 +191,7 @@
                                             </div>
                                             <div class="col-12">
                                                 <div class="mt-4 text-center">
-                                                    <button type="submit" class="btn btn-success">{{__('messages.common.update')}}</button>
+                                                    <button type="submit" class="btn btn-success">{{__('main.update')}}</button>
                                                 </div>
                                             </div>
                                         </div>

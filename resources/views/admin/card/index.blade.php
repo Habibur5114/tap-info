@@ -12,7 +12,7 @@
                     </div>
                     <div class="col-sm-6">
                         <ol class="breadcrumb float-sm-right">
-                            <li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">{{__('messages.common.dashboard')}}</a></li>
+                            <li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">{{__('main.dashboard')}}</a></li>
                             <li class="breadcrumb-item active">{{$title}}</li>
                         </ol>
                     </div>
@@ -26,22 +26,22 @@
                     <div class="col-12">
                         <div class="card">
                             <div class="card-header">
-                                <h4 class="card-title">{{__('messages.common.cards')}}</h4>
+                                <h4 class="card-title">{{__('main.cards')}}</h4>
                             </div>
                             <div class="card-body p-0 table-responsive">
                                 <table id="dataTables" class="table table-bordered table-striped">
                                     <thead>
                                         <tr>
                                             <th>SN</th>
-                                            <th>{{__('messages.common.image')}}</th>
-                                            <th>{{__('messages.common.card_name')}}</th>
-                                            <th>{{__('messages.common.user')}}</th>
+                                            <th>{{__('main.image')}}</th>
+                                            <th>{{__('main.card_name')}}</th>
+                                            <th>{{__('main.user')}}</th>
                                             <th>{{__('messages.customer.contact_info')}}</th>
-                                            <th>{{__('messages.common.link')}}</th>
-                                            <th>{{__('messages.common.views')}}</th>
+                                            <th>{{__('main.link')}}</th>
+                                            <th>{{__('main.views')}}</th>
                                             <th>{{__('messages.card.last_update')}}</th>
-                                            <th>{{__('messages.common.status')}}</th>
-                                            <th>{{__('messages.common.actions')}}</th>
+                                            <th>{{__('main.status')}}</th>
+                                            <th>{{__('main.actions')}}</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -76,33 +76,33 @@
                                             <td>
                                                 @if($row->status == '1')
 
-                                                <span class="badge badge-success">{{__('messages.common.active')}}</span>
+                                                <span class="badge badge-success">{{__('main.active')}}</span>
                                                 @else
-                                                <span class="badge badge-danger">{{__('messages.common.deactive')}}</span>
+                                                <span class="badge badge-danger">{{__('main.deactive')}}</span>
                                                 @endif
                                             </td>
                                             <td>
                                                 <div class="dropdown">
                                                     <button class="btn btn-xs btn-secondary dropdown-toggle btn-sm" type="button"
                                                         data-toggle="dropdown" aria-expanded="false">
-                                                        {{__('messages.common.actions')}}
+                                                        {{__('main.actions')}}
                                                     </button>
                                                     <div class="dropdown-menu">
-                                                        <a href="{{route('card.preview',['card_url'=>$row->url_alias])}}" target="_blank" class="dropdown-item">{{__('messages.common.preview')}}</a>
+                                                        <a href="{{route('card.preview',['card_url'=>$row->url_alias])}}" target="_blank" class="dropdown-item">{{__('main.preview')}}</a>
                                                         <a href="{{route('admin.card.status',['id'=>$row->id])}}"
                                                             onclick="return confirm('Are you sure to change status?')"
                                                             class="dropdown-item">
                                                             @if($row->status == '1')
 
-                                                                {{__('messages.common.deactive')}}
+                                                                {{__('main.deactive')}}
                                                             @else
-                                                                {{__('messages.common.active')}}
+                                                                {{__('main.active')}}
                                                             @endif
 
                                                         </a>
                                                         <a href="{{route('admin.card.edit',['id'=>$row->id])}}"
-                                                            class="dropdown-item">{{__('messages.common.edit')}}</a>
-                                                        <a href="{{route('admin.card.delete',['id'=>$row->id])}}" id="deleteData" class="dropdown-item text-danger">{{__('messages.common.delete')}}</a>
+                                                            class="dropdown-item">{{__('main.edit')}}</a>
+                                                        <a href="{{route('admin.card.delete',['id'=>$row->id])}}" id="deleteData" class="dropdown-item text-danger">{{__('main.delete')}}</a>
                                                     </div>
                                                 </div>
                                             </td>

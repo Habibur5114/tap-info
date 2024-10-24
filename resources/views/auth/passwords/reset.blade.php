@@ -73,7 +73,7 @@
                             </div>
                         </div>
                         <div class="form-footer mt-4">
-                            <button type="submit" class="btn btn-primary w-100">{{__('messages.common.submit')}}</button>
+                            <button type="submit" class="btn btn-primary w-100">{{__('main.submit')}}</button>
                         </div>
                     </form>
                 </div>

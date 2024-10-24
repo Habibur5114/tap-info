@@ -186,7 +186,7 @@
                                             <input type="file" name="image" class="form-control">
                                         </div>
                                         <div class="form-group">
-                                            <label for="" class="form-label">{{__('messages.common.name')}} <span class="text-danger">*</span></label>
+                                            <label for="" class="form-label">{{__('main.name')}} <span class="text-danger">*</span></label>
                                             <input type="text" name="name" value="{{$user->name ?? old('name')}}" class="form-control" required>
                                         </div>
                                         <div class="form-group">

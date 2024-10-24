@@ -11,7 +11,7 @@
             </a>
         </li>
         <li class="nav-item d-none d-sm-inline-block">
-            <a href="{{ route('admin.cacheClear') }}" class="nav-link">
+            <a href="{{ route('cacheClear') }}" class="nav-link">
                 <i class="fas fa-broom"></i>
             </a>
         </li>
@@ -64,10 +64,10 @@
                 </span>
             </a>
             <div class="dropdown-menu dropdown-menu-md dropdown-menu-right">
-                <a href="{{ route('admin.profile') }}" class="dropdown-item"> {{__('messages.common.profile')}}</a>
+                <a href="{{ route('admin.profile') }}" class="dropdown-item"><i class="fa fa-user"></i> {{__('main.profile')}}</a>
                 <div class="dropdown-divider"></div>
                 <a href="{{ route('logout') }}" class="dropdown-item text-danger"
-                    onclick="event.preventDefault(); document.getElementById('logout-form').submit();">{{__('messages.common.logout')}}</a>
+                    onclick="event.preventDefault(); document.getElementById('logout-form').submit();"><i class="fa fa-sign-out"></i> {{__('main.logout')}}</a>
                 <form class="logout" id="logout-form" action="{{ route('logout') }}" method="POST">
                     @csrf
                 </form>

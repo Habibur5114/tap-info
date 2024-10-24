@@ -29,7 +29,7 @@
 @endpush
 
 @section('breadcrumb')
-    <li class="breadcrumb-item active">{{__('messages.common.edit_card')}}</li>
+    <li class="breadcrumb-item active">{{__('main.edit_card')}}</li>
 @endsection
 
 @section('content')
@@ -41,10 +41,10 @@
                     <div class="card-header">
                         <div class="d-flex align-items-center justify-content-between">
                             <div class="">
-                                <h4 class="card-title">{{__('messages.common.edit_your_card')}}</h4>
+                                <h4 class="card-title">{{__('main.edit_your_card')}}</h4>
                             </div>
                             <div class="">
-                                <a href="{{route('user.card.index')}}" class="btn btn-sm btn-primary">{{__('messages.common.back')}}</a>
+                                <a href="{{route('user.card.index')}}" class="btn btn-sm btn-primary">{{__('main.back')}}</a>
                             </div>
                         </div>
                     </div>
@@ -108,33 +108,33 @@
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label for="" class="form-label">{{__('messages.common.designation')}} <span
+                                        <label for="" class="form-label">{{__('main.designation')}} <span
                                                 class="text-danger">*</span></label>
                                         <input type="text" name="designation" value="{{$card->job_title}}" class="form-control cin preview_designation" data-preview="preview_designation"
-                                            placeholder="{{__('messages.common.designation')}}" required>
+                                            placeholder="{{__('main.designation')}}" required>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label for="" class="form-label">{{__('messages.common.company_name')}} <span
+                                        <label for="" class="form-label">{{__('main.company_name')}} <span
                                                 class="text-danger">*</span></label>
                                         <input type="text" name="company_name" value="{{$card->company}}" class="form-control cin preview_company" data-preview="preview_company"
-                                            placeholder="{{__('messages.common.company_name')}}" required>
+                                            placeholder="{{__('main.company_name')}}" required>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label for="" class="form-label">{{__('messages.common.address')}} <span
+                                        <label for="" class="form-label">{{__('main.address')}} <span
                                                 class="text-danger">*</span></label>
                                         <input type="text" name="address" value="{{$card->location}}" class="form-control cin preview_address" data-preview="preview_address"
-                                            placeholder="{{__('messages.common.address')}}" required>
+                                            placeholder="{{__('main.address')}}" required>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label for="" class="form-label">{{__('messages.common.website')}}</label>
+                                        <label for="" class="form-label">{{__('main.website')}}</label>
                                         <input type="url" name="website" value="{{$card->icons->website}}" class="form-control cin preview_website icon_in"
-                                            data-preview="preview_website" placeholder="{{__('messages.common.website')}}" data-icon="website">
+                                            data-preview="preview_website" placeholder="{{__('main.website')}}" data-icon="website">
                                     </div>
                                 </div>
 

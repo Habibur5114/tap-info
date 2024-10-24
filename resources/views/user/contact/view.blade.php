@@ -63,7 +63,7 @@
 @endpush
 
 @section('breadcrumb')
-    <li class="breadcrumb-item active">{{ __('messages.common.contacts') }}</li>
+    <li class="breadcrumb-item active">{{ __('main.contacts') }}</li>
 @endsection
 @php
     $firstName = $contact->first_name;
@@ -80,11 +80,11 @@
                         <div class=" mb-3">
                             <div class="d-flex align-items-center justify-content-between">
                                 <div>
-                                    <h3>{{ __('messages.common.edit_contact') }}</h3>
+                                    <h3>{{ __('main.edit_contact') }}</h3>
                                 </div>
                                 <div>
                                     <a href="{{ route('user.contact.index') }}" class="btn btn-primary"><i
-                                            class="fa-solid fa-arrow-left"></i> {{ __('messages.common.back') }}</a>
+                                            class="fa-solid fa-arrow-left"></i> {{ __('main.back') }}</a>
                                 </div>
                             </div>
                         </div>
@@ -152,7 +152,7 @@
                         <div class="card-header">
                             <div class="d-flex align-content-center justify-content-between">
                                 <div>
-                                    <h4 class="card-title">{{ __('messages.common.edit_contact') }}</h4>
+                                    <h4 class="card-title">{{ __('main.edit_contact') }}</h4>
                                 </div>
                                 <div>
                                     <a href="{{ route('user.contact.downloadVcf', $contact->id) }}" class="mx-2 icon-container">
@@ -235,7 +235,7 @@
                                                     value="{{ $contact->job_title ?? '' }}">
                                             </div>
                                             <div class="form-group col-md-6">
-                                                <label for="note">{{ __('messages.common.note') }}</label>
+                                                <label for="note">{{ __('main.note') }}</label>
                                                 <textarea class="form-control" id="note" name="note" rows="4" placeholder="Enter any notes">{{ $contact->note ?? '' }}</textarea>
                                             </div>
                                         </div>
@@ -243,7 +243,7 @@
                                             <button type="button" class="btn btn-secondary back_btn"
                                                 data-dismiss="modal">{{ __('main.back') }}</button>
                                             <button type="submit"
-                                                class="btn btn-primary mx-3">{{ __('messages.common.save_change') }}</button>
+                                                class="btn btn-primary mx-3">{{ __('main.save_change') }}</button>
                                         </div>
                                     </form>
                                 </div>

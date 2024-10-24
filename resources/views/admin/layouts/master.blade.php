@@ -88,14 +88,14 @@
             e.preventDefault();
             var link = $(this).attr("href");
             Swal.fire({
-                title: "{{__('messages.common.want_to_delete')}}",
-                text: "{{__('messages.common.permanently_delete')}}",
+                title: "{{__('main.want_to_delete')}}",
+                text: "{{__('main.permanently_delete')}}",
                 icon: 'warning',
                 showCancelButton: true,
                 confirmButtonColor: '#8bc34a',
                 cancelButtonColor: '#d33',
-                cancelButtonText: "{{__('messages.common.cancel')}}",
-                confirmButtonText: "{{__('messages.common.yes_delete')}}",
+                cancelButtonText: "{{__('main.cancel')}}",
+                confirmButtonText: "{{__('main.yes_delete')}}",
             }).then((willDelete) => {
                 if (willDelete.isConfirmed) {
                     window.location.href = link;
