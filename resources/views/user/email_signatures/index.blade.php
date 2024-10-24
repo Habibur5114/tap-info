@@ -113,7 +113,7 @@
         .card_info {
             position: absolute;
             bottom: 0px;
-            left: 8px;
+            left: 26px;
             color: #fff;
             padding: 9px;
             font-size: 11px;
@@ -361,9 +361,10 @@
                                 aria-labelledby="pills-square-tab">
                                 <div class="d-sm-flex justify-content-center">
                                     <div class="sqaure_preview mb-3 mb-sm-0">
-                                        <div class="sqaure_preview_image">
-                                            <img src="{{ asset('assets/front/images/poster.jpg') }}" class="img-fluid"
-                                                alt="">
+                                        <div class="sqaure_preview_image"
+                                        style="background-image: url('{{ asset('assets/front/images/poster.jpg') }}')">
+                                            {{-- <img src="{{ asset('assets/front/images/poster.jpg') }}" class="img-fluid"
+                                                alt=""> --}}
                                             <div class="card_info text-left">
                                                 <div class="name font-weight-bold"></div>
                                                 <div class="address"></div>
@@ -570,7 +571,7 @@
                 var company = card.find('input[name="company"]').val();
                 var jobTitle = card.find('input[name="job_title"]').val();
                 var imageUrl = card.find('.mini_card_image').attr('src');
-                console.log(imageUrl);
+                // console.log(imageUrl);
 
 
                 // Update the card_info section with the retrieved values
@@ -578,14 +579,14 @@
                 $('.card_info .address').text(address);
                 $('.card_info .title').text(company);
                 $('.card_info .department').text(jobTitle);
-
+                $('.sqaure_preview_image').css('background-image', 'url(' + imageUrl + ')');
 
                   // Update the image in card_info if available
-                if (imageUrl) {
-                    $('.sqaure_preview_image img').attr('src', imageUrl).show(); // Set new image and show it
-                } else {
-                    $('.sqaure_preview_image img').hide(); // Hide if no image available
-                }
+                // if (imageUrl) {
+                //     $('.sqaure_preview_image img').attr('src', imageUrl).show(); // Set new image and show it
+                // } else {
+                //     $('.sqaure_preview_image img').hide(); // Hide if no image available
+                // }
 
                 $('.contact_name .name').text(name);
                 $('.contact_name .address').text(address);
