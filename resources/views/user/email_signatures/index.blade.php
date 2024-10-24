@@ -200,7 +200,7 @@
             text-align: start !important;
         }
         .contact_name .address,.contact_name .title, .contact_name{
-            
+            font-size: 12px;
         }
 
         .user_name {
@@ -287,7 +287,7 @@
                                 <div class="mini-card {{ $card->profile_image == null ? 'personal' : '' }}">
                                     <div class="media">
                                         @if (isset($card->profile_image))
-                                            <img src="{{ asset($card->profile_image) }}" alt="sh shuvo">
+                                            <img src="{{ asset($card->profile_image) }}" class="mini_card_image" alt="sh shuvo">
                                             <svg preserveAspectRatio="xMinYMax meet" viewBox="0 0 246 57"
                                                 xmlns="http://www.w3.org/2000/svg">
                                                 <path
@@ -569,12 +569,23 @@
                 var address = card.find('input[name="address"]').val();
                 var company = card.find('input[name="company"]').val();
                 var jobTitle = card.find('input[name="job_title"]').val();
+                var imageUrl = card.find('.mini_card_image').attr('src');
+                console.log(imageUrl);
+
 
                 // Update the card_info section with the retrieved values
                 $('.card_info .name').text(name);
                 $('.card_info .address').text(address);
                 $('.card_info .title').text(company);
                 $('.card_info .department').text(jobTitle);
+
+
+                  // Update the image in card_info if available
+                if (imageUrl) {
+                    $('.sqaure_preview_image img').attr('src', imageUrl).show(); // Set new image and show it
+                } else {
+                    $('.sqaure_preview_image img').hide(); // Hide if no image available
+                }
 
                 $('.contact_name .name').text(name);
                 $('.contact_name .address').text(address);
