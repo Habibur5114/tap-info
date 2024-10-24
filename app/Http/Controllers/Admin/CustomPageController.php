@@ -110,7 +110,7 @@ class CustomPageController extends Controller
         if (!is_null($request->file('image'))) {
             $image = $request->file('image');
             $extension = $image->getClientOriginalExtension();
-            $file_path = 'assets/uploads/page';
+            $file_path = 'uploads/page';
             $base_name = preg_replace('/\..+$/', '', $image->getClientOriginalName());
             $base_name = explode(' ', $base_name);
             $base_name = implode('-', $base_name);

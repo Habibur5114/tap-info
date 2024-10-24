@@ -145,11 +145,11 @@ class SettingsController extends Controller
                 $base_name = implode('-', $base_name);
                 $base_name = Str::lower($base_name);
                 $image_name = $base_name . "-" . uniqid() . "." . $favicon->getClientOriginalExtension();
-                $file_path = '/assets/uploads/icon';
+                $file_path = '/uploads/icon';
                 $favicon->move(public_path($file_path), $image_name);
                 $setting->favicon = $file_path . '/' . $image_name;
-                // $favi_icon = '/assets/uploads/icon/' . 'IMG-' . time() . '.' . $request->favi_icon->extension();
-                // $request->favi_icon->move(public_path('assets/uploads/icon'), $favi_icon);
+                // $favi_icon = '/uploads/icon/' . 'IMG-' . time() . '.' . $request->favi_icon->extension();
+                // $request->favi_icon->move(public_path('uploads/icon'), $favi_icon);
                 // $setting->favicon    = $favi_icon;
             }
             if ($request->site_logo) {
@@ -159,12 +159,12 @@ class SettingsController extends Controller
                 $base_name = implode('-', $base_name);
                 $base_name = Str::lower($base_name);
                 $image_name = $base_name . "-" . uniqid() . "." . $site_logo->getClientOriginalExtension();
-                $file_path = '/assets/uploads/logo';
+                $file_path = '/uploads/logo';
                 $site_logo->move(public_path($file_path), $image_name);
                 $setting->site_logo = $file_path . '/' . $image_name;
 
-                // $site_logo = '/assets/uploads/logo/' . 'IMG-' . time() . '.' . $request->site_logo->extension();
-                // $request->site_logo->move(public_path('assets/uploads/logo'), $site_logo);
+                // $site_logo = '/uploads/logo/' . 'IMG-' . time() . '.' . $request->site_logo->extension();
+                // $request->site_logo->move(public_path('uploads/logo'), $site_logo);
                 // $setting->site_logo    = $site_logo;
             }
             if ($request->seo_image) {
@@ -174,12 +174,12 @@ class SettingsController extends Controller
                 $base_name = implode('-', $base_name);
                 $base_name = Str::lower($base_name);
                 $image_name = $base_name . "-" . uniqid() . "." . $seo_image->getClientOriginalExtension();
-                $file_path = '/assets/uploads/logo';
+                $file_path = '/uploads/logo';
                 $seo_image->move(public_path($file_path), $image_name);
                 $setting->seo_image = $file_path . '/' . $image_name;
 
-                // $seo_image = '/assets/uploads/logo/' . 'IMG-' . time() . '.' . $request->seo_image->extension();
-                // $request->seo_image->move(public_path('assets/uploads/logo'), $seo_image);
+                // $seo_image = '/uploads/logo/' . 'IMG-' . time() . '.' . $request->seo_image->extension();
+                // $request->seo_image->move(public_path('uploads/logo'), $seo_image);
                 // $setting->seo_image    = $seo_image;
             }
             if ($request->admin_logo) {
@@ -189,12 +189,12 @@ class SettingsController extends Controller
                 $base_name = implode('-', $base_name);
                 $base_name = Str::lower($base_name);
                 $image_name = $base_name . "-" . uniqid() . "." . $admin_logo->getClientOriginalExtension();
-                $file_path = '/assets/uploads/logo';
+                $file_path = '/uploads/logo';
                 $admin_logo->move(public_path($file_path), $image_name);
                 $setting->admin_logo = $file_path . '/' . $image_name;
 
-                // $site_logo = '/assets/uploads/logo/' . 'IMG-' . time() . '.' . $request->site_logo->extension();
-                // $request->site_logo->move(public_path('assets/uploads/logo'), $site_logo);
+                // $site_logo = '/uploads/logo/' . 'IMG-' . time() . '.' . $request->site_logo->extension();
+                // $request->site_logo->move(public_path('uploads/logo'), $site_logo);
                 // $setting->site_logo    = $site_logo;
             }
             $setting->update();
@@ -431,7 +431,7 @@ class SettingsController extends Controller
 
     public function updateHomePage(Request $request, $id)
     {
-        $_path = 'assets/uploads/banner';
+        $_path = 'uploads/banner';
         if (!File::exists($_path)) {
             File::makeDirectory($_path);
         }
@@ -465,8 +465,8 @@ class SettingsController extends Controller
             // __add new image
             $banner_photo = $request->file('banner_photo');
             $name  = time() . '.' . $banner_photo->getClientOriginalExtension();
-            Image::make($banner_photo)->save('assets/uploads/banner/' . $name);
-            $banner_photo_path = 'assets/uploads/banner/' . $name;
+            Image::make($banner_photo)->save('uploads/banner/' . $name);
+            $banner_photo_path = 'uploads/banner/' . $name;
             DB::table('pages')->where('page_name', $id)->where('section_title', 'banner_photo')->update(['section_content' => $banner_photo_path]);
         }
 
@@ -489,7 +489,7 @@ class SettingsController extends Controller
             $banner_video = $request->file('banner_video');
             $base_name = preg_replace('/\..+$/', '', $banner_video->getClientOriginalName());
             $video_name = $base_name . "-" . uniqid() . "." . $banner_video->getClientOriginalExtension();
-            $file_path = 'assets/uploads/videos';
+            $file_path = 'uploads/videos';
             if (!File::exists($file_path)) {
                 File::makeDirectory($file_path);
             }
@@ -513,9 +513,9 @@ class SettingsController extends Controller
             // __add new image
             $what_photo = $request->file('what_photo');
             $name  = time() . '.' . $what_photo->getClientOriginalExtension();
-            Image::make($what_photo)->save('assets/uploads/banner/' . $name);
+            Image::make($what_photo)->save('uploads/banner/' . $name);
 
-            $what_photo_path = 'assets/uploads/banner/' . $name;
+            $what_photo_path = 'uploads/banner/' . $name;
             DB::table('pages')->where('page_name', $id)->where('section_title', 'what_photo')->update(['section_content' => $what_photo_path]);
         }
 
@@ -533,9 +533,9 @@ class SettingsController extends Controller
             // __add new image
             $feature_card_icon_1 = $request->file('feature_card_icon_1');
             $name  = time() . '.' . $feature_card_icon_1->getClientOriginalExtension();
-            Image::make($feature_card_icon_1)->save('assets/uploads/banner/' . $name);
+            Image::make($feature_card_icon_1)->save('uploads/banner/' . $name);
 
-            $feature_card_icon_1_path = 'assets/uploads/banner/' . $name;
+            $feature_card_icon_1_path = 'uploads/banner/' . $name;
             DB::table('pages')->where('page_name', $id)->where('section_title', 'feature_card_icon_1')->update(['section_content' => $feature_card_icon_1_path]);
         }
 
@@ -552,9 +552,9 @@ class SettingsController extends Controller
             // __add new image
             $feature_card_icon_2 = $request->file('feature_card_icon_2');
             $name  = time() . '.' . $feature_card_icon_2->getClientOriginalExtension();
-            Image::make($feature_card_icon_2)->save('assets/uploads/banner/' . $name);
+            Image::make($feature_card_icon_2)->save('uploads/banner/' . $name);
 
-            $feature_card_icon_2_path = 'assets/uploads/banner/' . $name;
+            $feature_card_icon_2_path = 'uploads/banner/' . $name;
             DB::table('pages')->where('page_name', $id)->where('section_title', 'feature_card_icon_2')->update(['section_content' => $feature_card_icon_2_path]);
         }
         if ($request->hasFile('feature_card_icon_3')) {
@@ -570,9 +570,9 @@ class SettingsController extends Controller
             // __add new image
             $feature_card_icon_3 = $request->file('feature_card_icon_3');
             $name  = time() . '.' . $feature_card_icon_3->getClientOriginalExtension();
-            Image::make($feature_card_icon_3)->save('assets/uploads/banner/' . $name);
+            Image::make($feature_card_icon_3)->save('uploads/banner/' . $name);
 
-            $feature_card_icon_3_path = 'assets/uploads/banner/' . $name;
+            $feature_card_icon_3_path = 'uploads/banner/' . $name;
             DB::table('pages')->where('page_name', $id)->where('section_title', 'feature_card_icon_3')->update(['section_content' => $feature_card_icon_3_path]);
         }
 
@@ -589,9 +589,9 @@ class SettingsController extends Controller
             // __add new image
             $feature_card_icon_4 = $request->file('feature_card_icon_4');
             $name  = time() . '.' . $feature_card_icon_4->getClientOriginalExtension();
-            Image::make($feature_card_icon_4)->save('assets/uploads/banner/' . $name);
+            Image::make($feature_card_icon_4)->save('uploads/banner/' . $name);
 
-            $feature_card_icon_4_path = 'assets/uploads/banner/' . $name;
+            $feature_card_icon_4_path = 'uploads/banner/' . $name;
             DB::table('pages')->where('page_name', $id)->where('section_title', 'feature_card_icon_4')->update(['section_content' => $feature_card_icon_4_path]);
         }
         if ($request->hasFile('feature_card_icon_5')) {
@@ -607,9 +607,9 @@ class SettingsController extends Controller
             // __add new image
             $feature_card_icon_5 = $request->file('feature_card_icon_5');
             $name  = time() . '.' . $feature_card_icon_5->getClientOriginalExtension();
-            Image::make($feature_card_icon_5)->save('assets/uploads/banner/' . $name);
+            Image::make($feature_card_icon_5)->save('uploads/banner/' . $name);
 
-            $feature_card_icon_5_path = 'assets/uploads/banner/' . $name;
+            $feature_card_icon_5_path = 'uploads/banner/' . $name;
             DB::table('pages')->where('page_name', $id)->where('section_title', 'feature_card_icon_5')->update(['section_content' => $feature_card_icon_5_path]);
         }
         if ($request->hasFile('feature_card_icon_6')) {
@@ -625,9 +625,9 @@ class SettingsController extends Controller
             // __add new image
             $feature_card_icon_6 = $request->file('feature_card_icon_6');
             $name  = time() . '.' . $feature_card_icon_6->getClientOriginalExtension();
-            Image::make($feature_card_icon_6)->save('assets/uploads/banner/' . $name);
+            Image::make($feature_card_icon_6)->save('uploads/banner/' . $name);
 
-            $feature_card_icon_6_path = 'assets/uploads/banner/' . $name;
+            $feature_card_icon_6_path = 'uploads/banner/' . $name;
             DB::table('pages')->where('page_name', $id)->where('section_title', 'feature_card_icon_6')->update(['section_content' => $feature_card_icon_6_path]);
         }
         if ($request->hasFile('feature_card_icon_7')) {
@@ -643,9 +643,9 @@ class SettingsController extends Controller
             // __add new image
             $feature_card_icon_7 = $request->file('feature_card_icon_7');
             $name  = time() . '.' . $feature_card_icon_7->getClientOriginalExtension();
-            Image::make($feature_card_icon_7)->save('assets/uploads/banner/' . $name);
+            Image::make($feature_card_icon_7)->save('uploads/banner/' . $name);
 
-            $feature_card_icon_7_path = 'assets/uploads/banner/' . $name;
+            $feature_card_icon_7_path = 'uploads/banner/' . $name;
             DB::table('pages')->where('page_name', $id)->where('section_title', 'feature_card_icon_7')->update(['section_content' => $feature_card_icon_7_path]);
         }
 
@@ -667,9 +667,9 @@ class SettingsController extends Controller
             // __add new image
             $feature_card_icon_8 = $request->file('feature_card_icon_8');
             $name  = time() . '.' . $feature_card_icon_8->getClientOriginalExtension();
-            Image::make($feature_card_icon_8)->save('assets/uploads/banner/' . $name);
+            Image::make($feature_card_icon_8)->save('uploads/banner/' . $name);
 
-            $feature_card_icon_8_path = 'assets/uploads/banner/' . $name;
+            $feature_card_icon_8_path = 'uploads/banner/' . $name;
             DB::table('pages')->where('page_name', $id)->where('section_title', 'feature_card_icon_8')->update(['section_content' => $feature_card_icon_8_path]);
         }
         if ($request->hasFile('feature_card9_photo')) {
@@ -685,9 +685,9 @@ class SettingsController extends Controller
             // __add new image
             $feature_card9_photo = $request->file('feature_card9_photo');
             $name  = time() . '.' . $feature_card9_photo->getClientOriginalExtension();
-            Image::make($feature_card9_photo)->save('assets/uploads/banner/' . $name);
+            Image::make($feature_card9_photo)->save('uploads/banner/' . $name);
 
-            $feature_card9_photo_path = 'assets/uploads/banner/' . $name;
+            $feature_card9_photo_path = 'uploads/banner/' . $name;
             DB::table('pages')->where('page_name', $id)->where('section_title', 'feature_card9_photo')->update(['section_content' => $feature_card9_photo_path]);
         }
 
@@ -704,9 +704,9 @@ class SettingsController extends Controller
             // __add new image
             $feature_card10_photo = $request->file('feature_card10_photo');
             $name  = time() . '.' . $feature_card10_photo->getClientOriginalExtension();
-            Image::make($feature_card10_photo)->save('assets/uploads/banner/' . $name);
+            Image::make($feature_card10_photo)->save('uploads/banner/' . $name);
 
-            $feature_card10_photo_path = 'assets/uploads/img/' . $name;
+            $feature_card10_photo_path = 'uploads/img/' . $name;
             DB::table('pages')->where('page_name', $id)->where('section_title', 'feature_card10_photo')->update(['section_content' => $feature_card10_photo_path]);
         }
         if ($request->hasFile('feature_card11_photo')) {
@@ -722,9 +722,9 @@ class SettingsController extends Controller
             // __add new image
             $feature_card11_photo = $request->file('feature_card11_photo');
             $name  = time() . '.' . $feature_card11_photo->getClientOriginalExtension();
-            Image::make($feature_card11_photo)->save('assets/uploads/banner/' . $name);
+            Image::make($feature_card11_photo)->save('uploads/banner/' . $name);
 
-            $feature_card11_photo_path = 'assets/uploads/banner/' . $name;
+            $feature_card11_photo_path = 'uploads/banner/' . $name;
             DB::table('pages')->where('page_name', $id)->where('section_title', 'feature_card11_photo')->update(['section_content' => $feature_card11_photo_path]);
         }
 
@@ -741,9 +741,9 @@ class SettingsController extends Controller
             // __add new image
             $feature_card12_photo = $request->file('feature_card12_photo');
             $name  = time() . '.' . $feature_card12_photo->getClientOriginalExtension();
-            Image::make($feature_card12_photo)->save('assets/uploads/banner/' . $name);
+            Image::make($feature_card12_photo)->save('uploads/banner/' . $name);
 
-            $feature_card12_photo_path = 'assets/uploads/banner/' . $name;
+            $feature_card12_photo_path = 'uploads/banner/' . $name;
             DB::table('pages')->where('page_name', $id)->where('section_title', 'feature_card12_photo')->update(['section_content' => $feature_card12_photo_path]);
         }
 
@@ -763,9 +763,9 @@ class SettingsController extends Controller
             // __add new image
             $feature_card13_photo = $request->file('feature_card13_photo');
             $name  = time() . '.' . $feature_card13_photo->getClientOriginalExtension();
-            Image::make($feature_card13_photo)->save('assets/uploads/banner/' . $name);
+            Image::make($feature_card13_photo)->save('uploads/banner/' . $name);
 
-            $feature_card13_photo_path = 'assets/uploads/banner/' . $name;
+            $feature_card13_photo_path = 'uploads/banner/' . $name;
             DB::table('pages')->where('page_name', $id)->where('section_title', 'feature_card13_photo')->update(['section_content' => $feature_card13_photo_path]);
         }
 

@@ -109,7 +109,7 @@ class HomeContentController extends Controller
                 $base_name = implode('-', $base_name);
                 $base_name = Str::lower($base_name);
                 $image_name = $base_name . "-" . uniqid() . "." . $banner_image->getClientOriginalExtension();
-                $file_path = '/assets/uploads/banner';
+                $file_path = '/uploads/banner';
                 $banner_image->move(public_path($file_path), $image_name);
                 $home->image = $file_path . '/' . $image_name;
             }
