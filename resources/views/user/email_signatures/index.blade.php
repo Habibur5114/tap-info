@@ -264,20 +264,24 @@
             border-radius: 25px;
         }
 
-        .email_nav_pills.nav-pills .nav-link.active {
+        .email_nav_pills .nav-link.active {
             font-weight: 700;
         }
 
-        .nav-pills .nav-link:hover {
+        .email_nav_pills .nav-link:hover {
             background-color: #f4f6f9;
             color: #000 !important;
 
         }
 
-        .nav-pills .nav-link.active:hover {
+        .email_nav_pills .nav-link.active:hover {
             background-color: #007bff;
             color: #fff !important;
 
+        }
+
+        .created_style {
+            font-size: 10px;
         }
     </style>
 @endpush
@@ -289,7 +293,7 @@
 @section('content')
     <div class="content">
         <div class="container-fluid pt-3">
-            <div class="row">
+            <div class="row d-flex justify-content-center">
                 <div class="col-12">
                     {{-- ----------------------- Preview Section  ----------------------- --}}
                     <div class="preview_background_section">
@@ -332,6 +336,9 @@
                                         <input type="hidden" name="address" value="{{ $card->location }}">
                                         <input type="hidden" name="company" value="{{ $card->company }}">
                                         <input type="hidden" name="job_title" value="{{ $card->job_title }}">
+                                        <input type="hidden" name="email" value="{{ $card->email }}">
+                                        <input type="hidden" name="country_code" value="{{ $card->country_code }}">
+                                        <input type="hidden" name="phone" value="{{ $card->phone }}">
                                     </div>
                                     <h1>Work</h1>
                                 </div>
@@ -362,8 +369,8 @@
                                     aria-selected="false">Logo</button>
                             </li>
                             <li class="nav-item email_nav_item" role="presentation">
-                                <button class="nav-link" id="pills-contact-tab" data-toggle="pill" data-target="#pills-text"
-                                    type="button" role="tab" aria-controls="pills-text"
+                                <button class="nav-link" id="pills-contact-tab" data-toggle="pill"
+                                    data-target="#pills-text" type="button" role="tab" aria-controls="pills-text"
                                     aria-selected="false">Text</button>
                             </li>
                         </ul>
@@ -415,10 +422,14 @@
                                         </div>
                                         <div class="d-flex justify-content-between m-2">
                                             <div class="contact_info">
-                                                <p><span class="icon-bg"><i class="fa-solid fa-envelope"></i></span>
-                                                    shuvo.bg7@gmail.com</p>
-                                                <p><span class="icon-bg"><i class="fa-solid fa-phone"></i></span>
-                                                    0178475784
+                                                <p class="email"><span class="icon-bg"><i
+                                                            class="fa-solid fa-envelope"></i></span>
+                                                    <span class="emailValue"></span>
+                                                </p>
+                                                <p class="phone"><span class="icon-bg"><i
+                                                            class="fa-solid fa-phone"></i></span>
+                                                    <span class="phoneValue"></span>
+
                                                 </p>
                                             </div>
                                             <div>
@@ -443,24 +454,24 @@
                                             </div>
                                             <div class="">
                                                 <div class="contact_name">
-                                                    <p class="user_name name m-0">sh shuvo</p>
-                                                    <p class="address m-0">Quaerat quod quo dol</p>
-                                                    <p class="title m-0">Bartlett Mcbride Co</p>
+                                                    <p class="user_name name m-0"></p>
+                                                    <p class="address m-0"></p>
+                                                    <p class="title m-0"></p>
                                                     <p class="department m-0"></p>
                                                 </div>
                                             </div>
                                         </div>
                                         <div class="d-flex justify-content-between m-2">
                                             <div class="contact_info">
-                                                <p>
+                                                <p class="email">
                                                     <span class="icon-bg"><i class="fa-solid fa-envelope"></i></span>
-                                                    shuvo.bg7@gmail.com
+                                                    <span class="emailValue"></span>
                                                 </p>
                                             </div>
                                             <div class="contact_info">
-                                                <p>
+                                                <p class="phone">
                                                     <span class="icon-bg"><i class="fa-solid fa-phone"></i></span>
-                                                    0178475784
+                                                    <span class="phoneValue"></span>
                                                 </p>
                                             </div>
                                         </div>
@@ -487,15 +498,15 @@
                                         </div>
                                         <div class="d-flex pr-3 pl-3 pb-3">
                                             <div class="logo_contact_info mr-3">
-                                                <p>
+                                                <p class="email">
                                                     <span class="icon-bg"><i class="fa-solid fa-envelope"></i></span>
-                                                    shuvo.bg7@gmail.com
+                                                    <span class="emailValue"></span>
                                                 </p>
                                             </div>
                                             <div class="logo_contact_info">
-                                                <p>
+                                                <p class="phone">
                                                     <span class="icon-bg"><i class="fa-solid fa-phone"></i></span>
-                                                    0178475784
+                                                    <span class="phoneValue"></span>
                                                 </p>
                                             </div>
                                         </div>
@@ -521,15 +532,15 @@
                                         </div>
                                         <div class="d-flex pr-3 pl-3 pb-3">
                                             <div class="logo_contact_info mr-3">
-                                                <p>
+                                                <p class="email">
                                                     <span class="icon-bg"><i class="fa-solid fa-envelope"></i></span>
-                                                    shuvo.bg7@gmail.com
+                                                    <span class="emailValue"></span>
                                                 </p>
                                             </div>
                                             <div class="logo_contact_info">
-                                                <p>
+                                                <p class="phone">
                                                     <span class="icon-bg"><i class="fa-solid fa-phone"></i></span>
-                                                    0178475784
+                                                    <span class="phoneValue"></span>
                                                 </p>
                                             </div>
                                         </div>
@@ -537,6 +548,52 @@
                                             <button>{{ __('main.save_contact') }}</button>
                                         </div>
                                     </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-center mt-3">
+                            <p class="created_style text-muted">Created with <a
+                                    href="{{ route('home') }}">{{ $setting->site_name }}</a></p>
+                        </div>
+                    </div>
+                </div>
+
+                {{-- ------------------------Generate Signature Section ------------------------------------ --}}
+                <div class="col-xl-6">
+                    <div>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <ul class="nav nav-pills mb-3  justify-content-center d-block" id="pills-tab"
+                                    role="tablist">
+                                    <li class="nav-item">
+                                        <a class="nav-link active" id="pills-home-tab" data-toggle="pill"
+                                            href="#pills-home" role="tab" aria-controls="pills-home"
+                                            aria-selected="true">Home</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" id="pills-profile-tab" data-toggle="pill"
+                                            href="#pills-profile" role="tab" aria-controls="pills-profile"
+                                            aria-selected="false">Profile</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" id="pills-contact-tab" data-toggle="pill"
+                                            href="#pills-contact" role="tab" aria-controls="pills-contact"
+                                            aria-selected="false">Contact</a>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="col-md-9">
+                                <div class="tab-content" id="pills-tabContent">
+                                    <div class="tab-pane fade show active" id="pills-home" role="tabpanel"
+                                        aria-labelledby="pills-home-tab">
+                                        <a href="" id="generate">
+                                            Genarate
+                                        </a>
+                                    </div>
+                                    <div class="tab-pane fade" id="pills-profile" role="tabpanel"
+                                        aria-labelledby="pills-profile-tab">...</div>
+                                    <div class="tab-pane fade" id="pills-contact" role="tabpanel"
+                                        aria-labelledby="pills-contact-tab">...</div>
                                 </div>
                             </div>
                         </div>
@@ -580,7 +637,11 @@
                 var address = card.find('input[name="address"]').val();
                 var company = card.find('input[name="company"]').val();
                 var jobTitle = card.find('input[name="job_title"]').val();
+                var email = card.find('input[name="email"]').val();
+                var countryCode = card.find('input[name="country_code"]').val();
+                var phone = card.find('input[name="phone"]').val();
                 var imageUrl = card.find('.mini_card_image').attr('src');
+
 
                 // Update the card_info section with the retrieved values
                 $('.card_info .name').text(name);
@@ -605,6 +666,25 @@
                     $('.user_image').addClass('d-none');
                     $('.contact_name').addClass('ml-4 mt-4'); // Apply styling
                 }
+
+
+                // Update and conditionally display email
+                if (email && email.trim() !== "") {
+                    $('.logo_contact_info .email').removeClass('d-none');
+                    $('.logo_contact_info .email .emailValue').text(email);
+
+                } else {
+                    $('.email').addClass('d-none');
+                }
+
+                // Update and conditionally display phone
+                if (countryCode && phone && phone.trim() !== "") {
+                    $('.phone').removeClass('d-none');
+                    $('.phone .phoneValue').text(`+${countryCode} ${phone}`);
+                } else {
+                    $('.phone').addClass('d-none');
+                }
+
             }
 
             // Set default values from the first mini-card if available
@@ -625,6 +705,28 @@
             // $(document).on('click', '.mini-card', function() {
             //     updateCardInfo($(this));
             // });
+        });
+
+
+        $(document).ready(function () {
+            $('#generate').on('click', function (e) {
+                e.preventDefault(); // Prevent default link action
+
+                // Select the sqaure_preview element to be captured
+                var sqaurePreview = $('.sqaure_preview');
+
+                // Use html2canvas to take a screenshot of the element
+                html2canvas(sqaurePreview[0]).then(function (canvas) {
+                    // Convert the canvas to a data URL
+                    var imageDataUrl = canvas.toDataURL("image/png");
+
+                    // Create a download link
+                    var downloadLink = document.createElement('a');
+                    downloadLink.href = imageDataUrl;
+                    downloadLink.download = 'sqaure_preview.png'; // Name of the downloaded image
+                    downloadLink.click(); // Trigger the download
+                });
+            });
         });
     </script>
 @endpush

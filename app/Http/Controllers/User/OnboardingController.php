@@ -159,8 +159,8 @@ class OnboardingController extends Controller
             $card->url_alias = uniqid();
             $card->first_name = $form1['first_name'];
             $card->last_name = $form1['last_name'];
-            $card->country_code = $form1['phone_number'];
-            $card->phone = $form1['dial_code'];
+            $card->phone = $form1['phone_number'];
+            $card->country_code = $form1['dial_code'];
             $card->job_title = $form2['job_title'];
             $card->company = $form2['company'];
             $card->location = $form2['location'];
