@@ -24,6 +24,12 @@
             transition: transform 0.3s ease-in-out;
         }
 
+        .mini-card.active {
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transform: translateY(-3px);
+            border: 1px solid #8F60DE;
+        }
+
         .mini-card:hover {
             transform: translateY(-5px);
         }
@@ -199,7 +205,10 @@
         .contact_name p {
             text-align: start !important;
         }
-        .contact_name .address,.contact_name .title, .contact_name{
+
+        .contact_name .address,
+        .contact_name .title,
+        .contact_name {
             font-size: 12px;
         }
 
@@ -254,14 +263,17 @@
             border: none;
             border-radius: 25px;
         }
-        .email_nav_pills.nav-pills .nav-link.active{
+
+        .email_nav_pills.nav-pills .nav-link.active {
             font-weight: 700;
         }
+
         .nav-pills .nav-link:hover {
             background-color: #f4f6f9;
             color: #000 !important;
 
         }
+
         .nav-pills .nav-link.active:hover {
             background-color: #007bff;
             color: #fff !important;
@@ -287,7 +299,8 @@
                                 <div class="mini-card {{ $card->profile_image == null ? 'personal' : '' }}">
                                     <div class="media">
                                         @if (isset($card->profile_image))
-                                            <img src="{{ asset($card->profile_image) }}" class="mini_card_image" alt="sh shuvo">
+                                            <img src="{{ asset($card->profile_image) }}" class="mini_card_image"
+                                                alt="sh shuvo">
                                             <svg preserveAspectRatio="xMinYMax meet" viewBox="0 0 246 57"
                                                 xmlns="http://www.w3.org/2000/svg">
                                                 <path
@@ -361,8 +374,7 @@
                                 aria-labelledby="pills-square-tab">
                                 <div class="d-sm-flex justify-content-center">
                                     <div class="sqaure_preview mb-3 mb-sm-0">
-                                        <div class="sqaure_preview_image"
-                                        style="background-image: url('{{ asset('assets/front/images/poster.jpg') }}')">
+                                        <div class="sqaure_preview_image" style="background-image: url('')">
                                             {{-- <img src="{{ asset('assets/front/images/poster.jpg') }}" class="img-fluid"
                                                 alt=""> --}}
                                             <div class="card_info text-left">
@@ -389,9 +401,8 @@
                                 <div class="d-flex justify-content-center">
                                     <div class="qr_code_section">
                                         <div class="qr_code_heading align-items-center">
-                                            <div class="mr-3">
-                                                <img src="{{ asset('assets/front/images/poster.jpg') }}" class="qr_image"
-                                                    alt="">
+                                            <div class="user_image mr-3">
+                                                <img src="" class="qr_image" alt="">
                                             </div>
                                             <div class="">
                                                 <div class="contact_name">
@@ -427,9 +438,8 @@
                                 <div class="d-flex justify-content-center">
                                     <div class="qr_code_section">
                                         <div class="qr_code_heading align-items-center">
-                                            <div class="mr-3">
-                                                <img src="{{ asset('assets/front/images/poster.jpg') }}" class="qr_image"
-                                                    alt="">
+                                            <div class="user_image mr-3">
+                                                <img src="" class="qr_image" alt="">
                                             </div>
                                             <div class="">
                                                 <div class="contact_name">
@@ -571,8 +581,6 @@
                 var company = card.find('input[name="company"]').val();
                 var jobTitle = card.find('input[name="job_title"]').val();
                 var imageUrl = card.find('.mini_card_image').attr('src');
-                // console.log(imageUrl);
-
 
                 // Update the card_info section with the retrieved values
                 $('.card_info .name').text(name);
@@ -581,27 +589,42 @@
                 $('.card_info .department').text(jobTitle);
                 $('.sqaure_preview_image').css('background-image', 'url(' + imageUrl + ')');
 
-                  // Update the image in card_info if available
-                // if (imageUrl) {
-                //     $('.sqaure_preview_image img').attr('src', imageUrl).show(); // Set new image and show it
-                // } else {
-                //     $('.sqaure_preview_image img').hide(); // Hide if no image available
-                // }
+
 
                 $('.contact_name .name').text(name);
                 $('.contact_name .address').text(address);
                 $('.contact_name .title').text(company);
                 $('.contact_name .department').text(jobTitle);
+                if (imageUrl) {
+                    // Show the .user_image and set the image source
+                    $('.user_image').removeClass('d-none');
+                    $('.user_image .qr_image').attr('src', imageUrl);
+                    $('.contact_name').removeClass('ml-4 mt-4'); // Reset styling
+                } else {
+                    // Hide the .user_image if no image is available
+                    $('.user_image').addClass('d-none');
+                    $('.contact_name').addClass('ml-4 mt-4'); // Apply styling
+                }
             }
 
-            // Set default values from the first mini-card
+            // Set default values from the first mini-card if available
             var firstCard = $('.mini-card').first();
-            updateCardInfo(firstCard);
+            if (firstCard.length) {
+                updateCardInfo(firstCard);
+                firstCard.addClass('active'); // Mark the first card as active by default
+            }
+            // var firstCard = $('.mini-card').first();
+            // updateCardInfo(firstCard);
 
             // Handle the click event on each mini-card
             $(document).on('click', '.mini-card', function() {
+                $('.mini-card').removeClass('active'); // Remove active class from all
+                $(this).addClass('active'); // Add active class to the clicked card
                 updateCardInfo($(this));
             });
+            // $(document).on('click', '.mini-card', function() {
+            //     updateCardInfo($(this));
+            // });
         });
     </script>
 @endpush
