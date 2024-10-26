@@ -83,12 +83,12 @@ Route::middleware('setLanguage')->group(function () {
     Route::get('shipping-policy', [HomeController::class, 'shippingPolicy'])->name('frontend.shipping-policy');
 
     Route::post('user-register', [HomeController::class, 'userRegister'])->name('user-register');
-    Route::get('verify-email', [HomeController::class, 'emailVerify'])->name('verify.email');
+    // Route::get('verify-email', [HomeController::class, 'emailVerify'])->name('verify.email');
     Route::post('resend-verify-code', [HomeController::class, 'resendVerifyCode'])->name('resend.mailverify-code');
     Route::post('verify-code', [HomeController::class, 'verifyCode'])->name('verify.code');
 
-    Auth::routes();
-
+    // Auth::routes();
+    Auth::routes(['verify' => true]);
     Route::group(['as' => 'user.', 'prefix' => 'user', 'middleware' => ['auth']], function () {
 
         Route::group(['as' => 'onboarding.', 'prefix' => 'onboarding'], function () {

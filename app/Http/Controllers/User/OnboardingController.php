@@ -15,6 +15,11 @@ use Illuminate\Support\Facades\File;
 
 class OnboardingController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware(['auth', 'verified']);
+    }
+
     public function Boarding(Request $request)
     {
         Session::forget('form2');
@@ -109,14 +114,14 @@ class OnboardingController extends Controller
                 if (isset($output) && isset($output['output']) && isset($output['output']['image'])) {
                     $image = $output['output']['image'];
                     if (isset($image)) {
-                        $file_name = Auth()->user()->id.time();
-                        $file_name=$file_name.'.'.\Str::of($image)->after('data:image/')->before(';base64');
+                        $file_name = Auth()->user()->id . time();
+                        $file_name = $file_name . '.' . \Str::of($image)->after('data:image/')->before(';base64');
                         // dd($image);
-                        if(!File::exists(public_path('uploads/cards/photos'))){
+                        if (!File::exists(public_path('uploads/cards/photos'))) {
                             File::makeDirectory(public_path('uploads/cards/photos'), 0755, true);
                         }
-                        $filePath = ('uploads/cards/photos/'.$file_name);
-                        file_put_contents(public_path('uploads/cards/photos/'.$file_name),  file_get_contents($image));
+                        $filePath = ('uploads/cards/photos/' . $file_name);
+                        file_put_contents(public_path('uploads/cards/photos/' . $file_name),  file_get_contents($image));
                         session(['form3.photo' => $filePath]);
                         // $card->profile =  $this->businessCard->uploadBase64ToImage($image, $file_name, 'jpg');
                     }
@@ -164,15 +169,15 @@ class OnboardingController extends Controller
             $card->job_title = $form2['job_title'];
             $card->company = $form2['company'];
             $card->location = $form2['location'];
-            if(isset($form3['photo'])){
+            if (isset($form3['photo'])) {
                 $card->profile_image = $form3['photo'];
             }
             $card->status       = 1;
             $card->save();
 
-        Session::forget('card');
-        Session::forget('form2');
-        Session::forget('form3');
+            Session::forget('card');
+            Session::forget('form2');
+            Session::forget('form3');
         } catch (\Throwable $th) {
             //throw $th;
             dd($th);

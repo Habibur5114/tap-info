@@ -311,5 +311,8 @@ return [
     'share' => 'Share',
     'set_as_live' => 'Set as Live',
     'upgrade_plan' => 'Upgrade Plan',
+    'your_connection' => 'Your Connection',
+    'card_view_click' => 'Card View Click',
+    'contact_saved' => 'Contact Saved',
 
 ];

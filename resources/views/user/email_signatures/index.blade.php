@@ -283,6 +283,99 @@
         .created_style {
             font-size: 10px;
         }
+        /* for Signature tab nav-items  */
+        .signature_nav{
+            text-align: left;
+        }
+        .signature_icon{
+            font-size: 24px;
+        }
+        .email_nav_item .small-text {
+            display: block;
+            font-size: 0.8em;
+            color: #000;
+        }
+        .timeline-container {
+    width: 100%;
+    padding: 20px;
+    background: #f9f9f9;
+}
+
+.timeline {
+    position: relative;
+    padding-left: 50px; /* Space for the timeline numbers */
+}
+
+.timeline-item {
+    display: flex;
+    align-items: flex-start; /* Align items to the start */
+    margin: 20px 0;
+    position: relative;
+}
+
+.timeline-number {
+    background: #4CAF50; /* Customize the color */
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute; /* Position absolute for the counter */
+    left: -25px; /* Adjust to place the number correctly */
+    font-weight: bold;
+    font-size: 18px;
+    z-index: 1; /* Ensure the number is above the dot */
+}
+
+.timeline-content {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 15px;
+    margin-left: 20px; /* Space between number and content */
+    position: relative; /* Ensure the content can position relative to the dot */
+}
+
+.timeline-content h4 {
+    margin: 0;
+    color: #333;
+}
+
+.timeline-content p {
+    margin: 5px 0 0;
+    color: #666;
+}
+
+/* Connecting line */
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 10px; /* Adjust position */
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #ddd;
+    z-index: 0; /* Make sure the line is behind the items */
+}
+
+/* Dot icon */
+.timeline-dot {
+    width: 10px; /* Size of the dot */
+    height: 10px;
+    background: #4CAF50; /* Dot color */
+    border-radius: 50%; /* Make it a circle */
+    position: absolute;
+    left: -6px; /* Adjust to position the dot next to the line */
+}
+
+.timeline-item:first-child .timeline-dot {
+    display: none; /* Hide dot for the first item */
+}
+
+
+
     </style>
 @endpush
 
@@ -379,7 +472,7 @@
                             {{-- --------------------------  Square Tab ------------------------- --}}
                             <div class="tab-pane fade show active" id="pills-square" role="tabpanel"
                                 aria-labelledby="pills-square-tab">
-                                <div class="d-sm-flex justify-content-center">
+                                <div class="d-sm-flex justify-content-center" id="previewSqaureArea">
                                     <div class="sqaure_preview mb-3 mb-sm-0">
                                         <div class="sqaure_preview_image" style="background-image: url('')">
                                             {{-- <img src="{{ asset('assets/front/images/poster.jpg') }}" class="img-fluid"
@@ -401,12 +494,189 @@
                                         </div>
                                     </div>
                                 </div>
+                                <div class="text-center mt-3">
+                                    <p class="created_style text-muted">Created with <a
+                                            href="{{ route('home') }}">{{ $setting->site_name }}</a></p>
+                                </div>
+                                {{-- ------------------------Generate Signature Section ------------------------------------ --}}
+                                <div class="">
+                                    <div class="row d-flex justify-content-center mt-5">
+                                        <div class="col-xl-6">
+                                            <div class="row">
+                                                <div class="col-md-3">
+                                                    <ul class="nav nav-pills email_nav_pills signature_nav mb-3 d-block" id="pills-tab" role="tablist">
+                                                        <li class="nav-item email_nav_item">
+                                                            <a class="nav-link active" id="pills-google-tab" data-toggle="pill" href="#pills-google" role="tab"
+                                                                aria-controls="pills-google" aria-selected="true">
+                                                                <div class="d-flex align-items-center">
+                                                                    <div class="signature_icon">
+                                                                        <i class="fa-brands fa-google mr-3"></i>
+                                                                    </div>
+                                                                    <div>
+                                                                        <p class="main-text m-0">GMAIL</p>
+                                                                        <p class="small-text m-0">Web</p>
+                                                                    </div>
+                                                                </div>
+                                                            </a>
+                                                        </li>
+                                                        <li class="nav-item outlookweb-nav-item">
+                                                            <a class="nav-link email_nav_item" id="pills-outlookweb-tab" data-toggle="pill" href="#pills-outlookweb" role="tab"
+                                                                aria-controls="pills-outlookweb" aria-selected="false">
+                                                                <div class="d-flex align-items-center">
+                                                                    <div class="signature_icon">
+                                                                        <i class="fa-brands fa-microsoft mr-3"></i>
+                                                                    </div>
+                                                                    <div>
+                                                                        <p class="main-text m-0">OUTLOOK</p>
+                                                                        <p class="small-text m-0">Web</p>
+                                                                    </div>
+                                                                </div>
+                                                            </a>
+                                                        </li>
+                                                        <li class="nav-item email_nav_item">
+                                                            <a class="nav-link" id="pills-outlookwindows-tab" data-toggle="pill" href="#pills-outlookwindows" role="tab"
+                                                                aria-controls="pills-outlookwindows" aria-selected="false">
+                                                                <div class="d-flex align-items-center">
+                                                                    <div class="signature_icon">
+                                                                        <i class="fa-brands fa-microsoft mr-3"></i>
+                                                                    </div>
+                                                                    <div>
+                                                                        <p class="main-text m-0">OUTLOOK</p>
+                                                                        <p class="small-text m-0">Windows</p>
+                                                                    </div>
+                                                                </div>
+                                                            </a>
+                                                        </li>
+                                                        <li class="nav-item email_nav_item">
+                                                            <a class="nav-link" id="pills-outlookmac-tab" data-toggle="pill" href="#pills-outlookmac" role="tab"
+                                                                aria-controls="pills-outlookmac" aria-selected="false">
+                                                                <div class="d-flex align-items-center">
+                                                                    <div class="signature_icon">
+                                                                        <i class="fa-brands fa-microsoft mr-3"></i>
+                                                                    </div>
+                                                                    <div>
+                                                                        <p class="main-text m-0">OUTLOOK</p>
+                                                                        <p class="small-text m-0">Mac</p>
+                                                                    </div>
+                                                                </div>
+                                                            </a>
+                                                        </li>
+                                                        <li class="nav-item email_nav_item">
+                                                            <a class="nav-link" id="pills-applemailmac-tab" data-toggle="pill" href="#pills-applemailmac" role="tab"
+                                                                aria-controls="pills-applemailmac" aria-selected="false">
+                                                                <div class="d-flex align-items-center">
+                                                                    <div class="signature_icon">
+                                                                        <i class="fa-brands fa-apple mr-3"></i>
+                                                                    </div>
+                                                                    <div>
+                                                                        <p class="main-text m-0">APPLE MAIL</p>
+                                                                        <p class="small-text m-0">Mac</p>
+                                                                    </div>
+                                                                </div>
+                                                            </a>
+                                                        </li>
+                                                        <li class="nav-item email_nav_item">
+                                                            <a class="nav-link" id="pills-applemailiphone-tab" data-toggle="pill" href="#pills-applemailiphone" role="tab"
+                                                                aria-controls="pills-applemailiphone" aria-selected="false">
+                                                                <div class="d-flex align-items-center">
+                                                                    <div class="signature_icon">
+                                                                        <i class="fa-brands fa-apple mr-3"></i>
+                                                                    </div>
+                                                                    <div>
+                                                                        <p class="main-text m-0">APPLE MAIL</p>
+                                                                        <p class="small-text m-0">iPhone/iPad</p>
+                                                                    </div>
+                                                                </div>
+                                                            </a>
+                                                        </li>
+                                                        <li class="nav-item email_nav_item">
+                                                            <a class="nav-link" id="pills-others-tab" data-toggle="pill" href="#pills-others" role="tab"
+                                                                aria-controls="pills-others" aria-selected="false">
+                                                                <div class="d-flex align-items-center">
+                                                                    <div class="signature_icon">
+                                                                        <i class="fa-solid fa-envelope mr-3"></i>
+                                                                    </div>
+                                                                    <div>
+                                                                        <p class="main-text m-0">OTHER</p>
+                                                                    </div>
+                                                                </div>
+                                                            </a>
+                                                        </li>
+                                                    </ul>
+
+                                                </div>
+                                                <div class="col-md-9">
+                                                    <div class="tab-content" id="pills-tabContent">
+                                                        <div class="tab-pane fade show active" id="pills-google"
+                                                            role="tabpanel" aria-labelledby="pills-home-tab">
+                                                            <div class="timeline-container">
+                                                                <div class="timeline">
+                                                                    <div class="timeline-item">
+                                                                        <div class="timeline-number">1</div>
+                                                                        <div class="timeline-content">
+                                                                            <h4>Step 1: Generate</h4>
+                                                                            <p>Click the button to generate your content.</p>
+                                                                        </div>
+                                                                        <div class="timeline-dot"></div>
+                                                                    </div>
+                                                                    <div class="timeline-item">
+                                                                        <div class="timeline-number">2</div>
+                                                                        <div class="timeline-content">
+                                                                            <h4>Step 2: Copy</h4>
+                                                                            <p>Copy the generated content to your clipboard.</p>
+                                                                        </div>
+                                                                        <div class="timeline-dot"></div>
+                                                                    </div>
+                                                                    <div class="timeline-item">
+                                                                        <div class="timeline-number">3</div>
+                                                                        <div class="timeline-content">
+                                                                            <h4>Step 3: Share</h4>
+                                                                            <p>Share your generated content with others.</p>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+
+
+                                                            {{-- <a href="#" id="generateSaveButton">Generate</a>
+                                                            <button id="copyButton" style="display: none;">Copy</button> --}}
+                                                        </div>
+
+
+
+                                                        <div class="tab-pane fade" id="pills-outlookweb" role="tabpanel"
+                                                            aria-labelledby="pills-outlookweb-tab">...</div>
+
+                                                        <div class="tab-pane fade" id="pills-outlookwindows" role="tabpanel"
+                                                            aria-labelledby="pills-outlookwindows-tab">...</div>
+
+                                                        <div class="tab-pane fade" id="pills-outlookmac" role="tabpanel"
+                                                        aria-labelledby="pills-outlookmac-tab">...</div>
+
+                                                        <div class="tab-pane fade" id="pills-outlookwindows" role="tabpanel"
+                                                        aria-labelledby="pills-outlookwindows-tab">...</div>
+
+                                                        <div class="tab-pane fade" id="pills-applemailmac" role="tabpanel"
+                                                        aria-labelledby="pills-applemailmac-tab">...</div>
+
+                                                        <div class="tab-pane fade" id="pills-applemailiphone" role="tabpanel"
+                                                        aria-labelledby="pills-applemailiphone-tab">...</div>
+
+                                                        <div class="tab-pane fade" id="pills-others" role="tabpanel"
+                                                        aria-labelledby="pills-others-tab">...</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                             {{-- -----------------------------------  Qr code Tab    ----------------------------------- --}}
                             <div class="tab-pane fade" id="pills-qrcode" role="tabpanel"
                                 aria-labelledby="pills-qrcode-tab">
                                 <div class="d-flex justify-content-center">
-                                    <div class="qr_code_section">
+                                    <div class="qr_code_section previewArea">
                                         <div class="qr_code_heading align-items-center">
                                             <div class="user_image mr-3">
                                                 <img src="" class="qr_image" alt="">
@@ -442,12 +712,16 @@
                                         </div>
                                     </div>
                                 </div>
+                                <div class="text-center mt-3">
+                                    <p class="created_style text-muted">Created with <a
+                                            href="{{ route('home') }}">{{ $setting->site_name }}</a></p>
+                                </div>
                             </div>
                             {{-- -----------------------------------  Image Tab    ----------------------------------- --}}
                             <div class="tab-pane fade" id="pills-image" role="tabpanel"
                                 aria-labelledby="pills-image-tab">
                                 <div class="d-flex justify-content-center">
-                                    <div class="qr_code_section">
+                                    <div class="qr_code_section previewArea">
                                         <div class="qr_code_heading align-items-center">
                                             <div class="user_image mr-3">
                                                 <img src="" class="qr_image" alt="">
@@ -480,12 +754,16 @@
                                         </div>
                                     </div>
                                 </div>
+                                <div class="text-center mt-3">
+                                    <p class="created_style text-muted">Created with <a
+                                            href="{{ route('home') }}">{{ $setting->site_name }}</a></p>
+                                </div>
 
                             </div>
                             {{-- -----------------------------------  Logo Tab    ----------------------------------- --}}
                             <div class="tab-pane fade" id="pills-logo" role="tabpanel" aria-labelledby="pills-logo-tab">
                                 <div class="d-flex justify-content-center m-2">
-                                    <div class="logo_code_section">
+                                    <div class="logo_code_section previewArea">
                                         <div class="qr_code_heading align-items-center p-3">
                                             <div class="">
                                                 <div class="contact_name">
@@ -514,12 +792,16 @@
                                             <button>{{ __('main.save_contact') }}</button>
                                         </div>
                                     </div>
+                                </div>
+                                <div class="text-center mt-3">
+                                    <p class="created_style text-muted">Created with <a
+                                            href="{{ route('home') }}">{{ $setting->site_name }}</a></p>
                                 </div>
                             </div>
                             {{-- ----------------------------------- Text Tab ----------------------------------- --}}
                             <div class="tab-pane fade" id="pills-text" role="tabpanel" aria-labelledby="pills-text-tab">
                                 <div class="d-flex justify-content-center m-2">
-                                    <div class="logo_code_section">
+                                    <div class="logo_code_section previewArea">
                                         <div class="qr_code_heading align-items-center p-3">
                                             <div class="">
                                                 <div class="contact_name">
@@ -549,54 +831,13 @@
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                        </div>
-                        <div class="text-center mt-3">
-                            <p class="created_style text-muted">Created with <a
-                                    href="{{ route('home') }}">{{ $setting->site_name }}</a></p>
-                        </div>
-                    </div>
-                </div>
-
-                {{-- ------------------------Generate Signature Section ------------------------------------ --}}
-                <div class="col-xl-6">
-                    <div>
-                        <div class="row">
-                            <div class="col-md-3">
-                                <ul class="nav nav-pills mb-3  justify-content-center d-block" id="pills-tab"
-                                    role="tablist">
-                                    <li class="nav-item">
-                                        <a class="nav-link active" id="pills-home-tab" data-toggle="pill"
-                                            href="#pills-home" role="tab" aria-controls="pills-home"
-                                            aria-selected="true">Home</a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a class="nav-link" id="pills-profile-tab" data-toggle="pill"
-                                            href="#pills-profile" role="tab" aria-controls="pills-profile"
-                                            aria-selected="false">Profile</a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a class="nav-link" id="pills-contact-tab" data-toggle="pill"
-                                            href="#pills-contact" role="tab" aria-controls="pills-contact"
-                                            aria-selected="false">Contact</a>
-                                    </li>
-                                </ul>
-                            </div>
-                            <div class="col-md-9">
-                                <div class="tab-content" id="pills-tabContent">
-                                    <div class="tab-pane fade show active" id="pills-home" role="tabpanel"
-                                        aria-labelledby="pills-home-tab">
-                                        <a href="" id="generate">
-                                            Genarate
-                                        </a>
-                                    </div>
-                                    <div class="tab-pane fade" id="pills-profile" role="tabpanel"
-                                        aria-labelledby="pills-profile-tab">...</div>
-                                    <div class="tab-pane fade" id="pills-contact" role="tabpanel"
-                                        aria-labelledby="pills-contact-tab">...</div>
+                                <div class="text-center mt-3">
+                                    <p class="created_style text-muted">Created with <a
+                                            href="{{ route('home') }}">{{ $setting->site_name }}</a></p>
                                 </div>
                             </div>
                         </div>
+
                     </div>
                 </div>
             </div>
@@ -708,24 +949,39 @@
         });
 
 
-        $(document).ready(function () {
-            $('#generate').on('click', function (e) {
-                e.preventDefault(); // Prevent default link action
+        $(document).ready(function() {
+            $('#generateSaveButton').click(function(e) {
+                e.preventDefault();
+                $('#copyButton').show();
+            });
 
-                // Select the sqaure_preview element to be captured
-                var sqaurePreview = $('.sqaure_preview');
+            $('#copyButton').click(function() {
+                const previewArea = $('#previewSqaureArea')[0]; // Get the DOM element
 
-                // Use html2canvas to take a screenshot of the element
-                html2canvas(sqaurePreview[0]).then(function (canvas) {
-                    // Convert the canvas to a data URL
-                    var imageDataUrl = canvas.toDataURL("image/png");
+                // Check if the previewArea exists
+                if (previewArea) {
+                    html2canvas(previewArea).then(canvas => {
+                        // Convert canvas to Blob
+                        canvas.toBlob(function(blob) {
+                            // Create a new ClipboardItem
+                            const item = new ClipboardItem({
+                                'image/png': blob
+                            });
 
-                    // Create a download link
-                    var downloadLink = document.createElement('a');
-                    downloadLink.href = imageDataUrl;
-                    downloadLink.download = 'sqaure_preview.png'; // Name of the downloaded image
-                    downloadLink.click(); // Trigger the download
-                });
+                            // Write the ClipboardItem to the clipboard
+                            navigator.clipboard.write([item]).then(function() {
+                                alert('Image copied to clipboard!');
+                            }).catch(function(error) {
+                                console.error('Error copying image to clipboard:',
+                                    error);
+                            });
+                        });
+                    }).catch(function(error) {
+                        console.error('Error generating canvas:', error);
+                    });
+                } else {
+                    console.error('Preview area not found');
+                }
             });
         });
     </script>
