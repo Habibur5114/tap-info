@@ -280,10 +280,10 @@
             </div>
         </div>
     </div>
-    
+
 </div>
 
-<div class="home-feature-section pb-8">
+<div class="home-feature-section pb-5">
     <div class="container">
         <div class="row gy-4 gy-xl-0 d-flex justify-content-center">
             <div class="col-xl-9">

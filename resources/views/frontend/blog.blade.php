@@ -50,14 +50,14 @@
 
 <div class="blog_seciton pb-5">
     <div class="container pb-4">
-        <div class="row gy-3">
+        <div class="row gy-4">
             <div class="col-lg-9">
-                <div class="row g-md-2"> 
-                    @for ($i = 0; $i <= 7; $i++) 
+                <div class="row g-md-2">
+                    @for ($i = 0; $i <= 7; $i++)
                         <div class="col-md-6 col-lg-6 col-xl-4">
                             <div class="card blog-card h-100 p-3 border-light border-light-subtle">
                                 <div class="">
-                                    <a href="#">
+                                    <a href="{{ route('frontend.blogs.details',['3', '4']) }}">
                                         <img src="{{ asset('assets/images/blog-1.jpg') }}" class="rounded img-fluid"
                                             alt="Blog Post 1">
                                     </a>
@@ -68,14 +68,14 @@
                                         January 1, 2024
                                     </p>
                                     <h5>
-                                        <a href="#" class="post_title">
+                                        <a href="{{ route('frontend.blogs.details',['3', '4']) }}" class="post_title">
                                             Lorem ipsum dolor sit amet consectetur.
                                         </a>
                                     </h5>
                                     <p class="post_desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque
                                         luctus...
                                     </p>
-                                    <a href="#" class="read_more d-flex align-items-center">
+                                    <a href="{{ route('frontend.blogs.details',['3', '4']) }}" class="read_more d-flex align-items-center">
                                         <span>{{ __('main.read_more') }}</span>
                                     </a>
                                 </div>
@@ -83,8 +83,7 @@
                         </div>
                     @endfor
                 </div>
-
-                <div class="pagination_nav mt-5">
+                <div class="pagination_nav mt-5 mb-4 mb-lg-0">
                     <nav aria-label="Page navigation">
                         <ul class="pagination justify-content-center">
                             <li class="page-item disabled">
@@ -128,18 +127,9 @@
                     </div>
                 </div>
             </div>
-            
-
         </div>
     </div>
-
-
 </div>
-
-
-
-
-
 
 @endsection
 

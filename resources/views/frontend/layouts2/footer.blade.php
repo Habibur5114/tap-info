@@ -2,7 +2,7 @@
 <div class="footer_section pb-3 @if (Auth::user() && count(Auth::user()->card) == 0)  pt-3 @else pt-5 @endif">
     <div class="container">
         <div class="row d-flex justify-content-center">
-            <div class="col-xl-9">
+            <div class="col-xl-10">
                 @if (Auth::user() && count(Auth::user()->card) == 0)
                     <div class="copyright text-center pt-1">
                         <p class="m-0">Copyright © 2021-{{ date('Y') }} {{ $setting->site_name }}. All rights
@@ -12,7 +12,7 @@
                 @else
                     <div class="row gy-4 gy-lg-0 row-cols-2 row-cols-md-3 row-cols-lg-5">
                         <div class="col">
-                            <div class="footer_widget">
+                            <div class="footer_widget mb-4">
                                 <h3>{{ $setting->site_name ?? '' }}</h3>
                             </div>
                             <div class="footer_links">
@@ -27,7 +27,7 @@
                             </div>
                         </div>
                         <div class="col">
-                            <div class="footer_widget">
+                            <div class="footer_widget mb-4">
                                 <h3>{{__('main.Explore')}}</h3>
                             </div>
                             <div class="footer_links">
@@ -46,7 +46,7 @@
                             </div>
                         </div>
                         <div class="col">
-                            <div class="footer_widget">
+                            <div class="footer_widget mb-4">
                                 <h3>{{__('main.company')}}</h3>
                             </div>
                             <div class="footer_links">
@@ -61,7 +61,7 @@
                             </div>
                         </div>
                         <div class="col">
-                            <div class="footer_widget">
+                            <div class="footer_widget mb-4">
                                 <h3>{{__('main.Legal')}}</h3>
                             </div>
                             <div class="footer_links">
@@ -72,10 +72,6 @@
                                     <li><a href="{{ route('frontend.refund-policy') }}">{{__('main.Refund_Policy')}}</a></li>
                                     <li><a href="{{ route('frontend.shipping-policy') }}">{{__('main.Shipping_Policy')}}</a></li>
                                     {{-- <li><a href="#">Contact Information</a></li> --}}
-
-
-
-
                                 </ul>
                             </div>
                         </div>
@@ -113,7 +109,7 @@
                         </div>
                     </div>
 
-                    <div class="copyright text-center border-top pt-4 mt-4">
+                    <div class="copyright text-center border-top border-dark pt-4 mt-4">
                         <p class="m-0">Copyright © 2021-{{ date('Y') }} {{ $setting->site_name }}. All rights
                             reserved</p>
                         <p class="m-0">{{ $setting->copyright_text }}</p>
