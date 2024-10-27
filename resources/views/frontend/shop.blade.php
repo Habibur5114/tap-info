@@ -13,6 +13,22 @@
 @endsection
 
 @push('style')
+<style>
+    .page-link {
+    box-shadow: none !important;
+    margin: 0px 11px;
+    border-radius: 50px !important;
+    color: #212122;
+    font-weight: 600;
+    width: 45px;
+    height: 45px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #EEE;
+}
+</style>
 @endpush
 @php
     $lang = checkFrontLanguageSession() ?? geDefaultLanguage()->iso_code;
@@ -62,13 +78,17 @@
     <nav class="mt-5">
         <ul class="pagination justify-content-center mt-4">
             <li class="page-item disabled">
-                <a class="page-link" href="#" tabindex="-1">Previous</a>
+                <a class="page-link" href="#" tabindex="-1">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-left"><path d="m15 18-6-6 6-6"/></svg>
+                </a>
             </li>
             <li class="page-item"><a class="page-link" href="#">1</a></li>
             <li class="page-item"><a class="page-link" href="#">2</a></li>
             <li class="page-item"><a class="page-link" href="#">3</a></li>
             <li class="page-item">
-                <a class="page-link" href="#">Next</a>
+                <a class="page-link" href="#">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right"><path d="m9 18 6-6-6-6"/></svg>
+                </a>
             </li>
         </ul>
     </nav>
