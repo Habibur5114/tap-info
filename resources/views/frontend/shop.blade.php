@@ -53,7 +53,7 @@
                     <img src="{{ asset('assets/front/images/product1.webp') }}" class="card-img-top" alt="Product 1">
                     <div class="card-body py-0 pb-4 text-center">
                         <h5 class="fs-5 mb-3">
-                            Lorem ipsum, dolor sit amet consectetur adipisicing elit.
+                            <a href="#" class="text-dark">Lorem ipsum, dolor sit amet consectetur adipisicing elit.</a>
                         </h5>
                         <p class="fs-5 text-primary">$20.00</p>
                         <hr>
