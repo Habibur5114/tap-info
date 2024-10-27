@@ -23,7 +23,7 @@ class UserDashboardController extends Controller
 
     public function index()
     {
-        $title = __('messages.nav.dashboard');
+        $title = __('main.dashboard');
         $totalCard = Card::where('user_id', auth()->user()->id)->count();
         $totalTransaction =  Transaction::where('user_id', auth()->user()->id)->sum('amount');
         $totalContact = UserContacts::where('user_id', auth()->user()->id)->count();

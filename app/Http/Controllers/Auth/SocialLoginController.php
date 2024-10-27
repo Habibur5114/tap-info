@@ -25,6 +25,11 @@ class SocialLoginController extends Controller
     {
         try {
             $user = Socialite::driver($provider)->stateless()->user();
+            $fullName = $user->getName();
+            $nameParts = explode(' ', $fullName, 2);
+            $firstName = $nameParts[0];
+            $lastName = isset($nameParts[1]) ? $nameParts[1] : '';
+            // dd($user, $firstName ,$lastName);
 
             $findUser = User::where('email', $user->getEmail())->first();
 
@@ -33,11 +38,12 @@ class SocialLoginController extends Controller
                 return redirect()->route('user.dashboard');
             } else {
                 $newUser = User::create([
-                    'name' => $user->getName(),
-                    'last_name' => $user->getName(),
+                    'name' =>  $firstName,
+                    'last_name' => $lastName,
                     'email' => $user->getEmail(),
                     'provider_id' => $user->getId(),
                     'provider' => $provider,
+                    'email_verified_at' => now(),
                     'password' => bcrypt('password') // You may set any random password as it's irrelevant for social logins
                 ]);
 

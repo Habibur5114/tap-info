@@ -10,7 +10,7 @@
 @endpush
 
 @section('content')
-    <div class="content-wrapper">     
+    <div class="content-wrapper">
         <div class="content">
             <div class="container-fluid pt-3">
                 <div class="row">
@@ -420,7 +420,6 @@
                                                             <div class="mb-3">
                                                                 <label class="form-label">{{ __('Office Address') }}</label>
                                                                 <textarea class="form-control" name="office_address" cols="1" rows="2">{{ $setting->address }}</textarea>
-                                                                
                                                                 @error('office_address')
                                                                     <span
                                                                         class="help-block text-danger">{{ $message }}</span>

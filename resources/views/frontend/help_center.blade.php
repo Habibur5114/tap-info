@@ -7,19 +7,19 @@
     <meta property="og:title" content="{{ $seo->title ?? $og_title }}" />
     <meta property="og:description" content="{{ $seo->description ?? $og_description }}" />
     <meta property="og:image" content="{{ asset($seo->image ?? $og_image) }}" />
-    <meta name="description" content="{{$seo->meta_description ?? $og_description}}">
-    <meta name="keywords" content="{{$seo->keywords ?? $meta_keywords}}">
+    <meta name="description" content="{{ $seo->meta_description ?? $og_description }}">
+    <meta name="keywords" content="{{ $seo->keywords ?? $meta_keywords }}">
 @endsection
 
 @push('style')
     <style>
         .hero-image {
-    background-image: url('assets/images/helpcenter.png');
-    background-position: center;
-    background-size: cover;
-    background-repeat: no-repeat;
-    position: relative;
-}
+            background-image: url('assets/images/helpcenter.png');
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+            position: relative;
+        }
     </style>
 @endpush
 @php
@@ -28,24 +28,23 @@
 @section('content')
     <!-- ======================= breadcrumb start  ============================ -->
 @section('breadcrumb')
-    <li class="breadcrumb-item">{{__('main.help_center')}}</li>
+    <li class="breadcrumb-item">{{ __('main.help_center') }}</li>
 @endsection
 <!-- ======================= breadcrumb end  ============================ -->
 <!-- ======================= faq start  ============================ -->
 <section id="main-content" class="hero hero-image ">
     <div class="container">
-        <div class="hero-inner">
-        </div>
+        <div class="hero-inner"></div>
     </div>
 </section>
 <section class="home__categories mt-5 mb-5">
     <div class="container">
         <section class="knowledge-base">
-            <h3 class="fw-bolder">{{__('main.categories')}}</h3>
+            <h3 class="fw-bolder fs-4 mb-4">{{ __('main.categories') }}</h3>
             <section class="">
                 <div class="row gy-3">
-                    <div class="col-xl-4 col-lg-4 col-md-6">
-                        <div class="card bg-white rounded h-100 px-3 py-4 border-light border-light-subtle">
+                    <div class="col-md-6 col-xl-4">
+                        <div class="help_card card bg-white rounded h-100 px-3 py-4 border-light border-light-subtle">
                             <div class="card-body">
                                 <div class="mb-4">
                                     <svg width="50" height="50" viewBox="0 0 422 522" fill="none"
@@ -75,13 +74,13 @@
                                     </svg>
                                 </div>
                                 <h3>Digital Business Cards</h3>
-                                <p>Learn more about how to use your digital business cards, including creating, editing,
+                                <p class="mb-0">Learn more about how to use your digital business cards, including creating, editing,
                                     sharing, and more.</p>
                             </div>
                         </div>
                     </div>
-                    <div class="col-xl-4 col-lg-4 col-md-6">
-                        <div class="card bg-white rounded h-100 px-3 py-4 border-light border-light-subtle">
+                    <div class="col-md-6 col-xl-4">
+                        <div class="help_card card bg-white rounded h-100 px-3 py-4 border-light border-light-subtle">
                             <div class="card-body">
                                 <div class="mb-4">
                                     <svg width="50" height="50" viewBox="0 0 522 522" fill="none"
@@ -108,13 +107,13 @@
                                     </svg>
                                 </div>
                                 <h3>Email Signatures</h3>
-                                <p>Learn how to turn every email into a networking opportunity with HiHello email
+                                <p class="mb-0">Learn how to turn every email into a networking opportunity with HiHello email
                                     signatures.</p>
                             </div>
                         </div>
                     </div>
-                    <div class="col-xl-4 col-lg-4 col-md-6">
-                        <div class="card bg-white rounded h-100 px-3 py-4 border-light border-light-subtle">
+                    <div class="col-md-6 col-xl-4">
+                        <div class="help_card card bg-white rounded h-100 px-3 py-4 border-light border-light-subtle">
                             <div class="card-body">
                                 <div class="mb-4">
                                     <svg width="50" height="50" viewBox="0 0 522 522" fill="none"
@@ -142,13 +141,13 @@
 
                                 </div>
                                 <h3>Virtual Backgrounds</h3>
-                                <p>You can turn every meeting into an opportunity to connect by using a HiHello virtual
+                                <p class="mb-0">You can turn every meeting into an opportunity to connect by using a HiHello virtual
                                     background.</p>
                             </div>
                         </div>
                     </div>
-                    <div class="col-xl-4 col-lg-4 col-md-6">
-                        <div class="card bg-white rounded h-100 px-3 py-4 border-light border-light-subtle">
+                    <div class="col-md-6 col-xl-4">
+                        <div class="help_card card bg-white rounded h-100 px-3 py-4 border-light border-light-subtle">
                             <div class="card-body">
                                 <div class="mb-4">
                                     <svg width="50" height="50" viewBox="0 0 522 522" fill="none"
@@ -176,13 +175,13 @@
 
                                 </div>
                                 <h3>Business Contact Manager</h3>
-                                <p>Learn more about managing your contacts through HiHello and how we can help you sync
+                                <p class="mb-0">Learn more about managing your contacts through HiHello and how we can help you sync
                                     with your other CRMs.</p>
                             </div>
                         </div>
                     </div>
-                    <div class="col-xl-4 col-lg-4 col-md-6">
-                        <div class="card bg-white rounded h-100 px-3 py-4 border-light border-light-subtle">
+                    <div class="col-md-6 col-xl-4">
+                        <div class="help_card card bg-white rounded h-100 px-3 py-4 border-light border-light-subtle">
                             <div class="card-body">
                                 <div class="mb-4">
                                     <svg width="50" height="50" viewBox="0 0 522 522" fill="none"
@@ -198,13 +197,13 @@
 
                                 </div>
                                 <h3>Account, Subscriptions, & Billing</h3>
-                                <p>These guides provide information about managing and updating your account and
+                                <p class="mb-0">These guides provide information about managing and updating your account and
                                     subscription information.</p>
                             </div>
                         </div>
                     </div>
-                    <div class="col-xl-4 col-lg-4 col-md-6">
-                        <div class="card bg-white rounded h-100 px-3 py-4 border-light border-light-subtle">
+                    <div class="col-md-6 col-xl-4">
+                        <div class="help_card card bg-white rounded h-100 px-3 py-4 border-light border-light-subtle">
                             <div class="card-body">
                                 <div class="mb-4">
                                     <svg width="50" height="50" viewBox="0 0 522 522" fill="none"
@@ -225,12 +224,12 @@
                                     </svg>
                                 </div>
                                 <h3>FAQs</h3>
-                                <p>Quick answers for your digital card questions.</p>
+                                <p class="mb-0">Quick answers for your digital card questions.</p>
                             </div>
                         </div>
                     </div>
-                    <div class="col-xl-4 col-lg-4 col-md-6">
-                        <div class="card bg-white rounded h-100 px-3 py-4 border-light border-light-subtle">
+                    <div class="col-md-6 col-xl-4">
+                        <div class="help_card card bg-white rounded h-100 px-3 py-4 border-light border-light-subtle">
                             <div class="card-body">
                                 <div class="mb-4">
                                     <svg width="50" height="50" viewBox="0 0 522 522" fill="none"
@@ -264,12 +263,12 @@
 
                                 </div>
                                 <h3>Business / Enterprise Owners & Admins</h3>
-                                <p>Guides to help you smoothly set up, roll out, and manage your team's account.</p>
+                                <p class="mb-0">Guides to help you smoothly set up, roll out, and manage your team's account.</p>
                             </div>
                         </div>
                     </div>
-                    <div class="col-xl-4 col-lg-4 col-md-6">
-                        <div class="card bg-white rounded h-100 px-3 py-4 border-light border-light-subtle">
+                    <div class="col-md-6 col-xl-4">
+                        <div class="help_card card bg-white rounded h-100 px-3 py-4 border-light border-light-subtle">
                             <div class="card-body">
                                 <div class="mb-4">
                                     <svg width="50" height="50" viewBox="0 0 522 522" fill="none"
@@ -287,13 +286,13 @@
                                     </svg>
                                 </div>
                                 <h3>Business / Enterprise Account Members</h3>
-                                <p>Learn more about claiming your company-issued digital business card and networking
+                                <p class="mb-0">Learn more about claiming your company-issued digital business card and networking
                                     with HiHello.</p>
                             </div>
                         </div>
                     </div>
-                    <div class="col-xl-4 col-lg-4 col-md-6">
-                        <div class="card bg-white rounded h-100 px-3 py-4 border-light border-light-subtle">
+                    <div class="col-md-6 col-xl-4">
+                        <div class="help_card card bg-white rounded h-100 px-3 py-4 border-light border-light-subtle">
                             <div class="card-body">
                                 <div class="mb-4">
                                     <svg width="50" height="50" viewBox="0 0 522 522" fill="none"
@@ -351,12 +350,14 @@
 
                                 </div>
                                 <h3>Additional Features</h3>
-                                <p>Our digital business cards offer features like real-time updates, analytics for tracking interactions, and seamless integration with popular platforms to enhance your professional presence.</p>
+                                <p class="mb-0">Our digital business cards offer features like real-time updates, analytics for
+                                    tracking interactions, and seamless integration with popular platforms to enhance
+                                    your professional presence.</p>
                             </div>
                         </div>
                     </div>
                     <div class="col-12">
-                        <div class="card bg-white rounded h-100 px-3 py-2 border-light border-light-subtle">
+                        <div class="help_card card bg-white rounded h-100 px-3 py-2 border-light border-light-subtle">
                             <div class="card-body">
                                 <div class="mb-2">
                                     <svg width="45" height="45" viewBox="0 0 522 522" fill="none"
@@ -374,7 +375,7 @@
 
                                 </div>
                                 <h3 class="fw-bolder">Onboarding Center</h3>
-                                <p>Self-serve guides for a smooth, successful beginning with HiHello</p>
+                                <p class="mb-0">Self-serve guides for a smooth, successful beginning with HiHello</p>
                             </div>
                         </div>
                     </div>

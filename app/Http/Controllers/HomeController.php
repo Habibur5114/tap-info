@@ -193,6 +193,16 @@ class HomeController extends Controller
         return view('frontend.blog', $data);
     }
 
+    public function blogsDetails(){
+        $setting = getSetting();
+        $data['title']          = __('main.blog');
+        $data['og_title']       = 'Blogs | TaponLink';
+        $data['og_description'] = $setting->seo_meta_description;
+        $data['og_image']       = $setting->site_logo;
+        $data['meta_keywords']  = $setting->seo_keywords;
+        return view('frontend.blog_details', $data);
+    }
+
     public function about()
     {
         $setting = getSetting();

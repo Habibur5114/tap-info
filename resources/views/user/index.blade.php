@@ -37,7 +37,7 @@
                                 <img src="{{ asset('assets/images/icons/card.svg')}}" alt="Cards">
                             </span>
                             <div class="info-box-content">
-                                <span class="info-box-text">{{__('messages.user_dashboard.most_viewd_cards')}}</span>
+                                <span class="info-box-text">{{__('main.most_viewd_cards')}}</span>
                                 <span class="info-box-number">10</span>
                             </div>
                         </div>
@@ -49,7 +49,7 @@
                                 <img src="{{ asset('assets/images/icons/transaction.svg')}}" alt="Cards">
                             </span>
                             <div class="info-box-content">
-                                <span class="info-box-text">{{__('messages.user_dashboard.total_transaction')}}</span>
+                                <span class="info-box-text">{{__('main.total_transaction')}}</span>
                                 <span class="info-box-number">€ {{number_format($totalTransaction, 2)}}</span>
                             </div>
                         </div>
@@ -60,7 +60,7 @@
                                 <img src="{{ asset('assets/images/icons/contact.svg')}}" alt="Contacts">
                             </span>
                             <div class="info-box-content">
-                                <span class="info-box-text">{{__('messages.user_dashboard.new_contacts')}}</span>
+                                <span class="info-box-text">{{__('main.new_contacts')}}</span>
                                 <span class="info-box-number">{{$totalContact}}</span>
                             </div>
                         </div>
@@ -71,9 +71,9 @@
                                 <img src="{{ asset('assets/images/icons/plan.svg')}}" alt="Contacts">
                             </span>
                             <div class="info-box-content">
-                                <span class="info-box-text">{{__('messages.user_dashboard.subscription')}}</span>
+                                <span class="info-box-text">{{__('main.subscription')}}</span>
                                 <span class="info-box-number">
-                                    {{__('messages.user_dashboard.free_plan')}} (05 days left)
+                                    {{__('main.free_plan')}} (05 days left)
                                 </span>
                             </div>
                         </div>
@@ -84,10 +84,10 @@
                             <div class="card-header">
                                 <div class="d-flex justify-content-between align-items-center">
                                     <div>
-                                        <h4 class="card-title">{{__('messages.user_dashboard.latest_cards')}}</h4>
+                                        <h4 class="card-title">{{__('main.latest_cards')}}</h4>
                                     </div>
                                     <div>
-                                        <a href="theme.html" class="btn btn-sm btn-primary">{{__('messages.user_dashboard.add_new_card')}} <i
+                                        <a href="theme.html" class="btn btn-sm btn-primary">{{__('main.add_new_card')}} <i
                                                 class="fa fa-plus"></i></a>
                                     </div>
                                 </div>
@@ -97,7 +97,7 @@
                                     <thead>
                                         <tr>
                                             <th>SN</th>
-                                            <th>{{__('messages.user_dashboard.card_name')}}</th>
+                                            <th>{{__('main.card_name')}}</th>
                                             <th>{{__('main.image')}}</th>
                                             <th>{{__('main.link')}}</th>
                                             <th>{{__('main.views')}}</th>

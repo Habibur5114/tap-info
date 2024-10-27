@@ -9,7 +9,7 @@ use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 
-class User extends Authenticatable
+class User extends Authenticatable implements MustVerifyEmail
 {
 
     use HasApiTokens, HasFactory, Notifiable, HasRoles;
@@ -36,7 +36,8 @@ class User extends Authenticatable
         'current_pan_id',
         'current_pan_name',
         'current_pan_valid_date',
-        'verification_code'
+        'verification_code',
+        'email_verified_at',
     ];
 
     /**

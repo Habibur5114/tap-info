@@ -23,7 +23,7 @@
                         <img src="{{asset('assets/images/icons/card.svg')}}" alt="Cards">
                     </span>
                     <div class="info-box-content">
-                        <span class="info-box-text">{{__('messages.analytics.your_connection')}}</span>
+                        <span class="info-box-text">{{__('main.your_connection')}}</span>
                         <span class="info-box-number">
                             10
                         </span>
@@ -36,7 +36,7 @@
                         <img src="{{asset('assets/images/icons/card.svg')}}" alt="Cards">
                     </span>
                     <div class="info-box-content">
-                        <span class="info-box-text">{{__('messages.analytics.card_view_click')}} </span>
+                        <span class="info-box-text">{{__('main.card_view_click')}} </span>
                         <span class="info-box-number">10</span>
                     </div>
                 </div>
@@ -47,7 +47,7 @@
                         <img src="{{asset('assets/images/icons/transaction.svg')}}" alt="Cards">
                     </span>
                     <div class="info-box-content">
-                        <span class="info-box-text">Contact Saved</span>
+                        <span class="info-box-text">{{__('main.contact_save')}}</span>
                         <span class="info-box-number">87</span>
                     </div>
                 </div>
@@ -58,7 +58,7 @@
                         <img src="{{asset('assets/images/icons/transaction.svg')}}" alt="Cards">
                     </span>
                     <div class="info-box-content">
-                        <span class="info-box-text">{{__('messages.analytics.total_card')}}</span>
+                        <span class="info-box-text">{{__('main.total_cards')}}</span>
                         <span class="info-box-number">{{$totalCards}}</span>
                     </div>
                 </div>

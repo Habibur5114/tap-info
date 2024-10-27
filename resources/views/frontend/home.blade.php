@@ -280,10 +280,10 @@
             </div>
         </div>
     </div>
-    
+
 </div>
 
-<div class="home-feature-section pb-8">
+<div class="home-feature-section pb-5">
     <div class="container">
         <div class="row gy-4 gy-xl-0 d-flex justify-content-center">
             <div class="col-xl-9">
@@ -517,10 +517,9 @@
                 </div>
                 <div class="accordion accordion-flush" id="accordionFlushExample">
                     @foreach ($faqs as $key => $faq )
-
-                    <div class="accordion-item">
+                    <div class="accordion-item mb-2">
                         <h2 class="accordion-header">
-                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseOne{{ $key }}" aria-expanded="false" aria-controls="flush-collapseOne{{ $key }}">
+                            <button class="accordion-button px-3 collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseOne{{ $key }}" aria-expanded="false" aria-controls="flush-collapseOne{{ $key }}">
                                 {{ $faq->title }}
                             </button>
                         </h2>
@@ -529,8 +528,6 @@
                         </div>
                     </div>
                     @endforeach
-
-
                 </div>
             </div>
         </div>

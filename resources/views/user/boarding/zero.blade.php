@@ -10,7 +10,7 @@
     <meta name="keywords" content="{{ $setting->seo_keywords }}">
 @endsection
 @push('style')
-  
+
 @endpush
 
 @section('content')
@@ -77,7 +77,7 @@
                 // Initialize intlTelInput with geoIpLookup
                 const iti = window.intlTelInput(input, {
                     initialCountry: "auto",
-                    separateDialCode: false,
+                    separateDialCode: true,
                     autoPlaceholder: false,
                     geoIpLookup: function(callback) {
                         fetch(
@@ -98,16 +98,22 @@
                     utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@24.5.0/build/js/utils.js",
                 });
 
-                // On form submit
-                $('form').on('submit', function(e) {
-                    // Get the selected country data
-                    const countryData = iti.getSelectedCountryData();
-                    // Store the selected country code (ISO code) and dial code
-                    countryCodeInput.value = countryData.iso2;
-                    dialCodeInput.value = countryData.dialCode;
-                    // Continue to submit the form
-                    this.submit();
-                });
+                 $('form').on('submit', function(e) {
+                // Get the selected country data
+                const countryData = iti.getSelectedCountryData();
+                // Store the selected country code (ISO code) and dial code
+                countryCodeInput.value = countryData.iso2;
+                dialCodeInput.value = countryData.dialCode;
+
+                // Remove dial code from the phone number before submitting
+                const fullPhoneNumber = input.value;
+                const dialCode = countryData.dialCode;
+                const nationalNumber = fullPhoneNumber.replace(dialCode, "").replace(/^0/, ""); // Remove leading zero if present
+                input.value = nationalNumber; // Update the input value to only the national number
+
+                // Continue to submit the form
+                this.submit();
+            });
             }
         });
         // document.addEventListener("DOMContentLoaded", function() {
@@ -137,17 +143,4 @@
         //     }
         // });
     </script>
-
-    {{-- <script>
-        // password show hide
-        $(".toggle-password").click(function() {
-            $(this).toggleClass("fa-eye fa-eye-slash");
-            var input = $($(this).attr("toggle"));
-            if (input.attr("type") === "password") {
-                input.attr("type", "text");
-            } else {
-                input.attr("type", "password");
-            }
-        });
-    </script> --}}
 @endpush
