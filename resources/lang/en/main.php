@@ -169,6 +169,7 @@ return [
     'home_page_content' => 'Home page content',
     'logout' => 'Logout',
     'login_with_google' => 'Login with Google',
+    'login_with_facebook' => 'Login with Facebook',
     'create_card' => 'Create Card',
     'company' => 'Company',
     'location' => 'Location',

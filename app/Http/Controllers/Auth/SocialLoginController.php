@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Models\Setting;
 use App\Models\User;
 use Laravel\Socialite\Facades\Socialite;
 use Brian2694\Toastr\Facades\Toastr;
@@ -18,6 +19,24 @@ class SocialLoginController extends Controller
      */
     public function redirectToProvider($provider)
     {
+        $setting = Setting::first();
+        // dd($setting);
+        $config = [
+            'client_id' => $setting->google_client_id ?? '',
+            'client_secret' => $setting->google_client_secret ?? '',
+            'redirect' => $setting->google_callback_url ?? ''
+        ];
+        $configfacebook = [
+            'client_id' => $setting->facebook_client_id ?? '',
+            'client_secret' => $setting->facebook_client_secret ?? '',
+            'redirect' => $setting->facebook_callback_url ?? ''
+        ];
+        // Set the configurations using the `config` helper
+        config(['services.google' => $config]);
+        config(['services.facebook' => $configfacebook]);
+
+        // Check if the configurations are properly set
+        // dd(config('services.google'), config('services.facebook'));
         return Socialite::driver($provider)->redirect();
     }
 

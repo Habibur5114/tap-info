@@ -212,6 +212,137 @@
                                             </div>
                                         </div> --}}
 
+                                        {{-- Socail Login setup --}}
+                                        <div class="col-lg-12">
+                                            <div class="card">
+                                                <div class="card-header">
+                                                    <h3 class="card-title">Socail Login</h3>
+                                                </div>
+                                                <div class="card-body">
+                                                    <div class="row">
+                                                        <div class="col-lg-6">
+                                                            <div class="card">
+                                                                <div class="card-header">
+                                                                    <h3 class="card-title">Google Settings</h3>
+                                                                </div>
+                                                                <div class="card-body">
+
+                                                                    <div class="row">
+                                                                        <div class="col-lg-12">
+                                                                            <div class="mb-3">
+                                                                                <label
+                                                                                    class="form-label required">{{ __('Google login Enable') }}</label>
+                                                                                <select type="text" class="form-select form-control"
+                                                                                    placeholder="Enable Google login"
+                                                                                    id="select-tags-advanced" name="login_with_google" required>
+                                                                                    <option value="1"
+                                                                                        {{ $setting->login_with_google == '1' ? 'selected' : ''}}>
+                                                                                        {{ __('On') }}</option>
+                                                                                    <option value="0"
+                                                                                        {{ $setting->login_with_google == '0' ? 'selected' : '' }}>
+                                                                                        {{ __('Off') }}</option>
+                                                                                </select>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-lg-12">
+                                                                            <div class="mb-3">
+                                                                                <label
+                                                                                    class="form-label required">{{ __('Client ID') }}</label>
+                                                                                <input type="text" class="form-control"
+                                                                                    name="google_client_id"
+                                                                                    value="{{ $setting->google_client_id }}"
+                                                                                    placeholder="{{ __('Client ID') }}..." >
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-lg-12">
+                                                                            <div class="mb-3">
+                                                                                <label class="form-label"
+                                                                                    required>{{ __('Secret') }}</label>
+                                                                                <input type="text" class="form-control"
+                                                                                    name="google_client_secret"
+                                                                                    value="{{ $setting->google_client_secret }}"
+                                                                                    placeholder="{{ __('Secret') }}..." >
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-lg-12">
+                                                                            <div class="mb-3">
+                                                                                <label class="form-label"
+                                                                                    required>{{ __('Redirect Link') }}</label>
+                                                                                <input type="text" class="form-control"
+                                                                                    name="google_callback_url"
+                                                                                    value="{{ $setting->google_callback_url }}"
+                                                                                    placeholder="{{ __('Redirect Link') }}..." >
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-6">
+                                                            <div class="card">
+                                                                <div class="card-header">
+                                                                    <h3 class="card-title">Facebook Settings</h3>
+                                                                </div>
+                                                                <div class="card-body">
+
+                                                                    <div class="row">
+                                                                        <div class="col-lg-12">
+                                                                            <div class="mb-3">
+                                                                                <label
+                                                                                    class="form-label required">{{ __('Facebook login Enable') }}</label>
+                                                                                <select type="text" class="form-select form-control"
+                                                                                    placeholder="Select a payment mode"
+                                                                                    id="select-tags-advanced" name="login_with_facebook" required>
+                                                                                    <option value="1"
+                                                                                        {{  $setting->login_with_facebook == '1' ? 'selected' : '' }}>
+                                                                                        {{ __('On') }}</option>
+                                                                                    <option value="0"
+                                                                                        {{  $setting->login_with_facebook == '0' ? 'selected' : '' }}>
+                                                                                        {{ __('Off') }}</option>
+                                                                                </select>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-lg-12">
+                                                                            <div class="mb-3">
+                                                                                <label
+                                                                                    class="form-label required">{{ __('Client ID') }}</label>
+                                                                                <input type="text" class="form-control"
+                                                                                    name="facebook_client_id"
+                                                                                    value="{{ $setting->facebook_client_id }}"
+                                                                                    placeholder="{{ __('Client Key') }}..." >
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-lg-12">
+                                                                            <div class="mb-3">
+                                                                                <label class="form-label"
+                                                                                    required>{{ __('Secret') }}</label>
+                                                                                <input type="text" class="form-control"
+                                                                                    name="facebook_client_secret"
+                                                                                    value="{{ $setting->facebook_client_secret }}"
+                                                                                    placeholder="{{ __('Secret') }}..." >
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-lg-12">
+                                                                            <div class="mb-3">
+                                                                                <label class="form-label"
+                                                                                    required>{{ __('Redirect Link') }}</label>
+                                                                                <input type="text" class="form-control"
+                                                                                    name="facebook_callback_url"
+                                                                                    value="{{ $setting->facebook_callback_url }}"
+                                                                                    placeholder="{{ __('Redirect Link') }}..." >
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
                                         {{-- paypal setting --}}
                                         <div class="col-lg-6">
                                             <div class="card">

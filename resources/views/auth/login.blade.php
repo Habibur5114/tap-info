@@ -48,7 +48,7 @@
                             <a href="{{route('password.request')}}" class="text-primary forget_pass">{{__('main.forgot_password')}}</a>
                         </div>
                     </div>
-                    <div class="">
+                    <div class="" id="loading_btn">
                         <button type="submit" class="w-100 btn btn-primary">{{ __('main.Submit') }}</button>
                     </div>
                 </form>
@@ -66,6 +66,16 @@
                                 <a href="{{ route('provider.login', 'google') }}" class="stretched-link">
                                     <img src="{{ asset('assets/front/images/icons/google.svg') }}" class="me-2" width="22" alt="Google">
                                     <span>{{__('main.login_with_google')}}</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="social_provider position-relative overflow-hidden">
+                            <div class="icon">
+                                <a href="{{ route('provider.login', 'facebook') }}" class="stretched-link">
+                                    <img src="{{ asset('assets/front/images/icons/facebook.svg') }}" width="22" alt="facebook">
+                                    <span>{{__('main.login_with_facebook')}}</span>
                                 </a>
                             </div>
                         </div>

@@ -1,4 +1,6 @@
 @extends('admin.layouts.master')
+@section('blogDropdown', 'menu-open')
+@section('blog-post', 'active')
 @push('style')
 <link href="https://cdn.jsdelivr.net/npm/@yaireo/tagify/dist/tagify.css" rel="stylesheet" type="text/css" />
 <style>
@@ -11,9 +13,9 @@
     }
 </style>
 @endpush
-@section('blogDropdown', 'menu-open')
+{{-- @section('blogDropdown', 'menu-open')
 @section('blockDropdownMenu', 'd-block')
-@section('post_create', 'active')
+@section('post_create', 'active') --}}
 @section('title') {{ $data['title'] ?? '' }} @endsection
 
 @php
@@ -46,11 +48,21 @@ $row = $data['row'];
                             <form action="{{ route('admin.blog-post.update',$row->id) }}" method="post" enctype="multipart/form-data">
                                 @csrf
                                 <div class="row">
+                                    <div class="col-lg-12">
+                                        <div class="form-group">
+                                            <label for="featured" class="form-lable">Featured Post</label>
+                                            <div class="custom-control custom-switch">
+                                                <input type="checkbox" name="is_featured" id="featured"
+                                                    class="custom-control-input" value="1" {{ $row->is_featured ? 'checked' : '' }}>
+                                                <label class="custom-control-label" for="featured">Yes</label>
+                                            </div>
+                                        </div>
+                                    </div>
                                     <div class="col-lg-6">
                                         <div class="form-group">
                                             <label for="image" class="form-lable">Featured Image</label>
                                             <input type="file" name="image" id="image" class="form-control">
-                                            <img class="custom-img mt-2" src="{{ asset('uploads/blog/'.$row->image) }}" alt="Paris" width="60" height="80">
+                                            <img class="custom-img mt-2" src="{{ asset($row->image) }}" alt="Paris" width="60" height="80">
                                         </div>
                                     </div>
                                     <div class="col-lg-6">
@@ -122,6 +134,8 @@ $row = $data['row'];
 <script>
        var input = document.querySelector('.tags');
         // initialize Tagify on the above input node reference
-        let teg = new Tagify(input);
+        var tagify = new Tagify(input, {
+            originalInputValueFormat: valuesArr => valuesArr.map(item => item.value).join(',')
+        })
 </script>
 @endpush
