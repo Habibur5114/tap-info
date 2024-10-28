@@ -52,7 +52,7 @@
                                                     <td>{{ $row->category?->name }}</td>
                                                     <td>{{ date('d M Y', strtotime($row->created_at)) }}</td>
                                                     <td>
-                                                        @if ($row->is_featured == 1)
+                                                        @if ($row->is_feature_post == 1)
                                                             <span class="text-success">Yes</span>
                                                         @else
                                                             <span class="text-danger">No</span>

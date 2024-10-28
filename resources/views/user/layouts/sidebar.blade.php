@@ -1,7 +1,9 @@
 <aside class="main-sidebar sidebar-dark-primary elevation-4">
     <!-- Brand Logo -->
-    <a href="{{ route('user.dashboard') }}" class="brand-link text-center">
-        <span>Venmeo.de</span>
+
+    <a href="{{ route('user.dashboard') }}" class="brand-link">
+        <img src="{{ getLogo($setting->admin_logo) }}" alt="{{ $setting->site_name }}" class="brand-image img-circle elevation-3" style="opacity: .8">
+        <span class="brand-text font-weight-light">{{ $setting->site_name }}</span>
     </a>
 
     <!-- Sidebar -->

@@ -59,16 +59,17 @@ Route::middleware('setLanguage')->group(function () {
     Route::get('help-center', [HomeController::class, 'helpCenter'])->name('frontend.help.center');
     Route::get('trust-report', [HomeController::class, 'trustReport'])->name('frontend.trust-report');
 
+    Route::get('feature/{slug}', [HomeController::class, 'feature'])->name('frontend.feature');
+
     Route::get('business-card-scanner', [HomeController::class, 'businesscardscanner'])->name('frontend.business-card-scanner');
     Route::get('business-contact-manager', [HomeController::class, 'businessContactManager'])->name('frontend.business-contact-manager');
     Route::get('email-signature', [HomeController::class, 'emailsignature'])->name('frontend.email-signature');
-    Route::get('nfc-business-cards', [HomeController::class, 'nfcbusinesscards'])->name('frontend.NFC-business-cards');
-    Route::post('sales-contactForm', [HomeController::class, 'salesContactSub'])->name('frontend.sales-contact');
+    Route::get('nfc-business-cards', [HomeController::class, 'nfcbusinesscards'])->name('frontend.NFC-business-cards');   
     Route::get('sharing-business-card', [HomeController::class, 'sharingBusinessCard'])->name('frontend.sharing-business-card');
     Route::get('digital-business-cards', [HomeController::class, 'digitalBusinessCards'])->name('frontend.digital-business-cards');
     Route::get('virtual-backgrounds', [HomeController::class, 'virtualBackgrounds'])->name('frontend.virtual-backgrounds');
 
-
+    Route::post('sales-contactForm', [HomeController::class, 'salesContactSub'])->name('frontend.sales-contact');
 
     Route::get('blogs', [HomeController::class, 'blogs'])->name('frontend.blogs');
     Route::get('blogs/{cat_slug}/{slug}', [HomeController::class, 'blogsDetails'])->name('frontend.blogs.details');

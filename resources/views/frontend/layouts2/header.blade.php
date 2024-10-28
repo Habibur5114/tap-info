@@ -62,7 +62,7 @@
 
                                                 @foreach ($feartures as $frows)   
                                                 <li>
-                                                    <a class="dropdown-item" href="{{ route('frontend.blogs.details',['cat_slug'=>$frows->cat_slug,'slug'=>$frows->slug]) }}">
+                                                    <a class="dropdown-item" href="{{ route('frontend.feature',['slug'=>$frows->slug]) }}">
                                                         {{ $frows->title }}
                                                     </a>
                                                 </li>

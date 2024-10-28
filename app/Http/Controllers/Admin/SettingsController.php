@@ -256,75 +256,7 @@ class SettingsController extends Controller
             ]);
             }
 
-            // DB::table('config')->where('config_key', 'share_content')->update([
-            //     'config_value' => $request->share_content,
-            // ]);
-
-            // if($request->primary_image){
-            //     $primary_image = '/uploads/assets/elements/' . 'IMG-' . time() . '.' . $request->primary_image->extension();
-            //     $request->primary_image->move(public_path('/uploads/assets/elements'), $primary_image);
-            //     DB::table('config')->where('config_key', 'primary_image')->update([
-            //         'config_value' => $primary_image,
-            //     ]);
-            // }
-            // if($request->secondary_image){
-            //     $secondary_image = '/uploads/assets/' . 'IMG-' . time() . '.' . $request->secondary_image->extension();
-            //     $request->secondary_image->move(public_path('/uploads/assets/elements'), $secondary_image);
-            //     DB::table('config')->where('config_key', 'secondary_image')->update([
-            //         'config_value' => $secondary_image,
-            //     ]);
-            // }
-            // DB::table('config')->where('config_key', 'razorpay_key')->update([
-            //     'config_value' => $request->razorpay_client_key,
-            // ]);
-            // DB::table('config')->where('config_key', 'razorpay_secret')->update([
-            //     'config_value' => $request->razorpay_secret,
-            // ]);
-            // DB::table('config')->where('config_key', 'term')->update([
-            //     'config_value' => $request->term,
-            // ]);
-            // DB::table('config')->where('config_key', 'app_theme')->update([
-            //     'config_value' => $request->app_theme,
-            // ]);
-            // DB::table('config')->where('config_key', 'bank_transfer')->update([
-            //     'config_value' => $request->bank_transfer,
-            // ]);
-            // $app_name                = str_replace('"', '', $request->app_name);
-            // $app_name                = str_replace(' ', '', $app_name);
-            // $mailer                  = str_replace(" ", '', trim($request->mail_driver, " "));
-            // $host                    = str_replace(" ", '', trim($request->mail_host, " "));
-            // $port                    = str_replace(" ", '', trim($request->mail_port, " "));
-            // $username                = str_replace(" ", '', trim($request->mail_username, " "));
-            // $password                = str_replace(" ", '', trim($request->mail_password, " "));
-            // $encryption              = str_replace(" ", '', trim($request->mail_encryption, " "));
-            // $from_address            = str_replace(" ", '', trim($request->mail_address, " "));
-            // $from_name               = str_replace(" ", '', trim('"' . $request->mail_sender . '"', " "));
-            // $image_limit             = str_replace('"', '', $request->image_limit);
-            // $recaptcha_enable        = str_replace('"', '', $request->recaptcha_enable);
-            // $recaptcha_site_key      = str_replace('"', '', $request->recaptcha_site_key);
-            // $recaptcha_secret_key    = str_replace('"', '', $request->recaptcha_secret_key);
-            // $this->changeEnv([
-            //     'APP_NAME'               => '"'.$app_name.'"',
-            //     'TIMEZONE'               => $request->timezone,
-            //     'APP_TYPE'               => $request->app_type,
-            //     'COOKIE_CONSENT_ENABLED' => $request->cookie,
-            //     'MAIL_MAILER'            => $mailer,
-            //     'MAIL_HOST'              => $host,
-            //     'MAIL_PORT'              => $port,
-            //     'MAIL_USERNAME'          => $username,
-            //     'MAIL_PASSWORD'          => $password,
-            //     'MAIL_ENCRYPTION'        => $encryption,
-            //     'MAIL_FROM_ADDRESS'      => $from_address,
-            //     'MAIL_FROM_NAME'         => $from_name,
-            //     'GOOGLE_ENABLE'          => $request->google_auth_enable,
-            //     'GOOGLE_CLIENT_ID'       => $request->google_client_id,
-            //     'GOOGLE_CLIENT_SECRET'   => $request->google_client_secret,
-            //     'GOOGLE_REDIRECT'        => $request->google_redirect,
-            //     'SIZE_LIMIT'             => 1024,
-            //     'RECAPTCHA_ENABLE'       => $recaptcha_enable,
-            //     'RECAPTCHA_SITE_KEY'     => $recaptcha_site_key,
-            //     'RECAPTCHA_SECRET_KEY'   => $recaptcha_secret_key
-            // ]);
+          
 
         } catch (\Exception $e) {
             dd($e->getMessage());

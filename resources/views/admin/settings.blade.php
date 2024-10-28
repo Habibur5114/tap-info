@@ -105,15 +105,7 @@
                                                                     placeholder="{{ __('App Name') }}..." readonly>
                                                             </div>
                                                         </div>
-                                                        <div class="col-lg-6">
-                                                            <div class="mb-3">
-                                                                <label
-                                                                    class="form-label required">{{ __('Site Name') }}</label>
-                                                                <input type="text" class="form-control" name="site_name"
-                                                                    value="{{ $setting->site_name }}"
-                                                                    placeholder="{{ __('Site Name') }}..." required>
-                                                            </div>
-                                                        </div>
+                                                     
                                                         <div class="col-lg-6">
                                                             <div class="mb-3">
                                                                 <label

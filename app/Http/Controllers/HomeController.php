@@ -376,7 +376,7 @@ class HomeController extends Controller
         // $data['plans']          = Plan::where('status', '1')->get();
         return view('frontend.email_signature', $data);
     }
-    public function businesscardscanner()
+    public function feature($slug)
     {
         $setting = getSetting();
         $data['title']          = __('main.business_card_scanner');
@@ -385,9 +385,9 @@ class HomeController extends Controller
         $data['og_image']       = $setting->site_logo;
         $data['meta_keywords']  = $setting->seo_keywords;
         $data['partners']       = DB::table('partners')->where('status',1)->orderBy('order_id','ASC')->get();
-        // $data['seo']            = Seo::where('page_slug', 'pricing')->first();
-        // $data['plans']          = Plan::where('status', '1')->get();
-        return view('frontend.business_card_scanner', $data);
+    
+        return view('frontend.feature', $data);
+        // return view('frontend.business_card_scanner', $data);
     }
     public function shop()
     {

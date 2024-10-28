@@ -53,7 +53,7 @@
 <div class="our_partner pt-5 pb-8">
     <div class="container">
         <div class="heading text-center pb-5">
-            <h3>{{ $setting->site_name }} {{ __('main.is loved by individuals at brands like') }}</h3>
+            <h3 >{{ $setting->site_name }} {{ __('main.is loved by individuals at brands like') }}</h3>
         </div>
         <div class="row d-flex justify-content-center">
             <div class="col-xl-10">
