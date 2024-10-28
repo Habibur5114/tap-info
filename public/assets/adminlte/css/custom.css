@@ -2,14 +2,21 @@ body {
     font-family: 'Roboto', sans-serif;
 }
 
+:root {
+    --bg-primary: #7239d6;
+}
+
+
 [class*=sidebar-dark] .brand-link {
     border-bottom: 1px solid #ffffff;
 }
 
-.sidebar-dark-primary .nav-sidebar>.nav-item>.nav-link.active, .sidebar-light-primary .nav-sidebar>.nav-item>.nav-link.active {
+.sidebar-dark-primary .nav-sidebar>.nav-item>.nav-link.active,
+.sidebar-light-primary .nav-sidebar>.nav-item>.nav-link.active {
     background-color: #ffffff !important;
     color: #000000 !important;
 }
+
 body:not(.layout-fixed) .main-sidebar {
     position: fixed !important;
     height: 100vh;
@@ -19,6 +26,7 @@ body:not(.layout-fixed) .main-sidebar {
     font-size: 16px;
     color: #fff;
 }
+
 .info-box .info-box-icon {
     width: 50px;
     height: 50px;
@@ -89,6 +97,7 @@ td {
 .card_theme label:has(input:checked) {
     border: 2px solid #007bff;
 }
+
 .grid_card .card {
     box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
     max-height: 100%;
@@ -209,6 +218,7 @@ td {
     height: 15px;
     border-radius: 3px;
 }
+
 .new_card .btn-primary {
     height: 2rem;
     padding: 0px 15px;
@@ -220,6 +230,7 @@ td {
     background: #8F60DE !important;
     border-color: #8F60DE !important;
 }
+
 .settings-menu {
     width: auto;
     /* margin: 20px auto; */
@@ -239,7 +250,8 @@ td {
     list-style-type: none;
     padding-left: 0;
 }
-.settings-menu .menu_heading{
+
+.settings-menu .menu_heading {
     color: #718096;
     font-weight: 600;
 }
@@ -256,6 +268,7 @@ td {
 
     border-radius: 8px;
 }
+
 .settings-menu .nav-link {
     padding: .5rem 1rem;
     font-size: 16px;
@@ -263,8 +276,302 @@ td {
     border-radius: 8px;
     color: #555568 !important;
 }
-.settings-menu .nav-link.active{
+
+.settings-menu .nav-link.active {
     background: #edf2f7 !important;
 }
 
 
+
+/* card create page */
+
+
+
+
+
+
+
+.card_tabs .nav-tabs {
+    border-bottom: 1px solid #E2E8F0;
+}
+
+.card_tabs .nav-tabs .nav-link {
+    background: transparent;
+    padding: 0px 0px 14px 0px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #212121;
+    border: none;
+    border-bottom: 2px solid transparent;
+    border-radius: 0px;
+    margin: 0px 20px;
+    transition: all 0.2s ease;
+    -webkit-transition: all 0.2s ease;
+    -moz-transition: all 0.2s ease;
+    -ms-transition: all 0.2s ease;
+    -o-transition: all 0.2s ease;
+}
+
+.card_tabs .nav-tabs .nav-item.show .nav-link,
+.card_tabs .nav-tabs .nav-link:hover,
+.card_tabs .nav-tabs .nav-link.active {
+    border-color: var(--bg-primary) !important;
+    color: var(--bg-primary) !important;
+}
+
+
+.card_tabs .heading {
+    font-size: 18px;
+    color: #212121;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+hr.divider {
+    border-color: #f2f2f2;
+    margin: 0px 0px;
+}
+
+.card_tabs label {
+    font-size: 15px !important;
+    font-weight: 400 !important;
+}
+
+.card_tabs .form-control {
+    border: 1px solid #e2e2e2;
+    border-radius: 6px;
+    padding: 8px 10px;
+}
+
+.card_tabs .form-control:focus {
+    border-color: var(--bg-primary);
+}
+
+
+.custom_file {
+    border: 1px solid #ededed;
+    background: #fafafa;
+    padding: 20px;
+    border-radius: 6px;
+    text-align: center;
+    max-width: 200px;
+    width: 100%;
+    color: #373737;
+    cursor: pointer;
+    margin: 0;
+    height: 100% !important;
+}
+
+.input_file .form-group {
+    max-width: 200px;
+    width: 100%;
+}
+
+.input_file {
+    display: flex;
+    width: 100%;
+    gap: 20px;
+}
+
+.custom_file span {
+    font-size: 13px;
+    display: block;
+    margin-top: 8px;
+}
+
+.info_badge {
+    background: #ededed;
+    padding: 5px 8px;
+    font-size: 13px;
+    border-radius: 5px;
+}
+
+.card_fixed_btn {
+    box-shadow: rgb(0 0 0 / 6%) 0px -1px 9px;
+}
+
+.card_fixed_btn .btn-primary {
+    background: var(--bg-primary) !important;
+    border-color: var(--bg--primary) !important;
+    padding: 8px 25px;
+}
+
+.color_lists input[type=radio] {
+    display: none;
+}
+
+.color_lists .form-check {
+    padding: 0px 3px;
+}
+
+.color_lists .color_1 {
+    background-color: #8f60DE;
+}
+
+.color_lists .color_2 {
+    background-color: #3A59AE;
+}
+
+.color_lists .color_3 {
+    background-color: #628AF8;
+}
+
+.color_lists .color_4 {
+    background-color: #6DD3C7;
+}
+
+.color_lists .color_5 {
+    background-color: #3BB55D;
+}
+
+.color_lists .color_6 {
+    background-color: #FFC631;
+}
+
+.color_lists .color_7 {
+    background-color: #FF8C39;
+}
+
+.color_lists .color_8 {
+    background-color: #EA3A2E;
+}
+
+.color_lists .color_9 {
+    background-color: #EE85DD;
+}
+
+.color_lists .color_10 {
+    background-color: #4A4A4A;
+}
+
+.color_lists .form-check-label {
+    width: 30px;
+    height: 30px;
+    border-radius: 50px;
+    display: inline-block;
+    cursor: pointer;
+    position: relative;
+}
+
+.color_lists .form-check-label:before {
+    position: absolute;
+    content: "";
+    width: 38px;
+    height: 38px;
+    border: 2px solid transparent;
+    border-radius: 50px;
+    top: -4px;
+    left: -4px;
+}
+
+.color_lists .form-check-input[type="radio"]:checked+.color_1:before {
+    border-color: #8f60DE;
+}
+
+.color_lists .form-check-input[type="radio"]:checked+.color_2:before {
+    border-color: #3A59AE;
+}
+
+.color_lists .form-check-input[type="radio"]:checked+.color_3:before {
+    border-color: #628AF8;
+}
+
+.color_lists .form-check-input[type="radio"]:checked+.color_4:before {
+    border-color: #6DD3C7;
+}
+
+.color_lists .form-check-input[type="radio"]:checked+.color_5:before {
+    border-color: #3BB55D;
+}
+
+.color_lists .form-check-input[type="radio"]:checked+.color_6:before {
+    border-color: #FFC631;
+}
+
+.color_lists .form-check-input[type="radio"]:checked+.color_7:before {
+    border-color: #FF8C39;
+}
+
+.color_lists .form-check-input[type="radio"]:checked+.color_8:before {
+    border-color: #EA3A2E;
+}
+
+.color_lists .form-check-input[type="radio"]:checked+.color_9:before {
+    border-color: #EE85DD;
+}
+
+.color_lists .form-check-input[type="radio"]:checked+.color_10:before {
+    border-color: #4A4A4A;
+}
+
+
+.color_lists .form-check-label:after {
+    position: absolute;
+    content: "\f00c";
+    font-family: 'Font Awesome 6 Free';
+    top: 0;
+    left: 0;
+    right: 0;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    bottom: 0;
+    font-weight: 800;
+    color: #fff;
+    font-size: 12px;
+    opacity: 0;
+}
+
+.color_lists .form-check-input[type="radio"]:checked+.form-check-label:after {
+    opacity: 1;
+}
+
+.custom_color {
+    width: 42px;
+    height: 42px;
+    transform: translate(0px, 2px);
+    background: conic-gradient(from 180deg at 50% 50%, #EA3A2E 0deg, #FF8C39 63.75deg, #FFC631 121.87deg, #3BB55D 178.12deg, #628AF8 243.75deg, #6C32CD 300deg, #EA3A2E 360deg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border: 1px solid #b4b4b4 !important;
+}
+
+
+.base_colors .input-group-text {
+    height: 43px;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.card_create_form .tab-content {
+    height: 720px;
+    overflow: hidden;
+    overflow-y: auto;
+}
+
+
+
+/* responsive */
+@media screen and (max-width:450px) {
+    .input_file {
+        display: block;
+    }
+
+    .custom_file {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .input_file .form-group {
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .card_tabs .nav-tabs .nav-link {
+        padding: 0px 0px 5px 0px;
+        margin: 7px 11px;
+    }
+}

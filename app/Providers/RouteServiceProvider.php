@@ -20,7 +20,7 @@ class RouteServiceProvider extends ServiceProvider
 
     public const HOME   = 'user/dashboard';
     public const CARD   = 'user/card';
-    public const VERIFY = '/verify-email';
+    public const VERIFY = '/email/verify';
     public const ADMIN  = 'admin';
 
     /**

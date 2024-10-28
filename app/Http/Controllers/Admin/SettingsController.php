@@ -90,15 +90,15 @@ class SettingsController extends Controller
             $setting->phone_no          = $request->phone_no;
             $setting->seo_meta_description = $request->seo_meta_desc;
             $setting->seo_keywords      = $request->meta_keywords;
-            $setting->tawk_chat_bot_key = $request->tawk_chat_bot_key;
-            $setting->application_type  = $request->application_type;
+            // $setting->tawk_chat_bot_key = $request->tawk_chat_bot_key;
+            // $setting->application_type  = $request->application_type;
             $setting->facebook_client_id  = $request->facebook_client_id;
             $setting->facebook_client_secret  = $request->facebook_client_secret;
             $setting->google_client_id  = $request->google_client_id;
             $setting->google_client_secret  = $request->google_client_secret;
             // $setting->facebook_callback_url  = URL::to('/').'/auth/facebook/callback';
             // $setting->google_callback_url  = URL::to('/').'/auth/google/callback';
-            $setting->name              = trim($request->mail_sender, " ");
+            // $setting->name              = trim($request->mail_sender, " ");
             $setting->address           = trim($request->mail_address, " ");
 
             if ($request->mail_driver) {
@@ -120,7 +120,7 @@ class SettingsController extends Controller
                 $setting->password          = trim($request->mail_password, " ");
             }
 
-            $setting->status            = 1;
+            // $setting->status            = 1;
             $setting->app_mode          = $request->app_mode;
             $setting->facebook_url      = $request->facebook_url;
             $setting->youtube_url       = $request->youtube_url;
