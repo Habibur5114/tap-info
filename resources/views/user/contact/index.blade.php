@@ -381,7 +381,7 @@
         const phoneInput = document.querySelector("#phone");
         const iti = window.intlTelInput(phoneInput, {
             initialCountry: "us", // Set the default country
-            separateDialCode: false, // Enable separate dial code
+            separateDialCode: true, // Enable separate dial code
             utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@24.5.0/build/js/utils.js"
         });
 
@@ -400,6 +400,26 @@
             document.getElementById('country_code').value = initialCountryData.iso2;
             document.getElementById('dial_code').value = initialCountryData.dialCode;
         });
+        $("form").on("submit", function(e) {
+            const dialCode = iti.getSelectedCountryData().dialCode;
+            let phoneValue = $("#phone").val();
+
+            // Remove the "+" if it exists, to ensure consistent comparison
+            phoneValue = phoneValue.startsWith("+") ? phoneValue.substring(1) : phoneValue;
+
+            // Remove the dial code if present at the start of the input
+            if (phoneValue.startsWith(dialCode)) {
+                phoneValue = phoneValue.substring(dialCode.length);
+            }
+
+            // Remove any leading zeroes after the dial code is stripped
+            phoneValue = phoneValue.replace(/^0+/, '');
+
+            // Update the phone input value with the local part only
+            $("#phone").val(phoneValue);
+        });
+
+
 
         $('.dropify').dropify({
 

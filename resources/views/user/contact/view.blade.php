@@ -240,8 +240,7 @@
                                             </div>
                                         </div>
                                         <div class="mt-3">
-                                            <button type="button" class="btn btn-secondary back_btn"
-                                                data-dismiss="modal">{{ __('main.back') }}</button>
+                                            <a href="{{ route('user.contact.index') }}" type="button" class="btn btn-secondary back_btn">{{ __('main.back') }}</a>
                                             <button type="submit"
                                                 class="btn btn-primary mx-3">{{ __('main.save_change') }}</button>
                                         </div>
@@ -312,6 +311,25 @@
             const countryData = iti.getSelectedCountryData();
             document.getElementById('country_code').value = countryData.iso2;
             document.getElementById('dial_code').value = countryData.dialCode;
+        });
+
+        $("form").on("submit", function(e) {
+            const dialCode = iti.getSelectedCountryData().dialCode;
+            let phoneValue = $("#phone").val();
+
+            // Remove the "+" if it exists, to ensure consistent comparison
+            phoneValue = phoneValue.startsWith("+") ? phoneValue.substring(1) : phoneValue;
+
+            // Remove the dial code if present at the start of the input
+            if (phoneValue.startsWith(dialCode)) {
+                phoneValue = phoneValue.substring(dialCode.length);
+            }
+
+            // Remove any leading zeroes after the dial code is stripped
+            phoneValue = phoneValue.replace(/^0+/, '');
+
+            // Update the phone input value with the local part only
+            $("#phone").val(phoneValue);
         });
     </script>
      <script>

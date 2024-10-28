@@ -36,6 +36,7 @@
                                             <th width="25%">Post Title</th>
                                             <th width="15%">Category</th>
                                             <th width="10%">Date</th>
+                                            <th width="10%">Feature Post</th>
                                             <th width="10%">Published Status</th>
                                             <th width="15%">Action</th>
                                         </tr>
@@ -45,18 +46,24 @@
                                             @foreach ($data['rows'] as $key => $row)
                                                 <tr>
                                                     <td>{{ $key + 1 }}</td>
-                                                    <td><img src="{{ asset('uploads/blog/' . $row->image) }}"
+                                                    <td><img src="{{ asset($row->image) }}"
                                                             width="80" height="80" alt="fdsfds"></td>
                                                     <td>{{ $row->title }}</td>
                                                     <td>{{ $row->category?->name }}</td>
                                                     <td>{{ date('d M Y', strtotime($row->created_at)) }}</td>
                                                     <td>
-                                                        @if ($row->status == 1)
-                                                            <span class="badge badge-success">Published</span>
+                                                        @if ($row->is_featured == 1)
+                                                            <span class="text-success">Yes</span>
                                                         @else
-                                                            <span class="badge badge-danger">Unpublished</span>
+                                                            <span class="text-danger">No</span>
                                                         @endif
-
+                                                    </td>
+                                                    <td>
+                                                        @if ($row->status == 1)
+                                                            <span class="text-success">Published</span>
+                                                        @else
+                                                            <span class="text-danger">Unpublished</span>
+                                                        @endif
                                                     </td>
                                                     <td>
                                                         @if (Auth::user()->can('admin.blog-post.index'))

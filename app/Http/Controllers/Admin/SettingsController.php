@@ -137,6 +137,17 @@ class SettingsController extends Controller
             $setting->instagram_url     = $request->instagram_url;
             // $setting->pinterest_url     = $request->pinterest_url;
             // $setting->main_motto        = $request->main_motto;
+
+            // socail login creadential
+            $setting->login_with_facebook     = $request->login_with_facebook;
+            $setting->facebook_client_id      = $request->facebook_client_id;
+            $setting->facebook_client_secret  = $request->facebook_client_secret;
+            $setting->facebook_callback_url   = $request->facebook_callback_url;
+            $setting->login_with_google       = $request->login_with_google;
+            $setting->google_client_id        = $request->google_client_id;
+            $setting->google_client_secret    = $request->google_client_secret;
+            $setting->google_callback_url     = $request->google_callback_url;
+
             if ($request->favicon) {
                 $favicon = $request->file('favicon');
                 // dd($favicon);

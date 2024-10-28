@@ -11,6 +11,11 @@
 @endsection
 @push('style')
     <link type="text/css" href="{{ asset('assets/css/slim.min.css') }}" rel="stylesheet" />
+    <style>
+        .slim .slim-file-hopper {
+            cursor: pointer !important;
+        }
+    </style>
 @endpush
 
 @section('content')

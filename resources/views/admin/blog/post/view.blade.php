@@ -1,7 +1,6 @@
 @extends('admin.layouts.master')
 @section('blogDropdown', 'menu-open')
-@section('blockDropdownMenu', 'd-block')
-@section('post_create', 'active')
+@section('blog-post', 'active')
 @section('title') {{ $data['title'] ?? '' }} @endsection
 
 @push('style')
@@ -42,7 +41,7 @@ $row = $data['row'];
                             <table class="table">
                                 <tr>
                                     <td>Featured Image</td>
-                                    <td><img src="{{ asset('uploads/blog/'.$row->image) }}" width="100" alt=""></td>
+                                    <td><img src="{{ asset($row->image) }}" width="100" alt=""></td>
                                 </tr>
                                 <tr>
                                     <td>Post Title</td>
@@ -51,6 +50,28 @@ $row = $data['row'];
                                 <tr>
                                     <td>Category</td>
                                     <td>{{ $row->category->name }}</td>
+                                </tr>
+                                <tr>
+                                    <td>Tags</td>
+                                    <td>
+                                        @php
+                                            $tags = json_decode($row->tags, true);
+                                        @endphp
+                                         @foreach ($tags as $tag)
+                                         {{$tag}}
+                                         @endforeach
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Feature Post</td>
+                                    <td>
+                                        @if($row->is_featured == 1)
+                                            <span class="badge badge-success">Yes</span>
+                                        @else
+                                        <span class="badge badge-danger">No</span>
+                                        @endif
+
+                                    </td>
                                 </tr>
                                 <tr>
                                     <td>Publihed Status</td>

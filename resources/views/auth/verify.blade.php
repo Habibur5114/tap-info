@@ -160,7 +160,7 @@
                     name="digit6" required>
             </div>
 
-            <div class="text-center pt-3 mb-3">
+            <div class="text-center pt-3 mb-3" id="loading_btn">
                 <button type="submit" class="btn btn-lg btn-primary px-5">Verify Email</button>
             </div>
         </form>
@@ -223,6 +223,17 @@
                     });
                 }
             });
+        });
+
+        $(document).on('submit', 'form', function() {
+            var submitBtn = $(this).find('#loading_btn');
+            submitBtn.prop('disabled', true);
+            submitBtn.html(`
+                <button class="btn btn-lg btn-primary px-5" type="button" disabled>
+                    <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                    <span class="">Loading...</span>
+                </button>
+            `);
         });
     </script>
 </body>
