@@ -72,31 +72,43 @@ class BlogPostController extends Controller
         ]);
         try {
 
+            // if ($request->hasFile('image')) {
+            //     $image = Image::make($request->file('image'));
+
+            //     $imageName = time() . '-' . $request->file('image')->getClientOriginalName();
+            //     $destinationPath = public_path('uploads/blog/');
+            //     $image->save($destinationPath . $imageName);
+
+            //     $destinationPathThumbnail = public_path('uploads/blog/');
+            //     if ($request->file('thumbnail')) {
+            //         uploadImage($request->thumbnail, 'uploads/blog/', 250, 200);
+            //     }
+            //     if ($request->file('banner_image')) {
+            //         uploadImage($request->banner_image, 'uploads/blog/', 850, 400);
+            //     }
+            //     $image->save($destinationPathThumbnail . $imageName);
+            // }
             if ($request->hasFile('image')) {
-                $image = Image::make($request->file('image'));
 
+                // Upload and save the new image
+                $image = $request->file('image');
                 $imageName = time() . '-' . $request->file('image')->getClientOriginalName();
-                $destinationPath = public_path('uploads/blog/');
-                $image->save($destinationPath . $imageName);
+                $extension  = $image->getClientOriginalExtension();
+                $file_path  = 'uploads/blog';
+                $image->move(public_path($file_path), $imageName);
+                $imagePath  = $file_path . '/' . $imageName;
 
-                $destinationPathThumbnail = public_path('uploads/blog/');
-                if ($request->file('thumbnail')) {
-                    uploadImage($request->thumbnail, 'uploads/blog/', 250, 200);
-                }
-                if ($request->file('banner_image')) {
-                    uploadImage($request->banner_image, 'uploads/blog/', 850, 400);
-                }
-                $image->save($destinationPathThumbnail . $imageName);
             }
             $blog_post              = new Blog();
             $blog_post->user_id     = Auth::id();
             $blog_post->title       = $request->title;
             $blog_post->slug        = Str::slug($request->title);
             $blog_post->category_id = $request->category_id;
-            $blog_post->image       = $imageName;
+            $blog_post->image       = $imagePath;
             $blog_post->status      = $request->status;
             $blog_post->tags        = json_encode($request->tags, true);
-            $blog_post->description     = $request->details;
+            $blog_post->description = $request->details;
+            $blog_post->is_featured = $request->has('is_featured') ? 1 : 0;
             $blog_post->save();
         } catch (\Exception $e) {
             DB::rollback();
@@ -128,19 +140,18 @@ class BlogPostController extends Controller
             abort(403, 'Sorry !! You are Unauthorized.');
         }
 
+        $this->validate($request, [
+            'title'         => 'required|max:150',
+            'tags'          => 'required',
+            'category_id'   => 'required',
+            'status'        => 'required',
+            'details'       => 'nullable',
+            'image'         => 'nullable'
 
+        ]);
         DB::beginTransaction();
         try {
 
-            $this->validate($request, [
-                'title'         => 'required|max:150',
-                'tags'          => 'required',
-                'category_id'   => 'required',
-                'status'        => 'required',
-                'details'       => 'nullable',
-                'image'         => 'nullable'
-
-            ]);
 
             $blog_post =  Blog::find($id);
             $blog_post->user_id = Auth::id();
@@ -150,24 +161,46 @@ class BlogPostController extends Controller
             $blog_post->status = $request->status;
             $blog_post->tags = json_encode($request->tags, true);
             $blog_post->description = $request->details;
+            $blog_post->is_featured = $request->has('is_featured') ? 1 : 0;
 
             if ($request->hasFile('image')) {
-                $image = Image::make($request->file('image'));
 
-                $imageName = time() . '-' . $request->file('image')->getClientOriginalName();
-                $destinationPath = public_path('uploads/blog/');
-                $image->save($destinationPath . $imageName);
+                // Delete the existing image file if it exists
+                if (File::exists(public_path($blog_post->image))) {
+                    File::delete(public_path($blog_post->image));
+                }
 
-                $destinationPathThumbnail = public_path('uploads/blog/');
-                if ($request->file('thumbnail')) {
-                    uploadImage($request->thumbnail, 'uploads/blog/', 250, 200);
-                }
-                if ($request->file('banner_image')) {
-                    uploadImage($request->banner_image, 'uploads/blog/', 850, 400);
-                }
-                $image->save($destinationPathThumbnail . $imageName);
-                $blog_post->image = $imageName;
+                // Upload and save the new image
+                $image = $request->file('image');
+                $base_name  = preg_replace('/\..+$/', '', $image->getClientOriginalName());
+                $base_name  = explode(' ', $base_name);
+                $base_name  = implode('-', $base_name);
+                $base_name  = Str::lower($base_name);
+                $image_name = $base_name . "-" . uniqid() . "." . $image->getClientOriginalExtension();
+                $extension  = $image->getClientOriginalExtension();
+                $file_path  = 'uploads/blog';
+                $image->move(public_path($file_path), $image_name);
+                $blog_post->image  = $file_path . '/' . $image_name;
+
             }
+
+            // if ($request->hasFile('image')) {
+            //     $image = Image::make($request->file('image'));
+
+            //     $imageName = time() . '-' . $request->file('image')->getClientOriginalName();
+            //     $destinationPath = public_path('uploads/blog/');
+            //     $image->save($destinationPath . $imageName);
+
+            //     $destinationPathThumbnail = public_path('uploads/blog/');
+            //     if ($request->file('thumbnail')) {
+            //         uploadImage($request->thumbnail, 'uploads/blog/', 250, 200);
+            //     }
+            //     if ($request->file('banner_image')) {
+            //         uploadImage($request->banner_image, 'uploads/blog/', 850, 400);
+            //     }
+            //     $image->save($destinationPathThumbnail . $imageName);
+            //     $blog_post->image = $imageName;
+            // }
             $blog_post->save();
         } catch (\Exception $e) {
             DB::rollback();
@@ -187,7 +220,7 @@ class BlogPostController extends Controller
         }
 
 
-        $data['title'] = 'Post Edit';
+        $data['title'] = 'Post View';
         $data['row'] = Blog::find($id);
         $data['bog_category'] = BlogCategory::orderBy('id', 'desc')->get();
 

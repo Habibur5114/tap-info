@@ -10,7 +10,6 @@
     <meta name="keywords" content="{{ $setting->seo_keywords }}">
 @endsection
 @push('style')
-
 @endpush
 
 @section('content')
@@ -34,13 +33,15 @@
                         <div class="form-group mb-4">
                             <label for="first_name" class="form-label">{{ __('main.first_name') }}</label>
                             <input type="text" name="first_name" id="first_name"
-                                value="{{ $card ? $card['first_name'] : '' }}" class="form-control" required>
+                                value="{{ $card ? $card['first_name'] : (Auth::check() && Auth::user()->name ? Auth::user()->name : '') }}"
+                                class="form-control" required>
                         </div>
 
                         <div class="form-group mb-4">
                             <label for="last_name" class="form-label">{{ __('main.last_name') }}</label>
                             <input type="text" name="last_name" id="last_name" class="form-control"
-                                value="{{ $card ? $card['last_name'] : '' }}" required>
+                                value="{{ $card ? $card['last_name'] : (Auth::check() && Auth::user()->last_name ? Auth::user()->last_name : '') }}"
+                                required>
                         </div>
 
                         <div class="form-group mb-4">
@@ -53,9 +54,14 @@
                                 value="{{ $card ? $card['dial_code'] : '' }}">
                         </div>
                         <div class="mt-5">
-                            <button type="submit" class="btn continue-btn d-flex align-items-center justify-content-center w-100">
+                            <button type="submit"
+                                class="btn continue-btn d-flex align-items-center justify-content-center w-100">
                                 <span>{{ __('main.continue') }}</span>
-                                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right"><path d="m9 18 6-6-6-6"/></svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" class="lucide lucide-chevron-right">
+                                    <path d="m9 18 6-6-6-6" />
+                                </svg>
                             </button>
                         </div>
                     </form>
@@ -98,22 +104,23 @@
                     utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@24.5.0/build/js/utils.js",
                 });
 
-                 $('form').on('submit', function(e) {
-                // Get the selected country data
-                const countryData = iti.getSelectedCountryData();
-                // Store the selected country code (ISO code) and dial code
-                countryCodeInput.value = countryData.iso2;
-                dialCodeInput.value = countryData.dialCode;
+                $('form').on('submit', function(e) {
+                    // Get the selected country data
+                    const countryData = iti.getSelectedCountryData();
+                    // Store the selected country code (ISO code) and dial code
+                    countryCodeInput.value = countryData.iso2;
+                    dialCodeInput.value = countryData.dialCode;
 
-                // Remove dial code from the phone number before submitting
-                const fullPhoneNumber = input.value;
-                const dialCode = countryData.dialCode;
-                const nationalNumber = fullPhoneNumber.replace(dialCode, "").replace(/^0/, ""); // Remove leading zero if present
-                input.value = nationalNumber; // Update the input value to only the national number
+                    // Remove dial code from the phone number before submitting
+                    const fullPhoneNumber = input.value;
+                    const dialCode = countryData.dialCode;
+                    const nationalNumber = fullPhoneNumber.replace(dialCode, "").replace(/^0/,
+                    ""); // Remove leading zero if present
+                    input.value = nationalNumber; // Update the input value to only the national number
 
-                // Continue to submit the form
-                this.submit();
-            });
+                    // Continue to submit the form
+                    this.submit();
+                });
             }
         });
         // document.addEventListener("DOMContentLoaded", function() {

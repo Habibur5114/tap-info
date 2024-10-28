@@ -1,10 +1,12 @@
 @extends('admin.layouts.master')
+@section('blogDropdown', 'menu-open')
+@section('blog-post', 'active')
 @push('style')
     <link href="https://cdn.jsdelivr.net/npm/@yaireo/tagify/dist/tagify.css" rel="stylesheet" type="text/css" />
 @endpush
-@section('blogDropdown', 'menu-open')
+{{-- @section('blogDropdown', 'menu-open')
 @section('blockDropdownMenu', 'd-block')
-@section('post_create', 'active')
+@section('post_create', 'active') --}}
 @section('title') {{ $data['title'] ?? '' }} @endsection
 @section('content')
     <div class="content-wrapper">
@@ -21,7 +23,8 @@
                                     </div>
                                     <div class="col-6">
                                         <div class="float-right">
-                                            <a href="{{ route('admin.blog-post.index') }}" class="btn btn-primary btn-sm">Back</a>
+                                            <a href="{{ route('admin.blog-post.index') }}"
+                                                class="btn btn-primary btn-sm">Back</a>
                                         </div>
                                     </div>
                                 </div>
@@ -32,30 +35,47 @@
                                     enctype="multipart/form-data">
                                     @csrf
                                     <div class="row">
-                                        <div class="col-lg-6">
+                                        <div class="col-lg-12">
                                             <div class="form-group">
-                                                <label for="image" class="form-lable">Featured Image <span class="text-danger">*</span></label>
-                                                <input type="file" name="image" id="image" class="form-control" required>
+                                                <label for="featured" class="form-lable">Featured Post</label>
+                                                <div class="custom-control custom-switch">
+                                                    <input type="checkbox" name="is_featured" id="featured"
+                                                        class="custom-control-input" value="1">
+                                                    <label class="custom-control-label" for="featured">Yes</label>
+                                                </div>
                                             </div>
                                         </div>
                                         <div class="col-lg-6">
                                             <div class="form-group">
-                                                <label for="title" class="form-lable">Post Title <span class="text-danger">*</span></label>
-                                                <input type="text" name="title" id="title" value="{{ old('title') }}" class="form-control" placeholder="Enter your post title"
+                                                <label for="image" class="form-lable">Featured Image <span
+                                                        class="text-danger">*</span></label>
+                                                <input type="file" name="image" id="image" class="form-control"
                                                     required>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label for="title" class="form-lable">Post Title <span
+                                                        class="text-danger">*</span></label>
+                                                <input type="text" name="title" id="title"
+                                                    value="{{ old('title') }}" class="form-control"
+                                                    placeholder="Enter your post title" required>
                                             </div>
                                         </div>
                                         <div class="col-lg-12">
                                             <div class="form-group">
                                                 <label for="title" class="form-lable">Tags</label>
                                                 <input type="text" name="tags[]" id="tags"
-                                                    class="form-control tags" data-role="tagsinput" required="required" placeholder="Tags">
+                                                    class="form-control tags" data-role="tagsinput" required="required"
+                                                    placeholder="Tags">
                                             </div>
                                         </div>
                                         <div class="col-lg-6">
                                             <div class="form-group">
-                                                <label for="category" class="form-lable">Category <span class="text-danger">*</span></label>
-                                                <select name="category_id" id="category_id" class="form-control" required="required">
+                                                <label for="category" class="form-lable">Category <span
+                                                        class="text-danger">*</span></label>
+                                                <select name="category_id" id="category_id" class="form-control"
+                                                    required="required">
                                                     <option value="" class="d-none">-- Select Category --</option>
                                                     @foreach ($data['bog_category'] as $category)
                                                         <option value="{{ $category->id }}">{{ $category->name }}</option>
@@ -102,6 +122,8 @@
     <script>
         var input = document.querySelector('.tags');
         // initialize Tagify on the above input node reference
-        let teg = new Tagify(input);
+        var tagify = new Tagify(input, {
+            originalInputValueFormat: valuesArr => valuesArr.map(item => item.value).join(',')
+        })
     </script>
 @endpush

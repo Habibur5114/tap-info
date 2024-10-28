@@ -18,7 +18,79 @@
         <div class="content">
             <div class="container-fluid pt-3">
                 <div class="row">
-                    <div class="col-12 col-sm-6 col-md-3">
+                    <div class="col-12">
+                        <div class="row">
+                            <div class="col-lg-3 col-6">
+                                <div class="small-box bg-info">
+                                    <div class="inner">
+                                        <h3>{{$totalCard}}</h3>
+                                        <p>{{ __('main.cards') }}</p>
+                                    </div>
+                                    <div class="icon">
+                                        <i class="fa-solid fa-address-card"></i>
+                                    </div>
+                                    <a href="" class="small-box-footer">More info
+                                        <i class="fas fa-arrow-circle-right"></i></a>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-3 col-6">
+                                <div class="small-box bg-success">
+                                    <div class="inner">
+                                        <h3>10</h3>
+                                        <p>{{ __('main.most_viewd_cards') }}</p>
+                                    </div>
+                                    <div class="icon">
+                                        <i class="fa-solid fa-eye"></i>
+                                    </div>
+                                    <a href="" class="small-box-footer">More info <i
+                                            class="fas fa-arrow-circle-right"></i></a>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-3 col-6">
+                                <div class="small-box bg-warning">
+                                    <div class="inner">
+                                        <h3>€ {{number_format($totalTransaction, 2)}}</h3>
+                                        <p>{{ __('main.total_transaction') }}</p>
+                                    </div>
+                                    <div class="icon">
+                                        <i class="fa-solid fa-dollar-sign"></i>
+                                    </div>
+                                    <a href="{{ route('admin.customer.index') }}" class="small-box-footer">More info <i
+                                            class="fas fa-arrow-circle-right"></i></a>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-6">
+
+                                <div class="small-box bg-danger">
+                                    <div class="inner">
+                                        <h3>{{$totalContact}}</h3>
+                                        <p>{{__('main.new_contacts')}}</p>
+                                    </div>
+                                    <div class="icon">
+                                        <i class="fa-solid fa-user-plus"></i>
+                                    </div>
+                                    <a href="" class="small-box-footer">More info
+                                        <i class="fas fa-arrow-circle-right"></i></a>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-6">
+                                <div class="small-box bg-secondary">
+                                    <div class="inner">
+                                        <h3>{{$totalContact}}</h3>
+                                        <p>{{__('main.free_plan')}} (05 days left)</p>
+                                    </div>
+                                    <div class="icon">
+                                        <i class="fa-regular fa-square-plus"></i>
+                                    </div>
+                                    <a href="" class="small-box-footer">More info
+                                        <i class="fas fa-arrow-circle-right"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {{-- <div class="col-12 col-sm-6 col-md-3">
                         <div class="info-box">
                             <span class="info-box-icon bg-info elevation-1">
                                 <img src="{{ asset('assets/images/icons/card.svg')}}" alt="Cards">
@@ -77,7 +149,7 @@
                                 </span>
                             </div>
                         </div>
-                    </div>
+                    </div> --}}
 
                     <div class="col-12">
                         <div class="card">

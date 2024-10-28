@@ -192,6 +192,10 @@
             padding: 3px 6px;
             font-size: 9px;
         }
+        .upload-btn.active {
+            border: 2px solid #007bff;
+            background-color: #e7f1ff;
+        }
     </style>
 @endpush
 
@@ -332,7 +336,7 @@
                     <div class="backgoround_section">
                         <div class="upload_img mb-3">
                             <h4>{{ __('main.Use_Your_Own') }}</h4>
-                            <label class="upload-btn">
+                            <label class="upload-btn" id="upload-image-container">
                                 <svg viewBox="0 0 24 24">
                                     <path
                                         d="M19 6V18H11V20H19C20.103 20 21 19.103 21 18V6C21 4.897 20.103 4 19 4L6 4C4.897 4 4 4.897 4 6V13H6L6 6L19 6Z">
@@ -341,7 +345,7 @@
                                     <path d="M6.75 15H5.25V17.25H3V18.75H5.25V21H6.75V18.75H9V17.25H6.75V15Z"></path>
                                 </svg>
                                 {{ __('main.Upload_Image') }}
-                                <input type="file" accept="image/png, image/jpeg, image/jpg">
+                                <input type="file" id="upload-image-input" accept="image/png, image/jpeg, image/jpg">
                             </label>
                         </div>
                         <div class="swiper mySwiper position-relative">
@@ -423,6 +427,7 @@
                 const imgSrc = $(this).find('img').attr('src');
                 // Update the src of the image in the sticky section
                 $('#selected-image').attr('src', imgSrc);
+                $('#upload-image-container').removeClass('active');
             });
         });
         // $(document).ready(function() {
@@ -480,6 +485,25 @@
             $(document).on('click', '.mini-card', function() {
                 updateCardInfo($(this));
             });
+        });
+
+        $('#upload-image-input').on('change', function (event) {
+            const file = event.target.files[0];
+
+            // If a file is selected, add the active class to the container div
+            if (file) {
+                $('#upload-image-container').addClass('active');
+
+                // Optional: Show the uploaded image
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    $('#selected-image').attr('src', e.target.result);
+                };
+                reader.readAsDataURL(file);
+            } else {
+                // If no file is selected, remove the active class
+                $('#upload-image-container').removeClass('active');
+            }
         });
     </script>
 @endpush

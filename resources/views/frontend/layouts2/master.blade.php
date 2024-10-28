@@ -27,7 +27,7 @@
     <!-- favicon -->
     <link rel="icon" type="image/png" href="{{ asset('assets/front/images/fav.png') }}">
 
-   
+
 
     <!-- css -->
     @include('frontend.layouts2.style')
@@ -110,6 +110,18 @@
                 });
             @endforeach
         @endif
+
+
+        $(document).on('submit', 'form', function() {
+            var submitBtn = $(this).find('#loading_btn');
+            submitBtn.prop('disabled', true);
+            submitBtn.html(`
+                <button class="w-100 btn btn-primary" type="button" disabled>
+                    <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                    <span class="">Loading...</span>
+                </button>
+            `);
+        });
     </script>
     @stack('script')
 </body>

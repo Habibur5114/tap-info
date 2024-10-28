@@ -66,18 +66,21 @@
                             </label>
                         </div>
                     </div>
-                    <div class="">
-                        <button type="submit" class="w-100 btn btn-primary">{{ __('main.Create Account') }}</button>
+                    <div class="" id="loading_btn">
+                        <button type="submit"  class="w-100 btn btn-primary">{{ __('main.Create Account') }}</button>
                     </div>
                 </form>
             </div>
+            @if ( $setting->login_with_google == 1 || $setting->login_with_facebook == 1)
             <div class="divider mb-3">
                 <hr aria-orientation="horizontal" class="chakra-divider">
                 <span>{{ __('main.or continue with') }}</span>
                 <hr aria-orientation="horizontal" class="chakra-divider">
             </div>
+            @endif
             <div class="social_login mb-4">
                 <div class="row g-2 d-flex justify-content-center">
+                    @if ($setting->login_with_google == 1)
                     <div class="col-12">
                         <div class="social_provider position-relative overflow-hidden">
                             <div class="icon">
@@ -88,6 +91,19 @@
                             </div>
                         </div>
                     </div>
+                    @endif
+                    @if ($setting->login_with_facebook == 1)
+                    <div class="col-12">
+                        <div class="social_provider position-relative overflow-hidden">
+                            <div class="icon">
+                                <a href="{{ route('provider.login', 'facebook') }}" class="stretched-link">
+                                    <img src="{{ asset('assets/front/images/icons/facebook.svg') }}" width="22" alt="facebook">
+                                    <span>{{__('main.login_with_facebook')}}</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    @endif
                     {{-- <div class="col-3">
                         <div class="social_provider position-relative overflow-hidden">
                             <div class="icon">
