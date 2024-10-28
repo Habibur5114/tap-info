@@ -1937,3 +1937,9 @@ button.accordion-button.collapsed {
 }
 
 
+.slim .slim-file-hopper
+{
+    cursor: pointer !important;
+}
+
+
