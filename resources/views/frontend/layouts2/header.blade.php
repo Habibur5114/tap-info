@@ -3,6 +3,7 @@
     $lang_code = checkFrontLanguageSession() ?? geDefaultLanguage()->iso_code;
     $languages = getAllLanguageWithFullData();
     $selectedLanguage = $languages->firstWhere('iso_code', $lang_code);
+    $feartures = DB::table('blogs')->where('is_feature_post','1')->where('status',1)->orderBy('order_id','asc')->get();
 @endphp
 <div class="header_section bg-white sticky-top">
     <div class="container">
@@ -51,19 +52,26 @@
                             <div class="dropdown">
                                 <button class="nav-link bg-transparent border-0 dropdown-toggle" type="button"
                                     data-bs-toggle="dropdown" aria-expanded="false">
-                                    {{__('main.Platform')}}
+                                    {{__('main.Features')}}
                                     <i class="dropdown_icon fa-solid fa-angle-down"></i>
                                 </button>
                                 <ul class="dropdown-menu">
                                     <div class="dropdown_menu">
                                         <div class="bg-white p-4 w-auto p-lg-0">
-                                            <h6 class="text-uppercase">{{__('main.Features')}}</h6>
-                                            <li>
-                                                <a class="dropdown-item" href="{{route('frontend.digital-business-cards')}}">
-                                                    {{__('main.digital_business_cards')}}
-                                                </a>
-                                            </li>
-                                            <li>
+                                            @if($feartures && count($feartures)>0)
+
+                                                @foreach ($feartures as $frows)   
+                                                <li>
+                                                    <a class="dropdown-item" href="{{ route('frontend.blogs.details',['cat_slug'=>$frows->cat_slug,'slug'=>$frows->slug]) }}">
+                                                        {{ $frows->title }}
+                                                    </a>
+                                                </li>
+                                                @endforeach
+                                            @else 
+                                            <h6 class="text-uppercase">{{__('main.You should give feature post from admin under blog')}}</h6>
+                                            @endif
+
+                                            {{-- <li>
                                                 <a class="dropdown-item" href="{{route('frontend.email-signature')}}">
                                                     {{__('main.email_signature')}}
                                                 </a>
@@ -73,8 +81,7 @@
                                                     {{__('main.virtual_backgrounds')}}
                                                 </a>
                                              </li>
-                                            <div class="border-bottom border-light-subtle py-2 mb-3"></div>
-                                            <h6 class="text-uppercase">{{__('main.Tools')}}</h6>
+                                            
                                             <li>
                                                 <a class="dropdown-item" href="">
                                                     {{__('main.sharing_your_card')}}
@@ -93,7 +100,7 @@
                                                 <a class="dropdown-item" href="{{route('frontend.NFC-business-cards')}}">
                                                     {{__('main.nFC_business_cards')}}
                                                 </a>
-                                            </li>
+                                            </li> --}}
                                         </div>
                                     </div>
                                 </ul>
@@ -101,18 +108,15 @@
                             <div class="dropdown">
                                 <button class="nav-link bg-transparent border-0 dropdown-toggle" type="button"
                                     data-bs-toggle="dropdown" aria-expanded="false">
-                                    {{__('main.Solutions')}}
+                                    {{__('main.plans_for')}}
                                     <i class="dropdown_icon fa-solid fa-angle-down"></i>
                                 </button>
                                 <ul class="dropdown-menu">
                                     <div class="dropdown_menu">
                                         <div class="bg-white p-4 w-auto p-lg-0">
-                                            <h6 class="text-uppercase">{{__('main.plans_for')}}</h6>
-                                            <li><a class="dropdown-item" href="#">{{__('main.Individuals')}}</a></li>
-                                            <li>
-                                                <a class="dropdown-item" href="#">{{__('main.Small_and_Mid-Sized_Businesses')}}</a>
-                                            </li>
-                                            <li><a class="dropdown-item" href="#">{{__('main.Enterprise')}}</a>
+                                            {{-- <h6 class="text-uppercase">{{__('main.plans_for')}}</h6> --}}
+                                            <li><a class="dropdown-item" href="#">{{__('main.Individuals')}}</a></li>                                          
+                                            <li><a class="dropdown-item" href="#">{{__('main.Corporate')}}</a>
                                             </li>
                                         </div>
                                     </div>

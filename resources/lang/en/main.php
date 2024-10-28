@@ -1,6 +1,8 @@
 <?php
 
 return [
+    'You should give feature post from admin under blog'=>'You should give feature post from admin under blog',
+    'Corporate'=>'Corporate',
     'Select a paypal status'=>'Select a paypal status',
     'Select a stripe status'=>'Select a stripe status',
     'contact_message'=>'Contact message',
@@ -268,7 +270,7 @@ return [
     'Tools' => 'Tools',
     'sharing_your_card' => 'Sharing Your Card',
     'Solutions' => 'Solutions',
-    'plans_for' => 'Plans for',
+    'plans_for' => 'Plans For',
     'Individuals' => 'Individuals',
     'Small_and_Mid-Sized_Businesses' => 'Small and Mid-Sized Businesses',
     'Enterprise' => 'Enterprise',

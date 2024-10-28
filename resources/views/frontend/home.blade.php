@@ -77,9 +77,7 @@
                             <div class="col-lg-5"></div>
                             <div class="col-lg-7">
                                 <h3>{{ $blog->title ?? '' }}</h3>
-                                <p>
-                                    {!! $blog->short_description ?? '' !!}
-                                </p>
+                                <p>{!! $blog->short_description ?? '' !!}</p>
                                 <a href="{{ route('frontend.blogs.details',['cat_slug'=>$blog->cat_slug,'slug'=>$blog->slug]) }}">Learn more about digital business cards  → </a>
                             </div>
                         </div>
