@@ -21,10 +21,10 @@
     <div class="content p-0">
         <div class="container-fluid p-0">
             <div class="row no-gutters">
-                <div class="col-lg-4 col-xl-3">
+                <div class="col-lg-5 col-xl-3">
                     Card Preview
                 </div>
-                <div class="col-lg-8 col-xl-9">
+                <div class="col-lg-7 col-xl-9">
                     <form action="#" method="post">
                         <div class="position-relative">
                             <div class="card_tabs bg-white shadow-sm pt-3">
@@ -399,14 +399,14 @@
                                                 <div class="pt-3">
                                                     <h5 class="heading">Personal</h5>
                                                     <div class="row">
-                                                        <div class="col-lg-6">
+                                                        <div class="col-sm-6 col-lg-12 col-xl-6">
                                                             <div class="form-group">
                                                                 <label for="prefix" class="form-label">Prefix</label>
                                                                 <input type="text" class="form-control"
                                                                     id="prefix">
                                                             </div>
                                                         </div>
-                                                        <div class="col-lg-6">
+                                                        <div class="col-sm-6 col-lg-12 col-xl-6">
                                                             <div class="form-group">
                                                                 <label for="firstname" class="form-label">First
                                                                     Name</label>
@@ -414,7 +414,7 @@
                                                                     id="firstname">
                                                             </div>
                                                         </div>
-                                                        <div class="col-lg-6">
+                                                        <div class="col-sm-6 col-lg-12 col-xl-6">
                                                             <div class="form-group">
                                                                 <label for="middlename" class="form-label">Middle
                                                                     Name</label>
@@ -422,21 +422,21 @@
                                                                     id="middlename">
                                                             </div>
                                                         </div>
-                                                        <div class="col-lg-6">
+                                                        <div class="col-sm-6 col-lg-12 col-xl-6">
                                                             <div class="form-group">
                                                                 <label for="lastname" class="form-label">Last Name</label>
                                                                 <input type="text" class="form-control"
                                                                     id="lastname">
                                                             </div>
                                                         </div>
-                                                        <div class="col-lg-6">
+                                                        <div class="col-sm-6 col-lg-12 col-xl-6">
                                                             <div class="form-group">
                                                                 <label for="suffix" class="form-label">Suffix</label>
                                                                 <input type="text" class="form-control"
                                                                     id="suffix">
                                                             </div>
                                                         </div>
-                                                        <div class="col-lg-6">
+                                                        <div class="col-sm-6 col-lg-12 col-xl-6">
                                                             <div class="form-group">
                                                                 <label for="accreditations"
                                                                     class="form-label">Accreditations</label>
@@ -444,7 +444,7 @@
                                                                     id="accreditations">
                                                             </div>
                                                         </div>
-                                                        <div class="col-lg-6">
+                                                        <div class="col-sm-6 col-lg-12 col-xl-6">
                                                             <div class="form-group">
                                                                 <label for="preferredname" class="form-label">Preferred
                                                                     Name</label>
@@ -452,7 +452,7 @@
                                                                     id="preferredname">
                                                             </div>
                                                         </div>
-                                                        <div class="col-lg-6">
+                                                        <div class="col-sm-6 col-lg-12 col-xl-6">
                                                             <div class="form-group">
                                                                 <label for="maidenName" class="form-label">Maiden
                                                                     Name</label>
@@ -460,7 +460,7 @@
                                                                     id="maidenName">
                                                             </div>
                                                         </div>
-                                                        <div class="col-lg-6">
+                                                        <div class="col-sm-6 col-lg-12 col-xl-6">
                                                             <div class="form-group">
                                                                 <label for="pronouns" class="form-label">Pronouns</label>
                                                                 <input type="text" class="form-control"
@@ -474,14 +474,14 @@
                                                 <div class="pt-3">
                                                     <h5 class="heading">Affiliation</h5>
                                                     <div class="row">
-                                                        <div class="col-lg-6">
+                                                        <div class="col-sm-6 col-lg-12 col-xl-6">
                                                             <div class="form-group">
                                                                 <label for="company" class="form-label">Company</label>
                                                                 <input type="text" class="form-control"
                                                                     id="company">
                                                             </div>
                                                         </div>
-                                                        <div class="col-lg-6">
+                                                        <div class="col-sm-6 col-lg-12 col-xl-6">
                                                             <div class="form-group">
                                                                 <label for="department"
                                                                     class="form-label">Department</label>
@@ -489,13 +489,13 @@
                                                                     id="department">
                                                             </div>
                                                         </div>
-                                                        <div class="col-lg-6">
+                                                        <div class="col-sm-6 col-lg-12 col-xl-6">
                                                             <div class="form-group">
                                                                 <label for="pronouns" class="form-label">Title</label>
                                                                 <textarea name="pronouns" id="pronouns" cols="30" rows="3" class="form-control"></textarea>
                                                             </div>
                                                         </div>
-                                                        <div class="col-lg-6">
+                                                        <div class="col-sm-6 col-lg-12 col-xl-6">
                                                             <div class="form-group">
                                                                 <label for="pronouns" class="form-label">Headline</label>
                                                                 <textarea name="pronouns" id="pronouns" cols="30" rows="3" class="form-control"></textarea>

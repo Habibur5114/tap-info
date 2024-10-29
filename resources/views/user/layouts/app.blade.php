@@ -31,20 +31,21 @@
     @include('user.layouts.style')
 
     {{-- toastr style  --}}
-    <link rel="stylesheet" href="{{asset('massage/toastr/toastr.css')}}">
+    <link rel="stylesheet" href="{{ asset('massage/toastr/toastr.css') }}">
     <link rel="icon" type="image/png" href="{{ asset($setting->favicon) }}" />
 
     {{-- custom style  --}}
     <style>
-    ul.dropdown-menu.p-2.show {
-        left: -50px;
-        top: 32px;
-    }
-    .flag {
-        width: 25px;
-        height: 15px;
-        object-fit: contain;
-    }
+        ul.dropdown-menu.p-2.show {
+            left: -50px;
+            top: 32px;
+        }
+
+        .flag {
+    width: 25px;
+    height: 25px;
+    object-fit: contain;
+}
     </style>
     @stack('style')
 
@@ -70,20 +71,22 @@
     {{-- javascript  --}}
     @include('user.layouts.script')
 
-    <script src="{{asset('massage/toastr/toastr.js')}}"></script>
-        {!! Toastr::message() !!}
+    <script src="{{ asset('massage/toastr/toastr.js') }}"></script>
+    {!! Toastr::message() !!}
     <script>
         @if ($errors->any())
             @foreach ($errors->all() as $error)
-                toastr.error('{{ $error }}','Error',{
-                    closeButton:true,
-                    progressBar:true,
+                toastr.error('{{ $error }}', 'Error', {
+                    closeButton: true,
+                    progressBar: true,
                 });
             @endforeach
         @endif
     </script>
 
     {{-- custom js area  --}}
+
+
 
     @stack('script')
 

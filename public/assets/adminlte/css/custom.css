@@ -8,8 +8,17 @@ body {
 
 
 [class*=sidebar-dark] .brand-link {
-    border-bottom: 1px solid #ffffff;
+    border-bottom: 1px solid #5c1ccf;
+    background: var(--bg-primary);
 }
+
+body:not(.layout-fixed) .main-sidebar .sidebar {
+    background: var(--bg-primary);
+}
+
+/* .sidebar-mini.sidebar-collapse .main-sidebar:not(.sidebar-no-expand).sidebar-focused, .sidebar-mini.sidebar-collapse .main-sidebar:not(.sidebar-no-expand):hover{
+    width: 4.6rem;
+} */
 
 .sidebar-dark-primary .nav-sidebar>.nav-item>.nav-link.active,
 .sidebar-light-primary .nav-sidebar>.nav-item>.nav-link.active {
@@ -21,10 +30,38 @@ body:not(.layout-fixed) .main-sidebar {
     position: fixed !important;
     height: 100vh;
 }
-
 .nav-sidebar .nav-item>.nav-link {
     font-size: 16px;
+    padding: 12px 13px;
     color: #fff;
+}
+
+.navbar-nav .dropdown-menu {
+    border: 1px solid #ddd;
+    padding: 8px 1px !important;
+}
+/*
+.menu_lists {
+    border-bottom: 1px solid #8059c5;
+    height: 722px;
+    margin-bottom: 14px;
+    overflow: hidden;
+    overflow-y: auto;
+} */
+
+.sidebar {
+    overflow: hidden;
+    overflow-y: hidden !important;
+}
+
+.nav-pills .nav-link:hover {
+    color: #fff !important;
+    background: #733ed0;
+}
+
+.nav-pills .nav-link.active {
+    color: #fff;
+    background: #5616c8;
 }
 
 .info-box .info-box-icon {
@@ -42,8 +79,8 @@ body:not(.layout-fixed) .main-sidebar {
 }
 
 .dropdown-item {
-    font-size: 14px;
-    padding: 6px 13px;
+    font-size: 15px;
+    padding: 8px 10px;
     outline: none !important;
     box-shadow: none !important;
 }
@@ -686,13 +723,37 @@ hr.divider {
     color: #212121;
 }
 
+.toggle_bar {
+    background: #f4f6f9;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50px;
+    font-size: 20px;
+    border: 1px solid #e4e4e4;
+    color: var(--bg-primary) !important;
+}
+
+.user_downdown {
+    background: #e7e7e7;
+    padding: 10px 13px;
+    border-radius: 8px;
+    font-size: 13px;
+    max-width: 18rem;
+    display: inline-block;
+    /* Remove width: 100% !important; */
+}
 
 
 
-
-
-
-
+.userDropdown .dropdown-menu {
+    border: 1px solid #ddd;
+    padding: 8px 1px !important;
+    max-width: 18rem !important;
+    width: 100% !important;
+}
 
 
 
