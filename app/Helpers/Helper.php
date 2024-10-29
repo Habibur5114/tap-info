@@ -416,4 +416,19 @@ if (!function_exists('checkCustomPage')) {
         return $page;
     }
 }
+if (!function_exists('getBlogPhoto')) {
+    function getBlogPhoto($path): string
+    {
+        if ($path) {
+            $ppath = public_path($path);
+            if (file_exists($ppath)) {
+                return asset($path);
+            } else {
+                return asset('assets/front/images/no_image.jpg');
+            }
+        } else {
+            return asset('assets/front/images/no_image.jpg');
+        }
+    }
+}
 
