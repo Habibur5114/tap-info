@@ -11,6 +11,31 @@
     width: 100px;
     height: 90px;
     }
+    .hr-text {
+            display: flex;
+            align-items: center;
+            margin: 2rem 0;
+            font-size: .825rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .04em;
+            line-height: 1rem;
+            color: #6c7a91;
+            height: 1px;
+        }
+        .hr-text:before {
+            content: "";
+            margin-right: .5rem;
+        }
+        .hr-text:after, .hr-text:before {
+            flex: 1 1 auto;
+            height: 1px;
+            background-color: #dce1e7;
+        }
+        .hr-text:after {
+            content: "";
+            margin-left: .5rem;
+        }
 </style>
 @endpush
 {{-- @section('blogDropdown', 'menu-open')
@@ -53,7 +78,7 @@ $row = $data['row'];
                                             <label for="featured" class="form-lable">Featured Post</label>
                                             <div class="custom-control custom-switch">
                                                 <input type="checkbox" name="is_featured" id="featured"
-                                                    class="custom-control-input" value="1" {{ $row->is_featured ? 'checked' : '' }}>
+                                                    class="custom-control-input" value="1" {{ $row->is_feature_post ? 'checked' : '' }}>
                                                 <label class="custom-control-label" for="featured">Yes</label>
                                             </div>
                                         </div>
@@ -103,11 +128,44 @@ $row = $data['row'];
                                     </div>
                                     <div class="col-12">
                                         <div class="form-group">
+                                            <label for="status" class="form-lable">{{__('main.short_description')}}<span
+                                                class="text-danger">*</span></label>
+                                            <textarea name="short_description" class="form-control" required>{{ $row->short_description }}</textarea>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="form-group">
                                             <label for="status" class="form-lable">Description</label>
                                             <textarea name="details" id="summernote" class="summernote" cols="30" rows="5"
                                                 class="form-control" >{{ $row->description }}</textarea>
                                         </div>
                                     </div>
+                                    <div class="hr-text col-lg-12">{{ __('main.meta_information') }}</div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label for="meta_title" class="form-lable">{{ __('main.meta_title') }}
+                                                    <span class="ml-2 text-info">( {{ __('main.meta_title_hint') }} )</span>
+                                                </label>
+                                                <input type="text" name="meta_title" id="meta_title" placeholder="{{ __('main.meta_title') }}"
+                                                    class="form-control" value="{{ $row->meta_title }}" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label for="meta_keywords" class="form-lable">{{ __('main.meta_keywords') }}</label>
+                                                <input type="text" name="meta_keyword" id="meta_keyword" placeholder="{{ __('main.meta_keywords') }}"
+                                                    class="form-control" value="{{ $row->meta_keyword }}" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-12">
+                                            <div class="form-group">
+                                                <label for="meta_description" class="form-lable">{{ __('main.meta_description') }}
+                                                    <span class="ml-2 text-info">( {{ __('main.meta_description_hint') }} )</span>
+                                                </label>
+                                                <textarea name="meta_description" cols="30" rows="5" id="{{ __('main.meta_description') }}"
+                                                    class="form-control" placeholder="Meta Description">{{$row->meta_description}}</textarea>
+                                            </div>
+                                        </div>
                                     <div class="col-lg-4">
                                         <div class="form-group">
                                             <button type="submit" class="btn btn-primary">{{__('main.update')}}</button>

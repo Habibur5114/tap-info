@@ -113,9 +113,9 @@ class BlogPostController extends Controller
             $blog_post->tags              = json_encode($request->tags, true);
             $blog_post->description       = $request->details;
             $blog_post->short_description = $request->short_description;
-            $blog_post->is_featured       = $request->has('is_featured') ? 1 : 0;
+            $blog_post->is_feature_post   = $request->has('is_feature_post') ? 1 : 0;
             $blog_post->meta_title        = $request->meta_title;
-            $blog_post->meta_keyword      = $request->meta_keywords;
+            $blog_post->meta_keyword      = $request->meta_keyword;
             $blog_post->meta_description  = $request->meta_description;
 
             $blog_post->save();
@@ -155,30 +155,34 @@ class BlogPostController extends Controller
             'category_id'   => 'required',
             'status'        => 'required',
             'details'       => 'nullable',
-            'image'         => 'nullable'
-
+            'image'         => 'nullable',
+            'short_description' => 'required|max:160',
+            'meta_title'        =>'nullable|max:60',
+            'meta_keywords'     =>'nullable',
+            'meta_description'  =>'nullable|max:160'
         ]);
+
         DB::beginTransaction();
         try {
-
-
-            $blog_post =  Blog::find($id);
-            $blog_post->user_id = Auth::id();
-            $blog_post->title = $request->title;
-            $blog_post->slug = Str::slug($request->title);
-            $blog_post->category_id = $request->category_id;
-            $blog_post->status = $request->status;
-            $blog_post->tags = json_encode($request->tags, true);
-            $blog_post->description = $request->details;
-            $blog_post->is_featured = $request->has('is_featured') ? 1 : 0;
+            $blog_post                    =  Blog::find($id);
+            $blog_post->user_id           = Auth::id();
+            $blog_post->title             = $request->title;
+            $blog_post->slug              = Str::slug($request->title);
+            $blog_post->category_id       = $request->category_id;
+            $blog_post->status            = $request->status;
+            $blog_post->tags              = json_encode($request->tags, true);
+            $blog_post->description       = $request->details;
+            $blog_post->short_description = $request->short_description;
+            $blog_post->is_feature_post   = $request->has('is_feature_post') ? 1 : 0;
+            $blog_post->meta_title        = $request->meta_title;
+            $blog_post->meta_keyword      = $request->meta_keyword;
+            $blog_post->meta_description  = $request->meta_description;
 
             if ($request->hasFile('image')) {
-
                 // Delete the existing image file if it exists
                 if (File::exists(public_path($blog_post->image))) {
                     File::delete(public_path($blog_post->image));
                 }
-
                 // Upload and save the new image
                 $image = $request->file('image');
                 $base_name  = preg_replace('/\..+$/', '', $image->getClientOriginalName());
@@ -190,7 +194,6 @@ class BlogPostController extends Controller
                 $file_path  = 'uploads/blog';
                 $image->move(public_path($file_path), $image_name);
                 $blog_post->image  = $file_path . '/' . $image_name;
-
             }
 
             // if ($request->hasFile('image')) {

@@ -64,7 +64,7 @@
                                             <div class="form-group">
                                                 <label for="featured" class="form-lable">{{__('main.featured_post')}}</label>
                                                 <div class="custom-control custom-switch">
-                                                    <input type="checkbox" name="is_featured" id="featured"
+                                                    <input type="checkbox" name="is_feature_post" id="featured"
                                                         class="custom-control-input" value="1">
                                                     <label class="custom-control-label" for="featured">Yes</label>
                                                 </div>
@@ -127,7 +127,7 @@
                                         <div class="col-12">
                                             <div class="form-group">
                                                 <label for="status" class="form-lable">{{__('main.description')}}</label>
-                                                <textarea name="details" id="summernote" cols="30" rows="5" class="form-control summernote">{{ old('description') }}</textarea>
+                                                <textarea name="details" id="summernote" cols="30" rows="5" class="form-control summernote">{{ old('details') }}</textarea>
                                             </div>
                                         </div>
                                         <div class="hr-text col-lg-12">{{__('main.meta_information')}}</div>
@@ -138,14 +138,14 @@
                                                     <span class="ml-2 text-info"> ( {{ __('main.meta_title_hint') }} )</span>
                                                 </label>
                                                 <input type="text" name="meta_title" id="meta_title" placeholder="{{__('main.meta_title')}}"
-                                                    class="form-control" required>
+                                                    class="form-control"  value="{{ old('meta_title') }}" required>
                                             </div>
                                         </div>
                                         <div class="col-lg-6">
                                             <div class="form-group">
                                                 <label for="meta_keywords" class="form-lable">{{__('main.meta_keywords')}} <span class="text-danger">*</span> </label>
-                                                <input type="text" name="meta_keywords" id="meta_keywords" placeholder="{{__('main.meta_keywords')}}"
-                                                    class="form-control"  value="{{ old('meta_keywords') }}" required>
+                                                <input type="text" name="meta_keyword" id="meta_keywords" placeholder="{{__('main.meta_keywords')}}"
+                                                    class="form-control"  value="{{ old('meta_keyword') }}" required>
                                             </div>
                                         </div>
                                         <div class="col-12">
