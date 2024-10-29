@@ -21,10 +21,10 @@
     <div class="content p-0">
         <div class="container-fluid p-0">
             <div class="row no-gutters">
-                <div class="col-md-4">
+                <div class="col-lg-4 col-xl-3">
                     Card Preview
                 </div>
-                <div class="col-md-8">
+                <div class="col-lg-8 col-xl-9">
                     <form action="#" method="post">
                         <div class="position-relative">
                             <div class="card_tabs bg-white shadow-sm pt-3">
@@ -51,27 +51,28 @@
                             <div class="card_create_form bg-white shadow-sm" style="padding-right: 0 !important;">
                                 <div class="card_tabs">
                                     <div class="tab-content" id="nav-tabContent">
+
                                         {{-- Display and Information --}}
                                         <div class="tab-pane fade show active p-4" id="nav-display-info" role="tabpanel"
                                             aria-labelledby="nav-display-info-tab">
                                             <div class="card_infomation">
                                                 {{-- name field --}}
                                                 <div class="form-group mb-2 pb-2">
-                                                    <label for="name" class="form-label w-100">Name</label>
-                                                    <div class="mb-2">
-                                                        <small class="info_badge">
+                                                    <label for="name" class="form-label w-100">
+                                                        Name
+                                                        <span class="tooltip_custom" data-toggle="tooltip"
+                                                            data-placement="top"
+                                                            title="This field does not appear on the card.">
                                                             <svg xmlns="http://www.w3.org/2000/svg" width="16"
                                                                 height="16" viewBox="0 0 24 24" fill="none"
-                                                                stroke="currentColor" stroke-width="2"
-                                                                stroke-linecap="round" stroke-linejoin="round"
-                                                                class="lucide lucide-info mr-1">
+                                                                stroke="#909090" stroke-width="2" stroke-linecap="round"
+                                                                stroke-linejoin="round" class="lucide lucide-info">
                                                                 <circle cx="12" cy="12" r="10" />
                                                                 <path d="M12 16v-4" />
                                                                 <path d="M12 8h.01" />
                                                             </svg>
-                                                            This field does not appear on the card.
-                                                        </small>
-                                                    </div>
+                                                        </span>
+                                                    </label>
                                                     <div class="row">
                                                         <div class="col-xl-6">
                                                             <input type="text" name="name" id="name"
@@ -82,26 +83,118 @@
                                                 <hr class="divider">
 
                                                 {{-- Design  --}}
-                                                <div class="pt-4">
+                                                <div class="pt-3 pb-3">
                                                     <h5 class="heading">Design</h5>
-
+                                                    <div class="card_shape d-inline pb-3">
+                                                        <div class="form-check d-inline p-0 pr-1 pr-sm-3">
+                                                            <input class="form-check-input" type="radio" name="card_shape"
+                                                                id="classic" value="classic" checked>
+                                                            <label class="form-check-label" for="classic">
+                                                                <div class="shape_icon">
+                                                                    <svg viewBox="0 0 72 72" focusable="false"
+                                                                        class="chakra-icon chakra-icon css-n9imhz">
+                                                                        <g clip-path="url(#clip0_1931_53838)">
+                                                                            <path d="M0 -24H72V54H0V-24Z"
+                                                                                fill="currentColor"></path>
+                                                                            <path
+                                                                                d="M72 72.5V39.18C44.16 29.9533 29.568 63.3176 0 41.7337V72.5H72Z"
+                                                                                fill="white"></path>
+                                                                        </g>
+                                                                        <defs>
+                                                                            <clipPath id="clip0_1931_53838">
+                                                                                <rect fill="white" height="72"
+                                                                                    rx="16" width="72"></rect>
+                                                                            </clipPath>
+                                                                        </defs>
+                                                                    </svg>
+                                                                </div>
+                                                                <span>Classic</span>
+                                                            </label>
+                                                        </div>
+                                                        <div class="form-check d-inline p-0 pr-1 pr-sm-3">
+                                                            <input class="form-check-input" type="radio" name="card_shape"
+                                                                id="modern" value="Modern">
+                                                            <label class="form-check-label" for="modern">
+                                                                <div class="shape_icon">
+                                                                    <svg viewBox="0 0 72 72" focusable="false"
+                                                                        class="chakra-icon chakra-icon css-n9imhz">
+                                                                        <g clip-path="url(#clip0_805_62524)">
+                                                                            <rect fill="white" height="72"
+                                                                                rx="16" width="72"></rect>
+                                                                            <g clip-path="url(#clip1_805_62524)">
+                                                                                <path
+                                                                                    d="M0 -16.875H72V30.3333L0 55.637V-16.875Z"
+                                                                                    fill="url(#paint0_linear_805_62524)">
+                                                                                </path>
+                                                                                <circle cx="53" cy="27.125"
+                                                                                    fill="#EDF2F7" r="14"></circle>
+                                                                            </g>
+                                                                        </g>
+                                                                        <defs>
+                                                                            <linearGradient gradientUnits="userSpaceOnUse"
+                                                                                id="paint0_linear_805_62524"
+                                                                                x1="36" x2="36"
+                                                                                y1="-16.875" y2="55.637">
+                                                                                <stop offset="0"
+                                                                                    stop-color="currentColor"></stop>
+                                                                                <stop offset="0.75"
+                                                                                    stop-color="currentColor"
+                                                                                    stop-opacity="0.75"></stop>
+                                                                            </linearGradient>
+                                                                            <clipPath id="clip0_805_62524">
+                                                                                <rect fill="white" height="72"
+                                                                                    rx="16" width="72"></rect>
+                                                                            </clipPath>
+                                                                            <clipPath id="clip1_805_62524">
+                                                                                <rect fill="white" height="72.576"
+                                                                                    transform="translate(0 -16.875)"
+                                                                                    width="72"></rect>
+                                                                            </clipPath>
+                                                                        </defs>
+                                                                    </svg>
+                                                                </div>
+                                                                <span>Modern</span>
+                                                            </label>
+                                                        </div>
+                                                        <div class="form-check d-inline p-0">
+                                                            <input class="form-check-input" type="radio"
+                                                                name="card_shape" value="sleek" id="sleek">
+                                                            <label class="form-check-label" for="sleek">
+                                                                <div class="shape_icon">
+                                                                    <svg viewBox="0 0 72 72" focusable="false"
+                                                                        class="chakra-icon chakra-icon css-n9imhz">
+                                                                        <g clip-path="url(#a)">
+                                                                            <rect fill="#F5F5F5" height="72"
+                                                                                rx="16" width="72"></rect>
+                                                                            <circle cx="36" cy="-6.75"
+                                                                                fill="currentColor" r="59.625"></circle>
+                                                                            <path d="M15.75 42.75h41.625v13.5H15.75z"
+                                                                                fill="#fff"></path>
+                                                                        </g>
+                                                                        <defs>
+                                                                            <clipPath id="a">
+                                                                                <rect fill="#fff" height="72"
+                                                                                    rx="16" width="72"></rect>
+                                                                            </clipPath>
+                                                                        </defs>
+                                                                    </svg>
+                                                                </div>
+                                                                <span>Sleek</span>
+                                                            </label>
+                                                        </div>
+                                                    </div>
                                                 </div>
 
                                                 <hr class="divider">
                                                 {{-- profile and cover photo --}}
-                                                <div class="pt-4">
+                                                <div class="pt-3">
                                                     <h5 class="heading">Add images</h5>
                                                     <div class="input_file">
                                                         <div class="form-group">
-                                                            <label class="custom_file text-center m-0" for="profile_image">
-                                                                <svg xmlns="http://www.w3.org/2000/svg" width="28"
-                                                                    height="28" viewBox="0 0 24 24" fill="none"
-                                                                    stroke="currentColor" stroke-width="2"
-                                                                    stroke-linecap="round" stroke-linejoin="round"
-                                                                    class="lucide lucide-plus">
-                                                                    <path d="M5 12h14" />
-                                                                    <path d="M12 5v14" />
-                                                                </svg> <br>
+                                                            <label class="custom_file text-center m-0"
+                                                                for="profile_image">
+                                                                <img src="{{ asset('assets/images/icons/plus.svg') }}"
+                                                                    alt="Profile Picture"> <br>
                                                                 <span>Profile Picture</span>
                                                             </label>
                                                             <input type="file" name="profile_image"
@@ -110,14 +203,8 @@
                                                         </div>
                                                         <div class="form-group">
                                                             <label class="custom_file text-center m-0" for="cover_photo">
-                                                                <svg xmlns="http://www.w3.org/2000/svg" width="25"
-                                                                    height="25" viewBox="0 0 24 24" fill="none"
-                                                                    stroke="currentColor" stroke-width="2"
-                                                                    stroke-linecap="round" stroke-linejoin="round"
-                                                                    class="lucide lucide-plus">
-                                                                    <path d="M5 12h14" />
-                                                                    <path d="M12 5v14" />
-                                                                </svg> <br>
+                                                                <img src="{{ asset('assets/images/icons/plus.svg') }}"
+                                                                    alt="Profile Picture"> <br>
                                                                 <span>Cover Photo</span>
                                                             </label>
                                                             <input type="file" name="cover_photo" class="form-control"
@@ -127,18 +214,25 @@
                                                 </div>
                                                 <hr class="divider">
                                                 {{-- color --}}
-                                                <div class="color pt-4 mb-4">
+                                                <div class="color pt-3 mb-3">
                                                     <div class="form-group">
                                                         <h5 class="heading">Color</h5>
                                                         <div class="d-sm-flex align-items-center align-items-center">
                                                             <div class="mb-2 mb-sm-0 mr-0 mr-sm-2">
                                                                 <div class="color_lists d-inline align-items-center">
                                                                     <div class="form-check d-inline">
+                                                                        <div class="premium_badge" data-toggle="tooltip"
+                                                                            data-placement="top"
+                                                                            title="Available  with taponlink professional">
+                                                                            <img src="{{ asset('assets/images/icons/premium-badge.svg') }}"
+                                                                                alt="Premium Badge">
+                                                                        </div>
                                                                         <button class="custom_color border-0 rounded-pill"
                                                                             type="button" data-toggle="collapse"
                                                                             data-target="#collapseExample"
                                                                             aria-expanded="false"
-                                                                            aria-controls="collapseExample"></button>
+                                                                            aria-controls="collapseExample">
+                                                                        </button>
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -214,18 +308,8 @@
                                                                         <span class="tooltip_custom" data-toggle="tooltip"
                                                                             data-placement="top"
                                                                             title="Card design, field icons, hashtags, @mentions">
-                                                                            <svg xmlns="http://www.w3.org/2000/svg"
-                                                                                width="16" height="16"
-                                                                                viewBox="0 0 24 24" fill="none"
-                                                                                stroke="#909090" stroke-width="2"
-                                                                                stroke-linecap="round"
-                                                                                stroke-linejoin="round"
-                                                                                class="lucide lucide-info">
-                                                                                <circle cx="12" cy="12"
-                                                                                    r="10" />
-                                                                                <path d="M12 16v-4" />
-                                                                                <path d="M12 8h.01" />
-                                                                            </svg>
+                                                                            <img src="{{ asset('assets/images/icons/info.svg') }}"
+                                                                                alt="info">
                                                                         </span>
                                                                     </label>
                                                                     <div class="input-group mb-3">
@@ -245,18 +329,8 @@
                                                                             <span class="tooltip_custom"
                                                                                 data-toggle="tooltip" data-placement="top"
                                                                                 title="Symbols inside icons">
-                                                                                <svg xmlns="http://www.w3.org/2000/svg"
-                                                                                    width="16" height="16"
-                                                                                    viewBox="0 0 24 24" fill="none"
-                                                                                    stroke="#909090" stroke-width="2"
-                                                                                    stroke-linecap="round"
-                                                                                    stroke-linejoin="round"
-                                                                                    class="lucide lucide-info">
-                                                                                    <circle cx="12" cy="12"
-                                                                                        r="10" />
-                                                                                    <path d="M12 16v-4" />
-                                                                                    <path d="M12 8h.01" />
-                                                                                </svg>
+                                                                                <img src="{{ asset('assets/images/icons/info.svg') }}"
+                                                                                    alt="info">
                                                                             </span>
                                                                         </label>
                                                                         <div class="input-group mb-3">
@@ -279,18 +353,8 @@
                                                                         <span class="tooltip_custom" data-toggle="tooltip"
                                                                             data-placement="top"
                                                                             title="Button Backgrounds">
-                                                                            <svg xmlns="http://www.w3.org/2000/svg"
-                                                                                width="16" height="16"
-                                                                                viewBox="0 0 24 24" fill="none"
-                                                                                stroke="#909090" stroke-width="2"
-                                                                                stroke-linecap="round"
-                                                                                stroke-linejoin="round"
-                                                                                class="lucide lucide-info">
-                                                                                <circle cx="12" cy="12"
-                                                                                    r="10" />
-                                                                                <path d="M12 16v-4" />
-                                                                                <path d="M12 8h.01" />
-                                                                            </svg>
+                                                                            <img src="{{ asset('assets/images/icons/info.svg') }}"
+                                                                                alt="info">
                                                                         </span>
                                                                     </label>
                                                                     <div class="input-group mb-3">
@@ -310,18 +374,8 @@
                                                                             <span class="tooltip_custom"
                                                                                 data-toggle="tooltip" data-placement="top"
                                                                                 title="Button Text">
-                                                                                <svg xmlns="http://www.w3.org/2000/svg"
-                                                                                    width="16" height="16"
-                                                                                    viewBox="0 0 24 24" fill="none"
-                                                                                    stroke="#909090" stroke-width="2"
-                                                                                    stroke-linecap="round"
-                                                                                    stroke-linejoin="round"
-                                                                                    class="lucide lucide-info">
-                                                                                    <circle cx="12" cy="12"
-                                                                                        r="10" />
-                                                                                    <path d="M12 16v-4" />
-                                                                                    <path d="M12 8h.01" />
-                                                                                </svg>
+                                                                                <img src="{{ asset('assets/images/icons/info.svg') }}"
+                                                                                    alt="info">
                                                                             </span>
                                                                         </label>
                                                                         <div class="input-group mb-3">
@@ -339,11 +393,10 @@
                                                             </div>
                                                         </div>
                                                     </div>
-
                                                 </div>
                                                 <hr class="divider">
                                                 {{-- Personal  --}}
-                                                <div class="pt-4">
+                                                <div class="pt-3">
                                                     <h5 class="heading">Personal</h5>
                                                     <div class="row">
                                                         <div class="col-lg-6">
@@ -418,7 +471,7 @@
                                                 </div>
                                                 <hr class="divider">
                                                 {{-- Affiliation --}}
-                                                <div class="pt-4">
+                                                <div class="pt-3">
                                                     <h5 class="heading">Affiliation</h5>
                                                     <div class="row">
                                                         <div class="col-lg-6">
@@ -452,18 +505,544 @@
                                                 </div>
                                             </div>
                                         </div>
+
                                         {{-- Social --}}
                                         <div class="tab-pane fade" id="nav-social" role="tabpanel"
                                             aria-labelledby="nav-social-tab">
-                                            <div class="">
-                                                fsd fsd fsd sdfsd fsdf sdfsd f
+                                            <div class="p-4">
+                                                <div class="row">
+                                                    <div class="col-md-6 col-lg-12 col-xl-6 mb-3">
+                                                        <div class="additional_fields">
+                                                            <div class="mb-3">
+                                                                <div class="title">
+                                                                    Additional Fields
+                                                                    <span class="tooltip_custom" data-toggle="tooltip" data-placement="top" title="" data-original-title="You can edit and sort these field">
+                                                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#909090" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-info">
+                                                                            <circle cx="12" cy="12" r="10"></circle>
+                                                                            <path d="M12 16v-4"></path>
+                                                                            <path d="M12 8h.01"></path>
+                                                                        </svg>
+                                                                    </span>
+                                                                </div>
+                                                            </div>
+
+
+                                                            {{-- add social  field --}}
+                                                            <div class="add_social_field mb-3 bg-white border-light p-3 shadow-sm">
+                                                                <div class="d-flex align-items-center justify-content-between mb-3">
+                                                                    <div class="d-flex align-items-center">
+                                                                        <div class="sort_bar mr-3">
+                                                                            <img src="{{ asset('assets/images/icons/sort.svg') }}" alt="Sort">
+                                                                        </div>
+                                                                        <div class="social_name">
+                                                                            Facebook
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="close">
+                                                                        <button type="button" class="remove border-0 bg-transparent" id="remove_facebook">
+                                                                            <img src="{{ asset('assets/images/icons/close.svg') }}" alt="Remove">
+                                                                        </button>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="input-form">
+                                                                    <div class="form-group">
+                                                                        <div class="input-group">
+                                                                            <span class="input-group-text bg-white border-right-0">
+                                                                                <i class="fab fa-facebook"></i>
+                                                                            </span>
+                                                                            <input type="text" name="facebook" id="facebook" class="form-control" placeholder="facebook.com/taponlink.com">
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="form-group m-0">
+                                                                        <div class="input-group">
+                                                                            <span class="input-group-text bg-white border-right-0" data-toggle="tooltip" data-placement="top" title="This is the text that apppers ont the card">
+                                                                                <img src="{{ asset('assets/images/icons/info.svg') }}" alt="info">
+                                                                            </span>
+                                                                            <input type="text" name="facebook_test" id="facebook_test" class="form-control" placeholder="Display Text">
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="add_social_field mb-3 bg-white border-light p-3 shadow-sm">
+                                                                <div class="d-flex align-items-center justify-content-between mb-3">
+                                                                    <div class="d-flex align-items-center">
+                                                                        <div class="sort_bar mr-3">
+                                                                            <img src="{{ asset('assets/images/icons/sort.svg') }}" alt="Sort">
+                                                                        </div>
+                                                                        <div class="social_name">
+                                                                            Whatsapp
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="close">
+                                                                        <button type="button" class="remove border-0 bg-transparent" id="remove_whatsapp">
+                                                                            <img src="{{ asset('assets/images/icons/close.svg') }}" alt="Remove">
+                                                                        </button>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="input-form">
+                                                                    <div class="form-group">
+                                                                        <div class="input-group">
+                                                                            <span class="input-group-text bg-white border-right-0">
+                                                                                <i class="fab fa-whatsapp"></i>
+                                                                            </span>
+                                                                            <input type="text" name="whatsapp" id="whatsapp" class="form-control" placeholder="whatsapp.com/taponlink.com">
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="form-group m-0">
+                                                                        <div class="input-group">
+                                                                            <span class="input-group-text bg-white border-right-0" data-toggle="tooltip" data-placement="top" title="This is the text that apppers ont the card">
+                                                                                <img src="{{ asset('assets/images/icons/info.svg') }}" alt="info">
+                                                                            </span>
+                                                                            <input type="text" name="whatsapp_test" id="whatsapp_test" class="form-control" placeholder="Display Text">
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6 col-lg-12 col-xl-6">
+                                                        <div class="social_lists">
+                                                            <div class="mb-3">
+                                                                <h4 class="heading">social</h4>
+                                                                <div class="input-group">
+                                                                    <input type="text" name="social" id="social"
+                                                                        class="form-control" placeholder="Search">
+                                                                </div>
+                                                            </div>
+                                                            {{-- most popular --}}
+                                                            <div class="mb-3">
+                                                                <div class="social_wrap">
+                                                                    <h6 class="mb-2">Most Popular</h6>
+                                                                    <ul>
+                                                                        <li>
+                                                                            <button type="button" class="btn btn-social">
+                                                                                <i class="fas fa-globe"></i>
+                                                                                <span>Website</span>
+                                                                            </button>
+                                                                        </li>
+                                                                        <li>
+                                                                            <button type="button" class="btn btn-social">
+                                                                                <i class="fas fa-link"></i>
+                                                                                <span>Link</span>
+                                                                            </button>
+                                                                        </li>
+                                                                        <li>
+                                                                            <button type="button" class="btn btn-social">
+                                                                                <i class="fab fa-instagram"></i>
+                                                                                <span>Instagram</span>
+                                                                            </button>
+                                                                        </li>
+                                                                        <li>
+                                                                            <button type="button" class="btn btn-social">
+                                                                                <i class="fas fa-envelope"></i>
+                                                                                <span>Email</span>
+                                                                            </button>
+                                                                        </li>
+                                                                        <li>
+                                                                            <button type="button" class="btn btn-social">
+                                                                                <i class="fab fa-linkedin"></i>
+                                                                                <span>LinkedIn</span>
+                                                                            </button>
+                                                                        </li>
+                                                                        <li>
+                                                                            <button type="button" class="btn btn-social">
+                                                                                <i class="fab fa-facebook"></i>
+                                                                                <span>Facebook</span>
+                                                                            </button>
+                                                                        </li>
+                                                                    </ul>
+                                                                </div>
+                                                            </div>
+
+                                                            {{-- social --}}
+                                                            <div class="mb-3">
+                                                                <div class="social_wrap">
+                                                                    <h6 class="mb-2">Social</h6>
+                                                                    <ul>
+                                                                        <li>
+                                                                            <button type="button" class="btn btn-social">
+                                                                                <i class="fab fa-x"></i>
+                                                                                <span>X.com</span>
+                                                                            </button>
+                                                                        </li>
+                                                                        <li>
+                                                                            <button type="button" class="btn btn-social">
+                                                                                <i class="fab fa-facebook"></i>
+                                                                                <span>Facebook</span>
+                                                                            </button>
+                                                                        </li>
+                                                                        <li>
+                                                                            <button type="button" class="btn btn-social">
+                                                                                <i class="fab fa-instagram"></i>
+                                                                                <span>Instagram</span>
+                                                                            </button>
+                                                                        </li>
+                                                                        <li>
+                                                                            <button type="button" class="btn btn-social">
+                                                                                <i class="fab fa-snapchat-ghost"></i>
+                                                                                <span>Snapchat</span>
+                                                                            </button>
+                                                                        </li>
+                                                                        <li>
+                                                                            <button type="button" class="btn btn-social">
+                                                                                <i class="fab fa-linkedin"></i>
+                                                                                <span>Linkedin</span>
+                                                                            </button>
+                                                                        </li>
+                                                                        <li>
+                                                                            <button type="button" class="btn btn-social">
+                                                                                <i class="fab fa-pinterest"></i>
+                                                                                <span>Pinterest</span>
+                                                                            </button>
+                                                                        </li>
+                                                                        <li>
+                                                                            <button type="button" class="btn btn-social">
+                                                                                <i class="fab fa-tiktok"></i>
+                                                                                <span>TikTok</span>
+                                                                            </button>
+                                                                        </li>
+                                                                        <li>
+                                                                            <button type="button" class="btn btn-social">
+                                                                                <i class="fab fa-xing"></i>
+                                                                                <span>Xing</span>
+                                                                            </button>
+                                                                        </li>
+                                                                    </ul>
+                                                                </div>
+                                                            </div>
+
+                                                            {{-- Communication --}}
+                                                            <div class="mb-3">
+                                                                <div class="social_wrap">
+                                                                    <h6 class="mb-2">Communication</h6>
+                                                                    <ul>
+                                                                        <li>
+                                                                            <button type="button" class="btn btn-communication">
+                                                                                <i class="fab fa-whatsapp"></i>
+                                                                                <span>WhatsApp</span>
+                                                                            </button>
+                                                                        </li>
+                                                                        <li>
+                                                                            <button type="button" class="btn btn-communication">
+                                                                                <i class="fab fa-telegram-plane"></i>
+                                                                                <span>Telegram</span>
+                                                                            </button>
+                                                                        </li>
+                                                                        <li>
+                                                                            <button type="button" class="btn btn-communication">
+                                                                                <i class="fab fa-discord"></i>
+                                                                                <span>Discord</span>
+                                                                            </button>
+                                                                        </li>
+                                                                        <li>
+                                                                            <button type="button" class="btn btn-communication">
+                                                                                <i class="fab fa-weixin"></i>
+                                                                                <span>WeChat</span>
+                                                                            </button>
+                                                                        </li>
+                                                                        <li>
+                                                                            <button type="button" class="btn btn-communication">
+                                                                                <i class="fab fa-line"></i>
+                                                                                <span>Line</span>
+                                                                            </button>
+                                                                        </li>
+                                                                        <li>
+                                                                            <button type="button" class="btn btn-communication">
+                                                                                <i class="fa-brands fa-signal-messenger"></i>
+                                                                                <span>Signal</span>
+                                                                            </button>
+                                                                        </li>
+                                                                        <li>
+                                                                            <button type="button" class="btn btn-communication">
+                                                                                <i class="fas fa-envelope"></i>
+                                                                                <span>Email</span>
+                                                                            </button>
+                                                                        </li>
+                                                                        <li>
+                                                                            <button type="button" class="btn btn-communication">
+                                                                                <i class="fas fa-phone"></i>
+                                                                                <span>Phone</span>
+                                                                            </button>
+                                                                        </li>
+                                                                    </ul>
+                                                                </div>
+                                                            </div>
+
+                                                            {{-- Conferencing --}}
+                                                            <div class="mb-3">
+                                                                <div class="social_wrap">
+                                                                    <h6 class="mb-2">Conferencing</h6>
+                                                                    <ul>
+                                                                        <li>
+                                                                            <button type="button" class="btn btn-conferencing">
+                                                                                <i class="fa-solid fa-video"></i>
+                                                                                <span>Zoom</span>
+                                                                            </button>
+                                                                        </li>
+                                                                        <li>
+                                                                            <button type="button" class="btn btn-conferencing">
+                                                                                <i class="fa-solid fa-people-group"></i>
+                                                                                <span>Teams</span>
+                                                                            </button>
+                                                                        </li>
+                                                                        <li>
+                                                                            <button type="button" class="btn btn-conferencing">
+                                                                                <i class="fa-regular fa-handshake"></i>
+                                                                                <span>Meet</span>
+                                                                            </button>
+                                                                        </li>
+                                                                        <li>
+                                                                            <button type="button" class="btn btn-conferencing">
+                                                                                <i class="fab fa-skype"></i>
+                                                                                <span>Skype</span>
+                                                                            </button>
+                                                                        </li>
+                                                                        <li>
+                                                                            <button type="button" class="btn btn-conferencing">
+                                                                                <i class="fa-brands fa-skype"></i>
+                                                                                <span>Webex</span>
+                                                                            </button>
+                                                                        </li>
+                                                                    </ul>
+                                                                </div>
+                                                            </div>
+
+                                                            {{-- Payment --}}
+                                                            <div class="mb-3">
+                                                                <div class="social_wrap">
+                                                                    <h6 class="mb-2">Payment</h6>
+                                                                    <ul>
+                                                                        <li>
+                                                                            <button type="button" class="btn btn-payment">
+                                                                                <i class="fa-brands fa-vimeo-v"></i>
+                                                                                <span>Venmo</span>
+                                                                            </button>
+                                                                        </li>
+                                                                        <li>
+                                                                            <button type="button" class="btn btn-payment">
+                                                                                <i class="fab fa-cc-paypal"></i>
+                                                                                <span>PayPal</span>
+                                                                            </button>
+                                                                        </li>
+                                                                        <li>
+                                                                            <button type="button" class="btn btn-payment">
+                                                                                <i class="fab fa-cc-apple-pay"></i>
+                                                                                <span>Cash App</span>
+                                                                            </button>
+                                                                        </li>
+                                                                        <li>
+                                                                            <button type="button" class="btn btn-payment">
+                                                                                <i class="fa-solid fa-z"></i>
+                                                                                <span>Zelle</span>
+                                                                            </button>
+                                                                        </li>
+                                                                    </ul>
+                                                                </div>
+                                                            </div>
+
+
+                                                            {{-- Video --}}
+                                                            <div class="mb-3">
+                                                                <div class="social_wrap">
+                                                                    <h6 class="mb-2">Video</h6>
+                                                                    <ul>
+                                                                        <li>
+                                                                            <button type="button" class="btn btn-conferencing">
+                                                                                <i class="fab fa-youtube"></i>
+                                                                                <span>YouTube</span>
+                                                                            </button>
+                                                                        </li>
+                                                                        <li>
+                                                                            <button type="button" class="btn btn-conferencing">
+                                                                                <i class="fab fa-vimeo-v"></i>
+                                                                                <span>Vimeo</span>
+                                                                            </button>
+                                                                        </li>
+                                                                        <li>
+                                                                            <button type="button" class="btn btn-conferencing">
+                                                                                <i class="fab fa-tiktok"></i>
+                                                                                <span>TikTok</span>
+                                                                            </button>
+                                                                        </li>
+                                                                        <li>
+                                                                            <button type="button" class="btn btn-conferencing">
+                                                                                <i class="fab fa-twitch"></i>
+                                                                                <span>Twitch</span>
+                                                                            </button>
+                                                                        </li>
+                                                                    </ul>
+                                                                </div>
+                                                            </div>
+
+                                                            {{-- Music --}}
+                                                            <div class="mb-3">
+                                                                <div class="social_wrap">
+                                                                    <h6 class="mb-2">Music</h6>
+                                                                    <ul>
+                                                                        <li>
+                                                                            <button type="button" class="btn btn-conferencing">
+                                                                                <i class="fab fa-spotify"></i>
+                                                                                <span>Spotify</span>
+                                                                            </button>
+                                                                        </li>
+                                                                        <li>
+                                                                            <button type="button" class="btn btn-conferencing">
+                                                                                <i class="fab fa-apple"></i>
+                                                                                <span>Apple Music</span>
+                                                                            </button>
+                                                                        </li>
+                                                                        <li>
+                                                                            <button type="button" class="btn btn-conferencing">
+                                                                                <i class="fab fa-soundcloud"></i>
+                                                                                <span>SoundCloud</span>
+                                                                            </button>
+                                                                        </li>
+                                                                    </ul>
+                                                                </div>
+                                                            </div>
+
+                                                            {{-- Design --}}
+                                                            <div class="mb-3">
+                                                                <div class="social_wrap">
+                                                                    <h6 class="mb-2">Design</h6>
+                                                                    <ul>
+                                                                        <li>
+                                                                            <button type="button" class="btn btn-conferencing">
+                                                                                <i class="fab fa-behance"></i>
+                                                                                <span>Behance</span>
+                                                                            </button>
+                                                                        </li>
+                                                                        <li>
+                                                                            <button type="button" class="btn btn-conferencing">
+                                                                                <i class="fab fa-dribbble"></i>
+                                                                                <span>Dribbble</span>
+                                                                            </button>
+                                                                        </li>
+                                                                    </ul>
+                                                                </div>
+                                                            </div>
+
+                                                            {{-- Gaming --}}
+                                                            <div class="mb-3">
+                                                                <div class="social_wrap">
+                                                                    <h6 class="mb-2">Gaming</h6>
+                                                                    <ul>
+                                                                        <li>
+                                                                            <button type="button" class="btn btn-conferencing">
+                                                                                <i class="fab fa-playstation"></i>
+                                                                                <span>PSN</span>
+                                                                            </button>
+                                                                        </li>
+                                                                        <li>
+                                                                            <button type="button" class="btn btn-conferencing">
+                                                                                <i class="fab fa-xbox"></i>
+                                                                                <span>Xbox Live</span>
+                                                                            </button>
+                                                                        </li>
+                                                                        <li>
+                                                                            <button type="button" class="btn btn-conferencing">
+                                                                                <i class="fa-solid fa-gamepad"></i>
+                                                                                <span>Nintendo</span>
+                                                                            </button>
+                                                                        </li>
+                                                                        <li>
+                                                                            <button type="button" class="btn btn-conferencing">
+                                                                                <i class="fab fa-twitch"></i>
+                                                                                <span>Twitch</span>
+                                                                            </button>
+                                                                        </li>
+                                                                    </ul>
+                                                                </div>
+                                                            </div>
+
+                                                            {{-- others --}}
+                                                            <div class="mb-3">
+                                                                <div class="social_wrap">
+                                                                    <h6 class="mb-2">Other</h6>
+                                                                    <ul>
+                                                                        <li>
+                                                                            <button type="button" class="btn btn-conferencing">
+                                                                                <i class="fas fa-globe"></i>
+                                                                                <span>Website</span>
+                                                                            </button>
+                                                                        </li>
+                                                                        <li>
+                                                                            <button type="button" class="btn btn-conferencing">
+                                                                                <i class="fas fa-link"></i>
+                                                                                <span>Link</span>
+                                                                            </button>
+                                                                        </li>
+                                                                        <li>
+                                                                            <button type="button" class="btn btn-conferencing">
+                                                                                <i class="fab fa-github"></i>
+                                                                                <span>GitHub</span>
+                                                                            </button>
+                                                                        </li>
+                                                                        <li>
+                                                                            <button type="button" class="btn btn-conferencing">
+                                                                                <i class="fas fa-calendar-alt"></i>
+                                                                                <span>Calendly</span>
+                                                                            </button>
+                                                                        </li>
+                                                                        <li>
+                                                                            <button type="button" class="btn btn-conferencing">
+                                                                                <i class="fas fa-file-pdf"></i>
+                                                                                <span>PDF</span>
+                                                                            </button>
+                                                                        </li>
+                                                                        <li>
+                                                                            <button type="button" class="btn btn-conferencing">
+                                                                                <i class="fab fa-patreon"></i>
+                                                                                <span>Patreon</span>
+                                                                            </button>
+                                                                        </li>
+                                                                        <li>
+                                                                            <button type="button" class="btn btn-conferencing">
+                                                                                <i class="fas fa-calendar-check"></i>
+                                                                                <span>Bookings</span>
+                                                                            </button>
+                                                                        </li>
+                                                                        <li>
+                                                                            <button type="button" class="btn btn-conferencing">
+                                                                                <i class="fas fa-sticky-note"></i>
+                                                                                <span>Note</span>
+                                                                            </button>
+                                                                        </li>
+                                                                        <li>
+                                                                            <button type="button" class="btn btn-conferencing">
+                                                                                <i class="fab fa-yelp"></i>
+                                                                                <span>Yelp</span>
+                                                                            </button>
+                                                                        </li>
+                                                                        <li>
+                                                                            <button type="button" class="btn btn-conferencing">
+                                                                                <i class="fas fa-map-marker-alt"></i>
+                                                                                <span>Address</span>
+                                                                            </button>
+                                                                        </li>
+                                                                        <li>
+                                                                            <button type="button" class="btn btn-conferencing">
+                                                                                <i class="fas fa-calendar-day"></i>
+                                                                                <span>Important Date</span>
+                                                                            </button>
+                                                                        </li>
+                                                                    </ul>
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+                                                </div>
                                             </div>
                                         </div>
+
                                         {{-- Advance --}}
                                         <div class="tab-pane fade" id="nav-advance" role="tabpanel"
                                             aria-labelledby="nav-advance-tab">
-                                            <div class="">
-                                                fsd fsd fsd sdfsd fsdf sdfsd f
+                                            <div class="p-4">
+                                                Advance
                                             </div>
                                         </div>
                                     </div>
@@ -492,10 +1071,10 @@
         $(document).ready(function() {
             // hide base color
             $('#collapseExample').on('show.bs.collapse', function() {
-                $('input[name="color"]').prop('checked', false);
+                $('.color_lists input[name="color"]').prop('checked', false);
             });
 
-            $('input[name="color"]').on('change', function() {
+            $('.color_lists input[name="color"]').on('change', function() {
                 $('#collapseExample').collapse('hide');
             });
 
@@ -503,6 +1082,8 @@
             $('.base_colors input[type="color"]').on('input', function() {
                 $(this).closest('.input-group').find('input[type="text"]').val($(this).val());
             });
+
+
 
         });
     </script>
