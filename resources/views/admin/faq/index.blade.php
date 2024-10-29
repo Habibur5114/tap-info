@@ -82,17 +82,23 @@
                                                         <div class="dropdown-menu">
                                                             @if (Auth::user()->can('admin.faq.view'))
                                                                 <a href="{{ route('admin.faq.view', $row->id) }}"
-                                                                    class="dropdown-item">View</a>
+                                                                    class="dropdown-item">
+                                                                    <i class="fa-solid fa-eye"></i> View
+                                                                </a>
                                                             @endif
 
                                                             @if (Auth::user()->can('admin.faq.edit'))
                                                                 <a href="{{ route('admin.faq.edit', $row->id) }}"
-                                                                    class="dropdown-item">Edit</a>
+                                                                    class="dropdown-item">
+                                                                    <i class="fa-regular fa-pen-to-square"></i> Edit
+                                                                </a>
                                                             @endif
 
                                                             @if (Auth::user()->can('admin.faq.delete'))
                                                                 <a href="{{ route('admin.faq.delete', $row->id) }}"
-                                                                    id="deleteData" class="dropdown-item">Delete</a>
+                                                                    id="deleteData" class="dropdown-item">
+                                                                    <i class="fa-solid fa-trash-can"></i> Delete
+                                                                </a>
                                                             @endif
                                                         </div>
                                                     </div>

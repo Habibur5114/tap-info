@@ -83,7 +83,7 @@
                                                 <tr>
                                                     <td>{{ $key + 1 }}</td>
                                                     <td>
-                                                        <img src="{{getProfile($row->image)}}" alt="" height="40" >
+                                                        <img src="{{getProfile($row->image)}}" class="img-fluid" alt="" width="80" height="80" >
                                                     </td>
                                                     <td>
                                                         <div>
@@ -106,10 +106,10 @@
                                                     <td>
                                                         @if ($row->status == 1)
                                                             <span
-                                                                class="badge badge-success">{{ __('Published') }}</span>
+                                                                class="text-success">{{ __('Published') }}</span>
                                                         @else
                                                             <span
-                                                                class="badge badge-danger">{{ __('Unpublished') }}</span>
+                                                                class="text-danger">{{ __('Unpublished') }}</span>
                                                         @endif
                                                     </td>
                                                     <td>{{ $row->created_at }}</td>

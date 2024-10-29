@@ -16,25 +16,8 @@
 
 @section('content')
 <div class="content-wrapper">
-    <div class="content-header">
-        <div class="container-fluid">
-            <div class="row mb-2">
-                <div class="col-sm-6">
-                    <h1 class="m-0">{{ $data['title'] ?? '' }}</h1>
-                </div>
-                <div class="col-sm-6">
-                    <ol class="breadcrumb float-sm-right">
-                        <li class="breadcrumb-item"><a href="{{ route('admin.cpage.index') }}">Manage {{ $data['title'] ?? '' }}</a>
-                        </li>
-                        <li class="breadcrumb-item active">{{ $data['title'] ?? '' }}</li>
-                    </ol>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <div class="content">
-        <div class="container-fluid">
+        <div class="container-fluid pt-3">
             <div class="row">
                 <div class="col-12">
                     <div class="card">
@@ -45,7 +28,7 @@
                                 </div>
                                 <div class="col-6">
                                     <div class="float-right">
-                                        <a href="{{ route('admin.cpage.index') }}" class="btn btn-primary btn-sm">Back</a>
+                                        <a href="{{ route('admin.cpage.index') }}" class="btn btn-primary btn-sm">{{__('main.back')}}</a>
                                     </div>
                                 </div>
                             </div>
@@ -53,25 +36,25 @@
 
                         <table class="table">
                             <tr>
-                                <td style="width:10%;">Page Name :</td>
+                                <td style="width:10%;">{{__('main.page_name')}} :</td>
                                 <td>{{ $row->title }}</td>
                             </tr>
                             <tr>
-                                <td>Page Slug :</td>
+                                <td>{{__('main.page_slug')}} :</td>
                                 <td>{{ $row->url_slug }}</td>
                             </tr>
                             <tr>
-                                <td>Publihed Status :</td>
+                                <td>{{__('main.published_status')}} :</td>
                                 <td>
                                     @if ($row->is_active == 1)
-                                        <span class="badge badge-success">Active</span>
+                                        <span class="badge badge-success">{{__('main.active')}}</span>
                                     @else
-                                        <span class="badge badge-danger">Inactive</span>
+                                        <span class="badge badge-danger">{{__('main.inactive')}}</span>
                                     @endif
                                 </td>
                             </tr>
                             <tr>
-                                <td  colspan="2">Description :
+                                <td  colspan="2">{{__('main.description')}} :
                                     <br>
                                     {!! $row->body !!}
                                 </td>

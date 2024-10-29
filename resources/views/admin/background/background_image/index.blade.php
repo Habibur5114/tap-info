@@ -61,9 +61,13 @@
                                                             </button>
                                                             <div class="dropdown-menu">
                                                                 <a href="{{ route('admin.background-image.edit', $row->id) }}"
-                                                                    class="dropdown-item edit">Edit</a>
+                                                                    class="dropdown-item edit">
+                                                                    <i class="fa-regular fa-pen-to-square"></i> Edit
+                                                                </a>
                                                                 <a href="{{ route('admin.background-image.delete', $row->id) }}"
-                                                                    id="deleteData" class="dropdown-item">Delete</a>
+                                                                    id="deleteData" class="dropdown-item">
+                                                                    <i class="fa-solid fa-trash-can"></i> Delete
+                                                                </a>
                                                             </div>
                                                         </div>
 

@@ -118,8 +118,8 @@ class CustomerController extends Controller
             $customer->email         = $request->email;
             $customer->password      = Hash::make($request->password);
             $customer->phone         = $request->phone;
-            $customer->dial_code     = $request->country_code;
-            $customer->country_code  = $request->country_name;
+            $customer->phone_code     = $request->dial_code;
+            // $customer->country_code  = $request->country_name;
             $customer->image         = $imageName;
             $customer->address       = $request->address;
             $customer->status        = $request->status;
@@ -163,7 +163,7 @@ class CustomerController extends Controller
         if (is_null($this->user) || !$this->user->can('admin.customer.edit')) {
             abort(403, 'Sorry !! You are Unauthorized.');
         }
-        $data['title'] = __('messages.crud.user_edit');
+        $data['title'] = __('main.customer_edit');
         $data['user'] = User::find($id);
         $data['role'] = Role::orderBy('name', 'asc')->get();
         return view('admin.customer.edit', compact('data'));
@@ -279,7 +279,7 @@ class CustomerController extends Controller
         if (is_null($this->user) ||!$this->user->can('admin.customer.edit')) {
             abort(403, 'Sorry!! You are Unauthorized.');
         }
-        $data['title'] =  __('messages.crud.customer_view');
+        $data['title'] =  __('main.customer_view');
         $data['user'] = User::with('userPlan', 'card')->find($id);
         $data['cards'] = Card::where('user_id', $id)->withCount('analytics')->orderBy('id', 'desc')->get();
         return view('admin.customer.view', compact('data'));

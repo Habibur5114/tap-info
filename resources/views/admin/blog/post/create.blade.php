@@ -1,13 +1,38 @@
 @extends('admin.layouts.master')
+@section('title') {{ $data['title'] ?? '' }} @endsection
 @section('blogDropdown', 'menu-open')
 @section('blog-post', 'active')
 @push('style')
     <link href="https://cdn.jsdelivr.net/npm/@yaireo/tagify/dist/tagify.css" rel="stylesheet" type="text/css" />
+    <style>
+        .hr-text {
+            display: flex;
+            align-items: center;
+            margin: 2rem 0;
+            font-size: .825rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .04em;
+            line-height: 1rem;
+            color: #6c7a91;
+            height: 1px;
+        }
+        .hr-text:before {
+            content: "";
+            margin-right: .5rem;
+        }
+        .hr-text:after, .hr-text:before {
+            flex: 1 1 auto;
+            height: 1px;
+            background-color: #dce1e7;
+        }
+        .hr-text:after {
+            content: "";
+            margin-left: .5rem;
+        }
+    </style>
 @endpush
-{{-- @section('blogDropdown', 'menu-open')
-@section('blockDropdownMenu', 'd-block')
-@section('post_create', 'active') --}}
-@section('title') {{ $data['title'] ?? '' }} @endsection
+
 @section('content')
     <div class="content-wrapper">
 
@@ -37,7 +62,7 @@
                                     <div class="row">
                                         <div class="col-lg-12">
                                             <div class="form-group">
-                                                <label for="featured" class="form-lable">Featured Post</label>
+                                                <label for="featured" class="form-lable">{{__('main.featured_post')}}</label>
                                                 <div class="custom-control custom-switch">
                                                     <input type="checkbox" name="is_featured" id="featured"
                                                         class="custom-control-input" value="1">
@@ -47,7 +72,7 @@
                                         </div>
                                         <div class="col-lg-6">
                                             <div class="form-group">
-                                                <label for="image" class="form-lable">Featured Image <span
+                                                <label for="image" class="form-lable">{{__('main.image')}} <span
                                                         class="text-danger">*</span></label>
                                                 <input type="file" name="image" id="image" class="form-control"
                                                     required>
@@ -55,52 +80,87 @@
                                         </div>
                                         <div class="col-lg-6">
                                             <div class="form-group">
-                                                <label for="title" class="form-lable">Post Title <span
+                                                <label for="title" class="form-lable">{{__('main.title')}} <span
                                                         class="text-danger">*</span></label>
                                                 <input type="text" name="title" id="title"
                                                     value="{{ old('title') }}" class="form-control"
-                                                    placeholder="Enter your post title" required>
+                                                    placeholder="{{__('main.title')}}" required>
                                             </div>
                                         </div>
                                         <div class="col-lg-12">
                                             <div class="form-group">
-                                                <label for="title" class="form-lable">Tags</label>
+                                                <label for="title" class="form-lable">{{__('main.tags')}}</label>
                                                 <input type="text" name="tags[]" id="tags"
                                                     class="form-control tags" data-role="tagsinput" required="required"
-                                                    placeholder="Tags">
+                                                    placeholder="Tags"  value="{{ old('tags') ? implode(',', old('tags')) : '' }}">
                                             </div>
                                         </div>
                                         <div class="col-lg-6">
                                             <div class="form-group">
-                                                <label for="category" class="form-lable">Category <span
+                                                <label for="category" class="form-lable">{{__('main.category')}} <span
                                                         class="text-danger">*</span></label>
                                                 <select name="category_id" id="category_id" class="form-control"
                                                     required="required">
-                                                    <option value="" class="d-none">-- Select Category --</option>
+                                                    <option value="" class="d-none">-- {{__('main.select_category')}} --</option>
                                                     @foreach ($data['bog_category'] as $category)
-                                                        <option value="{{ $category->id }}">{{ $category->name }}</option>
+                                                        <option value="{{ $category->id }}" {{old('category_id') == $category->id ? 'selected' : ''}}>{{ $category->name }}</option>
                                                     @endforeach
                                                 </select>
                                             </div>
                                         </div>
                                         <div class="col-lg-6">
                                             <div class="form-group">
-                                                <label for="status" class="form-lable">Published Status</label>
+                                                <label for="status" class="form-lable">{{__('main.published_status')}}</label>
                                                 <select name="status" id="status" class="form-control">
-                                                    <option value="1">Published</option>
-                                                    <option value="0">Unpublished</option>
+                                                    <option value="1">{{__('main.published')}}</option>
+                                                    <option value="0">{{__('main.unpublished')}}</option>
                                                 </select>
                                             </div>
                                         </div>
                                         <div class="col-12">
                                             <div class="form-group">
-                                                <label for="status" class="form-lable">Description</label>
-                                                <textarea name="details" id="summernote" class="summernote" cols="30" rows="5" class="form-control">{{ old('description') }}</textarea>
+                                                <label for="status" class="form-lable">{{__('main.short_description')}}<span
+                                                    class="text-danger">*</span></label>
+                                                <textarea name="short_description" class="form-control" required>{{ old('short_description') }}</textarea>
+                                            </div>
+                                        </div>
+                                        <div class="col-12">
+                                            <div class="form-group">
+                                                <label for="status" class="form-lable">{{__('main.description')}}</label>
+                                                <textarea name="details" id="summernote" cols="30" rows="5" class="form-control summernote">{{ old('description') }}</textarea>
+                                            </div>
+                                        </div>
+                                        <div class="hr-text col-lg-12">{{__('main.meta_information')}}</div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label for="meta_title" class="form-lable">{{__('main.meta_title')}}
+                                                    <span class="text-danger">*</span>
+                                                    <span class="ml-2 text-info"> ( {{ __('main.meta_title_hint') }} )</span>
+                                                </label>
+                                                <input type="text" name="meta_title" id="meta_title" placeholder="{{__('main.meta_title')}}"
+                                                    class="form-control" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label for="meta_keywords" class="form-lable">{{__('main.meta_keywords')}} <span class="text-danger">*</span> </label>
+                                                <input type="text" name="meta_keywords" id="meta_keywords" placeholder="{{__('main.meta_keywords')}}"
+                                                    class="form-control"  value="{{ old('meta_keywords') }}" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-12">
+                                            <div class="form-group">
+                                                <label for="meta_description" class="form-lable">{{__('main.meta_description')}}
+                                                    <span class="text-danger">*</span>
+                                                    <span class="ml-2 text-info">( {{ __('main.meta_description_hint') }} )</span>
+                                                </label>
+                                                <textarea name="meta_description" cols="30" rows="5" id="meta_description"
+                                                    class="form-control" placeholder="{{__('main.meta_description')}}">{{old('meta_description')}}</textarea>
                                             </div>
                                         </div>
                                         <div class="col-lg-4">
                                             <div class="form-group">
-                                                <button type="submit" class="btn btn-success">Add post</button>
+                                                <button type="submit" class="btn btn-primary">{{__('main.save')}}</button>
                                             </div>
                                         </div>
                                     </div>

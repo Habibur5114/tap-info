@@ -38,7 +38,7 @@ $row = $data['row'];
                                 </div>
                                 <div class="col-6">
                                     <div class="float-right">
-                                        <a href="{{ route('admin.blog-post.index') }}" class="btn btn-primary btn-sm">Back</a>
+                                        <a href="{{ route('admin.blog-post.index') }}" class="btn btn-primary btn-sm">{{__('main.back')}}</a>
                                     </div>
                                 </div>
                             </div>
@@ -110,7 +110,7 @@ $row = $data['row'];
                                     </div>
                                     <div class="col-lg-4">
                                         <div class="form-group">
-                                            <button type="submit" class="btn btn-success">Update</button>
+                                            <button type="submit" class="btn btn-primary">{{__('main.update')}}</button>
                                         </div>
                                     </div>
                                 </div>

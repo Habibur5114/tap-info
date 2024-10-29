@@ -59,9 +59,13 @@
                                                             </button>
                                                             <div class="dropdown-menu">
                                                                 <a href="javascript:void(0)" class="dropdown-item edit"
-                                                                    data-id="{{ $row->id }}">Edit</a>
+                                                                    data-id="{{ $row->id }}">
+                                                                    <i class="fa-regular fa-pen-to-square"></i> Edit
+                                                                </a>
                                                                 <a href="{{ route('admin.background-category.delete', $row->id) }}"
-                                                                    id="deleteData" class="dropdown-item">Delete</a>
+                                                                    id="deleteData" class="dropdown-item">
+                                                                    <i class="fa-solid fa-trash-can"></i> Delete
+                                                                </a>
                                                             </div>
                                                         </div>
                                                     </td>

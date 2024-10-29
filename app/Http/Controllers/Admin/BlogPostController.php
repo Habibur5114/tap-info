@@ -62,12 +62,16 @@ class BlogPostController extends Controller
 
         DB::beginTransaction();
         $this->validate($request, [
-            'title'         => 'required|max:150',
-            'tags'          => 'required',
-            'category_id'   => 'required',
-            'status'        => 'required',
-            'details'       => 'required',
-            'image'         => 'required'
+            'title'             => 'required|max:150',
+            'tags'              => 'required',
+            'category_id'       => 'required',
+            'status'            => 'required',
+            'details'           => 'required',
+            'image'             => 'required',
+            'short_description' => 'required|max:160',
+            'meta_title'        =>'required|max:60',
+            'meta_keywords'     =>'required',
+            'meta_description'  =>'required|max:160'
 
         ]);
         try {
@@ -99,16 +103,21 @@ class BlogPostController extends Controller
                 $imagePath  = $file_path . '/' . $imageName;
 
             }
-            $blog_post              = new Blog();
-            $blog_post->user_id     = Auth::id();
-            $blog_post->title       = $request->title;
-            $blog_post->slug        = Str::slug($request->title);
-            $blog_post->category_id = $request->category_id;
-            $blog_post->image       = $imagePath;
-            $blog_post->status      = $request->status;
-            $blog_post->tags        = json_encode($request->tags, true);
-            $blog_post->description = $request->details;
-            $blog_post->is_featured = $request->has('is_featured') ? 1 : 0;
+            $blog_post                    = new Blog();
+            $blog_post->user_id           = Auth::id();
+            $blog_post->title             = $request->title;
+            $blog_post->slug              = Str::slug($request->title);
+            $blog_post->category_id       = $request->category_id;
+            $blog_post->image             = $imagePath;
+            $blog_post->status            = $request->status;
+            $blog_post->tags              = json_encode($request->tags, true);
+            $blog_post->description       = $request->details;
+            $blog_post->short_description = $request->short_description;
+            $blog_post->is_featured       = $request->has('is_featured') ? 1 : 0;
+            $blog_post->meta_title        = $request->meta_title;
+            $blog_post->meta_keyword      = $request->meta_keywords;
+            $blog_post->meta_description  = $request->meta_description;
+
             $blog_post->save();
         } catch (\Exception $e) {
             DB::rollback();
