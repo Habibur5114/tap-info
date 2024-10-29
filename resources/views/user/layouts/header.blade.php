@@ -58,15 +58,21 @@
                 </div>
         </li>
 
+
         <li class="nav-item userDropdown">
-            <div class="user_downdown d-flex align-items-center" data-toggle="dropdown">
-                <div class="mr-0 mr-sm-3">
-                    <img src="{{ getProfile(auth()->user()->image) }}" class="rounded-pill" width="40"
-                        alt="">
+            <div class="user_downdown d-flex align-items-center justify-content-between" data-toggle="dropdown">
+                <div class="d-flex align-items-center">
+                    <div class="mr-0 mr-sm-3">
+                        <img src="{{ getProfile(auth()->user()->image) }}" class="rounded-pill" width="40"
+                            alt="">
+                    </div>
+                    <div class="d-none d-sm-block">
+                        <h6 class="m-0">{{ Auth::user()->name ?? '' }} {{ Auth::user()->last_name ?? '' }}</h6>
+                        <span>{{ Auth::user()->email ?? '' }}</span>
+                    </div>
                 </div>
-                <div class="d-none d-sm-block">
-                    <h6 class="m-0">{{ Auth::user()->name ?? '' }} {{ Auth::user()->last_name ?? '' }}</h6>
-                    <span>{{ Auth::user()->email ?? '' }}</span>
+                <div class="">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down"><path d="m6 9 6 6 6-6"/></svg>
                 </div>
             </div>
             <div class="dropdown-menu dropdown-menu-right">
