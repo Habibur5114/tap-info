@@ -42,7 +42,7 @@
             object-fit: contain;
         }
     </style>
-    
+
     @stack('style')
     <link href="https://adminlte.io/themes/v3/plugins/summernote/summernote-bs4.min.css" rel="stylesheet">
     <link href="//cdn.datatables.net/1.10.21/css/jquery.dataTables.min.css" rel="stylesheet" type="text/css">

@@ -58,10 +58,10 @@ class AdminController extends Controller
 
     public function create(Request $request)
     {
-        $settings = Setting::where('status', 1)->first();
+        // $settings = Setting::where('status', 1)->first();
         $config = DB::table('config')->get();
         $roles = Role::latest()->get();
-        return view('admin.users.create', compact('settings', 'config', 'roles'));
+        return view('admin.users.create', compact('config', 'roles'));
     }
 
 
@@ -155,7 +155,7 @@ class AdminController extends Controller
         return redirect()->route('admin.admins.index');
     }
 
-   
+
 
 
 
