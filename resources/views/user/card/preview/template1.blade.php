@@ -11,9 +11,7 @@
 <link rel="stylesheet" href="{{asset('assets/css/theme1.css')}}">
 
 @endpush
-@php
-    $setting = getSetting();
-@endphp
+
 @section('content')
 
 <div class="template">

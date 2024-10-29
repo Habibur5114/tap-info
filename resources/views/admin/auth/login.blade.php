@@ -1,14 +1,10 @@
-@php
-    $settings = getSetting();
-@endphp
-
 <!DOCTYPE html>
 <html lang="{{ app()->getLocale() ?? 'en' }}">
 
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{{ $settings->site_name }}</title>
+    <title>{{ $setting->site_name }}</title>
     @include('frontend.layouts.style')
 </head>
 <style>
@@ -71,7 +67,7 @@
                         <div class="signin_form p-3  p-md-5 bg-white">
                             <div class="mb-5 text-center">
                                 <a href="{{ route('home') }}">
-                                    <img src="{{ getLogo($settings->site_logo) }}" width="150" alt="logo">
+                                    <img src="{{ getLogo($setting->site_logo) }}" width="150" alt="logo">
                                 </a>
                             </div>
                             

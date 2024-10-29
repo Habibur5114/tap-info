@@ -6,9 +6,6 @@
 {{ $data['title'] ?? __('auth.forget_pass') }}
 @endsection
 
-@php
-    $setting = getSetting();
-@endphp
 
 @section('meta')
     <meta property="og:title" content="Forgot Password | Venmeo.de" />

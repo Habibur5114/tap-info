@@ -1,9 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-@php
-    $setting = getSetting();
-@endphp
-
 <head>
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta charset="utf-8">

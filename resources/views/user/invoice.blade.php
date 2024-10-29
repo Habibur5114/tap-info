@@ -1,5 +1,5 @@
 @php
-    $setting = getSetting();
+
 $localLanguage = Session::get('languageName');
 @endphp
 

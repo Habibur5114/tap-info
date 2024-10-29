@@ -11,9 +11,7 @@
 <link rel="stylesheet" href="{{asset('assets/css/theme2.css')}}">
 
 @endpush
-@php
-    $setting = getSetting();
-@endphp
+
 @section('content')
 <div class="template">
     <div class="banner mb-4 position-relative" style="background-image: url('{{asset($card->cover_image ?? 'assets/images/temmplate-bg.jpg')}}');">

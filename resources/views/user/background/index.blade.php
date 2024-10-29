@@ -314,7 +314,7 @@
                                     </div>
                                     <div class="create_section">
                                         <p class="m-0">Created with</p>
-                                        <p class="m-0">{{ getSetting()->site_name }}</p>
+                                        <p class="m-0">{{ $setting->site_name }}</p>
                                     </div>
                                 </div>
                                 {{-- <img src="{{asset($categories->first()->backgroundImages->first()->image)}}" alt="" id="selected-image" class="img-fluid background_img_show"> --}}

@@ -1,8 +1,5 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-@php
-    $setting = getSetting();
-@endphp
 <head>
     <title>@yield('title')</title>
 

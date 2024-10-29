@@ -4,9 +4,7 @@
 {{ $data['title'] ?? __('auth.forgot_password.reset_password') }}
 @endsection
 
-@php
-    $setting = getSetting();
-@endphp
+
 
 @section('meta')
     <meta property="og:title" content="Reset Password | Venmeo.de" />
