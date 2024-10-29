@@ -424,6 +424,10 @@ hr.divider {
 
 .card_fixed_btn {
     box-shadow: rgb(0 0 0 / 6%) 0px -1px 9px;
+    position: absolute;
+    bottom: -21px;
+    right: 0;
+    width: 100%;
 }
 
 .card_fixed_btn .btn-primary {
@@ -606,9 +610,10 @@ hr.divider {
 }
 
 .card_create_form .tab-content {
-    height: 720px;
+    height: 742px;
     overflow: hidden;
     overflow-y: auto;
+    padding-bottom: 46px;
 }
 
 
@@ -645,7 +650,7 @@ hr.divider {
 }
 
 .social_lists {
-    background: #8F60DE26;
+    background: #c2c2c226;
     padding: 20px;
     border-radius: 12px;
 }
@@ -739,7 +744,7 @@ hr.divider {
     padding: 10px 13px;
     border-radius: 8px;
     font-size: 13px;
-    width: 18rem;
+    min-width: 18rem;
     cursor: pointer;
     display: inline-block;
 }
@@ -760,15 +765,15 @@ hr.divider {
 }
 
 
-
 .nav-sidebar{
     position: initial !important;
 }
 
 @media screen and (max-width:575px) {
     .user_downdown{
-        width:100% !important;
+        min-width:100% !important;
     }
+
 }
 
 

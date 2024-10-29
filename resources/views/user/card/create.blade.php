@@ -7,9 +7,9 @@
 
 @push('style')
     <style>
-        body {
-            overflow: hidden;
-        }
+         body {
+                overflow: hidden;
+            }
     </style>
 @endpush
 
@@ -516,9 +516,17 @@
                                                             <div class="mb-3">
                                                                 <div class="title">
                                                                     Additional Fields
-                                                                    <span class="tooltip_custom" data-toggle="tooltip" data-placement="top" title="" data-original-title="You can edit and sort these field">
-                                                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#909090" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-info">
-                                                                            <circle cx="12" cy="12" r="10"></circle>
+                                                                    <span class="tooltip_custom" data-toggle="tooltip"
+                                                                        data-placement="top" title=""
+                                                                        data-original-title="You can edit and sort these field">
+                                                                        <svg xmlns="http://www.w3.org/2000/svg"
+                                                                            width="16" height="16"
+                                                                            viewBox="0 0 24 24" fill="none"
+                                                                            stroke="#909090" stroke-width="2"
+                                                                            stroke-linecap="round" stroke-linejoin="round"
+                                                                            class="lucide lucide-info">
+                                                                            <circle cx="12" cy="12" r="10">
+                                                                            </circle>
                                                                             <path d="M12 16v-4"></path>
                                                                             <path d="M12 8h.01"></path>
                                                                         </svg>
@@ -527,73 +535,103 @@
                                                             </div>
 
                                                             {{-- add social  field --}}
-                                                            <div class="add_social_field mb-3 bg-white border-light p-3 shadow-sm">
-                                                                <div class="d-flex align-items-center justify-content-between mb-3">
+                                                            <div
+                                                                class="add_social_field mb-3 bg-white border-light p-3 shadow-sm">
+                                                                <div
+                                                                    class="d-flex align-items-center justify-content-between mb-3">
                                                                     <div class="d-flex align-items-center">
                                                                         <div class="sort_bar mr-3">
-                                                                            <img src="{{ asset('assets/images/icons/sort.svg') }}" alt="Sort">
+                                                                            <img src="{{ asset('assets/images/icons/sort.svg') }}"
+                                                                                alt="Sort">
                                                                         </div>
                                                                         <div class="social_name">
                                                                             Facebook
                                                                         </div>
                                                                     </div>
                                                                     <div class="close">
-                                                                        <button type="button" class="remove border-0 bg-transparent" id="remove_facebook">
-                                                                            <img src="{{ asset('assets/images/icons/close.svg') }}" alt="Remove">
+                                                                        <button type="button"
+                                                                            class="remove border-0 bg-transparent"
+                                                                            id="remove_facebook">
+                                                                            <img src="{{ asset('assets/images/icons/close.svg') }}"
+                                                                                alt="Remove">
                                                                         </button>
                                                                     </div>
                                                                 </div>
                                                                 <div class="input-form">
                                                                     <div class="form-group">
                                                                         <div class="input-group">
-                                                                            <span class="input-group-text bg-white border-right-0">
+                                                                            <span
+                                                                                class="input-group-text bg-white border-right-0">
                                                                                 <i class="fab fa-facebook"></i>
                                                                             </span>
-                                                                            <input type="text" name="facebook" id="facebook" class="form-control" placeholder="facebook.com/taponlink.com">
+                                                                            <input type="text" name="facebook"
+                                                                                id="facebook" class="form-control"
+                                                                                placeholder="facebook.com/taponlink.com">
                                                                         </div>
                                                                     </div>
                                                                     <div class="form-group m-0">
                                                                         <div class="input-group">
-                                                                            <span class="input-group-text bg-white border-right-0" data-toggle="tooltip" data-placement="top" title="This is the text that apppers ont the card">
-                                                                                <img src="{{ asset('assets/images/icons/info.svg') }}" alt="info">
+                                                                            <span
+                                                                                class="input-group-text bg-white border-right-0"
+                                                                                data-toggle="tooltip" data-placement="top"
+                                                                                title="This is the text that apppers ont the card">
+                                                                                <img src="{{ asset('assets/images/icons/info.svg') }}"
+                                                                                    alt="info">
                                                                             </span>
-                                                                            <input type="text" name="facebook_test" id="facebook_test" class="form-control" placeholder="Display Text">
+                                                                            <input type="text" name="facebook_test"
+                                                                                id="facebook_test" class="form-control"
+                                                                                placeholder="Display Text">
                                                                         </div>
                                                                     </div>
                                                                 </div>
                                                             </div>
 
-                                                            <div class="add_social_field mb-3 bg-white border-light p-3 shadow-sm">
-                                                                <div class="d-flex align-items-center justify-content-between mb-3">
+                                                            <div
+                                                                class="add_social_field mb-3 bg-white border-light p-3 shadow-sm">
+                                                                <div
+                                                                    class="d-flex align-items-center justify-content-between mb-3">
                                                                     <div class="d-flex align-items-center">
                                                                         <div class="sort_bar mr-3">
-                                                                            <img src="{{ asset('assets/images/icons/sort.svg') }}" alt="Sort">
+                                                                            <img src="{{ asset('assets/images/icons/sort.svg') }}"
+                                                                                alt="Sort">
                                                                         </div>
                                                                         <div class="social_name">
                                                                             Whatsapp
                                                                         </div>
                                                                     </div>
                                                                     <div class="close">
-                                                                        <button type="button" class="remove border-0 bg-transparent" id="remove_whatsapp">
-                                                                            <img src="{{ asset('assets/images/icons/close.svg') }}" alt="Remove">
+                                                                        <button type="button"
+                                                                            class="remove border-0 bg-transparent"
+                                                                            id="remove_whatsapp">
+                                                                            <img src="{{ asset('assets/images/icons/close.svg') }}"
+                                                                                alt="Remove">
                                                                         </button>
                                                                     </div>
                                                                 </div>
                                                                 <div class="input-form">
                                                                     <div class="form-group">
                                                                         <div class="input-group">
-                                                                            <span class="input-group-text bg-white border-right-0">
+                                                                            <span
+                                                                                class="input-group-text bg-white border-right-0">
                                                                                 <i class="fab fa-whatsapp"></i>
                                                                             </span>
-                                                                            <input type="text" name="whatsapp" id="whatsapp" class="form-control" placeholder="whatsapp.com/taponlink.com">
+                                                                            <input type="text" name="whatsapp"
+                                                                                id="whatsapp" class="form-control"
+                                                                                placeholder="whatsapp.com/taponlink.com">
                                                                         </div>
                                                                     </div>
                                                                     <div class="form-group m-0">
                                                                         <div class="input-group">
-                                                                            <span class="input-group-text bg-white border-right-0" data-toggle="tooltip" data-placement="top" title="This is the text that apppers ont the card">
-                                                                                <img src="{{ asset('assets/images/icons/info.svg') }}" alt="info">
+                                                                            <span
+                                                                                class="input-group-text bg-white border-right-0"
+                                                                                data-toggle="tooltip" data-placement="top"
+                                                                                title="This is the text that apppers ont the card">
+                                                                                <img src="{{ asset('assets/images/icons/info.svg') }}"
+                                                                                    alt="info">
                                                                             </span>
-                                                                            <input type="text" name="whatsapp_test" id="whatsapp_test" class="form-control" placeholder="Display Text">
+                                                                            <input type="text" name="whatsapp_test"
+                                                                                id="whatsapp_test" class="form-control"
+                                                                                placeholder="Display Text">
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -718,49 +756,58 @@
                                                                     <h6 class="mb-2">Communication</h6>
                                                                     <ul>
                                                                         <li>
-                                                                            <button type="button" class="btn btn-communication">
+                                                                            <button type="button"
+                                                                                class="btn btn-communication">
                                                                                 <i class="fab fa-whatsapp"></i>
                                                                                 <span>WhatsApp</span>
                                                                             </button>
                                                                         </li>
                                                                         <li>
-                                                                            <button type="button" class="btn btn-communication">
+                                                                            <button type="button"
+                                                                                class="btn btn-communication">
                                                                                 <i class="fab fa-telegram-plane"></i>
                                                                                 <span>Telegram</span>
                                                                             </button>
                                                                         </li>
                                                                         <li>
-                                                                            <button type="button" class="btn btn-communication">
+                                                                            <button type="button"
+                                                                                class="btn btn-communication">
                                                                                 <i class="fab fa-discord"></i>
                                                                                 <span>Discord</span>
                                                                             </button>
                                                                         </li>
                                                                         <li>
-                                                                            <button type="button" class="btn btn-communication">
+                                                                            <button type="button"
+                                                                                class="btn btn-communication">
                                                                                 <i class="fab fa-weixin"></i>
                                                                                 <span>WeChat</span>
                                                                             </button>
                                                                         </li>
                                                                         <li>
-                                                                            <button type="button" class="btn btn-communication">
+                                                                            <button type="button"
+                                                                                class="btn btn-communication">
                                                                                 <i class="fab fa-line"></i>
                                                                                 <span>Line</span>
                                                                             </button>
                                                                         </li>
                                                                         <li>
-                                                                            <button type="button" class="btn btn-communication">
-                                                                                <i class="fa-brands fa-signal-messenger"></i>
+                                                                            <button type="button"
+                                                                                class="btn btn-communication">
+                                                                                <i
+                                                                                    class="fa-brands fa-signal-messenger"></i>
                                                                                 <span>Signal</span>
                                                                             </button>
                                                                         </li>
                                                                         <li>
-                                                                            <button type="button" class="btn btn-communication">
+                                                                            <button type="button"
+                                                                                class="btn btn-communication">
                                                                                 <i class="fas fa-envelope"></i>
                                                                                 <span>Email</span>
                                                                             </button>
                                                                         </li>
                                                                         <li>
-                                                                            <button type="button" class="btn btn-communication">
+                                                                            <button type="button"
+                                                                                class="btn btn-communication">
                                                                                 <i class="fas fa-phone"></i>
                                                                                 <span>Phone</span>
                                                                             </button>
@@ -775,31 +822,36 @@
                                                                     <h6 class="mb-2">Conferencing</h6>
                                                                     <ul>
                                                                         <li>
-                                                                            <button type="button" class="btn btn-conferencing">
+                                                                            <button type="button"
+                                                                                class="btn btn-conferencing">
                                                                                 <i class="fa-solid fa-video"></i>
                                                                                 <span>Zoom</span>
                                                                             </button>
                                                                         </li>
                                                                         <li>
-                                                                            <button type="button" class="btn btn-conferencing">
+                                                                            <button type="button"
+                                                                                class="btn btn-conferencing">
                                                                                 <i class="fa-solid fa-people-group"></i>
                                                                                 <span>Teams</span>
                                                                             </button>
                                                                         </li>
                                                                         <li>
-                                                                            <button type="button" class="btn btn-conferencing">
+                                                                            <button type="button"
+                                                                                class="btn btn-conferencing">
                                                                                 <i class="fa-regular fa-handshake"></i>
                                                                                 <span>Meet</span>
                                                                             </button>
                                                                         </li>
                                                                         <li>
-                                                                            <button type="button" class="btn btn-conferencing">
+                                                                            <button type="button"
+                                                                                class="btn btn-conferencing">
                                                                                 <i class="fab fa-skype"></i>
                                                                                 <span>Skype</span>
                                                                             </button>
                                                                         </li>
                                                                         <li>
-                                                                            <button type="button" class="btn btn-conferencing">
+                                                                            <button type="button"
+                                                                                class="btn btn-conferencing">
                                                                                 <i class="fa-brands fa-skype"></i>
                                                                                 <span>Webex</span>
                                                                             </button>
@@ -814,25 +866,29 @@
                                                                     <h6 class="mb-2">Payment</h6>
                                                                     <ul>
                                                                         <li>
-                                                                            <button type="button" class="btn btn-payment">
+                                                                            <button type="button"
+                                                                                class="btn btn-payment">
                                                                                 <i class="fa-brands fa-vimeo-v"></i>
                                                                                 <span>Venmo</span>
                                                                             </button>
                                                                         </li>
                                                                         <li>
-                                                                            <button type="button" class="btn btn-payment">
+                                                                            <button type="button"
+                                                                                class="btn btn-payment">
                                                                                 <i class="fab fa-cc-paypal"></i>
                                                                                 <span>PayPal</span>
                                                                             </button>
                                                                         </li>
                                                                         <li>
-                                                                            <button type="button" class="btn btn-payment">
+                                                                            <button type="button"
+                                                                                class="btn btn-payment">
                                                                                 <i class="fab fa-cc-apple-pay"></i>
                                                                                 <span>Cash App</span>
                                                                             </button>
                                                                         </li>
                                                                         <li>
-                                                                            <button type="button" class="btn btn-payment">
+                                                                            <button type="button"
+                                                                                class="btn btn-payment">
                                                                                 <i class="fa-solid fa-z"></i>
                                                                                 <span>Zelle</span>
                                                                             </button>
@@ -848,25 +904,29 @@
                                                                     <h6 class="mb-2">Video</h6>
                                                                     <ul>
                                                                         <li>
-                                                                            <button type="button" class="btn btn-conferencing">
+                                                                            <button type="button"
+                                                                                class="btn btn-conferencing">
                                                                                 <i class="fab fa-youtube"></i>
                                                                                 <span>YouTube</span>
                                                                             </button>
                                                                         </li>
                                                                         <li>
-                                                                            <button type="button" class="btn btn-conferencing">
+                                                                            <button type="button"
+                                                                                class="btn btn-conferencing">
                                                                                 <i class="fab fa-vimeo-v"></i>
                                                                                 <span>Vimeo</span>
                                                                             </button>
                                                                         </li>
                                                                         <li>
-                                                                            <button type="button" class="btn btn-conferencing">
+                                                                            <button type="button"
+                                                                                class="btn btn-conferencing">
                                                                                 <i class="fab fa-tiktok"></i>
                                                                                 <span>TikTok</span>
                                                                             </button>
                                                                         </li>
                                                                         <li>
-                                                                            <button type="button" class="btn btn-conferencing">
+                                                                            <button type="button"
+                                                                                class="btn btn-conferencing">
                                                                                 <i class="fab fa-twitch"></i>
                                                                                 <span>Twitch</span>
                                                                             </button>
@@ -881,19 +941,22 @@
                                                                     <h6 class="mb-2">Music</h6>
                                                                     <ul>
                                                                         <li>
-                                                                            <button type="button" class="btn btn-conferencing">
+                                                                            <button type="button"
+                                                                                class="btn btn-conferencing">
                                                                                 <i class="fab fa-spotify"></i>
                                                                                 <span>Spotify</span>
                                                                             </button>
                                                                         </li>
                                                                         <li>
-                                                                            <button type="button" class="btn btn-conferencing">
+                                                                            <button type="button"
+                                                                                class="btn btn-conferencing">
                                                                                 <i class="fab fa-apple"></i>
                                                                                 <span>Apple Music</span>
                                                                             </button>
                                                                         </li>
                                                                         <li>
-                                                                            <button type="button" class="btn btn-conferencing">
+                                                                            <button type="button"
+                                                                                class="btn btn-conferencing">
                                                                                 <i class="fab fa-soundcloud"></i>
                                                                                 <span>SoundCloud</span>
                                                                             </button>
@@ -908,13 +971,15 @@
                                                                     <h6 class="mb-2">Design</h6>
                                                                     <ul>
                                                                         <li>
-                                                                            <button type="button" class="btn btn-conferencing">
+                                                                            <button type="button"
+                                                                                class="btn btn-conferencing">
                                                                                 <i class="fab fa-behance"></i>
                                                                                 <span>Behance</span>
                                                                             </button>
                                                                         </li>
                                                                         <li>
-                                                                            <button type="button" class="btn btn-conferencing">
+                                                                            <button type="button"
+                                                                                class="btn btn-conferencing">
                                                                                 <i class="fab fa-dribbble"></i>
                                                                                 <span>Dribbble</span>
                                                                             </button>
@@ -929,25 +994,29 @@
                                                                     <h6 class="mb-2">Gaming</h6>
                                                                     <ul>
                                                                         <li>
-                                                                            <button type="button" class="btn btn-conferencing">
+                                                                            <button type="button"
+                                                                                class="btn btn-conferencing">
                                                                                 <i class="fab fa-playstation"></i>
                                                                                 <span>PSN</span>
                                                                             </button>
                                                                         </li>
                                                                         <li>
-                                                                            <button type="button" class="btn btn-conferencing">
+                                                                            <button type="button"
+                                                                                class="btn btn-conferencing">
                                                                                 <i class="fab fa-xbox"></i>
                                                                                 <span>Xbox Live</span>
                                                                             </button>
                                                                         </li>
                                                                         <li>
-                                                                            <button type="button" class="btn btn-conferencing">
+                                                                            <button type="button"
+                                                                                class="btn btn-conferencing">
                                                                                 <i class="fa-solid fa-gamepad"></i>
                                                                                 <span>Nintendo</span>
                                                                             </button>
                                                                         </li>
                                                                         <li>
-                                                                            <button type="button" class="btn btn-conferencing">
+                                                                            <button type="button"
+                                                                                class="btn btn-conferencing">
                                                                                 <i class="fab fa-twitch"></i>
                                                                                 <span>Twitch</span>
                                                                             </button>
@@ -962,67 +1031,78 @@
                                                                     <h6 class="mb-2">Other</h6>
                                                                     <ul>
                                                                         <li>
-                                                                            <button type="button" class="btn btn-conferencing">
+                                                                            <button type="button"
+                                                                                class="btn btn-conferencing">
                                                                                 <i class="fas fa-globe"></i>
                                                                                 <span>Website</span>
                                                                             </button>
                                                                         </li>
                                                                         <li>
-                                                                            <button type="button" class="btn btn-conferencing">
+                                                                            <button type="button"
+                                                                                class="btn btn-conferencing">
                                                                                 <i class="fas fa-link"></i>
                                                                                 <span>Link</span>
                                                                             </button>
                                                                         </li>
                                                                         <li>
-                                                                            <button type="button" class="btn btn-conferencing">
+                                                                            <button type="button"
+                                                                                class="btn btn-conferencing">
                                                                                 <i class="fab fa-github"></i>
                                                                                 <span>GitHub</span>
                                                                             </button>
                                                                         </li>
                                                                         <li>
-                                                                            <button type="button" class="btn btn-conferencing">
+                                                                            <button type="button"
+                                                                                class="btn btn-conferencing">
                                                                                 <i class="fas fa-calendar-alt"></i>
                                                                                 <span>Calendly</span>
                                                                             </button>
                                                                         </li>
                                                                         <li>
-                                                                            <button type="button" class="btn btn-conferencing">
+                                                                            <button type="button"
+                                                                                class="btn btn-conferencing">
                                                                                 <i class="fas fa-file-pdf"></i>
                                                                                 <span>PDF</span>
                                                                             </button>
                                                                         </li>
                                                                         <li>
-                                                                            <button type="button" class="btn btn-conferencing">
+                                                                            <button type="button"
+                                                                                class="btn btn-conferencing">
                                                                                 <i class="fab fa-patreon"></i>
                                                                                 <span>Patreon</span>
                                                                             </button>
                                                                         </li>
                                                                         <li>
-                                                                            <button type="button" class="btn btn-conferencing">
+                                                                            <button type="button"
+                                                                                class="btn btn-conferencing">
                                                                                 <i class="fas fa-calendar-check"></i>
                                                                                 <span>Bookings</span>
                                                                             </button>
                                                                         </li>
                                                                         <li>
-                                                                            <button type="button" class="btn btn-conferencing">
+                                                                            <button type="button"
+                                                                                class="btn btn-conferencing">
                                                                                 <i class="fas fa-sticky-note"></i>
                                                                                 <span>Note</span>
                                                                             </button>
                                                                         </li>
                                                                         <li>
-                                                                            <button type="button" class="btn btn-conferencing">
+                                                                            <button type="button"
+                                                                                class="btn btn-conferencing">
                                                                                 <i class="fab fa-yelp"></i>
                                                                                 <span>Yelp</span>
                                                                             </button>
                                                                         </li>
                                                                         <li>
-                                                                            <button type="button" class="btn btn-conferencing">
+                                                                            <button type="button"
+                                                                                class="btn btn-conferencing">
                                                                                 <i class="fas fa-map-marker-alt"></i>
                                                                                 <span>Address</span>
                                                                             </button>
                                                                         </li>
                                                                         <li>
-                                                                            <button type="button" class="btn btn-conferencing">
+                                                                            <button type="button"
+                                                                                class="btn btn-conferencing">
                                                                                 <i class="fas fa-calendar-day"></i>
                                                                                 <span>Important Date</span>
                                                                             </button>
