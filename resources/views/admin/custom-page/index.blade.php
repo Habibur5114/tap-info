@@ -7,24 +7,8 @@
 
 @section('content')
     <div class="content-wrapper">
-        <div class="content-header">
-            <div class="container-fluid">
-                <div class="row mb-2">
-                    <div class="col-sm-6">
-                        <h1 class="m-0">{{ $data['title'] ?? '' }}</h1>
-                    </div>
-                    <div class="col-sm-6">
-                        <ol class="breadcrumb float-sm-right">
-                            <li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">Dashboard</a></li>
-                            <li class="breadcrumb-item active">{{ $data['title'] ?? '' }}</li>
-                        </ol>
-                    </div>
-                </div>
-            </div>
-        </div>
-
         <div class="content">
-            <div class="container-fluid">
+            <div class="container-fluid pt-3">
                 <div class="row">
                     <div class="col-12">
                         <div class="card">
@@ -49,9 +33,9 @@
                                     <thead>
                                         <tr>
                                             <th>Sl</th>
-                                            <th>Page Name</th>
-                                            <th>Published Status</th>
-                                            <th style="width:15%;" class="text-center">Action</th>
+                                            <th>{{ __('main.page_name') }}</th>
+                                            <th>{{ __('main.published_status') }}</th>
+                                            <th style="width:15%;" class="text-center">{{__('main.actions')}}</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -61,9 +45,9 @@
                                                 <td>{{ $row->title }}</td>
                                                 <td>
                                                     @if ($row->is_active == 1)
-                                                        <span class="badge badge-success">Published</span>
+                                                        <span class="badge badge-success">{{__('main.published')}}</span>
                                                     @else
-                                                        <span class="badge badge-danger">Unpublished</span>
+                                                        <span class="badge badge-danger">{{__('main.unpublished')}}</span>
                                                     @endif
                                                 </td>
                                                 <td class="text-center">
@@ -75,7 +59,9 @@
                                                         <div class="dropdown-menu">
                                                             @if (Auth::user()->can('admin.cpage.edit'))
                                                                 <a href="{{ route('admin.cpage.edit', $row->id) }}"
-                                                                    class="dropdown-item">Edit</a>
+                                                                    class="dropdown-item">
+                                                                    <i class="fa-regular fa-pen-to-square"></i> {{__('main.edit')}}
+                                                                </a>
                                                             @endif
                                                         </div>
                                                     </div>

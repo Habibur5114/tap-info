@@ -75,17 +75,23 @@
                                                             <div class="dropdown-menu">
                                                                 @if (Auth::user()->can('admin.blog-post.index'))
                                                                     <a href="{{ route('admin.blog-post.view', $row->id) }}"
-                                                                        class="dropdown-item">View</a>
+                                                                        class="dropdown-item">
+                                                                        <i class="fa-solid fa-eye"></i> View
+                                                                    </a>
                                                                 @endif
 
                                                                 @if (Auth::user()->can('admin.blog-post.index'))
                                                                     <a href="{{ route('admin.blog-post.edit', $row->id) }}"
-                                                                        class="dropdown-item">Edit</a>
+                                                                        class="dropdown-item">
+                                                                        <i class="fa-regular fa-pen-to-square"></i> Edit
+                                                                    </a>
                                                                 @endif
 
                                                                 @if (Auth::user()->can('admin.blog-post.index'))
                                                                     <a href="{{ route('admin.blog-post.delete', $row->id) }}"
-                                                                        id="deleteData" class="dropdown-item">Delete</a>
+                                                                        id="deleteData" class="dropdown-item">
+                                                                        <i class="fa-solid fa-trash-can"></i> Delete
+                                                                    </a>
                                                                 @endif
 
                                                             </div>

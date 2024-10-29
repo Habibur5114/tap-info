@@ -17,7 +17,7 @@ $row = $data['row']
             <td>{{ $row->phone }}</td>
         </tr>
         <tr>
-            <td>{{__('messages.contact.reason_inquiry')}}</td>
+            <td>{{__('main.reason_inquiry')}}</td>
             <td>{{ $row->reason }}</td>
         </tr>
         <tr>

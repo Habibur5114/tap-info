@@ -5,31 +5,15 @@
 
 @section('content')
     <div class="content-wrapper">
-        <div class="content-header">
-            <div class="container-fluid">
-                <div class="row mb-2">
-                    <div class="col-sm-6">
-                        <h1 class="m-0">{{__('main.contact')}}</h1>
-                    </div>
-                    <div class="col-sm-6">
-                        <ol class="breadcrumb float-sm-right">
-                            <li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">{{__('main.dashboard')}}</a></li>
-                            <li class="breadcrumb-item active">{{__('main.contact')}}</li>
-                        </ol>
-                    </div>
-                </div>
-            </div>
-        </div>
-
         <div class="content">
-            <div class="container-fluid">
+            <div class="container-fluid pt-3">
                 <div class="row">
                     <div class="col-12">
                         <div class="card">
                             <div class="card-header">
                                 <div class="row align-items-center">
                                     <div class="col-6">
-                                        <h3 class="card-title">{{__('messages.contact.manage_contact')}} </h3>
+                                        <h3 class="card-title">{{__('main.manage_contact')}} </h3>
                                     </div>
 
                                 </div>
@@ -72,13 +56,17 @@
                                                             </button>
                                                             <div class="dropdown-menu">
                                                                 @if (Auth::user()->can('admin.contact.view'))
-                                                                    <a href="javascript:void(0)" class="dropdown-item view" data-id="{{$row->id}}">{{__('main.view')}}</a>
+                                                                    <a href="javascript:void(0)" class="dropdown-item view" data-id="{{$row->id}}">
+                                                                        <i class="fa-solid fa-eye"></i> {{__('main.view')}}
+                                                                    </a>
                                                                 @endif
                                                                 {{-- @if (Auth::user()->can('admin.contact.edit'))
                                                                     <a href="javascript:void(0)" class="btn btn-secondary edit btn-xs" data-id="{{$row->id}}" >Edit</a>
                                                                 @endif --}}
                                                                 @if (Auth::user()->can('admin.contact.delete'))
-                                                                <a href="{{ route('admin.contact.delete',$row->id) }}" id="deleteData" class="dropdown-item">{{__('main.delete')}}</a>
+                                                                <a href="{{ route('admin.contact.delete',$row->id) }}" id="deleteData" class="dropdown-item">
+                                                                    <i class="fa-solid fa-trash-can"></i> {{__('main.delete')}}
+                                                                </a>
                                                                 @endif
                                                             </div>
                                                         </div>
@@ -103,7 +91,7 @@
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="viewContactModalLabel">{{__('messages.contact.view_contact')}}</h5>
+                <h5 class="modal-title" id="viewContactModalLabel">{{__('main.view_contact')}}</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>

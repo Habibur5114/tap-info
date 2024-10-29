@@ -64,12 +64,16 @@
                                                                 @if (Auth::user()->can('admin.blog-category.update'))
                                                                 <a href="javascript:void(0)"
                                                                     class="dropdown-item edit"
-                                                                    data-id="{{ $row->id }}">Edit</a>
+                                                                    data-id="{{ $row->id }}">
+                                                                    <i class="fa-regular fa-pen-to-square"></i> Edit
+                                                                </a>
                                                             @endif
 
                                                             @if (Auth::user()->can('admin.blog-category.delete'))
                                                                 <a href="{{ route('admin.blog-category.delete', $row->id) }}"
-                                                                    id="deleteData" class="dropdown-item">Delete</a>
+                                                                    id="deleteData" class="dropdown-item">
+                                                                    <i class="fa-solid fa-trash-can"></i> Delete
+                                                                </a>
                                                             @endif
 
                                                             </div>

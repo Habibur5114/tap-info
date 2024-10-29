@@ -7,6 +7,9 @@
         td {
             width: 0;
         }
+        .table td{
+            border: none;
+        }
     </style>
 @endpush
 @php
@@ -22,31 +25,15 @@
 
 @section('content')
     <div class="content-wrapper">
-        <div class="content-header">
-            <div class="container-fluid">
-                <div class="row mb-2">
-                    <div class="col-sm-6">
-                        <h1 class="m-0">{{ $data['title'] ?? '' }}</h1>
-                    </div>
-                    <div class="col-sm-6">
-                        <ol class="breadcrumb float-sm-right">
-                            <li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">Dashboard</a></li>
-                            <li class="breadcrumb-item active">{{ $data['title'] ?? '' }}</li>
-                        </ol>
-                    </div>
-                </div>
-            </div>
-        </div>
-
         <div class="content">
-            <div class="container-fluid">
-                <div class="row">
-                    <div class="col-12">
+            <div class="container-fluid pt-3">
+                <div class="row d-flex justify-content-center">
+                    <div class="col-xl-8">
                         <div class="card">
                             <div class="card-header">
                                 <div class="row align-items-center">
                                     <div class="col-6">
-                                        <h3 class="card-title"> {{ __('messages.crud.customer_view') }}</h3>
+                                        <h3 class="card-title"> {{ __('main.customer_view') }}</h3>
                                     </div>
                                     <div class="col-6">
                                         <div class="float-right">
@@ -59,67 +46,59 @@
 
                             <div class="card-body p-0 table-responsive p-4">
                                 <table class="table">
-                                    <tr>
-                                        <td style="width:10%;">{{__('main.image')}} :</td>
-                                        <td><img src="{{ getProfile($user->image) }}" width="100" alt=""></td>
+                                    <tr class="">
+                                        <td colspan="2">
+                                            <img src="{{ getProfile($user->image) }}" width="100" class="" alt="{{ $user->name }} {{ $user->last_name }}">
+                                        </td>
                                     </tr>
                                     <tr>
-                                        <td>{{__('main.name')}} : </td>
-                                        <td>{{ $user->name }} {{$user->last_name}}</td>
+                                        <td style="width:10%;"><strong>{{ __('main.name') }}:</strong></td>
+                                        <td>{{ $user->name }} {{ $user->last_name }}</td>
                                     </tr>
-                                    {{-- <tr>
-                                    <td>Customer Role :</td>
-                                    <td>{{ $user->role->name }}</td>
-                                </tr> --}}
                                     <tr>
-                                        <td>{{__('main.email')}} : </td>
+                                        <td><strong>{{ __('main.email') }}:</strong></td>
                                         <td><a href="mailto:{{ $user->email }}">{{ $user->email }}</a></td>
                                     </tr>
                                     @if ($user->phone)
                                         <tr>
-                                            <td>{{__('main.phone')}} : </td>
-                                            <td> <a href="tel:{{ $user->phone }}">+{{$user->dial_code}}{{ $user->phone }}</a></td>
+                                            <td><strong>{{ __('main.phone') }}:</strong></td>
+                                            <td><a href="tel:{{ $user->phone }}">+{{ $user->phone_code }}{{ $user->phone }}</a></td>
                                         </tr>
                                     @endif
                                     <tr>
-                                        <td>{{__('main.status')}} :</td>
+                                        <td><strong>{{ __('main.status') }}:</strong></td>
                                         <td>
                                             @if ($user->status == 1)
                                                 <span class="badge badge-success">Active</span>
                                             @else
-                                                <span class="badge badge-danger">Active</span>
+                                                <span class="badge badge-danger">Inactive</span>
                                             @endif
-
                                         </td>
                                     </tr>
                                     @if ($user->address)
                                         <tr>
-                                            <td> {{__('main.address')}} :</td>
+                                            <td><strong>{{ __('main.address') }}:</strong></td>
                                             <td>{{ $user->address }}</td>
                                         </tr>
                                     @endif
                                     @if ($user->current_pan_id)
                                         <tr>
-                                            <td> {{__('messages.customer.current_plan')}} :</td>
-                                            <td>{{ $localLanguage == 'en' ? $user->userPlan->name : $user->userPlan->name_de }}
-                                            </td>
+                                            <td><strong>{{ __('messages.customer.current_plan') }}:</strong></td>
+                                            <td>{{ $localLanguage == 'en' ? $user->userPlan->name : $user->userPlan->name_de }}</td>
                                         </tr>
                                     @endif
                                     @if ($user->current_pan_valid_date)
                                         <tr>
-                                            <td> {{__('messages.customer.plan_validty')}} :</td>
-                                            <td>{{ $day}} Days
-                                            </td>
+                                            <td><strong>{{ __('messages.customer.plan_validty') }}:</strong></td>
+                                            <td>{{ $day }} Days</td>
                                         </tr>
                                     @endif
-
                                     @if (isset($user->card) && count($user->card) > 0)
-                                    <tr>
-                                        <td> {{__('messages.customer.total_card')}} :</td>
-                                        <td> {{ count($user->card)}}
-                                        </td>
-                                    </tr>
-                                @endif
+                                        <tr>
+                                            <td><strong>{{ __('messages.customer.total_card') }}:</strong></td>
+                                            <td>{{ count($user->card) }}</td>
+                                        </tr>
+                                    @endif
 
                                 </table>
                             </div>

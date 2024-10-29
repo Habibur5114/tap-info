@@ -5,54 +5,7 @@
 
 @push('style')
 <style>
-    .profile-pic {
-        width: 200px;
-        max-height: 200px;
-        display: inline-block;
-    }
-
-    .file-upload {
-        display: none;
-    }
-
-    .circle {
-        border-radius: 100% !important;
-        overflow: hidden;
-        width: 128px;
-        height: 128px;
-        border: 2px solid rgba(255, 255, 255, 0.2);
-        position: relative;
-        /* top: 72px; */
-    }
-
-    img {
-        max-width: 100%;
-        height: auto;
-    }
-
-    .p-image {
-        position: absolute;
-        top: 88px;
-        left: 92px;
-        color: #666666;
-        transition: all .3s cubic-bezier(.175, .885, .32, 1.275);
-    }
-
-    .p-image:hover {
-        transition: all .3s cubic-bezier(.175, .885, .32, 1.275);
-    }
-
-    .upload-button {
-        font-size: 1.2em;
-    }
-
-    .upload-button:hover {
-        transition: all .3s cubic-bezier(.175, .885, .32, 1.275);
-        color: #999;
-    }
-    .upload-button {
-        cursor: pointer;
-    }
+    
 </style>
 @endpush
 
