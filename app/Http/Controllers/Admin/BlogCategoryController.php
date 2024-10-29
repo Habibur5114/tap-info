@@ -7,6 +7,7 @@ use App\Models\BlogCategory;
 use Illuminate\Http\Request;
 use DB;
 use App\Http\Controllers\Controller;
+use App\Models\Blog;
 use Brian2694\Toastr\Facades\Toastr;
 use Illuminate\Support\Facades\Auth;
 
@@ -43,7 +44,7 @@ class BlogCategoryController extends Controller
         try {
             $this->validate($request, [
                 'name'  => 'required|max:100',
-                'order_number'  => 'required',
+                // 'order_number'  => 'required',
                 'status' => 'required'
             ]);
 
@@ -52,7 +53,7 @@ class BlogCategoryController extends Controller
             $blog_category->name = $request->name;
 
             $blog_category->slug = Str::slug($request->name);
-            $blog_category->order_number = $request->order_number;
+            $blog_category->order_number = $request->order_number ?? BlogCategory::max('order_number') + 1;
             $blog_category->status = $request->status;
             $blog_category->save();
         } catch (\Exception $e) {
@@ -116,6 +117,15 @@ class BlogCategoryController extends Controller
 
         DB::beginTransaction();
         try {
+            $existstBlog = Blog::where('category_id', $id)->exists();
+            // dd($usersUsingPlan);
+
+            if ($existstBlog) {
+                // If any user is using the plan, abort the deletion
+                DB::rollback();
+                Toastr::error(__('You cannot delete this category because there are existing blogs associated with it.'), 'Error', ["positionClass" => "toast-top-right"]);
+                return redirect()->route('admin.blog-category.index');
+            }
             $blog_category = BlogCategory::find($id);
             $blog_category->delete();
         } catch (\Exception $e) {

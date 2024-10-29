@@ -74,20 +74,28 @@
                                                     {{ $row->order_id }}
                                                 </td>
                                                 <td>
-                                                    @if (Auth::user()->can('admin.faq.view'))
-                                                        <a href="{{ route('admin.faq.view', $row->id) }}"
-                                                            class="btn btn-xs btn-primary btn-xs">View</a>
-                                                    @endif
+                                                    <div class="dropdown">
+                                                        <button class="btn btn-xs btn-secondary dropdown-toggle btn-sm"
+                                                            type="button" data-toggle="dropdown" aria-expanded="false">
+                                                            {{ __('main.actions') }}
+                                                        </button>
+                                                        <div class="dropdown-menu">
+                                                            @if (Auth::user()->can('admin.faq.view'))
+                                                                <a href="{{ route('admin.faq.view', $row->id) }}"
+                                                                    class="dropdown-item">View</a>
+                                                            @endif
 
-                                                    @if (Auth::user()->can('admin.faq.edit'))
-                                                        <a href="{{ route('admin.faq.edit', $row->id) }}"
-                                                            class="btn btn-xs btn-secondary btn-xs">Edit</a>
-                                                    @endif
+                                                            @if (Auth::user()->can('admin.faq.edit'))
+                                                                <a href="{{ route('admin.faq.edit', $row->id) }}"
+                                                                    class="dropdown-item">Edit</a>
+                                                            @endif
 
-                                                    @if (Auth::user()->can('admin.faq.delete'))
-                                                        <a href="{{ route('admin.faq.delete', $row->id) }}" id="deleteData"
-                                                            class="btn btn-xs btn-danger btn-xs">Delete</a>
-                                                    @endif
+                                                            @if (Auth::user()->can('admin.faq.delete'))
+                                                                <a href="{{ route('admin.faq.delete', $row->id) }}"
+                                                                    id="deleteData" class="dropdown-item">Delete</a>
+                                                            @endif
+                                                        </div>
+                                                    </div>
                                                 </td>
                                             </tr>
                                         @endforeach

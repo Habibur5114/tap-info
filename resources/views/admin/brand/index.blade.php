@@ -7,31 +7,16 @@
 
 @section('content')
     <div class="content-wrapper">
-        <div class="content-header">
-            <div class="container-fluid">
-                <div class="row mb-2">
-                    <div class="col-sm-6">
-                        <h1 class="m-0">{{ $title ?? 'Page Header' }}</h1>
-                    </div>
-                    <div class="col-sm-6">
-                        <ol class="breadcrumb float-sm-right">
-                            <li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">Dashboard</a></li>
-                            <li class="breadcrumb-item active">Dashboard</li>
-                        </ol>
-                    </div>
-                </div>
-            </div>
-        </div>
         <div class="content">
-            <div class="container-fluid">
+            <div class="container-fluid pt-3">
                 <div class="row">
                     <div class="col-md-12">
                         <div class="card">
                             <div class="card-header">
                                 <h3 class="card-title" style="line-height: 36px;">{{ __('Partners List') }}</h3>
                                 <a href="{{ route('admin.brand.create') }}"
-                                    class="btn bg-success float-right d-flex align-items-center justify-content-center">
-                                    <i class="fas fa-plus"></i>&nbsp; {{ __('Add Partners') }}
+                                    class="btn btn-primary btn-sm float-right d-flex align-items-center justify-content-center">
+                                    {{ __('main.add_partners') }}
                                 </a>
                             </div>
                             <div class="card-body table-responsive p-0">
@@ -40,11 +25,11 @@
                                         <tr>
                                             <th width="5%">#</th>
                                             {{-- <th>{{ __('Category Name') }}</th> --}}
-                                            <th>{{ __('Title') }}</th>
-                                            <th>{{ __('Logo') }}</th>
-                                            <th>{{ __('Order Number') }} </th>
-                                            <th>{{ __('Status') }} </th>
-                                            <th width="10%">{{ __('actions') }} </th>
+                                            <th>{{ __('main.title') }}</th>
+                                            <th>{{ __('main.logo') }}</th>
+                                            <th>{{ __('main.order_number') }} </th>
+                                            <th>{{ __('main.status') }} </th>
+                                            <th width="10%">{{ __('main.actions') }} </th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -55,29 +40,41 @@
                                                     {{ $brand->title }}
                                                 </td>
                                                 <td>
-                                                    <img src="{{ getBrandLogo($brand->logo) }}" alt="logo" width="80" height="80">
+                                                    <img src="{{ getBrandLogo($brand->logo) }}" alt="logo"
+                                                        width="80" height="80">
 
                                                 </td>
                                                 <td>{{ $brand->order_id }}</td>
                                                 <td>
                                                     @if ($brand->status == 1)
-                                                    <span class="text-success">Active</span>
+                                                        <span class="text-success">Active</span>
                                                     @else
-                                                    <span class="text-danger">Inactive</span>
+                                                        <span class="text-danger">Inactive</span>
                                                     @endif
                                                 </td>
-                                                <td class="text-center">
+                                                <td>
+                                                    <div class="dropdown">
+                                                        <button class="btn btn-xs btn-secondary dropdown-toggle btn-sm"
+                                                            type="button" data-toggle="dropdown" aria-expanded="false">
+                                                            {{ __('main.actions') }}
+                                                        </button>
+                                                        <div class="dropdown-menu">
+                                                            <a title="{{ __('Edit Brand') }}"href="{{ route('admin.brand.edit', $brand->id) }}"
+                                                                class="dropdown-item">
+                                                                <i class="fas fa-edit"></i>
+                                                            {{__('main.edit')}}
+                                                            </a>
 
-                                                        <a title="{{ __('Edit Brand') }}"href="{{ route('admin.brand.edit', $brand->id) }}"class="btn bg-info mr-1">
-                                                            <i class="fas fa-edit"></i></a>
+                                                            <a href="{{ route('admin.brand.destroy', $brand->id) }}"
+                                                                id="deleteData" class="dropdown-item">
+                                                                <i class="fas fa-trash"></i>
+                                                                {{__('main.delete')}}
+                                                            </a>
 
-                                                    <a href="{{ route('admin.brand.destroy', $brand->id) }}" id="deleteData" class="btn bg-danger">
-                                                        <i class="fas fa-trash"></i>
-                                                    </a>
+                                                        </div>
+                                                    </div>
                                                 </td>
                                             </tr>
-
-
                                         @empty
                                             <tr>
                                                 <td colspan="10" class="text-center">

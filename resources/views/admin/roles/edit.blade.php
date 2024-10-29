@@ -1,6 +1,6 @@
 @extends('admin.layouts.master')
 
-@section('admin-user', 'active')
+@section('admin-roles', 'active')
 @section('title') Admin| role edit @endsection
 
 @push('style')
@@ -8,32 +8,15 @@
 
 @section('content')
     <div class="content-wrapper">
-        <div class="content-header">
-            <div class="container-fluid">
-                <div class="row mb-2">
-                    <div class="col-sm-6">
-                        <h1 class="m-0">{{ __('Admin role edit') }}</h1>
-                    </div>
-                    <div class="col-sm-6">
-                        <ol class="breadcrumb float-sm-right">
-                            <li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">{{ __('Dashboard') }}</a>
-                            </li>
-                            <li class="breadcrumb-item active">{{ __('Admin role edit') }}</li>
-                        </ol>
-                    </div>
-                </div>
-            </div>
-        </div>
         <div class="content">
-            <div class="container-fluid">
+            <div class="container-fluid pt-3">
                 <div class="row">
                     <div class="col-lg-12">
                         <div class="card">
                             <div class="card-header">
                                 <h5 class="m-0">{{ __('Admin user role') }}
                                     <span class="float-right">
-                                        <a href="{{ route('admin.roles.index') }}" class="btn btn-sm btn-primary"> <i
-                                                class="fa fa-angle-left"></i> back</a>
+                                        <a href="{{ route('admin.roles.index') }}" class="btn btn-sm btn-primary">{{__('main.back')}}</a>
                                     </span>
                                 </h5>
                             </div>
@@ -43,9 +26,9 @@
                                 <form method="POST" action="{{ route('admin.roles.update', $role->id) }}">
                                     @csrf
                                     <div class="mb-3">
-                                        <label for="name" class="form-label">Role Name</label>
+                                        <label for="name" class="form-label">{{__('main.role_Name')}}</label>
                                         <input value="{{ $role->name }}" type="text" class="form-control"
-                                            name="name" placeholder="Name" required>
+                                            name="name" placeholder="{{__('main.role_Name')}}" required>
 
                                         @if ($errors->has('name'))
                                             <span class="text-danger text-left">{{ $errors->first('name') }}</span>
@@ -111,7 +94,7 @@
                                     </div>
 
 
-                                    <button type="submit" class="btn btn-primary">Update</button>
+                                    <button type="submit" class="btn btn-primary">{{__('main.update')}}</button>
 
                                 </form>
 

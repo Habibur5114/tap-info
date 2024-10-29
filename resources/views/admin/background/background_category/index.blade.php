@@ -18,9 +18,8 @@
                                     </div>
                                     <div class="col-6">
                                         <div class="float-right">
-                                                <a href="javascript:void(0)" data-toggle="modal"
-                                                    data-target="#addCategoryModal"
-                                                    class="btn btn-primary btn-sm">{{ __('main.add_new') }}</a>
+                                            <a href="javascript:void(0)" data-toggle="modal" data-target="#addCategoryModal"
+                                                class="btn btn-primary btn-sm">{{ __('main.add_new') }}</a>
                                         </div>
                                     </div>
                                 </div>
@@ -53,10 +52,18 @@
 
                                                     </td>
                                                     <td>
-                                                        <a href="javascript:void(0)" class="btn btn-secondary edit btn-xs"
-                                                            data-id="{{ $row->id }}">Edit</a>
-                                                        <a href="{{ route('admin.background-category.delete', $row->id) }}"
-                                                            id="deleteData" class="btn btn-danger btn-xs">Delete</a>
+                                                        <div class="dropdown">
+                                                            <button class="btn btn-xs btn-secondary dropdown-toggle btn-sm"
+                                                                type="button" data-toggle="dropdown" aria-expanded="false">
+                                                                {{ __('main.actions') }}
+                                                            </button>
+                                                            <div class="dropdown-menu">
+                                                                <a href="javascript:void(0)" class="dropdown-item edit"
+                                                                    data-id="{{ $row->id }}">Edit</a>
+                                                                <a href="{{ route('admin.background-category.delete', $row->id) }}"
+                                                                    id="deleteData" class="dropdown-item">Delete</a>
+                                                            </div>
+                                                        </div>
                                                     </td>
                                                 </tr>
                                             @endforeach
@@ -121,7 +128,7 @@
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="editCategoryModalLabel">{{__('main.edit_category')}}</h5>
+                    <h5 class="modal-title" id="editCategoryModalLabel">{{ __('main.edit_category') }}</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>

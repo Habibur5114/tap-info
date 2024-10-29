@@ -5,7 +5,7 @@
 @section('blog-category', 'active')
 @section('title') {{ $data['title'] ?? '' }} @endsection
 @section('content')
-    <div class="content-wrapper">       
+    <div class="content-wrapper">
         <div class="content">
             <div class="container-fluid pt-3">
                 <div class="row">
@@ -33,10 +33,10 @@
                                     <thead>
                                         <tr>
                                             <th width="5%">SL</th>
-                                            <th width="25%">Category Name</th>
+                                            <th width="15%">Category Name</th>
                                             <th width="15%">Order Number</th>
                                             <th width="15%">Published Status</th>
-                                            <th width="15%">Action</th>
+                                            <th width="5%">Action</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -55,16 +55,25 @@
 
                                                     </td>
                                                     <td>
-                                                        @if (Auth::user()->can('admin.blog-category.update'))
-                                                            <a href="javascript:void(0)"
-                                                                class="btn btn-secondary edit btn-xs"
-                                                                data-id="{{ $row->id }}">Edit</a>
-                                                        @endif
+                                                        <div class="dropdown">
+                                                            <button class="btn btn-xs btn-secondary dropdown-toggle btn-sm"
+                                                                type="button" data-toggle="dropdown" aria-expanded="false">
+                                                                {{ __('main.actions') }}
+                                                            </button>
+                                                            <div class="dropdown-menu">
+                                                                @if (Auth::user()->can('admin.blog-category.update'))
+                                                                <a href="javascript:void(0)"
+                                                                    class="dropdown-item edit"
+                                                                    data-id="{{ $row->id }}">Edit</a>
+                                                            @endif
 
-                                                        @if (Auth::user()->can('admin.blog-category.delete'))
-                                                            <a href="{{ route('admin.blog-category.delete', $row->id) }}"
-                                                                id="deleteData" class="btn btn-danger btn-xs">Delete</a>
-                                                        @endif
+                                                            @if (Auth::user()->can('admin.blog-category.delete'))
+                                                                <a href="{{ route('admin.blog-category.delete', $row->id) }}"
+                                                                    id="deleteData" class="dropdown-item">Delete</a>
+                                                            @endif
+
+                                                            </div>
+                                                        </div>
                                                     </td>
                                                 </tr>
                                             @endforeach
@@ -101,7 +110,7 @@
                         <div class="form-group">
                             <label for="order_number" class="form-label">Order Number</label>
                             <input type="number" name="order_number" id="order_number" class="form-control"
-                                placeholder="Order Number" required>
+                                placeholder="Order Number">
                         </div>
                         <div class="form-group">
                             <label for="status" class="form-label">Published Status</label>

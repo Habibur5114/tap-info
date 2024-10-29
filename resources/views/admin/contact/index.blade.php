@@ -65,20 +65,23 @@
                                                     </td>
                                                     <td>
 
-                                                        @if (Auth::user()->can('admin.contact.view'))
-                                                            <a href="javascript:void(0)" class="btn btn-primary btn-xs view" data-id="{{$row->id}}">{{__('main.view')}}</a>
-                                                        @endif
-
-                                                        {{-- @if (Auth::user()->can('admin.contact.edit'))
-                                                            <a href="javascript:void(0)" class="btn btn-secondary edit btn-xs" data-id="{{$row->id}}" >Edit</a>
-                                                        @endif --}}
-
-
-
-                                                        @if (Auth::user()->can('admin.contact.delete'))
-                                                        <a href="{{ route('admin.contact.delete',$row->id) }}" id="deleteData" class="btn btn-danger btn-xs">{{__('main.delete')}}</a>
-                                                        @endif
-
+                                                        <div class="dropdown">
+                                                            <button class="btn btn-xs btn-secondary dropdown-toggle btn-sm"
+                                                                type="button" data-toggle="dropdown" aria-expanded="false">
+                                                                {{ __('main.actions') }}
+                                                            </button>
+                                                            <div class="dropdown-menu">
+                                                                @if (Auth::user()->can('admin.contact.view'))
+                                                                    <a href="javascript:void(0)" class="dropdown-item view" data-id="{{$row->id}}">{{__('main.view')}}</a>
+                                                                @endif
+                                                                {{-- @if (Auth::user()->can('admin.contact.edit'))
+                                                                    <a href="javascript:void(0)" class="btn btn-secondary edit btn-xs" data-id="{{$row->id}}" >Edit</a>
+                                                                @endif --}}
+                                                                @if (Auth::user()->can('admin.contact.delete'))
+                                                                <a href="{{ route('admin.contact.delete',$row->id) }}" id="deleteData" class="dropdown-item">{{__('main.delete')}}</a>
+                                                                @endif
+                                                            </div>
+                                                        </div>
                                                     </td>
                                                 </tr>
                                             @endforeach

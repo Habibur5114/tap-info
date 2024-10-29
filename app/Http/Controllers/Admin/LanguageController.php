@@ -145,8 +145,8 @@ class LanguageController extends Controller
 
                 // Save the path with the filename
                 $iconPath = 'uploads/languages/' . $filename;
+                $language->icon = $iconPath;
             }
-            $language->icon = $iconPath;
             $language->save();
 
             DB::commit();
