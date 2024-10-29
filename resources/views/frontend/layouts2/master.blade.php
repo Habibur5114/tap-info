@@ -9,7 +9,7 @@
     <meta name="robots" content="noindex, nofollow">
     <meta name="Developed By" content="Arobil Limited">
     <meta name="Developer" content="Arobil Limited">
-    <meta property="og:site_name" content="{{ $settings->site_name ?? 'hihello' }}">
+    <meta property="og:site_name" content="{{ $settings->site_name ?? 'Taponlink' }}">
     <meta property="og:url" content="">
     <meta property="og:type" content="WEBSITE">
     <meta name="csrf-token" id="csrf-token" content="{{ csrf_token() }}">
@@ -25,7 +25,8 @@
     @endif
 
     <!-- favicon -->
-    <link rel="icon" type="image/png" href="{{ asset('assets/front/images/fav.png') }}">
+    <link rel="icon" type="image/png" href="{{ asset($setting->favicon) }}" />
+    {{-- <link rel="icon" type="image/png" href="{{ asset('assets/front/images/fav.png') }}"> --}}
 
 
 

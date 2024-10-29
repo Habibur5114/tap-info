@@ -48,12 +48,12 @@ $userr = Auth::user();
                                 </tfoot>
                                 <tbody>
                                     @forelse ($rows as $key=> $row)
-               
+
                                         <tr>
                                             <td>{{ ++$key }}</td>
                                             <td>{{ $row->name }}</td>
                                             <td>{{ $row->email }}</td>
-                                            <td>                           
+                                            <td>
                                                 @foreach ($roles as $role)
                                                     {{ $row->hasRole($role->name) ? $role->name : '' }}
                                                 @endforeach
@@ -66,8 +66,20 @@ $userr = Auth::user();
                                                 @endif
                                             </td>
                                             <td>
-                                                <a  href="{{ route('admin.admins.password.edit', $row->id) }}" class="btn btn-info btn-xs">Password</a>
-                                                <a  href="{{ route('admin.admins.edit', $row->id) }}" class="btn btn-secondary btn-xs">Edit</a>
+                                                <div class="dropdown">
+                                                    <button class="btn btn-xs btn-secondary dropdown-toggle btn-sm"
+                                                        type="button" data-toggle="dropdown" aria-expanded="false">
+                                                        {{ __('main.actions') }}
+                                                    </button>
+                                                    <div class="dropdown-menu">
+                                                        <a  href="{{ route('admin.admins.password.edit', $row->id) }}" class="dropdown-item">
+                                                            <i class="fa-solid fa-key"></i>  Password
+                                                        </a>
+                                                        <a  href="{{ route('admin.admins.edit', $row->id) }}" class="dropdown-item">
+                                                            <i class="fas fa-edit"></i>  Edit
+                                                        </a>
+                                                    </div>
+                                                </div>
                                                 {{-- <a  href="{{ route('admin.user.destroy', $row->id) }}" id="deleteData" class="btn btn-danger btn-xs">Delete</a> --}}
                                             </td>
                                         </tr>

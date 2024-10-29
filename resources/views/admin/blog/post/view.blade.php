@@ -51,6 +51,7 @@ $row = $data['row'];
                                     <td>Category</td>
                                     <td>{{ $row->category->name }}</td>
                                 </tr>
+                                @if (isset($tags))
                                 <tr>
                                     <td>Tags</td>
                                     <td>
@@ -62,6 +63,7 @@ $row = $data['row'];
                                          @endforeach
                                     </td>
                                 </tr>
+                                @endif
                                 <tr>
                                     <td>Feature Post</td>
                                     <td>

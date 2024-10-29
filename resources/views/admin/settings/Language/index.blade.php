@@ -3,92 +3,82 @@
 @section('language', 'active')
 @section('title') {{ $data['title'] ?? '' }} @endsection
 @push('style')
-<style>
-.file-upload {
-    position: relative;
-    display: flex;
-    align-items: center;
-    border: 2px dashed #007bff;
-    border-radius: 5px;
-    /* padding: 12px; */
-    cursor: pointer;
-    transition: background-color 0.3s, border-color 0.3s;
-    margin-top: 10px;
-}
+    <style>
+        .file-upload {
+            position: relative;
+            display: flex;
+            align-items: center;
+            border: 2px dashed #007bff;
+            border-radius: 5px;
+            /* padding: 12px; */
+            cursor: pointer;
+            transition: background-color 0.3s, border-color 0.3s;
+            margin-top: 10px;
+        }
 
-.file-upload:hover {
-    background-color: #f0f8ff;
-    border-color: #0056b3;
-}
+        .file-upload:hover {
+            background-color: #f0f8ff;
+            border-color: #0056b3;
+        }
 
-.file-input {
-    display: none; /* Hide the original file input */
-}
+        .file-input {
+            display: none;
+            /* Hide the original file input */
+        }
 
-.file-label {
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    color: #007bff;
-    font-weight: bold;
-    padding: 25px;
-}
+        .file-label {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #007bff;
+            font-weight: bold;
+            padding: 25px;
+        }
 
-.file-label-text {
-    flex-grow: 1;
-}
+        .file-label-text {
+            flex-grow: 1;
+        }
 
-.file-label-icon {
-    margin-left: 10px;
-    color: #007bff;
-}
+        .file-label-icon {
+            margin-left: 10px;
+            color: #007bff;
+        }
 
-#file-name {
-    font-weight: bold; /* Make it stand out */
-    color: #28a745; /* Change color to green to indicate success */
-}
-/* Optional: style for the modal */
-.modal-body {
-    padding: 20px;
-}
+        #file-name {
+            font-weight: bold;
+            /* Make it stand out */
+            color: #28a745;
+            /* Change color to green to indicate success */
+        }
 
-</style>
-
+        /* Optional: style for the modal */
+        .modal-body {
+            padding: 20px;
+        }
+    </style>
 @endpush
 @section('content')
     <div class="content-wrapper">
-        <div class="content-header">
-            <div class="container-fluid">
-                <div class="row mb-2">
-                    <div class="col-sm-6">
-                        <h1 class="m-0">{{ $data['title'] ?? '' }}</h1>
-                    </div>
-                    <div class="col-sm-6">
-                        <ol class="breadcrumb float-sm-right">
-                            <li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">{{__('main.dashboard')}}</a></li>
-                            <li class="breadcrumb-item active">{{ $data['title'] ?? '' }}</li>
-                        </ol>
-                    </div>
-                </div>
-            </div>
-        </div>
-
         <div class="content">
-            <div class="container-fluid">
+            <div class="container-fluid pt-3">
                 <div class="row">
                     <div class="col-12">
                         <div class="card">
                             <div class="card-header">
                                 <div class="row align-items-center">
                                     <div class="col-6">
-                                        <h3 class="card-title">{{__('main.manage')}} {{ $data['title'] ?? '' }} </h3>
+                                        <h3 class="card-title mr-2">{{ __('main.manage') }} {{ $data['title'] ?? '' }} </h3>
+                                        (<span class="text-muted">
+                                            {{ __('main.after_create_language_note') }}
+                                        </span>)
                                     </div>
                                     <div class="col-6">
                                         <div class="float-right">
                                             @if (Auth::user()->can('admin.blog-category.index'))
                                                 <a href="javascript:void(0)" data-toggle="modal"
-                                                    data-target="#addLanguageModal" class="btn btn-primary btn-sm">{{__('main.add_new')}}</a>
+                                                    data-target="#addLanguageModal"
+                                                    class="btn btn-primary btn-sm">{{ __('main.add_new') }}</a>
                                             @endif
 
                                         </div>
@@ -101,11 +91,11 @@
                                     <thead>
                                         <tr>
                                             <th width='5%'>SL</th>
-                                            <th width='20%'>{{__('main.name')}}</th>
-                                            <th width='20%'>{{__('main.code')}}</th>
-                                            <th width='20%'>{{__('main.flag')}}</th>
-                                            <th width='20%'>{{__('main.direction')}}</th>
-                                            <th width='20%'>{{__('main.action')}}</th>
+                                            <th width='20%'>{{ __('main.name') }}</th>
+                                            <th width='20%'>{{ __('main.code') }}</th>
+                                            <th width='20%'>{{ __('main.flag') }}</th>
+                                            <th width='20%'>{{ __('main.direction') }}</th>
+                                            <th width='20%'>{{ __('main.action') }}</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -116,7 +106,8 @@
                                                     <td>{{ $row->name }}</td>
                                                     <td>{{ $row->iso_code }}</td>
                                                     <td>
-                                                        <img src="{{asset($row->icon)}}" class="img-fluid" alt="" height="80" width="80">
+                                                        <img src="{{ asset($row->icon) }}" class="img-fluid" alt=""
+                                                            height="80" width="80">
                                                         {{-- <span class="flag-icon flag-icon-{{ $row->icon }} flag-icon-squared"></span> --}}
                                                     </td>
                                                     <td>
@@ -124,21 +115,39 @@
 
                                                     </td>
                                                     <td>
-                                                        @if (Auth::user()->can('admin.settings.language.edit'))
-                                                            <a href="javascript:void(0)"
-                                                                class="btn btn-secondary edit btn-xs"
-                                                                data-id="{{ $row->id }}">{{__('main.edit')}}</a>
-                                                        @endif
+                                                        <div class="dropdown">
+                                                            <button class="btn btn-xs btn-secondary dropdown-toggle btn-sm"
+                                                                type="button" data-toggle="dropdown" aria-expanded="false">
+                                                                {{ __('main.actions') }}
+                                                            </button>
+                                                            <div class="dropdown-menu">
+                                                                @if (Auth::user()->can('admin.settings.language.edit'))
+                                                                    <a href="javascript:void(0)" class="dropdown-item edit"
+                                                                        data-id="{{ $row->id }}">
+                                                                        <i class="fa-regular fa-pen-to-square"></i>
+                                                                        {{ __('main.edit') }}
+                                                                    </a>
+                                                                @endif
 
-                                                        @if (Auth::user()->can('admin.settings.language.delete'))
-                                                            <a href="{{ route('admin.settings.language.delete', $row->id) }}"
-                                                                id="deleteData" class="btn btn-danger btn-xs">{{__('main.delete')}}</a>
-                                                        @endif
-                                                        @if (Auth::user()->can('admin.settings.language.edit'))
-                                                        <a href="javascript:void(0)" class="btn btn-secondary btn-xs upload-lang-file-btn" data-id="{{ $row->id }}">
-                                                            {{ __('main.upload_lang_file') }}
-                                                        </a>
-                                                        @endif
+                                                                @if (Auth::user()->can('admin.settings.language.delete'))
+                                                                    <a href="{{ route('admin.settings.language.delete', $row->id) }}"
+                                                                        id="deleteData" class="dropdown-item">
+                                                                        <i class="fa-solid fa-trash-can"></i>
+                                                                        {{ __('main.delete') }}
+                                                                    </a>
+                                                                @endif
+                                                                @if (Auth::user()->can('admin.settings.language.edit'))
+                                                                    {{-- @if ($row->iso_code != 'en') --}}
+                                                                        <a href="javascript:void(0)"
+                                                                            class="dropdown-item upload-lang-file-btn"
+                                                                            data-id="{{ $row->id }}">
+                                                                            <i class="fa-solid fa-file-arrow-up"></i>
+                                                                            {{ __('main.upload_lang_file') }}
+                                                                        </a>
+                                                                    {{-- @endif --}}
+                                                                @endif
+                                                            </div>
+                                                        </div>
                                                     </td>
                                                 </tr>
                                             @endforeach
@@ -159,26 +168,30 @@
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="addLanguageModalLabel">{{__('main.add_language')}}</h5>
+                    <h5 class="modal-title" id="addLanguageModalLabel">{{ __('main.add_language') }}</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
                 </div>
                 <div class="modal-body">
-                    <form action="{{ route('admin.settings.language.store') }}" method="post" enctype="multipart/form-data">
+                    <form action="{{ route('admin.settings.language.store') }}" method="post"
+                        enctype="multipart/form-data">
                         @csrf
                         <div class="form-group">
-                            <label for="name" class="form-label">{{__('main.language_name')}} <span class="text-danger">*</span></label>
-                            <input type="text" name="name" id="name" value="{{ old('name') }}" class="form-control"
-                                placeholder="{{__('main.language_name')}}" required>
+                            <label for="name" class="form-label">{{ __('main.language_name') }} <span
+                                    class="text-danger">*</span></label>
+                            <input type="text" name="name" id="name" value="{{ old('name') }}"
+                                class="form-control" placeholder="{{ __('main.language_name') }}" required>
                         </div>
                         <div class="form-group">
-                            <label for="code" class="form-label">{{__('main.language_code')}} <span class="text-danger">*</span></label>
-                            <input type="text" name="code" id="code" value="{{ old('code') }}" class="form-control"
-                                placeholder="{{__('main.language_code')}}" required>
+                            <label for="code" class="form-label">{{ __('main.language_code') }} <span
+                                    class="text-danger">*</span></label>
+                            <input type="text" name="code" id="code" value="{{ old('code') }}"
+                                class="form-control" placeholder="{{ __('main.language_code') }}" required>
                         </div>
                         <div class="form-group">
-                            <label for="direction" class="form-label">{{__('main.direction')}} <span class="text-danger">*</span></label>
+                            <label for="direction" class="form-label">{{ __('main.direction') }} <span
+                                    class="text-danger">*</span></label>
                             <select name="direction" id="direction" class="form-control">
                                 <option value="" class="d-none">--Select Direction--</option>
                                 <option value="ltr">ltr</option>
@@ -186,13 +199,15 @@
                             </select>
                         </div>
                         <div class="form-group">
-                            <label for="icon" class="form-label">{{__('main.flag')}} <span class="text-danger">(recommend size: 50*50)</span></label>
-                            <input type="file" name="icon" id="icon" value="{{ old('icon') }}" class="form-control"
-                                placeholder="{{__('main.flag')}}" accept="image/*" required>
+                            <label for="icon" class="form-label">{{ __('main.flag') }} <span
+                                    class="text-danger">(recommend size: 50*50)</span></label>
+                            <input type="file" name="icon" id="icon" value="{{ old('icon') }}"
+                                class="form-control" placeholder="{{ __('main.flag') }}" accept="image/*" required>
                         </div>
                         <div class="form-group float-right">
-                            <button type="button" class="btn btn-danger" data-dismiss="modal">{{__('main.cancel')}}</button>
-                            <button type="submit" class="btn btn-success">{{__('main.add_language')}}</button>
+                            <button type="button" class="btn btn-danger"
+                                data-dismiss="modal">{{ __('main.cancel') }}</button>
+                            <button type="submit" class="btn btn-success">{{ __('main.add_language') }}</button>
                         </div>
                     </form>
                 </div>
@@ -220,10 +235,12 @@
 
     {{-- upload language File --}}
     <!-- Language File Upload Modal -->
-    <div class="modal fade" id="uploadLangFileModal" tabindex="-1" role="dialog" aria-labelledby="uploadLangFileLabel" aria-hidden="true">
+    <div class="modal fade" id="uploadLangFileModal" tabindex="-1" role="dialog"
+        aria-labelledby="uploadLangFileLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document">
             <div class="modal-content">
-                <form action="{{ route('admin.settings.language.upload') }}" method="POST" enctype="multipart/form-data">
+                <form action="{{ route('admin.settings.language.upload') }}" method="POST"
+                    enctype="multipart/form-data">
                     @csrf
                     <input type="hidden" name="language_id" id="language_id">
                     <div class="modal-header">
@@ -248,7 +265,8 @@
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-dismiss="modal">{{ __('main.cancel') }}</button>
+                        <button type="button" class="btn btn-secondary"
+                            data-dismiss="modal">{{ __('main.cancel') }}</button>
                         <button type="submit" class="btn btn-primary">{{ __('main.upload') }}</button>
                     </div>
                 </form>
@@ -259,7 +277,7 @@
 
 @endsection
 @push('script')
- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/3.5.0/css/flag-icon.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/3.5.0/css/flag-icon.min.css">
     <script type="text/javascript">
         $(document).on('click', '.edit', function() {
             let cat_id = $(this).data('id');
@@ -277,8 +295,8 @@
                 $('#uploadLangFileModal').modal('show'); // Open the modal
             });
         });
-        $(document).ready(function () {
-            $('#lang_file').on('change', function () {
+        $(document).ready(function() {
+            $('#lang_file').on('change', function() {
                 // Get the file name
                 var fileName = $(this).val().split('\\').pop(); // For Windows support
                 // Update the label text and file name display
@@ -288,8 +306,8 @@
         });
     </script>
     <script>
-        $(document).ready(function () {
-            @if(session('download_url'))
+        $(document).ready(function() {
+            @if (session('download_url'))
                 // Show alert
                 alert("Language added successfully. Downloading the language file...");
 
@@ -298,5 +316,4 @@
             @endif
         });
     </script>
-
 @endpush

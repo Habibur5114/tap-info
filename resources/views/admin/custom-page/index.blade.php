@@ -67,15 +67,27 @@
                                                     @endif
                                                 </td>
                                                 <td class="text-center">
+                                                    <div class="dropdown">
+                                                        <button class="btn btn-xs btn-secondary dropdown-toggle btn-sm"
+                                                            type="button" data-toggle="dropdown" aria-expanded="false">
+                                                            {{ __('main.actions') }}
+                                                        </button>
+                                                        <div class="dropdown-menu">
+                                                            @if (Auth::user()->can('admin.cpage.edit'))
+                                                                <a href="{{ route('admin.cpage.edit', $row->id) }}"
+                                                                    class="dropdown-item">Edit</a>
+                                                            @endif
+                                                        </div>
+                                                    </div>
                                                     {{-- @if (Auth::user()->can('admin.cpage.view'))
                                                         <a href="{{ route('admin.cpage.view', $row->id) }}"
                                                             class="btn btn-xs btn-primary btn-xs">View</a>
                                                     @endif --}}
 
-                                                    @if (Auth::user()->can('admin.cpage.edit'))
+                                                    {{-- @if (Auth::user()->can('admin.cpage.edit'))
                                                         <a href="{{ route('admin.cpage.edit', $row->id) }}"
-                                                            class="btn btn-xs btn-secondary">Edit</a>
-                                                    @endif
+                                                            class="dropdown-item">Edit</a>
+                                                    @endif --}}
 
                                                     {{-- @if (Auth::user()->can('admin.cpage.delete'))
                                                         <a href="{{ route('admin.cpage.delete', $row->id) }}"

@@ -15,7 +15,7 @@
     <meta name="Developer" content="Md. Shakib Hossain Rijon, Sajjel Hossain" />
     <meta property="og:image:width" content="700" />
     <meta property="og:image:height" content="400" />
-    <meta property="og:site_name" content="{{ $settings->site_name ?? 'venmeo' }}" />
+    <meta property="og:site_name" content="{{ $settings->site_name ?? 'Taponlink' }}" />
     <meta property="og:url" content="{{ url()->current() }}" />
     <meta property="og:type" content="website" />
     <meta name="csrf-token" id="csrf-token" content="{{ csrf_token() }}">
@@ -23,7 +23,7 @@
         @yield('meta')
     @else
         <meta property="og:title" content="{{ $settings->site_name ?? config('app.name') }} - @yield('title')" />
-        <meta property="og:description" content="Welcome to venmeo" />
+        <meta property="og:description" content="Welcome to Taponlink" />
         <meta property="og:image" content="" />
     @endif
 
@@ -32,6 +32,7 @@
 
     {{-- toastr style  --}}
     <link rel="stylesheet" href="{{asset('massage/toastr/toastr.css')}}">
+    <link rel="icon" type="image/png" href="{{ asset($setting->favicon) }}" />
 
     {{-- custom style  --}}
     <style>

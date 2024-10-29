@@ -4,6 +4,11 @@
 @section('title') {{ $data['title'] ?? __('main.user') }} @endsection
 
 @push('style')
+<style>
+   span.input-group-text {
+        border-radius: 0 3px 3px 0;
+    }
+</style>
 @endpush
 @php
     $localLanguage = Session::get('languageName');
@@ -86,9 +91,9 @@
                                                             <p class="mb-0 pb-1"><a href="mailto:{{$row->email}}">{{ $row->email }}</a></p>
                                                             <p class="mb-0 pb-1"><a href="tel:{{$row->phone}}">{{ $row->phone ? '+'.$row->dial_code.$row->phone : ''}}</a></p>
                                                         </div>
-                                                        
+
                                                     </td>
-                                                    
+
                                                     <td><strong>TEST</strong>
                                                         ( {{$day}} {{ __('Days Left') }})</td>
                                                     <td>
@@ -120,7 +125,7 @@
                                                                         class="cards  dropdown-item"
                                                                         data-id="{{ $row->id }}"
                                                                         title="{{__('main.cards')}}">
-                                                                        {{ __('main.cards') }}
+                                                                        <i class="fa-regular fa-address-card"></i> {{ __('main.cards') }}
                                                                     </a>
                                                                 @endif
                                                                     @if (Auth::user()->can('admin.customer.edit'))
@@ -128,25 +133,31 @@
                                                                         class="pass_change  dropdown-item"
                                                                         data-id="{{ $row->id }}"
                                                                         title="Password Edit">
-                                                                        {{ __('Change Password') }}
+                                                                        <i class="fa-solid fa-key"></i> {{ __('Change Password') }}
                                                                     </a>
                                                                 @endif
                                                                 @if (Auth::user()->can('admin.customer.view'))
 
                                                                 <a href="{{ route('admin.customer.view', $row->id) }}"
-                                                                    class="view dropdown-item">{{ __('main.view') }}</a>
+                                                                    class="view dropdown-item">
+                                                                    <i class="fa-solid fa-eye"></i> {{ __('main.view') }}
+                                                                </a>
 
                                                                 @endif
 
                                                                 @if (Auth::user()->can('admin.customer.edit'))
                                                                     <a href="{{ route('admin.customer.edit', $row->id) }}"
-                                                                        class="edit dropdown-item">{{ __('main.edit') }}</a>
+                                                                        class="edit dropdown-item">
+                                                                        <i class="fa-regular fa-pen-to-square"></i> {{ __('main.edit') }}
+                                                                    </a>
                                                                 @endif
 
                                                                 @if (Auth::user()->can('admin.customer.delete'))
                                                                     <a href="{{ route('admin.customer.delete', $row->id) }}"
                                                                         id="deleteData"
-                                                                        class="dropdown-item">{{ __('main.delete') }}</a>
+                                                                        class="dropdown-item">
+                                                                        <i class="fa-solid fa-trash-can"></i> {{ __('main.delete') }}
+                                                                    </a>
                                                                 @endif
                                                             </div>
                                                         </div>
@@ -183,10 +194,10 @@
                         @csrf
                         <input type="hidden" name="user_id" id="user_id">
                         <div class="form-group">
-                            <label for="code" class="form-label">{{__('main.password')}}</label>
+                            <label for="code" class="form-label">{{__('main.Password')}}</label>
                             <div class="input-group input-group-flat">
                                 <input type="password" name="password" id="password-field" class="form-control"
-                                    placeholder="{{__('messages.placeholder.your_password')}}" autocomplete="off" required>
+                                    placeholder="{{__('main.new_password')}}" autocomplete="off" required>
                                 <span class="input-group-text">
                                     <a href="javascript:void(0)"
                                         class="link-secondary fa fa-fw fa-eye field-icon toggle-password"

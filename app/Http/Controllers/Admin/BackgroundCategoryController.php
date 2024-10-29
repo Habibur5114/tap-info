@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\BackgroundCategory;
+use App\Models\BackgroundImages;
 use DB;
 use Illuminate\Support\Str;
 use Brian2694\Toastr\Facades\Toastr;
@@ -15,7 +16,7 @@ class BackgroundCategoryController extends Controller
     {
         $data['title'] = __('main.background_category');
         $data['categoris'] = BackgroundCategory::orderBy('order_number')->get();
-        return view('admin.background.background_category.index',compact('data'));
+        return view('admin.background.background_category.index', compact('data'));
     }
     public function store(Request $request)
     {
@@ -80,6 +81,14 @@ class BackgroundCategoryController extends Controller
     {
         DB::beginTransaction();
         try {
+            $existstcategory = BackgroundImages::where('category_id', $id)->exists();
+            // dd($usersUsingPlan);
+
+            if ($existstcategory) {
+                DB::rollback();
+                Toastr::error(__('You cannot delete this category because there are existing Background image associated with it.'), 'Error', ["positionClass" => "toast-top-right"]);
+                return redirect()->route('admin.background-category.index');
+            }
             $blog_category = BackgroundCategory::find($id);
             $blog_category->delete();
         } catch (\Exception $e) {

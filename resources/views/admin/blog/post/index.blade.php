@@ -19,7 +19,8 @@
                                     <div class="col-6">
                                         <div class="float-right">
                                             @if (Auth::user()->can('admin.blog-post.index'))
-                                                <a href="{{ route('admin.blog-post.create') }}" class="btn btn-primary btn-sm">Add
+                                                <a href="{{ route('admin.blog-post.create') }}"
+                                                    class="btn btn-primary btn-sm">Add
                                                     New</a>
                                             @endif
                                         </div>
@@ -32,13 +33,13 @@
                                     <thead>
                                         <tr>
                                             <th width="5%">SL</th>
-                                            <th width="10%">Featured Image</th>
+                                            <th width="15%">Featured Image</th>
                                             <th width="25%">Post Title</th>
                                             <th width="15%">Category</th>
                                             <th width="10%">Date</th>
                                             <th width="10%">Feature Post</th>
                                             <th width="10%">Published Status</th>
-                                            <th width="15%">Action</th>
+                                            <th width="10%">Action</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -46,8 +47,8 @@
                                             @foreach ($data['rows'] as $key => $row)
                                                 <tr>
                                                     <td>{{ $key + 1 }}</td>
-                                                    <td><img src="{{ asset($row->image) }}"
-                                                            width="80" height="80" alt="fdsfds"></td>
+                                                    <td><img src="{{ asset($row->image) }}" width="80" height="80"
+                                                            alt="fdsfds"></td>
                                                     <td>{{ $row->title }}</td>
                                                     <td>{{ $row->category?->name }}</td>
                                                     <td>{{ date('d M Y', strtotime($row->created_at)) }}</td>
@@ -66,20 +67,37 @@
                                                         @endif
                                                     </td>
                                                     <td>
-                                                        @if (Auth::user()->can('admin.blog-post.index'))
-                                                            <a href="{{ route('admin.blog-post.view', $row->id) }}"
-                                                                class="btn btn-xs btn-primary">View</a>
-                                                        @endif
+                                                        <div class="dropdown">
+                                                            <button class="btn btn-xs btn-secondary dropdown-toggle btn-sm"
+                                                                type="button" data-toggle="dropdown" aria-expanded="false">
+                                                                {{ __('main.actions') }}
+                                                            </button>
+                                                            <div class="dropdown-menu">
+                                                                @if (Auth::user()->can('admin.blog-post.index'))
+                                                                    <a href="{{ route('admin.blog-post.view', $row->id) }}"
+                                                                        class="dropdown-item">View</a>
+                                                                @endif
 
-                                                        @if (Auth::user()->can('admin.blog-post.index'))
-                                                            <a href="{{ route('admin.blog-post.edit', $row->id) }}"
-                                                                class="btn btn-xs btn-secondary">Edit</a>
-                                                        @endif
+                                                                @if (Auth::user()->can('admin.blog-post.index'))
+                                                                    <a href="{{ route('admin.blog-post.edit', $row->id) }}"
+                                                                        class="dropdown-item">Edit</a>
+                                                                @endif
 
-                                                        @if (Auth::user()->can('admin.blog-post.index'))
-                                                            <a href="{{ route('admin.blog-post.delete', $row->id) }}"
-                                                                id="deleteData" class="btn btn-xs btn-danger">Delete</a>
-                                                        @endif
+                                                                @if (Auth::user()->can('admin.blog-post.index'))
+                                                                    <a href="{{ route('admin.blog-post.delete', $row->id) }}"
+                                                                        id="deleteData" class="dropdown-item">Delete</a>
+                                                                @endif
+
+                                                            </div>
+                                                        </div>
+
+
+
+
+
+
+
+
                                                     </td>
                                                 </tr>
                                             @endforeach

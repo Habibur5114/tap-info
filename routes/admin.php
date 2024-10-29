@@ -64,9 +64,9 @@ Route::middleware('setLanguage')->group(function () {
         Route::get('/view', [NewsLetterController::class, 'index'])->name('newsletter.list');
 
 
-        Route::get('/brand',[BrandController::class,'view'])->name('brand.index');
-        Route::get('/brand/create', [BrandController::class, 'create'])->name('brand.create');
-        Route::post('/brand/store', [BrandController::class, 'store'])->name('brand.store');
+        Route::get('/partner',[BrandController::class,'view'])->name('brand.index');
+        Route::get('/partner/create', [BrandController::class, 'create'])->name('brand.create');
+        Route::post('/partner/store', [BrandController::class, 'store'])->name('brand.store');
         Route::get('/edit/{id}', [BrandController::class, 'edit'])->name('brand.edit');
         Route::post('/update/{id}', [BrandController::class, 'update'])->name('brand.update');
         // Route::get('/{brand:slug}/ads', [BrandController::class, 'show'])->name('admin.brand.show');
@@ -197,7 +197,7 @@ Route::middleware('setLanguage')->group(function () {
         Route::get('permissions/{id}/edit', [PermissionsController::class, 'edit'])->name('permissions.edit');
         Route::post('permissions/{id}/update', [PermissionsController::class, 'update'])->name('permissions.update');
         Route::post('permissions/{id}/destroy', [PermissionsController::class, 'destroy'])->name('permissions.destroy');
-        
+
         Route::group(['prefix' => 'admins', 'as' => 'admins.'], function () {
             Route::get('/', [AdminController::class, 'index'])->name('index');
             Route::get('/create', [AdminController::class, 'create'])->name('create');
@@ -208,7 +208,7 @@ Route::middleware('setLanguage')->group(function () {
             Route::post('/{id}/update', [AdminController::class, 'update'])->name('update');
 
         });
-      
+
 
         // Route::get('/{id}/destroy', [UserController::class, 'destroy'])->name('user.destroy');
 
