@@ -425,7 +425,7 @@ hr.divider {
 .card_fixed_btn {
     box-shadow: rgb(0 0 0 / 6%) 0px -1px 9px;
     position: absolute;
-    bottom: -21px;
+    bottom: 0px;
     right: 0;
     width: 100%;
 }
@@ -610,7 +610,7 @@ hr.divider {
 }
 
 .card_create_form .tab-content {
-    height: 742px;
+    height: 763px;
     overflow: hidden;
     overflow-y: auto;
     padding-bottom: 46px;

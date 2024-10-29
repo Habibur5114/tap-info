@@ -21,7 +21,7 @@
     <div class="content p-0">
         <div class="container-fluid p-0">
             <div class="row no-gutters">
-                <div class="col-lg-5 col-xl-3">
+                <div class="col-lg-5 col-xl-3 d-none d-lg-block">
                     Card Preview
                 </div>
                 <div class="col-lg-7 col-xl-9">
