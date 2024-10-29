@@ -7,6 +7,8 @@ use App\Models\User;
 use App\Mail\TestMail;
 use App\Mail\VerificationEmail;
 use App\Mail\WellcomeMail;
+use App\Models\Blog;
+use App\Models\BlogCategory;
 use App\Models\Card;
 use App\Models\Contact;
 use App\Models\Franchise;
@@ -42,7 +44,8 @@ class HomeController extends Controller
         return redirect()->back();
     }
 
-    public function cacheClear(){
+    public function cacheClear()
+    {
         // \Artisan::call('php artisan cache:forget spatie.permission.cache');
         Artisan::call('route:clear');
         Artisan::call('optimize');
@@ -53,18 +56,18 @@ class HomeController extends Controller
         Artisan::call('cache:forget spatie.permission.cache');
         Artisan::call('config:cache');
 
-      return redirect()->back();
+        return redirect()->back();
     }
 
     public function home2()
     {
-        $setting = getSetting();
+        $settings = Setting::first();
         $data['title']          = 'Home';
         $data['og_title']       = 'Home | TaponLink';
-        $data['og_description'] = $setting->seo_meta_description;
-        $data['og_image']       = $setting->site_logo;
-        $data['meta_keywords']  = $setting->seo_keywords;
-        $data['faqs']           = Faq::where('is_active', 1)->orderBy('order_id','asc')->get();
+        $data['og_description'] = $settings->seo_meta_description;
+        $data['og_image']       = $settings->site_logo;
+        $data['meta_keywords']  = $settings->seo_keywords;
+        $data['faqs']           = Faq::where('is_active', 1)->orderBy('order_id', 'asc')->get();
         $data['seo']            = Seo::where('page_slug', 'home')->first();
         $data['homeContent']    = HomeContent::first();
         $data['plans']          = Plan::where('status', '1')->get();
@@ -75,18 +78,18 @@ class HomeController extends Controller
     {
 
         $seo                    = CustomPage::where('url_slug', 'home')->first();
-        $data['partners']       = DB::table('partners')->where('status',1)->orderBy('order_id','ASC')->get();
-        $data['sliders']        = DB::table('sliders')->where('status',1)->orderBy('order_id','ASC')->get();
-        $data['blog']           = DB::table('blogs')->where('id','1')->first();
-        $data['blog2']          = DB::table('blogs')->where('id','2')->first();
-        $data['blog3']          = DB::table('blogs')->where('id','3')->first();
-        $data['blog4']          = DB::table('blogs')->where('id','4')->first();
-        $data['blog5']          = DB::table('blogs')->where('id','5')->first();
-        $data['blog6']          = DB::table('blogs')->where('id','6')->first();
-        $data['blog7']          = DB::table('blogs')->where('id','7')->first();
+        $data['partners']       = DB::table('partners')->where('status', 1)->orderBy('order_id', 'ASC')->get();
+        $data['sliders']        = DB::table('sliders')->where('status', 1)->orderBy('order_id', 'ASC')->get();
+        $data['blog']           = DB::table('blogs')->where('id', '1')->first();
+        $data['blog2']          = DB::table('blogs')->where('id', '2')->first();
+        $data['blog3']          = DB::table('blogs')->where('id', '3')->first();
+        $data['blog4']          = DB::table('blogs')->where('id', '4')->first();
+        $data['blog5']          = DB::table('blogs')->where('id', '5')->first();
+        $data['blog6']          = DB::table('blogs')->where('id', '6')->first();
+        $data['blog7']          = DB::table('blogs')->where('id', '7')->first();
         $data['home']           = DB::table('home_page_contents')->first();
-        $data['reviews']        = DB::table('reviews')->where('status',1)->orderBy('order_id','asc')->get();
-        $data['faqs']           = DB::table('faqs')->where('status',1)->orderBy('order_id','asc')->get();
+        $data['reviews']        = DB::table('reviews')->where('status', 1)->orderBy('order_id', 'asc')->get();
+        $data['faqs']           = DB::table('faqs')->where('status', 1)->orderBy('order_id', 'asc')->get();
 
         $data['title']          = $seo->title;
         $data['og_title']       = $seo->meta_title;
@@ -101,140 +104,155 @@ class HomeController extends Controller
 
     public function privacyPolicy()
     {
-        $setting = getSetting();
+        $settings = Setting::first();
         $data['title']          = 'Privacy Policy';
         $data['og_title']       = 'Privacy Policy | TaponLink';
-        $data['og_description'] = $setting->seo_meta_description;
-        $data['og_image']       = $setting->site_logo;
-        $data['meta_keywords']  = $setting->seo_keywords;
+        $data['og_description'] = $settings->seo_meta_description;
+        $data['og_image']       = $settings->site_logo;
+        $data['meta_keywords']  = $settings->seo_keywords;
         $data['row']            = CustomPage::where('url_slug', 'privacy-policy')->where('is_active', 1)->firstOrFail();
         return view('frontend.custom_page', $data);
     }
     public function privacyNotice()
     {
-        $setting = getSetting();
+        $settings = Setting::first();
         $data['title']          = 'Privacy Notice';
         $data['og_title']       = 'Privacy Notice | TaponLink';
-        $data['og_description'] = $setting->seo_meta_description;
-        $data['og_image']       = $setting->site_logo;
-        $data['meta_keywords']  = $setting->seo_keywords;
+        $data['og_description'] = $settings->seo_meta_description;
+        $data['og_image']       = $settings->site_logo;
+        $data['meta_keywords']  = $settings->seo_keywords;
         $data['row']            = CustomPage::where('url_slug', 'privacy-notice')->where('is_active', 1)->firstOrFail();
         return view('frontend.custom_page', $data);
     }
 
     public function termsCondition()
     {
-        $setting = getSetting();
+        $settings = Setting::first();
         $data['title']          = 'Terms Condition';
         $data['og_title']       = 'Terms & Condition | TaponLink';
-        $data['og_description'] = $setting->seo_meta_description;
-        $data['og_image']       = $setting->site_logo;
-        $data['meta_keywords']  = $setting->seo_keywords;
+        $data['og_description'] = $settings->seo_meta_description;
+        $data['og_image']       = $settings->site_logo;
+        $data['meta_keywords']  = $settings->seo_keywords;
         $data['row']            = CustomPage::where('url_slug', 'terms-of-service')->where('is_active', 1)->firstOrFail();
         return view('frontend.custom_page', $data);
     }
     public function dataPrivacy()
     {
-        $setting = getSetting();
+        $settings = Setting::first();
         $data['title']          = 'Data Privacy Addendum';
         $data['og_title']       = 'Data Privacy Addendum | TaponLink';
-        $data['og_description'] = $setting->seo_meta_description;
-        $data['og_image']       = $setting->site_logo;
-        $data['meta_keywords']  = $setting->seo_keywords;
+        $data['og_description'] = $settings->seo_meta_description;
+        $data['og_image']       = $settings->site_logo;
+        $data['meta_keywords']  = $settings->seo_keywords;
         $data['row']            = CustomPage::where('url_slug', 'data-privacy-addendum')->where('is_active', 1)->firstOrFail();
         return view('frontend.custom_page', $data);
     }
 
     public function refundPolicy()
     {
-        $setting = getSetting();
+        $settings = Setting::first();
         $data['title']          = 'Refund Policy';
         $data['og_title']       = 'Refund Policy | TaponLink';
-        $data['og_description'] = $setting->seo_meta_description;
-        $data['og_image']       = $setting->site_logo;
-        $data['meta_keywords']  = $setting->seo_keywords;
+        $data['og_description'] = $settings->seo_meta_description;
+        $data['og_image']       = $settings->site_logo;
+        $data['meta_keywords']  = $settings->seo_keywords;
         $data['row']            = CustomPage::where('url_slug', 'refund-policy')->where('is_active', 1)->firstOrFail();
         return view('frontend.custom_page', $data);
     }
     public function shippingPolicy()
     {
-        $setting = getSetting();
+        $settings = Setting::first();
         $data['title']          = 'Shipping Policy';
         $data['og_title']       = 'Shipping Policy | TaponLink';
-        $data['og_description'] = $setting->seo_meta_description;
-        $data['og_image']       = $setting->site_logo;
-        $data['meta_keywords']  = $setting->seo_keywords;
+        $data['og_description'] = $settings->seo_meta_description;
+        $data['og_image']       = $settings->site_logo;
+        $data['meta_keywords']  = $settings->seo_keywords;
         $data['row']            = CustomPage::where('url_slug', 'shipping-policy')->where('is_active', 1)->firstOrFail();
         return view('frontend.custom_page', $data);
     }
 
     public function faq()
     {
-        $setting = getSetting();
+        $settings = Setting::first();
         $data['title']          = __('main.FAQ');
         $data['og_title']       = 'FAQ | TaponLink';
-        $data['og_description'] = $setting->seo_meta_description;
-        $data['og_image']       = $setting->site_logo;
-        $data['meta_keywords']  = $setting->seo_keywords;
-        $data['faqs']           = Faq::where('status', 1)->orderBy('order_id','asc')->get();
+        $data['og_description'] = $settings->seo_meta_description;
+        $data['og_image']       = $settings->site_logo;
+        $data['meta_keywords']  = $settings->seo_keywords;
+        $data['faqs']           = Faq::where('status', 1)->orderBy('order_id', 'asc')->get();
         // $data['seo']            = Seo::where('page_slug', 'faq')->first();
         return view('frontend.faq', $data);
     }
-    public function blogs()
+    public function blogs(Request $request)
     {
-        $setting = getSetting();
+        $settings = Setting::first();
         $data['title']          = __('main.blog');
         $data['og_title']       = 'Blogs | TaponLink';
-        $data['og_description'] = $setting->seo_meta_description;
-        $data['og_image']       = $setting->site_logo;
-        $data['meta_keywords']  = $setting->seo_keywords;
+        $data['og_description'] = $settings->seo_meta_description;
+        $data['og_image']       = $settings->site_logo;
+        $data['meta_keywords']  = $settings->seo_keywords;
+        // $data['blogs'] = Blog::with('category')->where('status', 1)->orderBy('id', 'desc')->paginate(12);
+        $query = Blog::with('category')->where('status', 1);
+
+        if ($request->has('search') && !empty($request->search)) {
+            $searchTerm = $request->search;
+            $query->where(function($q) use ($searchTerm) {
+                $q->where('title', 'like', "%{$searchTerm}%");
+            });
+        }
+
+        $data['blogs'] = $query->orderBy('id', 'desc')->paginate(12);
+        $data['catagories'] = BlogCategory::where('status', 1)
+            ->withCount('posts')
+            ->get();
         // $data['faqs']           = Faq::where('is_active', 1)->orderBy('order_id','asc')->get();
         // $data['seo']            = Seo::where('page_slug', 'faq')->first();
         return view('frontend.blog', $data);
     }
 
-    public function blogsDetails(){
-        $setting = getSetting();
+    public function blogsDetails()
+    {
+        $settings = Setting::first();
         $data['title']          = __('main.blog');
         $data['og_title']       = 'Blogs | TaponLink';
-        $data['og_description'] = $setting->seo_meta_description;
-        $data['og_image']       = $setting->site_logo;
-        $data['meta_keywords']  = $setting->seo_keywords;
+        $data['og_description'] = $settings->seo_meta_description;
+        $data['og_image']       = $settings->site_logo;
+        $data['meta_keywords']  = $settings->seo_keywords;
         return view('frontend.blog_details', $data);
     }
 
     public function about()
     {
-        $setting = getSetting();
+        $settings = Setting::first();
         $data['title']          = __('main.aboutus');
         $data['og_title']       = 'About-Us | TaponLink';
-        $data['og_description'] = $setting->seo_meta_description;
-        $data['og_image']       = $setting->site_logo;
-        $data['meta_keywords']  = $setting->seo_keywords;
+        $data['og_description'] = $settings->seo_meta_description;
+        $data['og_image']       = $settings->site_logo;
+        $data['meta_keywords']  = $settings->seo_keywords;
         // $data['row']            = CustomPage::where('url_slug', 'about-us')->where('is_active', 1)->firstOrFail();
         return view('frontend.about', $data);
     }
 
     public function pricing()
     {
-        $setting = getSetting();
+        $settings = Setting::first();
         $data['title']          = __('main.pricing');
         $data['og_title']       = 'Pricing | TaponLink';
-        $data['og_description'] = $setting->seo_meta_description;
-        $data['og_image']       = $setting->site_logo;
-        $data['meta_keywords']  = $setting->seo_keywords;
+        $data['og_description'] = $settings->seo_meta_description;
+        $data['og_image']       = $settings->site_logo;
+        $data['meta_keywords']  = $settings->seo_keywords;
         // $data['seo']            = Seo::where('page_slug', 'pricing')->first();
         $data['plans']          = Plan::where('status', '1')->get();
         return view('frontend.pricing', $data);
     }
     public function helpCenter()
     {
-        $setting = getSetting();
+        $settings = Setting::first();
         $data['title']          = __('main.help_center');
         $data['og_title']       = 'Help Center | TaponLink';
-        $data['og_description'] = $setting->seo_meta_description;
-        $data['og_image']       = $setting->site_logo;
-        $data['meta_keywords']  = $setting->seo_keywords;
+        $data['og_description'] = $settings->seo_meta_description;
+        $data['og_image']       = $settings->site_logo;
+        $data['meta_keywords']  = $settings->seo_keywords;
         // $data['seo']            = Seo::where('page_slug', 'pricing')->first();
         // $data['plans']          = Plan::where('status', '1')->get();
         return view('frontend.help_center', $data);
@@ -242,65 +260,65 @@ class HomeController extends Controller
 
     public function digitalBusinessCards()
     {
-        $setting = getSetting();
+        $settings = Setting::first();
         $data['title']          = __('main.digital_business_cards');
         $data['og_title']       = 'Digital Business Cards | TaponLink';
-        $data['partners']       = DB::table('partners')->where('status',1)->orderBy('order_id','ASC')->get();
-        $data['og_description'] = $setting->seo_meta_description;
-        $data['og_image']       = $setting->site_logo;
-        $data['meta_keywords']  = $setting->seo_keywords;
+        $data['partners']       = DB::table('partners')->where('status', 1)->orderBy('order_id', 'ASC')->get();
+        $data['og_description'] = $settings->seo_meta_description;
+        $data['og_image']       = $settings->site_logo;
+        $data['meta_keywords']  = $settings->seo_keywords;
         // $data['seo']            = Seo::where('page_slug', 'pricing')->first();
         // $data['plans']          = Plan::where('status', '1')->get();
         return view('frontend.digital_business_card', $data);
     }
     public function virtualBackgrounds()
     {
-        $setting = getSetting();
+        $settings = Setting::first();
         $data['title']          = __('main.virtual_backgrounds');
         $data['og_title']       = 'virtual Backgrounds | TaponLink';
-        $data['partners']       = DB::table('partners')->where('status',1)->orderBy('order_id','ASC')->get();
-        $data['og_description'] = $setting->seo_meta_description;
-        $data['og_image']       = $setting->site_logo;
-        $data['meta_keywords']  = $setting->seo_keywords;
+        $data['partners']       = DB::table('partners')->where('status', 1)->orderBy('order_id', 'ASC')->get();
+        $data['og_description'] = $settings->seo_meta_description;
+        $data['og_image']       = $settings->site_logo;
+        $data['meta_keywords']  = $settings->seo_keywords;
         // $data['seo']            = Seo::where('page_slug', 'pricing')->first();
         // $data['plans']          = Plan::where('status', '1')->get();
         return view('frontend.virtual_backgrounds', $data);
     }
     public function businessContactManager()
     {
-        $setting = getSetting();
+        $settings = Setting::first();
         $data['title']          = __('main.business_contact_manager');
         $data['og_title']       = 'Digital Business Cards | TaponLink';
-        $data['partners']       = DB::table('partners')->where('status',1)->orderBy('order_id','ASC')->get();
-        $data['og_description'] = $setting->seo_meta_description;
-        $data['og_image']       = $setting->site_logo;
-        $data['meta_keywords']  = $setting->seo_keywords;
+        $data['partners']       = DB::table('partners')->where('status', 1)->orderBy('order_id', 'ASC')->get();
+        $data['og_description'] = $settings->seo_meta_description;
+        $data['og_image']       = $settings->site_logo;
+        $data['meta_keywords']  = $settings->seo_keywords;
         // $data['seo']            = Seo::where('page_slug', 'pricing')->first();
         // $data['plans']          = Plan::where('status', '1')->get();
         return view('frontend.business_contact_manager', $data);
     }
     public function sharingBusinessCard()
     {
-        $setting = getSetting();
+        $settings = Setting::first();
         $data['title']          = __('main.sharing_business_card');
         $data['og_title']       = 'Sharing Business Card | TaponLink';
-        $data['faqs']           = DB::table('faqs')->where('status',1)->orderBy('order_id','asc')->get();
-        $data['og_description'] = $setting->seo_meta_description;
-        $data['og_image']       = $setting->site_logo;
-        $data['meta_keywords']  = $setting->seo_keywords;
+        $data['faqs']           = DB::table('faqs')->where('status', 1)->orderBy('order_id', 'asc')->get();
+        $data['og_description'] = $settings->seo_meta_description;
+        $data['og_image']       = $settings->site_logo;
+        $data['meta_keywords']  = $settings->seo_keywords;
         // $data['seo']            = Seo::where('page_slug', 'pricing')->first();
         // $data['plans']          = Plan::where('status', '1')->get();
         return view('frontend.sharing_business_card', $data);
     }
     public function nfcbusinesscards()
     {
-        $setting = getSetting();
+        $settings = Setting::first();
         $data['title']          = __('main.nFC_business_cards');
         $data['og_title']       = 'NFC Business Cards | TaponLink';
-        $data['og_description'] = $setting->seo_meta_description;
-        $data['og_image']       = $setting->site_logo;
-        $data['meta_keywords']  = $setting->seo_keywords;
-        $data['partners']       = DB::table('partners')->where('status',1)->orderBy('order_id','ASC')->get();
+        $data['og_description'] = $settings->seo_meta_description;
+        $data['og_image']       = $settings->site_logo;
+        $data['meta_keywords']  = $settings->seo_keywords;
+        $data['partners']       = DB::table('partners')->where('status', 1)->orderBy('order_id', 'ASC')->get();
         // $data['seo']            = Seo::where('page_slug', 'pricing')->first();
         // $data['plans']          = Plan::where('status', '1')->get();
         return view('frontend.nfcbusinesscards', $data);
@@ -312,7 +330,7 @@ class HomeController extends Controller
             'first_name'   => 'required|max:100|string',
             'last_name'    => 'required|max:100|string',
             'email'       => 'required|max:80|string',
-            'phone'=> 'required',
+            'phone' => 'required',
             'jobtitle'    => 'required|max:512|string',
             'employee_number' => 'required',
         ]);
@@ -320,7 +338,7 @@ class HomeController extends Controller
         DB::beginTransaction();
         try {
             $contact = new Contact();
-            $contact->name         = $request->first_name.' '.$request->last_name;
+            $contact->name         = $request->first_name . ' ' . $request->last_name;
             $contact->email        = $request->email;
             $contact->country_name = $request->country_name;
             $contact->country_code = $request->country_code;
@@ -348,7 +366,7 @@ class HomeController extends Controller
 
             // $setting =  Setting::first();
             // //if mail exist
-            // $support_email = $setting->email ?? $setting->support_email;
+            // $support_email = $settings->email ?? $settings->support_email;
             // if ($support_email) {
             //     Mail::to($support_email)->send(new SendContact($data));
             // }
@@ -365,50 +383,50 @@ class HomeController extends Controller
 
     public function emailsignature()
     {
-        $setting = getSetting();
+        $settings = Setting::first();
         $data['title']          = __('main.email_signature');
         $data['og_title']       = 'Email Signature | TaponLink';
-        $data['og_description'] = $setting->seo_meta_description;
-        $data['og_image']       = $setting->site_logo;
-        $data['meta_keywords']  = $setting->seo_keywords;
-        $data['partners']       = DB::table('partners')->where('status',1)->orderBy('order_id','ASC')->get();
+        $data['og_description'] = $settings->seo_meta_description;
+        $data['og_image']       = $settings->site_logo;
+        $data['meta_keywords']  = $settings->seo_keywords;
+        $data['partners']       = DB::table('partners')->where('status', 1)->orderBy('order_id', 'ASC')->get();
         // $data['seo']            = Seo::where('page_slug', 'pricing')->first();
         // $data['plans']          = Plan::where('status', '1')->get();
         return view('frontend.email_signature', $data);
     }
     public function feature($slug)
     {
-        $setting = getSetting();
+        $settings = Setting::first();
         $data['title']          = __('main.business_card_scanner');
         $data['og_title']       = 'Business Card Scanner | TaponLink';
-        $data['og_description'] = $setting->seo_meta_description;
-        $data['og_image']       = $setting->site_logo;
-        $data['meta_keywords']  = $setting->seo_keywords;
-        $data['partners']       = DB::table('partners')->where('status',1)->orderBy('order_id','ASC')->get();
-    
+        $data['og_description'] = $settings->seo_meta_description;
+        $data['og_image']       = $settings->site_logo;
+        $data['meta_keywords']  = $settings->seo_keywords;
+        $data['partners']       = DB::table('partners')->where('status', 1)->orderBy('order_id', 'ASC')->get();
+
         return view('frontend.feature', $data);
         // return view('frontend.business_card_scanner', $data);
     }
     public function shop()
     {
-        $setting = getSetting();
+        $settings = Setting::first();
         $data['title']          = __('main.shop');
         $data['og_title']       = 'Shop | TaponLink';
-        $data['og_description'] = $setting->seo_meta_description;
-        $data['og_image']       = $setting->site_logo;
-        $data['meta_keywords']  = $setting->seo_keywords;
+        $data['og_description'] = $settings->seo_meta_description;
+        $data['og_image']       = $settings->site_logo;
+        $data['meta_keywords']  = $settings->seo_keywords;
         // $data['seo']            = Seo::where('page_slug', 'pricing')->first();
         // $data['plans']          = Plan::where('status', '1')->get();
         return view('frontend.shop', $data);
     }
     public function trustReport()
     {
-        $setting = getSetting();
+        $settings = Setting::first();
         $data['title']          = 'Trust Report';
         $data['og_title']       = 'Trust Report | TaponLink';
-        $data['og_description'] = $setting->seo_meta_description;
-        $data['og_image']       = $setting->site_logo;
-        $data['meta_keywords']  = $setting->seo_keywords;
+        $data['og_description'] = $settings->seo_meta_description;
+        $data['og_image']       = $settings->site_logo;
+        $data['meta_keywords']  = $settings->seo_keywords;
         $data['row']            = CustomPage::where('url_slug', 'trust-report')->where('is_active', 1)->firstOrFail();
         // $data['seo']            = Seo::where('page_slug', 'pricing')->first();
         // $data['plans']          = Plan::where('status', '1')->get();
@@ -418,24 +436,24 @@ class HomeController extends Controller
 
     public function contactSales()
     {
-        $setting = getSetting();
+        $settings = Setting::first();
         $data['title']          = __('main.contact_sales');
         $data['og_title']       = 'Contact Sales | TaponLink';
-        $data['og_description'] = $setting->seo_meta_description;
-        $data['og_image']       = $setting->site_logo;
-        $data['meta_keywords']  = $setting->seo_keywords;
+        $data['og_description'] = $settings->seo_meta_description;
+        $data['og_image']       = $settings->site_logo;
+        $data['meta_keywords']  = $settings->seo_keywords;
         $data['setting']        = $setting;
         return view('frontend.contact_sales', $data);
     }
 
     public function contact()
     {
-        $setting = getSetting();
+        $settings = Setting::first();
         $data['title']          = __('main.contact');
         $data['og_title']       = 'Contact | TaponLink';
-        $data['og_description'] = $setting->seo_meta_description;
-        $data['og_image']       = $setting->site_logo;
-        $data['meta_keywords']  = $setting->seo_keywords;
+        $data['og_description'] = $settings->seo_meta_description;
+        $data['og_image']       = $settings->site_logo;
+        $data['meta_keywords']  = $settings->seo_keywords;
         $data['setting']        = $setting;
         // $data['seo']            = Seo::where('page_slug', 'contact')->first();
         return view('frontend.contact', $data);
@@ -452,7 +470,7 @@ class HomeController extends Controller
         DB::beginTransaction();
         try {
             $contact = new Contact();
-            $contact->name    = $request->first_name.' '.$request->last_name;
+            $contact->name    = $request->first_name . ' ' . $request->last_name;
             $contact->email   = $request->email;
             $contact->message = $request->message;
             $contact->save();
@@ -475,7 +493,7 @@ class HomeController extends Controller
 
             // $setting =  Setting::first();
             // //if mail exist
-            // $support_email = $setting->email ?? $setting->support_email;
+            // $support_email = $settings->email ?? $settings->support_email;
             // if ($support_email) {
             //     Mail::to($support_email)->send(new SendContact($data));
             // }
@@ -496,14 +514,14 @@ class HomeController extends Controller
             'firstname'   => 'required|max:100|string',
             'lastname'    => 'required|max:100|string',
             'email'       => 'required|max:80|string',
-            'phone_number'=> 'required',
+            'phone_number' => 'required',
             'jobtitle'    => 'required|max:512|string'
         ]);
 
         DB::beginTransaction();
         try {
             $contact = new Contact();
-            $contact->name         = $request->firstname.' '.$request->lastname;
+            $contact->name         = $request->firstname . ' ' . $request->lastname;
             $contact->email        = $request->email;
             $contact->country_name = $request->country_name;
             $contact->country_code = $request->country_code;
@@ -529,7 +547,7 @@ class HomeController extends Controller
 
             // $setting =  Setting::first();
             // //if mail exist
-            // $support_email = $setting->email ?? $setting->support_email;
+            // $support_email = $settings->email ?? $settings->support_email;
             // if ($support_email) {
             //     Mail::to($support_email)->send(new SendContact($data));
             // }
@@ -546,7 +564,7 @@ class HomeController extends Controller
 
     public function userRegister(Request $request)
     {
-        $setting = getSetting();
+        $settings = Setting::first();
 
         $request->validate([
             'name'      => "required",
@@ -564,7 +582,7 @@ class HomeController extends Controller
             Auth::guard('user')->logout();
             Auth::guard('admin')->logout();
             Auth::guard('user')->login($created);
-            if ($setting->customer_email_verification) {
+            if ($settings->customer_email_verification) {
                 return redirect()->route('verification.notice');
             } else {
                 return redirect()->route('user.dashboard');
@@ -599,12 +617,11 @@ class HomeController extends Controller
         $card = Card::where('url_alias', $cardurl)->first();
 
 
-        if (!isset($card) && !empty($card))
-        {
+        if (!isset($card) && !empty($card)) {
             abort(404);
         }
 
-         //check plan validity, if expired then redirect to home page
+        //check plan validity, if expired then redirect to home page
         // $planValidity = User::where('id', $card->user_id)->first('plan_validity')->plan_validity;
         // $currentDay = Carbon::today();
         // if($currentDay->greaterThan($planValidity)){
@@ -624,7 +641,7 @@ class HomeController extends Controller
                 //     Toastr::warning('This card has been de-activated, please contact with Linksmartt');
                 //     return redirect()->back();
                 // } else {
-                    abort(404);
+                abort(404);
                 // }
                 // return redirect()->back();
             }
@@ -633,7 +650,7 @@ class HomeController extends Controller
                 //     Toastr::warning('This card has been deleted');
                 //     return redirect()->back();
                 // } else {
-                    abort(404);
+                abort(404);
                 // }
 
             }
@@ -664,7 +681,7 @@ class HomeController extends Controller
         }
         session()->flash('success', trans('Verification Code sent successfully! Please check your email.'));
         // Toastr::success(trans('Verification Code Send Successfully Please Check your mail'), 'Success', ["positionClass" => "toast-top-right"]);
-         return redirect()->back();
+        return redirect()->back();
     }
     public function verifyCode(Request $request)
     {
@@ -678,7 +695,7 @@ class HomeController extends Controller
             'digit6' => 'required',
         ]);
 
-        $verificationCode = $request->input('digit1') .$request->input('digit2') .$request->input('digit3') .$request->input('digit4') .$request->input('digit5') .$request->input('digit6');
+        $verificationCode = $request->input('digit1') . $request->input('digit2') . $request->input('digit3') . $request->input('digit4') . $request->input('digit5') . $request->input('digit6');
 
         $userdata = Auth::user();
         $data = User::find($userdata->id);

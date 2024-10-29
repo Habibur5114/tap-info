@@ -161,6 +161,7 @@ class BlogPostController extends Controller
             'meta_keywords'     =>'nullable',
             'meta_description'  =>'nullable|max:160'
         ]);
+        // dd($request->all());
 
         DB::beginTransaction();
         try {

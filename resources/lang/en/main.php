@@ -373,7 +373,8 @@ return [
     'featured_post' => 'Featured Post',
     'tags' => 'Tags',
     'category' => 'Category',
-    'short_description' => 'Short Description'
+    'short_description' => 'Short Description',
+    'reset' => 'Reset',
 
 
 ];

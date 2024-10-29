@@ -77,7 +77,7 @@ $row = $data['row'];
                                         <div class="form-group">
                                             <label for="featured" class="form-lable">Featured Post</label>
                                             <div class="custom-control custom-switch">
-                                                <input type="checkbox" name="is_featured" id="featured"
+                                                <input type="checkbox" name="is_feature_post" id="featured"
                                                     class="custom-control-input" value="1" {{ $row->is_feature_post ? 'checked' : '' }}>
                                                 <label class="custom-control-label" for="featured">Yes</label>
                                             </div>
