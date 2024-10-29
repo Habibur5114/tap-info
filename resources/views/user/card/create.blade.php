@@ -526,7 +526,6 @@
                                                                 </div>
                                                             </div>
 
-
                                                             {{-- add social  field --}}
                                                             <div class="add_social_field mb-3 bg-white border-light p-3 shadow-sm">
                                                                 <div class="d-flex align-items-center justify-content-between mb-3">

@@ -341,6 +341,7 @@ hr.divider {
     border: 1px solid #e2e2e2;
     border-radius: 6px;
     padding: 8px 10px;
+    color: #000000;
 }
 
 .card_tabs .form-control:focus {
@@ -670,8 +671,9 @@ hr.divider {
     border-radius: 16px;
 }
 
-.add_social_field .input-group-text{
+.add_social_field .input-group-text {
     border-radius: 4px 2px 0px 4px;
+    color: #8e8e8e !important;
 }
 
 .sort_bar {
