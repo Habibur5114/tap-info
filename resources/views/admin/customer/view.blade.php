@@ -62,7 +62,7 @@
                                     @if ($user->phone)
                                         <tr>
                                             <td><strong>{{ __('main.phone') }}:</strong></td>
-                                            <td><a href="tel:{{ $user->phone }}">+{{ $user->phone_code }}{{ $user->phone }}</a></td>
+                                            <td><a href="tel:{{ $user->phone }}">+{{ $user->dial_code }}{{ $user->phone }}</a></td>
                                         </tr>
                                     @endif
                                     <tr>

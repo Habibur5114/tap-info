@@ -123,6 +123,7 @@
                                                     oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');"
                                                     placeholder="{{ __('main.enter_phone_number') }}">
                                                 <input type="hidden" id="dial_code" name="dial_code">
+                                                <input type="hidden" id="country_code" name="country_code">
                                                 {{-- <input type="hidden" id="country_name" name="country_name"> --}}
                                             </div>
                                         </div>
@@ -178,6 +179,7 @@
         function getDialCode() {
             const countryData = iti.getSelectedCountryData();
              $('input[name="dial_code"]').val(countryData.dialCode);
+             $('input[name="country_code"]').val(countryData.iso2);
         }
         getDialCode();
 
