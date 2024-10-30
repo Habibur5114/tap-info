@@ -1918,6 +1918,11 @@ button.accordion-button.collapsed {
     color: var(--bg-primary);
 }
 
+.cat_name.active {
+    font-weight: bold;
+    color: var(--bg-primary) !important; /* Or any other style */
+}
+
 
 .post_info span {
     font-size: 16px;

@@ -70,7 +70,7 @@ class BlogPostController extends Controller
             'image'             => 'required',
             'short_description' => 'required|max:160',
             'meta_title'        =>'required|max:60',
-            'meta_keywords'     =>'required',
+            'meta_keyword'      =>'required',
             'meta_description'  =>'required|max:160'
 
         ]);
@@ -103,11 +103,14 @@ class BlogPostController extends Controller
                 $imagePath  = $file_path . '/' . $imageName;
 
             }
+            $cat = BlogCategory::find($request->category_id);
+
             $blog_post                    = new Blog();
             $blog_post->user_id           = Auth::id();
             $blog_post->title             = $request->title;
             $blog_post->slug              = Str::slug($request->title);
             $blog_post->category_id       = $request->category_id;
+            $blog_post->cat_slug          = $cat->slug;
             $blog_post->image             = $imagePath;
             $blog_post->status            = $request->status;
             $blog_post->tags              = json_encode($request->tags, true);
@@ -161,14 +164,19 @@ class BlogPostController extends Controller
             'meta_keywords'     =>'nullable',
             'meta_description'  =>'nullable|max:160'
         ]);
+        // dd($request->all());
 
         DB::beginTransaction();
         try {
+
+            $cat = BlogCategory::find($request->category_id);
+
             $blog_post                    =  Blog::find($id);
             $blog_post->user_id           = Auth::id();
             $blog_post->title             = $request->title;
             $blog_post->slug              = Str::slug($request->title);
             $blog_post->category_id       = $request->category_id;
+            $blog_post->cat_slug          = $cat->slug;
             $blog_post->status            = $request->status;
             $blog_post->tags              = json_encode($request->tags, true);
             $blog_post->description       = $request->details;
