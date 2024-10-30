@@ -616,7 +616,6 @@ hr.divider {
     padding-bottom: 46px;
 }
 
-
 .card_shape .form-check-label {
     width: 100px;
     height: 125px;
@@ -636,8 +635,8 @@ hr.divider {
 }
 
 .card_shape .form-check-input[type="radio"]:checked+.form-check-label {
-     color: var(--bg-primary) !important;
-     border-color: var(--bg-primary) !important;
+     color: var(--bg-primary);
+     border-color: var(--bg-primary);
 }
 
 .card_shape .shape_icon {
@@ -768,6 +767,122 @@ hr.divider {
 .nav-sidebar{
     position: initial !important;
 }
+
+.card_template {
+    overflow: hidden;
+    height: 819px;
+    overflow-y: auto;
+    max-width: 28rem;
+}
+
+.card_preview{
+    border-radius: 16px;
+    margin:15px;
+    overflow: hidden;
+}
+
+
+.card_preview .shape {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+}
+
+.card_preview .logo img {
+    width: 90px;
+    height: 90px;
+    border-radius: 12px;
+}
+
+.card_preview .logo {
+    position: absolute;
+    top: 0;
+    right: 0;
+}
+
+
+.card_info {
+    border-left: 1px dashed #000;
+    padding-left: 20px;
+}
+
+.card_preview .card_info h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 2.25rem;
+}
+
+.card_preview .card_info h5, .card_preview .card_info h4, .card_preview .card_info h6 {
+    font-size: 1.25rem;
+    line-height: 2rem;
+}
+
+.card_preview .card_info h4 {
+    color: var(--bg-primary);
+}
+
+.card_preview .headline {
+    font-size: 1.1rem;
+    font-weight: 300;
+    letter-spacing: 0.03125rem;
+    line-height: 1.5rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    overflow-wrap: break-word;
+}
+
+.card_preview .goes_by {
+    color: rgb(154, 154, 154) !important;
+}
+
+.card_preview .goes_by_info span  {
+    font-size: 1.1rem;
+    font-weight: 400;
+    line-height: 1.5rem;
+    color: #686868;
+}
+
+.social_links ul{
+    list-style: none;
+}
+
+
+.social_links ul li a {
+    display: block;
+    padding: 12px 15px;
+    font-size: 1.1rem;
+    line-height: 1.5rem;
+    margin: 0px;
+    color: #212121;
+    transition: all 0.4s ease;
+    -webkit-transition: all 0.4s ease;
+    -moz-transition: all 0.4s ease;
+    -ms-transition: all 0.4s ease;
+    -o-transition: all 0.4s ease;
+}
+
+.social_links ul li a i {
+    -webkit-box-align: center;
+    background: var(--bg-primary);
+    border-radius: 100%;
+    -webkit-box-pack: center;
+    padding: 0px;
+    transition-duration: 300ms;
+    width: 45px;
+    height: 45px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    font-size: 19px;
+    margin-right: 10px;
+}
+
+.social_links ul li a:hover {
+    background: #7239d60f;
+}
+
+
 
 @media screen and (max-width:575px) {
     .user_downdown{

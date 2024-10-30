@@ -7,9 +7,9 @@
 
 @push('style')
     <style>
-         body {
-                overflow: hidden;
-            }
+        body {
+            overflow: hidden;
+        }
     </style>
 @endpush
 
@@ -21,8 +21,87 @@
     <div class="content p-0">
         <div class="container-fluid p-0">
             <div class="row no-gutters">
-                <div class="col-lg-5 col-xl-3 d-none d-lg-block">
-                    Card Preview
+                <div class="col-lg-5 col-xl-3">
+                    <div class="card_template shadow-sm">
+                        <div class="card_preview">
+                            <div class="profile_photo position-relative overflow-hidden">
+                                <img src="{{ asset('assets/images/about.jpg') }}" class="img-fluid" alt="Cover">
+                                <div class="shape">
+                                    <svg preserveAspectRatio="xMinYMax meet" viewBox="0 0 246 57"
+                                        xmlns="http://www.w3.org/2000/svg" class="css-ruqu9c">
+                                        <path clip-rule="evenodd"
+                                            d="M 214.7168,6.1113281 C 195.65271,5.9023124 172.37742,11.948182 137.87305,32.529297 110.16613,49.05604 86.980345,56.862784 65.015625,57 H 65 v 1 H 246 V 11.453125 C 236.0775,8.6129313 226.15525,6.2367376 214.7168,6.1113281 Z"
+                                            fill="white" fill-rule="evenodd"></path>
+                                        <path clip-rule="evenodd"
+                                            d="M 0,35.773438 V 58 H 65 L 64.97852,57 C 43.192081,57.127508 22.605139,49.707997 0,35.773438 Z "
+                                            fill="white" fill-rule="evenodd"></path>
+                                        <path clip-rule="evenodd"
+                                            d="m 0,16.7221 v 19.052 C 45.4067,63.7643 82.6667,65.4583 137.873,32.5286 193.08,-0.401184 219.54,3.87965 246,11.4535 V 6.51403 C 185.24,-16.8661 135.913,29.331 97.6933,40.8564 59.4733,52.3818 33.6467,44.1494 0,16.7221 Z "
+                                            fill="#7239d6" fill-rule="evenodd"></path>
+                                    </svg>
+                                </div>
+                                <div class="logo mb-3">
+                                    <img src="{{ asset('assets/images/avatar.png') }}" class="img-fluid" alt="User name">
+                                </div>
+                            </div>
+                            <div class="p-3 bg-white">
+                                <div class="card_info mb-4">
+                                    <h2>
+                                        Prefix First Name Middle Name Last Name Suffix (Maiden Name)
+                                        <small>Accreditations</small>
+                                    </h2>
+                                    <h5>Title</h5>
+                                    <h4>Department</h4>
+                                    <h6><em>Company</em></h6>
+                                </div>
+                                <div class="mb-2">
+                                    <div class="headline mb-4">
+                                        Headline
+                                    </div>
+                                    <div class="goes_by_info">
+                                        <div>
+                                            <svg viewBox="0 0 14 14" height="0.875rem" weight="0.875rem" fill="rgb(154, 154, 154)" stroke="#E2E8F0">
+                                                <path
+                                                    d="M0 3C0 1.89543 0.895431 1 2 1H12C13.1046 1 14 1.89543 14 3V8.625C14 9.72957 13.1046 10.625 12 10.625H5.41128C5.14607 10.625 4.89171 10.7304 4.70418 10.9179L2.26213 13.3599C2.07314 13.5489 1.75 13.4151 1.75 13.1478V11.2083C1.75 10.8862 1.48883 10.625 1.16667 10.625C0.522335 10.625 0 10.1027 0 9.45833V3ZM6.125 4.5H4.375V6.25H5.25V7.125C5.37305 7.125 5.48698 7.10221 5.5918 7.05664C5.69661 7.01107 5.78776 6.94954 5.86523 6.87207C5.94271 6.7946 6.00651 6.70117 6.05664 6.5918C6.10677 6.48242 6.12956 6.36849 6.125 6.25V4.5ZM9.625 4.5H7.875V6.25H8.75V7.125C8.87305 7.125 8.98698 7.10221 9.0918 7.05664C9.19661 7.01107 9.28776 6.94954 9.36523 6.87207C9.44271 6.7946 9.50651 6.70117 9.55664 6.5918C9.60677 6.48242 9.62956 6.36849 9.625 6.25V4.5Z">
+                                                </path>
+                                            </svg>
+                                            <span class="goes_by">Goes by</span>
+                                            <span class="preferred_name">Preferred Name</span>
+                                            <span class="pronouns_name"><em>(Pronouns)</em></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="social_links bg-white">
+                                <ul class="m-0 pl-0">
+                                    <li>
+                                        <a href="#">
+                                            <i class="fas fa-globe"></i>
+                                            Website
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="#">
+                                            <i class="fa fa-link"></i>
+                                            Link
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="#">
+                                            <i class="fab fa-facebook"></i>
+                                            Facebook
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="#">
+                                            <i class="fab fa-x-twitter"></i>
+                                            Twitter
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
                 </div>
                 <div class="col-lg-7 col-xl-9">
                     <form action="#" method="post">
@@ -87,8 +166,8 @@
                                                     <h5 class="heading">Design</h5>
                                                     <div class="card_shape d-inline pb-3">
                                                         <div class="form-check d-inline p-0 pr-1 pr-sm-3">
-                                                            <input class="form-check-input" type="radio" name="card_shape"
-                                                                id="classic" value="classic" checked>
+                                                            <input class="form-check-input" type="radio"
+                                                                name="card_shape" id="classic" value="classic" checked>
                                                             <label class="form-check-label" for="classic">
                                                                 <div class="shape_icon">
                                                                     <svg viewBox="0 0 72 72" focusable="false"
@@ -112,8 +191,8 @@
                                                             </label>
                                                         </div>
                                                         <div class="form-check d-inline p-0 pr-1 pr-sm-3">
-                                                            <input class="form-check-input" type="radio" name="card_shape"
-                                                                id="modern" value="Modern">
+                                                            <input class="form-check-input" type="radio"
+                                                                name="card_shape" id="modern" value="Modern">
                                                             <label class="form-check-label" for="modern">
                                                                 <div class="shape_icon">
                                                                     <svg viewBox="0 0 72 72" focusable="false"
@@ -239,65 +318,66 @@
                                                             <div class="color_lists d-inline align-items-center">
                                                                 <div class="form-check d-inline">
                                                                     <input class="form-check-input" type="radio"
-                                                                        name="color" id="color_1">
-                                                                    <label class="form-check-label color_1" for="color_1"
-                                                                        value="#8f60DE"></label>
+                                                                        name="color" id="color_1" value="#8f60DE">
+                                                                    <label class="form-check-label color_1"
+                                                                        for="color_1"></label>
                                                                 </div>
                                                                 <div class="form-check d-inline">
                                                                     <input class="form-check-input" type="radio"
-                                                                        name="color" id="color_2">
-                                                                    <label class="form-check-label color_2" for="color_2"
-                                                                        value="#3A59AE"></label>
+                                                                        name="color" id="color_2" value="#3A59AE">
+                                                                    <label class="form-check-label color_2"
+                                                                        for="color_2"></label>
                                                                 </div>
                                                                 <div class="form-check d-inline">
                                                                     <input class="form-check-input" type="radio"
-                                                                        name="color" id="color_3">
-                                                                    <label class="form-check-label color_3" for="color_3"
-                                                                        value="#628AF8"></label>
+                                                                        name="color" id="color_3" value="#628AF8">
+                                                                    <label class="form-check-label color_3"
+                                                                        for="color_3"></label>
                                                                 </div>
                                                                 <div class="form-check d-inline">
                                                                     <input class="form-check-input" type="radio"
-                                                                        name="color" id="color_4">
-                                                                    <label class="form-check-label color_4" for="color_4"
-                                                                        value="#6DD3C7"></label>
+                                                                        name="color" id="color_4" value="#6DD3C7">
+                                                                    <label class="form-check-label color_4"
+                                                                        for="color_4"></label>
                                                                 </div>
                                                                 <div class="form-check d-inline">
                                                                     <input class="form-check-input" type="radio"
-                                                                        name="color" id="color_5">
-                                                                    <label class="form-check-label color_5" for="color_5"
-                                                                        value="#3BB55D"></label>
+                                                                        name="color" id="color_5" value="#3BB55D">
+                                                                    <label class="form-check-label color_5"
+                                                                        for="color_5"></label>
                                                                 </div>
                                                                 <div class="form-check d-inline">
                                                                     <input class="form-check-input" type="radio"
-                                                                        name="color" id="color_6">
-                                                                    <label class="form-check-label color_6" for="color_6"
-                                                                        value="#FFC631"></label>
+                                                                        name="color" id="color_6" value="#FFC631">
+                                                                    <label class="form-check-label color_6"
+                                                                        for="color_6"></label>
                                                                 </div>
                                                                 <div class="form-check d-inline">
                                                                     <input class="form-check-input" type="radio"
-                                                                        name="color" id="color_7">
-                                                                    <label class="form-check-label color_7" for="color_7"
-                                                                        value="#FF8C39"></label>
+                                                                        name="color" id="color_7" value="#FF8C39">
+                                                                    <label class="form-check-label color_7"
+                                                                        for="color_7"></label>
                                                                 </div>
                                                                 <div class="form-check d-inline">
                                                                     <input class="form-check-input" type="radio"
-                                                                        name="color" id="color_8">
-                                                                    <label class="form-check-label color_8" for="color_8"
-                                                                        value="#EA3A2E"></label>
+                                                                        name="color" id="color_8" value="#EA3A2E">
+                                                                    <label class="form-check-label color_8"
+                                                                        for="color_8"></label>
                                                                 </div>
                                                                 <div class="form-check d-inline">
                                                                     <input class="form-check-input" type="radio"
-                                                                        name="color" id="color_9">
-                                                                    <label class="form-check-label color_9" for="color_9"
-                                                                        value="#EE85DD"></label>
+                                                                        name="color" id="color_9" value="#EE85DD">
+                                                                    <label class="form-check-label color_9"
+                                                                        for="color_9"></label>
                                                                 </div>
                                                                 <div class="form-check d-inline">
                                                                     <input class="form-check-input" type="radio"
-                                                                        name="color" id="color_10">
+                                                                        name="color" id="color_10" value="#4A4A4A">
                                                                     <label class="form-check-label color_10"
-                                                                        for="color_10" value="#4A4A4A"></label>
+                                                                        for="color_10"></label>
                                                                 </div>
                                                             </div>
+
                                                         </div>
 
                                                         <div class="collapse base_colors" id="collapseExample">
@@ -1157,12 +1237,10 @@
                 $('#collapseExample').collapse('hide');
             });
 
-            // onchange show color code
+            // color code showing in color input field
             $('.base_colors input[type="color"]').on('input', function() {
                 $(this).closest('.input-group').find('input[type="text"]').val($(this).val());
             });
-
-
 
         });
     </script>
