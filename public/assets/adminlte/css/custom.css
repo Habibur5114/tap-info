@@ -30,6 +30,7 @@ body:not(.layout-fixed) .main-sidebar {
     position: fixed !important;
     height: 100vh;
 }
+
 .nav-sidebar .nav-item>.nav-link {
     font-size: 16px;
     padding: 12px 13px;
@@ -590,7 +591,7 @@ hr.divider {
     overflow: hidden;
 }
 
-.premium_badge {
+.color_lists  .premium_badge {
     position: absolute;
     right: 3px;
     background: #fff;
@@ -630,13 +631,30 @@ hr.divider {
     margin-bottom: 10px;
 }
 
-.card_shape .form-check-input[type="radio"]{
+.card_shape .form-check-input[type="radio"] {
     display: none;
 }
 
 .card_shape .form-check-input[type="radio"]:checked+.form-check-label {
-     color: var(--bg-primary);
-     border-color: var(--bg-primary);
+    color: var(--bg-primary);
+    border-color: var(--bg-primary);
+}
+
+.card_shape .form-check {
+    margin: 10px;
+}
+
+.card_shape .premium_badge {
+    position: absolute;
+    right: 14px;
+    background: #fff;
+    border-radius: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 3px;
+    z-index: 1;
+    margin-top: -8px;
 }
 
 .card_shape .shape_icon {
@@ -653,6 +671,7 @@ hr.divider {
     padding: 20px;
     border-radius: 12px;
 }
+
 .social_wrap h6 {
     font-size: 12px;
     font-weight: 400;
@@ -706,7 +725,7 @@ hr.divider {
     color: #5c5c5c;
 }
 
-.add_social_field{
+.add_social_field {
     border-radius: 16px;
 }
 
@@ -764,7 +783,7 @@ hr.divider {
 }
 
 
-.nav-sidebar{
+.nav-sidebar {
     position: initial !important;
 }
 
@@ -773,33 +792,38 @@ hr.divider {
     height: 819px;
     overflow-y: auto;
     max-width: 28rem;
+    margin:auto;
 }
 
-.card_preview{
+.card_preview {
     border-radius: 16px;
-    margin:15px;
+    margin: 15px;
     overflow: hidden;
 }
 
+.cover_photo {
+    min-height: 200px;
+    background: var(--bg-primary);
+}
 
 .card_preview .shape {
     position: absolute;
-    bottom: 0;
-    width: 100%;
-}
-
-.card_preview .logo img {
-    width: 90px;
-    height: 90px;
-    border-radius: 12px;
+    bottom: -1px;
+    width: 101%;
 }
 
 .card_preview .logo {
     position: absolute;
-    top: 0;
+    top: 25px;
     right: 0;
+    overflow: hidden;
 }
 
+.card_preview .logo img {
+    width: 100px;
+    border-radius: 16px;
+    padding: 0 15px;
+}
 
 .card_info {
     border-left: 1px dashed #000;
@@ -807,12 +831,14 @@ hr.divider {
 }
 
 .card_preview .card_info h2 {
-    font-size: 1.5rem;
+    font-size: 21px;
     font-weight: 600;
-    line-height: 2.25rem;
+   line-height: 30px;
 }
 
-.card_preview .card_info h5, .card_preview .card_info h4, .card_preview .card_info h6 {
+.card_preview .card_info h5,
+.card_preview .card_info h4,
+.card_preview .card_info h6 {
     font-size: 1.25rem;
     line-height: 2rem;
 }
@@ -835,14 +861,14 @@ hr.divider {
     color: rgb(154, 154, 154) !important;
 }
 
-.card_preview .goes_by_info span  {
+.card_preview .goes_by_info span {
     font-size: 1.1rem;
     font-weight: 400;
     line-height: 1.5rem;
     color: #686868;
 }
 
-.social_links ul{
+.social_links ul {
     list-style: none;
 }
 
@@ -862,20 +888,16 @@ hr.divider {
 }
 
 .social_links ul li a i {
-    -webkit-box-align: center;
     background: var(--bg-primary);
     border-radius: 100%;
-    -webkit-box-pack: center;
-    padding: 0px;
     transition-duration: 300ms;
-    width: 45px;
-    height: 45px;
     display: inline-flex;
     justify-content: center;
     align-items: center;
     color: #fff;
     font-size: 19px;
     margin-right: 10px;
+    padding: 15px;
 }
 
 .social_links ul li a:hover {
@@ -883,11 +905,23 @@ hr.divider {
 }
 
 
+@media screen and (max-width:1200px) {
+    .card_preview .card_info h2 {
+        font-size: 17px;
+        font-weight: 600;
+        line-height: 29px;
+        margin-top: 16px;
+    }
+}
 
 @media screen and (max-width:575px) {
-    .user_downdown{
-        min-width:100% !important;
+    .user_downdown {
+        min-width: 100% !important;
     }
+    .card_shape .form-check{
+        margin:0;
+    }
+
 
 }
 
