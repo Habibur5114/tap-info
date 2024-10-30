@@ -120,10 +120,11 @@
                                                         class="text-danger">*</span></label>
                                                 <input type="tel"
                                                     oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');"
-                                                    name="phone" id="phone" value="+{{ $user->phone_code ?? '1' }}{{ $user->phone }}"
+                                                    name="phone" id="phone" value="+{{ $user->dial_code ?? '1' }}{{ $user->phone }}"
                                                     placeholder="{{ __('main.enter_phone_number') }}" class="form-control"
                                                     required>
                                                 <input type="hidden" id="dial_code" name="dial_code">
+                                                <input type="hidden" id="country_code" name="country_code">
                                             </div>
                                         </div>
                                         <div class="col-lg-4">
@@ -226,6 +227,7 @@
         function getDialCode() {
             const countryData = iti.getSelectedCountryData();
              $('input[name="dial_code"]').val(countryData.dialCode);
+             $('input[name="country_code"]').val(countryData.iso2);
         }
         getDialCode();
 

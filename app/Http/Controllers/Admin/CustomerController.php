@@ -113,16 +113,17 @@ class CustomerController extends Controller
 
 
             $customer = new User();
-            $customer->name          = $request->name;
-            $customer->last_name     = $request->last_name;
-            $customer->email         = $request->email;
-            $customer->password      = Hash::make($request->password);
-            $customer->phone         = $request->phone;
-            $customer->phone_code     = $request->dial_code;
-            // $customer->country_code  = $request->country_name;
-            $customer->image         = $imageName;
-            $customer->address       = $request->address;
-            $customer->status        = $request->status;
+            $customer->name                = $request->name;
+            $customer->last_name           = $request->last_name;
+            $customer->email               = $request->email;
+            $customer->password            = Hash::make($request->password);
+            $customer->phone               = $request->phone;
+            $customer->dial_code           = $request->dial_code;
+            $customer->country_code        = $request->country_code;
+            $customer->image               = $imageName;
+            $customer->address             = $request->address;
+            $customer->status              = $request->status;
+            $customer->email_verified_at   = now();
             // $customer->user_code     = $user_code;
             // $customer->username       = rand();
             // $customer->current_pan_id = $paln->id;
@@ -190,8 +191,8 @@ class CustomerController extends Controller
             $customer->last_name     = $request->last_name;
             $customer->email         = $request->email;
             $customer->phone         = $request->phone;
-            $customer->dial_code     = $request->country_code;
-            $customer->country_code  = $request->country_name;
+            $customer->dial_code     = $request->dial_code;
+            $customer->country_code  = $request->country_code;
             $customer->address       = $request->address;
             $customer->status        = $request->status;
 
