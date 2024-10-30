@@ -193,6 +193,14 @@ class HomeController extends Controller
         $data['meta_keywords']  = $settings->seo_keywords;
         // $data['blogs'] = Blog::with('category')->where('status', 1)->orderBy('id', 'desc')->paginate(12);
         $query = Blog::with('category')->where('status', 1);
+         // Filter by category if a category slug is provided
+        if ($request->has('category') && !empty($request->category)) {
+            $category = BlogCategory::where('slug', $request->category)->first();
+            if ($category) {
+                $query->where('category_id', $category->id);
+                $data['title'] = $category->name . ' - ' . __('main.blog');
+            }
+        }
 
         if ($request->has('search') && !empty($request->search)) {
             $searchTerm = $request->search;
@@ -210,14 +218,18 @@ class HomeController extends Controller
         return view('frontend.blog', $data);
     }
 
-    public function blogsDetails()
+    public function blogsDetails($cat_slug,$slug)
     {
-        $settings = Setting::first();
         $data['title']          = __('main.blog');
-        $data['og_title']       = 'Blogs | TaponLink';
-        $data['og_description'] = $settings->seo_meta_description;
-        $data['og_image']       = $settings->site_logo;
-        $data['meta_keywords']  = $settings->seo_keywords;
+        $data['blog'] = Blog::where('slug',$slug)->where('cat_slug', $cat_slug)->first();
+        $data['og_title']       = $data['blog']->title ?? '';
+        $data['og_description'] = $data['blog']->short_description ?? '';
+        $data['og_image']       = $data['blog']->image ?? '';
+        $data['meta_keywords']  = $data['blog']->meta_keyword ?? '';
+        $data['catagories'] = BlogCategory::where('status', 1)
+            ->withCount('posts')
+            ->get();
+        // dd($data['blog'], $slug, $cat_slug);
         return view('frontend.blog_details', $data);
     }
 

@@ -13,6 +13,7 @@
 @endsection
 
 @push('style')
+
 @endpush
 @php
     $lang = checkFrontLanguageSession() ?? geDefaultLanguage()->iso_code;
@@ -39,10 +40,10 @@
                                 placeholder="{{ __('What are you Looking for') }}" value="{{Request::get('search')}}" required>
                         </div>
                         <div class="col-md-2 col-lg-2">
-                            <button class="btn btn-primary w-100" type="submit">{{ __('main.Submit') }}</button>
+                            <button class="btn btn-primary w-100 py-2" type="submit">{{ __('main.Submit') }}</button>
                         </div>
                         <div class="col-md-2 col-lg-2">
-                            <a href="{{route('frontend.blogs')}}" class="btn btn-danger w-100">{{ __('main.reset') }}</a>
+                            <a href="{{route('frontend.blogs')}}" class="btn btn-danger w-100 py-2">{{ __('main.reset') }}</a>
                         </div>
                     </div>
                 </form>
@@ -60,7 +61,7 @@
                     <div class="col-md-6 col-lg-6 col-xl-4">
                         <div class="card blog-card h-100 p-3 border-light border-light-subtle">
                             <div class="">
-                                <a href="{{ route('frontend.blogs.details',[$item->category->name, $item->slug]) }}">
+                                <a href="{{ route('frontend.blogs.details',[$item->cat_slug, $item->slug]) }}">
                                     <img src="{{ getBlogPhoto($item->image) }}" class="rounded img-fluid"
                                         alt="{{$item->title}}">
                                 </a>
@@ -71,13 +72,13 @@
                                     {{date('F d, Y', strtotime($item->created_at))}}
                                 </p>
                                 <h5>
-                                    <a href="{{ route('frontend.blogs.details',[$item->category->name, $item->slug]) }}" class="post_title">
+                                    <a href="{{ route('frontend.blogs.details',[$item->cat_slug, $item->slug]) }}" class="post_title">
                                         {{Str::limit($item->title, 50) }}
                                     </a>
                                 </h5>
                                 <p class="post_desc">{{Str::limit($item->short_description, 80)}}
                                 </p>
-                                <a href="{{ route('frontend.blogs.details',[$item->category->name, $item->slug]) }}" class="read_more d-flex align-items-center">
+                                <a href="{{ route('frontend.blogs.details',[$item->cat_slug, $item->slug]) }}" class="read_more d-flex align-items-center">
                                     <span>{{ __('main.read_more') }}</span>
                                 </a>
                             </div>
@@ -112,7 +113,12 @@
                         <div class="categorie_list">
                             <ul>
                                 @foreach ($catagories as $item)
-                                <li><a href="#" class="cat_name">{{$item->name}} <span class="cat_count float-end">{{$item->posts_count}}</span></a></li>
+                                <li>
+                                    <a href="{{route('frontend.blogs', ['category' => $item->slug])}}" class="cat_name {{ request('category') === $item->slug ? 'active' : '' }}">
+                                    {{$item->name}}
+                                        <span class="cat_count float-end">{{$item->posts_count}}</span>
+                                    </a>
+                                </li>
                                 @endforeach
                                 {{-- <li><a href="#" class="cat_name">Health <span class="cat_count float-end">05</span></a></li>
                                 <li><a href="#" class="cat_name">Travel <span class="cat_count float-end">05</span></a></li>

@@ -11,6 +11,6 @@ class BlogCategory extends Model
 
     public function posts()
     {
-        return $this->hasMany(Blog::class, 'category_id', 'id');
+        return $this->hasMany(Blog::class, 'category_id', 'id')->where('status', 1);
     }
 }

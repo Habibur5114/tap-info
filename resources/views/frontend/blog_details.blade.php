@@ -13,6 +13,7 @@
 @endsection
 
 @push('style')
+
 @endpush
 @php
     $lang = checkFrontLanguageSession() ?? geDefaultLanguage()->iso_code;
@@ -25,7 +26,7 @@
 @endsection
 <!-- ======================= breadcrumb end  ============================ -->
 
-<div class="blog_section">
+{{-- <div class="blog_section">
     <div class="container">
         <div class="py-5 text-center">
             <h1 class="fw-bold">{{ __('main.our_blog') }}</h1>
@@ -46,56 +47,93 @@
             </div>
         </div>
     </div>
-</div>
+</div> --}}
 
-<div class="blog_seciton pb-5">
+<div class="blog_seciton pt-5 pb-5">
     <div class="container pb-4">
         <div class="row gy-4">
             <div class="col-lg-9">
                 <div class="single_blogs">
                     <div class="">
                         <div class="single_img mb-3">
-                            <img src="{{ asset('assets/images/blog-1.jpg') }}" class="w-100 rounded" alt="">
+                            <img src="{{ getBlogPhoto($blog->image) }}" class="w-100 rounded" alt="">
                         </div>
                         <div class="post_info mb-4">
                             <div class="d-flex align-items-center">
                                 <div class="date me-4">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-calendar-days"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg>
-                                    <span>Feb 12, 2024</span>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round"
+                                        class="lucide lucide-calendar-days">
+                                        <path d="M8 2v4" />
+                                        <path d="M16 2v4" />
+                                        <rect width="18" height="18" x="3" y="4" rx="2" />
+                                        <path d="M3 10h18" />
+                                        <path d="M8 14h.01" />
+                                        <path d="M12 14h.01" />
+                                        <path d="M16 14h.01" />
+                                        <path d="M8 18h.01" />
+                                        <path d="M12 18h.01" />
+                                        <path d="M16 18h.01" />
+                                    </svg>
+                                    <span>{{ date('F d, Y', strtotime($blog->created_at)) }}</span>
                                 </div>
                                 <div class="category">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-tag"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg>
-                                    <span>Entertainment</span>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-tag">
+                                        <path
+                                            d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" />
+                                        <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" />
+                                    </svg>
+                                    @php
+                                        $tags = json_decode($blog->tags, true);
+                                    @endphp
+                                    @if (!empty($tags) && is_array($tags))
+                                        <span>
+                                            {{ implode(', ', $tags) }}
+                                        </span>
+                                    @endif
                                 </div>
                             </div>
                         </div>
                         <div class="post_content mb-4">
-                            <h2 class="fs-5">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Quisquam eos optio quae.</h2>
+                            <h2 class="fs-5">{{ $blog->title }}</h2>
                         </div>
                         <div class="post_desc">
                             <p>
-                                Lorem ipsum dolor sit amet consectetur adipisicing elit. Cupiditate corrupti consectetur, ipsam culpa doloremque laborum aperiam esse ut nostrum ad, quos modi dicta rem quas. Illum, esse? Cumque maiores, qui tempora alias rem dicta ab reprehenderit obcaecati libero, voluptas optio reiciendis culpa, inventore eligendi? Optio omnis, quam unde aliquam odit sint debitis? Vel provident, totam pariatur adipisci assumenda unde minima voluptate, asperiores fugit accusantium natus quaerat placeat consequatur autem hic? Doloribus repudiandae hic aut! Illo, exercitationem! Illum dolorem, dignissimos eligendi explicabo, est labore laborum voluptas quasi odit voluptatum veritatis minus possimus. Neque corporis voluptates ut alias quo possimus eaque architecto!
+                                {{ $blog->short_description }}
                             </p>
                             <p>
-                                Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quos assumenda provident a, laudantium consectetur error vero repellat minima molestias asperiores. Nesciunt in, ducimus dolorum recusandae maxime harum sunt voluptate molestias quaerat reprehenderit iste veniam quam quos quisquam blanditiis optio sequi dignissimos cupiditate. Corrupti, suscipit, nulla culpa qui assumenda necessitatibus enim repellendus in hic sunt quasi sit, labore dicta. Dolores sint explicabo repellendus a expedita et nemo autem voluptates, sunt temporibus nisi quae in modi officiis. Accusamus reiciendis sequi quas soluta. Doloremque, quos tenetur! Quis dignissimos magni esse a, excepturi quas at doloribus, incidunt iste soluta ducimus mollitia nisi architecto exercitationem explicabo voluptatibus! Sed, quam blanditiis unde repudiandae reiciendis provident architecto commodi vero. Vitae ad quo et hic nemo consectetur necessitatibus excepturi commodi! Blanditiis nobis recusandae odio minima debitis quo nihil quas possimus, dolores velit sit inventore beatae iusto odit assumenda temporibus ratione impedit commodi eum! Est ducimus corrupti temporibus recusandae.
+                                {!! $blog->description !!}
                             </p>
-                            <p>
+                            {{-- <p>
                                 Lorem ipsum dolor, sit amet consectetur adipisicing elit. Culpa ex numquam ut! Mollitia dicta ut rerum velit odit voluptas voluptate placeat dolore. Voluptatibus quidem repudiandae corporis asperiores possimus, quo suscipit iste harum, libero fugit earum quibusdam explicabo ab ipsum. Quibusdam dignissimos distinctio facilis dolore modi, quod id eaque omnis obcaecati dolor explicabo placeat. Distinctio maiores consequuntur quos dolorem optio corporis sint laboriosam ratione totam autem eos exercitationem non molestias cum officia reprehenderit, neque ullam quod fugit quam. Eos iusto repellat veritatis rem, odio accusamus neque distinctio error officia a laboriosam maiores provident delectus, expedita molestiae et magnam itaque doloribus cupiditate autem reprehenderit eligendi fugit pariatur voluptatibus! Nisi error consequatur ratione consectetur corrupti accusantium ullam, quod nostrum est tenetur aspernatur repellat dicta cumque perspiciatis et, id quia illum. Recusandae et fugiat qui consequatur, voluptatem quo incidunt at! Delectus corrupti eos fugiat optio quisquam in magnam velit! Esse quas id nisi ipsum perferendis consequatur quae eos, pariatur at temporibus voluptate officiis, illo est ipsam quo et sapiente hic eveniet dolores. Labore laudantium corrupti asperiores quae similique fuga! Tempore corporis sint ducimus cum labore explicabo doloribus illo, sapiente dicta nesciunt modi atque ea dolore voluptates iusto excepturi quasi voluptatibus necessitatibus ratione unde exercitationem ut! Iure ex maxime quos fugit quisquam, cupiditate ad voluptas sint consequatur officia animi eligendi dolores architecto exercitationem sed, numquam earum voluptatibus doloremque eaque neque harum dolor. Rem, quos minima temporibus voluptatibus deleniti tenetur excepturi corrupti quis, itaque quod non sint perferendis necessitatibus quidem inventore? Rerum nemo perspiciatis eligendi culpa eius odit, sunt quae explicabo esse nobis earum autem corporis rem iusto voluptatibus reprehenderit similique itaque deleniti suscipit eum! Eveniet impedit aspernatur nisi nulla unde reprehenderit ea voluptatum itaque ullam libero, distinctio sunt consectetur adipisci ipsam vel molestias cumque numquam veniam! A exercitationem est quos nam, consectetur facere nesciunt quam.
-                            </p>
+                            </p> --}}
                         </div>
                     </div>
 
                 </div>
             </div>
-            <div class="col-lg-3">
-                <div class="blog_sidebar sticky-top" style="top:6rem;">
-                    <div class="car">
-                        <div class="header mb-3">
-                            <h4>Blog Categories</h4>
-                        </div>
-                        <div class="categorie_list">
-                            <ul>
-                                <li><a href="#" class="cat_name">Technology <span class="cat_count float-end">05</span></a></li>
+            @if (isset($catagories) && $catagories->count() > 0)
+                <div class="col-lg-3">
+                    <div class="blog_sidebar sticky-top" style="top:6rem;">
+                        <div class="car">
+                            <div class="header mb-3">
+                                <h4>Blog Categories</h4>
+                            </div>
+                            <div class="categorie_list">
+                                <ul>
+                                    @foreach ($catagories as $item)
+                                        <li>
+                                            <a href="{{ route('frontend.blogs', ['category' => $item->slug]) }}"
+                                                class="cat_name {{ request('category') === $item->slug ? 'active' : '' }}">
+                                                {{ $item->name }}
+                                                <span class="cat_count float-end">{{ $item->posts_count }}</span>
+                                            </a>
+                                        </li>
+                                    @endforeach
+                                    {{-- <li><a href="#" class="cat_name">Technology <span class="cat_count float-end">05</span></a></li>
                                 <li><a href="#" class="cat_name">Health <span class="cat_count float-end">05</span></a></li>
                                 <li><a href="#" class="cat_name">Travel <span class="cat_count float-end">05</span></a></li>
                                 <li><a href="#" class="cat_name">Lifestyle <span class="cat_count float-end">05</span></a></li>
@@ -109,12 +147,13 @@
                                 <li><a href="#" class="cat_name">Parenting <span class="cat_count float-end">05</span></a></li>
                                 <li><a href="#" class="cat_name">Personal Development <span class="cat_count float-end">05</span></a></li>
                                 <li><a href="#" class="cat_name">Real Estate <span class="cat_count float-end">05</span></a></li>
-                                <li><a href="#" class="cat_name">Environment <span class="cat_count float-end">05</span></a></li>
-                            </ul>
+                                <li><a href="#" class="cat_name">Environment <span class="cat_count float-end">05</span></a></li> --}}
+                                </ul>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
+            @endif
         </div>
     </div>
 </div>
