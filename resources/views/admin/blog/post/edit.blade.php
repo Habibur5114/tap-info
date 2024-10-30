@@ -102,13 +102,13 @@ $row = $data['row'];
                                     </div>
                                     <div class="col-lg-12">
                                         <div class="form-group">
-                                            <label for="title" class="form-lable">Tags</label>
+                                            <label for="title" class="form-lable">Tags <span class="text-danger">*</span></label>
                                             <input type="text" name="tags[]" id="tags" value=" @if($row->tags)@foreach(json_decode($row->tags,true) as $key => $value){{ $value }} @endforeach @endif " class="form-control tags"data-role="tagsinput"required>
                                         </div>
                                     </div>
                                     <div class="col-lg-6">
                                         <div class="form-group">
-                                            <label for="category" class="form-lable">Category</label>
+                                            <label for="category" class="form-lable">Category<span class="text-danger">*</span></label>
                                             <select name="category_id" id="category_id" class="form-control" required>
                                                  <option value="" class="d-none">-- Select Category --</option>
                                                 @foreach($data['bog_category'] as $category)
@@ -144,7 +144,7 @@ $row = $data['row'];
                                         <div class="col-lg-6">
                                             <div class="form-group">
                                                 <label for="meta_title" class="form-lable">{{ __('main.meta_title') }}
-                                                    <span class="ml-2 text-info">( {{ __('main.meta_title_hint') }} )</span>
+                                                    <span class="text-danger">*</span> <span class="ml-2 text-info">( {{ __('main.meta_title_hint') }} )</span>
                                                 </label>
                                                 <input type="text" name="meta_title" id="meta_title" placeholder="{{ __('main.meta_title') }}"
                                                     class="form-control" value="{{ $row->meta_title }}" required>
@@ -152,7 +152,7 @@ $row = $data['row'];
                                         </div>
                                         <div class="col-lg-6">
                                             <div class="form-group">
-                                                <label for="meta_keywords" class="form-lable">{{ __('main.meta_keywords') }}</label>
+                                                <label for="meta_keywords" class="form-lable">{{ __('main.meta_keywords') }} <span class="text-danger">*</span></label>
                                                 <input type="text" name="meta_keyword" id="meta_keyword" placeholder="{{ __('main.meta_keywords') }}"
                                                     class="form-control" value="{{ $row->meta_keyword }}" required>
                                             </div>
@@ -160,7 +160,7 @@ $row = $data['row'];
                                         <div class="col-12">
                                             <div class="form-group">
                                                 <label for="meta_description" class="form-lable">{{ __('main.meta_description') }}
-                                                    <span class="ml-2 text-info">( {{ __('main.meta_description_hint') }} )</span>
+                                                    <span class="text-danger">*</span><span class="ml-2 text-info">( {{ __('main.meta_description_hint') }} )</span>
                                                 </label>
                                                 <textarea name="meta_description" cols="30" rows="5" id="{{ __('main.meta_description') }}"
                                                     class="form-control" placeholder="Meta Description">{{$row->meta_description}}</textarea>

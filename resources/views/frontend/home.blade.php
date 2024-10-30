@@ -388,7 +388,7 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="mb-3">
-                                    <label for="lastname" class="form-label">{{__('main.last_name')}}</label>
+                                    <label for="lastname" class="form-label">{{__('main.last_name')}} <span class="text-danger">*</span></label>
                                     <input type="text" name="lastname" id="lastname" class="form-control" required>
                                 </div>
                             </div>

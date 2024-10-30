@@ -54,16 +54,16 @@ class FaqController extends Controller
         $request->validate([
             'title' => 'required',
             'body' => 'required',
-            'title_de' => 'required',
-            'body_de' => 'required',
+            // 'title_de' => 'required',
+            // 'body_de' => 'required',
         ]);
         DB::beginTransaction();
         try {
             $faq                   = new Faq();
             $faq->title            = $request->title;
             $faq->body             = $request->body;
-            $faq->title_de         = $request->title_de;
-            $faq->body_de          = $request->body_de;
+            // $faq->title_de         = $request->title_de;
+            // $faq->body_de          = $request->body_de;
             $faq->is_active        = $request->is_active;
             $faq->order_id         = Faq::max('order_id') + 1;
             $faq->created_by       = Auth::user()->id;
@@ -100,16 +100,16 @@ class FaqController extends Controller
         $request->validate([
             'title' => 'required',
             'body' => 'required',
-            'title_de' => 'required',
-            'body_de' => 'required',
+            // 'title_de' => 'required',
+            // 'body_de' => 'required',
         ]);
         DB::beginTransaction();
         try {
             $faq                   = Faq::findOrFail($id);
             $faq->title            = $request->title;
             $faq->body             = $request->body;
-            $faq->title_de         = $request->title_de;
-            $faq->body_de          = $request->body_de;
+            // $faq->title_de         = $request->title_de;
+            // $faq->body_de          = $request->body_de;
             $faq->is_active        = $request->is_active;
             $faq->order_id         = $request->order_id;
             $faq->updated_by       = Auth::user()->id;

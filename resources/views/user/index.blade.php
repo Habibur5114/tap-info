@@ -7,6 +7,12 @@
 @section('dashboard', 'active')
 
 @push('style')
+<style>
+    .bg-custom{
+        background-color: #a2adb7 !important;
+        color: #fff !important;
+    }
+</style>
 @endpush
 
 @section('breadcrumb')
@@ -76,7 +82,7 @@
                                 </div>
                             </div>
                             <div class="col-lg-3 col-6">
-                                <div class="small-box bg-secondary">
+                                <div class="small-box bg-custom">
                                     <div class="inner">
                                         <h3>{{$totalContact}}</h3>
                                         <p>{{__('main.free_plan')}} (05 days left)</p>

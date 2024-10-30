@@ -194,7 +194,7 @@
                         @csrf
                         <input type="hidden" name="user_id" id="user_id">
                         <div class="form-group">
-                            <label for="code" class="form-label">{{__('main.Password')}}</label>
+                            <label for="code" class="form-label">{{__('main.Password')}} <span class="text-danger">*</span></label>
                             <div class="input-group input-group-flat">
                                 <input type="password" name="password" id="password-field" class="form-control"
                                     placeholder="{{__('main.new_password')}}" autocomplete="off" required>

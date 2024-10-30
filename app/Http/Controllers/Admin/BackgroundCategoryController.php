@@ -35,11 +35,11 @@ class BackgroundCategoryController extends Controller
             $category->save();
         } catch (\Exception $e) {
             DB::rollback();
-            Toastr::error(trans('Background Category not Created !'), 'Error', ["positionClass" => "toast-top-center"]);
+            Toastr::error(__('main.create_error'), 'Error', ["positionClass" => "toast-top-center"]);
             return redirect()->route('admin.background-category.index');
         }
         DB::commit();
-        Toastr::success(trans('Background Category Added Successfully!'), 'Success', ["positionClass" => "toast-top-center"]);
+        Toastr::success(__('main.back_cat_create'), 'Success', ["positionClass" => "toast-top-center"]);
         return redirect()->route('admin.background-category.index');
     }
 
@@ -69,11 +69,11 @@ class BackgroundCategoryController extends Controller
             $category->save();
         } catch (\Exception $e) {
             DB::rollback();
-            Toastr::error(trans('Category not Updated !'), 'Error', ["positionClass" => "toast-top-center"]);
+            Toastr::error(__('main.update_error'), 'Error', ["positionClass" => "toast-top-center"]);
             return redirect()->route('admin.background-category.edit');
         }
         DB::commit();
-        Toastr::success(trans('Category Updated Successfully !'), 'Success', ["positionClass" => "toast-top-center"]);
+        Toastr::success(__('main.back_cat_update'), 'Success', ["positionClass" => "toast-top-center"]);
         return redirect()->route('admin.background-category.index');
     }
 
@@ -93,11 +93,11 @@ class BackgroundCategoryController extends Controller
             $blog_category->delete();
         } catch (\Exception $e) {
             DB::rollback();
-            Toastr::error(trans('Category not Deleted !'), 'Error', ["positionClass" => "toast-top-center"]);
+            Toastr::error(__('main.delete_error'), 'Error', ["positionClass" => "toast-top-center"]);
             return redirect()->route('admin.background-category.index');
         }
         DB::commit();
-        Toastr::success(trans('Category Deleted Successfully !'), 'Success', ["positionClass" => "toast-top-center"]);
+        Toastr::success(__('main.back_cat_delete'), 'Success', ["positionClass" => "toast-top-center"]);
         return redirect()->route('admin.background-category.index');
     }
 }

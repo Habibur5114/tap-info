@@ -64,7 +64,7 @@ Route::middleware('setLanguage')->group(function () {
     Route::get('business-card-scanner', [HomeController::class, 'businesscardscanner'])->name('frontend.business-card-scanner');
     Route::get('business-contact-manager', [HomeController::class, 'businessContactManager'])->name('frontend.business-contact-manager');
     Route::get('email-signature', [HomeController::class, 'emailsignature'])->name('frontend.email-signature');
-    Route::get('nfc-business-cards', [HomeController::class, 'nfcbusinesscards'])->name('frontend.NFC-business-cards');   
+    Route::get('nfc-business-cards', [HomeController::class, 'nfcbusinesscards'])->name('frontend.NFC-business-cards');
     Route::get('sharing-business-card', [HomeController::class, 'sharingBusinessCard'])->name('frontend.sharing-business-card');
     Route::get('digital-business-cards', [HomeController::class, 'digitalBusinessCards'])->name('frontend.digital-business-cards');
     Route::get('virtual-backgrounds', [HomeController::class, 'virtualBackgrounds'])->name('frontend.virtual-backgrounds');
@@ -109,6 +109,7 @@ Route::middleware('setLanguage')->group(function () {
             Route::get('/dashboard', [UserDashboardController::class, 'index'])->name('dashboard');
             Route::get('/profile', [UserDashboardController::class, 'profile'])->name('profile');
             Route::get('/setting', [UserDashboardController::class, 'setting'])->name('setting');
+            Route::get('/user-delete/', [UserDashboardController::class, 'destroy'])->name('destroy');
             Route::get('/setting/integrations', [UserDashboardController::class, 'integrations'])->name('integrations');
             Route::get('/setting/exportContacts', [UserDashboardController::class, 'exportContacts'])->name('exportContacts');
             Route::post('/export-contacts/mail', [UserDashboardController::class, 'export'])->name('export.contacts');

@@ -17,24 +17,8 @@ $row = $data['row'];
 @section('content')
 
     <div class="content-wrapper">
-        <div class="content-header">
-            <div class="container-fluid">
-                <div class="row mb-2">
-                    <div class="col-sm-6">
-                        <h1 class="m-0">{{ $data['title'] ?? '' }}</h1>
-                    </div>
-                    <div class="col-sm-6">
-                        <ol class="breadcrumb float-sm-right">
-                            <li class="breadcrumb-item"><a href="{{ route('admin.faq.index') }}">Manage Faq</a></li>
-                            <li class="breadcrumb-item active">{{ $data['title'] ?? '' }}</li>
-                        </ol>
-                    </div>
-                </div>
-            </div>
-        </div>
-
         <div class="content">
-            <div class="container-fluid">
+            <div class="container-fluid pt-3">
                 <div class="row">
                     <div class="col-12">
                         <div class="card">
@@ -54,21 +38,21 @@ $row = $data['row'];
                             <div class="card-body table-responsive p-4">
                                 <table class="table">
                                     <tr>
-                                        <td style="width:15%;">Question (English):</td>
+                                        <td style="width:15%;">Question:</td>
                                         <td>{{ $row->title }}</td>
                                     </tr>
                                     <tr>
-                                        <td>Answer (English):</td>
+                                        <td>Answer:</td>
                                         <td>{!! $row->body !!}</td>
                                     </tr>
-                                    <tr>
+                                    {{-- <tr>
                                         <td style="width:15%;">Question (German):</td>
                                         <td>{{ $row->title_de }}</td>
                                     </tr>
                                     <tr>
                                         <td>Answer (German):</td>
                                         <td>{!! $row->body_de !!}</td>
-                                    </tr>
+                                    </tr> --}}
                                     <tr>
                                         <td>Status :</td>
                                         <td>

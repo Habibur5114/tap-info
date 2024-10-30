@@ -58,34 +58,34 @@
                                         {{-- <div class="hr-text col-lg-12">Information in English</div> --}}
                                         <div class="col-12">
                                             <div class="form-group">
-                                                <label for="title" class="form-lable">Question (English)</label>
+                                                <label for="title" class="form-lable">Question <span class="text-danger">*</span></label>
                                                 <input type="text" name="title" id="title" class="form-control"
                                                     required>
                                             </div>
                                         </div>
-                                        <div class="col-12">
+                                        {{-- <div class="col-12">
                                             <div class="form-group">
                                                 <label for="title_de" class="form-lable">Question (German)</label>
                                                 <input type="text" name="title_de" id="title_de" class="form-control"
                                                     required>
                                             </div>
-                                        </div>
+                                        </div> --}}
 
                                         <div class="col-12">
                                             <div class="form-group">
-                                                <label for="summernote" class="form-lable">Answer (English)</label>
+                                                <label for="summernote" class="form-lable">Answer <span class="text-danger">*</span></label>
                                                 <textarea name="body" id="summernote" cols="30" rows="5"
                                                     class="form-control" required style="height: 150px !important;"></textarea>
                                             </div>
                                         </div>
                                         {{-- <div class="hr-text col-lg-12">Information in German</div> --}}
-                                        <div class="col-12">
+                                        {{-- <div class="col-12">
                                             <div class="form-group">
                                                 <label for="summernote" class="form-lable">Answer (German)</label>
                                                 <textarea name="body_de" id="summernote" cols="30" rows="5"
                                                     class="form-control" required style="height: 150px !important;"></textarea>
                                             </div>
-                                        </div>
+                                        </div> --}}
                                         <div class="col-12">
                                             <div class="form-group">
                                                 <label for="is_active" class="form-lable">Status</label>
@@ -97,7 +97,7 @@
                                         </div>
                                         <div class="col-lg-4">
                                             <div class="form-group">
-                                                <button type="submit" class="btn btn-success">Add</button>
+                                                <button type="submit" class="btn btn-primary">Add</button>
                                             </div>
                                         </div>
                                     </div>

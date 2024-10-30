@@ -60,14 +60,14 @@
                                         <div class="bg-white p-4 w-auto p-lg-0">
                                             @if($feartures && count($feartures)>0)
 
-                                                @foreach ($feartures as $frows)   
+                                                @foreach ($feartures as $frows)
                                                 <li>
                                                     <a class="dropdown-item" href="{{ route('frontend.feature',['slug'=>$frows->slug]) }}">
                                                         {{ $frows->title }}
                                                     </a>
                                                 </li>
                                                 @endforeach
-                                            @else 
+                                            @else
                                             <h6 class="text-uppercase">{{__('main.You should give feature post from admin under blog')}}</h6>
                                             @endif
 
@@ -81,7 +81,7 @@
                                                     {{__('main.virtual_backgrounds')}}
                                                 </a>
                                              </li>
-                                            
+
                                             <li>
                                                 <a class="dropdown-item" href="">
                                                     {{__('main.sharing_your_card')}}
@@ -115,7 +115,7 @@
                                     <div class="dropdown_menu">
                                         <div class="bg-white p-4 w-auto p-lg-0">
                                             {{-- <h6 class="text-uppercase">{{__('main.plans_for')}}</h6> --}}
-                                            <li><a class="dropdown-item" href="#">{{__('main.Individuals')}}</a></li>                                          
+                                            <li><a class="dropdown-item" href="#">{{__('main.Individuals')}}</a></li>
                                             <li><a class="dropdown-item" href="#">{{__('main.Corporate')}}</a>
                                             </li>
                                         </div>

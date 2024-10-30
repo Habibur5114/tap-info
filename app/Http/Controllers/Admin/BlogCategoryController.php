@@ -28,7 +28,7 @@ class BlogCategoryController extends Controller
     public function index()
     {
 
-        $data['title']  = 'Blog Category';
+        $data['title']  = __('main.blog_category');
         $data['rows']   = BlogCategory::orderBy('order_number', 'desc')->get();
         return view('admin.blog.category.index', compact('data'));
     }
@@ -58,11 +58,11 @@ class BlogCategoryController extends Controller
             $blog_category->save();
         } catch (\Exception $e) {
             DB::rollback();
-            Toastr::error(trans('Post Category not Created !'), 'Error', ["positionClass" => "toast-top-center"]);
+            Toastr::error(__('main.create_error'), 'Error', ["positionClass" => "toast-top-center"]);
             return redirect()->route('admin.blog-category.index');
         }
         DB::commit();
-        Toastr::success(trans('Category Added Successfully!'), 'Success', ["positionClass" => "toast-top-center"]);
+        Toastr::success(__('main.cat_create_success'), 'Success', ["positionClass" => "toast-top-center"]);
         return redirect()->route('admin.blog-category.index');
     }
     public function edit($id)
@@ -101,11 +101,11 @@ class BlogCategoryController extends Controller
             $blog_category->save();
         } catch (\Exception $e) {
             DB::rollback();
-            Toastr::error(trans('Category not Updated !'), 'Error', ["positionClass" => "toast-top-center"]);
+            Toastr::error(__('main.update_error'), 'Error', ["positionClass" => "toast-top-center"]);
             return redirect()->route('admin.blog-category.index');
         }
         DB::commit();
-        Toastr::success(trans('Category Updated Successfully !'), 'Success', ["positionClass" => "toast-top-center"]);
+        Toastr::success(__('main.cat_update_sucsess'), 'Success', ["positionClass" => "toast-top-center"]);
         return redirect()->route('admin.blog-category.index');
     }
 
@@ -123,18 +123,18 @@ class BlogCategoryController extends Controller
             if ($existstBlog) {
                 // If any user is using the plan, abort the deletion
                 DB::rollback();
-                Toastr::error(__('You cannot delete this category because there are existing blogs associated with it.'), 'Error', ["positionClass" => "toast-top-right"]);
+                Toastr::error(__('main.cat_exsites'), 'Error', ["positionClass" => "toast-top-right"]);
                 return redirect()->route('admin.blog-category.index');
             }
             $blog_category = BlogCategory::find($id);
             $blog_category->delete();
         } catch (\Exception $e) {
             DB::rollback();
-            Toastr::error(trans('Category not Deleted !'), 'Error', ["positionClass" => "toast-top-center"]);
+            Toastr::error(trans('main.delete_error'), 'Error', ["positionClass" => "toast-top-center"]);
             return redirect()->route('admin.blog-category.index');
         }
         DB::commit();
-        Toastr::success(trans('Category Deleted Successfully !'), 'Success', ["positionClass" => "toast-top-center"]);
+        Toastr::success(trans('main.cat_delete'), 'Success', ["positionClass" => "toast-top-center"]);
         return redirect()->route('admin.blog-category.index');
     }
 

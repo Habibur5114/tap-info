@@ -150,11 +150,11 @@ class CustomerController extends Controller
         } catch (\Exception $e) {
             DB::rollback();
             dd($e);
-            Toastr::error(__('messages.toastr.create_error'), 'Error', ["positionClass" => "toast-top-center"]);
+            Toastr::error(__('main.create_error'), 'Error', ["positionClass" => "toast-top-center"]);
             return redirect()->route('admin.customer.index');
         }
         DB::commit();
-        Toastr::success(__('messages.toastr.user_created'), 'Success', ["positionClass" => "toast-top-center"]);
+        Toastr::success(__('main.user_created'), 'Success', ["positionClass" => "toast-top-center"]);
         return redirect()->route('admin.customer.index');
     }
 
@@ -221,11 +221,11 @@ class CustomerController extends Controller
         } catch (\Exception $e) {
             dd($e);
             DB::rollback();
-            Toastr::error(__('messages.toastr.update_error'), 'Error', ["positionClass" => "toast-top-center"]);
+            Toastr::error(__('main.update_error'), 'Error', ["positionClass" => "toast-top-center"]);
             return redirect()->route('admin.customer.index');
         }
         DB::commit();
-        Toastr::success(__('messages.toastr.customer_upate'), 'Success', ["positionClass" => "toast-top-center"]);
+        Toastr::success(__('main.customer_upate'), 'Success', ["positionClass" => "toast-top-center"]);
         return redirect()->route('admin.customer.index');
     }
 
@@ -244,11 +244,11 @@ class CustomerController extends Controller
             $user->save();
         } catch (\Exception $e) {
             DB::rollback();
-            Toastr::error(__('messages.toastr.password_change_error'), 'Error', ["positionClass" => "toast-top-right"]);
+            Toastr::error(__('main.password_change_error'), 'Error', ["positionClass" => "toast-top-right"]);
             return redirect()->back();
         }
         DB::commit();
-        Toastr::success(__('messages.toastr.password_change_mesage'), 'Success', ["positionClass" => "toast-top-right"]);
+        Toastr::success(__('main.password_change_mesage'), 'Success', ["positionClass" => "toast-top-right"]);
         return redirect()->back();
     }
 
@@ -268,11 +268,11 @@ class CustomerController extends Controller
             $customer->delete();
         } catch (\Exception $e) {
             DB::rollback();
-            Toastr::error(trans('An unexpected error occured while deleting user !'), 'Error', ["positionClass" => "toast-top-center"]);
+            Toastr::error(__('main.delete_error'), 'Error', ["positionClass" => "toast-top-center"]);
             return redirect()->route('admin.customer.index');
         }
         DB::commit();
-        Toastr::success(trans('User deleted successfully !'), 'Success', ["positionClass" => "toast-top-center"]);
+        Toastr::success(__('main.delete_success'), 'Success', ["positionClass" => "toast-top-center"]);
         return redirect()->route('admin.customer.index');
     }
 

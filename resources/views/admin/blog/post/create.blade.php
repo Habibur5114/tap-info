@@ -89,7 +89,7 @@
                                         </div>
                                         <div class="col-lg-12">
                                             <div class="form-group">
-                                                <label for="title" class="form-lable">{{__('main.tags')}}</label>
+                                                <label for="title" class="form-lable">{{__('main.tags')}}<span class="text-danger">*</span></label>
                                                 <input type="text" name="tags[]" id="tags"
                                                     class="form-control tags" data-role="tagsinput" required="required"
                                                     placeholder="Tags"  value="{{ old('tags') ? implode(',', old('tags')) : '' }}">

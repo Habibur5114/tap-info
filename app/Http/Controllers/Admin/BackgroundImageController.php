@@ -56,11 +56,11 @@ class BackgroundImageController extends Controller
         } catch (\Throwable $th) {
             //throw $th;
             DB::rollback();
-            Toastr::error(trans('Background Image not Created !'), 'Error', ["positionClass" => "toast-top-center"]);
+            Toastr::error(__('main.create_error'), 'Error', ["positionClass" => "toast-top-center"]);
             return redirect()->route('admin.background-image.index');
         }
         DB::commit();
-        Toastr::success(trans('Background Image Added Successfully!'), 'Success', ["positionClass" => "toast-top-center"]);
+        Toastr::success(__('main.back_img_create'), 'Success', ["positionClass" => "toast-top-center"]);
         return redirect()->route('admin.background-image.index');
     }
 
@@ -108,12 +108,12 @@ class BackgroundImageController extends Controller
         } catch (\Throwable $th) {
             // Rollback in case of error
             DB::rollback();
-            Toastr::error(trans('Background Image not Updated!'), 'Error', ["positionClass" => "toast-top-center"]);
+            Toastr::error(__('main.update_error'), 'Error', ["positionClass" => "toast-top-center"]);
             return redirect()->route('admin.background-image.index');
         }
 
         DB::commit();
-        Toastr::success(trans('Background Image Updated Successfully!'), 'Success', ["positionClass" => "toast-top-center"]);
+        Toastr::success(__('main.back_img_update'), 'Success', ["positionClass" => "toast-top-center"]);
         return redirect()->route('admin.background-image.index');
     }
 
@@ -132,12 +132,12 @@ class BackgroundImageController extends Controller
         } catch (\Throwable $th) {
             // Rollback in case of error
             DB::rollback();
-            Toastr::error(trans('Background Image not Deleted!'), 'Error', ["positionClass" => "toast-top-center"]);
+            Toastr::error(__('main.delete_error'), 'Error', ["positionClass" => "toast-top-center"]);
             return redirect()->back();
         }
 
         DB::commit();
-        Toastr::success(trans('Background Image Deleted Successfully!'), 'Success', ["positionClass" => "toast-top-center"]);
+        Toastr::success(__('main.back_img_delete'), 'Success', ["positionClass" => "toast-top-center"]);
         return redirect()->back();
     }
 }

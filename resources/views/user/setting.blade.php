@@ -143,9 +143,10 @@
                                                     class="text-danger">*</span></label>
                                             <input type="tel" id="phone" name="phone"
                                                 oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');"
-                                                value="{{ $user->phone ?? old('phone') }}" class="form-control" required>
-                                            <input type="hidden" name="country_code" id="country_code" value="">
-                                            <input type="hidden" name="dial_code" id="dial_code" value="{{$user->dial_code}}">
+                                                value="+{{$user->dial_code ?? ''}}{{ $user->phone ?? old('phone') }}"
+                                                class="form-control" required>
+                                            <input type="hidden" id="dial_code" name="dial_code">
+                                            <input type="hidden" id="country_code" name="country_code">
                                         </div>
 
                                         {{-- <div class="form-group">
@@ -346,9 +347,12 @@
                                 </div>
                                 <div class="card-footer">
                                     <div class="text-right">
-                                        <button class="btn btn-danger delete_btn">
-                                            {{ __('main.delete') }}
-                                        </button>
+                                        <form action="{{ route('user.destroy') }}" method="GET" onsubmit="return confirm('{{ __('main.confirm_delete_message') }}');">
+                                            @csrf
+                                            <button class="btn btn-danger delete_btn" >
+                                                {{ __('main.delete') }}
+                                            </button>
+                                        </form>
                                     </div>
                                 </div>
                             </div>
@@ -385,32 +389,73 @@
     <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@24.5.0/build/js/intlTelInput.min.js"></script>
 
     <script>
+        // document.addEventListener("DOMContentLoaded", function() {
+        //     const input = document.querySelector("#phone");
+        //     const iti = window.intlTelInput(input, {
+        //         initialCountry: "us",
+        //         separateDialCode: true,
+        //         autoPlaceholder: false,
+        //         geoIpLookup: function(callback) {
+        //             fetch('https://ipinfo.io?token=004e35e9856277')
+        //                 .then(response => response.json())
+        //                 .then(data => {
+        //                     console.log("IP Info Data:", data);
+        //                     const countryCode = data && data.country ? data.country.toLowerCase() : 'us';
+        //                     console.log("Country Code:", countryCode);
+        //                     callback(countryCode);
+        //                     iti.setCountry(countryCode);
+        //                     updateDialCode();
+        //                 })
+        //                 .catch((error) => {
+        //                     console.error("Error fetching IP info:", error);
+        //                     callback('us');
+        //                     iti.setCountry('us');
+        //                     updateDialCode();
+        //                 });
+        //         },
+        //         utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@24.5.0/build/js/utils.js",
+        //     });
+
+        //     function updateDialCode() {
+        //         const countryData = iti.getSelectedCountryData();
+        //         document.querySelector('input[name="dial_code"]').value = countryData.dialCode;
+        //     }
+
+        //     input.addEventListener('countrychange', function() {
+        //         updateDialCode();
+        //     });
+
+        //     updateDialCode();
+        // });
+
+
+
         document.addEventListener("DOMContentLoaded", function() {
             const input = document.querySelector("#phone");
             const countryCodeInput = document.querySelector("#country_code");
             const dialCodeInput = document.querySelector("#dial_code");
-            // alert(countryCodeInput.value)
-
 
             // Initialize intlTelInput with geoIpLookup
             const iti = window.intlTelInput(input, {
                 initialCountry: "auto",
-                separateDialCode: true,
+                separateDialCode: true, // Set to true if you want to show dial code separately
                 autoPlaceholder: false,
                 geoIpLookup: function(callback) {
                     fetch('https://ipinfo.io?token=004e35e9856277') // Replace with your IPInfo token
                         .then(response => response.json())
                         .then(data => {
-                            const countryCode = data && data.country ? data.country.toLowerCase() : 'us';
+                            const countryCode = data && data.country ? data.country.toLowerCase() :
+                                'us';
                             callback(countryCode);
                         })
                         .catch(() => {
-                            callback('us');
+                            callback('us'); // Fallback to 'us' if there's an error
                         });
                 },
                 utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@24.5.0/build/js/utils.js",
             });
 
+            // Set the dial code if the user has a stored value
             if (dialCodeInput.value) {
                 iti.setNumber("+" + dialCodeInput.value + input.value);
             }
@@ -425,12 +470,11 @@
             // Update hidden inputs on page load
             window.addEventListener("load", function() {
                 const initialCountryData = iti.getSelectedCountryData();
-                console.log(initialCountryData);
                 countryCodeInput.value = initialCountryData.iso2;
-
                 dialCodeInput.value = initialCountryData.dialCode;
             });
         });
+
         $('.dropify').dropify({
             messages: {
                 'default': 'Drag and drop a file here or click',

@@ -369,7 +369,7 @@
                             <p>{{ __('main.admin_roles') }}</p>
                         </a>
                     </li>
-        
+
                 {{-- <li class="nav-item">
                     <a href="{{ route('admin.permissions.index') }}"
                         class="nav-link @yield('admin-permissions')">
@@ -400,7 +400,7 @@
                                     </a>
                                 </li>
                             @endif
-                            @if (Auth::user()->can('admin.settings.home.content'))
+                            {{-- @if (Auth::user()->can('admin.settings.home.content')) --}}
                                 <li class="nav-item">
                                     <a href="{{ route('admin.settings.home.content') }}"
                                         class="nav-link @yield('home')">
@@ -408,7 +408,7 @@
                                         <p>{{ __('main.home_page_content') }}</p>
                                     </a>
                                 </li>
-                            @endif
+                            {{-- @endif --}}
                             <li class="nav-item">
                                 <a href="{{ route('admin.settings.language') }}" class="nav-link @yield('language')">
                                     <i class="fa-solid fa-globe"></i>

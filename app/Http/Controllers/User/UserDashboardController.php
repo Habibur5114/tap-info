@@ -119,6 +119,14 @@ class UserDashboardController extends Controller
         return redirect()->back();
     }
 
+    public function destroy()
+    {
+        $user = User::findOrFail(Auth::user()->id);
+        $user->delete();
+        Toastr::success(__('main.user_delete_success'), trans('Success'), ["positionClass" => "toast-top-right"]);
+        return redirect()->route('home');
+    }
+
     public function upgradePlan()
     {
         $title = __('messages.user_dashboard.upgrade_plan');

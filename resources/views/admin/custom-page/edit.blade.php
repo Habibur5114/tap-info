@@ -60,14 +60,14 @@
                                     <div class="row">
                                         <div class="col-lg-4">
                                             <div class="form-group">
-                                                <label for="title" class="form-lable">{{__('main.page_name')}}</label>
+                                                <label for="title" class="form-lable">{{__('main.page_name')}} <span class="text-danger">*</span></label>
                                                 <input type="text" name="title" id="title" class="form-control"
                                                     required value="{{ $row->title }}" placeholder="{{__('main.page_name')}}">
                                             </div>
                                         </div>
                                         <div class="col-lg-4">
                                             <div class="form-group">
-                                                <label for="slug" class="form-lable">{{ __('main.page_slug') }}</label>
+                                                <label for="slug" class="form-lable">{{ __('main.page_slug') }} <span class="text-danger">*</span></label>
                                                 <input type="text" name="slug" id="slug" readonly placeholder="{{ __('main.page_slug') }}"
                                                     class="form-control" required value="{{ $row->url_slug }}">
                                             </div>
@@ -117,7 +117,7 @@
                                         @else
                                             <div class="col-12">
                                                 <div class="form-group">
-                                                    <label for="status" class="form-lable">{{__('main.description')}}</label>
+                                                    <label for="status" class="form-lable">{{__('main.description')}} <span class="text-danger">*</span></label>
                                                     <textarea name="body" cols="30" rows="5" class="form-control summernote" required>{!! $row->body !!}</textarea>
                                                 </div>
                                             </div>
@@ -126,7 +126,7 @@
                                         <div class="col-lg-6">
                                             <div class="form-group">
                                                 <label for="meta_title" class="form-lable">{{ __('main.meta_title') }}
-                                                    <span class="ml-2 text-info">( {{ __('main.meta_title_hint') }} )</span>
+                                                    <span class="text-danger">*</span> <span class="ml-2 text-info">( {{ __('main.meta_title_hint') }} )</span>
                                                 </label>
                                                 <input type="text" name="meta_title" id="meta_title" placeholder="{{ __('main.meta_title') }}"
                                                     class="form-control" value="{{ $row->meta_title }}" required>
@@ -134,7 +134,7 @@
                                         </div>
                                         <div class="col-lg-6">
                                             <div class="form-group">
-                                                <label for="meta_keywords" class="form-lable">{{ __('main.meta_keywords') }}</label>
+                                                <label for="meta_keywords" class="form-lable">{{ __('main.meta_keywords') }} <span class="text-danger">*</span></label>
                                                 <input type="text" name="meta_keywords" id="meta_keywords" placeholder="{{ __('main.meta_keywords') }}"
                                                     class="form-control" value="{{ $row->meta_keywords }}" required>
                                             </div>
@@ -142,7 +142,7 @@
                                         <div class="col-12">
                                             <div class="form-group">
                                                 <label for="meta_description" class="form-lable">{{ __('main.meta_description') }}
-                                                    <span class="ml-2 text-info">( {{ __('main.meta_description_hint') }} )</span>
+                                                    <span class="text-danger">*</span> <span class="ml-2 text-info">( {{ __('main.meta_description_hint') }} )</span>
                                                 </label>
                                                 <textarea name="meta_description" cols="30" rows="5" id="{{ __('main.meta_description') }}"
                                                     class="form-control" placeholder="Meta Description">{{$row->meta_description}}</textarea>

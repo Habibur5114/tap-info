@@ -34,6 +34,7 @@
                 <div class="col-lg-5">
                     <div class="contact-info p-sm-0 p-md-3 p-lg-3 px-lg-5">
                         <div class="d-flex flex-row mb-3">
+                            @if ($setting->address)
                             <div>
                                 <div class="icon pe-3">
                                     <svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-map-pin"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" /><path d="M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0z" /></svg>
@@ -43,7 +44,9 @@
                                 <h5 class="mb-1">{{ __('main.address') }}</h5>
                                 <address>{!! nl2br(e($setting->address ?? '')) !!}</address>
                             </div>
+                            @endif
                         </div>
+                        @if ($setting->phone_no)
                         <div class="d-flex flex-row mb-3">
                             <div>
                                 <div class="icon pe-3">
@@ -57,6 +60,8 @@
                                 </p>
                             </div>
                         </div>
+                        @endif
+                        @if ($setting->email)
                         <div class="d-flex flex-row">
                             <div>
                                 <div class="icon pe-3">
@@ -70,6 +75,7 @@
                                 </p>
                             </div>
                         </div>
+                        @endif
                     </div>
                 </div>
                 <div class="col-lg-7">
@@ -136,8 +142,8 @@
             <div class="map">
                 @if(!empty($setting->map_link))
                     {!! $setting->map_link !!}
+                    {{-- <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d155421.70603774732!2d13.259927537862056!3d52.50693861620781!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47a84e373f035901%3A0x42120465b5e3b70!2sBerlin%2C%20Germany!5e0!3m2!1sen!2sbd!4v1716707601154!5m2!1sen!2sbd" width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe> --}}
                 @else
-                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d155421.70603774732!2d13.259927537862056!3d52.50693861620781!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47a84e373f035901%3A0x42120465b5e3b70!2sBerlin%2C%20Germany!5e0!3m2!1sen!2sbd!4v1716707601154!5m2!1sen!2sbd" width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                 @endif
             </div>
         </div>

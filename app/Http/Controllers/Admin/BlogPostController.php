@@ -48,7 +48,7 @@ class BlogPostController extends Controller
             abort(403, 'Sorry !! You are Unauthorized.');
         }
 
-        $data['title']  = 'Blog Post Create';
+        $data['title']  = __('main.blog_post_create');
         $data['bog_category']   = BlogCategory::where('status', '1')->orderBy('id', 'desc')->get();
 
         return view('admin.blog.post.create', compact('data'));
@@ -125,11 +125,11 @@ class BlogPostController extends Controller
         } catch (\Exception $e) {
             DB::rollback();
             dd($e);
-            Toastr::error(trans('Post not Created !'), 'Error', ["positionClass" => "toast-top-center"]);
+            Toastr::error(__('main.create_error'), 'Error', ["positionClass" => "toast-top-center"]);
             return redirect()->route('admin.blog-post.create');
         }
         DB::commit();
-        Toastr::success(trans('Post Created Successfully !'), 'Success', ["positionClass" => "toast-top-center"]);
+        Toastr::success(__('main.blog_create_success'), 'Success', ["positionClass" => "toast-top-center"]);
         return redirect()->route('admin.blog-post.index');
     }
 
@@ -139,7 +139,7 @@ class BlogPostController extends Controller
             abort(403, 'Sorry !! You are Unauthorized.');
         }
 
-        $data['title'] = 'Post Edit';
+        $data['title'] = __('main.blog_edit');
         $data['row'] = Blog::find($id);
         $data['bog_category'] = BlogCategory::orderBy('id', 'desc')->get();
         return view('admin.blog.post.edit', compact('data'));
@@ -224,11 +224,11 @@ class BlogPostController extends Controller
             $blog_post->save();
         } catch (\Exception $e) {
             DB::rollback();
-            Toastr::error(trans('Post not Updated !'), 'Error', ["positionClass" => "toast-top-center"]);
+            Toastr::error(__('main.update_error'), 'Error', ["positionClass" => "toast-top-center"]);
             return redirect()->back();
         }
         DB::commit();
-        Toastr::success(trans('Post Updated Successfully !'), 'Success', ["positionClass" => "toast-top-center"]);
+        Toastr::success(__('main.blog_update_success'), 'Success', ["positionClass" => "toast-top-center"]);
         return redirect()->route('admin.blog-post.index');
     }
 
@@ -240,7 +240,7 @@ class BlogPostController extends Controller
         }
 
 
-        $data['title'] = 'Post View';
+        $data['title'] = __('main.blog_view');
         $data['row'] = Blog::find($id);
         $data['bog_category'] = BlogCategory::orderBy('id', 'desc')->get();
 
@@ -263,11 +263,11 @@ class BlogPostController extends Controller
             $blog_post->delete();
         } catch (\Exception $e) {
             DB::rollback();
-            Toastr::error(trans('Post not Deleted !'), 'Error', ["positionClass" => "toast-top-center"]);
+            Toastr::error(__('main.delete_error'), 'Error', ["positionClass" => "toast-top-center"]);
             return redirect()->route('admin.blog-post.index');
         }
         DB::commit();
-        Toastr::success(trans('Post Deleted Successfully !'), 'Success', ["positionClass" => "toast-top-center"]);
+        Toastr::success(__('main.blog_delete'), 'Success', ["positionClass" => "toast-top-center"]);
         return redirect()->route('admin.blog-post.index');
     }
 }

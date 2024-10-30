@@ -371,7 +371,7 @@
                                                             class="rounded-pill" alt="">
                                                     </td>
                                                     <td>{{ $row->first_name }} {{ $row->last_name }}</td>
-                                                    <td>{{ $row->user->name }}</td>
+                                                    <td>{{ $row->user?->name }}</td>
                                                     <td>
                                                         <a href="#" class="text-info"
                                                             target="_blank">{{ $row->url_alias }}</a>
