@@ -30,6 +30,7 @@ use App\Http\Controllers\Admin\BlogCategoryController;
 use App\Http\Controllers\Admin\Auth\LoginController as AdminLoginController;
 use App\Http\Controllers\Admin\BackgroundCategoryController;
 use App\Http\Controllers\Admin\BackgroundImageController;
+use App\Http\Controllers\Admin\FaqCategoryController;
 use App\Http\Controllers\Admin\HomeContentController;
 use App\Http\Controllers\Admin\LanguageController as AdminLanguageController;
 use App\Http\Controllers\Admin\SeoController;
@@ -131,6 +132,15 @@ Route::middleware('setLanguage')->group(function () {
 
 
         //Faq
+        Route::group(['prefix' => 'faq-category', 'as' => 'faq-category.'], function () {
+            Route::get('/', [FaqCategoryController::class, 'index'])->name('index');
+            Route::get('create', [FaqCategoryController::class, 'create'])->name('create');
+            Route::post('store', [FaqCategoryController::class, 'store'])->name('store');
+            Route::get('{id}/view', [FaqCategoryController::class, 'view'])->name('view');
+            Route::get('{id}/edit', [FaqCategoryController::class, 'edit'])->name('edit');
+            Route::post('{id}/update', [FaqCategoryController::class, 'update'])->name('update');
+            Route::get('{id}/delete', [FaqCategoryController::class, 'delete'])->name('delete');
+        });
         Route::group(['prefix' => 'faq', 'as' => 'faq.'], function () {
             Route::get('/', [FaqController::class, 'index'])->name('index');
             Route::get('create', [FaqController::class, 'create'])->name('create');

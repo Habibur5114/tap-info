@@ -26,7 +26,8 @@
 <!-- ======================= breadcrumb end  ============================ -->
 
 <!-- ======================= pricing start  ============================ -->
-<div class="sharing-card-content pt-3 pb-3">
+{!! $feature->description !!}
+{{-- <div class="sharing-card-content pt-3 pb-3">
     <div class="container">
         <div class="row d-flex justify-content-center">
             <div class="col-xl-8">
@@ -121,7 +122,7 @@
             </div>
         </div>
     </div>
-</div>
+</div> --}}
 
 @if($partners && count($partners)>0)
 {{-- brand section --}}

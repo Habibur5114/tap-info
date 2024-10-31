@@ -1,13 +1,15 @@
 <aside class="main-sidebar sidebar-dark-primary elevation-4">
     <a href="{{ route('admin.dashboard') }}" class="brand-link">
-        <img src="{{ getLogo($setting->admin_logo) }}" alt="{{ $setting->site_name }}" class="brand-image img-circle elevation-3" style="opacity: .8">
+        <img src="{{ getLogo($setting->admin_logo) }}" alt="{{ $setting->site_name }}"
+            class="brand-image img-circle elevation-3" style="opacity: .8">
         <span class="brand-text font-weight-light">{{ $setting->site_name }}</span>
     </a>
     <!-- Sidebar -->
     <div class="sidebar">
         <!-- Sidebar Menu -->
         <nav class="mt-2">
-            <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+            <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu"
+                data-accordion="false">
                 <li class="nav-item">
                     <a href="{{ route('admin.dashboard') }}" class="nav-link @yield('dashboard')">
                         <i class="nav-icon fa fa-home"></i>
@@ -150,7 +152,8 @@
                     <ul class="nav nav-treeview @yield('blockDropdownMenu')">
                         {{-- @if (Auth::user()->can('admin.blog-category.index')) --}}
                         <li class="nav-item">
-                            <a href="{{ route('admin.background-category.index') }}" class="nav-link @yield('background-category')">
+                            <a href="{{ route('admin.background-category.index') }}"
+                                class="nav-link @yield('background-category')">
                                 <i class="far fa-circle nav-icon"></i>
                                 <p>{{ __('main.background_category') }}</p>
                             </a>
@@ -158,27 +161,50 @@
                         {{-- @endif --}}
 
                         {{-- @if (Auth::user()->can('admin.blog-post.index')) --}}
-                            <li class="nav-item">
-                                <a href="{{ route('admin.background-image.index') }}" class="nav-link  @yield('background-image')">
-                                    <i class="far fa-circle nav-icon"></i>
-                                    <p>{{ __('main.background_image') }}</p>
-                                </a>
-                            </li>
+                        <li class="nav-item">
+                            <a href="{{ route('admin.background-image.index') }}" class="nav-link  @yield('background-image')">
+                                <i class="far fa-circle nav-icon"></i>
+                                <p>{{ __('main.background_image') }}</p>
+                            </a>
+                        </li>
                         {{-- @endif --}}
 
                     </ul>
                 </li>
 
-
-
-                @if (Auth::user()->can('admin.faq.index'))
-                    <li class="nav-item">
-                        <a href="{{ route('admin.faq.index') }}" class="nav-link @yield('faq')">
+                @if (Auth::user()->can('admin.faq-category.index') || Auth::user()->can('admin.faq.index'))
+                    <li class="nav-item @yield('faqDropdown')">
+                        <a href="#" class="nav-link">
                             <i class="nav-icon fa fa-question"></i>
-                            <p>{{ __('main.faq') }}</p>
+                            {{-- <i class="nav-icon fa fa-file-pen"></i> --}}
+                            <p> {{ __('main.faq') }} <i class="fas fa-angle-left right"></i> </p>
                         </a>
+                        <ul class="nav nav-treeview @yield('blockDropdownMenu')">
+                            @if (Auth::user()->can('admin.faq-category.index'))
+                                <li class="nav-item">
+                                    <a href="{{ route('admin.faq-category.index') }}"
+                                        class="nav-link @yield('faq-category')">
+                                        <i class="far fa-circle nav-icon"></i>
+                                        <p>{{ __('main.faq_category') }}</p>
+                                    </a>
+                                </li>
+                            @endif
+
+                            @if (Auth::user()->can('admin.faq.index'))
+                                <li class="nav-item">
+                                    <a href="{{ route('admin.faq.index') }}" class="nav-link @yield('faq')">
+                                        <i class="far fa-circle nav-icon"></i>
+                                        <p>{{ __('main.faq_list') }}</p>
+                                    </a>
+                                </li>
+                            @endif
+
+                        </ul>
                     </li>
                 @endif
+
+
+
                 {{-- @if (Auth::user()->can('admin.faq.index')) --}}
                 <li class="nav-item">
                     <a href="{{ route('admin.plan.index') }}" class="nav-link @yield('plan')">
@@ -191,8 +217,8 @@
                 @if (Auth::user()->can('admin.cpage.index'))
                     <li class="nav-item">
                         <a href="{{ route('admin.cpage.index') }}" class="nav-link  @yield('cpage')">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                class="nav-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                viewBox="0 0 24 24" class="nav-icon">
                                 <g fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round"
                                     stroke-width="1.5">
                                     <path d="M7 18h7m-7-4h1m-1-4h3M7 2h9.5L21 6.5V19" />
@@ -354,21 +380,21 @@
                     </a>
                 </li>
 
-                    <li class="nav-item">
-                        <a href="{{ route('admin.roles.index') }}" class="nav-link @yield('admin-roles')">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                                viewBox="0 0 24 24" class="nav-icon">
-                                <circle cx="17" cy="15.5" r="1.12" fill="white" fill-rule="evenodd" />
-                                <path fill="white" fill-rule="evenodd"
-                                    d="M17 17.5c-.73 0-2.19.36-2.24 1.08c.5.71 1.32 1.17 2.24 1.17s1.74-.46 2.24-1.17c-.05-.72-1.51-1.08-2.24-1.08" />
-                                <path fill="white" fill-rule="evenodd"
-                                    d="M18 11.09V6.27L10.5 3L3 6.27v4.91c0 4.54 3.2 8.79 7.5 9.82c.55-.13 1.08-.32 1.6-.55A5.973 5.973
+                <li class="nav-item">
+                    <a href="{{ route('admin.roles.index') }}" class="nav-link @yield('admin-roles')">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                            class="nav-icon">
+                            <circle cx="17" cy="15.5" r="1.12" fill="white" fill-rule="evenodd" />
+                            <path fill="white" fill-rule="evenodd"
+                                d="M17 17.5c-.73 0-2.19.36-2.24 1.08c.5.71 1.32 1.17 2.24 1.17s1.74-.46 2.24-1.17c-.05-.72-1.51-1.08-2.24-1.08" />
+                            <path fill="white" fill-rule="evenodd"
+                                d="M18 11.09V6.27L10.5 3L3 6.27v4.91c0 4.54 3.2 8.79 7.5 9.82c.55-.13 1.08-.32 1.6-.55A5.973 5.973
                             0 0 0 17 23c3.31 0 6-2.69 6-6c0-2.97-2.16-5.43-5-5.91M11 17c0 .56.08 1.11.23 1.62c-.24.11-.48.22-.73.3c-3.17-1-5.5-4.24-5.5-7.74v-3.6l5.5-2.4l5.5
                             2.4v3.51c-2.84.48-5 2.94-5 5.91m6 4c-2.21 0-4-1.79-4-4s1.79-4 4-4s4 1.79 4 4s-1.79 4-4 4" />
-                            </svg>
-                            <p>{{ __('main.admin_roles') }}</p>
-                        </a>
-                    </li>
+                        </svg>
+                        <p>{{ __('main.admin_roles') }}</p>
+                    </a>
+                </li>
 
                 {{-- <li class="nav-item">
                     <a href="{{ route('admin.permissions.index') }}"
@@ -401,13 +427,13 @@
                                 </li>
                             @endif
                             {{-- @if (Auth::user()->can('admin.settings.home.content')) --}}
-                                <li class="nav-item">
-                                    <a href="{{ route('admin.settings.home.content') }}"
-                                        class="nav-link @yield('home')">
-                                        <i class="fa fa-circle"></i>
-                                        <p>{{ __('main.home_page_content') }}</p>
-                                    </a>
-                                </li>
+                            <li class="nav-item">
+                                <a href="{{ route('admin.settings.home.content') }}"
+                                    class="nav-link @yield('home')">
+                                    <i class="fa fa-circle"></i>
+                                    <p>{{ __('main.home_page_content') }}</p>
+                                </a>
+                            </li>
                             {{-- @endif --}}
                             <li class="nav-item">
                                 <a href="{{ route('admin.settings.language') }}" class="nav-link @yield('language')">

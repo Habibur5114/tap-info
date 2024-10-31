@@ -1,4 +1,5 @@
 @extends('admin.layouts.master')
+@section('faqDropdown', 'menu-open')
 @section('faq', 'active')
 @section('title') {{ $data['title'] ?? '' }} @endsection
 
@@ -29,7 +30,7 @@ $row = $data['row'];
                                     </div>
                                     <div class="col-6">
                                         <div class="float-right">
-                                            <a href="{{ route('admin.faq.index') }}" class="btn btn-primary btn-sm">Back</a>
+                                            <a href="{{ route('admin.faq.index') }}" class="btn btn-primary btn-sm">{{__('main.back')}}</a>
                                         </div>
                                     </div>
                                 </div>
@@ -38,28 +39,29 @@ $row = $data['row'];
                             <div class="card-body table-responsive p-4">
                                 <table class="table">
                                     <tr>
-                                        <td style="width:15%;">Question:</td>
+                                        <td style="width:15%;">{{__('main.question')}}:</td>
                                         <td>{{ $row->title }}</td>
                                     </tr>
                                     <tr>
-                                        <td>Answer:</td>
+                                        <td>{{__('main.answer')}}:</td>
                                         <td>{!! $row->body !!}</td>
                                     </tr>
-                                    {{-- <tr>
-                                        <td style="width:15%;">Question (German):</td>
-                                        <td>{{ $row->title_de }}</td>
+                                    <tr>
+                                        <td>{{__('main.category')}}:</td>
+                                        <td>{{ $row->category->name}}</td>
                                     </tr>
                                     <tr>
-                                        <td>Answer (German):</td>
-                                        <td>{!! $row->body_de !!}</td>
-                                    </tr> --}}
+                                        <td style="width:15%;">{{__('main.order_number')}}</td>
+                                        <td>{{ $row->order_id }}</td>
+                                    </tr>
+
                                     <tr>
-                                        <td>Status :</td>
+                                        <td>{{__('main.status')}} :</td>
                                         <td>
-                                            @if ($row->is_active == 1)
-                                                <span class="badge badge-success">Active</span>
+                                            @if ($row->status == 1)
+                                                <span class="text-success">{{__('main.published')}}</span>
                                             @else
-                                                <span class="badge badge-danger">Inactive</span>
+                                                <span class="text-danger">{{__('main.unpublished')}}</span>
                                             @endif
                                         </td>
                                     </tr>

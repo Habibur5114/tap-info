@@ -409,6 +409,7 @@ class HomeController extends Controller
     public function feature($slug)
     {
         $settings = Setting::first();
+        $data['feature']       = Blog::where('slug', $slug)->first();
         $data['title']          = __('main.business_card_scanner');
         $data['og_title']       = 'Business Card Scanner | TaponLink';
         $data['og_description'] = $settings->seo_meta_description;

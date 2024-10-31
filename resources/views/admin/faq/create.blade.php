@@ -1,4 +1,5 @@
 @extends('admin.layouts.master')
+@section('faqDropdown', 'menu-open')
 @section('faq', 'active')
 @section('title') {{ $data['title'] ?? 'Faq Create' }} @endsection
 @push('style')
@@ -40,11 +41,11 @@
                         <div class="card-header">
                             <div class="row align-items-center">
                                 <div class="col-6">
-                                    <h3 class="card-title"> Create Faq</h3>
+                                    <h3 class="card-title"> {{ $data['title'] ?? 'Faq Create' }}</h3>
                                 </div>
                                 <div class="col-6">
                                     <div class="float-right">
-                                        <a href="{{ route('admin.faq.index') }}" class="btn btn-primary btn-sm">Back</a>
+                                        <a href="{{ route('admin.faq.index') }}" class="btn btn-primary btn-sm">{{__('main.back')}}</a>
                                     </div>
                                 </div>
                             </div>
@@ -55,51 +56,48 @@
                                 @csrf
                                 <div class="row d-flex justify-content-center">
                                     <div class="col-lg-8">
+                                        <div class="row">
+                                            <div class="col-12">
+                                                <div class="form-group">
+                                                    <label for="title" class="form-lable">{{__('main.question')}} <span class="text-danger">*</span></label>
+                                                    <input type="text" name="title" id="title" class="form-control"
+                                                        required>
+                                                </div>
+                                            </div>
+                                            <div class="col-12">
+                                                <div class="form-group">
+                                                    <label for="summernote" class="form-lable">{{__('main.answer')}} <span class="text-danger">*</span></label>
+                                                    <textarea name="body" id="summernote" cols="30" rows="5"
+                                                        class="form-control" required style="height: 150px !important;"></textarea>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="form-group">
+                                                    <label for="category_id" class="form-lable">{{__('main.category')}} <span class="text-danger">*</span></label>
+                                                    <select name="category_id" id="category_id"  class="form-control" required>
+                                                        <option value="" class="d-none"> {{__('main.select_category')}}</option>
+                                                        @foreach ($data['categories'] as $item)
+                                                        <option value="{{$item->id}}">{{$item->name}}</option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="form-group">
+                                                    <label for="status" class="form-lable">{{__('main.status')}}</label>
+                                                    <select name="status" id="status"  class="form-control">
+                                                        <option value="1">{{__('main.active')}}</option>
+                                                        <option value="0">{{__('main.inactive')}}</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="">
+                                                <div class="form-group">
+                                                    <button type="submit" class="btn btn-primary">{{__('main.save')}}</button>
+                                                </div>
+                                            </div>
+                                        </div>
                                         {{-- <div class="hr-text col-lg-12">Information in English</div> --}}
-                                        <div class="col-12">
-                                            <div class="form-group">
-                                                <label for="title" class="form-lable">Question <span class="text-danger">*</span></label>
-                                                <input type="text" name="title" id="title" class="form-control"
-                                                    required>
-                                            </div>
-                                        </div>
-                                        {{-- <div class="col-12">
-                                            <div class="form-group">
-                                                <label for="title_de" class="form-lable">Question (German)</label>
-                                                <input type="text" name="title_de" id="title_de" class="form-control"
-                                                    required>
-                                            </div>
-                                        </div> --}}
-
-                                        <div class="col-12">
-                                            <div class="form-group">
-                                                <label for="summernote" class="form-lable">Answer <span class="text-danger">*</span></label>
-                                                <textarea name="body" id="summernote" cols="30" rows="5"
-                                                    class="form-control" required style="height: 150px !important;"></textarea>
-                                            </div>
-                                        </div>
-                                        {{-- <div class="hr-text col-lg-12">Information in German</div> --}}
-                                        {{-- <div class="col-12">
-                                            <div class="form-group">
-                                                <label for="summernote" class="form-lable">Answer (German)</label>
-                                                <textarea name="body_de" id="summernote" cols="30" rows="5"
-                                                    class="form-control" required style="height: 150px !important;"></textarea>
-                                            </div>
-                                        </div> --}}
-                                        <div class="col-12">
-                                            <div class="form-group">
-                                                <label for="is_active" class="form-lable">Status</label>
-                                                <select name="is_active" id="is_active"  class="form-control">
-                                                    <option value="1">Active</option>
-                                                    <option value="2">Inactive</option>
-                                                </select>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-4">
-                                            <div class="form-group">
-                                                <button type="submit" class="btn btn-primary">Add</button>
-                                            </div>
-                                        </div>
                                     </div>
                                 </div>
                             </form>

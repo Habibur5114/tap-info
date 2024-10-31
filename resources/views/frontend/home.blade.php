@@ -7,8 +7,8 @@
             <div class="banner_content text-center text-lg-start">
                 <h1 class="text-white mb-4">{{ $home->home_title }}</h1>
                 <p class="text-white mb-4">{{ $home->home_description }}</p>
-                <a href="{{ route('register') }}" class="btn btn-primary m-2 ms-0">{{__('main.sign_up_for')}}</a>
-                <a href="{{route('frontend.contact-sales')}}" class="btn btn-outline-light m-2">{{__('main.contact_sales')}}</a>
+                <a href="{{ route('register') }}" class="btn btn-primary m-2 ms-0">{{$home->home_btn1}}</a>
+                <a href="{{route('frontend.contact-sales')}}" class="btn btn-outline-light m-2">{{$home->home_btn2}}</a>
             </div>
         </div>
     </div>
@@ -29,7 +29,7 @@
 <div class="our_partner pt-5 pb-8">
     <div class="container">
         <div class="heading text-center pb-5">
-            <h3>{{ $setting->site_name }} {{ __('main.is loved by individuals at brands like') }}</h3>
+            <h3>{{ __('main.taponlink is loved by individuals at brands like') }}</h3>
         </div>
         <div class="row d-flex justify-content-center">
             <div class="col-xl-10">
@@ -78,7 +78,7 @@
                             <div class="col-lg-7">
                                 <h3>{{ $blog->title ?? '' }}</h3>
                                 <p>{!! $blog->short_description ?? '' !!}</p>
-                                <a href="{{ route('frontend.blogs.details',['cat_slug'=>$blog->cat_slug,'slug'=>$blog->slug]) }}">Learn more about digital business cards  → </a>
+                                <a href="{{ route('frontend.blogs.details',['cat_slug'=>$blog->cat_slug,'slug'=>$blog->slug]) }}">{{__('Learn more')}}  → </a>
                             </div>
                         </div>
                     </div>
@@ -131,7 +131,7 @@
                             <p> {!! $blog2->short_description ?? '' !!}
                             </p>
                             <a href="{{ route('frontend.blogs.details',['cat_slug'=>$blog2->cat_slug,'slug'=>$blog2->slug]) }}">
-                                {{__('main.learn_more_about_email_signatures')}}
+                                {{__('Learn more')}}
                                 →
                             </a>
                         </div>
@@ -154,7 +154,7 @@
                 <div class="d-lg-flex align-items-center mb-5">
                     <div class="left_content mb-3 mb-lg-0">
                         <h3>{{ $blog3->title ?? '' }}</h3>
-                        <a href="{{ route('frontend.blogs.details',['cat_slug'=>$blog3->cat_slug,'slug'=>$blog3->slug]) }}">{{__('main.learn_more_about_virtual_backgrounds')}} →</a>
+                        <a href="{{ route('frontend.blogs.details',['cat_slug'=>$blog3->cat_slug,'slug'=>$blog3->slug]) }}">{{__('Learn more')}} →</a>
                     </div>
                     <div class="right_desc">
                         <p>
@@ -201,13 +201,13 @@
                                 <p>
                                     {!! $blog4->short_description ?? '' !!}
                                 </p>
-                                <a href="{{ route('frontend.blogs.details',['cat_slug'=>$blog4->cat_slug,'slug'=>$blog4->slug]) }}">{{__('main.learn_more')}} → </a>
+                                <a href="{{ route('frontend.blogs.details',['cat_slug'=>$blog4->cat_slug,'slug'=>$blog4->slug]) }}">{{__('Learn more')}} → </a>
                             </div>
                         </div>
                         <div class="about_content shadow-none">
                             <h2 class="">{{ $blog5->title ?? '' }} </h2>
                             <p>{!! $blog5->short_description ?? '' !!}</p>
-                            <a href="{{ route('frontend.blogs.details',['cat_slug'=>$blog5->cat_slug,'slug'=>$blog5->slug]) }}">{{__('main.learn_more')}} → </a>
+                            <a href="{{ route('frontend.blogs.details',['cat_slug'=>$blog5->cat_slug,'slug'=>$blog5->slug]) }}">{{__('Learn more')}} → </a>
                         </div>
                     </div>
                 </div>
@@ -310,7 +310,7 @@
                                 <div class="">
                                     <h3 class="text-black">{{ $blog7->title ?? '' }}</h3>
                                     <p class="text-dark">{!! $blog7->short_description ?? '' !!}</p>
-                                    <a href="{{ route('frontend.blogs.details',['cat_slug'=>$blog7->cat_slug,'slug'=>$blog7->slug]) }}" style="color:#8f60de;"> {{__('main.learn_more_about_contact_management')}} →</a>
+                                    <a href="{{ route('frontend.blogs.details',['cat_slug'=>$blog7->cat_slug,'slug'=>$blog7->slug]) }}" style="color:#8f60de;"> {{__('main.learn_more')}} →</a>
                                 </div>
                             </div>
 
@@ -495,7 +495,7 @@
                 <div class="heading_sec mb-5 text-center">
                     <h3 class="text-white">{{ $home->create_card_title }}</h3>
                     <p>{{ $home->create_card_subtitle }}</p>
-                    <a href="{{ $home->create_card_link }}" class="btn btn-primary">{{__('main.get_started')}}</a>
+                    <a href="{{ $home->create_card_link }}" class="btn btn-primary">{{__('Get Started')}}</a>
                 </div>
                 <div class="text-center">
                     <img src="{{ asset($home->create_card_image)}}" class="img-fluid" alt="{{ $home->create_card_title }}">
