@@ -12,6 +12,7 @@ use Exception;
 use Illuminate\Foundation\Auth\RegistersUsers;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Hash;
+use Brian2694\Toastr\Facades\Toastr;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
 
@@ -61,6 +62,7 @@ class RegisterController extends Controller
             // 'address' => ['required'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'password' => ['required', 'string', 'min:6', 'confirmed'],
+            'g-recaptcha-response' => ['required'],
         ]);
 
     }
@@ -96,6 +98,15 @@ class RegisterController extends Controller
 
         //need to check any default plan
         // without default plan not possible registration
+
+
+        $captcha = recaptchaVerifier(request());
+        // dd($captcha);
+
+        if($captcha!=1){
+            Toastr::error(trans('Invalid captcha'), 'Error', ["positionClass" => "toast-top-right"]);
+            return null;
+        }
         $paln = Plan::where('is_default','1')->first();
         if($paln == ''){
             return false;

@@ -448,3 +448,27 @@ if (!function_exists('uploadFile')) {
         return $path . '/' . $fileName;
     }
 }
+
+function recaptchaVerifier($request){
+    if (getSetting()->app_mode == 'live') {
+        $request->validate([
+            'g-recaptcha-response'  => 'required',
+        ], [
+            'g-recaptcha-response.required' => 'Captcha response is required',
+        ]);
+
+        $recaptchaRequest = Http::asForm()->post('https://www.google.com/recaptcha/api/siteverify', [
+            'response' => $request->input('g-recaptcha-response'),
+            'secret' => config('services.recaptcha.secret')
+        ]);
+
+        if (!$recaptchaRequest->successful() or !json_decode($recaptchaRequest->body(), true)['success']) {
+            dd(json_decode($recaptchaRequest->body(), true));
+            Toastr::error('Recaptcha validation error', 'Error', ["positionClass" => "toast-top-right"]);
+            return back()->with('scrollToBottom', true);
+        }
+
+    }
+
+    return 1;
+}

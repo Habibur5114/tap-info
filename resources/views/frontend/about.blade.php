@@ -38,9 +38,10 @@
         </div>
     </div>
 </div>
-<div class="pt-5 pb-8 mt-3">
+<div class="pt-3 pb-3">
     <div class="container">
-        <div class="heading text-center">
+        {!! $row->body !!}
+        {{-- <div class="heading text-center">
             <h3 class="fw-bold">The Story Behind Taponlink</h3>
         </div>
         <div class="row d-flex justify-content-center mt-3">
@@ -72,12 +73,12 @@
                     page if you’d like to be part of our journey.
                 </p>
             </div>
-        </div>
+        </div> --}}
     </div>
 </div>
 
 
-    <div class="pt-5 pb-8 mt-3">
+    {{-- <div class="pt-5 pb-8 mt-3">
         <div class="container">
             <div class="heading text-center">
                 <h3 class="fw-bold">Taponlink Co-founders</h3>
@@ -113,7 +114,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div> --}}
     {{-- <div class="about-section pt-5 pb-5">
             <div class="container">
                 <div class="row gy-4 gy-lg-0 d-flex align-items-center">

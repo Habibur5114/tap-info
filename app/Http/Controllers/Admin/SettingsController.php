@@ -81,15 +81,15 @@ class SettingsController extends Controller
 
         DB::beginTransaction();
         try {
-            $setting                    = Setting::find(1);
-            $setting->google_key        = $request->google_key;
-            $setting->google_analytics_id = $request->google_analytics_id;
-            $setting->site_name         = $request->site_name;
-            $setting->email             = $request->email;
-            $setting->support_email     = $request->support_email;
-            $setting->phone_no          = $request->phone_no;
+            $setting                       = Setting::find(1);
+            $setting->google_key           = $request->google_key;
+            $setting->google_analytics_id  = $request->google_analytics_id;
+            $setting->site_name            = $request->site_name;
+            $setting->email                = $request->email;
+            $setting->support_email        = $request->support_email;
+            $setting->phone_no             = $request->phone_no;
             $setting->seo_meta_description = $request->seo_meta_desc;
-            $setting->seo_keywords      = $request->meta_keywords;
+            $setting->seo_keywords         = $request->meta_keywords;
             // $setting->tawk_chat_bot_key = $request->tawk_chat_bot_key;
             // $setting->application_type  = $request->application_type;
             $setting->facebook_client_id  = $request->facebook_client_id;
@@ -256,7 +256,7 @@ class SettingsController extends Controller
             ]);
             }
 
-          
+
 
         } catch (\Exception $e) {
             dd($e->getMessage());

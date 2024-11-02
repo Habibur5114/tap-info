@@ -572,6 +572,56 @@
                                                 </div>
                                             </div>
                                         </div>
+                                        {{-- Rechaptcha --}}
+                                        <div class="col-lg-6">
+                                            <div class="card">
+                                                <div class="card-header">
+                                                    <h3 class="card-title">Recaptcha Settings</h3>
+                                                </div>
+                                                <div class="card-body">
+
+                                                    <div class="row">
+                                                        <div class="col-lg-12">
+                                                            <div class="mb-3">
+                                                                <label
+                                                                    class="form-label required">{{ __('Recaptcha Enable') }}</label>
+                                                                <select type="text" class="form-select form-control"
+                                                                    id="select-tags-advanced" name="google_recaptcha3">
+                                                                    <option value="1"
+                                                                        {{ $setting->google_recaptcha3 == '1' ? 'selected' : '' }}>
+                                                                        {{ __('ON') }}</option>
+                                                                    <option value="0"
+                                                                        {{ $setting->google_recaptcha3 == '0' ? 'selected' : '' }}>
+                                                                        {{ __('OFF') }}</option>
+                                                                </select>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="col-lg-12">
+                                                            <div class="mb-3">
+                                                                <label
+                                                                    class="form-label required">{{ __('Recaptcha Site Key') }}</label>
+                                                                <input type="text" class="form-control"
+                                                                    name="recaptcha_site_key"
+                                                                    value="{{ $setting->recaptcha_site_key }}"
+                                                                    placeholder="{{ __('Recaptcha Site Key') }}..." >
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-12">
+                                                            <div class="mb-3">
+                                                                <label
+                                                                    class="form-label required">{{ __('recaptcha_secret_key') }}</label>
+                                                                <input type="text" class="form-control"
+                                                                    name="recaptcha_secret_key"
+                                                                    value="{{ $setting->recaptcha_secret_key }}"
+                                                                    placeholder="{{ __('recaptcha_secret_key') }}..." >
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
                                         {{-- Social --}}
                                         {{-- <div class="col-lg-6">
                                             <div class="card">

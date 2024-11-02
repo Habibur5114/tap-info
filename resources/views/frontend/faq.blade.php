@@ -67,26 +67,24 @@
                     </p>
                 </div>
                 <div class="accordion accordion-flush" id="accordionFlushExampleAbout">
-                    <div class="accordion-item">
-                        <h2 class="accordion-header">
-                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                                data-bs-target="#flush-collapseAboutOne" aria-expanded="false"
-                                aria-controls="flush-collapseAboutOne">
-                                What is a Digital Business Card?
-                            </button>
-                        </h2>
-                        <div id="flush-collapseAboutOne" class="accordion-collapse collapse"
-                            data-bs-parent="#accordionFlushExampleAbout">
-                            <div class="accordion-body pt-0 ps-0 pe-0">
-                                A digital business card is an online version of a traditional business card. You can
-                                share your
-                                contact details, social media profiles, and more with a simple tap or scan, making
-                                networking
-                                easier and more sustainable.
+                    @foreach ($faq_others as $item)
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="heading_{{ $key }}">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#flush-collapse_{{ $key }}" aria-expanded="false"
+                                    aria-controls="flush-collapse_{{ $key }}">
+                                    {{ $row->title }}
+                                </button>
+                            </h2>
+                            <div id="flush-collapse_{{ $key }}" class="accordion-collapse collapse"
+                                data-bs-parent="#accordionFlushExample">
+                                <div class="accordion-body pt-0 ps-0 pe-0">
+                                    {{ $row->body }}
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="accordion-item">
+                    @endforeach
+                    {{-- <div class="accordion-item">
                         <h2 class="accordion-header">
                             <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                                 data-bs-target="#flush-collapseAboutTwo" aria-expanded="false"
@@ -142,7 +140,7 @@
                                 cards.
                             </div>
                         </div>
-                    </div>
+                    </div> --}}
                 </div>
             </div>
         </div>
