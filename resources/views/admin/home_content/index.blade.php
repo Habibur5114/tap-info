@@ -10,7 +10,6 @@
 @endpush
 
 @section('content')
-
     <div class="content-wrapper">
         <div class="content-header">
             <div class="container-fluid">
@@ -60,7 +59,7 @@
                                                             width="400" height="200" controls autoplay muted loop
                                                             controls></video>
                                                         <div class="mb-3">
-                                                            <label class="form-label">{{ __('main.banner_vedio') }} <span class="text-danger">*</span></label>
+                                                            <label class="form-label">{{ __('main.banner_vedio') }}</label>
                                                             <input type="file" class="form-control" name="home_video"
                                                                 placeholder="{{ __('main.banner_vedio') }}..."
                                                                 accept=".mp4,.webm,.ogg" />
@@ -122,7 +121,7 @@
                                                         height="50" width="350" />
                                                     <div class="mt-3">
                                                         <label
-                                                            class="form-label">{{ __('main.intro_vedio_thumb') }} <span class="text-danger">*</span></label>
+                                                            class="form-label">{{ __('main.intro_vedio_thumb') }}</label>
                                                         <input type="file" class="form-control" name="intro_video_thumb"
                                                             placeholder="{{ __('main.intro_vedio_thumb') }}..."
                                                             accept=".png,.jpg,.jpeg,.gif,.svg,.webp" />
@@ -134,7 +133,7 @@
                                                             width="400" height="200" controls autoplay muted loop
                                                             controls></video>
                                                         <div class="mt-3">
-                                                            <label class="form-label">{{ __('main.intro_vedio') }} <span class="text-danger">*</span></label>
+                                                            <label class="form-label">{{ __('main.intro_vedio') }}</label>
                                                             <input type="file" class="form-control" name="intro_video"
                                                                 placeholder="{{ __('main.intro_vedio') }}..."
                                                                 accept=".mp4,.webm,.ogg" />
@@ -167,7 +166,7 @@
                                                             height="50" width="350" />
                                                         <div class="mt-3">
                                                             <label
-                                                                class="form-label">{{ __('main.promotional_vedio_thumb') }} <span class="text-danger">*</span></label>
+                                                                class="form-label">{{ __('main.promotional_vedio_thumb') }}</label>
                                                             <input type="file" class="form-control"
                                                                 name="promotion_video_thumb"
                                                                 placeholder="{{ __('main.promotional_vedio_thumb') }}..."
@@ -180,7 +179,7 @@
                                                             width="400" height="200" controls autoplay muted loop
                                                             controls></video>
                                                         <div class="mt-3">
-                                                            <label class="form-label">{{ __('main.promotional_vedio') }} <span class="text-danger">*</span></label>
+                                                            <label class="form-label">{{ __('main.promotional_vedio') }}</label>
                                                             <input type="file" class="form-control" name="promotion_video"
                                                                 placeholder="{{ __('main.promotional_vedio') }}..."
                                                                 accept=".mp4,.webm,.ogg" />
@@ -215,7 +214,7 @@
                                                             height="100" width="100" />
                                                         <div class="mt-3">
                                                             <label
-                                                                class="form-label">{{ __('main.content1_image1') }} <span class="text-danger">*</span></label>
+                                                                class="form-label">{{ __('main.content1_image1') }}</label>
                                                             <input type="file" class="form-control"
                                                                 name="cont1_image1"
                                                                 placeholder="{{ __('main.cont1_image1') }}..."
@@ -227,7 +226,7 @@
                                                             height="100" width="100" />
                                                         <div class="mt-3">
                                                             <label
-                                                                class="form-label">{{ __('main.content1_image2') }} <span class="text-danger">*</span></label>
+                                                                class="form-label">{{ __('main.content1_image2') }}</label>
                                                             <input type="file" class="form-control"
                                                                 name="cont1_image2"
                                                                 placeholder="{{ __('main.cont1_image2') }}..."
@@ -252,7 +251,7 @@
                                                             height="100" width="100" />
                                                         <div class="mt-3">
                                                             <label
-                                                                class="form-label">{{ __('main.cont2_image1') }} <span class="text-danger">*</span></label>
+                                                                class="form-label">{{ __('main.cont2_image1') }}</label>
                                                             <input type="file" class="form-control"
                                                                 name="cont2_image1"
                                                                 placeholder="{{ __('main.cont2_image1') }}..."
@@ -264,7 +263,7 @@
                                                             height="100" width="100" />
                                                         <div class="mt-3">
                                                             <label
-                                                                class="form-label">{{ __('main.cont2_image2') }} <span class="text-danger">*</span></label>
+                                                                class="form-label">{{ __('main.cont2_image2') }}</label>
                                                             <input type="file" class="form-control"
                                                                 name="cont2_image2"
                                                                 placeholder="{{ __('main.cont2_image2') }}..."
@@ -289,7 +288,7 @@
                                                             height="100" width="100" />
                                                         <div class="mt-3">
                                                             <label
-                                                                class="form-label">{{ __('main.image') }} <span class="text-danger">*</span></label>
+                                                                class="form-label">{{ __('main.image') }}</label>
                                                             <input type="file" class="form-control"
                                                                 name="customer_review_image"
                                                                 placeholder="{{ __('main.image') }}..."
@@ -314,7 +313,7 @@
                                                             height="100" width="100" />
                                                         <div class="mt-3">
                                                             <label
-                                                                class="form-label">{{ __('main.image') }} <span class="text-danger">*</span></label>
+                                                                class="form-label">{{ __('main.image') }}</label>
                                                             <input type="file" class="form-control" name="create_card_image"
                                                                 placeholder="{{ __('main.image') }}..." accept=".png,.jpg,.jpeg,.gif,.svg,.webp" />
                                                         </div>
