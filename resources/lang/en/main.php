@@ -443,6 +443,7 @@ return [
     'faq_edit' => 'Faq Edit',
     'faq_category_exits_msg' => 'You cannot delete this category because there are existing Background image associated with it.',
     'banner_Title' => 'Banner Title',
+    'i_agree_to_the' => 'I agree to the',
 
 
 ];
