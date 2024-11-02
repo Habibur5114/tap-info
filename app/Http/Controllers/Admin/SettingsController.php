@@ -147,6 +147,9 @@ class SettingsController extends Controller
             $setting->google_client_id        = $request->google_client_id;
             $setting->google_client_secret    = $request->google_client_secret;
             $setting->google_callback_url     = $request->google_callback_url;
+            $setting->google_recaptcha3       = $request->google_recaptcha3;
+            $setting->recaptcha_site_key      = $request->recaptcha_site_key;
+            $setting->recaptcha_secret_key    = $request->recaptcha_secret_key;
 
             if ($request->favicon) {
                 $favicon = $request->file('favicon');
