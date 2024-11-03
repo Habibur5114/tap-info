@@ -7,7 +7,7 @@
 
 @push('style')
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@24.5.0/build/css/intlTelInput.css">
-    <link rel="stylesheet" href="{{asset('assets/css/dropify.min.css')}}">
+    <link rel="stylesheet" href="{{ asset('assets/css/dropify.min.css') }}">
     <style>
         .dropdown-btn {
             background: #2563eb !important;
@@ -49,7 +49,7 @@
         }
 
         .dropdown_link {
-            z-index: 300;
+            z-index: 1;
         }
 
         .button-link {
@@ -89,7 +89,8 @@
                                 </div>
                                 <div class="d-flex">
                                     <div class="dropdown">
-                                        <button class="btn btn-md dropdown-btn dropdown-toggle" type="button" data-toggle="dropdown" aria-expanded="false">
+                                        <button class="btn btn-md dropdown-btn dropdown-toggle" type="button"
+                                            data-toggle="dropdown" aria-expanded="false">
                                             {{ __('main.create') }}
                                         </button>
                                         {{-- <button class="btn btn-md dropdown-btn dropdown-toggle" type="button"
@@ -102,7 +103,8 @@
                                                 <i class="fa-solid fa-plus fa-lg"></i>
                                                 {{ __('main.create_card') }}
                                             </a>
-                                            <a href="" class="dropdown-item" data-toggle="modal" data-target="#scanBusinessCardModal">
+                                            <a href="" class="dropdown-item" data-toggle="modal"
+                                                data-target="#scanBusinessCardModal">
                                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
                                                     viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
@@ -193,28 +195,23 @@
                                             <td>{{ $row->company ? $row->company : '' }}</td>
                                             <td>{{ \Illuminate\Support\Str::limit($row->note, 35) }}</td>
                                             <td class="">
-                                                <div class="dropdown mx-2 position-relative dropdown_link">
-                                                    <button class="btn btn-md dropdown-light" type="button"
+                                                <div class="btn-group dropdown_link">
+                                                    <button type="button" class="btn border-0 bg-transparent"
                                                         data-toggle="dropdown" aria-expanded="false">
                                                         <i class="fa-solid fa-ellipsis fa-lg"></i>
                                                     </button>
-                                                    <div class="dropdown-menu">
+                                                    <div class="dropdown-menu dropdown-menu-right">
                                                         <a href="{{ route('user.contact.view', $row->id) }}"
                                                             class="dropdown-item view button-link position-relative"
                                                             data-id="{{ $row->id }}"><i class="fa-solid fa-eye"></i>
                                                             {{ __('main.view_contact') }}</a>
-                                                        <button class="dropdown-item btn btn-danger delete-btn text-danger"
+                                                       <button class="dropdown-item btn btn-danger delete-btn text-danger"
                                                             data-id="{{ $row->id }}">
                                                             <i class="fa-solid fa-trash-can"></i> Delete
                                                         </button>
-                                                        {{-- <a href="javascript:void(0)"
-                                                            class="dropdown-item button-link position-relative text-danger"
-                                                            data-id="{{ $row->id }}">
-                                                            <i class="fa-solid fa-trash-can"></i>
-                                                            {{ __('main.delete') }}
-                                                        </a> --}}
                                                     </div>
                                                 </div>
+
                                             </td>
                                         </tr>
                                     @endforeach
@@ -345,24 +342,27 @@
     </div>
 
     <!-- Scan Business Card Modal -->
-    <div class="modal fade" id="scanBusinessCardModal" tabindex="-1" aria-labelledby="scanBusinessCardLabel" aria-hidden="true">
+    <div class="modal fade" id="scanBusinessCardModal" tabindex="-1" aria-labelledby="scanBusinessCardLabel"
+        aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="scanBusinessCardLabel">{{__('main.scan_business_card')}}</h5>
+                    <h5 class="modal-title" id="scanBusinessCardLabel">{{ __('main.scan_business_card') }}</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
                 </div>
                 <div class="modal-body">
-                    <form id="scanBusinessCardForm" action="{{route('user.contact.business-card.scan')}}" method="POST" enctype="multipart/form-data">
+                    <form id="scanBusinessCardForm" action="{{ route('user.contact.business-card.scan') }}"
+                        method="POST" enctype="multipart/form-data">
                         @csrf
                         <div class="form-group">
-                            <label for="businessCardImage">{{__('upload_business_card')}}</label>
-                            <input type="file" class="form-control dropify" name="business_card" id="businessCardImage" required>
+                            <label for="businessCardImage">{{ __('upload_business_card') }}</label>
+                            <input type="file" class="form-control dropify" name="business_card"
+                                id="businessCardImage" required>
 
                         </div>
-                        <button type="submit" class="btn btn-primary">{{__('main.continue')}}</button>
+                        <button type="submit" class="btn btn-primary">{{ __('main.continue') }}</button>
                     </form>
                 </div>
             </div>
@@ -375,7 +375,7 @@
 
 @push('script')
     <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@24.5.0/build/js/intlTelInput.min.js"></script>
-    <script src="{{asset('assets/js/dropify.min.js')}}"></script>
+    <script src="{{ asset('assets/js/dropify.min.js') }}"></script>
 
     <script>
         const phoneInput = document.querySelector("#phone");
@@ -444,7 +444,5 @@
                 $('#modal_body').html(data);
             });
         });
-
-
     </script>
 @endpush
