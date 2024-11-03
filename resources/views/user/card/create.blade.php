@@ -112,6 +112,14 @@
 
 @push('script')
     <script src="{{ asset('assets/js/cropper.js') }}"></script>
+    <script src="https://code.jquery.com/ui/1.14.1/jquery-ui.js"></script>
+    <script>
+    $(function () {
+    $("#sortable").sortable({
+            handle: ".sort_bar"
+        });
+    });
+    </script>
     <script>
         // tooltip
         $(function() {
@@ -374,5 +382,118 @@
             $('#prefix, #firstname, #middlename, #lastname, #suffix, #maidenName, #accreditations, #preferredname, #pronouns, #title, #department, #company, #headline')
                 .on('input', updateCardInfo);
         });
+        
+    </script>
+    {{-- Social account field --}}
+    <script>
+        $(document).ready(function() {
+            // Function to handle adding social media input fields
+            $('.btn-social, .btn-communication, .btn-payment, .btn-conferencing').on('click', function() {
+                var socialName = $(this).text().trim(); // Get the name of the social media
+                var socialType = $(this).data('social'); // Get the data-social attribute for the social media type
+                var iconClass = $(this).find('i').attr('class'); // Get the icon class
+
+                // Define specific placeholder text based on social type
+                var placeholderText = {
+                    website: "www.example.com",
+                    link: "www.example.com",
+                    instagram: "@username",
+                    email: "user@example.com",
+                    linkedin: "linkedin.com/in/name",
+                    facebook: "facebook.com/taponlink",
+                    xcom: '@username',
+                    snapchat: 'username',
+                    pinterest: 'username',
+                    tiktok: '@username',
+                    xing: 'xing.com/profile/taponlink',
+                    whatsapp: '12345678',
+                    telegram: '@username',
+                    discord: 'discord.gg/taponlink',
+                    wechat: '',
+                    line: 'line.me/R/ti/p/taponlink',
+                    signal: '',
+                    zoom: 'zoom.us/j/12345678910',
+                    teams: 'teams.microsoft.com/l/chat/0/0?users=taponlink',
+                    meet: 'meet.google.com/taponlink',
+                    skype: '',
+                    webex: 'webex.com/meet/taponlink',
+                    venmo: 'username',
+                    paypal: 'username',
+                    cashapp: '$username',
+                    zelle: '',
+                    youtube: 'youtu.be/taponlink',
+                    vimeo: 'vimeo.com/taponlink',
+                    twitch: 'twitch.tv/taponlink',
+                    spotify: 'open.spotify.com/album/taponlink',
+                    applemusic: 'music.apple.com/album/taponlink',
+                    soundcloud: 'soundcloud.com/taponlink',
+                    behance: 'behance.net/taponlink',
+                    dribbble: 'dribbble.com/taponlink',
+                    psn: '',
+                    xboxlive: '',
+                    nintendo: '',
+                    github: 'username',
+                    calendly: 'calendly.com/taponlink',
+                    pdf: '',
+                    patreon: 'patreon.com/taponlink',
+                    bookings: 'outlook.office365.com/owa/calendar/taponlink/bookings',
+                    note: '',
+                    yelp: 'yelp.com/biz/taponlink',
+                    address: '',
+                    importantdate: ''
+                    // Add more as needed
+                };
+
+                // Define the validation message for required fields
+                var validationMessage = "This field is required.";
+
+                // Create a new social input field with unique placeholders
+                var newField = `
+                    <div class="add_social_field mb-3 bg-white border-light p-3 shadow-sm">
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <div class="d-flex align-items-center">
+                                <div class="sort_bar mr-3">
+                                    <img src="{{ asset('assets/images/icons/sort.svg') }}" alt="Sort">
+                                </div>
+                                <div class="social_name">${socialName}</div>
+                            </div>
+                            <div class="close">
+                                <button type="button" class="remove border-0 bg-transparent" onclick="removeSocialField(this)">
+                                    <img src="{{ asset('assets/images/icons/close.svg') }}" alt="Remove">
+                                </button>
+                            </div>
+                        </div>
+                        <div class="input-form">
+                            <!-- Input field for the social link -->
+                            <div class="form-group">
+                                <div class="input-group">
+                                    <span class="input-group-text bg-white border-right-0">
+                                        <i class="${iconClass}"></i>
+                                    </span>
+                                    <input type="text" name="${socialType}" class="form-control" placeholder="${placeholderText[socialType]}" required>
+                                    <div class="invalid-feedback">${validationMessage}</div>
+                                </div>
+                            </div>
+                            <!-- Optional display text or label for the social media field -->
+                            <div class="form-group m-0">
+                                <div class="input-group">
+                                    <span class="input-group-text bg-white border-right-0" data-toggle="tooltip" data-placement="top" title="This is the text that appears on the card">
+                                        <img src="{{ asset('assets/images/icons/info.svg') }}" alt="info">
+                                    </span>
+                                    <input type="text" name="${socialType}_display" class="form-control" placeholder="Display Text">
+                                </div>
+                            </div>
+                        </div>
+                    </div>`;
+
+                // Append the new field to the container
+                $('#sortable').append(newField);
+            });
+        });
+
+        // Function to remove social fields
+        function removeSocialField(button) {
+            $(button).closest('.add_social_field').remove();
+        }
     </script>
 @endpush

@@ -24,106 +24,106 @@
                 </div>
 
                 {{-- add social  field --}}
-                <div
-                    class="add_social_field mb-3 bg-white border-light p-3 shadow-sm">
-                    <div
-                        class="d-flex align-items-center justify-content-between mb-3">
-                        <div class="d-flex align-items-center">
-                            <div class="sort_bar mr-3">
-                                <img src="{{ asset('assets/images/icons/sort.svg') }}"
-                                    alt="Sort">
+                <div id="sortable">
+                    {{-- <div class="add_social_field mb-3 bg-white border-light p-3 shadow-sm">
+                        <div
+                            class="d-flex align-items-center justify-content-between mb-3">
+                            <div class="d-flex align-items-center">
+                                <div class="sort_bar mr-3">
+                                    <img src="{{ asset('assets/images/icons/sort.svg') }}"
+                                        alt="Sort">
+                                </div>
+                                <div class="social_name">
+                                    Facebook
+                                </div>
                             </div>
-                            <div class="social_name">
-                                Facebook
-                            </div>
-                        </div>
-                        <div class="close">
-                            <button type="button"
-                                class="remove border-0 bg-transparent"
-                                id="remove_facebook">
-                                <img src="{{ asset('assets/images/icons/close.svg') }}"
-                                    alt="Remove">
-                            </button>
-                        </div>
-                    </div>
-                    <div class="input-form">
-                        <div class="form-group">
-                            <div class="input-group">
-                                <span
-                                    class="input-group-text bg-white border-right-0">
-                                    <i class="fab fa-facebook"></i>
-                                </span>
-                                <input type="text" name="facebook"
-                                    id="facebook" class="form-control"
-                                    placeholder="facebook.com/taponlink.com">
+                            <div class="close">
+                                <button type="button"
+                                    class="remove border-0 bg-transparent"
+                                    id="remove_facebook">
+                                    <img src="{{ asset('assets/images/icons/close.svg') }}"
+                                        alt="Remove">
+                                </button>
                             </div>
                         </div>
-                        <div class="form-group m-0">
-                            <div class="input-group">
-                                <span
-                                    class="input-group-text bg-white border-right-0"
-                                    data-toggle="tooltip" data-placement="top"
-                                    title="This is the text that apppers ont the card">
-                                    <img src="{{ asset('assets/images/icons/info.svg') }}"
-                                        alt="info">
-                                </span>
-                                <input type="text" name="facebook_test"
-                                    id="facebook_test" class="form-control"
-                                    placeholder="Display Text">
+                        <div class="input-form">
+                            <div class="form-group">
+                                <div class="input-group">
+                                    <span
+                                        class="input-group-text bg-white border-right-0">
+                                        <i class="fab fa-facebook"></i>
+                                    </span>
+                                    <input type="text" name="facebook"
+                                        id="facebook" class="form-control"
+                                        placeholder="facebook.com/taponlink.com">
+                                </div>
+                            </div>
+                            <div class="form-group m-0">
+                                <div class="input-group">
+                                    <span
+                                        class="input-group-text bg-white border-right-0"
+                                        data-toggle="tooltip" data-placement="top"
+                                        title="This is the text that apppers ont the card">
+                                        <img src="{{ asset('assets/images/icons/info.svg') }}"
+                                            alt="info">
+                                    </span>
+                                    <input type="text" name="facebook_test"
+                                        id="facebook_test" class="form-control"
+                                        placeholder="Display Text">
+                                </div>
                             </div>
                         </div>
-                    </div>
-                </div>
+                    </div> --}}
 
-                <div
-                    class="add_social_field mb-3 bg-white border-light p-3 shadow-sm">
-                    <div
-                        class="d-flex align-items-center justify-content-between mb-3">
-                        <div class="d-flex align-items-center">
-                            <div class="sort_bar mr-3">
-                                <img src="{{ asset('assets/images/icons/sort.svg') }}"
-                                    alt="Sort">
+                    {{-- <div class="add_social_field mb-3 bg-white border-light p-3 shadow-sm">
+                        <div
+                            class="d-flex align-items-center justify-content-between mb-3">
+                            <div class="d-flex align-items-center">
+                                <div class="sort_bar mr-3">
+                                    <img src="{{ asset('assets/images/icons/sort.svg') }}"
+                                        alt="Sort">
+                                </div>
+                                <div class="social_name">
+                                    Whatsapp
+                                </div>
                             </div>
-                            <div class="social_name">
-                                Whatsapp
-                            </div>
-                        </div>
-                        <div class="close">
-                            <button type="button"
-                                class="remove border-0 bg-transparent"
-                                id="remove_whatsapp">
-                                <img src="{{ asset('assets/images/icons/close.svg') }}"
-                                    alt="Remove">
-                            </button>
-                        </div>
-                    </div>
-                    <div class="input-form">
-                        <div class="form-group">
-                            <div class="input-group">
-                                <span
-                                    class="input-group-text bg-white border-right-0">
-                                    <i class="fab fa-whatsapp"></i>
-                                </span>
-                                <input type="text" name="whatsapp"
-                                    id="whatsapp" class="form-control"
-                                    placeholder="whatsapp.com/taponlink.com">
+                            <div class="close">
+                                <button type="button"
+                                    class="remove border-0 bg-transparent"
+                                    id="remove_whatsapp">
+                                    <img src="{{ asset('assets/images/icons/close.svg') }}"
+                                        alt="Remove">
+                                </button>
                             </div>
                         </div>
-                        <div class="form-group m-0">
-                            <div class="input-group">
-                                <span
-                                    class="input-group-text bg-white border-right-0"
-                                    data-toggle="tooltip" data-placement="top"
-                                    title="This is the text that apppers ont the card">
-                                    <img src="{{ asset('assets/images/icons/info.svg') }}"
-                                        alt="info">
-                                </span>
-                                <input type="text" name="whatsapp_test"
-                                    id="whatsapp_test" class="form-control"
-                                    placeholder="Display Text">
+                        <div class="input-form">
+                            <div class="form-group">
+                                <div class="input-group">
+                                    <span
+                                        class="input-group-text bg-white border-right-0">
+                                        <i class="fab fa-whatsapp"></i>
+                                    </span>
+                                    <input type="text" name="whatsapp"
+                                        id="whatsapp" class="form-control"
+                                        placeholder="whatsapp.com/taponlink.com">
+                                </div>
+                            </div>
+                            <div class="form-group m-0">
+                                <div class="input-group">
+                                    <span
+                                        class="input-group-text bg-white border-right-0"
+                                        data-toggle="tooltip" data-placement="top"
+                                        title="This is the text that apppers ont the card">
+                                        <img src="{{ asset('assets/images/icons/info.svg') }}"
+                                            alt="info">
+                                    </span>
+                                    <input type="text" name="whatsapp_test"
+                                        id="whatsapp_test" class="form-control"
+                                        placeholder="Display Text">
+                                </div>
                             </div>
                         </div>
-                    </div>
+                    </div> --}}
                 </div>
 
             </div>
@@ -143,37 +143,37 @@
                         <h6 class="mb-2">Most Popular</h6>
                         <ul>
                             <li>
-                                <button type="button" class="btn btn-social">
+                                <button type="button" class="btn btn-social" data-social="website">
                                     <i class="fas fa-globe"></i>
                                     <span>Website</span>
                                 </button>
                             </li>
                             <li>
-                                <button type="button" class="btn btn-social">
+                                <button type="button" class="btn btn-social" data-social="link">
                                     <i class="fas fa-link"></i>
                                     <span>Link</span>
                                 </button>
                             </li>
                             <li>
-                                <button type="button" class="btn btn-social">
+                                <button type="button" class="btn btn-social" data-social="instagram">
                                     <i class="fab fa-instagram"></i>
                                     <span>Instagram</span>
                                 </button>
                             </li>
                             <li>
-                                <button type="button" class="btn btn-social">
+                                <button type="button" class="btn btn-social" data-social="email">
                                     <i class="fas fa-envelope"></i>
                                     <span>Email</span>
                                 </button>
                             </li>
                             <li>
-                                <button type="button" class="btn btn-social">
+                                <button type="button" class="btn btn-social" data-social="linkedin">
                                     <i class="fab fa-linkedin"></i>
                                     <span>LinkedIn</span>
                                 </button>
                             </li>
                             <li>
-                                <button type="button" class="btn btn-social">
+                                <button type="button" class="btn btn-social" data-social="facebook">
                                     <i class="fab fa-facebook"></i>
                                     <span>Facebook</span>
                                 </button>
@@ -188,49 +188,49 @@
                         <h6 class="mb-2">Social</h6>
                         <ul>
                             <li>
-                                <button type="button" class="btn btn-social">
+                                <button type="button" class="btn btn-social" data-social="xcom">
                                     <i class="fab fa-x"></i>
                                     <span>X.com</span>
                                 </button>
                             </li>
                             <li>
-                                <button type="button" class="btn btn-social">
+                                <button type="button" class="btn btn-social" data-social="facebook">
                                     <i class="fab fa-facebook"></i>
                                     <span>Facebook</span>
                                 </button>
                             </li>
                             <li>
-                                <button type="button" class="btn btn-social">
+                                <button type="button" class="btn btn-social" data-social="instagram">
                                     <i class="fab fa-instagram"></i>
                                     <span>Instagram</span>
                                 </button>
                             </li>
                             <li>
-                                <button type="button" class="btn btn-social">
+                                <button type="button" class="btn btn-social" data-social="snapchat">
                                     <i class="fab fa-snapchat-ghost"></i>
                                     <span>Snapchat</span>
                                 </button>
                             </li>
                             <li>
-                                <button type="button" class="btn btn-social">
+                                <button type="button" class="btn btn-social" data-social="linkedin">
                                     <i class="fab fa-linkedin"></i>
                                     <span>Linkedin</span>
                                 </button>
                             </li>
                             <li>
-                                <button type="button" class="btn btn-social">
+                                <button type="button" class="btn btn-social" data-social="pinterest">
                                     <i class="fab fa-pinterest"></i>
                                     <span>Pinterest</span>
                                 </button>
                             </li>
                             <li>
-                                <button type="button" class="btn btn-social">
+                                <button type="button" class="btn btn-social" data-social="tiktok">
                                     <i class="fab fa-tiktok"></i>
                                     <span>TikTok</span>
                                 </button>
                             </li>
                             <li>
-                                <button type="button" class="btn btn-social">
+                                <button type="button" class="btn btn-social" data-social="xing">
                                     <i class="fab fa-xing"></i>
                                     <span>Xing</span>
                                 </button>
@@ -245,58 +245,49 @@
                         <h6 class="mb-2">Communication</h6>
                         <ul>
                             <li>
-                                <button type="button"
-                                    class="btn btn-communication">
+                                <button type="button" class="btn btn-communication" data-social="whatsapp">
                                     <i class="fab fa-whatsapp"></i>
                                     <span>WhatsApp</span>
                                 </button>
                             </li>
                             <li>
-                                <button type="button"
-                                    class="btn btn-communication">
+                                <button type="button" class="btn btn-communication" data-social="telegram">
                                     <i class="fab fa-telegram-plane"></i>
                                     <span>Telegram</span>
                                 </button>
                             </li>
                             <li>
-                                <button type="button"
-                                    class="btn btn-communication">
+                                <button type="button" class="btn btn-communication" data-social="discord">
                                     <i class="fab fa-discord"></i>
                                     <span>Discord</span>
                                 </button>
                             </li>
                             <li>
-                                <button type="button"
-                                    class="btn btn-communication">
+                                <button type="button" class="btn btn-communication" data-social="wechat">
                                     <i class="fab fa-weixin"></i>
                                     <span>WeChat</span>
                                 </button>
                             </li>
                             <li>
-                                <button type="button"
-                                    class="btn btn-communication">
+                                <button type="button" class="btn btn-communication" data-social="line">
                                     <i class="fab fa-line"></i>
                                     <span>Line</span>
                                 </button>
                             </li>
                             <li>
-                                <button type="button"
-                                    class="btn btn-communication">
-                                    <i
-                                        class="fa-brands fa-signal-messenger"></i>
+                                <button type="button" class="btn btn-communication" data-social="signal">
+                                    <i class="fa-brands fa-signal-messenger"></i>
                                     <span>Signal</span>
                                 </button>
                             </li>
                             <li>
-                                <button type="button"
-                                    class="btn btn-communication">
+                                <button type="button" class="btn btn-communication" data-social="email">
                                     <i class="fas fa-envelope"></i>
                                     <span>Email</span>
                                 </button>
                             </li>
                             <li>
-                                <button type="button"
-                                    class="btn btn-communication">
+                                <button type="button" class="btn btn-communication" data-social="phone">
                                     <i class="fas fa-phone"></i>
                                     <span>Phone</span>
                                 </button>
@@ -311,36 +302,31 @@
                         <h6 class="mb-2">Conferencing</h6>
                         <ul>
                             <li>
-                                <button type="button"
-                                    class="btn btn-conferencing">
+                                <button type="button" class="btn btn-conferencing" data-social="zoom">
                                     <i class="fa-solid fa-video"></i>
                                     <span>Zoom</span>
                                 </button>
                             </li>
                             <li>
-                                <button type="button"
-                                    class="btn btn-conferencing">
+                                <button type="button" class="btn btn-conferencing" data-social="teams">
                                     <i class="fa-solid fa-people-group"></i>
                                     <span>Teams</span>
                                 </button>
                             </li>
                             <li>
-                                <button type="button"
-                                    class="btn btn-conferencing">
+                                <button type="button" class="btn btn-conferencing" data-social="meet">
                                     <i class="fa-regular fa-handshake"></i>
                                     <span>Meet</span>
                                 </button>
                             </li>
                             <li>
-                                <button type="button"
-                                    class="btn btn-conferencing">
+                                <button type="button" class="btn btn-conferencing" data-social="skype">
                                     <i class="fab fa-skype"></i>
                                     <span>Skype</span>
                                 </button>
                             </li>
                             <li>
-                                <button type="button"
-                                    class="btn btn-conferencing">
+                                <button type="button" class="btn btn-conferencing" data-social="webex">
                                     <i class="fa-brands fa-skype"></i>
                                     <span>Webex</span>
                                 </button>
@@ -355,29 +341,25 @@
                         <h6 class="mb-2">Payment</h6>
                         <ul>
                             <li>
-                                <button type="button"
-                                    class="btn btn-payment">
+                                <button type="button" class="btn btn-payment" data-social="venmo">
                                     <i class="fa-brands fa-vimeo-v"></i>
                                     <span>Venmo</span>
                                 </button>
                             </li>
                             <li>
-                                <button type="button"
-                                    class="btn btn-payment">
+                                <button type="button" class="btn btn-payment" data-social="paypal">
                                     <i class="fab fa-cc-paypal"></i>
                                     <span>PayPal</span>
                                 </button>
                             </li>
                             <li>
-                                <button type="button"
-                                    class="btn btn-payment">
+                                <button type="button" class="btn btn-payment" data-social="cashapp">
                                     <i class="fab fa-cc-apple-pay"></i>
                                     <span>Cash App</span>
                                 </button>
                             </li>
                             <li>
-                                <button type="button"
-                                    class="btn btn-payment">
+                                <button type="button" class="btn btn-payment" data-social="zelle">
                                     <i class="fa-solid fa-z"></i>
                                     <span>Zelle</span>
                                 </button>
@@ -393,29 +375,25 @@
                         <h6 class="mb-2">Video</h6>
                         <ul>
                             <li>
-                                <button type="button"
-                                    class="btn btn-conferencing">
+                                <button type="button" class="btn btn-conferencing" data-social="youtube">
                                     <i class="fab fa-youtube"></i>
                                     <span>YouTube</span>
                                 </button>
                             </li>
                             <li>
-                                <button type="button"
-                                    class="btn btn-conferencing">
+                                <button type="button" class="btn btn-conferencing" data-social="vimeo">
                                     <i class="fab fa-vimeo-v"></i>
                                     <span>Vimeo</span>
                                 </button>
                             </li>
                             <li>
-                                <button type="button"
-                                    class="btn btn-conferencing">
+                                <button type="button" class="btn btn-conferencing" data-social="tiktok">
                                     <i class="fab fa-tiktok"></i>
                                     <span>TikTok</span>
                                 </button>
                             </li>
                             <li>
-                                <button type="button"
-                                    class="btn btn-conferencing">
+                                <button type="button" class="btn btn-conferencing" data-social="twitch">
                                     <i class="fab fa-twitch"></i>
                                     <span>Twitch</span>
                                 </button>
@@ -430,22 +408,19 @@
                         <h6 class="mb-2">Music</h6>
                         <ul>
                             <li>
-                                <button type="button"
-                                    class="btn btn-conferencing">
+                                <button type="button" class="btn btn-conferencing" data-social="spotify">
                                     <i class="fab fa-spotify"></i>
                                     <span>Spotify</span>
                                 </button>
                             </li>
                             <li>
-                                <button type="button"
-                                    class="btn btn-conferencing">
+                                <button type="button" class="btn btn-conferencing" data-social="applemusic">
                                     <i class="fab fa-apple"></i>
                                     <span>Apple Music</span>
                                 </button>
                             </li>
                             <li>
-                                <button type="button"
-                                    class="btn btn-conferencing">
+                                <button type="button" class="btn btn-conferencing" data-social="soundcloud">
                                     <i class="fab fa-soundcloud"></i>
                                     <span>SoundCloud</span>
                                 </button>
@@ -460,15 +435,13 @@
                         <h6 class="mb-2">Design</h6>
                         <ul>
                             <li>
-                                <button type="button"
-                                    class="btn btn-conferencing">
+                                <button type="button" class="btn btn-conferencing" data-social="behance">
                                     <i class="fab fa-behance"></i>
                                     <span>Behance</span>
                                 </button>
                             </li>
                             <li>
-                                <button type="button"
-                                    class="btn btn-conferencing">
+                                <button type="button" class="btn btn-conferencing" data-social="dribbble">
                                     <i class="fab fa-dribbble"></i>
                                     <span>Dribbble</span>
                                 </button>
@@ -483,29 +456,25 @@
                         <h6 class="mb-2">Gaming</h6>
                         <ul>
                             <li>
-                                <button type="button"
-                                    class="btn btn-conferencing">
+                                <button type="button" class="btn btn-conferencing" data-social="psn">
                                     <i class="fab fa-playstation"></i>
                                     <span>PSN</span>
                                 </button>
                             </li>
                             <li>
-                                <button type="button"
-                                    class="btn btn-conferencing">
+                                <button type="button" class="btn btn-conferencing" data-social="xboxlive">
                                     <i class="fab fa-xbox"></i>
                                     <span>Xbox Live</span>
                                 </button>
                             </li>
                             <li>
-                                <button type="button"
-                                    class="btn btn-conferencing">
+                                <button type="button" class="btn btn-conferencing" data-social="nintendo">
                                     <i class="fa-solid fa-gamepad"></i>
                                     <span>Nintendo</span>
                                 </button>
                             </li>
                             <li>
-                                <button type="button"
-                                    class="btn btn-conferencing">
+                                <button type="button" class="btn btn-conferencing" data-social="twitch">
                                     <i class="fab fa-twitch"></i>
                                     <span>Twitch</span>
                                 </button>
@@ -520,78 +489,67 @@
                         <h6 class="mb-2">Other</h6>
                         <ul>
                             <li>
-                                <button type="button"
-                                    class="btn btn-conferencing">
+                                <button type="button" class="btn btn-conferencing" data-social="website">
                                     <i class="fas fa-globe"></i>
                                     <span>Website</span>
                                 </button>
                             </li>
                             <li>
-                                <button type="button"
-                                    class="btn btn-conferencing">
+                                <button type="button" class="btn btn-conferencing" data-social="link">
                                     <i class="fas fa-link"></i>
                                     <span>Link</span>
                                 </button>
                             </li>
                             <li>
-                                <button type="button"
-                                    class="btn btn-conferencing">
+                                <button type="button" class="btn btn-conferencing" data-social="github">
                                     <i class="fab fa-github"></i>
                                     <span>GitHub</span>
                                 </button>
                             </li>
                             <li>
-                                <button type="button"
-                                    class="btn btn-conferencing">
+                                <button type="button" class="btn btn-conferencing" data-social="calendly">
                                     <i class="fas fa-calendar-alt"></i>
                                     <span>Calendly</span>
                                 </button>
                             </li>
                             <li>
-                                <button type="button"
-                                    class="btn btn-conferencing">
+                                <button type="button" class="btn btn-conferencing" data-social="pdf">
                                     <i class="fas fa-file-pdf"></i>
                                     <span>PDF</span>
                                 </button>
                             </li>
                             <li>
-                                <button type="button"
-                                    class="btn btn-conferencing">
+                                <button type="button" class="btn btn-conferencing" data-social="patreon">
                                     <i class="fab fa-patreon"></i>
                                     <span>Patreon</span>
                                 </button>
                             </li>
                             <li>
-                                <button type="button"
-                                    class="btn btn-conferencing">
+                                <button type="button" class="btn btn-conferencing" data-social="bookings">
                                     <i class="fas fa-calendar-check"></i>
                                     <span>Bookings</span>
                                 </button>
                             </li>
                             <li>
-                                <button type="button"
-                                    class="btn btn-conferencing">
+                                <button type="button" class="btn btn-conferencing" data-social="note">
                                     <i class="fas fa-sticky-note"></i>
                                     <span>Note</span>
                                 </button>
                             </li>
                             <li>
-                                <button type="button"
-                                    class="btn btn-conferencing">
+                                <button type="button" class="btn btn-conferencing" data-social="yelp">
                                     <i class="fab fa-yelp"></i>
                                     <span>Yelp</span>
                                 </button>
                             </li>
                             <li>
-                                <button type="button"
-                                    class="btn btn-conferencing">
+                                <button type="button" class="btn btn-conferencing" data-social="address">
                                     <i class="fas fa-map-marker-alt"></i>
                                     <span>Address</span>
                                 </button>
                             </li>
                             <li>
-                                <button type="button"
-                                    class="btn btn-conferencing">
+                                <button type="button" class="btn btn-conferencing" data-social="importantdate">
                                     <i class="fas fa-calendar-day"></i>
                                     <span>Important Date</span>
                                 </button>
@@ -604,3 +562,4 @@
         </div>
     </div>
 </div>
+
