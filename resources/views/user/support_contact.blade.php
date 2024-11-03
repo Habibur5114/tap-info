@@ -87,8 +87,7 @@
                                 <h5>{{__('main.submit_an_issue')}}</h5>
                                 <form action="">
                                     <div>
-                                        <textarea name="" id="" class="form-control" cols="5" rows="5" placeholder="{{ __('main.describe_your_issue_concern_or_suggestion_here_to_get_in_touch_with_our_support_team') }}">
-                                        </textarea>
+                                        <textarea name="" id="" class="form-control" cols="5" rows="5" placeholder="{{ __('main.describe_your_issue_concern_or_suggestion_here_to_get_in_touch_with_our_support_team') }}"></textarea>
                                     </div>
                                     <div class="d-flex align-items-center justify-content-between mt-3">
                                         <div>

@@ -83,7 +83,7 @@
                                                 </select>
                                             </div>
                                         </div>
-                                        @if($row->url_slug == "about-us")
+                                        {{-- @if($row->url_slug == "about-us")
                                             <div class="col-12">
                                                 <div class="form-group">
                                                     <label for="content_1" class="form-lable">{{ __('main.first_content') }}</label>
@@ -114,14 +114,14 @@
                                                         class="text-info">(Preferred Size 450x450 px )</span></label>
                                                 <input type="file" class="form-control" name="image_2" accept=".png,.jpg,.jpeg,.webp" />
                                             </div>
-                                        @else
+                                        @else --}}
                                             <div class="col-12">
                                                 <div class="form-group">
                                                     <label for="status" class="form-lable">{{__('main.description')}} <span class="text-danger">*</span></label>
                                                     <textarea name="body" cols="30" rows="5" class="form-control summernote" required>{!! $row->body !!}</textarea>
                                                 </div>
                                             </div>
-                                        @endif
+                                        {{-- @endif --}}
                                         <div class="hr-text col-lg-12">{{ __('main.meta_information') }}</div>
                                         <div class="col-lg-6">
                                             <div class="form-group">

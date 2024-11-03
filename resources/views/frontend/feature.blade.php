@@ -26,7 +26,9 @@
 <!-- ======================= breadcrumb end  ============================ -->
 
 <!-- ======================= pricing start  ============================ -->
-{!! $feature->description !!}
+<div>
+    {!! $feature->description !!}
+</div>
 {{-- <div class="sharing-card-content pt-3 pb-3">
     <div class="container">
         <div class="row d-flex justify-content-center">

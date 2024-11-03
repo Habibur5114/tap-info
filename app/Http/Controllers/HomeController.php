@@ -179,7 +179,8 @@ class HomeController extends Controller
         $data['og_description'] = $settings->seo_meta_description;
         $data['og_image']       = $settings->site_logo;
         $data['meta_keywords']  = $settings->seo_keywords;
-        $data['faqs']           = Faq::where('status', 1)->orderBy('order_id', 'asc')->get();
+        $data['faqs']           = Faq::where('status', 1)->where('category_id', '1')->orderBy('order_id', 'asc')->get();
+        $data['faq_others']     = Faq::where('status', 1)->where('category_id', '!=', 1)->orderBy('order_id', 'asc')->get();
         // $data['seo']            = Seo::where('page_slug', 'faq')->first();
         return view('frontend.faq', $data);
     }
@@ -237,11 +238,11 @@ class HomeController extends Controller
     {
         $settings = Setting::first();
         $data['title']          = __('main.aboutus');
+        $data['row']            = CustomPage::where('url_slug', 'about-us')->where('is_active', 1)->firstOrFail();
         $data['og_title']       = 'About-Us | TaponLink';
-        $data['og_description'] = $settings->seo_meta_description;
+        $data['og_description'] = $data['row']->meta_description;
         $data['og_image']       = $settings->site_logo;
-        $data['meta_keywords']  = $settings->seo_keywords;
-        // $data['row']            = CustomPage::where('url_slug', 'about-us')->where('is_active', 1)->firstOrFail();
+        $data['meta_keywords']  = $settings->meta_keywords;
         return view('frontend.about', $data);
     }
 

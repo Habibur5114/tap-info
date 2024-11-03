@@ -219,7 +219,7 @@ return [
     'answers_to_your_most_frequently_asked_questions_about_wave' => 'Answers to your most frequently asked questions about Wave.',
     'about_digital_business_cards' => 'About Digital Business Cards',
     'about_faq_section' => 'Learn more about the future of networking with digital business cards. Connect seamlessly, share your
-                contact information instantly, and make a lasting impression in today\’s digital age.',
+                contact information instantly, and make a lasting impression in today\'s digital age.',
     'categories' => 'Categories',
     'shop' => 'Shop',
     'our_shop' => 'Our Shop',
@@ -442,6 +442,8 @@ return [
     'faq_delete_success' => 'Faq Deleted successfully.',
     'faq_edit' => 'Faq Edit',
     'faq_category_exits_msg' => 'You cannot delete this category because there are existing Background image associated with it.',
+    'banner_Title' => 'Banner Title',
+    'i_agree_to_the' => 'I agree to the',
 
 
 ];

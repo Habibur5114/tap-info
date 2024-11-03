@@ -9,6 +9,7 @@ use Brian2694\Toastr\Facades\Toastr;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Http;
 use App\Models\User;
 
 
@@ -44,6 +45,33 @@ class LoginController extends Controller
     protected function guard()
     {
         return Auth::guard('user');
+    }
+
+    public function login(Request $request)
+    {
+        $request->validate([
+            'email' => 'required|email',
+            'password' => 'required|string',
+            'g-recaptcha-response' => 'required',
+        ]);
+
+        // Validate reCAPTCHA
+        $captcha = recaptchaVerifier(request());
+        // dd($captcha);
+
+        if($captcha!=1){
+            Toastr::error(trans('reCAPTCHA verification failed.'), 'Error', ["positionClass" => "toast-top-right"]);
+            return null;
+        }
+        // If reCAPTCHA is valid, proceed with login attempt
+        if ($this->attemptLogin($request)) {
+            $request->session()->regenerate();
+            return redirect()->intended($this->redirectPath());
+        }
+
+        return back()->withErrors([
+            'email' => 'The provided credentials do not match our records.',
+        ]);
     }
 
 
