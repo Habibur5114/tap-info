@@ -135,7 +135,7 @@ class SettingsController extends Controller
             $setting->address           = $request->office_address;
             $setting->map_link          = $request->map_link;
             $setting->instagram_url     = $request->instagram_url;
-            // $setting->pinterest_url     = $request->pinterest_url;
+            $setting->copyright_text    = $request->copyright_text;
             // $setting->main_motto        = $request->main_motto;
 
             // socail login creadential
