@@ -29,7 +29,7 @@
         <p class="fs-5">{{ __('main.discover_our_collection_of_products') }}</p>
     </div>
 
-    <div class="row gy-5 row-cols-1 row-cols-sm-2 row-cols-md-2 row-cols-lg-3 row-cols-xl-4">
+    <div class="row gy-5  row-cols-1 row-cols-sm-2 row-cols-md-2 row-cols-lg-3 row-cols-xl-4">
         @for ($i = 0; $i <4; $i++)
             {{-- product --}}
             <div class="single_product position-relative">
