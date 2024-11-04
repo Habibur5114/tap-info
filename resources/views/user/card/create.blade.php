@@ -19,11 +19,13 @@
         <div class="container-fluid p-0">
             <div class="row no-gutters">
                 {{-- --------------------- Card Preview---------------------- --}}
-                <div class="col-lg-5 col-xl-4 d-none d-lg-block">
-                    @include('user.card.template.card.card_preview')
+                <div class="col-lg-5 col-xl-3 d-none d-lg-block">
+                    {{-- @include('user.card.template.card.classic_card_preview') --}}
+                    {{-- @include('user.card.template.card.modern_card_preview') --}}
+                    @include('user.card.template.card.sleek_card_preview')
                 </div>
                 {{-- --------------------- Card Form---------------------- --}}
-                <div class="col-lg-7 col-xl-8">
+                <div class="col-lg-7 col-xl-9">
                     <form action="#" method="post">
                         <div class="position-relative">
                             <div class="card_tabs bg-white shadow-sm pt-3">
@@ -50,11 +52,9 @@
                             <div class="card_create_form bg-white shadow-sm" style="padding-right: 0 !important;">
                                 <div class="card_tabs">
                                     <div class="tab-content" id="nav-tabContent">
-
                                         {{-- Display and Information --}}
                                         <div class="tab-pane fade show active p-4" id="nav-display-info" role="tabpanel"
                                             aria-labelledby="nav-display-info-tab">
-
                                             @include('user.card.template.card.display_info')
                                         </div>
 

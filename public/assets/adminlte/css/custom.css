@@ -393,31 +393,28 @@ hr.divider {
     cursor: pointer;
     color: #454a51;
     border-radius: 5px;
-    flex-direction: column;
-    text-align: center !important;
-    display: flex;
-    -ms-flex-pack: center;
-    justify-content: center;
-    -ms-flex-align: center;
-    align-items: center;
     height: 110px;
-    overflow: hidden;
     position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.close_img {
+    position: absolute;
+    top: -15px;
+    right: -7px;
+    z-index: 2;
 }
 
 .custom_file img {
     width: auto;
-    max-height: 110px;
-    display: block;
     margin-left: auto;
     margin-right: auto;
     overflow: hidden;
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
 }
-
 
 .input_file .form-group {
     max-width: 200px;
@@ -813,7 +810,7 @@ hr.divider {
     overflow: hidden;
     height: 819px;
     overflow-y: auto;
-    max-width: 28rem;
+    max-width: 30rem;
     margin: auto;
 }
 
