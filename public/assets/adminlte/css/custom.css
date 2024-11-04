@@ -145,7 +145,7 @@ td {
     -ms-transition: all 0.2s ease;
     -o-transition: all 0.2s ease;
     margin-bottom: 20px;
-    margin:auto;
+    margin: auto;
 }
 
 .grid_card .card:hover {
@@ -388,17 +388,36 @@ hr.divider {
 
 .custom_file {
     border: 1px solid #ededed;
-    background: #fafafa;
-    padding: 20px;
-    border-radius: 6px;
-    text-align: center;
+    background: #ffffff;
     max-width: 200px;
-    width: 100%;
-    color: #373737;
     cursor: pointer;
-    margin: 0;
-    height: 100% !important;
+    color: #454a51;
+    border-radius: 5px;
+    flex-direction: column;
+    text-align: center !important;
+    display: flex;
+    -ms-flex-pack: center;
+    justify-content: center;
+    -ms-flex-align: center;
+    align-items: center;
+    height: 110px;
+    overflow: hidden;
+    position: relative;
 }
+
+.custom_file img {
+    width: auto;
+    max-height: 110px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    overflow: hidden;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+}
+
 
 .input_file .form-group {
     max-width: 200px;
@@ -414,7 +433,6 @@ hr.divider {
 .custom_file span {
     font-size: 13px;
     display: block;
-    margin-top: 8px;
 }
 
 .info_badge {
@@ -432,9 +450,12 @@ hr.divider {
     width: 100%;
 }
 
-.card_fixed_btn .btn-primary {
+.btn-primary {
     background: var(--bg-primary) !important;
     border-color: var(--bg--primary) !important;
+}
+
+.card_fixed_btn .btn-primary {
     padding: 8px 25px;
 }
 
@@ -592,7 +613,7 @@ hr.divider {
     overflow: hidden;
 }
 
-.color_lists  .premium_badge {
+.color_lists .premium_badge {
     position: absolute;
     right: 3px;
     background: #fff;
@@ -793,7 +814,7 @@ hr.divider {
     height: 819px;
     overflow-y: auto;
     max-width: 28rem;
-    margin:auto;
+    margin: auto;
 }
 
 .card_preview {
@@ -936,8 +957,9 @@ hr.divider {
     .user_downdown {
         min-width: 100% !important;
     }
-    .card_shape .form-check{
-        margin:0;
+
+    .card_shape .form-check {
+        margin: 0;
     }
 
 

@@ -54,6 +54,7 @@
                                         {{-- Display and Information --}}
                                         <div class="tab-pane fade show active p-4" id="nav-display-info" role="tabpanel"
                                             aria-labelledby="nav-display-info-tab">
+
                                             @include('user.card.template.card.display_info')
                                         </div>
 
@@ -87,7 +88,7 @@
 
 
     {{-- Image upload modal --}}
-    <div class="modal fade" id="modal" tabindex="-1" role="dialog" aria-labelledby="modalLabel" aria-hidden="true">
+    <div class="modal fade" id="modal" tabindex="-1" role="dialog" aria-labelledby="staticBackdropLabel" data-backdrop="static" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-md" role="document">
             <div class="modal-content rounded-4">
                 <div class="modal-header">
@@ -106,7 +107,7 @@
                         <img id="image" class="rounded" src="https://avatars0.githubusercontent.com/u/3456749">
                     </div>
                     <div class="text-center">
-                        <button type="button" class="btn btn-light" data-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn btn-light mr-3" data-dismiss="modal">Cancel</button>
                         <button type="button" class="btn btn-primary px-4" id="crop">Add</button>
                     </div>
                 </div>
@@ -117,8 +118,11 @@
 
 @push('script')
     <script src="{{ asset('assets/js/cropper.js') }}"></script>
-    <script src="https://code.jquery.com/ui/1.14.1/jquery-ui.js"></script>
     <script>
+        // tooltip
+        $(function() {
+            $('[data-toggle="tooltip"]').tooltip()
+        })
         $(function() {
             $("#sortable").sortable({
                 handle: ".sort_bar"
@@ -126,10 +130,6 @@
         });
     </script>
     <script>
-        // tooltip
-        $(function() {
-            $('[data-toggle="tooltip"]').tooltip()
-        })
 
         $(document).ready(function() {
             // hide base color
