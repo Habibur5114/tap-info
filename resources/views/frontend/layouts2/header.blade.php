@@ -105,7 +105,8 @@
                                     </div>
                                 </ul>
                             </div>
-                            <div class="dropdown">
+
+                            {{-- <div class="dropdown">
                                 <button class="nav-link bg-transparent border-0 dropdown-toggle" type="button"
                                     data-bs-toggle="dropdown" aria-expanded="false">
                                     {{__('main.plans_for')}}
@@ -113,15 +114,15 @@
                                 </button>
                                 <ul class="dropdown-menu">
                                     <div class="dropdown_menu">
-                                        <div class="bg-white p-4 w-auto p-lg-0">
-                                            {{-- <h6 class="text-uppercase">{{__('main.plans_for')}}</h6> --}}
+                                        <div class="bg-white p-4 w-auto p-lg-0">                                       
                                             <li><a class="dropdown-item" href="#">{{__('main.Individuals')}}</a></li>
                                             <li><a class="dropdown-item" href="#">{{__('main.Corporate')}}</a>
                                             </li>
                                         </div>
                                     </div>
                                 </ul>
-                            </div>
+                            </div> --}}
+                            
                             <div class="dropdown">
                                 <button class="nav-link bg-transparent border-0 dropdown-toggle" type="button"
                                     data-bs-toggle="dropdown" aria-expanded="false">

@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'plans_subtitle'=>'Connecting with people starts with',
     'You should give feature post from admin under blog'=>'You should give feature post from admin under blog',
     'Corporate'=>'Corporate',
     'Select a paypal status'=>'Select a paypal status',
@@ -211,7 +212,7 @@ return [
     'our_partner_comments' => 'Our Partner\'s Comments',
     'our_nfc_card_range' => 'Our NFC Card Range',
     'pricing' => 'Pricing',
-    'plans_for_everyone' => 'plans for everyone',
+    'plans_for_everyone' => 'Pick the perfect plan for you or your company',
     'read_more' => 'Read More',
     'posted_on' => 'Posted on',
     'FAQ' => 'FAQ',

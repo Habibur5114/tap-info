@@ -53,7 +53,7 @@ Route::middleware('setLanguage')->group(function () {
     Route::get('contact', [HomeController::class, 'contact'])->name('frontend.contact');
     Route::post('contact-form-submit', [HomeController::class, 'contactFormSub'])->name('frontend.contact-form.submit');
     Route::post('contact-submit', [HomeController::class, 'contactSub'])->name('frontend.contact.submit');
-    Route::get('pricing', [HomeController::class, 'pricing'])->name('frontend.pricing');
+    Route::get('digital-business-card-pricing', [HomeController::class, 'pricing'])->name('frontend.pricing');
     Route::get('faq', [HomeController::class, 'faq'])->name('frontend.faq');
     Route::get('shop', [HomeController::class, 'shop'])->name('frontend.shop');
     Route::get('help-center', [HomeController::class, 'helpCenter'])->name('frontend.help.center');

@@ -1,7 +1,7 @@
 @extends('frontend.layouts2.master')
 
 @section('title')
-    {{ $title ?? 'Venmeo.de' }}
+    {{ $title ?? '' }}
 @endsection
 
 @section('meta')
@@ -18,9 +18,7 @@
 
     </style>
 @endpush
-@php
-    $lang = checkFrontLanguageSession() ?? geDefaultLanguage()->iso_code;
-@endphp
+
 @section('content')
     <!-- ======================= breadcrumb start  ============================ -->
 @section('breadcrumb')
@@ -28,61 +26,14 @@
 @endsection
 <!-- ======================= breadcrumb end  ============================ -->
 
-<!-- ======================= pricing start  ============================ -->
-{{-- <div class="pricing-section pt-5 pb-5">
-        <div class="container">
-            <div class="section-header text-center pb-5">
-                <h3 class="title mb-4">{{ __('main.pricing') }}</h3>
-                <h4 class="subheading">Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptatum, commodi
-                    fugiat sed amet saepe officiis. Ratione excepturi eius perspiciatis corrupti.</h4>
-            </div>
-            <div class="row gy-4 gy-lg-0 d-flex justify-content-center">
-                @foreach ($plans as $row)
-                    <div class="col-lg-4 mb-3">
-                        <div class="card pricing border-0 rounded shadow-sm h-100">
-                            <div class="card-body p-5">
-                                <div class="text-center">
-                                    <h4 class="mb-4">
-                                        @if ($lang == 'en')
-                                            {{$row->name}}
-                                        @elseif($lang == 'de')
-                                            {{$row->name_de}}
-                                        @endif
-                                    </h4>
-                                    <div class="pricing-price">
-                                        <sup>{{$row->currency}}</sup>
-                                        {{$row->price}}
-                                        <span class="pricing-price-period">/ {{$row->frequency == '1' ? __('messages.plan.monthly') : __('messages.plan.yearly') }}</span>
-                                    </div>
-                                </div>
-                                <ul class="fa-ul pricing-list mt-4">
-                                    @foreach ($row->features as $feature)
-                                        @if ($lang == 'en')
-                                            <li>{{$feature->feature_name}}</li>
-                                        @elseif($lang == 'de')
-                                            <li>{{$feature->feature_name_de}}</li>
-                                        @endif
-                                    @endforeach
-                                </ul>
-                            </div>
-                            <div class="card-footer d-flex justify-content-center">
-                                <a href="#" class="btn btn-primary mb-3">{{ __('messages.plan.choose_plan') }}</a>
-                            </div>
-                        </div>
-                    </div>
-                @endforeach
-            </div>
-        </div>
-    </div> --}}
-
-
 <div class="pricing-table-content">
     <div class="container">
         <div class="hero-header text-center mt-5 mb-5">
-            <h1 class="heading-53">{{__('main.pricing')}} <span class="text-span-31">{{__('main.plans_for_everyone')}}</span></h1>
-            <div class="text-block-29">Choose the plan that is right for you or your organization. All
-                prices are in U.S. Dollars (USD).</div>
+            <h1 class="heading-53"><span class="text-span-31">{{__('main.plans_for_everyone')}}</span></h1>
+            <div class="text-block-29">{{__('main.plans_subtitle')}} <a href="{{ route('frontend.about') }}">{{ $setting->site_name }}</a></div>
         </div>
+
+        
 
         <div class="pricing-hero mb-5">
             <div class="row gy-4 justify-content-center">
@@ -145,8 +96,13 @@
                                     <div class="pricing-listed-feature">Unlimited card sharing</div>
                                 </div>
                             </div>
+                            
                             <div class="pricing-footer">
+                                @if($item->price == 0)
                                 <a href="#" class="pricing-table-button mt-auto">Create a free card</a>
+                                @else 
+                                    <a href="#" class="pricing-table-button mt-auto">Signup</a>
+                                @endif
                             </div>
                         </div>
                     </div>
