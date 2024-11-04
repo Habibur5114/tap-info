@@ -832,9 +832,9 @@ hr.divider {
 }
 
 .card_preview .card_info h2 {
-    font-size: 21px;
     font-weight: 600;
-   line-height: 30px;
+    font-size: 1.5rem;
+    line-height: 2rem;
 }
 
 .card_preview .card_info h5,
@@ -846,6 +846,23 @@ hr.divider {
 
 .card_preview .card_info h4 {
     color: var(--bg-primary);
+}
+
+
+.modal-content {
+    border: none;
+    border-radius: 12px;
+    background: #fff !important;
+}
+
+.modal-header {
+    padding: 15px 20px;
+}
+
+.modal-title {
+    font-size: 18px;
+    color: #212121;
+    font-weight: 500;
 }
 
 .card_preview .headline {

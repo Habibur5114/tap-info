@@ -73,7 +73,7 @@
                                 </div>
                             </div>
                             {{-- save button --}}
-                            <div class="card_fixed_btn bg-white p-3 justify-content-end d-flex">
+                            <div class="card_fixed_btn bg-white p-2 justify-content-end d-flex">
                                 <button type="button" class="btn btn-light mr-4">Cancel</button>
                                 <button type="submit" class="btn btn-primary">Save</button>
                             </div>
@@ -88,22 +88,27 @@
 
     {{-- Image upload modal --}}
     <div class="modal fade" id="modal" tabindex="-1" role="dialog" aria-labelledby="modalLabel" aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
+        <div class="modal-dialog modal-dialog-centered modal-md" role="document">
+            <div class="modal-content rounded-4">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="modalLabel">Crop the image</h5>
+                    <h5 class="modal-title" id="modalLabel">Add Profile Picture</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" class="lucide lucide-x">
+                            <path d="M18 6 6 18" />
+                            <path d="m6 6 12 12" />
+                        </svg>
                     </button>
                 </div>
                 <div class="modal-body">
-                    <div class="img-container">
-                        <img id="image" src="https://avatars0.githubusercontent.com/u/3456749">
+                    <div class="img-container mb-4 overflow-hidden">
+                        <img id="image" class="rounded" src="https://avatars0.githubusercontent.com/u/3456749">
                     </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
-                    <button type="button" class="btn btn-primary" id="crop">Crop</button>
+                    <div class="text-center">
+                        <button type="button" class="btn btn-light" data-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn btn-primary px-4" id="crop">Add</button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -114,11 +119,11 @@
     <script src="{{ asset('assets/js/cropper.js') }}"></script>
     <script src="https://code.jquery.com/ui/1.14.1/jquery-ui.js"></script>
     <script>
-    $(function () {
-    $("#sortable").sortable({
-            handle: ".sort_bar"
+        $(function() {
+            $("#sortable").sortable({
+                handle: ".sort_bar"
+            });
         });
-    });
     </script>
     <script>
         // tooltip
@@ -146,7 +151,7 @@
     {{-- Image Cropper --}}
     <script>
         $(document).ready(function() {
-            $('.custom_file').on('click', function () {
+            $('.custom_file').on('click', function() {
                 // Trigger the click event on the hidden file input
                 $('#input').click();
             });
@@ -382,7 +387,6 @@
             $('#prefix, #firstname, #middlename, #lastname, #suffix, #maidenName, #accreditations, #preferredname, #pronouns, #title, #department, #company, #headline')
                 .on('input', updateCardInfo);
         });
-        
     </script>
     {{-- Social account field --}}
     <script>
@@ -390,7 +394,8 @@
             // Function to handle adding social media input fields
             $('.btn-social, .btn-communication, .btn-payment, .btn-conferencing').on('click', function() {
                 var socialName = $(this).text().trim(); // Get the name of the social media
-                var socialType = $(this).data('social'); // Get the data-social attribute for the social media type
+                var socialType = $(this).data(
+                'social'); // Get the data-social attribute for the social media type
                 var iconClass = $(this).find('i').attr('class'); // Get the icon class
 
                 // Define specific placeholder text based on social type
