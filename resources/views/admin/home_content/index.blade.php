@@ -349,7 +349,7 @@
                                                 <h3 class="card-title">{{__('main.customer_review_section')}}</h3>
                                             </div>
                                             <div class="card-body">
-                                                <p class="text-center"><a href="{{route('admin.brand.index')}}">{{__('main.coming_from_')}}</a></p>
+                                                <p class="text-center"><a href="{{route('admin.customer-review.index')}}">{{__('main.coming_from_customer_review')}}</a></p>
                                             </div>
                                         </div>
                                     </div>

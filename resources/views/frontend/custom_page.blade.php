@@ -1,7 +1,7 @@
 @extends('frontend.layouts2.master')
 
 @section('title')
-{{ $title ?? 'Venmeo.de' }}
+{{ $title ?? 'Taponlink' }}
 @endsection
 
 @section('meta')

@@ -67,19 +67,19 @@
                     </p>
                 </div>
                 <div class="accordion accordion-flush" id="accordionFlushExampleAbout">
-                    @foreach ($faq_others as $item)
+                    @foreach ($faq_others as $key => $item)
                         <div class="accordion-item">
                             <h2 class="accordion-header" id="heading_{{ $key }}">
                                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                                     data-bs-target="#flush-collapse_{{ $key }}" aria-expanded="false"
                                     aria-controls="flush-collapse_{{ $key }}">
-                                    {{ $row->title }}
+                                    {{ $item->title }}
                                 </button>
                             </h2>
                             <div id="flush-collapse_{{ $key }}" class="accordion-collapse collapse"
                                 data-bs-parent="#accordionFlushExample">
                                 <div class="accordion-body pt-0 ps-0 pe-0">
-                                    {{ $row->body }}
+                                    {{ $item->body }}
                                 </div>
                             </div>
                         </div>

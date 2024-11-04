@@ -44,12 +44,12 @@
                                                         <div class="col-lg-3">
                                                             <img src="{{ getLogo($setting->site_logo) }}"  height="50px" />
                                                             <div class="mb-3">
-                                                                <label class="form-label">{{ __('Site Logo') }} <span
+                                                                <label class="form-label">{{ __('main.site_logo') }} <span
                                                                         class="text-danger">
                                                                         ({{ __('Recommended size : 180x60') }})</span>
                                                                 </label>
                                                                 <input type="file" class="form-control" name="site_logo"
-                                                                    placeholder="{{ __('Site Logo') }}..."
+                                                                    placeholder="{{ __('main.site_logo') }}..."
                                                                     accept=".png,.jpg,.jpeg,.gif,.svg" />
                                                             </div>
                                                         </div>
@@ -57,11 +57,11 @@
                                                             <img src="{{ getLogo($setting->admin_logo) }}" height="50px" />
 
                                                             <div class="mb-3">
-                                                                <label class="form-label">{{ __('Admin Logo') }} <span
+                                                                <label class="form-label">{{ __('main.admin_logo') }} <span
                                                                         class="text-danger">({{ __('Recommended size : 180x60') }})</span>
                                                                 </label>
                                                                 <input type="file" class="form-control" name="admin_logo"
-                                                                    placeholder="{{ __('admin logo') }}..."
+                                                                    placeholder="{{ __('main.admin_logo') }}..."
                                                                     accept=".png,.jpg,.jpeg,.gif,.svg" />
                                                             </div>
                                                         </div>
@@ -71,12 +71,12 @@
                                                                 height="50px" />
 
                                                             <div class="mb-3">
-                                                                <label class="form-label">{{ __('SEO image') }} <span
+                                                                <label class="form-label">{{ __('main.seo_image') }} <span
                                                                         class="text-danger">
                                                                         ({{ __('Recommended size : 728x680') }})</span>
                                                                 </label>
                                                                 <input type="file" class="form-control" name="seo_image"
-                                                                    placeholder="{{ __('SEO image') }}..."
+                                                                    placeholder="{{ __('main.seo_image') }}..."
                                                                     accept=".png,.jpg,.jpeg,.gif,.svg" />
                                                             </div>
                                                         </div>
@@ -87,47 +87,54 @@
                                                                     height="50px" />
                                                             @endif
                                                             <div class="mb-3">
-                                                                <label class="form-label">{{ __('Favicon') }} <span
+                                                                <label class="form-label">{{ __('main.favicon') }} <span
                                                                         class="text-danger">
                                                                         ({{ __('Recommended size : 200x200') }})</span>
                                                                 </label>
                                                                 <input type="file" class="form-control" name="favicon"
-                                                                    placeholder="{{ __('Favicon') }}..."
+                                                                    placeholder="{{ __('main.favicon') }}..."
                                                                     accept=".png,.jpg,.jpeg,.gif,.svg" />
                                                             </div>
                                                         </div>
 
                                                         <div class="col-lg-6">
                                                             <div class="mb-3">
-                                                                <label class="form-label">{{ __('App Name') }}</label>
+                                                                <label class="form-label">{{ __('main.app_name') }}</label>
                                                                 <input type="text" class="form-control" name="app_name"
                                                                     value="{{ config('app.name') }}"
-                                                                    placeholder="{{ __('App Name') }}..." readonly>
+                                                                    placeholder="{{ __('main.app_name') }}..." readonly>
                                                             </div>
                                                         </div>
 
                                                         <div class="col-lg-6">
                                                             <div class="mb-3">
                                                                 <label
-                                                                    class="form-label required">{{ __('Site Title') }} <span class="text-danger">*</span></label>
+                                                                    class="form-label required">{{ __('main.site_title') }} <span class="text-danger">*</span></label>
                                                                 <input type="text" class="form-control"
                                                                     name="site_name" value="{{ $setting->site_name }}"
-                                                                    placeholder="{{ __('Site Title') }}..." required>
+                                                                    placeholder="{{ __('main.site_title') }}..." required>
                                                             </div>
                                                         </div>
                                                         <div class="col-12">
                                                             <div class="mb-3">
                                                                 <label
-                                                                    class="form-label required">{{ __('SEO Meta Description') }} <span class="text-danger">*</span></label>
-                                                                <textarea class="form-control" name="seo_meta_desc" rows="3" placeholder="{{ __('SEO Meta Description') }}"
+                                                                    class="form-label required">{{ __('main.seo_meta_description') }} <span class="text-danger">*</span></label>
+                                                                <textarea class="form-control" name="seo_meta_desc" rows="3" placeholder="{{ __('main.seo_meta_description') }}"
                                                                     style="height: 120px !important;" required>{{ $setting->seo_meta_description }}</textarea>
                                                             </div>
                                                         </div>
                                                         <div class="col-12">
                                                             <div class="mb-3">
-                                                                <label class="form-label">{{ __('SEO Keywords') }} <span class="text-danger">*</span></label>
+                                                                <label class="form-label">{{ __('main.seo_keywords') }} <span class="text-danger">*</span></label>
                                                                 <textarea class="form-control required" name="meta_keywords" rows="3"
-                                                                    placeholder="{{ __('SEO Keywords (Keyword 1, Keyword 2)') }}" style="height: 120px !important;" required>{{ $setting->seo_keywords }}</textarea>
+                                                                    placeholder="{{ __('main.seo_keywords (Keyword 1, Keyword 2)') }}" style="height: 120px !important;" required>{{ $setting->seo_keywords }}</textarea>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-12">
+                                                            <div class="mb-3">
+                                                                <label class="form-label">{{ __('main.copy_right_text') }}</label>
+                                                                <textarea class="form-control required" name="copyright_text" rows="3" placeholder="{{ __('main.copy_right_text') }}"
+                                                                    style="height: 120px !important;" required>{{ $setting->copyright_text }}</textarea>
                                                             </div>
                                                         </div>
                                                         {{-- <div class="col-12">

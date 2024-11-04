@@ -89,7 +89,7 @@ class HomeController extends Controller
         $data['blog7']          = DB::table('blogs')->where('id', '7')->first();
         $data['home']           = DB::table('home_page_contents')->first();
         $data['reviews']        = DB::table('reviews')->where('status', 1)->orderBy('order_id', 'asc')->get();
-        $data['faqs']           = DB::table('faqs')->where('status', 1)->orderBy('order_id', 'asc')->get();
+        $data['faqs']           = DB::table('faqs')->where('category_id', '1')->where('status', 1)->orderBy('order_id', 'asc')->get();
 
         $data['title']          = $seo->title;
         $data['og_title']       = $seo->meta_title;
@@ -105,69 +105,69 @@ class HomeController extends Controller
     public function privacyPolicy()
     {
         $settings = Setting::first();
-        $data['title']          = 'Privacy Policy';
-        $data['og_title']       = 'Privacy Policy | TaponLink';
-        $data['og_description'] = $settings->seo_meta_description;
-        $data['og_image']       = $settings->site_logo;
-        $data['meta_keywords']  = $settings->seo_keywords;
         $data['row']            = CustomPage::where('url_slug', 'privacy-policy')->where('is_active', 1)->firstOrFail();
+        $data['title']          = $data['row']->title;
+        $data['og_title']       = $data['row']->title;
+        $data['og_description'] = $data['row']->meta_description;
+        $data['og_image']       = $settings->site_logo;
+        $data['meta_keywords']  = $data['row']->seo_keywords;
         return view('frontend.custom_page', $data);
     }
     public function privacyNotice()
     {
         $settings = Setting::first();
-        $data['title']          = 'Privacy Notice';
-        $data['og_title']       = 'Privacy Notice | TaponLink';
-        $data['og_description'] = $settings->seo_meta_description;
-        $data['og_image']       = $settings->site_logo;
-        $data['meta_keywords']  = $settings->seo_keywords;
         $data['row']            = CustomPage::where('url_slug', 'privacy-notice')->where('is_active', 1)->firstOrFail();
+        $data['title']          = $data['row']->title;
+        $data['og_title']       = $data['row']->title;
+        $data['og_description'] = $data['row']->meta_description;
+        $data['og_image']       = $settings->site_logo;
+        $data['meta_keywords']  = $data['row']->seo_keywords;
         return view('frontend.custom_page', $data);
     }
 
     public function termsCondition()
     {
         $settings = Setting::first();
-        $data['title']          = 'Terms Condition';
-        $data['og_title']       = 'Terms & Condition | TaponLink';
-        $data['og_description'] = $settings->seo_meta_description;
-        $data['og_image']       = $settings->site_logo;
-        $data['meta_keywords']  = $settings->seo_keywords;
         $data['row']            = CustomPage::where('url_slug', 'terms-of-service')->where('is_active', 1)->firstOrFail();
+        $data['title']          = $data['row']->title;
+        $data['og_title']       = $data['row']->title;
+        $data['og_description'] = $data['row']->meta_description;
+        $data['og_image']       = $settings->site_logo;
+        $data['meta_keywords']  = $data['row']->seo_keywords;
         return view('frontend.custom_page', $data);
     }
     public function dataPrivacy()
     {
         $settings = Setting::first();
-        $data['title']          = 'Data Privacy Addendum';
-        $data['og_title']       = 'Data Privacy Addendum | TaponLink';
-        $data['og_description'] = $settings->seo_meta_description;
-        $data['og_image']       = $settings->site_logo;
-        $data['meta_keywords']  = $settings->seo_keywords;
         $data['row']            = CustomPage::where('url_slug', 'data-privacy-addendum')->where('is_active', 1)->firstOrFail();
+        $data['title']          = $data['row']->title;
+        $data['og_title']       = $data['row']->title;
+        $data['og_description'] = $data['row']->meta_description;
+        $data['og_image']       = $settings->site_logo;
+        $data['meta_keywords']  = $data['row']->seo_keywords;
         return view('frontend.custom_page', $data);
     }
 
     public function refundPolicy()
     {
         $settings = Setting::first();
-        $data['title']          = 'Refund Policy';
-        $data['og_title']       = 'Refund Policy | TaponLink';
-        $data['og_description'] = $settings->seo_meta_description;
-        $data['og_image']       = $settings->site_logo;
-        $data['meta_keywords']  = $settings->seo_keywords;
         $data['row']            = CustomPage::where('url_slug', 'refund-policy')->where('is_active', 1)->firstOrFail();
+        $data['title']          = $data['row']->title;
+        $data['og_title']       = $data['row']->title;
+        $data['og_description'] = $data['row']->meta_description;
+        $data['og_image']       = $settings->site_logo;
+        $data['meta_keywords']  = $data['row']->seo_keywords;
         return view('frontend.custom_page', $data);
     }
     public function shippingPolicy()
     {
         $settings = Setting::first();
-        $data['title']          = 'Shipping Policy';
-        $data['og_title']       = 'Shipping Policy | TaponLink';
-        $data['og_description'] = $settings->seo_meta_description;
-        $data['og_image']       = $settings->site_logo;
-        $data['meta_keywords']  = $settings->seo_keywords;
         $data['row']            = CustomPage::where('url_slug', 'shipping-policy')->where('is_active', 1)->firstOrFail();
+        $data['title']          = $data['row']->title;
+        $data['og_title']       = $data['row']->title;
+        $data['og_description'] = $data['row']->meta_description;
+        $data['og_image']       = $settings->site_logo;
+        $data['meta_keywords']  = $data['row']->seo_keywords;
         return view('frontend.custom_page', $data);
     }
 
@@ -221,8 +221,8 @@ class HomeController extends Controller
 
     public function blogsDetails($cat_slug,$slug)
     {
-        $data['title']          = __('main.blog');
         $data['blog'] = Blog::where('slug',$slug)->where('cat_slug', $cat_slug)->first();
+        $data['title']          = $data['blog']->title;
         $data['og_title']       = $data['blog']->title ?? '';
         $data['og_description'] = $data['blog']->short_description ?? '';
         $data['og_image']       = $data['blog']->image ?? '';
@@ -237,12 +237,12 @@ class HomeController extends Controller
     public function about()
     {
         $settings = Setting::first();
-        $data['title']          = __('main.aboutus');
         $data['row']            = CustomPage::where('url_slug', 'about-us')->where('is_active', 1)->firstOrFail();
-        $data['og_title']       = 'About-Us | TaponLink';
+        $data['title']          = $data['row']->title;
+        $data['og_title']       = $data['row']->title;
         $data['og_description'] = $data['row']->meta_description;
         $data['og_image']       = $settings->site_logo;
-        $data['meta_keywords']  = $settings->meta_keywords;
+        $data['meta_keywords']  = $data['row']->seo_keywords;
         return view('frontend.about', $data);
     }
 
@@ -436,12 +436,12 @@ class HomeController extends Controller
     public function trustReport()
     {
         $settings = Setting::first();
-        $data['title']          = 'Trust Report';
-        $data['og_title']       = 'Trust Report | TaponLink';
-        $data['og_description'] = $settings->seo_meta_description;
-        $data['og_image']       = $settings->site_logo;
-        $data['meta_keywords']  = $settings->seo_keywords;
         $data['row']            = CustomPage::where('url_slug', 'trust-report')->where('is_active', 1)->firstOrFail();
+        $data['title']          = $data['row']->title;
+        $data['og_title']       = $data['row']->title;
+        $data['og_description'] = $data['row']->meta_description;
+        $data['og_image']       = $settings->site_logo;
+        $data['meta_keywords']  = $data['row']->seo_keywords;
         // $data['seo']            = Seo::where('page_slug', 'pricing')->first();
         // $data['plans']          = Plan::where('status', '1')->get();
         // return view('frontend.trust_report', $data);
