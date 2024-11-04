@@ -1,4 +1,4 @@
-<div class="card_template shadow-sm">
+<div class="card_template">
     <div class="card_preview">
         <div class="position-relative">
             <div class="cover_photo">

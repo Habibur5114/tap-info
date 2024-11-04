@@ -145,6 +145,7 @@ td {
     -ms-transition: all 0.2s ease;
     -o-transition: all 0.2s ease;
     margin-bottom: 20px;
+    margin: auto;
 }
 
 .grid_card .card:hover {
@@ -387,16 +388,32 @@ hr.divider {
 
 .custom_file {
     border: 1px solid #ededed;
-    background: #fafafa;
-    padding: 20px;
-    border-radius: 6px;
-    text-align: center;
+    background: #ffffff;
     max-width: 200px;
-    width: 100%;
-    color: #373737;
     cursor: pointer;
-    margin: 0;
-    height: 100% !important;
+    color: #454a51;
+    border-radius: 5px;
+    height: 110px;
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.close_img {
+    position: absolute;
+    top: -15px;
+    right: -7px;
+    z-index: 2;
+}
+
+.custom_file img {
+    width: auto;
+    margin-left: auto;
+    margin-right: auto;
+    overflow: hidden;
 }
 
 .input_file .form-group {
@@ -413,7 +430,6 @@ hr.divider {
 .custom_file span {
     font-size: 13px;
     display: block;
-    margin-top: 8px;
 }
 
 .info_badge {
@@ -431,9 +447,12 @@ hr.divider {
     width: 100%;
 }
 
-.card_fixed_btn .btn-primary {
+.btn-primary {
     background: var(--bg-primary) !important;
     border-color: var(--bg--primary) !important;
+}
+
+.card_fixed_btn .btn-primary {
     padding: 8px 25px;
 }
 
@@ -591,7 +610,7 @@ hr.divider {
     overflow: hidden;
 }
 
-.color_lists  .premium_badge {
+.color_lists .premium_badge {
     position: absolute;
     right: 3px;
     background: #fff;
@@ -791,8 +810,8 @@ hr.divider {
     overflow: hidden;
     height: 819px;
     overflow-y: auto;
-    max-width: 28rem;
-    margin:auto;
+    max-width: 30rem;
+    margin: auto;
 }
 
 .card_preview {
@@ -831,9 +850,9 @@ hr.divider {
 }
 
 .card_preview .card_info h2 {
-    font-size: 21px;
     font-weight: 600;
-   line-height: 30px;
+    font-size: 1.5rem;
+    line-height: 2rem;
 }
 
 .card_preview .card_info h5,
@@ -845,6 +864,23 @@ hr.divider {
 
 .card_preview .card_info h4 {
     color: var(--bg-primary);
+}
+
+
+.modal-content {
+    border: none;
+    border-radius: 12px;
+    background: #fff !important;
+}
+
+.modal-header {
+    padding: 15px 20px;
+}
+
+.modal-title {
+    font-size: 18px;
+    color: #212121;
+    font-weight: 500;
 }
 
 .card_preview .headline {
@@ -918,8 +954,9 @@ hr.divider {
     .user_downdown {
         min-width: 100% !important;
     }
-    .card_shape .form-check{
-        margin:0;
+
+    .card_shape .form-check {
+        margin: 0;
     }
 
 

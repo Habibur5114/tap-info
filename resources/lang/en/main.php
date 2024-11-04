@@ -445,6 +445,15 @@ return [
     'faq_category_exits_msg' => 'You cannot delete this category because there are existing Background image associated with it.',
     'banner_Title' => 'Banner Title',
     'i_agree_to_the' => 'I agree to the',
-
-
+    'button1_link' => 'Button 1 Link',
+    'button2_link' => 'Button 2 Link',
+    'individuals_brands_section' => 'Individuals Brands Section',
+    'slider_section' => 'Slider Section',
+    'coming_from_partners' => 'Coming from Partners',
+    'coming_from_slider' => 'Coming from Slider',
+    'content_coming_from_blog' => 'Content Coming from Blog',
+    'partners_comment_section' => 'Partners Comment Section',
+    'customer_review_section' => 'Customer Review Section',
+    'platform' => 'Platform',
+    
 ];

@@ -3,13 +3,11 @@
     <div class="form-group mb-2 pb-2">
         <label for="name" class="form-label w-100">
             Name
-            <span class="tooltip_custom" data-toggle="tooltip"
-                data-placement="top"
+            <span class="tooltip_custom" data-toggle="tooltip" data-placement="top"
                 title="This field does not appear on the card.">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16"
-                    height="16" viewBox="0 0 24 24" fill="none"
-                    stroke="#909090" stroke-width="2" stroke-linecap="round"
-                    stroke-linejoin="round" class="lucide lucide-info">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke="#909090" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-info">
                     <circle cx="12" cy="12" r="10" />
                     <path d="M12 16v-4" />
                     <path d="M12 8h.01" />
@@ -18,8 +16,7 @@
         </label>
         <div class="row">
             <div class="col-xl-6">
-                <input type="text" name="name" id="name"
-                    class="form-control" required>
+                <input type="text" name="name" id="name" class="form-control" required>
             </div>
         </div>
     </div>
@@ -30,23 +27,18 @@
         <h5 class="heading">Design</h5>
         <div class="card_shape d-inline pb-3">
             <div class="form-check d-inline p-0 m-0">
-                <input class="form-check-input" type="radio"
-                    name="card_shape" id="classic" value="classic" checked>
+                <input class="form-check-input" type="radio" name="card_shape" id="classic" value="classic" checked>
                 <label class="form-check-label" for="classic">
                     <div class="shape_icon">
-                        <svg viewBox="0 0 72 72" focusable="false"
-                            class="chakra-icon chakra-icon css-n9imhz">
+                        <svg viewBox="0 0 72 72" focusable="false" class="chakra-icon chakra-icon css-n9imhz">
                             <g clip-path="url(#clip0_1931_53838)">
-                                <path d="M0 -24H72V54H0V-24Z"
-                                    fill="currentColor"></path>
-                                <path
-                                    d="M72 72.5V39.18C44.16 29.9533 29.568 63.3176 0 41.7337V72.5H72Z"
-                                    fill="white"></path>
+                                <path d="M0 -24H72V54H0V-24Z" fill="currentColor"></path>
+                                <path d="M72 72.5V39.18C44.16 29.9533 29.568 63.3176 0 41.7337V72.5H72Z" fill="white">
+                                </path>
                             </g>
                             <defs>
                                 <clipPath id="clip0_1931_53838">
-                                    <rect fill="white" height="72"
-                                        rx="16" width="72"></rect>
+                                    <rect fill="white" height="72" rx="16" width="72"></rect>
                                 </clipPath>
                             </defs>
                         </svg>
@@ -55,48 +47,34 @@
                 </label>
             </div>
             <div class="form-check d-inline p-0">
-                <input class="form-check-input" type="radio"
-                    name="card_shape" id="modern" value="Modern">
-                <label class="form-check-label" for="modern"
-                    data-toggle="tooltip" data-placement="top"
+                <input class="form-check-input" type="radio" name="card_shape" id="modern" value="Modern">
+                <label class="form-check-label" for="modern" data-toggle="tooltip" data-placement="top"
                     title="Available with Taponlink Professional">
                     <div class="premium_badge">
-                        <img src="{{ asset('assets/images/icons/premium-badge.svg') }}"
-                            alt="Premium Badge">
+                        <img src="{{ asset('assets/images/icons/premium-badge.svg') }}" alt="Premium Badge">
                     </div>
                     <div class="shape_icon">
-                        <svg viewBox="0 0 72 72" focusable="false"
-                            class="chakra-icon chakra-icon css-n9imhz">
+                        <svg viewBox="0 0 72 72" focusable="false" class="chakra-icon chakra-icon css-n9imhz">
                             <g clip-path="url(#clip0_805_62524)">
-                                <rect fill="white" height="72"
-                                    rx="16" width="72"></rect>
+                                <rect fill="white" height="72" rx="16" width="72"></rect>
                                 <g clip-path="url(#clip1_805_62524)">
-                                    <path
-                                        d="M0 -16.875H72V30.3333L0 55.637V-16.875Z"
+                                    <path d="M0 -16.875H72V30.3333L0 55.637V-16.875Z"
                                         fill="url(#paint0_linear_805_62524)">
                                     </path>
-                                    <circle cx="53" cy="27.125"
-                                        fill="#EDF2F7" r="14"></circle>
+                                    <circle cx="53" cy="27.125" fill="#EDF2F7" r="14"></circle>
                                 </g>
                             </g>
                             <defs>
-                                <linearGradient gradientUnits="userSpaceOnUse"
-                                    id="paint0_linear_805_62524"
-                                    x1="36" x2="36"
-                                    y1="-16.875" y2="55.637">
-                                    <stop offset="0"
-                                        stop-color="currentColor"></stop>
-                                    <stop offset="0.75"
-                                        stop-color="currentColor"
-                                        stop-opacity="0.75"></stop>
+                                <linearGradient gradientUnits="userSpaceOnUse" id="paint0_linear_805_62524"
+                                    x1="36" x2="36" y1="-16.875" y2="55.637">
+                                    <stop offset="0" stop-color="currentColor"></stop>
+                                    <stop offset="0.75" stop-color="currentColor" stop-opacity="0.75"></stop>
                                 </linearGradient>
                                 <clipPath id="clip0_805_62524">
-                                    <rect fill="white" height="72"
-                                        rx="16" width="72"></rect>
+                                    <rect fill="white" height="72" rx="16" width="72"></rect>
                                 </clipPath>
                                 <clipPath id="clip1_805_62524">
-                                    <rect fill="white" height="72.576"
-                                        transform="translate(0 -16.875)"
+                                    <rect fill="white" height="72.576" transform="translate(0 -16.875)"
                                         width="72"></rect>
                                 </clipPath>
                             </defs>
@@ -106,30 +84,22 @@
                 </label>
             </div>
             <div class="form-check d-inline p-0">
-                <input class="form-check-input" type="radio"
-                    name="card_shape" value="sleek" id="sleek">
-                <label class="form-check-label" for="sleek"
-                    data-toggle="tooltip" data-placement="top"
+                <input class="form-check-input" type="radio" name="card_shape" value="sleek" id="sleek">
+                <label class="form-check-label" for="sleek" data-toggle="tooltip" data-placement="top"
                     title="Available with Taponlink Professional">
                     <div class="premium_badge">
-                        <img src="{{ asset('assets/images/icons/premium-badge.svg') }}"
-                            alt="Premium Badge">
+                        <img src="{{ asset('assets/images/icons/premium-badge.svg') }}" alt="Premium Badge">
                     </div>
                     <div class="shape_icon">
-                        <svg viewBox="0 0 72 72" focusable="false"
-                            class="chakra-icon chakra-icon css-n9imhz">
+                        <svg viewBox="0 0 72 72" focusable="false" class="chakra-icon chakra-icon css-n9imhz">
                             <g clip-path="url(#a)">
-                                <rect fill="#F5F5F5" height="72"
-                                    rx="16" width="72"></rect>
-                                <circle cx="36" cy="-6.75"
-                                    fill="currentColor" r="59.625"></circle>
-                                <path d="M15.75 42.75h41.625v13.5H15.75z"
-                                    fill="#fff"></path>
+                                <rect fill="#F5F5F5" height="72" rx="16" width="72"></rect>
+                                <circle cx="36" cy="-6.75" fill="currentColor" r="59.625"></circle>
+                                <path d="M15.75 42.75h41.625v13.5H15.75z" fill="#fff"></path>
                             </g>
                             <defs>
                                 <clipPath id="a">
-                                    <rect fill="#fff" height="72"
-                                        rx="16" width="72"></rect>
+                                    <rect fill="#fff" height="72" rx="16" width="72"></rect>
                                 </clipPath>
                             </defs>
                         </svg>
@@ -145,26 +115,45 @@
     <div class="pt-3">
         <h5 class="heading">Add images</h5>
         <div class="input_file">
-            <div class="form-group">
-                {{-- <label class="label" data-toggle="tooltip" title="Change your avatar">
-      <img class="rounded" id="avatar" src="https://avatars0.githubusercontent.com/u/3456749?s=160" alt="avatar">
-      <input type="file" class="sr-only" id="input" name="image" accept="image/*">
-    </label> --}}
-                <label class="custom_file text-center m-0"
-                    for="profile_image">
-                    <img src="{{ asset('assets/images/icons/plus.svg') }}" alt="Profile Picture" id="avatar"> <br>
-                    <span>Profile Picture</span>
+            <div class="form-group position-relative">
+                <div class="close_img" style="display: none">
+                    <button type="button" class="border-0 bg-transparent">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                        fill="#ffffff" stroke="#ddd" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" class="lucide lucide-circle-x">
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="m15 9-6 6" />
+                        <path d="m9 9 6 6" />
+                    </svg>
+                    </button>
+                </div>
+                <label class="custom_file text-center m-0 position-relative overflow-hidden" for="profile_image">
+                    <div class="">
+                        <img src="{{ asset('assets/images/icons/plus.svg') }}" alt="Profile Picture" id="avatar">
+                        <span>Profile Picture</span>
+                    </div>
                 </label>
-                <input type="file" name="profile_image" class="form-control" id="input" style="display: none;" accept="image/*">
+                <input type="file" name="profile_image" class="form-control" id="input"
+                    style="display: none;" accept="image/*">
             </div>
             <div class="form-group">
                 <label class="custom_file text-center m-0" for="cover_photo">
-                    <img src="{{ asset('assets/images/icons/plus.svg') }}"
-                        alt="Profile Picture"> <br>
+                    <div class="close_img" style="display: none">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                            fill="#ffffff" stroke="#ddd" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" class="lucide lucide-circle-x">
+                            <circle cx="12" cy="12" r="10" />
+                            <path d="m15 9-6 6" />
+                            <path d="m9 9 6 6" />
+                        </svg>
+                    </div>
+                    <div class="">
+                        <img src="{{ asset('assets/images/icons/plus.svg') }}" alt="Profile Picture">
+                    </div>
                     <span>Cover Photo</span>
                 </label>
-                <input type="file" name="cover_photo" class="form-control"
-                    id="cover_photo" style="display: none;">
+                <input type="file" name="cover_photo" class="form-control" id="cover_photo"
+                    style="display: none;">
             </div>
         </div>
     </div>
@@ -177,81 +166,66 @@
                 <div class="mb-2 mb-sm-0 mr-0 mr-sm-2">
                     <div class="color_lists d-inline align-items-center">
                         <div class="form-check d-inline">
-                            <div class="premium_badge" data-toggle="tooltip"
-                                data-placement="top"
+                            <div class="premium_badge" data-toggle="tooltip" data-placement="top"
                                 title="Available  with taponlink professional">
-                                <img src="{{ asset('assets/images/icons/premium-badge.svg') }}"
-                                    alt="Premium Badge">
+                                <img src="{{ asset('assets/images/icons/premium-badge.svg') }}" alt="Premium Badge">
                             </div>
-                            <button class="custom_color border-0 rounded-pill"
-                                type="button" data-toggle="collapse"
-                                data-target="#collapseExample"
-                                aria-expanded="false"
-                                aria-controls="collapseExample">
+                            <button class="custom_color border-0 rounded-pill" type="button" data-toggle="collapse"
+                                data-target="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
                             </button>
                         </div>
                     </div>
                 </div>
                 <div class="color_lists d-inline align-items-center">
                     <div class="form-check d-inline">
-                        <input class="form-check-input" type="radio"
-                            name="color" id="color_1" value="#8f60DE">
-                        <label class="form-check-label color_1"
-                            for="color_1"></label>
+                        <input class="form-check-input" type="radio" name="color" id="color_1"
+                            value="#8f60DE">
+                        <label class="form-check-label color_1" for="color_1"></label>
                     </div>
                     <div class="form-check d-inline">
-                        <input class="form-check-input" type="radio"
-                            name="color" id="color_2" value="#3A59AE">
-                        <label class="form-check-label color_2"
-                            for="color_2"></label>
+                        <input class="form-check-input" type="radio" name="color" id="color_2"
+                            value="#3A59AE">
+                        <label class="form-check-label color_2" for="color_2"></label>
                     </div>
                     <div class="form-check d-inline">
-                        <input class="form-check-input" type="radio"
-                            name="color" id="color_3" value="#628AF8">
-                        <label class="form-check-label color_3"
-                            for="color_3"></label>
+                        <input class="form-check-input" type="radio" name="color" id="color_3"
+                            value="#628AF8">
+                        <label class="form-check-label color_3" for="color_3"></label>
                     </div>
                     <div class="form-check d-inline">
-                        <input class="form-check-input" type="radio"
-                            name="color" id="color_4" value="#6DD3C7">
-                        <label class="form-check-label color_4"
-                            for="color_4"></label>
+                        <input class="form-check-input" type="radio" name="color" id="color_4"
+                            value="#6DD3C7">
+                        <label class="form-check-label color_4" for="color_4"></label>
                     </div>
                     <div class="form-check d-inline">
-                        <input class="form-check-input" type="radio"
-                            name="color" id="color_5" value="#3BB55D">
-                        <label class="form-check-label color_5"
-                            for="color_5"></label>
+                        <input class="form-check-input" type="radio" name="color" id="color_5"
+                            value="#3BB55D">
+                        <label class="form-check-label color_5" for="color_5"></label>
                     </div>
                     <div class="form-check d-inline">
-                        <input class="form-check-input" type="radio"
-                            name="color" id="color_6" value="#FFC631">
-                        <label class="form-check-label color_6"
-                            for="color_6"></label>
+                        <input class="form-check-input" type="radio" name="color" id="color_6"
+                            value="#FFC631">
+                        <label class="form-check-label color_6" for="color_6"></label>
                     </div>
                     <div class="form-check d-inline">
-                        <input class="form-check-input" type="radio"
-                            name="color" id="color_7" value="#FF8C39">
-                        <label class="form-check-label color_7"
-                            for="color_7"></label>
+                        <input class="form-check-input" type="radio" name="color" id="color_7"
+                            value="#FF8C39">
+                        <label class="form-check-label color_7" for="color_7"></label>
                     </div>
                     <div class="form-check d-inline">
-                        <input class="form-check-input" type="radio"
-                            name="color" id="color_8" value="#EA3A2E">
-                        <label class="form-check-label color_8"
-                            for="color_8"></label>
+                        <input class="form-check-input" type="radio" name="color" id="color_8"
+                            value="#EA3A2E">
+                        <label class="form-check-label color_8" for="color_8"></label>
                     </div>
                     <div class="form-check d-inline">
-                        <input class="form-check-input" type="radio"
-                            name="color" id="color_9" value="#EE85DD">
-                        <label class="form-check-label color_9"
-                            for="color_9"></label>
+                        <input class="form-check-input" type="radio" name="color" id="color_9"
+                            value="#EE85DD">
+                        <label class="form-check-label color_9" for="color_9"></label>
                     </div>
                     <div class="form-check d-inline">
-                        <input class="form-check-input" type="radio"
-                            name="color" id="color_10" value="#4A4A4A">
-                        <label class="form-check-label color_10"
-                            for="color_10"></label>
+                        <input class="form-check-input" type="radio" name="color" id="color_10"
+                            value="#4A4A4A">
+                        <label class="form-check-label color_10" for="color_10"></label>
                     </div>
                 </div>
 
@@ -262,43 +236,34 @@
                     <div class="col-sm-6 col-xl-3">
                         <label for="" class="form-label">
                             Primary Color
-                            <span class="tooltip_custom" data-toggle="tooltip"
-                                data-placement="top"
+                            <span class="tooltip_custom" data-toggle="tooltip" data-placement="top"
                                 title="Card design, field icons, hashtags, @mentions">
-                                <img src="{{ asset('assets/images/icons/info.svg') }}"
-                                    alt="info">
+                                <img src="{{ asset('assets/images/icons/info.svg') }}" alt="info">
                             </span>
                         </label>
                         <div class="input-group mb-3">
                             <div class="input-group-prepend">
-                                <input type="color" name="primary_color"
-                                    class="input-group-text p-0"
+                                <input type="color" name="primary_color" class="input-group-text p-0"
                                     value="">
                             </div>
-                            <input type="text" class="form-control"
-                                readonly id="colors" value="#fafafa">
+                            <input type="text" class="form-control" readonly id="colors" value="#fafafa">
                         </div>
                     </div>
                     <div class="col-sm-6 col-xl-3">
                         <div class="form-group">
                             <label for="" class="form-label">
                                 Primary Accent
-                                <span class="tooltip_custom"
-                                    data-toggle="tooltip" data-placement="top"
+                                <span class="tooltip_custom" data-toggle="tooltip" data-placement="top"
                                     title="Symbols inside icons">
-                                    <img src="{{ asset('assets/images/icons/info.svg') }}"
-                                        alt="info">
+                                    <img src="{{ asset('assets/images/icons/info.svg') }}" alt="info">
                                 </span>
                             </label>
                             <div class="input-group mb-3">
                                 <div class="input-group-prepend">
-                                    <input type="color"
-                                        name="primary_accent"
-                                        class="input-group-text p-0"
+                                    <input type="color" name="primary_accent" class="input-group-text p-0"
                                         value="#ffffff">
                                 </div>
-                                <input type="text" class="form-control"
-                                    readonly id="colors" value="#ffffff">
+                                <input type="text" class="form-control" readonly id="colors" value="#ffffff">
                             </div>
                         </div>
                     </div>
@@ -307,43 +272,34 @@
                     <div class="col-sm-6 col-xl-3">
                         <label for="" class="form-label">
                             Secondary Color
-                            <span class="tooltip_custom" data-toggle="tooltip"
-                                data-placement="top"
+                            <span class="tooltip_custom" data-toggle="tooltip" data-placement="top"
                                 title="Button Backgrounds">
-                                <img src="{{ asset('assets/images/icons/info.svg') }}"
-                                    alt="info">
+                                <img src="{{ asset('assets/images/icons/info.svg') }}" alt="info">
                             </span>
                         </label>
                         <div class="input-group mb-3">
                             <div class="input-group-prepend">
-                                <input type="color" name="secondary_color"
-                                    class="input-group-text p-0"
+                                <input type="color" name="secondary_color" class="input-group-text p-0"
                                     value="">
                             </div>
-                            <input type="text" class="form-control"
-                                readonly id="colors" value="#fafafa">
+                            <input type="text" class="form-control" readonly id="colors" value="#fafafa">
                         </div>
                     </div>
                     <div class="col-sm-6 col-xl-3">
                         <div class="form-group">
                             <label for="" class="form-label">
                                 Secondary Accent
-                                <span class="tooltip_custom"
-                                    data-toggle="tooltip" data-placement="top"
+                                <span class="tooltip_custom" data-toggle="tooltip" data-placement="top"
                                     title="Button Text">
-                                    <img src="{{ asset('assets/images/icons/info.svg') }}"
-                                        alt="info">
+                                    <img src="{{ asset('assets/images/icons/info.svg') }}" alt="info">
                                 </span>
                             </label>
                             <div class="input-group mb-3">
                                 <div class="input-group-prepend">
-                                    <input type="color"
-                                        name="secondary_accent"
-                                        class="input-group-text p-0"
+                                    <input type="color" name="secondary_accent" class="input-group-text p-0"
                                         value="#ffffff">
                                 </div>
-                                <input type="text" class="form-control"
-                                    readonly id="colors" value="#ffffff">
+                                <input type="text" class="form-control" readonly id="colors" value="#ffffff">
                             </div>
                         </div>
                     </div>
@@ -444,5 +400,3 @@
         </div>
     </div>
 </div>
-
-

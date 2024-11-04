@@ -13,22 +13,6 @@
 @endsection
 
 @push('style')
-<style>
-    .page-link {
-    box-shadow: none !important;
-    margin: 0px 11px;
-    border-radius: 50px !important;
-    color: #212122;
-    font-weight: 600;
-    width: 45px;
-    height: 45px;
-    text-align: center;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid #EEE;
-}
-</style>
 @endpush
 @php
     $lang = checkFrontLanguageSession() ?? geDefaultLanguage()->iso_code;
@@ -40,58 +24,184 @@
 @endsection
 <!-- ======================= breadcrumb end  ============================ -->
 <div class="container py-5">
-    <div class="text-center mb-4">
+    <div class="text-center mb-5">
         <h1 class="fw-bold fs-2">{{ __('main.our_shop') }}</h1>
         <p class="fs-5">{{ __('main.discover_our_collection_of_products') }}</p>
     </div>
 
-    <div class="row gy-4">
-        <!-- Product 1 -->
-        @for ($i = 0; $i <= 7; $i++)
-            <div class="col-md-6 col-lg-4 col-xl-3">
-                <div class="card product-card h-100 border rounded">
-                    <img src="{{ asset('assets/front/images/product1.webp') }}" class="card-img-top" alt="Product 1">
-                    <div class="card-body py-0 pb-4 text-center">
-                        <h5 class="fs-5 mb-3">
-                            <a href="#" class="text-dark">Lorem ipsum, dolor sit amet consectetur adipisicing elit.</a>
-                        </h5>
-                        <p class="fs-5 text-primary">$20.00</p>
-                        <hr>
-                        <a href="#" class="text-dark fs-6">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round" class="lucide lucide-shopping-cart">
-                                <circle cx="8" cy="21" r="1" />
-                                <circle cx="19" cy="21" r="1" />
-                                <path
-                                    d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
-                            </svg>
-                            {{ __('main.add_to_cart') }}
+    <div class="row gy-5  row-cols-1 row-cols-sm-2 row-cols-md-2 row-cols-lg-3 row-cols-xl-4">
+        @for ($i = 0; $i <4; $i++)
+            {{-- product --}}
+            <div class="single_product position-relative">
+                <div class="product_tag">
+                    <span class="text-uppercase">WholeSale</span>
+                </div>
+                <div class="content_image position-relative mb-4 overflow-hidden text-center">
+                    <div class="img_1">
+                        <a href="#">
+                            <img src="{{ asset('assets/images/products/1.webp') }}" class="w-100 rounded"
+                                alt="">
                         </a>
+                    </div>
+                    <div class="img_2">
+                        <a href="#">
+                            <img src="{{ asset('assets/images/products/2.webp') }}" class="w-100 rounded"
+                                alt="">
+                        </a>
+                    </div>
+                    <div class="add_to_cart position-absolute">
+                        <a href="#" class="btn btn-dark">Add to Cart</a>
+                    </div>
+                </div>
+                <div class="product_content ">
+                    <h3 class="mb-2"><a href="#" class="title">Taponlink Card Lux</a></h3>
+                    <p class="price mb-2">TK 34,545</p>
+                </div>
+                <div class="color_variation">
+                    <div class="color_lists d-inline align-items-center">
+                        <div class="form-check d-inline">
+                            <input class="form-check-input" type="radio" name="color" id="color_1"
+                                value="#8f60DE">
+                            <label class="form-check-label color_1" for="color_1"></label>
+                        </div>
+                        <div class="form-check d-inline">
+                            <input class="form-check-input" type="radio" name="color" id="color_2"
+                                value="#3A59AE">
+                            <label class="form-check-label color_2" for="color_2"></label>
+                        </div>
+                        <div class="form-check d-inline">
+                            <input class="form-check-input" type="radio" name="color" id="color_3"
+                                value="#628AF8">
+                            <label class="form-check-label color_3" for="color_3"></label>
+                        </div>
+                        <div class="form-check d-inline">
+                            <input class="form-check-input" type="radio" name="color" id="color_4"
+                                value="#6DD3C7">
+                            <label class="form-check-label color_4" for="color_4"></label>
+                        </div>
+                        <div class="form-check d-inline">
+                            <input class="form-check-input" type="radio" name="color" id="color_5"
+                                value="#3BB55D">
+                            <label class="form-check-label color_5" for="color_5"></label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {{-- product --}}
+            <div class="single_product position-relative">
+                <div class="product_tag">
+                    <span class="text-uppercase bundle">Bundle</span>
+                </div>
+                <div class="content_image position-relative mb-4 overflow-hidden text-center">
+                    <div class="img_1">
+                        <a href="#">
+                            <img src="{{ asset('assets/images/products/3.webp') }}" class="w-100 rounded"
+                                alt="">
+                        </a>
+                    </div>
+                    <div class="img_2">
+                        <a href="#">
+                            <img src="{{ asset('assets/images/products/4.webp') }}" class="w-100 rounded"
+                                alt="">
+                        </a>
+                    </div>
+                    <div class="add_to_cart position-absolute">
+                        <a href="#" class="btn btn-dark">Add to Cart</a>
+                    </div>
+                </div>
+                <div class="product_content ">
+                    <h3 class="mb-2"><a href="#" class="title">Taponlink Card Lux</a></h3>
+                    <p class="price mb-2">TK 34,545</p>
+                </div>
+                <div class="color_variation">
+                    <div class="color_lists d-inline align-items-center">
+                        <div class="form-check d-inline">
+                            <input class="form-check-input" type="radio" name="color" id="color_1"
+                                value="#8f60DE">
+                            <label class="form-check-label color_1" for="color_1"></label>
+                        </div>
+                        <div class="form-check d-inline">
+                            <input class="form-check-input" type="radio" name="color" id="color_2"
+                                value="#3A59AE">
+                            <label class="form-check-label color_2" for="color_2"></label>
+                        </div>
+                        <div class="form-check d-inline">
+                            <input class="form-check-input" type="radio" name="color" id="color_3"
+                                value="#628AF8">
+                            <label class="form-check-label color_3" for="color_3"></label>
+                        </div>
+                        <div class="form-check d-inline">
+                            <input class="form-check-input" type="radio" name="color" id="color_4"
+                                value="#6DD3C7">
+                            <label class="form-check-label color_4" for="color_4"></label>
+                        </div>
+                        <div class="form-check d-inline">
+                            <input class="form-check-input" type="radio" name="color" id="color_5"
+                                value="#3BB55D">
+                            <label class="form-check-label color_5" for="color_5"></label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {{-- product --}}
+            <div class="single_product position-relative">
+                <div class="product_tag">
+                    <span class="text-uppercase customize">Customize</span>
+                </div>
+                <div class="content_image position-relative mb-4 overflow-hidden text-center">
+                    <div class="img_1">
+                        <a href="#">
+                            <img src="{{ asset('assets/images/products/5.webp') }}" class="w-100 rounded"
+                                alt="">
+                        </a>
+                    </div>
+                    <div class="img_2">
+                        <a href="#">
+                            <img src="{{ asset('assets/images/products/6.webp') }}" class="w-100 rounded"
+                                alt="">
+                        </a>
+                    </div>
+                    <div class="add_to_cart position-absolute">
+                        <a href="#" class="btn btn-dark">Add to Cart</a>
+                    </div>
+                </div>
+                <div class="product_content ">
+                    <h3 class="mb-2"><a href="#" class="title">Taponlink Card Lux</a></h3>
+                    <p class="price mb-2">TK 34,545</p>
+                </div>
+                <div class="color_variation">
+                    <div class="color_lists d-inline align-items-center">
+                        <div class="form-check d-inline">
+                            <input class="form-check-input" type="radio" name="color" id="color_1"
+                                value="#8f60DE">
+                            <label class="form-check-label color_1" for="color_1"></label>
+                        </div>
+                        <div class="form-check d-inline">
+                            <input class="form-check-input" type="radio" name="color" id="color_2"
+                                value="#3A59AE">
+                            <label class="form-check-label color_2" for="color_2"></label>
+                        </div>
+                        <div class="form-check d-inline">
+                            <input class="form-check-input" type="radio" name="color" id="color_3"
+                                value="#628AF8">
+                            <label class="form-check-label color_3" for="color_3"></label>
+                        </div>
+                        <div class="form-check d-inline">
+                            <input class="form-check-input" type="radio" name="color" id="color_4"
+                                value="#6DD3C7">
+                            <label class="form-check-label color_4" for="color_4"></label>
+                        </div>
+                        <div class="form-check d-inline">
+                            <input class="form-check-input" type="radio" name="color" id="color_5"
+                                value="#3BB55D">
+                            <label class="form-check-label color_5" for="color_5"></label>
+                        </div>
                     </div>
                 </div>
             </div>
         @endfor
     </div>
 
-    <!-- Pagination (optional) -->
-    <nav class="mt-5">
-        <ul class="pagination justify-content-center mt-4">
-            <li class="page-item disabled">
-                <a class="page-link" href="#" tabindex="-1">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-left"><path d="m15 18-6-6 6-6"/></svg>
-                </a>
-            </li>
-            <li class="page-item"><a class="page-link" href="#">1</a></li>
-            <li class="page-item"><a class="page-link" href="#">2</a></li>
-            <li class="page-item"><a class="page-link" href="#">3</a></li>
-            <li class="page-item">
-                <a class="page-link" href="#">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right"><path d="m9 18 6-6-6-6"/></svg>
-                </a>
-            </li>
-        </ul>
-    </nav>
 </div>
 @endsection
 

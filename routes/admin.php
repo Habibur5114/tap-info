@@ -30,6 +30,7 @@ use App\Http\Controllers\Admin\BlogCategoryController;
 use App\Http\Controllers\Admin\Auth\LoginController as AdminLoginController;
 use App\Http\Controllers\Admin\BackgroundCategoryController;
 use App\Http\Controllers\Admin\BackgroundImageController;
+use App\Http\Controllers\Admin\CustomerReviewController;
 use App\Http\Controllers\Admin\FaqCategoryController;
 use App\Http\Controllers\Admin\HomeContentController;
 use App\Http\Controllers\Admin\LanguageController as AdminLanguageController;
@@ -352,6 +353,17 @@ Route::middleware('setLanguage')->group(function () {
             Route::get('/edit/{id}', [BackgroundImageController::class, 'edit'])->name('edit');
             Route::post('/update/{id}', [BackgroundImageController::class, 'update'])->name('update');
             Route::get('/delete/{id}', [BackgroundImageController::class, 'delete'])->name('delete');
+        });
+
+        //customer review
+        Route::group(['prefix' => 'customer-review', 'as' => 'customer-review.'], function () {
+            Route::get('/', [CustomerReviewController::class, 'index'])->name('index');
+            Route::get('/create', [CustomerReviewController::class, 'create'])->name('create');
+            Route::post('/store', [CustomerReviewController::class, 'store'])->name('store');
+            Route::get('/edit/{id}', [CustomerReviewController::class, 'edit'])->name('edit');
+            Route::post('/update/{id}', [CustomerReviewController::class, 'update'])->name('update');
+            Route::get('/delete/{id}', [CustomerReviewController::class, 'delete'])->name('delete');
+            Route::get('/view/{id}', [CustomerReviewController::class, 'view'])->name('view');
         });
 
         //Seo

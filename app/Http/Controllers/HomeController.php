@@ -456,7 +456,7 @@ class HomeController extends Controller
         $data['og_description'] = $settings->seo_meta_description;
         $data['og_image']       = $settings->site_logo;
         $data['meta_keywords']  = $settings->seo_keywords;
-        $data['setting']        = $setting;
+        $data['setting']        = $settings;
         return view('frontend.contact_sales', $data);
     }
 

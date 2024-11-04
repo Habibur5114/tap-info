@@ -490,10 +490,10 @@ body:not(.layout-fixed) .main-sidebar {
     /* top: 72px; */
 }
 
-img {
+/* img {
     max-width: 100%;
     height: auto;
-}
+} */
 
 .p-image {
     position: absolute;

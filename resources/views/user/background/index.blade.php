@@ -127,7 +127,15 @@
         }
 
         .pre_next_btn {
-            top: 53px;
+            z-index: 1;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: auto;
+        }
+
+        .swiper-slide {
+            position: relative;
             z-index: 1;
         }
 
@@ -141,7 +149,19 @@
             display: flex;
             justify-content: center;
             align-items: center;
+            z-index: 5;
         }
+
+
+        .swiper-button-next {
+            right: 10px;
+        }
+
+        .swiper-button-prev {
+            left: 10px;
+        }
+
+
 
         .sticky-section {
             position: sticky;
@@ -192,6 +212,7 @@
             padding: 3px 6px;
             font-size: 9px;
         }
+
         .upload-btn.active {
             border: 2px solid #007bff;
             background-color: #e7f1ff;
@@ -217,8 +238,7 @@
                                     <div class="mini-card {{ $card->profile_image == null ? 'personal' : '' }}">
                                         <div class="media">
                                             @if (isset($card->profile_image))
-                                                <img src="{{asset($card->profile_image)}}"
-                                                    alt="sh shuvo">
+                                                <img src="{{ asset($card->profile_image) }}" alt="sh shuvo">
                                                 <svg preserveAspectRatio="xMinYMax meet" viewBox="0 0 246 57"
                                                     xmlns="http://www.w3.org/2000/svg">
                                                     <path
@@ -362,7 +382,9 @@
                                                 </div>
                                             @endforeach
                                         </div>
-                                        @if ($category->backgroundImages->count() >= 6)
+
+                                    </div>
+                                    @if ($category->backgroundImages->count() >= 6)
                                             <div class="pre_next_btn position-absolute w-100">
                                                 <div class="swiper-next next-{{ $category->id }}">
                                                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
@@ -382,7 +404,6 @@
                                                 </div>
                                             </div>
                                         @endif
-                                    </div>
                                 @endif
                             @endforeach
                             {{-- <div class="swiper-wrapper">
@@ -416,6 +437,26 @@
                     navigation: {
                         nextEl: ".next-{{ $category->id }}",
                         prevEl: ".prev-{{ $category->id }}",
+                    },
+                    breakpoints: {
+                        0: {
+                            slidesPerView: 1
+                        },
+                        500: {
+                            slidesPerView: 3
+                        },
+                        768: {
+                            slidesPerView: 3
+                        },
+                        992: {
+                            slidesPerView: 4
+                        },
+                        1200: {
+                            slidesPerView: 5
+                        },
+                        1400: {
+                            slidesPerView: 6
+                        },
                     },
                 });
             @endforeach
@@ -487,7 +528,7 @@
             });
         });
 
-        $('#upload-image-input').on('change', function (event) {
+        $('#upload-image-input').on('change', function(event) {
             const file = event.target.files[0];
 
             // If a file is selected, add the active class to the container div
@@ -496,7 +537,7 @@
 
                 // Optional: Show the uploaded image
                 const reader = new FileReader();
-                reader.onload = function (e) {
+                reader.onload = function(e) {
                     $('#selected-image').attr('src', e.target.result);
                 };
                 reader.readAsDataURL(file);

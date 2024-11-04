@@ -65,7 +65,9 @@ class HomeContentController extends Controller
             'home_title' => 'required|max:60',
             'home_description' => 'required|max:300',
             'home_btn1' => 'required|max:15',
+            'banner_btn1_link' => 'required',
             'home_btn2' => 'required|max:15',
+            'banner_btn2_link' => 'required',
             'promotion_video_title' => 'required|max:50',
             'cont1_title' => 'required|max:50',
             'cont2_title' => 'required|max:80',
@@ -81,7 +83,9 @@ class HomeContentController extends Controller
             $home->home_title             = $request->home_title;
             $home->home_description       = $request->home_description;
             $home->home_btn1              = $request->home_btn1;
+            $home->banner_btn1_link       = $request->banner_btn1_link;
             $home->home_btn2              = $request->home_btn2;
+            $home->banner_btn2_link       = $request->banner_btn2_link;
             $home->promotion_video_title  = $request->promotion_video_title;
             $home->cont1_title            = $request->cont1_title;
             $home->cont2_title            = $request->cont2_title;

@@ -28,11 +28,11 @@
                         <form action="{{ route('admin.settings.general_store') }}" method="post"
                             enctype="multipart/form-data" id="settingUpdate">
                             @csrf
-                            <div class="card">
-                                <div class="card-header">
-                                    <h5 class="m-0">{{  __($data['title'] ?? '') }}</h5>
+                            <div class="">
+                                <div class="">
+                                    <h5 class="">{{  __($data['title'] ?? '') }}</h5>
                                 </div>
-                                <div class="card-body">
+                                <div class="">
                                     <div class="row">
                                         <div class="col-12">
                                             <div class="card">
@@ -803,9 +803,9 @@
                                         </div> --}}
                                     </div>
                                 </div>
-                                <div class="card-footer">
+                                <div class="">
                                     <div class="row">
-                                        <div class="col-md-12 text-center">
+                                        <div class="col-md-12 text-center mt-3 mb-3">
                                             <button type="submit" class="btn btn-success"
                                                 id="updateButton">Update</button>
                                         </div>
