@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Models\Setting;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use Brian2694\Toastr\Facades\Toastr;
@@ -11,8 +12,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Http;
 use App\Models\User;
-
-
+use Sabberworm\CSS\Settings;
 
 class LoginController extends Controller
 {
@@ -49,20 +49,46 @@ class LoginController extends Controller
 
     public function login(Request $request)
     {
-        $request->validate([
+        $settings = Setting::first();
+        $recaptchaEnabled = $settings->google_recaptcha3;
+
+        // $request->validate([
+        //     'email' => 'required|email',
+        //     'password' => 'required|string',
+        //     'g-recaptcha-response' => 'required',
+        // ]);
+        $rules = [
             'email' => 'required|email',
             'password' => 'required|string',
-            'g-recaptcha-response' => 'required',
-        ]);
+        ];
+
+        // Add reCAPTCHA validation rule if reCAPTCHA is enabled
+        if ($recaptchaEnabled == '1') {
+            $rules['g-recaptcha-response'] = 'required';
+        }
+
+        // Perform validation with dynamic rules
+        $request->validate($rules);
+
+        // Only validate reCAPTCHA if it's enabled
+        if ($recaptchaEnabled == '1') {
+            $captcha = recaptchaVerifier($request);
+
+            // If reCAPTCHA verification fails, show an error message
+            if ($captcha != 1) {
+                Toastr::error(trans('reCAPTCHA verification failed.'), 'Error', ["positionClass" => "toast-top-right"]);
+                return back()->withInput();
+            }
+        }
 
         // Validate reCAPTCHA
-        $captcha = recaptchaVerifier(request());
-        // dd($captcha);
+        // $captcha = recaptchaVerifier(request());
+        // // dd($captcha);
 
-        if($captcha!=1){
-            Toastr::error(trans('reCAPTCHA verification failed.'), 'Error', ["positionClass" => "toast-top-right"]);
-            return null;
-        }
+        // if($captcha!=1){
+        //     Toastr::error(trans('reCAPTCHA verification failed.'), 'Error', ["positionClass" => "toast-top-right"]);
+        //     return null;
+        // }
         // If reCAPTCHA is valid, proceed with login attempt
         if ($this->attemptLogin($request)) {
             $request->session()->regenerate();

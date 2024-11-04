@@ -8,6 +8,7 @@ use App\Providers\RouteServiceProvider;
 use App\Mail\WellcomeMail;
 use App\Models\User;
 use App\Models\Plan;
+use App\Models\Setting;
 use Exception;
 use Illuminate\Foundation\Auth\RegistersUsers;
 use Illuminate\Support\Carbon;
@@ -56,14 +57,26 @@ class RegisterController extends Controller
      */
     protected function validator(array $data)
     {
-        return Validator::make($data, [
-            // 'name' => ['required', 'string', 'max:255'],
-            // 'phone' => ['required'],
-            // 'address' => ['required'],
+        // return Validator::make($data, [
+        //     // 'name' => ['required', 'string', 'max:255'],
+        //     // 'phone' => ['required'],
+        //     // 'address' => ['required'],
+        //     'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
+        //     'password' => ['required', 'string', 'min:6', 'confirmed'],
+        //     'g-recaptcha-response' => ['required'],
+        // ]);
+        $recaptchaEnabled = Setting::first()->google_recaptcha3;
+        // Define base validation rules
+        $rules = [
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'password' => ['required', 'string', 'min:6', 'confirmed'],
-            'g-recaptcha-response' => ['required'],
-        ]);
+        ];
+        // Add reCAPTCHA validation rule if reCAPTCHA is enabled
+        if ($recaptchaEnabled == '1') {
+            $rules['g-recaptcha-response'] = ['required'];
+        }
+        // Return the validator with conditional rules
+        return Validator::make($data, $rules);
 
     }
 
@@ -98,15 +111,25 @@ class RegisterController extends Controller
 
         //need to check any default plan
         // without default plan not possible registration
+        $recaptchaEnabled = Setting::first()->google_recaptcha3;
 
+        // Only verify reCAPTCHA if it's enabled
+        if ($recaptchaEnabled == '1') {
+            $captcha = recaptchaVerifier(request());
 
-        $captcha = recaptchaVerifier(request());
-        // dd($captcha);
-
-        if($captcha!=1){
-            Toastr::error(trans('Invalid captcha'), 'Error', ["positionClass" => "toast-top-right"]);
-            return null;
+            if ($captcha != 1) {
+                Toastr::error(trans('Invalid captcha'), 'Error', ["positionClass" => "toast-top-right"]);
+                return null;
+            }
         }
+
+        // $captcha = recaptchaVerifier(request());
+        // // dd($captcha);
+
+        // if($captcha!=1){
+        //     Toastr::error(trans('Invalid captcha'), 'Error', ["positionClass" => "toast-top-right"]);
+        //     return null;
+        // }
         $paln = Plan::where('is_default','1')->first();
         if($paln == ''){
             return false;
