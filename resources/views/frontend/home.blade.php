@@ -7,8 +7,12 @@
             <div class="banner_content text-center text-lg-start">
                 <h1 class="text-white mb-4">{{ $home->home_title }}</h1>
                 <p class="text-white mb-4">{{ $home->home_description }}</p>
-                <a href="{{ route('register') }}" class="btn btn-primary m-2 ms-0">{{$home->home_btn1}}</a>
+                @if ($home->home_btn1)
+                <a href="{{$home->banner_btn1_link ?? ''}}" class="btn btn-primary m-2 ms-0">{{$home->home_btn1}}</a>
+                @endif
+                @if ($home->home_btn2)
                 <a href="{{route('frontend.contact-sales')}}" class="btn btn-outline-light m-2">{{$home->home_btn2}}</a>
+                @endif
             </div>
         </div>
     </div>
