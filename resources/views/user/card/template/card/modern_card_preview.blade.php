@@ -1,50 +1,50 @@
 @push('style')
     <style>
-        .cover_photo {
+        .morder_card {
             min-height: 200px;
             background: #fff;
             inset: 0px;
             clip-path: polygon(0px 0px, 100% 0px, 100% calc(100% - 7rem), 0px 100%);
         }
 
-        .card_preview .logo {
+        .card_preview .morder_card_logo {
             float: right;
             margin-top: -146px;
             top: 0;
             right: 13px;
         }
 
-        .card_preview .logo img {
+        .card_preview .morder_card_logo img {
             width: 130px;
             border-radius: 100px;
             padding: 0;
         }
     </style>
 @endpush
-<div class="card_template">
+<div class="card_template modern_card_preview">
     <div class="card_preview">
         <div class="position-relative bg-white">
-            <div class="cover_photo">
+            <div class="morder_card cover_photo">
                 <img src="{{ asset('assets/images/about.jpg') }}" class="img-fluid" alt="Cover">
             </div>
-            <div class="logo position-relative">
-                <img src="{{ asset('assets/images/user.jpg') }}" class="img-fluid" alt="User name">
+            <div class="logo morder_card_logo position-relative">
+                <img src="{{ $profileImage ? asset($profileImage) : asset('assets/images/user.jpg') }}" class="img-fluid" alt="User name">
             </div>
         </div>
         <div class="p-3 bg-white">
             <div class="card_info mb-4">
-                <h2 id="preview_name"></h2>
-                <h5 id="preview_title"></h5>
-                <h4 id="preview_department"></h4>
-                <h6 id="preview_company"><em></em></h6>
+                <h2 class="preview__name" id="preview_name"></h2>
+                <h5 class="preview__title" id="preview_title"></h5>
+                <h4 class="preview__department" id="preview_department"></h4>
+                <h6 class="preview__company" id="preview_company"><em></em></h6>
             </div>
             <div class="mb-2">
-                <div class="headline mb-4" id="preview_headline">
+                <div class="headline preview__headline mb-4" id="preview_headline">
 
                 </div>
                 <div class="goes_by_info">
                     <div>
-                        <div id="preview_goes_by" class="" style="display: none;">
+                        <div id="preview_goes_by" class="preview__goes__by" style="display: none;">
                             <svg class="svg_cls" viewBox="0 0 14 14" height="0.875rem" weight="0.875rem"
                                 fill="rgb(154, 154, 154)" stroke="#E2E8F0">
                                 <path
@@ -53,8 +53,8 @@
                             </svg>
                             <span class="goes_by">Goes by</span>
                         </div>
-                        <span class="preferred_name" id="preview_preferred_name"></span>
-                        <span class="pronouns_name" id="preview_pronouns_name"><em></em></span>
+                        <span class="preferred_name preview__preferred__name" id="preview_preferred_name"></span>
+                        <span class="pronouns_name preview__pronouns__name" id="preview_pronouns_name"><em></em></span>
                     </div>
                 </div>
             </div>

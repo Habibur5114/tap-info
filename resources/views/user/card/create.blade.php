@@ -13,6 +13,11 @@
         }
     </style>
 @endpush
+@php
+    $selectedCardShape = session('card.card_shape', '1');
+    $profileImage = session('card.profile_image');
+    $coverImage = session('card.cover_photo');
+@endphp
 
 @section('content')
     <div class="content p-0">
@@ -20,9 +25,18 @@
             <div class="row no-gutters">
                 {{-- --------------------- Card Preview---------------------- --}}
                 <div class="col-lg-5 col-xl-3 d-none d-lg-block">
-                    {{-- @include('user.card.template.card.classic_card_preview') --}}
-                    {{-- @include('user.card.template.card.modern_card_preview') --}}
-                    @include('user.card.template.card.sleek_card_preview')
+                    <div id="classic_card_preview" class="card-preview {{ $selectedCardShape == '1' ? 'd-block' : '' }} {{$selectedCardShape == Null ? 'd-block' : 'd-none'}}" >
+                        @include('user.card.template.card.classic_card_preview')
+                    </div>
+                    <div id="modern_card_preview" class="card-preview {{ $selectedCardShape == '2' ? 'd-block' : '' }}" style="display: none;">
+                        @include('user.card.template.card.modern_card_preview')
+                    </div>
+                    <div id="sleek_card_preview" class="card-preview {{ $selectedCardShape == '3' ? 'd-block' : '' }}" style="display: none;">
+                        @include('user.card.template.card.sleek_card_preview')
+                    </div>
+                    {{-- @include('user.card.template.card.classic_card_preview')
+                    @include('user.card.template.card.modern_card_preview')
+                    @include('user.card.template.card.sleek_card_preview') --}}
                 </div>
                 {{-- --------------------- Card Form---------------------- --}}
                 <div class="col-lg-7 col-xl-9">
@@ -130,7 +144,6 @@
         });
     </script>
     <script>
-
         $(document).ready(function() {
             // hide base color
             $('#collapseExample').on('show.bs.collapse', function() {
@@ -148,83 +161,51 @@
 
         });
     </script>
-    {{-- Image Cropper --}}
-    <script>
-        $(document).ready(function() {
-            $('.custom_file').on('click', function() {
-                // Trigger the click event on the hidden file input
-                $('#input').click();
-            });
 
-            var $avatar = $('#avatar');
-            var $image = $('#image');
-            var $input = $('#input');
-            var $progress = $('.progress');
-            var $progressBar = $('.progress-bar');
-            var $alert = $('.alert');
-            var $modal = $('#modal');
-            var cropper;
+<script>
+    $(document).ready(function() {
+        $('input[name="card_shape"]').on('change', function() {
+            var selectedCard = $(this).val(); // Get the selected card shape
+            console.log(selectedCard);
 
-            $('[data-toggle="tooltip"]').tooltip();
 
-            $input.on('change', function(e) {
-                var files = e.target.files;
-                var done = function(url) {
-                    $input.val('');
-                    $image.attr('src', url);
-                    $alert.hide();
-                    $modal.modal('show');
-                };
+            // Hide all card previews
+            // $('.card-preview').addClass('d-none');
 
-                if (files && files.length > 0) {
-                    var file = files[0];
+            // Show the selected card preview based on the selected value
+            if (selectedCard === '1') {
+                $('#classic_card_preview').addClass('d-block');
+                $('#sleek_card_preview').removeClass('d-block');
+                $('#modern_card_preview').removeClass('d-block');
+            } else if (selectedCard === '2') {
+                $('#modern_card_preview').addClass('d-block');
+                $('#classic_card_preview').removeClass('d-block');
+                $('#sleek_card_preview').removeClass('d-block');
+            } else if (selectedCard === '3') {
+                $('#sleek_card_preview').addClass('d-block');
+                $('#modern_card_preview').removeClass('d-block');
+                $('#classic_card_preview').removeClass('d-block');
+            }
 
-                    if (URL) {
-                        done(URL.createObjectURL(file));
-                    } else if (FileReader) {
-                        var reader = new FileReader();
-                        reader.onload = function(e) {
-                            done(reader.result);
-                        };
-                        reader.readAsDataURL(file);
-                    }
-                }
-            });
-
-            $modal.on('shown.bs.modal', function() {
-                cropper = new Cropper($image[0], {
-                    aspectRatio: 1,
-                    viewMode: 3,
-                });
-            }).on('hidden.bs.modal', function() {
-                cropper.destroy();
-                cropper = null;
-            });
-
-            $('#crop').on('click', function() {
-                var initialAvatarURL;
-                var canvas;
-
-                $modal.modal('hide');
-
-                if (cropper) {
-                    canvas = cropper.getCroppedCanvas({
-                        width: 160,
-                        height: 160,
-                    });
-                    initialAvatarURL = $avatar.attr('src');
-                    $avatar.attr('src', canvas.toDataURL());
-                    $progress.show();
-                    $alert.removeClass('alert-success alert-warning');
-
-                    canvas.toBlob(function(blob) {
-                        var formData = new FormData();
-                    });
+            $.ajax({
+                url: '{{ route('user.card.card.info-update') }}', // Route to update card shape in session
+                method: 'POST',
+                data: {
+                    card_shape: selectedCard,
+                    _token: $('meta[name="csrf-token"]').attr('content') // Include CSRF token for security
+                },
+                success: function(response) {
+                },
+                error: function(xhr, status, error) {
                 }
             });
         });
+    });
+</script>
+    {{-- Image Cropper --}}
+    <script>
         // $(document).ready(function() {
-        //     $('.custom_file').on('click', function () {
+        //     $('.custom_file').on('click', function() {
         //         // Trigger the click event on the hidden file input
         //         $('#input').click();
         //     });
@@ -267,7 +248,13 @@
         //     $modal.on('shown.bs.modal', function() {
         //         cropper = new Cropper($image[0], {
         //             aspectRatio: 1,
-        //             viewMode: 3,
+        //             viewMode: 2,
+        //             autoCropArea: 1,
+        //             responsive: true,
+        //             restore: true,
+        //             scalable: true,
+        //             zoomable: true,
+        //             background: false
         //         });
         //     }).on('hidden.bs.modal', function() {
         //         cropper.destroy();
@@ -292,50 +279,259 @@
 
         //             canvas.toBlob(function(blob) {
         //                 var formData = new FormData();
-
-        //                 formData.append('avatar', blob, 'avatar.jpg');
-        //                 $.ajax('https://jsonplaceholder.typicode.com/posts', {
-        //                     method: 'POST',
-        //                     data: formData,
-        //                     processData: false,
-        //                     contentType: false,
-
-        //                     xhr: function() {
-        //                         var xhr = new XMLHttpRequest();
-
-        //                         xhr.upload.onprogress = function(e) {
-        //                             var percent = '0';
-        //                             var percentage = '0%';
-
-        //                             if (e.lengthComputable) {
-        //                                 percent = Math.round((e.loaded / e.total) *
-        //                                     100);
-        //                                 percentage = percent + '%';
-        //                                 $progressBar.width(percentage).attr(
-        //                                     'aria-valuenow', percent).text(
-        //                                     percentage);
-        //                             }
-        //                         };
-
-        //                         return xhr;
-        //                     },
-
-        //                     success: function() {
-        //                         $alert.show().addClass('alert-success').text(
-        //                             'Upload success');
-        //                     },
-
-        //                     error: function() {
-        //                         $avatar.attr('src', initialAvatarURL);
-        //                         $alert.show().addClass('alert-warning').text(
-        //                             'Upload error');
-        //                     },
-
-        //                     complete: function() {
-        //                         $progress.hide();
-        //                     },
-        //                 });
         //             });
+        //         }
+        //     });
+        // });
+
+
+        $(document).ready(function() {
+    var $avatar = $('#avatar'); // Profile image preview
+    var $avatar2 = $('#avatar2'); // Cover photo preview
+    var $input = $('#input'); // Profile image input
+    var $coverPhotoInput = $('#cover_photo'); // Cover photo input
+    var $image = $('#image'); // Image inside the modal for cropping
+    var $modal = $('#modal'); // Crop modal
+    var cropper;
+    var currentImagePreview; // To track which preview is being edited
+    var croppedImageDataUrl; // Store cropped image data
+
+    // Show close icon only if an image is selected
+    function toggleCloseIcon(imageId, show) {
+        if (show) {
+            $(imageId).closest('.form-group').find('.close_img').show();
+        } else {
+            $(imageId).closest('.form-group').find('.close_img').hide();
+        }
+    }
+
+    // Trigger file input for profile and cover photo
+    $('.custom_file').on('click', function(e) {
+        e.preventDefault();
+        if ($(this).attr('for') === 'profile_image') {
+            $input.click();
+        } else if ($(this).attr('for') === 'cover_photo') {
+            $coverPhotoInput.click();
+        }
+    });
+
+    // Profile image change event
+    $input.on('change', function(e) {
+        previewImageForCrop(e, $avatar);
+    });
+
+    // Cover photo change event
+    $coverPhotoInput.on('change', function(e) {
+        previewImageForCrop(e, $avatar2);
+    });
+
+    // Function to preview the image and open the crop modal
+    function previewImageForCrop(event, $imgPreview) {
+        var files = event.target.files;
+        if (files && files.length > 0) {
+            var file = files[0];
+            var reader = new FileReader();
+            reader.onload = function(e) {
+                $image.attr('src', e.target.result); // Set image source in the modal
+                $modal.modal('show'); // Open the crop modal
+                currentImagePreview = $imgPreview; // Track which image preview to update
+            };
+            reader.readAsDataURL(file);
+        }
+    }
+
+    // Initialize Cropper.js in the modal
+    $modal.on('shown.bs.modal', function() {
+        cropper = new Cropper($image[0], {
+            aspectRatio: 1,
+            viewMode: 2,
+            autoCropArea: 1,
+            responsive: true,
+            restore: true,
+            scalable: true,
+            zoomable: true,
+            background: false
+        });
+    }).on('hidden.bs.modal', function() {
+        cropper.destroy();
+        cropper = null;
+    });
+
+    // Handle cropping and updating the preview
+    $('#crop').on('click', function() {
+        if (cropper) {
+            var canvas = cropper.getCroppedCanvas({
+                width: 160,
+                height: 160,
+            });
+            croppedImageDataUrl = canvas.toDataURL(); // Store cropped image data URL
+
+
+            // Set the cropped image in the appropriate preview
+            currentImagePreview.attr('src', croppedImageDataUrl);
+            console.log(currentImagePreview);
+
+            toggleCloseIcon(currentImagePreview, true); // Show close icon
+            $modal.modal('hide'); // Close the modal
+
+            // AJAX to store image data in session
+            $.ajax({
+                url: '{{ route('user.card.card.info-update') }}', // Backend route
+                method: 'POST',
+                data: {
+                    image_data: croppedImageDataUrl,
+                    image_type: currentImagePreview.attr('id'), // Identify if it's profile or cover
+                    _token: $('meta[name="csrf-token"]').attr('content') // CSRF token
+                },
+                success: function(response) {
+                    console.log('Image stored in session:', response.message);
+                },
+                error: function(xhr, status, error) {
+                    console.error('Error storing image:', status, error);
+                }
+            });
+        }
+    });
+
+    // Handle close icon click to remove image preview
+    $('.close_img button').on('click', function(e) {
+        e.preventDefault();
+        var $formGroup = $(this).closest('.form-group');
+        var $imgPreview = $formGroup.find('img');
+        var defaultImgSrc = "{{ asset('assets/images/icons/plus.svg') }}";
+
+        // Reset the image preview to default
+        $imgPreview.attr('src', defaultImgSrc);
+        // Hide the close icon
+        $formGroup.find('.close_img').hide();
+
+        // Clear the file input
+        if ($imgPreview.attr('id') === 'avatar') {
+            $input.val('');
+        } else if ($imgPreview.attr('id') === 'avatar2') {
+            $coverPhotoInput.val('');
+        }
+    });
+});
+
+        // $(document).ready(function() {
+        //     var $avatar = $('#avatar'); // Profile image preview
+        //     var $avatar2 = $('#avatar2'); // Cover photo preview
+        //     var $input = $('#input'); // Profile image input
+        //     var $coverPhotoInput = $('#cover_photo'); // Cover photo input
+        //     var $image = $('#image'); // Image inside the modal for cropping
+        //     var $modal = $('#modal'); // Crop modal
+        //     var cropper;
+        //     var currentImagePreview; // To track which preview is being edited
+
+        //     // Show close icon only if an image is selected
+        //     function toggleCloseIcon(imageId, show) {
+        //         if (show) {
+        //             $(imageId).closest('.form-group').find('.close_img').show();
+        //         } else {
+        //             $(imageId).closest('.form-group').find('.close_img').hide();
+        //         }
+        //     }
+
+        //     // Trigger file input for profile and cover photo
+        //     $('.custom_file').on('click', function(e) {
+        //         e.preventDefault();
+        //         if ($(this).attr('for') === 'profile_image') {
+        //             $input.click();
+        //         } else if ($(this).attr('for') === 'cover_photo') {
+        //             $coverPhotoInput.click();
+        //         }
+        //     });
+
+        //     // Profile image change event
+        //     $input.on('change', function(e) {
+        //         previewImageForCrop(e, $avatar);
+        //     });
+
+        //     // Cover photo change event
+        //     $coverPhotoInput.on('change', function(e) {
+        //         previewImageForCrop(e, $avatar2);
+        //     });
+
+        //     // Function to preview the image and open the crop modal
+        //     function previewImageForCrop(event, $imgPreview) {
+        //         var files = event.target.files;
+        //         if (files && files.length > 0) {
+        //             var file = files[0];
+        //             var reader = new FileReader();
+        //             reader.onload = function(e) {
+        //                 $image.attr('src', e.target.result); // Set image source in the modal
+        //                 $modal.modal('show'); // Open the crop modal
+        //                 currentImagePreview = $imgPreview; // Track which image preview to update
+        //             };
+        //             reader.readAsDataURL(file);
+        //         }
+        //     }
+
+        //     // Initialize Cropper.js in the modal
+        //     $modal.on('shown.bs.modal', function() {
+        //         cropper = new Cropper($image[0], {
+        //             aspectRatio: 1,
+        //             viewMode: 2,
+        //             autoCropArea: 1,
+        //             responsive: true,
+        //             restore: true,
+        //             scalable: true,
+        //             zoomable: true,
+        //             background: false
+        //         });
+        //     }).on('hidden.bs.modal', function() {
+        //         cropper.destroy();
+        //         cropper = null;
+        //     });
+
+        //     // Handle cropping and updating the preview
+        //     $('#crop').on('click', function() {
+        //         if (cropper) {
+        //             var canvas = cropper.getCroppedCanvas({
+        //                 width: 160,
+        //                 height: 160,
+        //             });
+        //             // Set the cropped image in the appropriate preview
+        //             currentImagePreview.attr('src', canvas.toDataURL());
+        //             toggleCloseIcon(currentImagePreview, true); // Show close icon
+        //             $modal.modal('hide'); // Close the modal
+
+        //             $.ajax({
+        //                 url: '{{ route('user.card.card.info-update') }}', // Backend route
+        //                 method: 'POST',
+        //                 data: {
+        //                     image_data: croppedImageDataUrl,
+        //                     image_type: currentImagePreview.attr('id'), // Identify if it's profile or cover
+        //                     _token: $('meta[name="csrf-token"]').attr('content') // CSRF token
+        //                 },
+        //                 success: function(response) {
+        //                     console.log('Image stored in session:', response.message);
+        //                 },
+        //                 error: function(xhr, status, error) {
+        //                     console.error('Error storing image:', status, error);
+        //                 }
+        //             });
+        //         }
+        //     });
+
+        //     // Handle close icon click to remove image preview
+        //     $('.close_img button').on('click', function(e) {
+        //         e.preventDefault();
+        //         var $formGroup = $(this).closest('.form-group');
+        //         var $imgPreview = $formGroup.find('img');
+        //         var defaultImgSrc = "{{ asset('assets/images/icons/plus.svg') }}";
+
+        //         // Reset the image preview to default
+        //         $imgPreview.attr('src', defaultImgSrc);
+        //         // Hide the close icon
+        //         $formGroup.find('.close_img').hide();
+
+        //         // Clear the file input
+        //         if ($imgPreview.attr('id') === 'avatar') {
+        //             $input.val('');
+        //         } else if ($imgPreview.attr('id') === 'avatar2') {
+        //             $coverPhotoInput.val('');
         //         }
         //     });
         // });
@@ -364,30 +560,29 @@
                 const maidenNameFormatted = maidenName ? `(${maidenName})` : '';
 
                 // Update display section with gathered values
-                $('#preview_name').html(
+                $('.preview__name').html(
                     `${prefix} ${firstName} ${middleName} ${lastName} ${suffix} ${maidenNameFormatted} <small>${accreditations}</small>`
                 );
-                $('#preview_title').text(title);
-                $('#preview_department').text(department);
-                $('#preview_company em').text(company);
-                $('#preview_headline').text(headline);
-                $('#preview_preferred_name').text(preferredName);
-
+                $('.preview__title').text(title);
+                $('.preview__department').text(department);
+                $('.preview__company em').text(company);
+                $('.preview__headline').text(headline);
+                $('.preview_preferred_name').text(preferredName);
                 // Show or hide "Goes by" based on preferred name value
                 if (preferredName || pronouns) {
-                    $('#preview_goes_by').show().addClass('d-inline'); // Show if preferred name is present
-                    $('#preview_pronouns_name em').html(`(${pronouns})`); // Add parentheses for pronouns
+                    $('.preview__goes__by').show().addClass('d-inline'); // Show if preferred name is present
+                    $('.preview__pronouns__name em').html(`(${pronouns})`); // Add parentheses for pronouns
                 } else {
-                    $('#preview_goes_by').hide().removeClass('d-inline'); // Hide if preferred name is empty
-                    $('#preview_pronouns_name em').text(pronouns); // Just show pronouns without parentheses
+                    $('.preview__goes__by').hide().removeClass('d-inline'); // Hide if preferred name is empty
+                    $('.preview__pronouns__name em').text(pronouns); // Just show pronouns without parentheses
                 }
             }
-
             // Attach event listener to all input fields
             $('#prefix, #firstname, #middlename, #lastname, #suffix, #maidenName, #accreditations, #preferredname, #pronouns, #title, #department, #company, #headline')
                 .on('input', updateCardInfo);
         });
     </script>
+
     {{-- Social account field --}}
     <script>
         $(document).ready(function() {

@@ -16,6 +16,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Mail;
 use Intervention\Image\Facades\Image;
+use Illuminate\Support\Facades\Session;
+
 
 class CardController extends Controller
 {
@@ -45,11 +47,78 @@ class CardController extends Controller
         return view('user.card.create', compact('title'));
     }
 
+    public function updateCardinfo(Request $request)
+    {
+        $request->validate([
+            'image_data' => 'nullable|string',
+            'image_type' => 'nullable|string',
+            'card_shape' => 'nullable|string'
+        ]);
+
+        $selectedCardShape = $request->input('card_shape');
+        if ($request->card_shape) {
+            session([
+                'card.card_shape'   => $request->input('card_shape'),
+            ]);
+        }
+        if ($request->filled('image_data') && $request->filled('image_type')) {
+            $imageData = $request->input('image_data');
+            $imageType = $request->input('image_type');
+
+            // Check if the image data is in base64 format
+            if (strpos($imageData, 'base64') !== false) {
+                // Split the data to get only the base64 part
+                $image = explode(',', $imageData)[1];
+
+                // Generate a unique file name
+                $fileName = Auth::id() . '_' . time() . '.' . \Str::of($imageData)->after('data:image/')->before(';base64');
+
+                // Define the file path
+                $directory = public_path('uploads/cards/photos');
+                $filePath = 'uploads/cards/photos/' . $fileName;
+
+                // Ensure the directory exists
+                if (!File::exists($directory)) {
+                    File::makeDirectory($directory, 0755, true);
+                }
+
+                // Check for existing image in the session and delete it
+                if ($imageType === 'avatar' && session()->has('card.profile_image')) {
+                    $existingImagePath = public_path(session('card.profile_image'));
+                    if (File::exists($existingImagePath)) {
+                        File::delete($existingImagePath);
+                    }
+                } elseif ($imageType === 'avatar2' && session()->has('card.cover_photo')) {
+                    $existingImagePath = public_path(session('card.cover_photo'));
+                    if (File::exists($existingImagePath)) {
+                        File::delete($existingImagePath);
+                    }
+                }
+
+                // Decode the base64 string and save it as an image file
+                file_put_contents(public_path($filePath), base64_decode($image));
+
+                // Store the file path in session based on the image type
+                if ($imageType === 'avatar') {
+                    session(['card.profile_image' => $filePath]);
+                } elseif ($imageType === 'avatar2') {
+                    session(['card.cover_photo' => $filePath]);
+                }
+            } else {
+                // Optionally handle the case where image data is not valid base64
+                return response()->json(['error' => 'Invalid image data format.'], 400);
+            }
+        }
+
+        // Return a JSON response for confirmation
+        return response()->json(['selectedCardShape' => $selectedCardShape]);
+    }
+
     public function edit($id)
     {
         $title = __('main.edit_card');
         $card = Card::with('icons')->findOrFail($id);
-        return view('user.card.edit', compact('title','card'));
+        return view('user.card.edit', compact('title', 'card'));
     }
 
     public function analytics()
@@ -57,7 +126,7 @@ class CardController extends Controller
         $user = auth()->user();
         $title = __('main.analytics');
         $totalCards = Card::where('user_id', $user->id)->count();
-        return view('user.card.analytics', compact('title','totalCards'));
+        return view('user.card.analytics', compact('title', 'totalCards'));
     }
 
     public function store(Request $request)
@@ -76,10 +145,10 @@ class CardController extends Controller
             'company_name' => 'required|string|max:60',
             'designation' => 'required|string|max:60',
         ]);
-        
+
         DB::beginTransaction();
         try {
-            
+
             $card    = new Card();
             $card->user_id      = $user_id;
             $card->url_alias    = uniqid();
@@ -119,7 +188,6 @@ class CardController extends Controller
             // $social_icon->spotify = $request->telegram;
             // $social_icon->paypal = $request->paypal;
             $social_icon->save();
-
         } catch (\Exception $e) {
             dd($e->getMessage());
             DB::rollback();
@@ -146,7 +214,7 @@ class CardController extends Controller
 
         DB::beginTransaction();
         try {
-            
+
             $card    = Card::find($id);
             $card->template_id  = $request->theme_id;
             // $card->status       = 1;
@@ -161,7 +229,7 @@ class CardController extends Controller
 
 
             if ($request->has('profile_image_path')) {
-                
+
                 if (File::exists($card->profile_image)) {
                     File::delete($card->profile_image);
                 }
@@ -180,8 +248,8 @@ class CardController extends Controller
 
             $card->save();
 
-            SocialIcon::where('vcard_id',$id)->first()->delete();
-            
+            SocialIcon::where('vcard_id', $id)->first()->delete();
+
             $social_icon   = new SocialIcon();
             $social_icon->vcard_id  = $card->id;
             $social_icon->facebook  = $request->facebook;
@@ -197,7 +265,6 @@ class CardController extends Controller
             // $social_icon->spotify = $request->telegram;
             // $social_icon->paypal = $request->paypal;
             $social_icon->save();
-
         } catch (\Exception $e) {
             dd($e->getMessage());
             DB::rollback();
@@ -214,7 +281,7 @@ class CardController extends Controller
     {
         $templateId = $request->get('template_id');
         $cardId = $request->get('card_id');
-    
+
         $card = Card::find($cardId);
 
         if ($templateId == '1') {
@@ -239,7 +306,7 @@ class CardController extends Controller
             if (File::exists($card->cover_image)) {
                 File::delete($card->cover_image);
             }
-            
+
             $card->icons->delete();
             $card->delete();
         } catch (\Exception $e) {
@@ -292,15 +359,13 @@ class CardController extends Controller
 
         $vcard = Card::where('id', $request->vcard_id)->first();
 
-        if(Auth::check())
-        {
-            if($vcard->user_id == Auth::user()->id) 
-            {
+        if (Auth::check()) {
+            if ($vcard->user_id == Auth::user()->id) {
                 Toastr::error(trans('You cannot submit your own exchange contact form'), trans('Error'), ["positionClass" => "toast-top-right"]);
                 return redirect()->back();
             }
         }
-        
+
         $this->validate($request, [
 
             'name' => 'required|string|max:128',
@@ -310,7 +375,7 @@ class CardController extends Controller
             'company_name' => 'nullable|string|max:128',
             'message' => 'required|string|max:512',
         ]);
-        
+
         DB::beginTransaction();
         try {
 
@@ -328,9 +393,9 @@ class CardController extends Controller
             $data = [
                 'greeting'    => 'Hello,',
                 'body' => 'A user sent a contact message to your vcard - <a href="' . route('card.preview', $vcard->url_alias) . '">' . $vcard->url_alias . '</a>. Please review and respond to the user\'s query as soon as possible.',
-                'name'        => 'User name- '.$request->name,
-                'email'       => 'User email- '.$request->email,
-                'phone'       => 'User phone- '.$request->phone,
+                'name'        => 'User name- ' . $request->name,
+                'email'       => 'User email- ' . $request->email,
+                'phone'       => 'User phone- ' . $request->phone,
                 'link'        => route('user.contact.index'),
                 'msg'         => 'Click here to navigate to the query',
                 'thanks'      => 'Thank you and stay with ' . ' ' . config('app.name'),
@@ -339,10 +404,8 @@ class CardController extends Controller
                 'site_name'   => config('app.name'),
                 'copyright'   => ' © ' . ' ' . Carbon::now()->format('Y') . config('app.name') . ' ' . 'All rights reserved.',
             ];
-            
-            Mail::to($vcard->user->email)->send(new VcardContact($data));
-            
 
+            Mail::to($vcard->user->email)->send(new VcardContact($data));
         } catch (\Exception $e) {
             dd($e->getMessage());
             DB::rollback();
@@ -353,5 +416,4 @@ class CardController extends Controller
         Toastr::success(trans('Your query is submitted'), trans('Success'), ["positionClass" => "toast-top-right"]);
         return redirect()->back();
     }
-
 }

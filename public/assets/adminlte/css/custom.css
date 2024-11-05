@@ -660,7 +660,7 @@ hr.divider {
 }
 
 .card_shape .form-check {
-    margin: 10px;
+    margin: 10px !important;
 }
 
 .card_shape .premium_badge {

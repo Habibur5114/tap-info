@@ -129,6 +129,7 @@ Route::middleware('setLanguage')->group(function () {
                 Route::get('/', [CardController::class, 'index'])->name('index');
                 Route::get('theme', [CardController::class, 'theme'])->name('theme');
                 Route::get('create', [CardController::class, 'create'])->name('create');
+                Route::post('card-info-update', [CardController::class, 'updateCardinfo'])->name('card.info-update');
                 Route::post('store', [CardController::class, 'store'])->name('store');
                 // Route::get('{id}/view', [CardController::class, 'view'])->name('view');
                 Route::get('{id}/edit', [CardController::class, 'edit'])->name('edit');

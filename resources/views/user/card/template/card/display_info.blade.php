@@ -1,3 +1,11 @@
+@php
+    // Access the card shapes from the configuration file
+    $cardShapes = config()->get('static_array.card_shape');
+    // dd($cardShapes);
+    $shapeKeys = array_keys($cardShapes); // Get the keys for looping
+    $selectedCardShape = session('card.card_shape', '1');
+@endphp
+
 <div class="card_infomation">
     {{-- name field --}}
     <div class="form-group mb-2 pb-2">
@@ -26,7 +34,87 @@
     <div class="pt-3 pb-3">
         <h5 class="heading">Design</h5>
         <div class="card_shape d-inline pb-3">
+            @foreach ($cardShapes as $key => $shape)
             <div class="form-check d-inline p-0 m-0">
+                <input class="form-check-input" type="radio" name="card_shape" id="{{ $shape }}" value="{{ $key }}" {{ $selectedCardShape == $key ? 'checked' : '' }}>
+                <label class="form-check-label" for="{{ $shape }}">
+                    @switch($shape)
+                        @case('modern')
+                            <div class="premium_badge">
+                                <img src="{{ asset('assets/images/icons/premium-badge.svg') }}" alt="Premium Badge">
+                            </div>
+                        @break
+                        @case('sleek')
+                            <div class="premium_badge">
+                                <img src="{{ asset('assets/images/icons/premium-badge.svg') }}" alt="Premium Badge">
+                            </div>
+                        @break
+                    @endswitch
+                    <div class="shape_icon">
+                        @switch($shape)
+                            @case('classic')
+                                <!-- Classic SVG Icon -->
+                                <svg viewBox="0 0 72 72" focusable="false" class="chakra-icon chakra-icon css-n9imhz">
+                                    <g clip-path="url(#clip0_1931_53838)">
+                                        <path d="M0 -24H72V54H0V-24Z" fill="currentColor"></path>
+                                        <path d="M72 72.5V39.18C44.16 29.9533 29.568 63.3176 0 41.7337V72.5H72Z" fill="white">
+                                        </path>
+                                    </g>
+                                    <defs>
+                                        <clipPath id="clip0_1931_53838">
+                                            <rect fill="white" height="72" rx="16" width="72"></rect>
+                                        </clipPath>
+                                    </defs>
+                                </svg>
+                                @break
+
+                            @case('modern')
+                                <!-- Modern SVG Icon -->
+                                <svg viewBox="0 0 72 72" focusable="false" class="chakra-icon chakra-icon css-n9imhz">
+                                    <g clip-path="url(#clip0_805_62524)">
+                                        <rect fill="white" height="72" rx="16" width="72"></rect>
+                                        <g clip-path="url(#clip1_805_62524)">
+                                            <path d="M0 -16.875H72V30.3333L0 55.637V-16.875Z" fill="url(#paint0_linear_805_62524)"></path>
+                                            <circle cx="53" cy="27.125" fill="#EDF2F7" r="14"></circle>
+                                        </g>
+                                    </g>
+                                    <defs>
+                                        <linearGradient gradientUnits="userSpaceOnUse" id="paint0_linear_805_62524" x1="36" x2="36" y1="-16.875" y2="55.637">
+                                            <stop offset="0" stop-color="currentColor"></stop>
+                                            <stop offset="0.75" stop-color="currentColor" stop-opacity="0.75"></stop>
+                                        </linearGradient>
+                                        <clipPath id="clip0_805_62524">
+                                            <rect fill="white" height="72" rx="16" width="72"></rect>
+                                        </clipPath>
+                                        <clipPath id="clip1_805_62524">
+                                            <rect fill="white" height="72.576" transform="translate(0 -16.875)" width="72"></rect>
+                                        </clipPath>
+                                    </defs>
+                                </svg>
+                                @break
+
+                            @case('sleek')
+                                <!-- Sleek SVG Icon -->
+                                <svg viewBox="0 0 72 72" focusable="false" class="chakra-icon chakra-icon css-n9imhz">
+                                    <g clip-path="url(#a)">
+                                        <rect fill="#F5F5F5" height="72" rx="16" width="72"></rect>
+                                        <circle cx="36" cy="-6.75" fill="currentColor" r="59.625"></circle>
+                                        <path d="M15.75 42.75h41.625v13.5H15.75z" fill="#fff"></path>
+                                    </g>
+                                    <defs>
+                                        <clipPath id="a">
+                                            <rect fill="#fff" height="72" rx="16" width="72"></rect>
+                                        </clipPath>
+                                    </defs>
+                                </svg>
+                                @break
+                        @endswitch
+                    </div>
+                    <span>{{ ucfirst($shape) }}</span>  <!-- Capitalize the key for display -->
+                </label>
+            </div>
+        @endforeach
+            {{-- <div class="form-check d-inline p-0 m-0">
                 <input class="form-check-input" type="radio" name="card_shape" id="classic" value="classic" checked>
                 <label class="form-check-label" for="classic">
                     <div class="shape_icon">
@@ -106,7 +194,7 @@
                     </div>
                     <span>Sleek</span>
                 </label>
-            </div>
+            </div> --}}
         </div>
     </div>
 
@@ -129,16 +217,15 @@
                 </div>
                 <label class="custom_file text-center m-0 position-relative overflow-hidden" for="profile_image">
                     <div class="">
-                        <img src="{{ asset('assets/images/icons/plus.svg') }}" alt="Profile Picture" id="avatar">
+                        <img src="{{ session('card.profile_image') ? asset(session('card.profile_image')) : asset('assets/images/icons/plus.svg') }}" alt="Profile Picture" id="avatar">
                         <span>Profile Picture</span>
                     </div>
                 </label>
-                <input type="file" name="profile_image" class="form-control" id="input"
-                    style="display: none;" accept="image/*">
+                <input type="file" name="profile_image" class="form-control" id="input" style="display: none;" accept="image/*">
             </div>
-            <div class="form-group">
-                <label class="custom_file text-center m-0" for="cover_photo">
-                    <div class="close_img" style="display: none">
+            <div class="form-group position-relative">
+                <div class="close_img" style="display: none">
+                    <button type="button" class="border-0 bg-transparent">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
                             fill="#ffffff" stroke="#ddd" stroke-width="2" stroke-linecap="round"
                             stroke-linejoin="round" class="lucide lucide-circle-x">
@@ -146,14 +233,15 @@
                             <path d="m15 9-6 6" />
                             <path d="m9 9 6 6" />
                         </svg>
-                    </div>
+                    </button>
+                </div>
+                <label class="custom_file text-center m-0 position-relative overflow-hidden" for="cover_photo">
                     <div class="">
-                        <img src="{{ asset('assets/images/icons/plus.svg') }}" alt="Profile Picture">
+                        <img src="{{ session('card.cover_photo') ? asset(session('card.cover_photo')) : asset('assets/images/icons/plus.svg') }}" alt="cover photo" id="avatar2">
                     </div>
                     <span>Cover Photo</span>
                 </label>
-                <input type="file" name="cover_photo" class="form-control" id="cover_photo"
-                    style="display: none;">
+                <input type="file" name="cover_photo" class="form-control" id="cover_photo" style="display: none;" accept="image/*">
             </div>
         </div>
     </div>
