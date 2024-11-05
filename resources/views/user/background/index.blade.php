@@ -122,13 +122,9 @@
             object-fit: cover;
         }
 
-        .swiper-next {
-            float: right;
-        }
-
-        .pre_next_btn {
-            z-index: 1;
+        .pre_btn .swiper-next {
             position: absolute;
+            z-index: 1;
             top: 50%;
             transform: translateY(-50%);
             pointer-events: auto;
@@ -152,10 +148,33 @@
             z-index: 5;
         }
 
-
-        .swiper-button-next {
-            right: 10px;
+        .pre_btn {
+            top: 43%;
+            transform: translateY(-50%);
+            z-index: 5;
+            right: 12px;
         }
+
+        .swiper-slide img {
+            width: 100%;
+            object-fit: cover;
+            cursor: pointer;
+        }
+
+        .pre_btn .swiper-next {
+            position: absolute;
+            right: 0;
+            z-index: 5;
+            top: 14px;
+        }
+
+        .next_btn {
+            left: 6px;
+            top: 53%;
+            transform: translateY(-50%);
+            z-index: 5;
+        }
+
 
         .swiper-button-prev {
             left: 10px;
@@ -366,24 +385,14 @@
                                 <input type="file" id="upload-image-input" accept="image/png, image/jpeg, image/jpg">
                             </label>
                         </div>
-                        <div class="swiper mySwiper position-relative">
+                        <div class="">
                             @foreach ($categories as $category)
                                 @if ($category->backgroundImages->isNotEmpty())
                                     <h3>{{ $category->name }}</h3>
                                     <div class="swiper mySwiper-{{ $category->id }} position-relative mb-3"
                                         data-category-id="{{ $category->id }}">
-                                        <div class="swiper-wrapper">
-                                            @foreach ($category->backgroundImages as $image)
-                                                <div class="swiper-slide">
-                                                    <img src="{{ asset($image->image) }}" alt="{{ $category->name }}"
-                                                        class="img-fluid slider_img rounded">
-                                                </div>
-                                            @endforeach
-                                        </div>
-
-                                    </div>
-                                    @if ($category->backgroundImages->count() >= 6)
-                                            <div class="pre_next_btn position-absolute w-100">
+                                        @if ($category->backgroundImages->count() >= 6)
+                                            <div class="pre_btn position-absolute">
                                                 <div class="swiper-next next-{{ $category->id }}">
                                                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
                                                         viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -392,6 +401,8 @@
                                                         <path d="m9 18 6-6-6-6" />
                                                     </svg>
                                                 </div>
+                                            </div>
+                                            <div class="next_btn position-absolute">
                                                 <div class="swiper-prev prev-{{ $category->id }}">
                                                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
                                                         viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -402,6 +413,15 @@
                                                 </div>
                                             </div>
                                         @endif
+                                        <div class="swiper-wrapper">
+                                            @foreach ($category->backgroundImages as $image)
+                                                <div class="swiper-slide">
+                                                    <img src="{{ asset($image->image) }}" alt="{{ $category->name }}"
+                                                        class="img-fluid slider_img rounded">
+                                                </div>
+                                            @endforeach
+                                        </div>
+                                    </div>
                                 @endif
                             @endforeach
                             {{-- <div class="swiper-wrapper">
