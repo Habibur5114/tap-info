@@ -2,7 +2,7 @@
     <div class="card_preview">
         <div class="position-relative">
             <div class="cover_photo">
-                <img src="{{ asset('assets/images/about.jpg') }}" class="img-fluid" alt="Cover">
+                <img src="{{ $coverImage ? asset($coverImage) : asset('assets/images/about.jpg') }}" class="img-fluid" alt="Cover">
                 <div class="shape">
                     <div class="position-relative">
                         <svg preserveAspectRatio="xMinYMax meet" viewBox="0 0 246 57"
@@ -27,7 +27,9 @@
         </div>
         <div class="p-3 bg-white">
             <div class="card_info mb-4">
-                <h2 class="preview__name" id="preview_name"></h2>
+                <h2 class="preview__name" id="preview_name">
+                    {{$cardInfo['prefix'] ?? $cardInfo['prefix']}}
+                </h2>
                 <h5 class="preview__title" id="preview_title"></h5>
                 <h4 class="preview__department" id="preview_department"></h4>
                 <h6 class="preview__company" id="preview_company"><em></em></h6>

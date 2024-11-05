@@ -26,7 +26,7 @@
     <div class="card_preview">
         <div class="position-relative">
             <div class="cover_photo sleek_cover_photo">
-                <img src="{{ asset('assets/images/about.jpg') }}" class="img-fluid" alt="Cover">
+                <img src="{{ $coverImage ? asset($coverImage) : asset('assets/images/about.jpg') }}" class="img-fluid" alt="Cover">
             </div>
         </div>
         <div class="profile_info sleek_profile_info">

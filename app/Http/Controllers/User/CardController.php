@@ -50,9 +50,22 @@ class CardController extends Controller
     public function updateCardinfo(Request $request)
     {
         $request->validate([
-            'image_data' => 'nullable|string',
-            'image_type' => 'nullable|string',
-            'card_shape' => 'nullable|string'
+            'image_data' => 'nullable',
+            'image_type' => 'nullable',
+            'card_shape' => 'nullable',
+            'prefix' => 'nullable',
+            'first_name' => 'nullable',
+            'middle_name' => 'nullable',
+            'last_name' => 'nullable',
+            'suffix' => 'nullable',
+            'maiden_name' => 'nullable',
+            'accreditations' => 'nullable',
+            'preferred_name' => 'nullable',
+            'pronouns' => 'nullable',
+            'title' => 'nullable',
+            'department' => 'nullable',
+            'company' => 'nullable',
+            'headline' => 'nullable',
         ]);
 
         $selectedCardShape = $request->input('card_shape');
@@ -109,6 +122,22 @@ class CardController extends Controller
                 return response()->json(['error' => 'Invalid image data format.'], 400);
             }
         }
+
+        session([
+            'card_info.prefix' => $request->prefix,
+            'card_info.first_name' => $request->first_name,
+            'card_info.middle_name' => $request->middle_name,
+            'card_info.last_name' => $request->last_name,
+            'card_info.suffix' => $request->suffix,
+            'card_info.maiden_name' => $request->maiden_name,
+            'card_info.accreditations' => $request->accreditations,
+            'card_info.preferred_name' => $request->preferred_name,
+            'card_info.pronouns' => $request->pronouns,
+            'card_info.title' => $request->title,
+            'card_info.department' => $request->department,
+            'card_info.company' => $request->company,
+            'card_info.headline' => $request->headline,
+        ]);
 
         // Return a JSON response for confirmation
         return response()->json(['selectedCardShape' => $selectedCardShape]);
