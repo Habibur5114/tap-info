@@ -161,8 +161,6 @@
             left: 10px;
         }
 
-
-
         .sticky-section {
             position: sticky;
             top: 0;
