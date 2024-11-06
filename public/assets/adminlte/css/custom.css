@@ -654,9 +654,8 @@ hr.divider {
     display: none;
 }
 
-.card_shape .form-check-input[type="radio"]:checked+.form-check-label {
-    color: var(--bg-primary);
-    border-color: var(--bg-primary);
+.form-control.is-invalid, .was-validated .form-control:invalid {
+    border-color: red !important;
 }
 
 .card_shape .form-check {

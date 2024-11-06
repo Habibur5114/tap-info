@@ -11,6 +11,14 @@
         body {
             overflow: hidden;
         }
+        .card_shape .form-check-input[type="radio"]:checked+.form-check-label {
+            color: var(--bg-primary);
+            /* border-color: var(--bg-primary); */
+        }
+        .card_shape .form-check-label {
+            color: var(--bg-primary);
+
+        }
     </style>
 @endpush
 @php
@@ -18,6 +26,7 @@
     $profileImage = session('card.profile_image');
     $coverImage = session('card.cover_photo');
     $cardInfo = session('card_info');
+    $selectedColor = session('selected_color');
 @endphp
 
 @section('content')
@@ -89,7 +98,7 @@
                                 </div>
                             </div>
                             {{-- save button --}}
-                            <div class="card_fixed_btn bg-white p-2 justify-content-end d-flex">
+                            <div class="card_fixed_btn bg-white p-2 justify-content-end d-flex z-3 position-relative">
                                 <button type="button" class="btn btn-light mr-4">Cancel</button>
                                 <button type="submit" class="btn btn-primary">Save</button>
                             </div>
@@ -419,6 +428,59 @@
                 .on('input', updateCardInfo);
         });
     </script>
+    {{-- Colour change --}}
+    <script>
+        $(document).ready(function() {
+            // Function to apply color based on the checked radio button
+            function applyColor() {
+                // Get the value of the selected (checked) color radio button
+                var selectedColor = $('input[name="color"]:checked').val();
+                console.log("Selected color:", selectedColor); // Log the selected color (for debugging)
+
+                // Apply color to the label of the checked radio button
+                $('.card_shape .form-check-input[type="radio"]').each(function() {
+                    var $label = $(this).next('.form-check-label'); // Get the associated label
+                    // If this radio button is checked, set the label's color to the selected color
+                    if ($(this).prop('checked')) {
+                    // If radio button is checked, apply the selected color
+                        $label.css({
+                            'color': selectedColor,          // Set label text color to the selected color
+                            'border-color': selectedColor    // Set border color of label to the selected color
+                        });
+                    } else {
+                        // If radio button is not checked, reset to default color
+                        $label.css({
+                            'color': selectedColor,    // Reset color to default for all unchecked labels
+
+                        });
+                    }
+                });
+                $('.shape svg path:last').css('fill', selectedColor);
+                $('.social_links a i').css('background-color', selectedColor);
+                // Send selected color to the server via AJAX
+                $.ajax({
+                    url: '{{route('user.card.card.info-update')}}', // Replace with your route URL
+                    method: 'POST',
+                    data: {
+                        color: selectedColor,
+                        _token: $('meta[name="csrf-token"]').attr('content') // Include CSRF token
+                    },
+                    success: function(response) {
+                        console.log("Color stored in session:", response);
+                    },
+                    error: function(xhr, status, error) {
+                        console.error("Error storing color:", error);
+                    }
+                });
+            }
+            // Call applyColor on page load to set the initial color for the checked radio button
+            applyColor();
+            // Listen for changes on the color radio buttons and apply the selected color
+            $('input[name="color"]').on('change', function() {
+                applyColor();  // Re-apply color when the user selects a new radio button
+            });
+        });
+    </script>
 
     {{-- Social account field --}}
     <script>
@@ -507,7 +569,7 @@
                                     <span class="input-group-text bg-white border-right-0">
                                         <i class="${iconClass}"></i>
                                     </span>
-                                    <input type="text" name="${socialType}" class="form-control" placeholder="${placeholderText[socialType]}" required>
+                                    <input type="text" name="${socialType}" class="form-control social-input" placeholder="${placeholderText[socialType]}" required autofocus>
                                     <div class="invalid-feedback">${validationMessage}</div>
                                 </div>
                             </div>
@@ -525,9 +587,24 @@
 
                 // Append the new field to the container
                 $('#sortable').append(newField);
+                $('#sortable').find('.social-input').last().focus();
+                  // Add focusout event to check if the input is empty when losing focus
+                $('#sortable').find('.social-input').last().on('focusout', function() {
+                    console.log('a');
+
+                    checkRequiredField(this);
+                });
             });
         });
 
+        // Check if field is empty and show validation message
+        function checkRequiredField(input) {
+            if (!input.value.trim()) {
+                $(input).addClass('is-invalid'); // Add Bootstrap's 'is-invalid' class to show error
+            } else {
+                $(input).removeClass('is-invalid');
+            }
+        }
         // Function to remove social fields
         function removeSocialField(button) {
             $(button).closest('.add_social_field').remove();
@@ -562,7 +639,6 @@
                 // Loop through each .social_wrap and check buttons inside it
                 $('.social_wrap').each(function() {
                     let sectionMatchFound = false;
-
                     // Loop through each button inside the current social_wrap
                     $(this).find('.btn-social, .btn-communication, .btn-conferencing, .btn-payment').each(function() {
                         let socialText = $(this).find('span').text().toLowerCase();
@@ -574,7 +650,6 @@
                             $(this).closest('li').hide();  // Hide if no match
                         }
                     });
-
                     // If no match was found in this social_wrap, hide the entire section
                     if (sectionMatchFound) {
                         $(this).show();  // Show the social_wrap if any match is found in it

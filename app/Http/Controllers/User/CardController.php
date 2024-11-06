@@ -139,6 +139,10 @@ class CardController extends Controller
             'card_info.headline' => $request->headline,
         ]);
 
+        if($request->input('color')){
+            $request->session()->put('selected_color', $request->input('color'));
+        }
+
         // Return a JSON response for confirmation
         return response()->json(['selectedCardShape' => $selectedCardShape]);
     }
@@ -445,5 +449,5 @@ class CardController extends Controller
         Toastr::success(trans('Your query is submitted'), trans('Success'), ["positionClass" => "toast-top-right"]);
         return redirect()->back();
     }
-    
+
 }

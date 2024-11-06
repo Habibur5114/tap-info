@@ -269,52 +269,52 @@
                 <div class="color_lists d-inline align-items-center">
                     <div class="form-check d-inline">
                         <input class="form-check-input" type="radio" name="color" id="color_1"
-                            value="#8f60DE">
+                            value="#8f60DE" {{isset($selectedColor) && $selectedColor == '#8f60DE' ? 'checked' : ''}} {{$selectedColor == Null ? 'checked' : ''}}>
                         <label class="form-check-label color_1" for="color_1"></label>
                     </div>
                     <div class="form-check d-inline">
                         <input class="form-check-input" type="radio" name="color" id="color_2"
-                            value="#3A59AE">
+                            value="#3A59AE" {{isset($selectedColor) && $selectedColor == '#3A59AE' ? 'checked' : ''}}>
                         <label class="form-check-label color_2" for="color_2"></label>
                     </div>
                     <div class="form-check d-inline">
                         <input class="form-check-input" type="radio" name="color" id="color_3"
-                            value="#628AF8">
+                            value="#628AF8" {{isset($selectedColor) && $selectedColor == '#628AF8' ? 'checked' : ''}}>
                         <label class="form-check-label color_3" for="color_3"></label>
                     </div>
                     <div class="form-check d-inline">
                         <input class="form-check-input" type="radio" name="color" id="color_4"
-                            value="#6DD3C7">
+                            value="#6DD3C7" {{isset($selectedColor) && $selectedColor == '#6DD3C7' ? 'checked' : ''}}>
                         <label class="form-check-label color_4" for="color_4"></label>
                     </div>
                     <div class="form-check d-inline">
                         <input class="form-check-input" type="radio" name="color" id="color_5"
-                            value="#3BB55D">
+                            value="#3BB55D" {{isset($selectedColor) && $selectedColor == '#3BB55D' ? 'checked' : ''}}>
                         <label class="form-check-label color_5" for="color_5"></label>
                     </div>
                     <div class="form-check d-inline">
                         <input class="form-check-input" type="radio" name="color" id="color_6"
-                            value="#FFC631">
+                            value="#FFC631" {{isset($selectedColor) && $selectedColor == '#FFC631' ? 'checked' : ''}}>
                         <label class="form-check-label color_6" for="color_6"></label>
                     </div>
                     <div class="form-check d-inline">
                         <input class="form-check-input" type="radio" name="color" id="color_7"
-                            value="#FF8C39">
+                            value="#FF8C39" {{isset($selectedColor) && $selectedColor == '#FF8C39' ? 'checked' : ''}}>
                         <label class="form-check-label color_7" for="color_7"></label>
                     </div>
                     <div class="form-check d-inline">
                         <input class="form-check-input" type="radio" name="color" id="color_8"
-                            value="#EA3A2E">
+                            value="#EA3A2E" {{isset($selectedColor) && $selectedColor == '#EA3A2E' ? 'checked' : ''}}>
                         <label class="form-check-label color_8" for="color_8"></label>
                     </div>
                     <div class="form-check d-inline">
                         <input class="form-check-input" type="radio" name="color" id="color_9"
-                            value="#EE85DD">
+                            value="#EE85DD" {{isset($selectedColor) && $selectedColor == '#EE85DD' ? 'checked' : ''}}>
                         <label class="form-check-label color_9" for="color_9"></label>
                     </div>
                     <div class="form-check d-inline">
                         <input class="form-check-input" type="radio" name="color" id="color_10"
-                            value="#4A4A4A">
+                            value="#4A4A4A" {{isset($selectedColor) && $selectedColor == '#4A4A4A' ? 'checked' : ''}}>
                         <label class="form-check-label color_10" for="color_10"></label>
                     </div>
                 </div>
