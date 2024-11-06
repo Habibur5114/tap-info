@@ -377,7 +377,7 @@
                 $('.preview__department').text(department);
                 $('.preview__company em').text(company);
                 $('.preview__headline').text(headline);
-                $('.preview_preferred_name').text(preferredName);
+                $('.preview__preferred__name').text(preferredName);
                 // Show or hide "Goes by" based on preferred name value
                 if (preferredName || pronouns) {
                     $('.preview__goes__by').show().addClass('d-inline'); // Show if preferred name is present
@@ -532,5 +532,58 @@
         function removeSocialField(button) {
             $(button).closest('.add_social_field').remove();
         }
+    </script>
+    <script>
+        $(document).ready(function() {
+            // When a social button is clicked
+            $('.btn-social, .btn-communication, .btn-conferencing, .btn-payment').on('click', function() {
+                // Get the data-social attribute of the clicked button
+                let socialPlatform = $(this).data('social');
+                // Get the text of the button
+                let socialName = $(this).find('span').text();
+
+                // Display the social platform name in the input field
+                $('#social').val(socialName);
+
+                // Optionally, log it to the console for debugging
+                console.log("Selected platform:", socialPlatform);
+
+                // Additional action can be added here (e.g., AJAX request, UI update, etc.)
+            });
+
+            // Search functionality to filter social media buttons
+            $('#social').on('keyup', function() {
+                // Get the search input value
+                let searchTerm = $(this).val().toLowerCase();
+
+                // Flag to track if any match was found
+                let matchFound = false;
+
+                // Loop through each .social_wrap and check buttons inside it
+                $('.social_wrap').each(function() {
+                    let sectionMatchFound = false;
+
+                    // Loop through each button inside the current social_wrap
+                    $(this).find('.btn-social, .btn-communication, .btn-conferencing, .btn-payment').each(function() {
+                        let socialText = $(this).find('span').text().toLowerCase();
+
+                        if (socialText.includes(searchTerm)) {
+                            $(this).closest('li').show();  // Show the list item if match found
+                            sectionMatchFound = true;  // Mark that a match was found in this section
+                        } else {
+                            $(this).closest('li').hide();  // Hide if no match
+                        }
+                    });
+
+                    // If no match was found in this social_wrap, hide the entire section
+                    if (sectionMatchFound) {
+                        $(this).show();  // Show the social_wrap if any match is found in it
+                    } else {
+                        $(this).hide();  // Hide the social_wrap if no matches are found inside
+                    }
+                });
+            });
+        });
+
     </script>
 @endpush

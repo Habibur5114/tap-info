@@ -4,6 +4,7 @@
     // dd($cardShapes);
     $shapeKeys = array_keys($cardShapes); // Get the keys for looping
     $selectedCardShape = session('card.card_shape', '1');
+    $cardInfo = session('card_info');
 @endphp
 
 <div class="card_infomation">
@@ -217,7 +218,8 @@
                 </div>
                 <label class="custom_file text-center m-0 position-relative overflow-hidden" for="profile_image">
                     <div class="">
-                        <img src="{{ session('card.profile_image') ? asset(session('card.profile_image')) : asset('assets/images/icons/plus.svg') }}" alt="Profile Picture" id="avatar">
+                        <img src="{{ session('card.profile_image') ? asset(session('card.profile_image')) : asset('assets/images/icons/plus.svg') }}"
+                                alt="Profile Picture" id="avatar">
                         <span>Profile Picture</span>
                     </div>
                 </label>
@@ -403,55 +405,55 @@
             <div class="col-sm-6 col-lg-12 col-xl-6">
                 <div class="form-group">
                     <label for="prefix" class="form-label">Prefix</label>
-                    <input type="text" class="form-control" id="prefix" name="prefix">
+                    <input type="text" class="form-control" id="prefix" name="prefix" value="{{ session('card_info.prefix', old('prefix')) }}">
                 </div>
             </div>
             <div class="col-sm-6 col-lg-12 col-xl-6">
                 <div class="form-group">
                     <label for="firstname" class="form-label">First Name</label>
-                    <input type="text" class="form-control" id="firstname" name="firstname">
+                    <input type="text" class="form-control" id="firstname" name="firstname" value="{{ session('card_info.first_name', old('first_name')) }}">
                 </div>
             </div>
             <div class="col-sm-6 col-lg-12 col-xl-6">
                 <div class="form-group">
                     <label for="middlename" class="form-label">Middle Name</label>
-                    <input type="text" class="form-control" id="middlename" name="middlename">
+                    <input type="text" class="form-control" id="middlename" name="middlename" value="{{ session('card_info.middle_name', old('middle_name')) }}">
                 </div>
             </div>
             <div class="col-sm-6 col-lg-12 col-xl-6">
                 <div class="form-group">
                     <label for="lastname" class="form-label">Last Name</label>
-                    <input type="text" class="form-control" id="lastname" name="lastname">
+                    <input type="text" class="form-control" id="lastname" name="lastname" value="{{ session('card_info.last_name', old('last_name')) }}">
                 </div>
             </div>
             <div class="col-sm-6 col-lg-12 col-xl-6">
                 <div class="form-group">
                     <label for="suffix" class="form-label">Suffix</label>
-                    <input type="text" class="form-control" id="suffix" name="suffix">
+                    <input type="text" class="form-control" id="suffix" name="suffix"  value="{{ session('card_info.suffix', old('suffix')) }}">
                 </div>
             </div>
             <div class="col-sm-6 col-lg-12 col-xl-6">
                 <div class="form-group">
                     <label for="accreditations" class="form-label">Accreditations</label>
-                    <input type="text" class="form-control" id="accreditations" name="accreditations">
+                    <input type="text" class="form-control" id="accreditations" name="accreditations" value="{{ session('card_info.accreditations', old('accreditations')) }}">
                 </div>
             </div>
             <div class="col-sm-6 col-lg-12 col-xl-6">
                 <div class="form-group">
                     <label for="preferredname" class="form-label">Preferred Name</label>
-                    <input type="text" class="form-control" id="preferredname" name="preferredname">
+                    <input type="text" class="form-control" id="preferredname" name="preferredname" value="{{ session('card_info.preferred_name', old('preferred_name')) }}">
                 </div>
             </div>
             <div class="col-sm-6 col-lg-12 col-xl-6">
                 <div class="form-group">
                     <label for="maidenName" class="form-label">Maiden Name</label>
-                    <input type="text" class="form-control" id="maidenName" name="maidenName">
+                    <input type="text" class="form-control" id="maidenName" name="maidenName" value="{{ session('card_info.maiden_name', old('maiden_name')) }}">
                 </div>
             </div>
             <div class="col-sm-6 col-lg-12 col-xl-6">
                 <div class="form-group">
                     <label for="pronouns" class="form-label">Pronouns</label>
-                    <input type="text" class="form-control" id="pronouns" name="pronouns">
+                    <input type="text" class="form-control" id="pronouns" name="pronouns" value="{{ session('card_info.pronouns', old('pronouns')) }}">
                 </div>
             </div>
         </div>
@@ -464,25 +466,25 @@
             <div class="col-sm-6 col-lg-12 col-xl-6">
                 <div class="form-group">
                     <label for="company" class="form-label">Company</label>
-                    <input type="text" class="form-control" id="company" name="company">
+                    <input type="text" class="form-control" id="company" name="company" value="{{ session('card_info.company', old('company')) }}">
                 </div>
             </div>
             <div class="col-sm-6 col-lg-12 col-xl-6">
                 <div class="form-group">
                     <label for="department" class="form-label">Department</label>
-                    <input type="text" class="form-control" id="department" name="department">
+                    <input type="text" class="form-control" id="department" name="department" value="{{ session('card_info.department', old('department')) }}">
                 </div>
             </div>
             <div class="col-sm-6 col-lg-12 col-xl-6">
                 <div class="form-group">
                     <label for="title" class="form-label">Title</label>
-                    <textarea name="title" id="title" cols="30" rows="3" class="form-control"></textarea>
+                    <textarea name="title" id="title" cols="30" rows="3" class="form-control">{{ session('card_info.title', old('title')) }}</textarea>
                 </div>
             </div>
             <div class="col-sm-6 col-lg-12 col-xl-6">
                 <div class="form-group">
                     <label for="headline" class="form-label">Headline</label>
-                    <textarea name="headline" id="headline" cols="30" rows="3" class="form-control"></textarea>
+                    <textarea name="headline" id="headline" cols="30" rows="3" class="form-control">{{ session('card_info.headline', old('headline')) }}</textarea>
                 </div>
             </div>
         </div>

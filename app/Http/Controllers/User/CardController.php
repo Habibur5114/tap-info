@@ -445,4 +445,5 @@ class CardController extends Controller
         Toastr::success(trans('Your query is submitted'), trans('Success'), ["positionClass" => "toast-top-right"]);
         return redirect()->back();
     }
+    
 }

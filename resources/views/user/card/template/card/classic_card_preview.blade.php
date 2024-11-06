@@ -2,7 +2,7 @@
     <div class="card_preview">
         <div class="position-relative">
             <div class="cover_photo">
-                <img src="{{ $coverImage ? asset($coverImage) : asset('assets/images/about.jpg') }}" class="img-fluid" alt="Cover">
+                <img src="{{ $coverImage ? asset($coverImage) : asset('assets/images/about.jpg') }}" class="img-fluid w-100" alt="Cover">
                 <div class="shape">
                     <div class="position-relative">
                         <svg preserveAspectRatio="xMinYMax meet" viewBox="0 0 246 57"
@@ -25,18 +25,25 @@
                 </div>
             </div>
         </div>
+        {{-- @dd($cardInfo['title']) --}}
         <div class="p-3 bg-white">
             <div class="card_info mb-4">
                 <h2 class="preview__name" id="preview_name">
-                    {{$cardInfo['prefix'] ?? $cardInfo['prefix']}}
+                    {{isset($cardInfo['prefix']) ? $cardInfo['prefix'] : ''}} {{isset($cardInfo['first_name']) ? $cardInfo['first_name'] : ''}}
+                    {{isset($cardInfo['middle_name']) ? $cardInfo['middle_name'] : ''}} {{isset($cardInfo['last_name']) ? $cardInfo['last_name'] : ''}}
+                    {{isset($cardInfo['suffix']) ? $cardInfo['suffix'] : ''}}
+                    @if(isset($cardInfo['maiden_name']) && $cardInfo['maiden_name'])
+                        ({{ $cardInfo['maiden_name'] }})
+                    @endif
+                    <small>{{isset($cardInfo['accreditations']) ? $cardInfo['accreditations'] : ''}}</small>
                 </h2>
-                <h5 class="preview__title" id="preview_title"></h5>
-                <h4 class="preview__department" id="preview_department"></h4>
-                <h6 class="preview__company" id="preview_company"><em></em></h6>
+                <h5 class="preview__title" id="preview_title">{{isset($cardInfo['title']) ? $cardInfo['title'] : ''}}</h5>
+                <h4 class="preview__department" id="preview_department">{{isset($cardInfo['department']) ? $cardInfo['department'] : ''}}</h4>
+                <h6 class="preview__company" id="preview_company"><em>{{isset($cardInfo['company']) ? $cardInfo['company'] : ''}}</em></h6>
             </div>
             <div class="mb-2">
                 <div class="headline mb-4 preview__headline" id="preview_headline">
-
+                    {{isset($cardInfo['headline']) ? $cardInfo['headline'] : ''}}
                 </div>
                 <div class="goes_by_info">
                     <div>
@@ -49,8 +56,14 @@
                             </svg>
                             <span class="goes_by">Goes by</span>
                         </div>
-                        <span class="preferred_name preview__preferred__name" id="preview_preferred_name"></span>
-                        <span class="pronouns_name preview__pronouns__name" id="preview_pronouns_name"><em></em></span>
+                        <span class="preferred_name preview__preferred__name" id="preview_preferred_name">{{isset($cardInfo['preferred_name']) ? $cardInfo['preferred_name'] : ''}}</span>
+                        <span class="pronouns_name preview__pronouns__name" id="preview_pronouns_name">
+                            <em>
+                                @if(isset($cardInfo['pronouns']) && $cardInfo['pronouns'])
+                                    ({{isset($cardInfo['pronouns']) ? $cardInfo['pronouns'] : ''}})
+                                @endif
+                            </em>
+                        </span>
                     </div>
                 </div>
             </div>

@@ -471,4 +471,5 @@ return [
     'seo_meta_description' => 'SEO Meta Description',
     'seo_keywords' => 'SEO Keywords',
     'copy_right_text' => 'Copy Right Text',
+    'rights_reserved' => 'All rights reserved',
 ];
