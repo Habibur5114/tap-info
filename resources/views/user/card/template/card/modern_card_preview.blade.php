@@ -75,7 +75,7 @@
         </div>
         <div class="social_links bg-white">
             <ul class="m-0 pl-0">
-                <li>
+                {{-- <li>
                     <a href="#" class="d-flex  align-items-center">
                         <i class="fas fa-globe"></i>
                         Website
@@ -98,7 +98,7 @@
                         <i class="fab fa-x-twitter"></i>
                         Twitter
                     </a>
-                </li>
+                </li> --}}
             </ul>
         </div>
     </div>

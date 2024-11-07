@@ -9,6 +9,8 @@ use App\Models\Card;
 use App\Models\Inquiry;
 use App\Models\SocialIcon;
 use App\Mail\VcardContact;
+use App\Models\FieldSection;
+use App\Models\FieldsSection;
 use Brian2694\Toastr\Facades\Toastr;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
@@ -44,7 +46,8 @@ class CardController extends Controller
     public function create()
     {
         $title = __('main.create_card');
-        return view('user.card.create', compact('title'));
+        $sections = FieldsSection::with('inputs')->where('status', '1')->get();
+        return view('user.card.create', compact('title', 'sections'));
     }
 
     public function updateCardinfo(Request $request)

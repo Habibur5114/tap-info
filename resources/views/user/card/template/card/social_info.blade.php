@@ -137,8 +137,32 @@
                             class="form-control" placeholder="Search">
                     </div>
                 </div>
+                @foreach($sections as $section)
+                    <div class="mb-3">
+                        <div class="social_wrap">
+                            <h6 class="mb-2">{{ $section->name }}</h6>
+                            <ul>
+                                @foreach($section->inputs as $input)
+                                <li>
+                                    <button type="button" class="btn btn-social"
+                                    data-social="{{ $input->name }}"
+                                    data-placeholder="{{ $input->placeholder }}"
+                                    data-type="{{ $input->type }}"
+                                    data-label-type="{{ $input->label_type }}"
+                                        @if($input->label_type === 'dropdown')
+                                            data-label-dropdown-options="{{ json_encode($input->label_dropdown_options) }}"
+                                        @endif >
+                                        <i class="{{ $input->icon ?? '' }}"></i>
+                                        <span>{{ Str::ucfirst($input->name)  }}</span>
+                                    </button>
+                                </li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    </div>
+                @endforeach
                 {{-- most popular --}}
-                <div class="mb-3">
+                {{-- <div class="mb-3">
                     <div class="social_wrap">
                         <h6 class="mb-2">Most Popular</h6>
                         <ul>
@@ -180,10 +204,10 @@
                             </li>
                         </ul>
                     </div>
-                </div>
+                </div> --}}
 
                 {{-- social --}}
-                <div class="mb-3">
+                {{-- <div class="mb-3">
                     <div class="social_wrap">
                         <h6 class="mb-2">Social</h6>
                         <ul>
@@ -237,10 +261,10 @@
                             </li>
                         </ul>
                     </div>
-                </div>
+                </div> --}}
 
                 {{-- Communication --}}
-                <div class="mb-3">
+                {{-- <div class="mb-3">
                     <div class="social_wrap">
                         <h6 class="mb-2">Communication</h6>
                         <ul>
@@ -294,10 +318,10 @@
                             </li>
                         </ul>
                     </div>
-                </div>
+                </div> --}}
 
                 {{-- Conferencing --}}
-                <div class="mb-3">
+                {{-- <div class="mb-3">
                     <div class="social_wrap">
                         <h6 class="mb-2">Conferencing</h6>
                         <ul>
@@ -333,10 +357,10 @@
                             </li>
                         </ul>
                     </div>
-                </div>
+                </div> --}}
 
                 {{-- Payment --}}
-                <div class="mb-3">
+                {{-- <div class="mb-3">
                     <div class="social_wrap">
                         <h6 class="mb-2">Payment</h6>
                         <ul>
@@ -366,11 +390,11 @@
                             </li>
                         </ul>
                     </div>
-                </div>
+                </div> --}}
 
 
                 {{-- Video --}}
-                <div class="mb-3">
+                {{-- <div class="mb-3">
                     <div class="social_wrap">
                         <h6 class="mb-2">Video</h6>
                         <ul>
@@ -400,10 +424,10 @@
                             </li>
                         </ul>
                     </div>
-                </div>
+                </div> --}}
 
                 {{-- Music --}}
-                <div class="mb-3">
+                {{-- <div class="mb-3">
                     <div class="social_wrap">
                         <h6 class="mb-2">Music</h6>
                         <ul>
@@ -427,10 +451,10 @@
                             </li>
                         </ul>
                     </div>
-                </div>
+                </div> --}}
 
                 {{-- Design --}}
-                <div class="mb-3">
+                {{-- <div class="mb-3">
                     <div class="social_wrap">
                         <h6 class="mb-2">Design</h6>
                         <ul>
@@ -448,10 +472,10 @@
                             </li>
                         </ul>
                     </div>
-                </div>
+                </div> --}}
 
                 {{-- Gaming --}}
-                <div class="mb-3">
+                {{-- <div class="mb-3">
                     <div class="social_wrap">
                         <h6 class="mb-2">Gaming</h6>
                         <ul>
@@ -481,10 +505,10 @@
                             </li>
                         </ul>
                     </div>
-                </div>
+                </div> --}}
 
                 {{-- others --}}
-                <div class="mb-3">
+                {{-- <div class="mb-3">
                     <div class="social_wrap">
                         <h6 class="mb-2">Other</h6>
                         <ul>
@@ -556,7 +580,7 @@
                             </li>
                         </ul>
                     </div>
-                </div>
+                </div> --}}
 
             </div>
         </div>

@@ -7,6 +7,8 @@
 
 @push('style')
     <link rel="stylesheet" href="{{ asset('assets/css/cropper.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/css/intlTelInput.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
     <style>
         body {
             overflow: hidden;
@@ -142,6 +144,8 @@
 
 @push('script')
     <script src="{{ asset('assets/js/cropper.js') }}"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/intlTelInput.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
     <script>
         // tooltip
         $(function() {
@@ -451,7 +455,6 @@
                         // If radio button is not checked, reset to default color
                         $label.css({
                             'color': selectedColor,    // Reset color to default for all unchecked labels
-
                         });
                     }
                 });
@@ -485,68 +488,34 @@
     {{-- Social account field --}}
     <script>
         $(document).ready(function() {
-            // Function to handle adding social media input fields
-            $('.btn-social, .btn-communication, .btn-payment, .btn-conferencing').on('click', function() {
-                var socialName = $(this).text().trim(); // Get the name of the social media
-                var socialType = $(this).data(
-                'social'); // Get the data-social attribute for the social media type
-                var iconClass = $(this).find('i').attr('class'); // Get the icon class
+            var fieldCounter = 0;
+            $('.btn-social').on('click', function() {
+                var socialName = $(this).text().trim();
+                var socialType = $(this).data('social');
 
-                // Define specific placeholder text based on social type
-                var placeholderText = {
-                    website: "www.example.com",
-                    link: "www.example.com",
-                    instagram: "@username",
-                    email: "user@example.com",
-                    linkedin: "linkedin.com/in/name",
-                    facebook: "facebook.com/taponlink",
-                    xcom: '@username',
-                    snapchat: 'username',
-                    pinterest: 'username',
-                    tiktok: '@username',
-                    xing: 'xing.com/profile/taponlink',
-                    whatsapp: '12345678',
-                    telegram: '@username',
-                    discord: 'discord.gg/taponlink',
-                    wechat: '',
-                    line: 'line.me/R/ti/p/taponlink',
-                    signal: '',
-                    zoom: 'zoom.us/j/12345678910',
-                    teams: 'teams.microsoft.com/l/chat/0/0?users=taponlink',
-                    meet: 'meet.google.com/taponlink',
-                    skype: '',
-                    webex: 'webex.com/meet/taponlink',
-                    venmo: 'username',
-                    paypal: 'username',
-                    cashapp: '$username',
-                    zelle: '',
-                    youtube: 'youtu.be/taponlink',
-                    vimeo: 'vimeo.com/taponlink',
-                    twitch: 'twitch.tv/taponlink',
-                    spotify: 'open.spotify.com/album/taponlink',
-                    applemusic: 'music.apple.com/album/taponlink',
-                    soundcloud: 'soundcloud.com/taponlink',
-                    behance: 'behance.net/taponlink',
-                    dribbble: 'dribbble.com/taponlink',
-                    psn: '',
-                    xboxlive: '',
-                    nintendo: '',
-                    github: 'username',
-                    calendly: 'calendly.com/taponlink',
-                    pdf: '',
-                    patreon: 'patreon.com/taponlink',
-                    bookings: 'outlook.office365.com/owa/calendar/taponlink/bookings',
-                    note: '',
-                    yelp: 'yelp.com/biz/taponlink',
-                    address: '',
-                    importantdate: ''
-                    // Add more as needed
-                };
+                var iconClass = $(this).find('i').attr('class');
 
-                // Define the validation message for required fields
+                // Retrieve additional data attributes
+                var placeholder = $(this).data('placeholder') || "Enter here";
+                var inputType = $(this).data('type') || "text";
+
+                var labelType = $(this).data('label-type');
+
+                // Parse labelDropdownOptions as a JSON array
+                var labelDropdownOptions = [];
+                if (labelType === 'dropdown') {
+                    var options = $(this).data('label-dropdown-options');
+                    if (options) {
+                        labelDropdownOptions = JSON.parse(options); // Parse the JSON string to an array
+                        // console.log(labelDropdownOptions);
+                    }
+                }
                 var validationMessage = "This field is required.";
 
-                // Create a new social input field with unique placeholders
+                // Increment the counter to generate a unique identifier
+                fieldCounter++;
+
+                // Create a new input field with dynamic attributes
                 var newField = `
                     <div class="add_social_field mb-3 bg-white border-light p-3 shadow-sm">
                         <div class="d-flex align-items-center justify-content-between mb-3">
@@ -563,54 +532,155 @@
                             </div>
                         </div>
                         <div class="input-form">
-                            <!-- Input field for the social link -->
                             <div class="form-group">
                                 <div class="input-group">
                                     <span class="input-group-text bg-white border-right-0">
                                         <i class="${iconClass}"></i>
                                     </span>
-                                    <input type="text" name="${socialType}" class="form-control social-input" placeholder="${placeholderText[socialType]}" required autofocus>
+                                       ${socialType === "note" || socialType === "address"
+                                            ? `<textarea id="input_${socialType}_${fieldCounter}" name="${socialType}_${fieldCounter}" class="form-control social-input ${socialType}" placeholder="${placeholder}" required></textarea>`
+                                            : inputType === "date"
+                                                ? `<input id="input_${socialType}_${fieldCounter}" type="text" name="${socialType}_${fieldCounter}" class="form-control social-input ${socialType} datetime-picker" placeholder="${placeholder}" required>`
+                                                : `<input id="input_${socialType}_${fieldCounter}" type="text" name="${socialType}_${fieldCounter}" class="form-control social-input ${socialType}" placeholder="${placeholder}" required autofocus>`}
+                                        ${socialName.toLowerCase() === "phone" ? `<input type="hidden" name="${socialType}_country_code_${fieldCounter}" class="country-code">` : ""}
                                     <div class="invalid-feedback">${validationMessage}</div>
                                 </div>
                             </div>
-                            <!-- Optional display text or label for the social media field -->
-                            <div class="form-group m-0">
-                                <div class="input-group">
-                                    <span class="input-group-text bg-white border-right-0" data-toggle="tooltip" data-placement="top" title="This is the text that appears on the card">
-                                        <img src="{{ asset('assets/images/icons/info.svg') }}" alt="info">
-                                    </span>
-                                    <input type="text" name="${socialType}_display" class="form-control" placeholder="Display Text">
-                                </div>
-                            </div>
+                            ${generateLabelField(labelType, labelDropdownOptions, fieldCounter)}
                         </div>
                     </div>`;
 
-                // Append the new field to the container
                 $('#sortable').append(newField);
-                $('#sortable').find('.social-input').last().focus();
-                  // Add focusout event to check if the input is empty when losing focus
-                $('#sortable').find('.social-input').last().on('focusout', function() {
-                    console.log('a');
 
+                // Initialize the flatpickr datetime picker for date fields
+                if (inputType === "date") {
+                    console.log(inputType);
+
+                    $('.datetime-picker').flatpickr({
+                        enableTime: false,
+                        dateFormat: "Y-m-d",
+                    });
+                }
+
+                // If socialName is "phone", initialize the intl-tel-input on the input field
+                if (socialName.toLowerCase() === "phone") {
+                    console.log(socialName.toLowerCase());
+                    initializePhoneFields();
+                }
+                // Append the new field to the container
+                // $('#sortable').append(newField);
+                if (inputType != 'date') {
+                    $('#sortable').find('.social-input').last().focus();
+                }
+
+                // Add focusout event for validation
+                $('#sortable').find('.social-input').last().on('focusout', function() {
                     checkRequiredField(this);
+                });
+
+                addSocialLinkToList(iconClass, socialName, fieldCounter);
+
+                $(`#lable_${fieldCounter}`).on('input', function() {
+                    var updatedValue = $(this).val();
+                    updateSocialLink(fieldCounter, updatedValue);
                 });
             });
         });
 
-        // Check if field is empty and show validation message
+        // Function to initialize intl-tel-input for all phone fields
+        function initializePhoneFields() {
+            // Loop through all inputs with class 'phone' and initialize intl-tel-input
+            $('.social-input.phone').each(function() {
+                if (!$(this).data('iti')) { // Only initialize if not already initialized
+                    // Initialize intl-tel-input on the phone input
+                    var iti = intlTelInput(this, {
+                        initialCountry: "auto", // Auto-detect the country
+                        geoIpLookup: function(callback) {
+                            $.get("https://ipinfo.io?token=004e35e9856277", function() {}, "jsonp")
+                                .always(function(resp) {
+                                    var countryCode = (resp && resp.country) ? resp.country : "us";
+                                    callback(countryCode);
+                                });
+                        },
+                        utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/utils.js" // Required for formatting
+                    });
+                    // Attach the iti instance to the input element's data for later access
+                    $(this).data('iti', iti);
+                    // Get the corresponding hidden input for the country code
+                    var countryCodeInput = $(this).closest('.form-group').find('.country-code');
+                    // Set the initial country code in the hidden field
+                    var initialCountryCode = iti.getSelectedCountryData().dialCode;
+                    countryCodeInput.val(`+${initialCountryCode}`);
+
+                    // Update hidden country code input when the country changes
+                    $(this).on("countrychange", function() {
+                        var selectedCountryCode = iti.getSelectedCountryData().dialCode;
+                        countryCodeInput.val(`+${selectedCountryCode}`);
+                    });
+                }
+            });
+        }
+
+        // Function to generate label field based on label type
+        function generateLabelField(labelType, options, fieldCounter) {
+
+            if (typeof options === "string") {
+                options = JSON.parse(options);  // Convert string to array
+            }
+            if (labelType.trim() == "dropdown" && Array.isArray(options) && options.length > 0) {
+                var dropdown = `<div class="form-group m-0"><select id="lable_${fieldCounter}" name="label_${fieldCounter}" class="form-control">
+                                    <option value="">No Label</option>`;
+                options.forEach(option => {
+                    dropdown += `<option value="${option}">${option}</option>`;
+                });
+                dropdown += `</select></div>`;
+                return dropdown;  // Return the dropdown
+            } else {
+                console.log('Else block triggered: labelType is not dropdown or options are invalid.');
+                return `
+                    <div class="form-group m-0">
+                        <input type="text" id="lable_${fieldCounter}" name="label_${fieldCounter}" class="form-control" placeholder="Display Text">
+                    </div>`;  // Return default text input if not a dropdown
+            }
+        }
+
+        // Function to validate if field is empty
         function checkRequiredField(input) {
             if (!input.value.trim()) {
-                $(input).addClass('is-invalid'); // Add Bootstrap's 'is-invalid' class to show error
+                $(input).addClass('is-invalid');
             } else {
                 $(input).removeClass('is-invalid');
             }
         }
+
         // Function to remove social fields
         function removeSocialField(button) {
             $(button).closest('.add_social_field').remove();
         }
+        function addSocialLinkToList(iconClass, socialName, fieldCounter) {
+            var labelValue = $(`#input_label_${fieldCounter}`).val() || `Label for ${fieldCounter}`;
+            var socialLinkHtml = `
+                <li id="social_link_${fieldCounter}">
+                    <a href="#" class="d-flex align-items-center">
+                        <i class="${iconClass}"></i>
+                        <span class='label_data_${fieldCounter}'></span>
+                    </a>
+                </li>`;
+
+            // Append the new social link to the social links list
+            $('.social_links ul').append(socialLinkHtml);
+        }
+        function updateSocialLink(fieldCounter, updatedValue) {
+            var socialLinkItem = $(`#social_link_${fieldCounter}`);
+            if (socialLinkItem.length) {
+                socialLinkItem.find(`.label_data_${fieldCounter}`).text(updatedValue);
+            }
+
+        }
+
+
     </script>
-    <script>
+    {{-- <script>
         $(document).ready(function() {
             // When a social button is clicked
             $('.btn-social, .btn-communication, .btn-conferencing, .btn-payment').on('click', function() {
@@ -660,5 +730,5 @@
             });
         });
 
-    </script>
+    </script> --}}
 @endpush
