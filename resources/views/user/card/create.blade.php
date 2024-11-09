@@ -21,6 +21,9 @@
             color: var(--bg-primary);
 
         }
+        .iti--allow-dropdown input,.iti--allow-dropdown input[type=tel],.iti--allow-dropdown input[type=text],.iti--separate-dial-code input,.iti--separate-dial-code input[type=tel],.iti--separate-dial-code input[type=text] {
+            border-radius: 0px 5px 5px 0px;
+        }
     </style>
 @endpush
 @php
@@ -439,9 +442,6 @@
             function applyColor() {
                 // Get the value of the selected (checked) color radio button
                 var selectedColor = $('input[name="color"]:checked').val();
-                console.log("Selected color:", selectedColor); // Log the selected color (for debugging)
-
-                // Apply color to the label of the checked radio button
                 $('.card_shape .form-check-input[type="radio"]').each(function() {
                     var $label = $(this).next('.form-check-label'); // Get the associated label
                     // If this radio button is checked, set the label's color to the selected color
@@ -469,7 +469,6 @@
                         _token: $('meta[name="csrf-token"]').attr('content') // Include CSRF token
                     },
                     success: function(response) {
-                        console.log("Color stored in session:", response);
                     },
                     error: function(xhr, status, error) {
                         console.error("Error storing color:", error);
@@ -497,7 +496,9 @@
                 var label_dropdown_options = $(this).data('label_dropdown_options');
                 var icon = $(this).data('icon');
                 var id = $(this).data('id');
-      
+                var baseLink = $(this).data('baselink');
+
+
 
                 // var socialName = $(this).text().trim();
                 // var socialType = $(this).data('social');
@@ -512,27 +513,24 @@
 
                 // Parse labelDropdownOptions as a JSON array
                 var labelDropdownOptions = [];
-                if (label_type === 'dropdown') {     
+                if (label_type === 'dropdown') {
                     if (label_dropdown_options) {
                         labelDropdownOptions = JSON.parse(label_dropdown_options); // Parse the JSON string to an array
                         // console.log(labelDropdownOptions);
                     }
                 }
-
                 var validationMessage = "This field is required.";
-
                 // Increment the counter to generate a unique identifier
                 fieldCounter++;
-
                 // Create a new input field with dynamic attributes
                 var newField = `
-                    <div class="add_social_field mb-3 bg-white border-light p-3 shadow-sm">
+                    <div class="add_social_field mb-3 bg-white border-light p-3 shadow-sm" data-fieldcounter="${fieldCounter}">
                         <div class="d-flex align-items-center justify-content-between mb-3">
                             <div class="d-flex align-items-center">
                                 <div class="sort_bar mr-3">
                                     <img src="{{ asset('assets/images/icons/sort.svg') }}" alt="Sort">
                                 </div>
-                                <div class="social_name">${name}</div>
+                                <div class="social_name">${name.charAt(0).toUpperCase() + name.slice(1)}</div>
                             </div>
                             <div class="close">
                                 <button type="button" class="remove border-0 bg-transparent" onclick="removeSocialField(this)">
@@ -550,7 +548,7 @@
                                             ? `<textarea id="input_${type}_${fieldCounter}" name="${type}_${fieldCounter}" class="form-control social-input ${type}" placeholder="${placeholder}" required></textarea>`
                                             : type === "date"
                                                 ? `<input id="input_${type}_${fieldCounter}" type="text" name="${type}_${fieldCounter}" class="form-control social-input ${type} datetime-picker" placeholder="${placeholder}" required>`
-                                                : `<input id="input_${type}_${fieldCounter}" type="text" name="${type}_${fieldCounter}" class="form-control social-input ${type}" placeholder="${placeholder}" required autofocus>`}
+                                                : `<input id="input_${type}_${fieldCounter}" type="${type === 'link' ? 'url' : type === 'username' ? 'text' : type === 'email' ? 'email'  : 'text'}" name="${type}_${fieldCounter}" class="form-control social-input social_input_${fieldCounter} ${type}" placeholder="${placeholder}" data-name=${name} ${baseLink ? `data-base_url=${baseLink}` : ''}  required autofocus>`}
                                         ${type === "phone" ? `<input type="hidden" name="${type}_country_code_${fieldCounter}" class="country-code">` : ""}
                                     <div class="invalid-feedback">${validationMessage}</div>
                                 </div>
@@ -560,6 +558,18 @@
                     </div>`;
 
                 $('#sortable').append(newField);
+                $(document).on('input', '.social_input_' + fieldCounter, function() {
+                    var inputValue = $(this).val();
+
+                    // If the input value doesn't start with 'https://', prepend the baseLink
+                    if(type === 'username'){
+                        console.log(type);
+
+                        if (inputValue && !inputValue.startsWith('https://') && baseLink) {
+                            $(this).val(baseLink + inputValue);
+                        }
+                    }
+                });
 
                 // Initialize the flatpickr datetime picker for date fields
                 if (type === "date") {
@@ -570,7 +580,6 @@
                         dateFormat: "Y-m-d",
                     });
                 }
-
                 // If socialName is "phone", initialize the intl-tel-input on the input field
                 if (type === "phone") {
                     // console.log(socialName.toLowerCase());
@@ -621,7 +630,6 @@
                     // Set the initial country code in the hidden field
                     var initialCountryCode = iti.getSelectedCountryData().dialCode;
                     countryCodeInput.val(`+${initialCountryCode}`);
-
                     // Update hidden country code input when the country changes
                     $(this).on("countrychange", function() {
                         var selectedCountryCode = iti.getSelectedCountryData().dialCode;
@@ -649,7 +657,7 @@
                 console.log('Else block triggered: labelType is not dropdown or options are invalid.');
                 return `
                     <div class="form-group m-0">
-                        <input type="text" id="lable_${fieldCounter}" name="label_${fieldCounter}" class="form-control display_text" placeholder="Display Text" data-fieldcounter=${fieldCounter} />
+                        <input type="text" id="lable_${fieldCounter}" name="label_${fieldCounter}" class="form-control display_text display_text_${fieldCounter}" placeholder="Display Text" data-fieldcounter=${fieldCounter} />
                     </div>`;  // Return default text input if not a dropdown
             }
         }
@@ -665,39 +673,72 @@
 
         // Function to remove social fields
         function removeSocialField(button) {
-            $(button).closest('.add_social_field').remove();
+            // $(button).closest('.add_social_field');
+            var socialField = $(button).closest('.add_social_field');
+
+            var fieldCounter = socialField.data('fieldcounter');
+
+            // Remove the social field from the form
+            socialField.remove();
+
+            // Remove the corresponding <li> element from the social links list
+            $('.social_links .m-0 li').each(function() {
+                // Match the fieldCounter of the <li> to the social field
+                if ($(this).data('fieldcounter') === fieldCounter) {
+                    $(this).remove(); // Remove the <li> corresponding to the social field
+                }
+            });
+
         }
         function addSocialLinkToList(iconClass, socialName, fieldCounter) {
             var labelValue = $(`#input_label_${fieldCounter}`).val() || `Label for ${fieldCounter}`;
+
             var socialLinkHtml = `
-                <li id="social_link_${fieldCounter}">
+                <li id="social_link_${fieldCounter}" data-fieldcounter=${fieldCounter}>
                     <a href="#" class="d-flex align-items-center">
                         <i class="${iconClass}"></i>
                         <span class='label_data_${fieldCounter}'></span>
                     </a>
                 </li>`;
-
             // Append the new social link to the social links list
             $('.social_links ul').append(socialLinkHtml);
         }
-        // function updateSocialLink(fieldCounter, updatedValue) {
-        //     var socialLinkItem = $(`#social_link_${fieldCounter}`);
-        //     if (socialLinkItem.length) {
-        //         socialLinkItem.find(`.label_data_${fieldCounter}`).text(updatedValue);
-        //     }
 
-        // }
-
+        // shows social icon and text in preview
         $(document).on('input','.display_text', function(){
             var display_text = $(this).val();
             var fieldCounter = $(this).data('fieldcounter');
-            // alert(1);
-            // alert(fieldCounter);
             var outputClass = '.label_data_'+fieldCounter;
-            // alert(outputClass);
             $(outputClass).text(display_text);
-            // alert(1);
         })
+
+        // Event listener for dynamically updating the display area with formatted input values
+        $(document).on('input', `.social-input`, function() {
+            const fieldCounter = $(this).attr('id').split('_').pop();
+            var outputClass = '.label_data_'+fieldCounter;
+            var name = $(this).data('name');
+
+
+            let inputValue = $(this).val();
+
+            const types = ['link', 'username', 'email', 'number', 'date', 'note', 'address', 'pdf', 'phone'];
+            const type = types.find(t => $(this).hasClass(t)) || null;
+
+            // const type = $(this).hasClass('link') ? 'link' : $(this).hasClass('username') ? 'username' : null;
+            if (type === 'link') {
+                inputValue = inputValue.replace(/^https?:\/\//, '');
+            } else if (type === 'username') {
+                if (name === 'instagram' || name === 'x.com' || name === 'tiktok') {
+                    inputValue = '@' + inputValue.replace(/^(https?:\/\/)?[^/]+\//, '').split('/').pop();
+                } else {
+                    inputValue = inputValue.replace(/^(https?:\/\/)?[^/]+\//, '').split('/').pop();
+                }
+                // inputValue = inputValue.replace(/^(https?:\/\/)?[^/]+\//, '').split('/').pop();
+            }
+
+            $(`.display_text_${fieldCounter}`).val(inputValue);
+            $(outputClass).text(inputValue);
+        });
 
 
     </script>

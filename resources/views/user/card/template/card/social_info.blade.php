@@ -150,6 +150,7 @@
                                     data-name="{{ $input->name }}"
                                     data-placeholder="{{ $input->placeholder }}"
                                     data-type="{{ $input->type }}"
+                                    data-baseLink="{{ $input->base_link }}"
                                     data-label_type="{{ $input->label_type }}"
                                         @if($input->label_type === 'dropdown')
                                             data-label_dropdown_options="{{ json_encode($input->label_dropdown_options) }}"
