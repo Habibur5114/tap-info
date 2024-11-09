@@ -490,26 +490,35 @@
         $(document).ready(function() {
             var fieldCounter = 0;
             $('.btn-social').on('click', function() {
-                var socialName = $(this).text().trim();
-                var socialType = $(this).data('social');
+                var name = $(this).data('name');
+                var placeholder = $(this).data('placeholder');
+                var type = $(this).data('type');
+                var label_type = $(this).data('label_type');
+                var label_dropdown_options = $(this).data('label_dropdown_options');
+                var icon = $(this).data('icon');
+                var id = $(this).data('id');
+      
 
-                var iconClass = $(this).find('i').attr('class');
+                // var socialName = $(this).text().trim();
+                // var socialType = $(this).data('social');
+
+                // var iconClass = $(this).find('i').attr('class');
 
                 // Retrieve additional data attributes
-                var placeholder = $(this).data('placeholder') || "Enter here";
-                var inputType = $(this).data('type') || "text";
+                // var placeholder = $(this).data('placeholder') || "Enter here";
+                // var inputType = $(this).data('type') || "text";
 
-                var labelType = $(this).data('label-type');
+                // var labelType = $(this).data('label-type');
 
                 // Parse labelDropdownOptions as a JSON array
                 var labelDropdownOptions = [];
-                if (labelType === 'dropdown') {
-                    var options = $(this).data('label-dropdown-options');
-                    if (options) {
-                        labelDropdownOptions = JSON.parse(options); // Parse the JSON string to an array
+                if (label_type === 'dropdown') {     
+                    if (label_dropdown_options) {
+                        labelDropdownOptions = JSON.parse(label_dropdown_options); // Parse the JSON string to an array
                         // console.log(labelDropdownOptions);
                     }
                 }
+
                 var validationMessage = "This field is required.";
 
                 // Increment the counter to generate a unique identifier
@@ -523,7 +532,7 @@
                                 <div class="sort_bar mr-3">
                                     <img src="{{ asset('assets/images/icons/sort.svg') }}" alt="Sort">
                                 </div>
-                                <div class="social_name">${socialName}</div>
+                                <div class="social_name">${name}</div>
                             </div>
                             <div class="close">
                                 <button type="button" class="remove border-0 bg-transparent" onclick="removeSocialField(this)">
@@ -535,26 +544,26 @@
                             <div class="form-group">
                                 <div class="input-group">
                                     <span class="input-group-text bg-white border-right-0">
-                                        <i class="${iconClass}"></i>
+                                        <i class="${icon}"></i>
                                     </span>
-                                       ${socialType === "note" || socialType === "address"
-                                            ? `<textarea id="input_${socialType}_${fieldCounter}" name="${socialType}_${fieldCounter}" class="form-control social-input ${socialType}" placeholder="${placeholder}" required></textarea>`
-                                            : inputType === "date"
-                                                ? `<input id="input_${socialType}_${fieldCounter}" type="text" name="${socialType}_${fieldCounter}" class="form-control social-input ${socialType} datetime-picker" placeholder="${placeholder}" required>`
-                                                : `<input id="input_${socialType}_${fieldCounter}" type="text" name="${socialType}_${fieldCounter}" class="form-control social-input ${socialType}" placeholder="${placeholder}" required autofocus>`}
-                                        ${socialName.toLowerCase() === "phone" ? `<input type="hidden" name="${socialType}_country_code_${fieldCounter}" class="country-code">` : ""}
+                                       ${type === "note" || type === "address"
+                                            ? `<textarea id="input_${type}_${fieldCounter}" name="${type}_${fieldCounter}" class="form-control social-input ${type}" placeholder="${placeholder}" required></textarea>`
+                                            : type === "date"
+                                                ? `<input id="input_${type}_${fieldCounter}" type="text" name="${type}_${fieldCounter}" class="form-control social-input ${type} datetime-picker" placeholder="${placeholder}" required>`
+                                                : `<input id="input_${type}_${fieldCounter}" type="text" name="${type}_${fieldCounter}" class="form-control social-input ${type}" placeholder="${placeholder}" required autofocus>`}
+                                        ${type === "phone" ? `<input type="hidden" name="${type}_country_code_${fieldCounter}" class="country-code">` : ""}
                                     <div class="invalid-feedback">${validationMessage}</div>
                                 </div>
                             </div>
-                            ${generateLabelField(labelType, labelDropdownOptions, fieldCounter)}
+                            ${generateLabelField(label_type, labelDropdownOptions, fieldCounter)}
                         </div>
                     </div>`;
 
                 $('#sortable').append(newField);
 
                 // Initialize the flatpickr datetime picker for date fields
-                if (inputType === "date") {
-                    console.log(inputType);
+                if (type === "date") {
+                    console.log(type);
 
                     $('.datetime-picker').flatpickr({
                         enableTime: false,
@@ -563,13 +572,13 @@
                 }
 
                 // If socialName is "phone", initialize the intl-tel-input on the input field
-                if (socialName.toLowerCase() === "phone") {
-                    console.log(socialName.toLowerCase());
+                if (type === "phone") {
+                    // console.log(socialName.toLowerCase());
                     initializePhoneFields();
                 }
                 // Append the new field to the container
                 // $('#sortable').append(newField);
-                if (inputType != 'date') {
+                if (type != 'date') {
                     $('#sortable').find('.social-input').last().focus();
                 }
 
@@ -578,12 +587,13 @@
                     checkRequiredField(this);
                 });
 
-                addSocialLinkToList(iconClass, socialName, fieldCounter);
+                addSocialLinkToList(icon, name, fieldCounter);
 
-                $(`#lable_${fieldCounter}`).on('input', function() {
-                    var updatedValue = $(this).val();
-                    updateSocialLink(fieldCounter, updatedValue);
-                });
+                // $(`#lable_${fieldCounter}`).on('input', function() {
+                //     var updatedValue = $(this).val();
+                //     updateSocialLink(fieldCounter, updatedValue);
+                // });
+
             });
         });
 
@@ -639,7 +649,7 @@
                 console.log('Else block triggered: labelType is not dropdown or options are invalid.');
                 return `
                     <div class="form-group m-0">
-                        <input type="text" id="lable_${fieldCounter}" name="label_${fieldCounter}" class="form-control" placeholder="Display Text">
+                        <input type="text" id="lable_${fieldCounter}" name="label_${fieldCounter}" class="form-control display_text" placeholder="Display Text" data-fieldcounter=${fieldCounter} />
                     </div>`;  // Return default text input if not a dropdown
             }
         }
@@ -670,13 +680,24 @@
             // Append the new social link to the social links list
             $('.social_links ul').append(socialLinkHtml);
         }
-        function updateSocialLink(fieldCounter, updatedValue) {
-            var socialLinkItem = $(`#social_link_${fieldCounter}`);
-            if (socialLinkItem.length) {
-                socialLinkItem.find(`.label_data_${fieldCounter}`).text(updatedValue);
-            }
+        // function updateSocialLink(fieldCounter, updatedValue) {
+        //     var socialLinkItem = $(`#social_link_${fieldCounter}`);
+        //     if (socialLinkItem.length) {
+        //         socialLinkItem.find(`.label_data_${fieldCounter}`).text(updatedValue);
+        //     }
 
-        }
+        // }
+
+        $(document).on('input','.display_text', function(){
+            var display_text = $(this).val();
+            var fieldCounter = $(this).data('fieldcounter');
+            // alert(1);
+            // alert(fieldCounter);
+            var outputClass = '.label_data_'+fieldCounter;
+            // alert(outputClass);
+            $(outputClass).text(display_text);
+            // alert(1);
+        })
 
 
     </script>

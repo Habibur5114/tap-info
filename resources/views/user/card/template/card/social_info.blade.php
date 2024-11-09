@@ -145,12 +145,14 @@
                                 @foreach($section->inputs as $input)
                                 <li>
                                     <button type="button" class="btn btn-social"
-                                    data-social="{{ $input->name }}"
+                                    data-id="{{ $input->id }}"
+                                    data-icon="{{ $input->icon }}"
+                                    data-name="{{ $input->name }}"
                                     data-placeholder="{{ $input->placeholder }}"
                                     data-type="{{ $input->type }}"
-                                    data-label-type="{{ $input->label_type }}"
+                                    data-label_type="{{ $input->label_type }}"
                                         @if($input->label_type === 'dropdown')
-                                            data-label-dropdown-options="{{ json_encode($input->label_dropdown_options) }}"
+                                            data-label_dropdown_options="{{ json_encode($input->label_dropdown_options) }}"
                                         @endif >
                                         <i class="{{ $input->icon ?? '' }}"></i>
                                         <span>{{ Str::ucfirst($input->name)  }}</span>
