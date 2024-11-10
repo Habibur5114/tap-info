@@ -143,6 +143,7 @@
             </div>
         </div>
     </div>
+
 @endsection
 
 @push('script')
@@ -498,8 +499,6 @@
                 var id = $(this).data('id');
                 var baseLink = $(this).data('baselink');
 
-
-
                 // var socialName = $(this).text().trim();
                 // var socialType = $(this).data('social');
 
@@ -545,12 +544,14 @@
                                         <i class="${icon}"></i>
                                     </span>
                                        ${type === "note" || type === "address"
-                                            ? `<textarea id="input_${type}_${fieldCounter}" name="${type}_${fieldCounter}" class="form-control social-input ${type}" placeholder="${placeholder}" required></textarea>`
+                                            ? `<textarea id="input_${type}_${fieldCounter}" name="${name}_${fieldCounter}" class="form-control social-input ${type} input_value_${fieldCounter}" placeholder="${placeholder}" data-name=${name} data-id=${id} required></textarea>`
                                             : type === "date"
-                                                ? `<input id="input_${type}_${fieldCounter}" type="text" name="${type}_${fieldCounter}" class="form-control social-input ${type} datetime-picker" placeholder="${placeholder}" required>`
-                                                : `<input id="input_${type}_${fieldCounter}" type="${type === 'link' ? 'url' : type === 'username' ? 'text' : type === 'email' ? 'email'  : 'text'}" name="${type}_${fieldCounter}" class="form-control social-input social_input_${fieldCounter} ${type}" placeholder="${placeholder}" data-name=${name} ${baseLink ? `data-base_url=${baseLink}` : ''}  required autofocus>`}
-                                        ${type === "phone" ? `<input type="hidden" name="${type}_country_code_${fieldCounter}" class="country-code">` : ""}
-                                    <div class="invalid-feedback">${validationMessage}</div>
+                                                ? `<input id="input_${type}_${fieldCounter}" type="text" name="${name}_${fieldCounter}" class="form-control social-input ${type} input_value_${fieldCounter} datetime-picker" data-name=${name} data-id=${id} placeholder="${placeholder}" required>`
+                                                : type === "pdf"
+                                                    ? `<input id="input_${type}_${fieldCounter}" type="file" name="${name}_${fieldCounter}" class="form-control social-input ${type} input_value_${fieldCounter}" data-name=${name} data-id=${id} accept=".pdf" required>`
+                                                    : `<input id="input_${type}_${fieldCounter}" type="${type === 'link' ? 'url' : type === 'username' ? 'text' : type === 'email' ? 'email'  : 'text'}" name="${name}_${fieldCounter}" class="form-control social-input social_input_${fieldCounter} input_value_${fieldCounter} ${type}" placeholder="${placeholder}" data-name=${name} data-id=${id} ${baseLink ? `data-base_url=${baseLink}` : ''} required autofocus>`}
+                                        ${type === "phone" ? `<input type="hidden" name="${name}_country_code_${fieldCounter}" class="country-code input_value_${fieldCounter}" data-name=${name} data-id=${id}>` : ""}
+                                    <div class="invalid-feedback"></div>
                                 </div>
                             </div>
                             ${generateLabelField(label_type, labelDropdownOptions, fieldCounter)}
@@ -558,13 +559,12 @@
                     </div>`;
 
                 $('#sortable').append(newField);
+
                 $(document).on('input', '.social_input_' + fieldCounter, function() {
                     var inputValue = $(this).val();
 
                     // If the input value doesn't start with 'https://', prepend the baseLink
                     if(type === 'username'){
-                        console.log(type);
-
                         if (inputValue && !inputValue.startsWith('https://') && baseLink) {
                             $(this).val(baseLink + inputValue);
                         }
@@ -573,8 +573,6 @@
 
                 // Initialize the flatpickr datetime picker for date fields
                 if (type === "date") {
-                    console.log(type);
-
                     $('.datetime-picker').flatpickr({
                         enableTime: false,
                         dateFormat: "Y-m-d",
@@ -582,7 +580,6 @@
                 }
                 // If socialName is "phone", initialize the intl-tel-input on the input field
                 if (type === "phone") {
-                    // console.log(socialName.toLowerCase());
                     initializePhoneFields();
                 }
                 // Append the new field to the container
@@ -596,14 +593,10 @@
                     checkRequiredField(this);
                 });
 
-                addSocialLinkToList(icon, name, fieldCounter);
-
-                // $(`#lable_${fieldCounter}`).on('input', function() {
-                //     var updatedValue = $(this).val();
-                //     updateSocialLink(fieldCounter, updatedValue);
-                // });
+                addSocialLinkToList(icon, name, fieldCounter, id);
 
             });
+
         });
 
         // Function to initialize intl-tel-input for all phone fields
@@ -646,7 +639,7 @@
                 options = JSON.parse(options);  // Convert string to array
             }
             if (labelType.trim() == "dropdown" && Array.isArray(options) && options.length > 0) {
-                var dropdown = `<div class="form-group m-0"><select id="lable_${fieldCounter}" name="label_${fieldCounter}" class="form-control">
+                var dropdown = `<div class="form-group m-0"><select id="lable_${fieldCounter}" name="label_${fieldCounter}" class="form-control display_dropdown display_dropdown_${fieldCounter}" data-fieldcounter=${fieldCounter} />
                                     <option value="">No Label</option>`;
                 options.forEach(option => {
                     dropdown += `<option value="${option}">${option}</option>`;
@@ -654,7 +647,6 @@
                 dropdown += `</select></div>`;
                 return dropdown;  // Return the dropdown
             } else {
-                console.log('Else block triggered: labelType is not dropdown or options are invalid.');
                 return `
                     <div class="form-group m-0">
                         <input type="text" id="lable_${fieldCounter}" name="label_${fieldCounter}" class="form-control display_text display_text_${fieldCounter}" placeholder="Display Text" data-fieldcounter=${fieldCounter} />
@@ -664,11 +656,64 @@
 
         // Function to validate if field is empty
         function checkRequiredField(input) {
-            if (!input.value.trim()) {
+            var validationMessage = "This field is required.";  // Default message
+            var inputType = $(input).attr('type');  // Get the type of the input
+            var value = input.value.trim();  // Get the value of the input
+
+            // Clear any previous error messages
+            $(input).removeClass('is-invalid');
+            $(input).siblings('.invalid-feedback').text('');
+
+            // Check if the input is empty
+            if (!value) {
                 $(input).addClass('is-invalid');
+                $(input).siblings('.invalid-feedback').text(validationMessage);  // Show required field message
+                return;
+            }
+
+            // Type-specific validation
+            if (inputType === 'url' && !isValidUrl(value)) {
+                $(input).addClass('is-invalid');
+                $(input).siblings('.invalid-feedback').text('Please enter a valid URL.');
+            } else if (inputType === 'email' && !isValidEmail(value)) {
+                $(input).addClass('is-invalid');
+                $(input).siblings('.invalid-feedback').text('Please enter a valid email address.');
+            } else if (inputType === 'text' && value.length < 3) {
+                $(input).addClass('is-invalid');
+                $(input).siblings('.invalid-feedback').text('Text should be at least 3 characters long.');
             } else {
                 $(input).removeClass('is-invalid');
+                $(input).siblings('.invalid-feedback').text('');  // Clear any error messages
             }
+            // if (!input.value.trim()) {
+            //     $(input).addClass('is-invalid');
+            // } else {
+            //     $(input).removeClass('is-invalid');
+            //     // Check for type-specific validation
+            //     var inputType = $(input).attr('type');
+            //     var value = input.value.trim();
+
+            //     if (inputType === 'url' && !isValidUrl(value)) {
+            //         $(input).addClass('is-invalid');
+            //     } else if (inputType === 'email' && !isValidEmail(value)) {
+            //         $(input).addClass('is-invalid');
+            //     } else if (inputType === 'text' && value.length < 3) {
+            //         $(input).addClass('is-invalid');
+            //     } else {
+            //         $(input).removeClass('is-invalid');
+            //     }
+            // }
+        }
+
+        function isValidUrl(value) {
+            var urlPattern = /^(https?:\/\/)?([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,6}(\/[a-zA-Z0-9\-._~:/?#[\]@!$&'()*+,;=]*)?$/;
+            return urlPattern.test(value);
+        }
+
+        // Function to check if the email is valid
+        function isValidEmail(value) {
+            var emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            return emailPattern.test(value);
         }
 
         // Function to remove social fields
@@ -690,14 +735,21 @@
             });
 
         }
-        function addSocialLinkToList(iconClass, socialName, fieldCounter) {
+
+        function addSocialLinkToList(iconClass, socialName, fieldCounter, id) {
             var labelValue = $(`#input_label_${fieldCounter}`).val() || `Label for ${fieldCounter}`;
+            var inputVlaue = $(`.input_value_${fieldCounter}`).val();
 
             var socialLinkHtml = `
-                <li id="social_link_${fieldCounter}" data-fieldcounter=${fieldCounter}>
+                <li id="social_link_${fieldCounter}" data-fieldcounter=${fieldCounter} data-id=${id}>
                     <a href="#" class="d-flex align-items-center">
-                        <i class="${iconClass}"></i>
-                        <span class='label_data_${fieldCounter}'></span>
+                        <div>
+                            <i class="${iconClass}"></i>
+                        </div>
+                        <div>
+                            <span class='label_data_${fieldCounter}'></span>
+                            <p class='lable_dropdown_${fieldCounter} m-0' style=' display: none; font-size: 15px; font-weight:300'></p>
+                        </div>
                     </a>
                 </li>`;
             // Append the new social link to the social links list
@@ -709,10 +761,24 @@
             var display_text = $(this).val();
             var fieldCounter = $(this).data('fieldcounter');
             var outputClass = '.label_data_'+fieldCounter;
+
             $(outputClass).text(display_text);
+        });
+
+        // Shows dropdown value in Preview
+        $(document).on('input change', '.display_dropdown, .dropdown', function() {
+            var fieldCounter = $(this).data('fieldcounter');
+            var outputClass = '.lable_dropdown_' + fieldCounter;
+            // Get the selected dropdown value
+            var dropdownText = $('.display_dropdown_' + fieldCounter + ' option:selected').text() || '';
+            if (dropdownText) {
+                $(outputClass).text(dropdownText).show();
+            } else {
+                $(outputClass).hide();
+            }
         })
 
-        // Event listener for dynamically updating the display area with formatted input values
+        //display area with formatted input values
         $(document).on('input', `.social-input`, function() {
             const fieldCounter = $(this).attr('id').split('_').pop();
             var outputClass = '.label_data_'+fieldCounter;
@@ -734,63 +800,95 @@
                     inputValue = inputValue.replace(/^(https?:\/\/)?[^/]+\//, '').split('/').pop();
                 }
                 // inputValue = inputValue.replace(/^(https?:\/\/)?[^/]+\//, '').split('/').pop();
+            } else if (type === 'pdf') {
+                // Extract the file name without the "C:\fakepath\"
+                inputValue = inputValue.replace(/^C:\\fakepath\\/, '');
             }
 
             $(`.display_text_${fieldCounter}`).val(inputValue);
             $(outputClass).text(inputValue);
-        });
+        })
 
 
     </script>
-    {{-- <script>
+
+    <script>
         $(document).ready(function() {
-            // When a social button is clicked
-            $('.btn-social, .btn-communication, .btn-conferencing, .btn-payment').on('click', function() {
-                // Get the data-social attribute of the clicked button
-                let socialPlatform = $(this).data('social');
-                // Get the text of the button
-                let socialName = $(this).find('span').text();
-
-                // Display the social platform name in the input field
-                $('#social').val(socialName);
-
-                // Optionally, log it to the console for debugging
-                console.log("Selected platform:", socialPlatform);
-
-                // Additional action can be added here (e.g., AJAX request, UI update, etc.)
-            });
-
-            // Search functionality to filter social media buttons
-            $('#social').on('keyup', function() {
-                // Get the search input value
-                let searchTerm = $(this).val().toLowerCase();
-
-                // Flag to track if any match was found
-                let matchFound = false;
-
-                // Loop through each .social_wrap and check buttons inside it
-                $('.social_wrap').each(function() {
-                    let sectionMatchFound = false;
-                    // Loop through each button inside the current social_wrap
-                    $(this).find('.btn-social, .btn-communication, .btn-conferencing, .btn-payment').each(function() {
-                        let socialText = $(this).find('span').text().toLowerCase();
-
-                        if (socialText.includes(searchTerm)) {
-                            $(this).closest('li').show();  // Show the list item if match found
-                            sectionMatchFound = true;  // Mark that a match was found in this section
+            $('#social-search').on('input', function() {
+                const searchTerm = $(this).val().toLowerCase();
+                $('.social-section').each(function() {
+                    const section = $(this);
+                    let sectionHasMatch = false;
+                    section.find('.social-item').each(function() {
+                        const item = $(this);
+                        console.log(item);
+                        const itemName = item.find('span').text().toLowerCase();
+                        if (itemName.includes(searchTerm)) {
+                            item.show();
+                            sectionHasMatch = true;
                         } else {
-                            $(this).closest('li').hide();  // Hide if no match
+                            item.hide();
                         }
                     });
-                    // If no match was found in this social_wrap, hide the entire section
-                    if (sectionMatchFound) {
-                        $(this).show();  // Show the social_wrap if any match is found in it
+                    if (sectionHasMatch) {
+                        section.show();
                     } else {
-                        $(this).hide();  // Hide the social_wrap if no matches are found inside
+                        section.hide();
                     }
                 });
             });
         });
+    </script>
+     <script>
+    //     $(document).ready(function() {
+    //         // When a social button is clicked
+    //         $('.btn-social, .btn-communication, .btn-conferencing, .btn-payment').on('click', function() {
+    //             // Get the data-social attribute of the clicked button
+    //             let socialPlatform = $(this).data('social');
+    //             // Get the text of the button
+    //             let socialName = $(this).find('span').text();
 
-    </script> --}}
+    //             // Display the social platform name in the input field
+    //             $('#social').val(socialName);
+
+    //             // Optionally, log it to the console for debugging
+    //             console.log("Selected platform:", socialPlatform);
+
+    //             // Additional action can be added here (e.g., AJAX request, UI update, etc.)
+    //         });
+
+    //         // Search functionality to filter social media buttons
+    //         $('#social').on('keyup', function() {
+    //             // Get the search input value
+    //             let searchTerm = $(this).val().toLowerCase();
+
+    //             // Flag to track if any match was found
+    //             let matchFound = false;
+
+    //             // Loop through each .social_wrap and check buttons inside it
+    //             $('.social_wrap').each(function() {
+    //                 let sectionMatchFound = false;
+    //                 // Loop through each button inside the current social_wrap
+    //                 $(this).find('.btn-social, .btn-communication, .btn-conferencing, .btn-payment').each(function() {
+    //                     let socialText = $(this).find('span').text().toLowerCase();
+
+    //                     if (socialText.includes(searchTerm)) {
+    //                         $(this).closest('li').show();  // Show the list item if match found
+    //                         sectionMatchFound = true;  // Mark that a match was found in this section
+    //                     } else {
+    //                         $(this).closest('li').hide();  // Hide if no match
+    //                     }
+    //                 });
+    //                 // If no match was found in this social_wrap, hide the entire section
+    //                 if (sectionMatchFound) {
+    //                     $(this).show();  // Show the social_wrap if any match is found in it
+    //                 } else {
+    //                     $(this).hide();  // Hide the social_wrap if no matches are found inside
+    //                 }
+    //             });
+    //         });
+    //     });
+    </script>
+
+
 @endpush

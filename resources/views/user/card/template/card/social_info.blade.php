@@ -133,17 +133,17 @@
                 <div class="mb-3">
                     <h4 class="heading">social</h4>
                     <div class="input-group">
-                        <input type="text" name="social" id="social"
+                        <input type="text" name="social" id="social-search"
                             class="form-control" placeholder="Search">
                     </div>
                 </div>
                 @foreach($sections as $section)
-                    <div class="mb-3">
+                    <div class="mb-3 social-section">
                         <div class="social_wrap">
                             <h6 class="mb-2">{{ $section->name }}</h6>
                             <ul>
                                 @foreach($section->inputs as $input)
-                                <li>
+                                <li class="social-item">
                                     <button type="button" class="btn btn-social"
                                     data-id="{{ $input->id }}"
                                     data-icon="{{ $input->icon }}"
