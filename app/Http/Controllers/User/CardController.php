@@ -125,22 +125,43 @@ class CardController extends Controller
                 return response()->json(['error' => 'Invalid image data format.'], 400);
             }
         }
-
-        session([
-            'card_info.prefix' => $request->prefix,
-            'card_info.first_name' => $request->first_name,
-            'card_info.middle_name' => $request->middle_name,
-            'card_info.last_name' => $request->last_name,
-            'card_info.suffix' => $request->suffix,
-            'card_info.maiden_name' => $request->maiden_name,
-            'card_info.accreditations' => $request->accreditations,
-            'card_info.preferred_name' => $request->preferred_name,
-            'card_info.pronouns' => $request->pronouns,
-            'card_info.title' => $request->title,
-            'card_info.department' => $request->department,
-            'card_info.company' => $request->company,
-            'card_info.headline' => $request->headline,
+        $requestData = $request->only([
+            'prefix',
+            'first_name',
+            'middle_name',
+            'last_name',
+            'suffix',
+            'maiden_name',
+            'accreditations',
+            'preferred_name',
+            'pronouns',
+            'title',
+            'department',
+            'company',
+            'headline'
         ]);
+
+        foreach ($requestData as $key => $value) {
+            if (!empty($value)) {
+                session(["card_info.$key" => $value]);
+            }
+        }
+
+        // session([
+        //     'card_info.prefix' => $request->prefix,
+        //     'card_info.first_name' => $request->first_name,
+        //     'card_info.middle_name' => $request->middle_name,
+        //     'card_info.last_name' => $request->last_name,
+        //     'card_info.suffix' => $request->suffix,
+        //     'card_info.maiden_name' => $request->maiden_name,
+        //     'card_info.accreditations' => $request->accreditations,
+        //     'card_info.preferred_name' => $request->preferred_name,
+        //     'card_info.pronouns' => $request->pronouns,
+        //     'card_info.title' => $request->title,
+        //     'card_info.department' => $request->department,
+        //     'card_info.company' => $request->company,
+        //     'card_info.headline' => $request->headline,
+        // ]);
 
         if($request->input('color')){
             $request->session()->put('selected_color', $request->input('color'));
