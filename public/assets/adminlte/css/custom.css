@@ -940,6 +940,25 @@ hr.divider {
 }
 
 
+.social-input {
+    flex: 1 1 auto;
+}
+
+.iti.iti--allow-dropdown {
+    flex: 1 1 auto;
+}
+
+
+.input-group:not(.has-validation)>.custom-file:not(:last-child) .custom-file-label, .input-group:not(.has-validation)>.custom-file:not(:last-child) .custom-file-label::after, .input-group:not(.has-validation)>.custom-select:not(:last-child), .input-group:not(.has-validation)>.form-control:not(:last-child) {
+    border-top-right-radius: 4px !important;
+    border-bottom-right-radius: 4px !important;
+}
+
+
+
+
+
+
 @media screen and (max-width:1200px) {
     .card_preview .card_info h2 {
         font-size: 17px;

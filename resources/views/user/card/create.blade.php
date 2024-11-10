@@ -13,10 +13,11 @@
         body {
             overflow: hidden;
         }
-        .card_shape .form-check-input[type="radio"]:checked+.form-check-label {
-            color: var(--bg-primary);
-            /* border-color: var(--bg-primary); */
+        .card_shape .form-check-input[type="radio"]:checked + .form-check-label {
+            color: var(--selected-color, #7239d6);
+            border-color: var(--selected-border-color, #7239d6);
         }
+
         .card_shape .form-check-label {
             color: var(--bg-primary);
 
@@ -445,20 +446,19 @@
                 var selectedColor = $('input[name="color"]:checked').val();
                 $('.card_shape .form-check-input[type="radio"]').each(function() {
                     var $label = $(this).next('.form-check-label'); // Get the associated label
-                    // If this radio button is checked, set the label's color to the selected color
                     if ($(this).prop('checked')) {
-                    // If radio button is checked, apply the selected color
                         $label.css({
-                            'color': selectedColor,          // Set label text color to the selected color
-                            'border-color': selectedColor    // Set border color of label to the selected color
+                            'color': selectedColor
                         });
+                        $('html').css('--selected-color', selectedColor);
+                        $('html').css('--selected-border-color', selectedColor);
                     } else {
-                        // If radio button is not checked, reset to default color
                         $label.css({
-                            'color': selectedColor,    // Reset color to default for all unchecked labels
+                            'color': selectedColor,
                         });
                     }
                 });
+
                 $('.shape svg path:last').css('fill', selectedColor);
                 $('.social_links a i').css('background-color', selectedColor);
                 // Send selected color to the server via AJAX
