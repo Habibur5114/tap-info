@@ -178,42 +178,30 @@
                                             $initials = strtoupper(substr($firstName, 0, 1) . substr($lastName, 0, 1));
                                         @endphp
                                         <tr class="position-relative overflow-hidden">
-
-                                            <td>{{ $key + 1 }}</td>
-                                            <td>
-                                                {{-- <div class="initials-circle">
-                                                        {{ $initials }}
-                                                    </div> --}}
-                                                <a href="{{ route('user.contact.view', $row->id) }}"
-                                                    class="stretched-link">
-                                                    {{ $row->first_name }} {{ $row->last_name }}
-                                                </a>
-                                            </td>
-                                            <td>{{ $row->email }}</td>
-                                            <td>{{ $row->phone ? '+' . $row->dial_code . $row->phone : '' }}</td>
-                                            <td>{{ $row->job_title ? $row->job_title : '' }}</td>
-                                            <td>{{ $row->company ? $row->company : '' }}</td>
-                                            <td>{{ \Illuminate\Support\Str::limit($row->note, 35) }}</td>
+                                            <td><a class="text-dark" href="{{ route('user.contact.view', $row->id) }}">{{ $key + 1 }}</a></td>
+                                            <td><a class="text-dark" href="{{ route('user.contact.view', $row->id) }}">{{ $row->first_name }} {{ $row->last_name }}</a></td>
+                                            <td><a class="text-dark" href="{{ route('user.contact.view', $row->id) }}">{{ $row->email }}</a></td>
+                                            <td><a class="text-dark" href="{{ route('user.contact.view', $row->id) }}">{{ $row->phone ? '+' . $row->dial_code . $row->phone : '' }}</a></td>
+                                            <td><a class="text-dark" href="{{ route('user.contact.view', $row->id) }}">{{ $row->job_title ? $row->job_title : '' }}</a></td>
+                                            <td><a class="text-dark" href="{{ route('user.contact.view', $row->id) }}">{{ $row->company ? $row->company : '' }}</a></td>
+                                            <td><a class="text-dark" href="{{ route('user.contact.view', $row->id) }}">{{ \Illuminate\Support\Str::limit($row->note, 35) }}</a></td>
                                             <td class="">
-                                                <div class="btn-group dropdown_link">
-                                                    <button type="button" class="btn border-0 bg-transparent"
-                                                        data-toggle="dropdown" aria-expanded="false">
+                                                <div class="btn-group">
+                                                    <button type="button" class="btn border-0 bg-transparent" data-toggle="dropdown" aria-expanded="false">
                                                         <i class="fa-solid fa-ellipsis fa-lg"></i>
                                                     </button>
                                                     <div class="dropdown-menu dropdown-menu-right">
-                                                        <a href="{{ route('user.contact.view', $row->id) }}"
-                                                            class="dropdown-item view button-link position-relative"
-                                                            data-id="{{ $row->id }}"><i class="fa-solid fa-eye"></i>
-                                                            {{ __('main.view_contact') }}</a>
-                                                       <button class="dropdown-item btn btn-danger delete-btn text-danger"
-                                                            data-id="{{ $row->id }}">
+                                                        <a href="{{ route('user.contact.view', $row->id) }}" class="dropdown-item view button-link position-relative" data-id="{{ $row->id }}">
+                                                            <i class="fa-solid fa-eye"></i> {{ __('main.view_contact') }}
+                                                        </a>
+                                                        <button class="dropdown-item btn btn-danger delete-btn text-danger" data-id="{{ $row->id }}">
                                                             <i class="fa-solid fa-trash-can"></i> Delete
                                                         </button>
                                                     </div>
                                                 </div>
-
                                             </td>
                                         </tr>
+
                                     @endforeach
                                 </tbody>
                             </table>
