@@ -25,6 +25,9 @@
         .iti--allow-dropdown input,.iti--allow-dropdown input[type=tel],.iti--allow-dropdown input[type=text],.iti--separate-dial-code input,.iti--separate-dial-code input[type=tel],.iti--separate-dial-code input[type=text] {
             border-radius: 0px 5px 5px 0px;
         }
+        .social_links ul li a i {
+            background: var(--selected-color, #7239d6);
+        }
     </style>
 @endpush
 @php
@@ -460,7 +463,7 @@
                 });
 
                 $('.shape svg path:last').css('fill', selectedColor);
-                $('.social_links a i').css('background-color', selectedColor);
+                $('.social_links a i').css('--selected-color', selectedColor);
                 // Send selected color to the server via AJAX
                 $.ajax({
                     url: '{{route('user.card.card.info-update')}}', // Replace with your route URL

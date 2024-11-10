@@ -923,7 +923,7 @@ hr.divider {
 }
 
 .social_links ul li a i {
-    background: var(--bg-primary);
+    /* background: var(--bg-primary); */
     border-radius: 100%;
     transition-duration: 300ms;
     display: inline-flex;
