@@ -320,7 +320,7 @@ return [
     'new_contacts' => 'New Contacts',
     'free_plan' => 'Free Plan',
     'latest_cards' => 'Latest Cards',
-    'add_new_card' => 'Add New Card',
+    'add_new_card' => 'Add New',
     'share' => 'Share',
     'set_as_live' => 'Set as Live',
     'upgrade_plan' => 'Upgrade Plan',
