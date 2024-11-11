@@ -1,5 +1,6 @@
 body {
-    font-family: 'Roboto', sans-serif;
+    font-family: "Open Sans", sans-serif;
+
 }
 
 :root {
@@ -33,7 +34,7 @@ body:not(.layout-fixed) .main-sidebar {
 
 .nav-sidebar .nav-item>.nav-link {
     font-size: 16px;
-    padding: 12px 13px;
+    padding: 8px 13px;
     color: #fff;
 }
 
@@ -55,7 +56,7 @@ body:not(.layout-fixed) .main-sidebar {
 
 .nav-pills .nav-link:hover {
     color: #fff !important;
-    background: #733ed0;
+    background: #8651e38f;
 }
 
 .nav-pills .nav-link.active {
@@ -654,7 +655,8 @@ hr.divider {
     display: none;
 }
 
-.form-control.is-invalid, .was-validated .form-control:invalid {
+.form-control.is-invalid,
+.was-validated .form-control:invalid {
     border-color: red !important;
 }
 
@@ -949,13 +951,36 @@ hr.divider {
 }
 
 
-.input-group:not(.has-validation)>.custom-file:not(:last-child) .custom-file-label, .input-group:not(.has-validation)>.custom-file:not(:last-child) .custom-file-label::after, .input-group:not(.has-validation)>.custom-select:not(:last-child), .input-group:not(.has-validation)>.form-control:not(:last-child) {
+.input-group:not(.has-validation)>.custom-file:not(:last-child) .custom-file-label,
+.input-group:not(.has-validation)>.custom-file:not(:last-child) .custom-file-label::after,
+.input-group:not(.has-validation)>.custom-select:not(:last-child),
+.input-group:not(.has-validation)>.form-control:not(:last-child) {
     border-top-right-radius: 4px !important;
     border-bottom-right-radius: 4px !important;
 }
 
+.dash_card h3 a{
+    font-size: 20px;
+    line-height: 22px;
+    color: rgb(28 36 52);
+    font-weight: 600;
+}
 
+.dash_card p {
+    font-size: 14px;
+    margin: 0;
+    color: #666;
+}
 
+.dash_card .icon {
+    width: 50px;
+    height: 50px;
+    background: #f9f9f9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 4px;
+}
 
 
 
