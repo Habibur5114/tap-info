@@ -490,6 +490,7 @@
 
     {{-- Social account field --}}
     <script>
+        let fields = JSON.parse(localStorage.getItem('fields')) || {};
         $(document).ready(function() {
             var fieldCounter = 0;
             $('.btn-social').on('click', function() {
@@ -648,7 +649,7 @@
                 return `
                     <div class="form-group m-0">
                         <input type="text" id="lable_${fieldCounter}" name="label_${fieldCounter}" class="form-control display_text display_text_${fieldCounter}" placeholder="Display Text" data-fieldcounter=${fieldCounter} />
-                    </div>`;  
+                    </div>`;
             }
         }
 
@@ -782,10 +783,11 @@
             var outputClass = '.label_data_'+fieldCounter;
             var name = $(this).data('name');
             var id = $(this).data('id');
-          
+
 
 
             let inputValue = $(this).val();
+
 
             const types = ['link', 'username', 'email', 'number', 'date', 'note', 'address', 'pdf', 'phone'];
             const type = types.find(t => $(this).hasClass(t)) || null;
@@ -807,18 +809,62 @@
 
             $(`.display_text_${fieldCounter}`).val(inputValue);
             $(outputClass).text(inputValue);
-            
-            var display_text = $('#lable_'+fieldCounter).val();
 
-            var ss = [fieldCounter,id,display_text];
-            console.log(ss);
+
+            var url = $('#input_' + type + '_' + fieldCounter).val();
+            var display_text = $('#lable_'+fieldCounter).val();
+            // var display_text_element = $('#lable_' + fieldCounter);
+            // var display_text;
+            // if (display_text_element.is('select')) {
+            //     display_text = display_text_element.val();
+            // } else if (display_text_element.is('input')) {
+            //     display_text = display_text_element.val();
+            // }
+            // console.log(display_text);
+
+            // var ss = [fieldCounter,id,display_text, inputValue, url];
+            // console.log(ss);
+            fields[fieldCounter] = {
+                id: id,
+                name: name,
+                url: url,
+                display_text: display_text
+            };
+            // Store updated sessionData in local storage
+            localStorage.setItem('fields', JSON.stringify(fields));
+            // console.log("Current session data:", fields);
 
 
 
 
         })
 
+        $(document).on('input change', `.display_dropdown`, function() {
+            const fieldCounter = $(this).attr('id').split('_').pop();
+            var name = $(this).data('name');
+            var id = $(this).data('id');
 
+            let fields = JSON.parse(localStorage.getItem('fields')) || {};
+
+                var display_text_element = $('#lable_' + fieldCounter);
+
+                var display_text;
+                if (display_text_element.is('select')) {
+                    display_text = display_text_element.val();
+                } else if (display_text_element.is('input')) {
+                    display_text = display_text_element.val();
+                }
+
+                // Check if fieldCounter exists in the fields object
+                if (!fields[fieldCounter]) {
+                    fields[fieldCounter] = {};
+                }
+
+                fields[fieldCounter].display_text = display_text || '';
+
+                // Save the updated fields object back to localStorage
+                localStorage.setItem('fields', JSON.stringify(fields));
+        });
     </script>
 
     <script>
