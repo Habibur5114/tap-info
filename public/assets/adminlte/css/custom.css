@@ -453,8 +453,12 @@ hr.divider {
 }
 
 .btn-primary {
+    padding: 8px 12px;
+    border-radius: 5px;
+    color: #ffffff;
     background: var(--bg-primary) !important;
     border-color: var(--bg--primary) !important;
+    font-weight: 600;
 }
 
 .card_fixed_btn .btn-primary {
@@ -945,6 +949,11 @@ hr.divider {
     background: #7239d60f;
 }
 
+.card-title {
+    font-size: 16px;
+    color: #212121;
+    font-weight: 600;
+}
 
 .social-input {
     flex: 1 1 auto;
@@ -963,7 +972,7 @@ hr.divider {
     border-bottom-right-radius: 4px !important;
 }
 
-.dash_card h3 a{
+.dash_card h3 a {
     font-size: 20px;
     line-height: 22px;
     color: rgb(28 36 52);
@@ -986,7 +995,39 @@ hr.divider {
     border-radius: 4px;
 }
 
+.page-item .page-link {
+    font-size: 14px;
+    background: #fafafa !important;
+    color: #212121 !important;
+    border: 1px solid #e5e5e5 !important;
+    padding: 8px 15px;
+}
 
+.table thead th {
+    vertical-align: bottom;
+    border-top: 0px solid #dee2e6 !important;
+    border-bottom: 0px solid #dee2e6 !important;
+    background: #fafafa;
+    font-size: 14px;
+}
+
+div.dataTables_wrapper div.dataTables_info {
+    padding: 10px 0px 0px 20px;
+}
+
+div#dataTables_length {
+    padding-left: 20px;
+    padding-top: 13px;
+}
+
+div#dataTables_filter {
+    padding-right: 20px;
+    padding-top: 11px;
+}
+
+div.dataTables_wrapper div.dataTables_paginate ul.pagination {
+    padding: 5px 20px 10px 0px;
+}
 
 @media screen and (max-width:1200px) {
     .card_preview .card_info h2 {

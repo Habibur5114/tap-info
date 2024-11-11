@@ -141,8 +141,8 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="card-body table-responsive">
-                            <table id="dataTables" class="table table-bordered table-striped" style="min-width:1000px;">
+                        <div class="card-body p-0 table-responsive">
+                            <table id="dataTables" class="table table-bordered" style="min-width:1000px;">
                                 <thead>
                                     <tr>
                                         <th>SN</th>
@@ -162,7 +162,7 @@
                                             <td>{{ $row->first_name ?? '' }}&nbsp;{{ $row->last_name ?? '' }}</td>
                                             <td>
                                                 <img src="{{ getProfile($row->profile_image) }}" width="50"
-                                                    class="rounded-pill" alt="">
+                                                    class="rounded" alt="">
                                             </td>
                                             <td><a href="{{ route('card.preview', $row->url_alias) }}" class="text-info"
                                                     target="_blank">{{ $row->url_alias }}</a></td>
