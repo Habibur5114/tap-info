@@ -517,12 +517,12 @@
                 var labelDropdownOptions = [];
                 if (label_type === 'dropdown') {
                     if (label_dropdown_options) {
-                        labelDropdownOptions = JSON.parse(label_dropdown_options); // Parse the JSON string to an array
+                        labelDropdownOptions = JSON.parse(label_dropdown_options);
                         // console.log(labelDropdownOptions);
                     }
                 }
                 var validationMessage = "This field is required.";
-                // Increment the counter to generate a unique identifier
+
                 fieldCounter++;
                 // Create a new input field with dynamic attributes
                 var newField = `
@@ -565,7 +565,6 @@
 
                 $(document).on('input', '.social_input_' + fieldCounter, function() {
                     var inputValue = $(this).val();
-
                     // If the input value doesn't start with 'https://', prepend the baseLink
                     if(type === 'username'){
                         if (inputValue && !inputValue.startsWith('https://') && baseLink) {
@@ -573,7 +572,6 @@
                         }
                     }
                 });
-
                 // Initialize the flatpickr datetime picker for date fields
                 if (type === "date") {
                     $('.datetime-picker').flatpickr({
@@ -606,10 +604,10 @@
         function initializePhoneFields() {
             // Loop through all inputs with class 'phone' and initialize intl-tel-input
             $('.social-input.phone').each(function() {
-                if (!$(this).data('iti')) { // Only initialize if not already initialized
+                if (!$(this).data('iti')) {
                     // Initialize intl-tel-input on the phone input
                     var iti = intlTelInput(this, {
-                        initialCountry: "auto", // Auto-detect the country
+                        initialCountry: "auto",
                         geoIpLookup: function(callback) {
                             $.get("https://ipinfo.io?token=004e35e9856277", function() {}, "jsonp")
                                 .always(function(resp) {
@@ -617,16 +615,13 @@
                                     callback(countryCode);
                                 });
                         },
-                        utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/utils.js" // Required for formatting
+                        utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/utils.js"
                     });
-                    // Attach the iti instance to the input element's data for later access
                     $(this).data('iti', iti);
                     // Get the corresponding hidden input for the country code
                     var countryCodeInput = $(this).closest('.form-group').find('.country-code');
-                    // Set the initial country code in the hidden field
                     var initialCountryCode = iti.getSelectedCountryData().dialCode;
                     countryCodeInput.val(`+${initialCountryCode}`);
-                    // Update hidden country code input when the country changes
                     $(this).on("countrychange", function() {
                         var selectedCountryCode = iti.getSelectedCountryData().dialCode;
                         countryCodeInput.val(`+${selectedCountryCode}`);
@@ -648,12 +643,12 @@
                     dropdown += `<option value="${option}">${option}</option>`;
                 });
                 dropdown += `</select></div>`;
-                return dropdown;  // Return the dropdown
+                return dropdown;
             } else {
                 return `
                     <div class="form-group m-0">
                         <input type="text" id="lable_${fieldCounter}" name="label_${fieldCounter}" class="form-control display_text display_text_${fieldCounter}" placeholder="Display Text" data-fieldcounter=${fieldCounter} />
-                    </div>`;  // Return default text input if not a dropdown
+                    </div>`;  
             }
         }
 
