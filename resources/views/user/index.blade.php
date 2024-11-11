@@ -134,8 +134,10 @@
                                     <h4 class="card-title">{{ __('main.latest_cards') }}</h4>
                                 </div>
                                 <div>
-                                    <a href="theme.html" class="btn btn-sm btn-primary">{{ __('main.add_new_card') }} <i
-                                            class="fa fa-plus"></i></a>
+                                    <a href="theme.html" class="btn btn-sm btn-primary d-flex align-items-center">
+                                        <span class="mr-1">{{ __('main.add_new_card') }}</span>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                                    </a>
                                 </div>
                             </div>
                         </div>
