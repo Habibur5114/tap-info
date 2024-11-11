@@ -820,10 +820,7 @@
             // } else if (display_text_element.is('input')) {
             //     display_text = display_text_element.val();
             // }
-            // console.log(display_text);
-
             // var ss = [fieldCounter,id,display_text, inputValue, url];
-            // console.log(ss);
             // Retrieve the fields from localStorage
             let fields = JSON.parse(localStorage.getItem('fields')) || {};
             fields[fieldCounter] = {
