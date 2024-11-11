@@ -824,6 +824,8 @@
 
             // var ss = [fieldCounter,id,display_text, inputValue, url];
             // console.log(ss);
+            // Retrieve the fields from localStorage
+            let fields = JSON.parse(localStorage.getItem('fields')) || {};
             fields[fieldCounter] = {
                 id: id,
                 name: name,
@@ -856,11 +858,16 @@
                 }
 
                 // Check if fieldCounter exists in the fields object
-                if (!fields[fieldCounter]) {
-                    fields[fieldCounter] = {};
+                if (fields[fieldCounter]) {
+                    // Only update the display_text for the corresponding fieldCounter
+                    fields[fieldCounter].display_text = display_text || ''; // Update only the display_text
+                } else {
+                    // If fieldCounter doesn't exist, initialize it with display_text
+                    fields[fieldCounter] = {
+                        display_text: display_text || ''
+                    };
                 }
 
-                fields[fieldCounter].display_text = display_text || '';
 
                 // Save the updated fields object back to localStorage
                 localStorage.setItem('fields', JSON.stringify(fields));
