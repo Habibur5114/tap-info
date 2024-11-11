@@ -7,6 +7,9 @@
 <script src="{{asset('assets/adminlte/js/adminlte.min.js')}}"></script>
 <script src="{{asset('assets/adminlte/js/custom.js')}}"></script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
 <script>
     $(document).on("click", "#deleteData", function(e) {
         e.preventDefault();

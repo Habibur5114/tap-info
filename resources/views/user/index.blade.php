@@ -1,230 +1,209 @@
 @extends('user.layouts.app')
 
 @section('title')
-{{ $data['title'] ?? 'Taponlink' }}
+    {{ $data['title'] ?? 'Taponlink' }}
 @endsection
 
 @section('dashboard', 'active')
 
 @push('style')
-<style>
-    .bg-custom{
-        background-color: #a2adb7 !important;
-        color: #fff !important;
-    }
-</style>
+    <style>
+        .bg-custom {
+            background-color: #a2adb7 !important;
+            color: #fff !important;
+        }
+    </style>
 @endpush
 
 @section('breadcrumb')
-    <li class="breadcrumb-item active">{{__('main.dashboard')}}</li>
+    <li class="breadcrumb-item active">{{ __('main.dashboard') }}</li>
 @endsection
 
 @section('content')
     <!-- ======================= Dashboard start  ============================ -->
-        <div class="content">
-            <div class="container-fluid pt-3">
-                <div class="row">
-                    <div class="col-12">
-                        <div class="row">
-                            <div class="col-lg-3 col-6">
-                                <div class="small-box bg-info">
-                                    <div class="inner">
-                                        <h3>{{$totalCard}}</h3>
-                                        <p>{{ __('main.cards') }}</p>
-                                    </div>
-                                    <div class="icon">
-                                        <i class="fa-solid fa-address-card"></i>
-                                    </div>
-                                    <a href="" class="small-box-footer">More info
-                                        <i class="fas fa-arrow-circle-right"></i></a>
+    <div class="content">
+        <div class="container-fluid pt-3">
+            <div class="row">
+                <div class="col-12">
+                    <div class="row">
+                        <div class="col-lg-3 col-6 mb-3">
+                            <div
+                                class="dash_card position-relative overflow-hidden bg-white rounded shadow-sm p-4 d-flex align-items-center justify-content-between">
+                                <div>
+                                    <h3><a href="#" class="stretched-link">{{ $totalCard }}</a></h3>
+                                    <p>{{ __('main.cards') }}</p>
+                                </div>
+                                <div class="icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shopping-bag">
+                                        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+                                        <path d="M3 6h18" />
+                                        <path d="M16 10a4 4 0 0 1-8 0" />
+                                    </svg>
                                 </div>
                             </div>
+                        </div>
 
-                            <div class="col-lg-3 col-6">
-                                <div class="small-box bg-success">
-                                    <div class="inner">
-                                        <h3>10</h3>
-                                        <p>{{ __('main.most_viewd_cards') }}</p>
-                                    </div>
-                                    <div class="icon">
-                                        <i class="fa-solid fa-eye"></i>
-                                    </div>
-                                    <a href="" class="small-box-footer">More info <i
-                                            class="fas fa-arrow-circle-right"></i></a>
+                        <div class="col-lg-3 col-6 mb-3">
+                            <div
+                                class="dash_card position-relative overflow-hidden bg-white rounded shadow-sm p-4 d-flex align-items-center justify-content-between">
+                                <div>
+                                    <h3>10</h3>
+                                    <p>{{ __('main.most_viewd_cards') }}</p>
+                                </div>
+                                <div class="icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-eye">
+                                        <path
+                                            d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />
+                                        <circle cx="12" cy="12" r="3" />
+                                    </svg>
                                 </div>
                             </div>
+                        </div>
 
-                            <div class="col-lg-3 col-6">
-                                <div class="small-box bg-warning">
-                                    <div class="inner">
-                                        <h3>€ {{number_format($totalTransaction, 2)}}</h3>
-                                        <p>{{ __('main.total_transaction') }}</p>
-                                    </div>
-                                    <div class="icon">
-                                        <i class="fa-solid fa-dollar-sign"></i>
-                                    </div>
-                                    <a href="{{ route('admin.customer.index') }}" class="small-box-footer">More info <i
-                                            class="fas fa-arrow-circle-right"></i></a>
+                        <div class="col-lg-3 col-6 mb-3">
+                            <div
+                                class="dash_card position-relative overflow-hidden bg-white rounded shadow-sm p-4 d-flex align-items-center justify-content-between">
+                                <div>
+                                    <h3>$ {{ number_format($totalTransaction, 2) }}</h3>
+                                    <p>{{ __('main.total_transaction') }}</p>
+                                </div>
+                                <div class="icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-dollar-sign">
+                                        <line x1="12" x2="12" y1="2" y2="22" />
+                                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                                    </svg>
                                 </div>
                             </div>
-                            <div class="col-lg-3 col-6">
+                        </div>
 
-                                <div class="small-box bg-danger">
-                                    <div class="inner">
-                                        <h3>{{$totalContact}}</h3>
-                                        <p>{{__('main.new_contacts')}}</p>
-                                    </div>
-                                    <div class="icon">
-                                        <i class="fa-solid fa-user-plus"></i>
-                                    </div>
-                                    <a href="" class="small-box-footer">More info
-                                        <i class="fas fa-arrow-circle-right"></i></a>
+                        <div class="col-lg-3 col-6 mb-3">
+                            <div
+                                class="dash_card position-relative overflow-hidden bg-white rounded shadow-sm p-4 d-flex align-items-center justify-content-between">
+                                <div>
+                                    <h3>{{ $totalContact }}</h3>
+                                    <p>{{ __('main.new_contacts') }}</p>
                                 </div>
-                            </div>
-                            <div class="col-lg-3 col-6">
-                                <div class="small-box bg-custom">
-                                    <div class="inner">
-                                        <h3>{{$totalContact}}</h3>
-                                        <p>{{__('main.free_plan')}} (05 days left)</p>
-                                    </div>
-                                    <div class="icon">
-                                        <i class="fa-regular fa-square-plus"></i>
-                                    </div>
-                                    <a href="" class="small-box-footer">More info
-                                        <i class="fas fa-arrow-circle-right"></i></a>
+                                <div class="icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-user">
+                                        <path d="M15 13a3 3 0 1 0-6 0" />
+                                        <path
+                                            d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
+                                        <circle cx="12" cy="8" r="2" />
+                                    </svg>
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    {{-- <div class="col-12 col-sm-6 col-md-3">
-                        <div class="info-box">
-                            <span class="info-box-icon bg-info elevation-1">
-                                <img src="{{ asset('assets/images/icons/card.svg')}}" alt="Cards">
-                            </span>
-                            <div class="info-box-content">
-                                <span class="info-box-text">{{__('main.cards')}}</span>
-                                <span class="info-box-number">
-                                    {{$totalCard}}
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-12 col-sm-6 col-md-3">
-                        <div class="info-box mb-3">
-                            <span class="info-box-icon bg-danger elevation-1">
-                                <img src="{{ asset('assets/images/icons/card.svg')}}" alt="Cards">
-                            </span>
-                            <div class="info-box-content">
-                                <span class="info-box-text">{{__('main.most_viewd_cards')}}</span>
-                                <span class="info-box-number">10</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="clearfix hidden-md-up"></div>
-                    <div class="col-12 col-sm-6 col-md-3">
-                        <div class="info-box mb-3">
-                            <span class="info-box-icon bg-success elevation-1">
-                                <img src="{{ asset('assets/images/icons/transaction.svg')}}" alt="Cards">
-                            </span>
-                            <div class="info-box-content">
-                                <span class="info-box-text">{{__('main.total_transaction')}}</span>
-                                <span class="info-box-number">€ {{number_format($totalTransaction, 2)}}</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-12 col-sm-6 col-md-3">
-                        <div class="info-box mb-3">
-                            <span class="info-box-icon bg-warning elevation-1">
-                                <img src="{{ asset('assets/images/icons/contact.svg')}}" alt="Contacts">
-                            </span>
-                            <div class="info-box-content">
-                                <span class="info-box-text">{{__('main.new_contacts')}}</span>
-                                <span class="info-box-number">{{$totalContact}}</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-12 col-sm-6 col-md-3">
-                        <div class="info-box mb-3">
-                            <span class="info-box-icon bg-warning elevation-1">
-                                <img src="{{ asset('assets/images/icons/plan.svg')}}" alt="Contacts">
-                            </span>
-                            <div class="info-box-content">
-                                <span class="info-box-text">{{__('main.subscription')}}</span>
-                                <span class="info-box-number">
-                                    {{__('main.free_plan')}} (05 days left)
-                                </span>
-                            </div>
-                        </div>
-                    </div> --}}
 
-                    <div class="col-12">
-                        <div class="card">
-                            <div class="card-header">
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <div>
-                                        <h4 class="card-title">{{__('main.latest_cards')}}</h4>
-                                    </div>
-                                    <div>
-                                        <a href="theme.html" class="btn btn-sm btn-primary">{{__('main.add_new_card')}} <i
-                                                class="fa fa-plus"></i></a>
-                                    </div>
+                        <div class="col-lg-3 col-6 mb-3">
+                            <div
+                                class="dash_card position-relative overflow-hidden bg-white rounded shadow-sm p-4 d-flex align-items-center justify-content-between">
+                                <div>
+                                    <h3>{{ $totalContact }}</h3>
+                                    <p>{{ __('main.free_plan') }} (05 days left)</p>
+                                </div>
+                                <div class="icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-package">
+                                        <path
+                                            d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />
+                                        <path d="M12 22V12" />
+                                        <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" />
+                                        <path d="m7.5 4.27 9 5.15" />
+                                    </svg>
                                 </div>
                             </div>
-                            <div class="card-body table-responsive">
-                                <table id="dataTables" class="table table-bordered table-striped" style="min-width:1000px;">
-                                    <thead>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h4 class="card-title">{{ __('main.latest_cards') }}</h4>
+                                </div>
+                                <div>
+                                    <a href="theme.html" class="btn btn-sm btn-primary">{{ __('main.add_new_card') }} <i
+                                            class="fa fa-plus"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body table-responsive">
+                            <table id="dataTables" class="table table-bordered table-striped" style="min-width:1000px;">
+                                <thead>
+                                    <tr>
+                                        <th>SN</th>
+                                        <th>{{ __('main.card_name') }}</th>
+                                        <th>{{ __('main.image') }}</th>
+                                        <th>{{ __('main.link') }}</th>
+                                        <th>{{ __('main.views') }}</th>
+                                        <th>{{ __('main.date') }}</th>
+                                        <th>{{ __('main.status') }}</th>
+                                        <th>{{ __('main.actions') }}</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach ($cards as $key => $row)
                                         <tr>
-                                            <th>SN</th>
-                                            <th>{{__('main.card_name')}}</th>
-                                            <th>{{__('main.image')}}</th>
-                                            <th>{{__('main.link')}}</th>
-                                            <th>{{__('main.views')}}</th>
-                                            <th>{{__('main.date')}}</th>
-                                            <th>{{__('main.status')}}</th>
-                                            <th>{{__('main.actions')}}</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        @foreach ($cards as $key => $row)
-                                        <tr>
-                                            <td>{{$key+1}}</td>
-                                            <td>{{$row->first_name ?? ''}}&nbsp;{{$row->last_name ?? ''}}</td>
+                                            <td>{{ $key + 1 }}</td>
+                                            <td>{{ $row->first_name ?? '' }}&nbsp;{{ $row->last_name ?? '' }}</td>
                                             <td>
-                                                <img src="{{ getProfile($row->profile_image) }}" width="50" class="rounded-pill" alt="">
+                                                <img src="{{ getProfile($row->profile_image) }}" width="50"
+                                                    class="rounded-pill" alt="">
                                             </td>
-                                            <td><a href="{{route('card.preview', $row->url_alias)}}" class="text-info" target="_blank">{{$row->url_alias}}</a></td>
+                                            <td><a href="{{ route('card.preview', $row->url_alias) }}" class="text-info"
+                                                    target="_blank">{{ $row->url_alias }}</a></td>
                                             <td>05</td>
                                             <td>{{ \Carbon\Carbon::parse($row->created_at)->format('d M, Y') }}</td>
                                             <td>
-                                                <span class="badge badge-{{$row->status == '1' ? 'success' : 'danger' }}">
-                                                    {{$row->status == '1' ? __('main.active') : __('main.inactive') }}
+                                                <span
+                                                    class="badge badge-{{ $row->status == '1' ? 'success' : 'danger' }}">
+                                                    {{ $row->status == '1' ? __('main.active') : __('main.inactive') }}
                                                 </span>
                                             </td>
                                             <td>
                                                 <div class="dropdown">
-                                                    <button class="btn btn-secondary dropdown-toggle btn-sm" type="button"
-                                                        data-toggle="dropdown" aria-expanded="false">
-                                                       {{__('main.actions')}}
+                                                    <button class="btn btn-secondary dropdown-toggle btn-sm"
+                                                        type="button" data-toggle="dropdown" aria-expanded="false">
+                                                        {{ __('main.actions') }}
                                                     </button>
                                                     <div class="dropdown-menu">
-                                                        <a href="{{route('card.preview', $row->url_alias)}}" target="_blank" class="dropdown-item">{{__('main.preview')}}</a>
-                                                        <a href="#" class="dropdown-item">{{__('main.share')}}</a>
-                                                        <a href="#" class="dropdown-item text-success">{{__('main.set_as_live')}}</a>
-                                                        <a href="{{route('user.card.edit', $row->id)}}" class="dropdown-item text-primary">{{__('main.edit')}}</a>
-                                                        <a href="#" onclick="return confirm('Are you sure you want to delete this card?')" class="dropdown-item text-danger">{{__('main.delete')}}</a>
+                                                        <a href="{{ route('card.preview', $row->url_alias) }}"
+                                                            target="_blank"
+                                                            class="dropdown-item">{{ __('main.preview') }}</a>
+                                                        <a href="#"
+                                                            class="dropdown-item">{{ __('main.share') }}</a>
+                                                        <a href="#"
+                                                            class="dropdown-item text-success">{{ __('main.set_as_live') }}</a>
+                                                        <a href="{{ route('user.card.edit', $row->id) }}"
+                                                            class="dropdown-item text-primary">{{ __('main.edit') }}</a>
+                                                        <a href="#"
+                                                            onclick="return confirm('Are you sure you want to delete this card?')"
+                                                            class="dropdown-item text-danger">{{ __('main.delete') }}</a>
                                                     </div>
                                                 </div>
                                             </td>
                                         </tr>
-                                        @endforeach
-                                    </tbody>
-                                </table>
-                            </div>
+                                    @endforeach
+                                </tbody>
+                            </table>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
+    </div>
     <!-- ======================= Dashboard end  ============================ -->
 @endsection
 
