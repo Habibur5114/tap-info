@@ -526,7 +526,7 @@
                 fieldCounter++;
                 // Create a new input field with dynamic attributes
                 var newField = `
-                    <div class="add_social_field mb-3 bg-white border-light p-3 shadow-sm" data-fieldcounter="${fieldCounter}">
+                    <div class="add_social_field mb-3 bg-white border-light p-3 shadow-sm" id="parentDiv${fieldCounter}" data-fieldcounter="${fieldCounter}">
                         <div class="d-flex align-items-center justify-content-between mb-3">
                             <div class="d-flex align-items-center">
                                 <div class="sort_bar mr-3">
@@ -781,6 +781,8 @@
             const fieldCounter = $(this).attr('id').split('_').pop();
             var outputClass = '.label_data_'+fieldCounter;
             var name = $(this).data('name');
+            var id = $(this).data('id');
+          
 
 
             let inputValue = $(this).val();
@@ -805,6 +807,15 @@
 
             $(`.display_text_${fieldCounter}`).val(inputValue);
             $(outputClass).text(inputValue);
+            
+            var display_text = $('#lable_'+fieldCounter).val();
+
+            var ss = [fieldCounter,id,display_text];
+            console.log(ss);
+
+
+
+
         })
 
 
