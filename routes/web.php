@@ -56,6 +56,7 @@ Route::middleware('setLanguage')->group(function () {
     Route::get('digital-business-card-pricing', [HomeController::class, 'pricing'])->name('frontend.pricing');
     Route::get('faq', [HomeController::class, 'faq'])->name('frontend.faq');
     Route::get('shop', [HomeController::class, 'shop'])->name('frontend.shop');
+    Route::get('shop/details/{slug?}', [HomeController::class, 'shopDetails'])->name('frontend.shop.details');
     Route::get('help-center', [HomeController::class, 'helpCenter'])->name('frontend.help.center');
     Route::get('trust-report', [HomeController::class, 'trustReport'])->name('frontend.trust-report');
 

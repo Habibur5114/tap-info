@@ -339,7 +339,7 @@
 
 @if($reviews  && count($reviews)>0)
 <div class="">
-    <svg class="section-divider section-divider-auto" fill="#f8fafc" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 80">
+    <svg class="section-divider section-divider-auto" fill="#fdfdfd" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 80">
         <path d="M1920,80 L0,80 L0,0 C0,0 387,59 960,59 C1533,59 1920,0 1920,0 L1920,80 Z"></path>
     </svg>
 </div>

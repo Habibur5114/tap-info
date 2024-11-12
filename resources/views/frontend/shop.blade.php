@@ -24,9 +24,9 @@
 @endsection
 <!-- ======================= breadcrumb end  ============================ -->
 <div class="container py-5">
-    <div class="text-center mb-5">
-        <h1 class="fw-bold fs-2">{{ __('main.our_shop') }}</h1>
-        <p class="fs-5">{{ __('main.discover_our_collection_of_products') }}</p>
+    <div class="section_heading text-center mb-5">
+        <h1 class="title fs-2">{{ __('main.our_shop') }}</h1>
+        <p class="subtitle">{{ __('main.discover_our_collection_of_products') }}</p>
     </div>
 
     <div class="row gy-5  row-cols-1 row-cols-sm-2 row-cols-md-2 row-cols-lg-3 row-cols-xl-4">
@@ -38,13 +38,13 @@
                 </div>
                 <div class="content_image position-relative mb-4 overflow-hidden text-center">
                     <div class="img_1">
-                        <a href="#">
+                        <a href="{{ route('frontend.shop.details') }}">
                             <img src="{{ asset('assets/images/products/1.webp') }}" class="w-100 rounded"
                                 alt="">
                         </a>
                     </div>
                     <div class="img_2">
-                        <a href="#">
+                        <a href="{{ route('frontend.shop.details') }}">
                             <img src="{{ asset('assets/images/products/2.webp') }}" class="w-100 rounded"
                                 alt="">
                         </a>
@@ -94,13 +94,13 @@
                 </div>
                 <div class="content_image position-relative mb-4 overflow-hidden text-center">
                     <div class="img_1">
-                        <a href="#">
+                        <a href="{{ route('frontend.shop.details') }}">
                             <img src="{{ asset('assets/images/products/3.webp') }}" class="w-100 rounded"
                                 alt="">
                         </a>
                     </div>
                     <div class="img_2">
-                        <a href="#">
+                        <a href="{{ route('frontend.shop.details') }}">
                             <img src="{{ asset('assets/images/products/4.webp') }}" class="w-100 rounded"
                                 alt="">
                         </a>
@@ -150,13 +150,13 @@
                 </div>
                 <div class="content_image position-relative mb-4 overflow-hidden text-center">
                     <div class="img_1">
-                        <a href="#">
+                        <a href="{{ route('frontend.shop.details') }}">
                             <img src="{{ asset('assets/images/products/5.webp') }}" class="w-100 rounded"
                                 alt="">
                         </a>
                     </div>
                     <div class="img_2">
-                        <a href="#">
+                        <a href="{{ route('frontend.shop.details') }}">
                             <img src="{{ asset('assets/images/products/6.webp') }}" class="w-100 rounded"
                                 alt="">
                         </a>

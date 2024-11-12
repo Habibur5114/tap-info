@@ -433,6 +433,17 @@ class HomeController extends Controller
         // $data['plans']          = Plan::where('status', '1')->get();
         return view('frontend.shop', $data);
     }
+
+    public function shopDetails(){
+        $settings = Setting::first();
+        $data['title']          = __('main.shop');
+        $data['og_title']       = 'Shop | TaponLink';
+        $data['og_description'] = $settings->seo_meta_description;
+        $data['og_image']       = $settings->site_logo;
+        $data['meta_keywords']  = $settings->seo_keywords;
+        return view('frontend.shop_details', $data);
+    }
+
     public function trustReport()
     {
         $settings = Setting::first();

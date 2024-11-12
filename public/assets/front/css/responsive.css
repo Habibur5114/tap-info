@@ -237,8 +237,8 @@
         font-size: 2.5rem;
     }
 
-    .heading-53 {
-        font-size: 25px;
+    .section_heading .title {
+        font-size: 23px;
     }
 
 }
@@ -335,8 +335,11 @@
         font-size: 20px;
     }
 
-    .heading-53 {
-        font-size: 20px;
+    .section_heading .title{
+        font-size: 18px;
+    }
+    .section_heading .subtitle{
+        font-size: 15px;
     }
 
 
