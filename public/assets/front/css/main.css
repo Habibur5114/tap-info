@@ -86,7 +86,7 @@ body {
     font-weight: 400;
     background-color: #ffffff;
     overflow-x: hidden !important;
-    font-family: 'Nunito Sans', sans-serif;
+    font-family: "Nunito Sans", sans-serif;
 }
 
 h1,
@@ -1261,7 +1261,7 @@ h6 {
     border: 1px solid #0000;
     margin-bottom: 16px;
     font-family: 'Inter', sans-serif;
-    font-size: 16px;
+    font-size: 14px;
     font-weight: 400;
     display: block;
 }
@@ -1283,7 +1283,7 @@ h6 {
 
 .copyright p {
     color: #fff;
-    font-size: 16px;
+    font-size: 14px;
 }
 
 /* login page */
@@ -1806,8 +1806,27 @@ button.accordion-button.collapsed {
 }
 
 
+.shop_sections .nav-link {
+    padding: 10px 15px;
+    font-size: 15px;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    color: #212121;
+    background: #fcfcfc;
+}
+
+.shop_sections .nav-pills .nav-link.active,
+.shop_sections .nav-pills .show>.nav-link {
+    background: var(--bg-primary);
+}
 
 
+.shop_details_tap p {
+    font-size: 16px;
+    line-height: 28px;
+    color: #222;
+    margin: 0;
+}
 
 .border-light-subtle {
     border-color: #f5f5f5 !important;
@@ -1924,9 +1943,6 @@ button.accordion-button.collapsed {
 
 
 /* shop page */
-
-
-
 .page-link {
     box-shadow: none !important;
     margin: 0px 11px;
@@ -1992,18 +2008,16 @@ button.accordion-button.collapsed {
     border-radius: 50px;
     top: -4px;
     left: -4px;
-    transition: all 0.3s ease;
-    -webkit-transition: all 0.3s ease;
-    -moz-transition: all 0.3s ease;
-    -ms-transition: all 0.3s ease;
-    -o-transition: all 0.3s ease;
-    transform: scale(0);
+    transition: all 0.5s ease;
+    -webkit-transition: all 0.5s ease;
+    -moz-transition: all 0.5s ease;
+    -ms-transition: all 0.5s ease;
+    -o-transition: all 0.5s ease;
     z-index: 1;
 }
 
 .single_product .color_lists .form-check-input[type="radio"]:checked+:before {
     border-color: #000000;
-    transform: scale(1)
 }
 
 .custom_color:before {
@@ -2150,4 +2164,100 @@ button.accordion-button.collapsed {
     font-size: 16px;
     color: #666;
     font-weight: 400;
+}
+
+
+.shop_sections .shop_info h3 {
+    font-size: 28px;
+    font-weight: 800;
+    color: #212121;
+}
+
+.shop_sections .shop_info p {
+    font-size: 16px;
+}
+
+.shop_sections .shop_info i {
+    color: #7239d6;
+    font-size: 14px;
+}
+
+.shop_sections .shop_info .price {
+    font-size: 22px;
+    color: #181818;
+    font-weight: 600;
+}
+
+.shop_sections .delivery_date {
+    font-size: 16px;
+    color: #212121;
+}
+
+
+
+
+.shop_sections .color_lists input[type=radio] {
+    display: none;
+}
+
+.shop_sections .color_lists .form-check {
+    padding: 0px 3px;
+    position: relative;
+}
+
+.shop_sections .color_lists .color_1 {
+    background-color: #000000;
+}
+
+.shop_sections .color_lists .color_2 {
+    background-color: #3A59AE;
+}
+
+.shop_sections .color_lists .color_3 {
+    background-color: #628AF8;
+}
+
+.shop_sections .color_lists .color_4 {
+    background-color: #6DD3C7;
+}
+
+.shop_sections .color_lists .color_5 {
+    background-color: #3BB55D;
+}
+
+
+.shop_sections .color_lists .form-check-label {
+    width: 25px;
+    height: 25px;
+    border-radius: 50px;
+    display: inline-block;
+    cursor: pointer;
+    position: relative;
+    z-index: 2;
+}
+
+.shop_sections .color_lists .form-check-label:before {
+    position: absolute;
+    content: "";
+    width: 33px;
+    height: 33px;
+    border: 2px solid transparent;
+    border-radius: 50px;
+    top: -4px;
+    left: -4px;
+    transition: all 0.5s ease;
+    -webkit-transition: all 0.5s ease;
+    -moz-transition: all 0.5s ease;
+    -ms-transition: all 0.5s ease;
+    -o-transition: all 0.5s ease;
+    z-index: 1;
+}
+
+.shop_sections .color_lists .form-check-input[type="radio"]:checked+:before {
+    border-color: #000000;
+}
+
+.shop_sections .shop_info .color h6 {
+    font-size: 16px;
+    color: #383535;
 }
