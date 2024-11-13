@@ -175,6 +175,36 @@
     }
 }
 
+@media screen and (min-width:768px) {
+    .shop_sections .nav-link:before {
+        display: block;
+        position: absolute;
+        z-index: 2;
+        content: '';
+        top: 50%;
+        right: 0px;
+        border: medium none;
+        background-color: #fff;
+        width: 1.14285714em;
+        height: 1.14285714em;
+        border-style: solid;
+        border-color: #e0e0e0;
+        border-width: 0 1px 1px 0;
+        transform: translateY(-50%) translateX(50%) rotate(-45deg);
+        z-index: -1;
+        border-radius: 4px;
+    }
+
+    .shop_sections .nav-item:last-child .nav-link {
+        border-bottom: none;
+    }
+
+    .shop_sections .nav-item:nth-of-type(1) .nav-link {
+        border-bottom: none;
+    }
+}
+
+
 
 @media screen and (max-width:775px) {
     .banner_content h1 {
@@ -241,7 +271,13 @@
         font-size: 23px;
     }
 
+    .shop_sections .nav-link {
+        border-bottom: 1px solid #EEE;
+    }
+
+
 }
+
 
 
 @media screen and (max-width:575px) {
@@ -335,14 +371,25 @@
         font-size: 20px;
     }
 
-    .section_heading .title{
+    .section_heading .title {
         font-size: 18px;
     }
-    .section_heading .subtitle{
+
+    .section_heading .subtitle {
         font-size: 15px;
     }
 
+    .shop_sections .nav-link {
+        font-size: 16px;
+    }
 
+    .step_info {
+        font-size: 16px;
+    }
+
+    .step_num {
+        font-size: 32px;
+    }
 }
 
 @media screen and (max-width:450px) {
@@ -375,7 +422,4 @@
     .navbar-brand img {
         height: 42px;
     }
-
-
-
 }

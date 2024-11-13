@@ -31,9 +31,9 @@
 <div class="section-custom">
     <div class="container mt-5 mb-5">
         <div class="row justify-content-center">
-            <div class="col-lg-8 text-center">
-                <h2 class="display-4 font-weight-bold mb-4">{{$row->title}}</h2>
-                <p class="lead">Your trust is our priority. We strive to provide the highest standards of security and transparency for all our users.</p>
+            <div class="col-lg-8 section_heading text-center">
+                <h2 class="display-4 title font-weight-bold">{{$row->title}}</h2>
+                <p class="lead subtitle">Your trust is our priority. We strive to provide the highest standards of security and transparency for all our users.</p>
             </div>
         </div>
         <div class="row justify-content-center mt-5">

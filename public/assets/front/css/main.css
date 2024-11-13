@@ -1806,20 +1806,6 @@ button.accordion-button.collapsed {
 }
 
 
-.shop_sections .nav-link {
-    padding: 10px 15px;
-    font-size: 15px;
-    font-weight: 600;
-    font-family: 'Inter', sans-serif;
-    color: #212121;
-    background: #fcfcfc;
-}
-
-.shop_sections .nav-pills .nav-link.active,
-.shop_sections .nav-pills .show>.nav-link {
-    background: var(--bg-primary);
-}
-
 
 .shop_details_tap p {
     font-size: 16px;
@@ -2167,33 +2153,33 @@ button.accordion-button.collapsed {
 }
 
 
+
+/* shop details */
 .shop_sections .shop_info h3 {
-    font-size: 28px;
+    font-size: 36px;
     font-weight: 800;
-    color: #212121;
+    color: #191919;
 }
 
 .shop_sections .shop_info p {
     font-size: 16px;
 }
 
-.shop_sections .shop_info i {
+.shop_sections .shop_info .star {
     color: #7239d6;
     font-size: 14px;
 }
 
 .shop_sections .shop_info .price {
-    font-size: 22px;
+    font-size: 23px;
     color: #181818;
     font-weight: 600;
 }
 
 .shop_sections .delivery_date {
-    font-size: 16px;
+    font-size: 18px;
     color: #212121;
 }
-
-
 
 
 .shop_sections .color_lists input[type=radio] {
@@ -2257,7 +2243,167 @@ button.accordion-button.collapsed {
     border-color: #000000;
 }
 
-.shop_sections .shop_info .color h6 {
-    font-size: 16px;
+.shop_sections .shop_info .color h6, .quantity h6 {
+    font-size: 18px;
     color: #383535;
+}
+
+.shop_sections .nav-link {
+    padding: 14px 10px;
+    font-size: 16px;
+    font-weight: 500;
+    font-family: 'Inter', sans-serif;
+    color: #212121;
+    background: transparent;
+    border-right: 1px solid #e0e0e0;
+    border-radius: 0;
+    position: relative;
+    z-index: 4;
+}
+
+.shop_sections .nav-item:last-child .nav-link::before {
+    display: none;
+}
+
+.shop_sections .nav-pills .nav-link.active,
+.shop_sections .nav-pills .show>.nav-link {
+    color: var(--bg-primary);
+    background: transparent !important;
+}
+
+.shop_sections .nav-pills {
+    border: 1px solid #f2f2f2;
+    padding: 0px 10px;
+    border-radius: 5px;
+    /* max-width: 850px; */
+}
+
+.shop_sections .qty_items input {
+    border: none;
+    text-align: center;
+    outline: none !important;
+    font-size: 16px;
+}
+
+.qty_items {
+    max-width: 180px;
+    text-align: center;
+    border: 1px solid #f2f2f2 !important;
+    padding: 11px 13px;
+}
+
+.qty_items .qty_btn {
+    text-align: center;
+    cursor: pointer;
+    background: #fafafa;
+    padding: 5px;
+    border-radius: 50px;
+}
+
+.qty_items input[type="number"]::-webkit-outer-spin-button,
+.qty_items input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.qty_items input[type="number"] {
+    -moz-appearance: textfield;
+    text-align: center;
+}
+
+.how_it_work {
+    background: #fdfdfd;
+}
+
+.step_num {
+    font-size: 45px;
+    font-weight: 700;
+    font-family: 'Inter', sans-serif;
+}
+
+.step_info {
+    font-size: 18px;
+    font-family: 'Nunito Sans', sans-serif;
+    font-weight: 400;
+    color: #222;
+}
+
+
+
+.shop_gallery .swiper {
+    width: 100%;
+    height: 100%;
+}
+
+.shop_gallery .swiper-slide {
+    text-align: center;
+    font-size: 18px;
+    background: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.shop_gallery .swiperThumbs img {
+    width: 100px;
+    height: 100px;
+    cursor: pointer;
+}
+
+.shop_gallery .swiper {
+    width: 100%;
+    height: 300px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.shop_gallery .swiper-slide {
+    background-size: cover;
+    background-position: center;
+}
+
+.shop_gallery .swiperGallery {
+    height: 80%;
+    width: 100%;
+}
+
+.shop_gallery .swiperThumbs {
+    height: 20%;
+    box-sizing: border-box;
+    padding: 10px 0;
+}
+
+.shop_gallery .swiperThumbs .swiper-slide {
+    width: 25%;
+    height: 100%;
+    opacity: 0.4;
+}
+
+.shop_gallery .swiperThumbs .swiper-slide-thumb-active {
+    opacity: 1;
+}
+
+.shop_gallery .swiper-prev, .shop_gallery .swiper-next {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 5;
+    border: 1px solid #EEE;
+    background-color: #fff;
+    width: 30px;
+    height: 30px;
+    border-radius: 50px;
+    padding: 4px;
+    margin: auto;
+}
+
+.shop_gallery .swiper-next {
+    right: 0;
+}
+
+.shop_gallery .swiper-prev {
+    left: 0;
 }
