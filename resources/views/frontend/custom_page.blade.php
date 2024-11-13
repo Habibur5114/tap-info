@@ -1,39 +1,40 @@
 @extends('frontend.layouts2.master')
 
 @section('title')
-{{ $title ?? 'Taponlink' }}
+    {{ $title ?? 'Taponlink' }}
 @endsection
 
 @section('meta')
-    <meta property="og:title" content="{{$row->meta_title ?? $og_title}}" />
-    <meta property="og:description" content="{{$row->meta_description ?? $og_description}}" />
-    <meta property="og:image" content="{{asset($og_image)}}" />
-    <meta name="description" content="{{$row->meta_description ?? $og_description}}">
-    <meta name="keywords" content="{{$row->meta_keywords ?? $meta_keywords}}">
+    <meta property="og:title" content="{{ $row->meta_title ?? $og_title }}" />
+    <meta property="og:description" content="{{ $row->meta_description ?? $og_description }}" />
+    <meta property="og:image" content="{{ asset($og_image) }}" />
+    <meta name="description" content="{{ $row->meta_description ?? $og_description }}">
+    <meta name="keywords" content="{{ $row->meta_keywords ?? $meta_keywords }}">
 @endsection
 
 @push('style')
-<style>
-    .section-custom{
-        min-height: 400px;
-    }
-</style>
+    <style>
+        .section-custom {
+            min-height: 400px;
+        }
+    </style>
 @endpush
 
 @section('content')
     <!-- ======================= breadcrumb start  ============================ -->
-    @section('breadcrumb')
-        <li class="breadcrumb-item">{{$row->title}}</li>
-    @endsection
-    <!-- ======================= breadcrumb end  ============================ -->
+@section('breadcrumb')
+    <li class="breadcrumb-item">{{ $row->title }}</li>
+@endsection
+<!-- ======================= breadcrumb end  ============================ -->
 
-    <!-- ======================= content start  ============================ -->
+<!-- ======================= content start  ============================ -->
 <div class="section-custom">
     <div class="container mt-5 mb-5">
         <div class="row justify-content-center">
             <div class="col-lg-8 section_heading text-center">
-                <h2 class="display-4 title font-weight-bold">{{$row->title}}</h2>
-                <p class="lead subtitle">Your trust is our priority. We strive to provide the highest standards of security and transparency for all our users.</p>
+                <h2 class="display-4 title font-weight-bold">{{ $row->title }}</h2>
+                <p class="lead subtitle">Your trust is our priority. We strive to provide the highest standards of
+                    security and transparency for all our users.</p>
             </div>
         </div>
         <div class="row justify-content-center mt-5">
@@ -56,21 +57,7 @@
         </div>
     </div>
 </div>
-
-
-
-
-
-
-
-    {{-- <div class="custom-section pt-5 pb-5">
-        <div class="container">
-            <div class="custom-page">
-                {!! $row->body !!}
-            </div>
-        </div>
-    </div> --}}
-    <!-- ======================= content end  ============================ -->
+<!-- ======================= content end  ============================ -->
 @endsection
 
 @push('script')
