@@ -1,15 +1,15 @@
 body {
-    font-family: "Open Sans", sans-serif;
+    font-family: "Roboto", sans-serif;
 
 }
 
 :root {
-    --bg-primary: #7239d6;
+    --bg-primary: rgb(143, 96, 222);
 }
 
 
 [class*=sidebar-dark] .brand-link {
-    border-bottom: 1px solid #5c1ccf;
+    border-bottom: 1px solid #8f74c0;
     background: var(--bg-primary);
 }
 
@@ -60,12 +60,12 @@ body:not(.layout-fixed) .main-sidebar {
 
 .nav-pills .nav-link:hover {
     color: #fff !important;
-    background: #8651e38f;
+    background: rgb(160 115 237);
 }
 
 .nav-pills .nav-link.active {
     color: #fff;
-    background: #5616c8;
+    background: rgb(160 115 237);
 }
 
 .info-box .info-box-icon {
@@ -185,7 +185,7 @@ td {
 }
 
 .grid_card .card_header svg {
-    margin-top: -79px;
+    margin-top: -76px;
 }
 
 .grid_card .card_header.card_shape2 {
@@ -805,7 +805,7 @@ hr.divider {
 }
 
 .toggle_bar {
-    background: #f4f6f9;
+    background: rgb(143 96 222 / 13%);
     width: 40px;
     height: 40px;
     display: flex;
@@ -818,7 +818,7 @@ hr.divider {
 }
 
 .user_downdown {
-    background: #f5f5f5;
+    background: #f7f7f7;
     padding: 10px 13px;
     border-radius: 8px;
     font-size: 13px;
@@ -830,7 +830,7 @@ hr.divider {
 
 .userDropdown .dropdown-menu {
     border: 1px solid #ddd;
-    padding: 8px 1px !important;
+    padding: 10px 10px !important;
     max-width: 18rem !important;
     width: 100% !important;
 }
@@ -838,10 +838,9 @@ hr.divider {
 .bottom_fixed {
     position: absolute;
     bottom: 0;
-    border-top: 1px solid #7546c8;
+    border-top: 1px solid #927abd;
     padding-top: 12px;
 }
-
 
 .nav-sidebar {
     position: initial !important;
@@ -910,7 +909,7 @@ hr.divider {
 
 .modal-content {
     border: none;
-    border-radius: 12px;
+    border-radius: 8px;
     background: #fff !important;
 }
 
@@ -919,9 +918,8 @@ hr.divider {
 }
 
 .modal-title {
-    font-size: 18px;
-    color: #212121;
-    font-weight: 500;
+    font-size: 16px;
+    color: #2f2f2f;
 }
 
 .card_preview .headline {
@@ -982,9 +980,9 @@ hr.divider {
 }
 
 .card-title {
-    font-size: 16px;
+    font-size: 18px;
     color: #212121;
-    font-weight: 600;
+    font-weight: 400;
 }
 
 .social-input {
@@ -1015,7 +1013,14 @@ hr.divider {
 }
 
 .dash_card h3 a {
-    font-size: 20px;
+    font-size: 25px;
+    line-height: 22px;
+    color: rgb(28 36 52);
+    font-weight: 600;
+}
+
+.dash_card h3  {
+    font-size: 25px;
     line-height: 22px;
     color: rgb(28 36 52);
     font-weight: 600;
@@ -1024,17 +1029,16 @@ hr.divider {
 .dash_card p {
     font-size: 14px;
     margin: 0;
-    color: #666;
+    color: var(--bg-primary);
 }
 
 .dash_card .icon {
     width: 50px;
     height: 50px;
-    background: #f9f9f9;
+    background: rgb(143 96 222 / 10%);
     display: flex;
     justify-content: center;
     align-items: center;
-    border-radius: 4px;
 }
 
 .card-header {
@@ -1090,6 +1094,12 @@ div#dataTables_filter {
 
 div.dataTables_wrapper div.dataTables_paginate ul.pagination {
     padding: 5px 20px 10px 0px;
+}
+
+.dropdown-item.active, .dropdown-item:active {
+    color: #fff;
+    text-decoration: none;
+    background-color: var(--bg-primary) !important;
 }
 
 @media screen and (max-width:1200px) {

@@ -26,6 +26,7 @@
             <div class="row">
                 <div class="col-12">
                     <div class="row">
+
                         <div class="col-lg-3 col-6 mb-3">
                             <div
                                 class="dash_card position-relative overflow-hidden bg-white rounded shadow-sm p-4 d-flex align-items-center justify-content-between">
@@ -33,9 +34,9 @@
                                     <h3><a href="#" class="stretched-link">{{ $totalCard }}</a></h3>
                                     <p>{{ __('main.cards') }}</p>
                                 </div>
-                                <div class="icon">
+                                <div class="icon rounded-pill">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        viewBox="0 0 24 24" fill="none" stroke="rgb(143, 96, 222)" stroke-width="2"
                                         stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shopping-bag">
                                         <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
                                         <path d="M3 6h18" />
@@ -49,12 +50,12 @@
                             <div
                                 class="dash_card position-relative overflow-hidden bg-white rounded shadow-sm p-4 d-flex align-items-center justify-content-between">
                                 <div>
-                                    <h3>10</h3>
+                                    <h3><a href="#" class="stretched-link">10</a></h3>
                                     <p>{{ __('main.most_viewd_cards') }}</p>
                                 </div>
-                                <div class="icon">
+                                <div class="icon rounded-pill">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        viewBox="0 0 24 24" fill="none" stroke="rgb(143, 96, 222)" stroke-width="2"
                                         stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-eye">
                                         <path
                                             d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />
@@ -68,12 +69,12 @@
                             <div
                                 class="dash_card position-relative overflow-hidden bg-white rounded shadow-sm p-4 d-flex align-items-center justify-content-between">
                                 <div>
-                                    <h3>$ {{ number_format($totalTransaction, 2) }}</h3>
+                                    <h3><a href="#" class="stretched-link">$ {{ number_format($totalTransaction, 2) }}</a> </h3>
                                     <p>{{ __('main.total_transaction') }}</p>
                                 </div>
-                                <div class="icon">
+                                <div class="icon rounded-pill">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        viewBox="0 0 24 24" fill="none" stroke="rgb(143, 96, 222)" stroke-width="2"
                                         stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-dollar-sign">
                                         <line x1="12" x2="12" y1="2" y2="22" />
                                         <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
@@ -86,12 +87,12 @@
                             <div
                                 class="dash_card position-relative overflow-hidden bg-white rounded shadow-sm p-4 d-flex align-items-center justify-content-between">
                                 <div>
-                                    <h3>{{ $totalContact }}</h3>
+                                    <h3><a href="#" class="stretched-link">{{ $totalContact }}</a></h3>
                                     <p>{{ __('main.new_contacts') }}</p>
                                 </div>
-                                <div class="icon">
+                                <div class="icon rounded-pill">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        viewBox="0 0 24 24" fill="none" stroke="rgb(143, 96, 222)" stroke-width="2"
                                         stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-user">
                                         <path d="M15 13a3 3 0 1 0-6 0" />
                                         <path
@@ -106,12 +107,12 @@
                             <div
                                 class="dash_card position-relative overflow-hidden bg-white rounded shadow-sm p-4 d-flex align-items-center justify-content-between">
                                 <div>
-                                    <h3>{{ $totalContact }}</h3>
+                                    <h3><a href="#" class="stretched-link">{{ $totalContact }}</a></h3>
                                     <p>{{ __('main.free_plan') }} (05 days left)</p>
                                 </div>
-                                <div class="icon">
+                                <div class="icon rounded-pill">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        viewBox="0 0 24 24" fill="none" stroke="rgb(143, 96, 222)" stroke-width="2"
                                         stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-package">
                                         <path
                                             d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />
@@ -134,7 +135,7 @@
                                     <h4 class="card-title">{{ __('main.latest_cards') }}</h4>
                                 </div>
                                 <div>
-                                    <a href="theme.html" class="btn btn-sm btn-primary d-flex align-items-center">
+                                    <a href="{{ route('user.card.create') }}" class="btn btn-sm btn-primary d-flex align-items-center">
                                         <span class="mr-1">{{ __('main.add_new_card') }}</span>
                                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
                                     </a>
@@ -142,7 +143,7 @@
                             </div>
                         </div>
                         <div class="card-body p-0 table-responsive">
-                            <table id="dataTables" class="table table-bordered text-center" style="min-width:1000px;">
+                            <table id="dataTables" class="table table-bordered border-0 text-center" style="min-width:1000px;">
                                 <thead>
                                     <tr>
                                         <th>SN</th>
@@ -164,7 +165,7 @@
                                                 <img src="{{ getProfile($row->profile_image) }}" width="50"
                                                     class="rounded" alt="">
                                             </td>
-                                            <td><a href="{{ route('card.preview', $row->url_alias) }}" class="text-info"
+                                            <td><a href="{{ route('card.preview', $row->url_alias) }}" class="text-primary"
                                                     target="_blank">{{ $row->url_alias }}</a></td>
                                             <td>05</td>
                                             <td>{{ \Carbon\Carbon::parse($row->created_at)->format('d M, Y') }}</td>
@@ -178,7 +179,7 @@
                                                 <div class="dropdown">
                                                     <button class="border-0 bg-light rounded-pill p-1 btn-sm"
                                                         type="button" data-toggle="dropdown" aria-expanded="false">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-ellipsis"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgb(143, 96, 222)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-ellipsis"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
                                                     </button>
                                                     <div class="dropdown-menu">
                                                         <a href="{{ route('card.preview', $row->url_alias) }}"
@@ -208,6 +209,5 @@
     </div>
     <!-- ======================= Dashboard end  ============================ -->
 @endsection
-
 @push('script')
 @endpush

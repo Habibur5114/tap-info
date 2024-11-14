@@ -9,25 +9,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@24.5.0/build/css/intlTelInput.css">
     <link rel="stylesheet" href="{{ asset('assets/css/dropify.min.css') }}">
     <style>
-        .dropdown-btn {
-            background: #2563eb !important;
-            border-radius: 10px !important;
-            color: #fff !important;
-            padding: 8px 15px;
-        }
 
-        .dropdown-light {
-            background: #fff !important;
-            border: 1px solid #e5e5e5 !important;
-            border-radius: 9px !important;
-            padding: 8px 11px;
-            align-items: center;
-        }
-
-        .dropdown-item {
-            font-size: 15px !important;
-            padding: 11px 15px !important;
-        }
 
         .initials-circle {
             width: 60px;
@@ -65,10 +47,6 @@
             outline: none;
             box-shadow: none;
         }
-
-        .modal-content {
-            border-radius: 16px;
-        }
     </style>
 @endpush
 
@@ -83,81 +61,47 @@
                 <div class="col-12">
                     <div class="card">
                         <div class="card-header">
-                            <div class="d-flex align-items-center justify-content-between">
-                                <div>
-                                    <h3>{{ __('main.contacts') }}</h3>
-                                </div>
-                                <div class="d-flex">
-                                    <div class="dropdown">
-                                        <button class="btn btn-md dropdown-btn dropdown-toggle" type="button"
-                                            data-toggle="dropdown" aria-expanded="false">
-                                            {{ __('main.create') }}
-                                        </button>
-                                        {{-- <button class="btn btn-md dropdown-btn dropdown-toggle" type="button"
-                                            data-toggle="dropdown" aria-expanded="false">
-                                            {{ __('main.create') }}
-                                        </button> --}}
-                                        <div class="dropdown-menu dropdown-menu-right">
-                                            <a href="{{ route('user.contact.create') }}" id="createCardLink"
-                                                class="dropdown-item" data-toggle="modal" data-target="#createContactModal">
-                                                <i class="fa-solid fa-plus fa-lg"></i>
-                                                {{ __('main.create_card') }}
-                                            </a>
-                                            <a href="" class="dropdown-item" data-toggle="modal"
-                                                data-target="#scanBusinessCardModal">
-                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                                                    viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                                                    class="icon icon-tabler icons-tabler-outline icon-tabler-scan">
-                                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                                                    <path d="M4 7v-1a2 2 0 0 1 2 -2h2" />
-                                                    <path d="M4 17v1a2 2 0 0 0 2 2h2" />
-                                                    <path d="M16 4h2a2 2 0 0 1 2 2v1" />
-                                                    <path d="M16 20h2a2 2 0 0 0 2 -2v-1" />
-                                                    <path d="M5 12l14 0" />
-                                                </svg>
-                                                {{ __('main.scan_business_card') }}
-                                            </a>
+                            <div class="d-flex align-items-center  justify-content-between">
+                                <div class=""><h4 class="card-title">{{ __('main.contacts') }}</h4></div>
+                                <div class="">
+                                    <div class="d-flex">
+                                        <div class="dropdown">
+                                            <button class="btn btn-primary rounded-2" type="button"
+                                                data-toggle="dropdown" aria-expanded="false">
+                                                {{ __('main.create') }}
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down"><path d="m6 9 6 6 6-6"/></svg>
+                                            </button>
+                                            <div class="dropdown-menu dropdown-menu-right">
+                                                <a href="{{ route('user.contact.create') }}" id="createCardLink"
+                                                    class="dropdown-item" data-toggle="modal" data-target="#createContactModal">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                                                    {{ __('main.create_card') }}
+                                                </a>
+                                                <a href="" class="dropdown-item" data-toggle="modal"
+                                                    data-target="#scanBusinessCardModal">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-scan-text"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8h8"/><path d="M7 12h10"/><path d="M7 16h6"/></svg>
+                                                    {{ __('main.scan_business_card') }}
+                                                </a>
+                                            </div>
                                         </div>
-                                    </div>
-                                    <div class="dropdown mx-2">
-                                        <button class="btn btn-md dropdown-light" type="button" data-toggle="dropdown"
-                                            aria-expanded="false">
-                                            <i class="fa-solid fa-ellipsis fa-lg"></i>
-                                        </button>
-                                        <div class="dropdown-menu dropdown-menu-right">
-                                            <a href="{{ route('user.contact.export') }}"
-                                                class="dropdown-item btn btn-success">
-                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                                                    viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                                                    class="icon icon-tabler icons-tabler-outline icon-tabler-database-export">
-                                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                                                    <path
-                                                        d="M4 6c0 1.657 3.582 3 8 3s8 -1.343 8 -3s-3.582 -3 -8 -3s-8 1.343 -8 3" />
-                                                    <path d="M4 6v6c0 1.657 3.582 3 8 3c1.118 0 2.183 -.086 3.15 -.241" />
-                                                    <path d="M20 12v-6" />
-                                                    <path d="M4 12v6c0 1.657 3.582 3 8 3c.157 0 .312 -.002 .466 -.005" />
-                                                    <path d="M16 19h6" />
-                                                    <path d="M19 16l3 3l-3 3" />
-                                                </svg>
-                                                {{ __('Export CSV') }}
-                                            </a>
+                                        <div class="dropdown mx-2">
+                                            <button class="btn btn-md dropdown-light" type="button" data-toggle="dropdown"
+                                                aria-expanded="false">
+                                                <i class="fa-solid fa-ellipsis fa-lg"></i>
+                                            </button>
+                                            <div class="dropdown-menu dropdown-menu-right">
+                                                <a href="{{ route('user.contact.export') }}"
+                                                    class="dropdown-item btn btn-success">
+                                                    {{ __('Export CSV') }}
+                                                </a>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-
-                    </div>
-                </div>
-                <div class="col-12">
-                    <div class="card">
-                        <div class="card-header">
-                            <h4 class="card-title">{{ __('main.contacts') }}</h4>
-                        </div>
-                        <div class="card-body table-responsive">
-                            <table id="dataTables" class="table table-striped">
+                        <div class="card-body p-0 table-responsive">
+                            <table id="dataTables" class="table table-bordered border-0 text-center">
                                 <thead>
                                     <tr>
                                         <th>SN</th>
@@ -192,10 +136,12 @@
                                                     </button>
                                                     <div class="dropdown-menu dropdown-menu-right">
                                                         <a href="{{ route('user.contact.view', $row->id) }}" class="dropdown-item view button-link position-relative" data-id="{{ $row->id }}">
-                                                            <i class="fa-solid fa-eye"></i> {{ __('main.view_contact') }}
+                                                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-eye"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
+                                                            {{ __('main.view_contact') }}
                                                         </a>
                                                         <button class="dropdown-item btn btn-danger delete-btn text-danger" data-id="{{ $row->id }}">
-                                                            <i class="fa-solid fa-trash-can"></i> Delete
+                                                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trash-2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>
+                                                            Delete
                                                         </button>
                                                     </div>
                                                 </div>
@@ -220,14 +166,14 @@
                 <div class="modal-header">
                     <h5 class="modal-title" id="deleteModalLabel">Confirm Delete</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
+                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
                     </button>
                 </div>
-                <div class="modal-body">
+                <div class="modal-body py-5 text-center">
                     Are you sure you want to delete this contact?
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-light" data-dismiss="modal">Cancel</button>
                     <!-- Single delete button in the modal that will be updated dynamically -->
                     <a id="confirmDelete" href="#" class="btn btn-danger">Delete</a>
                 </div>
@@ -244,7 +190,7 @@
                 <div class="modal-header">
                     <h5 class="modal-title" id="viewContactModalLabel">{{ __('main.contact_view') }}</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
+                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
                     </button>
                 </div>
                 <div class="modal-body" id="modal_body">
@@ -262,7 +208,7 @@
                 <div class="modal-header">
                     <h5 class="modal-title" id="createContactModalLabel">{{ __('main.create_contact') }}</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
+                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
                     </button>
                 </div>
                 <form action="{{ route('user.contact.store') }}" method="POST">
@@ -320,7 +266,7 @@
                         <!-- Buttons moved to the modal footer -->
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary"
+                        <button type="button" class="btn btn-light"
                             data-dismiss="modal">{{ __('main.cancel') }}</button>
                         <button type="submit" class="btn btn-primary" id="saveContact">{{ __('main.save') }}</button>
                     </div>
@@ -337,7 +283,7 @@
                 <div class="modal-header">
                     <h5 class="modal-title" id="scanBusinessCardLabel">{{ __('main.scan_business_card') }}</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
                     </button>
                 </div>
                 <div class="modal-body">
@@ -348,7 +294,6 @@
                             <label for="businessCardImage">{{ __('upload_business_card') }}</label>
                             <input type="file" class="form-control dropify" name="business_card"
                                 id="businessCardImage" required>
-
                         </div>
                         <button type="submit" class="btn btn-primary">{{ __('main.continue') }}</button>
                     </form>

@@ -42,10 +42,10 @@
         }
 
         .flag {
-    width: 25px;
-    height: 25px;
-    object-fit: contain;
-}
+            width: 25px;
+            height: 25px;
+            object-fit: contain;
+        }
     </style>
     @stack('style')
 
@@ -85,11 +85,7 @@
     </script>
 
     {{-- custom js area  --}}
-
-
-
     @stack('script')
-
 </body>
 
 </html>

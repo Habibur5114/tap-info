@@ -2314,12 +2314,12 @@ button.accordion-button.collapsed {
 
 .step_num {
     font-size: 45px;
-    font-weight: 700;
+    font-weight: 500;
     font-family: 'Inter', sans-serif;
 }
 
 .step_info {
-    font-size: 18px;
+    font-size: 16px;
     font-family: 'Nunito Sans', sans-serif;
     font-weight: 400;
     color: #222;
