@@ -165,6 +165,11 @@
                             </div>
                         </div>
                     </div>
+
+                    <div class="add_to_cart">
+                        <a href="#" class="btn btn-primary w-100 rounded-pill py-3">Add to Cart</a>
+                    </div>
+
                 </div>
             </div>
         </div>

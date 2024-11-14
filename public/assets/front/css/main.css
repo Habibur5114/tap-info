@@ -1706,9 +1706,9 @@ button.accordion-button.collapsed {
 }
 
 
-
-
-
+.add_to_cart .btn {
+    font-size: 18px;
+}
 
 /* back button */
 .back-btn {

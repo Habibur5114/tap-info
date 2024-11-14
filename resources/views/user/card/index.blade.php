@@ -1,37 +1,26 @@
 @extends('user.layouts.app')
-
 @section('title')
     {{ $data['title'] ?? 'Taponlink' }}
 @endsection
 @section('card', 'active')
-
-@push('style')
-    <style>
-
-    </style>
-@endpush
-
-
-
 @section('content')
-
-
-
     <div class="content">
         <div class="container-fluid">
             <div class="grid_card pt-5">
                 <div
-                    class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-3 row-cols-xl-5 d-flex justify-content-center">
+                    class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-3 row-cols-lg-3 row-cols-xl-4 row-cols-xxl-5 d-flex justify-content-center">
                     @foreach ($cards as $card)
-                        <div class="col mx-3">
-                            <div class="card" style="width: 14rem;">
-                                <a href="#" class="stretched-link">
-                                    <div class="card_header">
-                                        <div class="card_profile h-100">
-                                            <img src="{{ $card->profile_image ? asset($card->profile_image) : asset('assets/images/user2.png') }}"
-                                                class="img-fluid" alt="">
-                                        </div>
-                                        <div class="shape_divider">
+                        <div class="col mb-5">
+                            <div class="card h-100 position-relative">
+                                <div
+                                    class="card_header {{ $card->template_id == '2' ? 'card_shape2' : '' }} {{ $card->template_id == '3' ? 'card_shape3' : '' }}">
+                                    <div class="card_profile h-100">
+                                        @if ($card->cover_image)
+                                            <img src="{{ asset($card->cover_image) }}" class="img-fluid" alt="{{ $card->first_name }} {{ $card->last_name }}">
+                                        @endif
+                                    </div>
+                                    @if ($card->template_id == '1')
+                                        <div class="shape_divider position-relative">
                                             <svg preserveAspectRatio="xMinYMax meet" viewBox="0 0 246 57"
                                                 xmlns="http://www.w3.org/2000/svg" class="css-1a7aau">
                                                 <path clip-rule="evenodd"
@@ -44,24 +33,44 @@
                                                     d="m 0,16.7221 v 19.052 C 45.4067,63.7643 82.6667,65.4583 137.873,32.5286 193.08,-0.401184 219.54,3.87965 246,11.4535 V 6.51403 C 185.24,-16.8661 135.913,29.331 97.6933,40.8564 59.4733,52.3818 33.6467,44.1494 0,16.7221 Z "
                                                     fill-rule="evenodd"></path>
                                             </svg>
-                                        </div>
-                                    </div>
-                                    <div class="card_info">
-                                        <div class="name">{{ $card->first_name }} {{ $card->last_name }}</div>
-                                        <div class="accreditations">{{ $card->location ?? '' }}</div>
-                                        <div class="title">{{ $card->company ?? '' }}</div>
-                                        <div class="department">{{ $card->job_title ?? '' }}</div>
-                                    </div>
-                                    <div class="card-footer mt-auto">
-                                        <div class="d-flex align-items-center justify-content-between">
-                                            <div class="name">Personal</div>
-                                            <div class="date d-flex align-items-center">
-                                                <img src="{{ asset('assets/images/icons/calendar.svg') }}" alt="Calendar">
-                                                {{ date('M d, Y', strtotime($card->created_at)) }}
+                                            <div class="logo_1 position-absolute">
+                                                <img src="{{ $card->profile_image ? asset($card->profile_image) : asset('assets/images/user.jpg') }}"
+                                                    width="50" class="rounded" alt="{{ $card->first_name }} {{ $card->last_name }}">
                                             </div>
                                         </div>
+                                    @endif
+                                </div>
+                                @if ($card->template_id == '2')
+                                    <div class="logo_2 text-right">
+                                        <img src="{{ $card->profile_image ? asset($card->profile_image) : asset('assets/images/user.jpg') }}"
+                                            width="70" class="rounded-pill" alt="{{ $card->first_name }} {{ $card->last_name }}">
                                     </div>
-                                </a>
+                                @endif
+                                <div class="card_info {{ $card->template_id == '3' ? 'template_3' : '' }} {{ $card->template_id == '2' ? '' : 'mt-4' }}">
+                                    @if ($card->template_id == '3')
+                                        <div class="logo_3 mb-3 text-center">
+                                            <img src="{{ $card->profile_image ? asset($card->profile_image) : asset('assets/images/user.jpg') }}"
+                                                width="60" class="rounded-pill" alt="{{ $card->first_name }} {{ $card->last_name }}">
+                                        </div>
+                                    @endif
+                                    <div class="">
+                                        <a href="#" class="name stretched-link">
+                                            {{ $card->first_name }} {{ $card->last_name }}
+                                        </a>
+                                    </div>
+                                    <div class="accreditations">{{ $card->location ?? '' }}</div>
+                                    <div class="title">{{ $card->company ?? '' }}</div>
+                                    <div class="department">{{ $card->job_title ?? '' }}</div>
+                                </div>
+                                <div class="card-footer mt-auto">
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <div class="name">Personal</div>
+                                        <div class="date d-flex align-items-center">
+                                            <img src="{{ asset('assets/images/icons/calendar.svg') }}" alt="Calendar">
+                                            {{ date('M d, Y', strtotime($card->created_at)) }}
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     @endforeach
@@ -69,13 +78,17 @@
             </div>
             <div class="row">
                 <div class="col-12 text-center mt-5 mb-5">
-                    <a href="{{ route('user.card.create') }}" class="btn btn-primary"><i class="fa fa-plus"></i> New
-                        Card</a>
+                    <a href="{{ route('user.card.create') }}" class="btn btn-primary rounded-pill px-4 py-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" class="lucide lucide-plus">
+                            <path d="M5 12h14" />
+                            <path d="M12 5v14" />
+                        </svg>
+                        New Card
+                    </a>
                 </div>
             </div>
         </div>
     </div>
 @endsection
-
-@push('script')
-@endpush
