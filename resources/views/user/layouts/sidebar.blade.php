@@ -1,13 +1,13 @@
 <aside class="main-sidebar sidebar-dark-primary elevation-4">
     <!-- Brand Logo -->
 
-    <a href="{{ route('user.dashboard') }}" class="brand-link">
-        <img src="{{ getLogo($setting->site_logo) }}" alt="{{ $setting->site_name }}" class="" width="80">
-        <span class="brand-text font-weight-light">{{ $setting->site_name }}</span>
+    <a href="{{ route('user.dashboard') }}" class="brand-link py-0 text-center">
+        <img src="{{ getLogo($setting->site_logo) }}" alt="{{ $setting->site_name }}" width="170">
+        {{-- <span class="brand-text font-weight-light">{{ $setting->site_name }}</span> --}}
     </a>
 
     <!-- Sidebar -->
-    <div class="sidebar">
+    <div class="sidebar pt-3">
         <!-- Sidebar Menu -->
         <nav class="mt-2">
             <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu"

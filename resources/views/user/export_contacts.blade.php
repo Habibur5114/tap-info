@@ -23,16 +23,16 @@
                     @include('user.setting_sidebar')
                 </div>
                 <div class="col-xl-9">
-                    <div class="card">
+                    <div class="card export_contact">
                         <div class="card-header">
                             <h4 class="card-title">{{ __('main.exportContacts') }}</h4>
                         </div>
-                        <div class="col-8">
+                        <div class="col-xl-9">
                             <div class="card-body">
-                                <div class="d-flex align-items-center justify-content-between">
-                                    <div class="d-flex align-items-center">
-                                        <div class="icon-container">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30"
+                                <div class="d-flex align-items-center justify-content-between border-light border-light-subtle border p-3 rounded">
+                                    <div class="mb-3 mb-md-0 d-flex align-items-center">
+                                        <div class="bg-light p-3 rounded">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25"
                                                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                                 stroke-linecap="round" stroke-linejoin="round"
                                                 class="icon icon-tabler icons-tabler-outline icon-tabler-users">
@@ -43,17 +43,18 @@
                                                 <path d="M21 21v-2a4 4 0 0 0 -3 -3.85" />
                                             </svg>
                                         </div>
-
                                         <div class="ml-3">
-                                            <h5 class="icon_title">{{ __('main.exportContacts') }}</h5>
-                                            <p class="text-muted m-0">Export all 1 of your contacts to a file type of your
-                                                choice.</p>
+                                            <h5 class="">{{ __('main.exportContacts') }}</h5>
+                                            <p class="text-muted m-0">
+                                                Export all 1 of your contacts to a file type of your choice.
+                                            </p>
                                         </div>
                                     </div>
                                     <div>
                                         <div>
-                                            <button class="btn btn-outline-light border-1 text-dark" id="exportBtn">
-                                                {{ __('main.export') }} <i class="fa-solid fa-chevron-right"></i>
+                                            <button class="btn btn-light rounded-pill pl-4" id="exportBtn">
+                                                {{ __('main.export') }}
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right"><path d="m9 18 6-6-6-6"/></svg>
                                             </button>
                                         </div>
                                     </div>

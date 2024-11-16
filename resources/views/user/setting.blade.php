@@ -21,44 +21,6 @@
             box-shadow: none;
         }
 
-        span.input-group-text {
-            border-top-left-radius: 0px !important;
-            border-bottom-left-radius: 0px !important;
-        }
-
-        .profile-user-img {
-            height: 100px;
-            object-fit: cover;
-        }
-
-        .delete_title {
-            font-size: 25px;
-            font-weight: 900;
-        }
-
-        .delete_note {
-            font-size: 14px;
-        }
-
-        .delete_btn {
-            padding: 2px 12px;
-            border-radius: 8px;
-        }
-
-        .account_title {
-            font-size: 23px;
-        }
-
-        .connect_btn {
-            color: #676b75;
-            padding: 4px 12px;
-            border-radius: 10px;
-        }
-
-        .rounded_3 {
-            border-radius: 5px;
-        }
-
         .dropify-wrapper {
             width: 150px;
             height: 150px;
@@ -73,6 +35,22 @@
         .dropify-wrapper .dropify-clear {
             top: 108px;
             right: 40px;
+        }
+
+        .file-icon p {
+            font-size: 13px !important;
+            line-height: 18px;
+        }
+
+        .password_card .input-group-text {
+            width: 44px !important;
+            border-radius: 0px 4px 4px 0px;
+            background: transparent;
+            border: 1px solid #EEE;
+            border-left: 0;
+        }
+        .password_card .form-control{
+            border-radius: 4px 0px 0px 4px !important;
         }
     </style>
 @endpush
@@ -94,13 +72,13 @@
                         <div class="col-lg-8">
                             <div class="card">
                                 <div class="card-header">
-                                    <div class="d-flex aling-item-center justify-content-between">
+                                    <div class="d-flex align-items-center justify-content-between">
                                         <div>
                                             <h4 class="card-title">{{ __('main.profile_update') }}</h4>
                                         </div>
                                         <div>
                                             <a href="{{ route('user.profile') }}"
-                                                class="btn btn-primary text-right">{{ __('main.profile') }}</a>
+                                                class="btn btn-light rounded">{{ __('main.profile') }}</a>
                                         </div>
                                     </div>
                                 </div>
@@ -143,37 +121,11 @@
                                                     class="text-danger">*</span></label>
                                             <input type="tel" id="phone" name="phone"
                                                 oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');"
-                                                value="+{{$user->dial_code ?? ''}}{{ $user->phone ?? old('phone') }}"
+                                                value="+{{ $user->dial_code ?? '' }} {{ $user->phone ?? old('phone') }}"
                                                 class="form-control" required>
                                             <input type="hidden" id="dial_code" name="dial_code">
                                             <input type="hidden" id="country_code" name="country_code">
                                         </div>
-
-                                        {{-- <div class="form-group">
-                                            <label for="" class="form-label">{{ __('main.language') }} <span
-                                                    class="text-danger">*</span></label>
-                                            <select class="custom-select">
-                                                <option selected disabled>Select a language</option>
-                                                <option value="en">English</option>
-                                                <option value="es">Spanish</option>
-                                                <option value="fr">French</option>
-                                                <option value="de">German</option>
-                                                <option value="zh">Chinese</option>
-                                                <option value="ja">Japanese</option>
-                                                <option value="hi">Hindi</option>
-                                                <option value="ar">Arabic</option>
-                                                <option value="pt">Portuguese</option>
-                                                <option value="ru">Russian</option>
-                                                <option value="it">Italian</option>
-                                                <option value="ko">Korean</option>
-                                                <option value="nl">Dutch</option>
-                                                <option value="sv">Swedish</option>
-                                                <option value="tr">Turkish</option>
-                                                <option value="he">Hebrew</option>
-                                                <option value="th">Thai</option>
-                                                <option value="vi">Vietnamese</option>
-                                            </select>
-                                        </div> --}}
                                         <div class="form-group">
                                             <label for="" class="form-label">{{ __('main.address') }} <span
                                                     class="text-danger">*</span></label>
@@ -211,41 +163,43 @@
                                     </form>
                                 </div>
                             </div>
-                            <div class="card">
+                            <div class="card password_card">
                                 <div class="card-header">
                                     <h4 class="card-title">{{ __('main.change_password') }}</h4>
                                 </div>
                                 <div class="card-body">
                                     <form action="{{ route('user.password.update') }}" method="post">
                                         @csrf
-                                        <div class="form-group">
-                                            <label for="" class="form-label">{{ __('main.new_password') }} <span
-                                                    class="text-danger">*</span></label>
-                                            <div class="input-group input-group-flat">
-                                                <input type="password" name="newpassword" id="password-field" value=""
-                                                    class="form-control" required>
-                                                <span class="input-group-text px-3">
-                                                    <a href="javascript:void(0)"
-                                                        class="link-secondary fa fa-fw fa-eye field-icon toggle-password"
-                                                        toggle="#password-field">
-                                                    </a>
-                                                </span>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label class="form-label">{{ __('main.new_password') }} <span
+                                                            class="text-danger">*</span></label>
+                                                    <div class="input-group input-group-flat">
+                                                        <input type="password" name="newpassword" id="password-field"
+                                                            value="" class="form-control border-right-0 " required>
+                                                        <button type="button"
+                                                            class="input-group-text input-group-text fa fa-fw toggle-password fa-eye-slash"
+                                                            toggle="#password-field"></button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label class="form-label">{{ __('main.confirm_password') }}
+                                                        <span class="text-danger">*</span></label>
+                                                    <div class="input-group input-group-flat">
+                                                        <input type="password" name="confirm_password"
+                                                            id="confirm_password" value="" class="form-control border-right-0 "
+                                                            required>
+                                                        <button type="button"
+                                                            class="input-group-text input-group-text fa fa-fw toggle-password fa-eye-slash"
+                                                            toggle="#confirm_password"></button>
+                                                    </div>
+                                                </div>
                                             </div>
                                         </div>
-                                        <div class="form-group">
-                                            <label for="" class="form-label">{{ __('main.confirm_password') }}
-                                                <span class="text-danger">*</span></label>
-                                            <div class="input-group input-group-flat">
-                                                <input type="password" name="confirm_password" id="confirm_password"
-                                                    value="" class="form-control" required>
-                                                <span class="input-group-text px-3">
-                                                    <a href="javascript:void(0)"
-                                                        class="link-secondary fa fa-fw fa-eye field-icon confirm-toggle-password"
-                                                        toggle="#confirm_password">
-                                                    </a>
-                                                </span>
-                                            </div>
-                                        </div>
+
                                         <div class="text-right">
                                             <button type="submit" class="btn btn-primary border-1">
                                                 {{ __('main.change_password') }}
@@ -347,9 +301,10 @@
                                 </div>
                                 <div class="card-footer">
                                     <div class="text-right">
-                                        <form action="{{ route('user.destroy') }}" method="GET" onsubmit="return confirm('{{ __('main.confirm_delete_message') }}');">
+                                        <form action="{{ route('user.destroy') }}" method="GET"
+                                            onsubmit="return confirm('{{ __('main.confirm_delete_message') }}');">
                                             @csrf
-                                            <button class="btn btn-danger delete_btn" >
+                                            <button class="btn btn-danger delete_btn">
                                                 {{ __('main.delete') }}
                                             </button>
                                         </form>
@@ -438,7 +393,7 @@
             // Initialize intlTelInput with geoIpLookup
             const iti = window.intlTelInput(input, {
                 initialCountry: "auto",
-                separateDialCode: true, // Set to true if you want to show dial code separately
+                separateDialCode: false, // Set to true if you want to show dial code separately
                 autoPlaceholder: false,
                 geoIpLookup: function(callback) {
                     fetch('https://ipinfo.io?token=004e35e9856277') // Replace with your IPInfo token

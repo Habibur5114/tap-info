@@ -352,7 +352,7 @@
                                                                 <label
                                                                     class="form-label required">{{ __('Status') }}</label>
                                                                 <select type="text" class="form-select form-control"
-                                                                    placeholder="{{ _('Select a paypal status') }}"
+                                                                    placeholder="{{ __('Select a paypal status') }}"
                                                                     id="select-tags-advanced" name="paypal_status">
                                                                     <option value="on"
                                                                         {{ $config[12]->config_value == 'on' ? 'selected' : '' }}>
@@ -418,7 +418,7 @@
                                                                 <label
                                                                     class="form-label required">{{ __('Status') }}</label>
                                                                 <select type="text" class="form-select form-control"
-                                                                    placeholder="{{ _('Select a striple status') }}"
+                                                                    placeholder="{{ __('Select a striple status') }}"
                                                                     id="select-tags-advanced" name="stripe_status">
                                                                     <option value="on"
                                                                         {{ $config[13]->config_value == 'on' ? 'selected' : '' }}>
