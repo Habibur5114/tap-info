@@ -33,7 +33,7 @@ body:not(.layout-fixed) .main-sidebar {
 }
 
 .content-wrapper {
-    background-color: #f8fafc !important;
+    background-color: #f5f5f9 !important;
 }
 
 .nav-sidebar .nav-item>.nav-link {
@@ -64,13 +64,13 @@ body:not(.layout-fixed) .main-sidebar {
 
 .nav-pills .nav-link:hover {
     background: rgba(34, 48, 62, 0.06);
+    color:var(--bg--primary) !important;
 }
 
 .nav-pills .nav-link.active {
-    color: #fff;
     background: rgba(34, 48, 62, 0.06);
+    color: var(--bg-primary) !important;
 }
-
 .info-box .info-box-icon {
     width: 50px;
     height: 50px;
