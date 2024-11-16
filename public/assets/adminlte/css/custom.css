@@ -103,6 +103,10 @@ td {
     font-size: 14px;
 }
 
+.card {
+    border-radius: 8px !important;
+}
+
 .card_theme input {
     position: absolute;
     top: 0;
@@ -203,7 +207,7 @@ td {
 
 .grid_card .card_header.card_shape3 {
     inset: 0px;
-    clip-path: circle(100% at 50% 0%);
+    clip-path: circle(100% at 50% -12%);
 }
 
 .card_info.template_3 {
@@ -309,54 +313,22 @@ td {
     border-color: #8F60DE !important;
 }
 
-.settings-menu {
-    width: auto;
-    /* margin: 20px auto; */
-    padding: 25px 25px;
-    border: 1px solid #00000020;
-    border-radius: 8px;
-    background-color: #fff;
-}
-
-.settings-menu h3 {
-    font-size: 18px;
-    color: #333;
-    margin-bottom: 10px;
-}
-
 .settings-menu ul {
-    list-style-type: none;
-    padding-left: 0;
+    margin: 0;
+    list-style: none;
+    padding: 12px 8px;
 }
 
-.settings-menu .menu_heading {
-    color: #718096;
-    font-weight: 600;
-}
-
-.settings-menu ul li {
-    padding: 8px 8px;
-    /* border-bottom: 1px solid #eaeaea; */
-    cursor: pointer;
-    transition: background-color 0.3s;
-}
-
-.settings-menu ul .nav-link:hover {
-    background-color: #f1f1f1;
-
-    border-radius: 8px;
-}
+.settings-menu .menu_heading {}
 
 .settings-menu .nav-link {
-    padding: .5rem 1rem;
-    font-size: 16px;
-    font-weight: 600;
-    border-radius: 8px;
-    color: #555568 !important;
+    color: #464646;
+    font-size: 15px;
+    font-weight: 400;
 }
 
 .settings-menu .nav-link.active {
-    background: #edf2f7 !important;
+    color: var(--bg-primary) !important;
 }
 
 
@@ -1147,6 +1119,58 @@ label {
     font-size: 15px;
     border-radius: 6px;
 }
+
+div.dataTables_wrapper div.dataTables_filter input {
+    padding: 5px 9px;
+}
+
+div.dataTables_wrapper div.dataTables_length select {
+    padding-top: 4px;
+    padding-bottom: 4px;
+}
+
+.swiper-button-disabled {
+    cursor: not-allowed;
+    opacity: .7;
+}
+
+.intergration_wrap h4 {
+    font-size: 16px;
+    color: #212121;
+    margin: 0;
+}
+
+.intergration_wrap p {
+    font-size: 14px;
+    color: #666;
+    margin:0;
+}
+
+.unlock_card h5 {
+    font-size: 16px;
+    font-weight: 500;
+    color: #212121;
+}
+
+.unlock_card p {
+    font-size: 14px;
+    color: #555;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 @media screen and (max-width:1200px) {
     .card_preview .card_info h2 {

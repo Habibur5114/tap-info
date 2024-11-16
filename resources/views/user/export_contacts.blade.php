@@ -7,43 +7,7 @@
 @section('exportContacts', 'active')
 
 @push('style')
-    <style>
-        span.input-group-text {
-            border-top-left-radius: 0px !important;
-            border-bottom-left-radius: 0px !important;
-        }
 
-        .profile-user-img {
-            height: 100px;
-            object-fit: cover;
-        }
-
-        .card_title {
-            font-size: 30px;
-            font-weight: 600;
-        }
-
-        .card_integration {
-            font-size: 20px;
-            font-weight: 600;
-        }
-
-        .icon-container {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 70px;
-            height: 70px;
-            background-color: #f7fafc;
-            border-radius: 20%;
-        }
-
-        .icon_title {
-            font-size: 16px;
-            margin-bottom: 0px;
-
-        }
-    </style>
 @endpush
 
 @section('breadcrumb')
@@ -55,20 +19,16 @@
     <div class="content">
         <div class="container-fluid pt-3">
             <div class="row">
-                <div class="col-lg-3">
+                <div class="col-xl-3">
                     @include('user.setting_sidebar')
                 </div>
-                <div class="col-lg-9">
-                    <div class="p-3 bg-transparent">
-                        <div class="card-header border-0 pb-0">
-                            <div class="d-flex aling-item-center justify-content-between">
-                                <div>
-                                    <p class="card_title">{{ __('main.exportContacts') }}</p>
-                                </div>
-                            </div>
+                <div class="col-xl-9">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">{{ __('main.exportContacts') }}</h4>
                         </div>
                         <div class="col-8">
-                            <div class="card p-3">
+                            <div class="card-body">
                                 <div class="d-flex align-items-center justify-content-between">
                                     <div class="d-flex align-items-center">
                                         <div class="icon-container">
@@ -113,11 +73,11 @@
                 <div class="modal-header">
                     <h5 class="modal-title" id="exportModalLabel">{{ __('main.exportContacts') }}</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
+                         <img src="{{ asset('assets/images/icons/close.svg') }}" alt="close">
                     </button>
 
                 </div>
-                <div class="modal-body">
+                <div class="modal-body py-4 px-4">
                     <form id="exportForm">
                         <div class="form-group">
                             <label for="recipient-name" class="col-form-label">{{ __('main.email') }}</label>
