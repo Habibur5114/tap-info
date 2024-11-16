@@ -277,6 +277,7 @@ td {
     overflow: hidden;
     max-width: 100px;
 }
+
 .grid_card .card-footer .date {
     font-size: 0.75rem;
     color: #888;
@@ -820,7 +821,7 @@ hr.divider {
 .user_downdown {
     background: #f7f7f7;
     padding: 10px 13px;
-    border-radius: 8px;
+    border-radius: 0px;
     font-size: 13px;
     min-width: 18rem;
     cursor: pointer;
@@ -1019,7 +1020,7 @@ hr.divider {
     font-weight: 600;
 }
 
-.dash_card h3  {
+.dash_card h3 {
     font-size: 25px;
     line-height: 22px;
     color: rgb(28 36 52);
@@ -1080,6 +1081,7 @@ table.dataTable th {
 
 div.dataTables_wrapper div.dataTables_info {
     padding: 10px 0px 0px 20px;
+    font-size: 14px;
 }
 
 div#dataTables_length {
@@ -1096,10 +1098,54 @@ div.dataTables_wrapper div.dataTables_paginate ul.pagination {
     padding: 5px 20px 10px 0px;
 }
 
-.dropdown-item.active, .dropdown-item:active {
+.dropdown-item.active,
+.dropdown-item:active {
     color: #fff;
     text-decoration: none;
     background-color: var(--bg-primary) !important;
+}
+
+.main-footer {
+    font-size: 15px;
+}
+
+
+.form-control {
+    padding: 10px 14px;
+    font-size: 14px;
+    border: 1px solid #eaeaea;
+    border-radius: 6px;
+}
+
+label {
+    font-weight: 500 !important;
+    font-size: 14px !important;
+    color: #212121;
+}
+
+.file-icon {
+    font-size: 24px !important;
+    font-weight: 300;
+}
+
+.user_contact_info p {
+    font-size: 14px;
+    color: #444;
+    border-bottom: 1px solid #f8f8f8;
+    padding: 12px 15px;
+    margin: 0;
+}
+
+.user_view_card h3 {
+    font-size: 18px;
+    font-weight: 500;
+    color: #212121;
+}
+
+.btn-danger {
+    padding: 7px 27px !important;
+    font-size: 15px;
+    border-radius: 6px;
 }
 
 @media screen and (max-width:1200px) {
@@ -1119,7 +1165,6 @@ div.dataTables_wrapper div.dataTables_paginate ul.pagination {
     .card_shape .form-check {
         margin: 0;
     }
-
 }
 
 

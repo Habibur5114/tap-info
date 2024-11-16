@@ -1,5 +1,5 @@
 <!-- ======================= header start  ============================ -->
-<nav class="main-header navbar navbar-expand navbar-white navbar-light py-0">
+<nav class="main-header navbar navbar-expand navbar-white navbar-light py-0 pr-0">
     <!-- Left navbar links -->
     <ul class="navbar-nav">
         <div>

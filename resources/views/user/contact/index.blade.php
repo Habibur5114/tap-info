@@ -131,11 +131,11 @@
                                             <td><a class="text-dark" href="{{ route('user.contact.view', $row->id) }}">{{ \Illuminate\Support\Str::limit($row->note, 35) }}</a></td>
                                             <td class="">
                                                 <div class="btn-group">
-                                                    <button type="button" class="btn border-0 bg-transparent" data-toggle="dropdown" aria-expanded="false">
-                                                        <i class="fa-solid fa-ellipsis fa-lg"></i>
+                                                    <button type="button" class="border-0 bg-light rounded-pill p-1 btn-sm" data-toggle="dropdown" aria-expanded="false">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgb(143, 96, 222)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-ellipsis"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
                                                     </button>
                                                     <div class="dropdown-menu dropdown-menu-right">
-                                                        <a href="{{ route('user.contact.view', $row->id) }}" class="dropdown-item view button-link position-relative" data-id="{{ $row->id }}">
+                                                        <a href="{{ route('user.contact.view', $row->id) }}" class="dropdown-item button-link position-relative">
                                                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-eye"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
                                                             {{ __('main.view_contact') }}
                                                         </a>
@@ -158,7 +158,6 @@
         </div>
     </div>
 
-
     <!-- Delete Confirmation Modal -->
     <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
@@ -169,18 +168,17 @@
                          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
                     </button>
                 </div>
-                <div class="modal-body py-5 text-center">
-                    Are you sure you want to delete this contact?
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-light" data-dismiss="modal">Cancel</button>
-                    <!-- Single delete button in the modal that will be updated dynamically -->
-                    <a id="confirmDelete" href="#" class="btn btn-danger">Delete</a>
+                <div class="modal-body text-center py-xl-5">
+                    <div class="mb-4">
+                        Are you sure you want to delete this contact?
+                    </div>
+                    <div class="text-center">
+                        <a id="confirmDelete" href="#" class="btn btn-danger px-4">Delete</a>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
-
 
     <!-- Contact View -->
     <div class="modal fade" id="viewContactModal" tabindex="-1" aria-labelledby="viewContactModalLabel"
@@ -199,11 +197,10 @@
         </div>
     </div>
 
-
     <!-- Modal -->
     <div class="modal fade" id="createContactModal" tabindex="-1" role="dialog"
         aria-labelledby="createContactModalLabel" aria-hidden="true">
-        <div class="modal-dialog" role="document">
+        <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title" id="createContactModalLabel">{{ __('main.create_contact') }}</h5>
@@ -212,10 +209,10 @@
                     </button>
                 </div>
                 <form action="{{ route('user.contact.store') }}" method="POST">
-                    <div class="modal-body">
+                    <div class="modal-body py-lg-4 px-lg-4">
                         @csrf
                         <div class="row">
-                            <div class="col-6">
+                            <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="firstName">{{ __('main.first_name') }} <span
                                             class="text-danger">*</span></label>
@@ -223,7 +220,7 @@
                                         placeholder="Enter first name" required>
                                 </div>
                             </div>
-                            <div class="col-6">
+                            <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="lastName">{{ __('main.last_name') }} <span
                                             class="text-danger">*</span></label>
@@ -231,19 +228,24 @@
                                         placeholder="Enter last name" required>
                                 </div>
                             </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="email">{{ __('main.email') }}</label>
+                                    <input type="email" class="form-control" id="email" name="email"
+                                        placeholder="Enter email">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="phone">{{ __('main.phone') }}</label>
+                                    <input type="tel" class="form-control" id="phone" name="phone"
+                                        placeholder="Enter phone number">
+                                    <input type="hidden" name="country_code" id="country_code">
+                                    <input type="hidden" name="dial_code" id="dial_code">
+                                </div>
+                            </div>
                         </div>
-                        <div class="form-group">
-                            <label for="email">{{ __('main.email') }}</label>
-                            <input type="email" class="form-control" id="email" name="email"
-                                placeholder="Enter email">
-                        </div>
-                        <div class="form-group">
-                            <label for="phone">{{ __('main.phone') }}</label>
-                            <input type="tel" class="form-control" id="phone" name="phone"
-                                placeholder="Enter phone number">
-                            <input type="hidden" name="country_code" id="country_code">
-                            <input type="hidden" name="dial_code" id="dial_code">
-                        </div>
+
                         <div class="form-group">
                             <label for="location">{{ __('main.Location') }}</label>
                             <input type="text" class="form-control" id="location" name="location"
@@ -266,9 +268,9 @@
                         <!-- Buttons moved to the modal footer -->
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-light"
+                        <button type="button" class="btn btn-light px-4"
                             data-dismiss="modal">{{ __('main.cancel') }}</button>
-                        <button type="submit" class="btn btn-primary" id="saveContact">{{ __('main.save') }}</button>
+                        <button type="submit" class="btn btn-primary px-4" id="saveContact">{{ __('main.save') }}</button>
                     </div>
                 </form>
             </div>
@@ -295,14 +297,14 @@
                             <input type="file" class="form-control dropify" name="business_card"
                                 id="businessCardImage" required>
                         </div>
-                        <button type="submit" class="btn btn-primary">{{ __('main.continue') }}</button>
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-primary">{{ __('main.continue') }}</button>
+                        </div>
                     </form>
                 </div>
             </div>
         </div>
     </div>
-
-
 
 @endsection
 
@@ -352,11 +354,7 @@
             $("#phone").val(phoneValue);
         });
 
-
-
-        $('.dropify').dropify({
-
-        });
+        $('.dropify').dropify();
     </script>
     <script>
         $(document).ready(function() {
