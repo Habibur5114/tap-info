@@ -17,14 +17,14 @@
             <div class="login_form">
                 <div class="header text-center mb-4">
                     <div class="logo mb-4">
-                        <img src="{{ asset($setting->site_logo) }}" class="img-fluid" alt="Hi Hello">
+                        <img src="{{ asset($setting->site_logo) }}" class="img-fluid" alt="Taponlink" style="height: 80px;">
                     </div>
                     <div class="mb-2 title">{{ __('main.Create an account to get started!') }}</div>
                     <div class="account">{{ __('main.Already have an account?') }}<a href="{{ route('login') }}"
                             class="text-primary"> {{ __('main.Log in') }}</a>
                     </div>
                 </div>
-                <div class="mb-4">
+                <div class="">
                     @if ($errors->any())
                         <div class="alert alert-danger">
                             <ul>

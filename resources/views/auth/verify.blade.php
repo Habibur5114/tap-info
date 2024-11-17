@@ -125,8 +125,7 @@
 
 <body>
     <div class="verification-card">
-        <img src="{{ asset($setting->site_logo ?? '') }}" alt="Logo" class="logo mx-auto mb-4 d-block"
-            width="200">
+        <img src="{{ asset($setting->site_logo ?? '') }}" alt="Logo" class="logo mx-auto mb-4 d-block img-fluid" style="height: 80px;">
 
         <h3 class="text-center mb-3 verify">Verification</h3>
         <p class="text-center text-muted mb-2">Enter the 6-digit code we sent to</p>

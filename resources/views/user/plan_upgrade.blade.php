@@ -1,9 +1,7 @@
 @extends('user.layouts.app')
-
 @section('title')
     {{ $data['title'] ?? 'Taponlink' }}
 @endsection
-
 @push('style')
     <style>
         .pricing-section .top_shape {
@@ -66,10 +64,10 @@
                 <div class="card-header">
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
-                            <h4 class="card-title">{{__('main.cards')}}</h4>
+                            <h4 class="card-title">{{ __('main.cards') }}</h4>
                         </div>
                         <div>
-                            <a href="{{route('user.profile')}}" class="btn btn-sm btn-primary">{{__('main.back')}} </a>
+                            <a href="{{ route('user.profile') }}" class="btn btn-sm btn-primary">{{ __('main.back') }} </a>
                         </div>
                     </div>
                 </div>
@@ -95,8 +93,10 @@
                                 </div>
                                 <ul class="fa-ul pricing-list mt-4">
                                     <li>{{ __('messages.user_dashboard.no_of_vcards') }} {{ $plan->no_of_vcards }}</li>
-                                    <li>{{ __('messages.user_dashboard.analytics') }} {{ $plan->analytics == '1' ? '(Yes)' : '(No)' }}</li>
-                                    <li>{{ __('messages.user_dashboard.self_branding') }} {{ $plan->self_branding == '1' ? '(Yes)' : '(No)' }}</li>
+                                    <li>{{ __('messages.user_dashboard.analytics') }}
+                                        {{ $plan->analytics == '1' ? '(Yes)' : '(No)' }}</li>
+                                    <li>{{ __('messages.user_dashboard.self_branding') }}
+                                        {{ $plan->self_branding == '1' ? '(Yes)' : '(No)' }}</li>
                                     @foreach ($plan->features as $item)
                                         <li> {{ $localLanguage == 'en' ? $item->feature_name : $item->feature_name_de }}
                                         </li>
@@ -109,9 +109,7 @@
                                         class="btn btn-primary">{{ __('messages.user_dashboard.upgrade_plan') }}</a>
                                 </div>
                             </div>
-
                         </div>
-
                     </div>
                 @endforeach
             </div>
