@@ -149,6 +149,5 @@
     </div>
     <!-- ======================= contact end  ============================ -->
 @endsection
-
 @push('script')
 @endpush
