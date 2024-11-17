@@ -11,13 +11,16 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
     <style>
         .card-carousel {
-            display: flex;
-            gap: 20px;
-            align-items: center;
+            display: inline-grid;
+            grid-column-gap: 20px;
+            grid-row-gap: 20px;
+            border-radius: 12px;
+            grid-template-columns: repeat(12, [col] 1fr);
         }
 
         .mini-card {
-            width: 120px;
+            width: 170px;
+            height: 170px;
             background-color: #fff;
             border-radius: 8px;
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
@@ -26,7 +29,6 @@
             text-align: center;
             transition: transform 0.3s ease-in-out;
         }
-
         .mini-card:hover {
             transform: translateY(-5px);
         }
@@ -244,6 +246,7 @@
             inset: 0px;
             clip-path: circle(100% at 50% -12%);
         }
+
     </style>
 @endpush
 
