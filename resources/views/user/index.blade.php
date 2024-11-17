@@ -170,8 +170,7 @@
                                             <td>05</td>
                                             <td>{{ \Carbon\Carbon::parse($row->created_at)->format('d M, Y') }}</td>
                                             <td>
-                                                <span
-                                                    class="badge badge-{{ $row->status == '1' ? 'success' : 'danger' }}">
+                                                <span class="badge badge-{{ $row->status == '1' ? 'success' : 'danger' }}">
                                                     {{ $row->status == '1' ? __('main.active') : __('main.inactive') }}
                                                 </span>
                                             </td>

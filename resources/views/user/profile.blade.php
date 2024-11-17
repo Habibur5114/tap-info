@@ -12,18 +12,16 @@
         }
     </style>
 @endpush
-
 @section('breadcrumb')
     <li class="breadcrumb-item active">{{ __('main.profile') }}</li>
 @endsection
 @php
     $localLanguage = Session::get('languageName');
 @endphp
-
 @section('content')
     <!-- ======================= Profile start  ============================ -->
     <div class="content">
-        <div class="container-fluid">
+        <div class="container-fluid pt-5">
             <div class="row flex-column align-items-center">
                 <div class="col-lg-6 col-xl-4">
                     <div class="card card-success card-outline">
@@ -48,7 +46,6 @@
                                     </li>
                                 @endif
                             </ul>
-                            {{-- <a href="{{route('user.setting')}}" class="btn btn-success btn-block"><b>{{__('main.edit')}}</b></a> --}}
                         </div>
                     </div>
                 </div>
@@ -65,24 +62,20 @@
                         @endphp
                         <div class="card-body">
                             <p>
-                                @if ($localLanguage == 'en')
-                                    {{ $user->userPlan->name }}
-                                @else
-                                    {{ $user->userPlan->name_de }}
-                                @endif
+                                {{ $user->userPlan->name ?? '' }}
                                 ({{$day}} {{ __('messages.user_dashboard.days_left') }})
                             </p>
                             <a href="{{route('user.upgrade.plan')}}"
-                                class="btn btn-primary btn-sm">{{ __('messages.user_dashboard.upgrade_plan') }}</a>
+                                class="btn btn-primary btn-sm">
+                                {{ __('messages.user_dashboard.upgrade_plan') }}
+                            </a>
                         </div>
                     </div>
                 </div>
             </div>
-
         </div>
     </div>
     <!-- ======================= Dashboard end  ============================ -->
 @endsection
-
 @push('script')
 @endpush

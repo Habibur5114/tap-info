@@ -2,8 +2,7 @@
     <!-- Brand Logo -->
 
     <a href="{{ route('user.dashboard') }}" class="brand-link py-0 text-center">
-        <img src="{{ getLogo($setting->site_logo) }}" alt="{{ $setting->site_name }}" width="170">
-        {{-- <span class="brand-text font-weight-light">{{ $setting->site_name }}</span> --}}
+        <img src="{{ getLogo($setting->site_logo) }}" alt="{{ $setting->site_name }}" class="img-fluid" style="height: 60px;">
     </a>
 
     <!-- Sidebar -->

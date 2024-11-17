@@ -1030,11 +1030,39 @@ hr.divider {
     padding: 12px 15px;
 }
 
-.badge {
-    padding: 8px 10px;
-    font-size: 13px;
-    min-width: 80px;
+.badge-success {
+    background: #1fbb431c;
+    color: #28a745;
 }
+
+.badge-danger {
+    color: #dc3545;
+    background: #dc354526;
+}
+
+.badge-warning {
+    color: #ffc107;
+    background-color: #ffc1071f;
+}
+
+.badge-info {
+    color: #17a2b8;
+    background-color: #17a2b81f;
+}
+
+.badge-dark {
+    color: #343a40;
+    background-color: #343a401c;
+}
+
+.badge {
+    padding: 9px 5px;
+    font-size: 12px;
+    min-width: 70px;
+    font-weight: 700;
+}
+
+
 
 table.dataTable td,
 table.dataTable th {
@@ -1187,87 +1215,6 @@ div.dataTables_wrapper div.dataTables_length select {
         margin: 0;
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 /* responsive */
 @media screen and (max-width:450px) {
