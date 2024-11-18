@@ -7,30 +7,44 @@
 
 @push('style')
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@24.5.0/build/css/intlTelInput.css">
-    <link rel="stylesheet" href="{{ asset('assets/css/dropify.min.css') }}">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="{{ asset('assets/css/dropify.min.css') }}">
     <style>
         .card-carousel {
             display: inline-grid;
             grid-column-gap: 20px;
             grid-row-gap: 20px;
             border-radius: 12px;
-            grid-template-columns: repeat(12, [col] 1fr);
+            display: flex;
+            width: 100%;
+            overflow: auto;
+        }
+
+        .preview_background_section {
+            width: 100% !important;
+            overflow: auto;
+            display: flex;
         }
 
         .mini-card {
-            width: 170px;
-            height: 170px;
+            height: 100%;
             background-color: #fff;
             border-radius: 8px;
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
             overflow: hidden;
             cursor: pointer;
             text-align: center;
-            transition: transform 0.3s ease-in-out;
+            width: 150px;
         }
-        .mini-card:hover {
-            transform: translateY(-5px);
+
+        .card-carousel .form-check-label {
+            border: 2px solid transparent;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+
+        .card-carousel .form-check-input:checked~.form-check-label {
+            border-color: #8f60de;
         }
 
         .mini-card .media {
@@ -41,7 +55,6 @@
 
         .mini-card img {
             width: 100%;
-            border-bottom: 5px solid #8F60DE;
         }
 
         .mini-card svg {
@@ -68,12 +81,9 @@
 
         .mini-card.personal .media {
             background-color: var(--bg-primary);
-            height: 120px;
+            height: 150px;
         }
 
-        .mini-card.personal img {
-            display: none;
-        }
 
         .background_img_show {
             height: 80%;
@@ -179,7 +189,6 @@
             z-index: 5;
         }
 
-
         .swiper-button-prev {
             left: 10px;
         }
@@ -187,40 +196,47 @@
         .sticky-section {
             position: sticky;
             top: 0;
-
+            background: #f1f5f9;
         }
 
-        .card_info::before {
-            content: '';
-            position: absolute;
-            left: 2px;
-            top: 15px;
-            bottom: 17px;
-            width: 2px;
-            border-left: 1px dashed #fff;
-        }
-
-        .background-image-container {
-            position: relative;
-            width: 100%;
-            height: 400px;
-            overflow: hidden;
+        .card_banner {
+            border-left: 1px dashed #fff !important;
+            padding-left: 10px;
         }
 
         .background-image {
+            object-fit: unset;
+            height: 360px;
+            width: 640px !important;
+        }
+
+        .background-image-container {
+            max-width: 640px;
+            height: 360px;
+            overflow: hidden;
             width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: 12px;
         }
 
         .card_info {
-            position: absolute;
-            top: 0px;
-            left: 8px;
             color: #fff;
             padding: 9px;
             font-size: 11px;
+            left: 12px;
+            position: absolute;
+            top: 6px;
+            z-index: 1;
+        }
+
+        .card_info:after {
+            background-image: radial-gradient(39.33% 45.17% at 49.86% 50.22%, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0) 100%);
+            content: "";
+            height: 300%;
+            left: -62.5%;
+            pointer-events: none;
+            position: absolute;
+            top: -100%;
+            width: 225%;
+            z-index: -1;
         }
 
         .create_section {
@@ -232,21 +248,87 @@
             font-size: 9px;
         }
 
+        .create_section:before {
+            background-image: radial-gradient(39.33% 45.17% at 49.86% 50.22%, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0) 100%);
+            content: "";
+            height: 300%;
+            left: -62.5%;
+            pointer-events: none;
+            position: absolute;
+            top: -100%;
+            width: 225%;
+            z-index: -1;
+        }
+
         .upload-btn.active {
-            border: 2px solid #007bff;
-            background-color: #e7f1ff;
+            border: 2px solid var(--bg-primary);
+            background-color: #8a2be214;
+            color: #8A2BE2;
         }
 
         .mini-card .card_shape2 {
             inset: 0px;
-            clip-path: polygon(0px 0px, 100% 0px, 100% calc(100% - 5rem), 0px 100%);
+            clip-path: polygon(0px 0px, 100% 0px, 100% calc(100% - 3rem), 0px 100%);
         }
 
-        .mini-card .card_shape3 {
-            inset: 0px;
-            clip-path: circle(100% at 50% -12%);
+        .custom-shape-divider-bottom-1731908600 {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
         }
 
+        .custom-shape-divider-bottom-1731908600 svg {
+            position: relative;
+            display: block;
+            width: calc(100% + 1.3px);
+            height: 35px;
+        }
+
+        .custom-shape-divider-bottom-1731908600 .shape-fill {
+            fill: #FFFFFF;
+        }
+
+        .sticky-section:before {
+            background-image: linear-gradient(rgb(240 240 240), rgba(241, 241, 241, 0));
+            top: 100%;
+            content: "";
+            height: 1rem;
+            left: 0px;
+            position: absolute;
+            right: 0px;
+            z-index: 1;
+        }
+
+        .card_info .name {
+            font-size: 14px;
+            line-height: 15px;
+        }
+
+        .card_info .accreditations {
+            font-size: 10px;
+            line-height: 13px;
+        }
+
+        .accreditations {}
+
+        .card_info .title {
+            font-size: 11px;
+            height: 11px;
+        }
+
+        .qrcode_img img {
+            height: 97.5729px;
+            width: 97.5729px;
+            background: #fff;
+            border-radius: 6px;
+        }
+
+        .qrcode_img {
+            margin-right: 30px;
+        }
     </style>
 @endpush
 
@@ -256,45 +338,61 @@
 
 @section('content')
     <div class="content">
-        <div class="container-fluid pt-3">
+        <div class="container-fluid pt-2">
             <div class="row">
                 <div class="col-12">
                     {{-- ----------------------- Preview Section  ----------------------- --}}
                     <div class="preview_background_section">
                         <div>
-                            <div class="card-carousel mb-4">
+                            <div class="card-carousel">
                                 <!-- First Card -->
-                                @foreach ($cards as $card)
-                                    <div class="mini-card {{ $card->profile_image == null ? 'personal' : '' }}">
-                                        <div
-                                            class="media {{ $card->template_id == '2' ? 'card_shape2' : '' }} {{ $card->template_id == '3' ? 'card_shape3' : '' }}">
-                                            @if (isset($card->profile_image))
-                                                <img src="{{ asset($card->profile_image) }}"
-                                                    alt="{{ $card->first_name }} {{ $card->last_name }}">
-                                            @endif
-                                            @if ($card->template_id == '1')
-                                                <svg preserveAspectRatio="xMinYMax meet" viewBox="0 0 246 57"
-                                                    xmlns="http://www.w3.org/2000/svg">
-                                                    <path
-                                                        d="M 214.7168,6.1113281 C 195.65271,5.9023124 172.37742,11.948182 137.87305,32.529297 110.16613,49.05604 86.980345,56.862784 65.015625,57 H 65 v 1 H 246 V 11.453125 C 236.0775,8.6129313 226.15525,6.2367376 214.7168,6.1113281 Z"
-                                                        fill="#ffffff" clip-rule="evenodd" fill-rule="evenodd"></path>
-                                                    <path
-                                                        d="M 0,35.773438 V 58 H 65 L 64.97852,57 C 43.192081,57.127508 22.605139,49.707997 0,35.773438 Z "
-                                                        fill="#ffffff" clip-rule="evenodd" fill-rule="evenodd"></path>
-                                                    <path fill="#8A2BE2" clip-rule="evenodd" fill-rule="evenodd"
-                                                        d="m 0,16.7221 v 19.052 C 45.4067,63.7643 82.6667,65.4583 137.873,32.5286 193.08,-0.401184 219.54,3.87965 246,11.4535 V 6.51403 C 185.24,-16.8661 135.913,29.331 97.6933,40.8564 59.4733,52.3818 33.6467,44.1494 0,16.7221 Z ">
-                                                    </path>
-                                                </svg>
-                                            @endif
-                                        </div>
-                                        <div class="">
-                                            <h1>Work</h1>
-                                        </div>
-                                        <input type="hidden" name="name"
-                                            value="{{ $card->first_name }} {{ $card->last_name }}">
-                                        <input type="hidden" name="address" value="{{ $card->location }}">
-                                        <input type="hidden" name="company" value="{{ $card->company }}">
-                                        <input type="hidden" name="job_title" value="{{ $card->job_title }}">
+                                @foreach ($cards as $key => $card)
+                                    <div class="form-check p-0">
+                                        <input class="form-check-input d-none" type="radio" name="card[]"
+                                            id="mini_card_{{ $key }}" checked>
+                                        <label class="form-check-label" for="mini_card_{{ $key }}">
+                                            <div class="mini-card {{ $card->profile_image == null ? 'personal' : '' }}">
+                                                <div class="media {{ $card->template_id == '2' ? 'card_shape2' : '' }}">
+                                                    @if (isset($card->profile_image))
+                                                        <img src="{{ asset($card->profile_image) }}"
+                                                            alt="{{ $card->first_name }} {{ $card->last_name }}">
+                                                    @endif
+                                                    @if ($card->template_id == '1')
+                                                        <svg preserveAspectRatio="xMinYMax meet" viewBox="0 0 246 57"
+                                                            xmlns="http://www.w3.org/2000/svg">
+                                                            <path
+                                                                d="M 214.7168,6.1113281 C 195.65271,5.9023124 172.37742,11.948182 137.87305,32.529297 110.16613,49.05604 86.980345,56.862784 65.015625,57 H 65 v 1 H 246 V 11.453125 C 236.0775,8.6129313 226.15525,6.2367376 214.7168,6.1113281 Z"
+                                                                fill="#ffffff" clip-rule="evenodd" fill-rule="evenodd">
+                                                            </path>
+                                                            <path
+                                                                d="M 0,35.773438 V 58 H 65 L 64.97852,57 C 43.192081,57.127508 22.605139,49.707997 0,35.773438 Z "
+                                                                fill="#ffffff" clip-rule="evenodd" fill-rule="evenodd">
+                                                            </path>
+                                                            <path fill="#8A2BE2" clip-rule="evenodd" fill-rule="evenodd"
+                                                                d="m 0,16.7221 v 19.052 C 45.4067,63.7643 82.6667,65.4583 137.873,32.5286 193.08,-0.401184 219.54,3.87965 246,11.4535 V 6.51403 C 185.24,-16.8661 135.913,29.331 97.6933,40.8564 59.4733,52.3818 33.6467,44.1494 0,16.7221 Z ">
+                                                            </path>
+                                                        </svg>
+                                                    @elseif($card->template_id == '3')
+                                                        <div class="custom-shape-divider-bottom-1731908600">
+                                                            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg"
+                                                                viewBox="0 0 1200 120" preserveAspectRatio="none">
+                                                                <path
+                                                                    d="M598.97 114.72L0 0 0 120 1200 120 1200 0 598.97 114.72z"
+                                                                    class="shape-fill"></path>
+                                                            </svg>
+                                                        </div>
+                                                    @endif
+                                                </div>
+                                                <div class="">
+                                                    <h1>Work</h1>
+                                                </div>
+                                                <input type="hidden" name="name"
+                                                    value="{{ $card->first_name }} {{ $card->last_name }}">
+                                                <input type="hidden" name="address" value="{{ $card->location }}">
+                                                <input type="hidden" name="company" value="{{ $card->company }}">
+                                                <input type="hidden" name="job_title" value="{{ $card->job_title }}">
+                                            </div>
+                                        </label>
                                     </div>
                                 @endforeach
                             </div>
@@ -302,27 +400,33 @@
                     </div>
 
                     {{-- backgroud image shows with card info --}}
-                    <div class="sticky-section sticky-top mb-4">
+                    <div class="sticky-section sticky-top mt-4 mb-5">
                         <div class="row align-items-center">
-                            <div class="col-md-6">
-                                <div class="background-image-container position-relative">
-                                    <div class="card_info">
-                                        <div class="name font-weight-bold"></div>
-                                        <div class="accreditations"></div>
-                                        <div class="title"></div>
-                                        <div class="department"></div>
-                                    </div>
-                                    <div class="">
+                            <div class="col-lg-5 mb-4 mb-lg-0">
+                                <div class="background-image-container">
+                                    <div class="position-relative overflow-hidden">
                                         <img src="{{ asset($categories->first()->backgroundImages->first()->image) }}"
                                             alt="" id="selected-image" class="img-fluid background-image">
-                                    </div>
-                                    <div class="create_section">
-                                        <p class="m-0">Created with</p>
-                                        <p class="m-0">{{ $setting->site_name }}</p>
+                                        <div class="card_info w-100 d-flex align-items-center justify-content-between">
+                                            <div class="card_banner border-0" style="max-width:300px;">
+                                                <div class="name font-weight-bold"></div>
+                                                <div class="accreditations"></div>
+                                                <div class="title"></div>
+                                                <div class="department"></div>
+                                            </div>
+                                            <div class="qrcode_img text-right">
+                                                <img src="{{ asset('assets/qrcode.png') }}" alt="qrcode">
+                                            </div>
+                                        </div>
+
+                                        <div class="create_section">
+                                            <p class="m-0">Created with</p>
+                                            <p class="m-0">{{ $setting->site_name }}</p>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-md-6">
+                            <div class="col-lg-7">
                                 <div class="text-center">
                                     <a href="" class="btn download_btn">
                                         {{ __('main.download') }}
@@ -338,7 +442,7 @@
                     {{-- ---------------- Background Image Section ------------ --}}
                     <div class="backgoround_section">
                         <div class="upload_img mb-3">
-                            <h4 class="card-title mb-4">{{ __('main.Use_Your_Own') }}</h4> <br>
+                            <h4 class="card-title mb-3 w-100"><strong>{{ __('main.Use_Your_Own') }}</strong></h4>
                             <label class="upload-btn" id="upload-image-container">
                                 <svg viewBox="0 0 24 24">
                                     <path
@@ -354,7 +458,9 @@
                         <div class="">
                             @foreach ($categories as $category)
                                 @if ($category->backgroundImages->isNotEmpty())
-                                    <h3>{{ $category->name }}</h3>
+                                    <div class="w-100 overflow-hidden">
+                                        <h3 class="card-title mb-3 d-block"><strong>{{ $category->name }}</strong></h3>
+                                    </div>
                                     <div class="swiper mySwiper-{{ $category->id }} position-relative mb-3"
                                         data-category-id="{{ $category->id }}">
                                         @if ($category->backgroundImages->count() >= 6)
@@ -392,6 +498,7 @@
                             @endforeach
                         </div>
                     </div>
+
                 </div>
             </div>
         </div>
