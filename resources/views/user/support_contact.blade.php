@@ -6,7 +6,6 @@
 @section('support', 'active')
 
 @push('style')
-
 @endpush
 
 @section('breadcrumb')
@@ -29,7 +28,8 @@
                                             <p class="title_head">{{ __('main.check_out_our_help_center') }}</p>
                                         </div>
                                         <div>
-                                            <a href="{{route('frontend.help.center')}}" target="_blank" class="btn btn-primary">
+                                            <a href="{{ route('frontend.help.center') }}" target="_blank"
+                                                class="btn btn-primary">
                                                 {{ __('main.open_help_center') }}
                                                 <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                             </a>
@@ -47,7 +47,8 @@
                                                 {{ __('main.explore_helpful_tips_and_tricks_in_our_blog') }}</p>
                                         </div>
                                         <div>
-                                            <a href="{{route('frontend.blogs')}}" target="_blank" class="btn btn-light border">
+                                            <a href="{{ route('frontend.blogs') }}" target="_blank"
+                                                class="btn btn-light border">
                                                 {{ __('main.taponlink_blog') }} <i
                                                     class="fa-solid fa-arrow-up-right-from-square"></i>
                                             </a>
@@ -66,11 +67,14 @@
                             <h4 class="card-title">{{ __('main.contact_taponlink') }}</h4>
                         </div>
                         <div class="card-body">
-                            <p class="text-muted mb-0"><i class="fa-solid fa-circle-info"></i> {{ __('main.for_bugs_suggestions_feedback_and_other') }}</p>
-                            <p class="text-muted text-sm">{{__('main.submit_an_issue')}}</h5>
+                            <p class="text-muted mb-0"><i class="fa-solid fa-circle-info"></i>
+                                {{ __('main.for_bugs_suggestions_feedback_and_other') }}</p>
+                            <p class="text-muted text-sm">{{ __('main.submit_an_issue') }}</h5>
                             <form action="">
                                 <div>
-                                    <textarea name="" id="" class="form-control" cols="5" rows="5" placeholder="{{ __('main.describe_your_issue_concern_or_suggestion_here_to_get_in_touch_with_our_support_team') }}" required></textarea>
+                                    <textarea name="" id="" class="form-control" cols="5" rows="5"
+                                        placeholder="{{ __('main.describe_your_issue_concern_or_suggestion_here_to_get_in_touch_with_our_support_team') }}"
+                                        required></textarea>
                                 </div>
                                 <div class="d-flex align-items-center justify-content-between mt-3">
                                     <div>
@@ -78,7 +82,7 @@
                                     </div>
                                     <div>
                                         <button class="btn btn-primary">
-                                            {{__('main.Submit')}}
+                                            {{ __('main.Submit') }}
                                         </button>
                                     </div>
                                 </div>
