@@ -280,9 +280,6 @@
             transition: background-color 0.3s ease, box-shadow 0.3s ease;
         }
 
-        .email_nav_pills .email_nav_item {
-            margin: 10px 10px;
-        }
 
         .email_nav_pills .nav-link {
             background: rgb(255, 255, 255);
@@ -291,7 +288,10 @@
             font-weight: 500;
             border: none;
             border-radius: 25px;
-            padding: 12px 20px;
+            margin: 14px 0px;
+            height: 56px;
+            display: flex;
+            align-items: center;
         }
 
         .email_nav_pills .nav-link.active {
@@ -304,10 +304,11 @@
 
         }
 
-        .nav-pills .nav-link.active,
-        .nav-pills .show>.nav-link {
+        .email_nav_pills .nav-pills .nav-link.active,
+        .email_nav_pills .nav-pills .show>.nav-link {
             color: #fff !important;
             background-color: var(--bg-primary) !important;
+            box-shadow: 0 3px 1px -2px rgba(0, 0, 0, .2), 0 2px 2px 0 rgba(0, 0, 0, .14), 0 1px 5px 0 rgba(0, 0, 0, .12);
         }
 
         .created_style {
@@ -320,13 +321,13 @@
         }
 
         .signature_icon {
-            font-size: 24px;
+            font-size: 20px;
         }
 
         .email_nav_item .small-text {
-            display: block;
-            font-size: 0.8em;
-            color: #000;
+            font-size: 12px;
+            text-transform: none;
+            text-align: left;
         }
 
         .timeline-container {
@@ -459,6 +460,12 @@
         .custom-shape-divider-bottom-1731908600 .shape-fill {
             fill: #FFFFFF;
         }
+
+        .top_nav .nav-link {
+            padding: 14px 30px;
+            margin: 10px 6px;
+            height: auto;
+        }
     </style>
 @endpush
 
@@ -469,7 +476,7 @@
 @section('content')
     <div class="content">
         <div class="container-fluid pt-3">
-            <div class="row">
+            <div class="row email_nav_pills">
                 <div class="col-12">
                     {{-- ----------------------- Preview Section  ----------------------- --}}
                     <div class="preview_background_section">
@@ -573,34 +580,35 @@
                     </div>
                     {{-- -----------------email signatures Templates----------------------- --}}
                     <div class="">
-                        <ul class="nav nav-pills email_nav_pills mb-3 justify-content-center" id="pills-tab" role="tablist">
-                            <li class="nav-item email_nav_item" role="presentation">
-                                <button class="nav-link active" id="pills-home-tab" data-toggle="pill"
-                                    data-target="#pills-square" type="button" role="tab" aria-controls="pills-square"
-                                    aria-selected="true">Square</button>
-                            </li>
-                            <li class="nav-item email_nav_item" role="presentation">
-                                <button class="nav-link" id="pills-profile-tab" data-toggle="pill"
-                                    data-target="#pills-qrcode" type="button" role="tab" aria-controls="pills-qrcode"
-                                    aria-selected="false">QR Code</button>
-                            </li>
-                            <li class="nav-item email_nav_item" role="presentation">
-                                <button class="nav-link" id="pills-contact-tab" data-toggle="pill"
-                                    data-target="#pills-image" type="button" role="tab" aria-controls="pills-image"
-                                    aria-selected="false">Image + Logo</button>
-                            </li>
-                            <li class="nav-item email_nav_item" role="presentation">
-                                <button class="nav-link" id="pills-contact-tab" data-toggle="pill" data-target="#pills-logo"
-                                    type="button" role="tab" aria-controls="pills-logo"
-                                    aria-selected="false">Logo</button>
-                            </li>
-                            <li class="nav-item email_nav_item" role="presentation">
-                                <button class="nav-link" id="pills-contact-tab" data-toggle="pill"
-                                    data-target="#pills-text" type="button" role="tab" aria-controls="pills-text"
-                                    aria-selected="false">Text</button>
-                            </li>
-                        </ul>
-
+                        <div class="top_nav">
+                            <ul class="nav nav-pills mb-3 justify-content-center" id="pills-tab" role="tablist">
+                                <li class="nav-item email_nav_item" role="presentation">
+                                    <button class="nav-link active" id="pills-home-tab" data-toggle="pill"
+                                        data-target="#pills-square" type="button" role="tab"
+                                        aria-controls="pills-square" aria-selected="true">Square</button>
+                                </li>
+                                <li class="nav-item email_nav_item" role="presentation">
+                                    <button class="nav-link" id="pills-profile-tab" data-toggle="pill"
+                                        data-target="#pills-qrcode" type="button" role="tab"
+                                        aria-controls="pills-qrcode" aria-selected="false">QR Code</button>
+                                </li>
+                                <li class="nav-item email_nav_item" role="presentation">
+                                    <button class="nav-link" id="pills-contact-tab" data-toggle="pill"
+                                        data-target="#pills-image" type="button" role="tab" aria-controls="pills-image"
+                                        aria-selected="false">Image + Logo</button>
+                                </li>
+                                <li class="nav-item email_nav_item" role="presentation">
+                                    <button class="nav-link" id="pills-contact-tab" data-toggle="pill"
+                                        data-target="#pills-logo" type="button" role="tab"
+                                        aria-controls="pills-logo" aria-selected="false">Logo</button>
+                                </li>
+                                <li class="nav-item email_nav_item" role="presentation">
+                                    <button class="nav-link" id="pills-contact-tab" data-toggle="pill"
+                                        data-target="#pills-text" type="button" role="tab"
+                                        aria-controls="pills-text" aria-selected="false">Text</button>
+                                </li>
+                            </ul>
+                        </div>
                         <div class="tab-content text-center" id="pills-tabContent">
                             {{-- --------------------------  Square Tab ------------------------- --}}
                             <div class="tab-pane fade show active" id="pills-square" role="tabpanel"
@@ -636,11 +644,11 @@
                                     <div class="row d-flex justify-content-center mt-5">
                                         <div class="col-xl-6">
                                             <div class="row">
-                                                <div class="col-md-3">
-                                                    <ul class="nav nav-pills email_nav_pills signature_nav mb-3 d-block"
+                                                <div class="col-xl-3">
+                                                    <ul class="nav nav-pills nav-fill email_nav_pills signature_nav mb-3 d-block"
                                                         id="pills-tab" role="tablist">
                                                         <li class="nav-item email_nav_item">
-                                                            <a class="nav-link active" id="pills-google-tab"
+                                                            <a class="nav-link py-2 active" id="pills-google-tab"
                                                                 data-toggle="pill" href="#pills-google" role="tab"
                                                                 aria-controls="pills-google" aria-selected="true">
                                                                 <div class="d-flex align-items-center">
@@ -655,10 +663,10 @@
                                                             </a>
                                                         </li>
                                                         <li class="nav-item outlookweb-nav-item">
-                                                            <a class="nav-link email_nav_item" id="pills-outlookweb-tab"
-                                                                data-toggle="pill" href="#pills-outlookweb"
-                                                                role="tab" aria-controls="pills-outlookweb"
-                                                                aria-selected="false">
+                                                            <a class="nav-link py-2 email_nav_item"
+                                                                id="pills-outlookweb-tab" data-toggle="pill"
+                                                                href="#pills-outlookweb" role="tab"
+                                                                aria-controls="pills-outlookweb" aria-selected="false">
                                                                 <div class="d-flex align-items-center">
                                                                     <div class="signature_icon">
                                                                         <i class="fa-brands fa-microsoft mr-3"></i>
@@ -671,7 +679,7 @@
                                                             </a>
                                                         </li>
                                                         <li class="nav-item email_nav_item">
-                                                            <a class="nav-link" id="pills-outlookwindows-tab"
+                                                            <a class="nav-link py-2" id="pills-outlookwindows-tab"
                                                                 data-toggle="pill" href="#pills-outlookwindows"
                                                                 role="tab" aria-controls="pills-outlookwindows"
                                                                 aria-selected="false">
@@ -687,7 +695,7 @@
                                                             </a>
                                                         </li>
                                                         <li class="nav-item email_nav_item">
-                                                            <a class="nav-link" id="pills-outlookmac-tab"
+                                                            <a class="nav-link py-2" id="pills-outlookmac-tab"
                                                                 data-toggle="pill" href="#pills-outlookmac"
                                                                 role="tab" aria-controls="pills-outlookmac"
                                                                 aria-selected="false">
@@ -703,7 +711,7 @@
                                                             </a>
                                                         </li>
                                                         <li class="nav-item email_nav_item">
-                                                            <a class="nav-link" id="pills-applemailmac-tab"
+                                                            <a class="nav-link py-2" id="pills-applemailmac-tab"
                                                                 data-toggle="pill" href="#pills-applemailmac"
                                                                 role="tab" aria-controls="pills-applemailmac"
                                                                 aria-selected="false">
@@ -719,7 +727,7 @@
                                                             </a>
                                                         </li>
                                                         <li class="nav-item email_nav_item">
-                                                            <a class="nav-link" id="pills-applemailiphone-tab"
+                                                            <a class="nav-link py-2" id="pills-applemailiphone-tab"
                                                                 data-toggle="pill" href="#pills-applemailiphone"
                                                                 role="tab" aria-controls="pills-applemailiphone"
                                                                 aria-selected="false">
@@ -735,8 +743,8 @@
                                                             </a>
                                                         </li>
                                                         <li class="nav-item email_nav_item">
-                                                            <a class="nav-link" id="pills-others-tab" data-toggle="pill"
-                                                                href="#pills-others" role="tab"
+                                                            <a class="nav-link py-2" id="pills-others-tab"
+                                                                data-toggle="pill" href="#pills-others" role="tab"
                                                                 aria-controls="pills-others" aria-selected="false">
                                                                 <div class="d-flex align-items-center">
                                                                     <div class="signature_icon">
@@ -751,7 +759,7 @@
                                                     </ul>
 
                                                 </div>
-                                                <div class="col-md-9">
+                                                <div class="col-xl-9">
                                                     <div class="tab-content" id="pills-tabContent">
                                                         <div class="tab-pane fade show active" id="pills-google"
                                                             role="tabpanel" aria-labelledby="pills-home-tab">
