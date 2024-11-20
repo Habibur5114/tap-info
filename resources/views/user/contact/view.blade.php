@@ -346,20 +346,23 @@
     <!-- Delete Confirmation Modal -->
     <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="deleteModalLabel">Confirm Delete</h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <img src="{{ asset('assets/images/icons/close.svg') }}" alt="Close">
-                    </button>
+            <div class="modal-content overflow-hidden">
+                <div class="modal-body py-xl-5">
+                    <div class="d-flex align-items-center">
+                        <div class="mr-4">
+                            <div class="danger_icon rounded-pill">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-triangle-alert"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+                            </div>
+                        </div>
+                        <div class="">
+                            <h4>Deleting Contact</h4>
+                            <p class="m-0">Are you sure you want to delete this contact?</p>
+                        </div>
+                    </div>
                 </div>
-                <div class="modal-body text-center py-xl-5">
-                    <div class="mb-4">
-                        Are you sure you want to delete this contact?
-                    </div>
-                    <div class="text-center">
-                        <a id="confirmDelete" href="#" class="btn btn-danger px-4">Delete</a>
-                    </div>
+                <div class="card-footer d-block text-right">
+                    <button type="button" class="btn btn-white mr-3 px-4" data-dismiss="modal">Cancel</button>
+                    <a id="confirmDelete" href="#" class="btn btn-danger px-4">Delete</a>
                 </div>
             </div>
         </div>
