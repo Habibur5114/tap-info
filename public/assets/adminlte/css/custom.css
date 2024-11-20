@@ -62,14 +62,16 @@ body:not(.layout-fixed) .main-sidebar {
     overflow-y: hidden !important;
 }
 
-.nav-pills .nav-link:hover {
+.sidebar .nav-pills .nav-link:hover {
     background: rgba(34, 48, 62, 0.06);
-    color:var(--bg--primary) !important;
+    color: var(--bg--primary) !important;
 }
-.nav-pills .nav-link.active {
+
+.sidebar .nav-pills .nav-link.active {
     background: rgba(105, 108, 255, 0.16) !important;
     color: var(--bg-primary) !important;
 }
+
 .info-box .info-box-icon {
     width: 50px;
     height: 50px;
@@ -212,7 +214,7 @@ td {
     clip-path: circle(100% at 50% -12%);
 }
 
-.grid_card  .card_info.template_3 {
+.grid_card .card_info.template_3 {
     text-align: center;
     background: #fff;
     border: 1px solid #f9eded !important;
@@ -1161,7 +1163,7 @@ div.dataTables_wrapper div.dataTables_length select {
 .intergration_wrap p {
     font-size: 14px;
     color: #666;
-    margin:0;
+    margin: 0;
 }
 
 .unlock_card h5 {

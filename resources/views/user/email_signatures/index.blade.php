@@ -8,30 +8,40 @@
 @push('style')
     <style>
         .card-carousel {
+            display: inline-grid;
+            grid-column-gap: 20px;
+            grid-row-gap: 20px;
+            border-radius: 12px;
             display: flex;
-            gap: 20px;
-            align-items: center;
+            width: 100%;
+            overflow: auto;
+        }
+
+        .preview_background_section {
+            width: 100% !important;
+            overflow: auto;
+            display: flex;
         }
 
         .mini-card {
-            width: 120px;
+            height: 100%;
             background-color: #fff;
             border-radius: 8px;
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
             overflow: hidden;
             cursor: pointer;
             text-align: center;
-            transition: transform 0.3s ease-in-out;
+            width: 150px;
         }
 
-        .mini-card.active {
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-            transform: translateY(-3px);
-            border: 1px solid #8F60DE;
+        .card-carousel .form-check-label {
+            border: 2px solid transparent;
+            border-radius: 8px;
+            margin-bottom: 12px;
         }
 
-        .mini-card:hover {
-            transform: translateY(-5px);
+        .card-carousel .form-check-input:checked~.form-check-label {
+            border-color: #8f60de;
         }
 
         .mini-card .media {
@@ -40,9 +50,14 @@
             background-position: center;
         }
 
+        .mini-card .card_shape2 {
+            inset: 0px;
+            clip-path: polygon(0px 0px, 100% 0px, 100% calc(100% - 3rem), 0px 100%);
+        }
+
+
         .mini-card img {
             width: 100%;
-            border-bottom: 5px solid #8F60DE;
         }
 
         .mini-card svg {
@@ -52,6 +67,24 @@
             width: 100%;
             height: auto;
             z-index: 1;
+        }
+
+        .mini-card h1 {
+            color: #333;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            font-size: 17px;
+            padding-top: 13px;
+            margin-bottom: 12px;
+            font-weight: 500;
+            padding-right: 5px;
+            padding-left: 5px;
+        }
+
+        .mini-card.personal .media {
+            background-color: var(--bg-primary);
+            height: 150px;
         }
 
         .mini-card h1 {
@@ -65,10 +98,6 @@
             text-overflow: ellipsis;
         }
 
-        .mini-card.personal .media {
-            background-color: #628AF8;
-            height: 125px;
-        }
 
         .mini-card.personal img {
             display: none;
@@ -157,11 +186,11 @@
             border: 0.0625rem solid rgba(0, 0, 0, 0.38);
             border-radius: 0.75rem;
             box-sizing: border-box;
-            max-width: 30rem;
-            min-width: 20rem;
             object-position: center top;
             overflow: hidden;
             position: relative;
+            max-width: 30rem;
+            width: 100%;
         }
 
         .logo_code_section {
@@ -220,7 +249,7 @@
             display: inline-flex;
             justify-content: center;
             align-items: center;
-            background-color: #007bff;
+            background-color: rgb(197, 38, 27);
             color: #fff;
             width: 20px;
             height: 20px;
@@ -230,7 +259,7 @@
         }
 
         .qr_code_section button {
-            background-color: #007bff;
+            background-color: rgb(197, 38, 27);
             color: #fff;
             border: none;
             padding: 6px 25px;
@@ -241,7 +270,7 @@
         }
 
         .logo_code_section button {
-            background-color: #007bff;
+            background-color: rgb(197, 38, 27);
             color: #fff;
             border: none;
             padding: 8px 25px;
@@ -259,9 +288,10 @@
             background: rgb(255, 255, 255);
             box-shadow: rgba(0, 0, 0, 0.07) 0px 4px 44px;
             color: rgb(18, 18, 18);
-            font-weight: 400;
+            font-weight: 500;
             border: none;
             border-radius: 25px;
+            padding: 12px 20px;
         }
 
         .email_nav_pills .nav-link.active {
@@ -270,112 +300,165 @@
 
         .email_nav_pills .nav-link:hover {
             background-color: #f4f6f9;
-            color: #000 !important;
+            color: rgb(18, 18, 18) !important;
 
         }
 
-        .email_nav_pills .nav-link.active:hover {
-            background-color: #007bff;
+        .nav-pills .nav-link.active,
+        .nav-pills .show>.nav-link {
             color: #fff !important;
-
+            background-color: var(--bg-primary) !important;
         }
 
         .created_style {
             font-size: 10px;
         }
+
         /* for Signature tab nav-items  */
-        .signature_nav{
+        .signature_nav {
             text-align: left;
         }
-        .signature_icon{
+
+        .signature_icon {
             font-size: 24px;
         }
+
         .email_nav_item .small-text {
             display: block;
             font-size: 0.8em;
             color: #000;
         }
+
         .timeline-container {
-    width: 100%;
-    padding: 20px;
-    background: #f9f9f9;
-}
+            width: 100%;
+            padding: 20px;
+            background: #f9f9f9;
+        }
 
-.timeline {
-    position: relative;
-    padding-left: 50px; /* Space for the timeline numbers */
-}
+        .timeline {
+            position: relative;
+            padding-left: 50px;
+            /* Space for the timeline numbers */
+        }
 
-.timeline-item {
-    display: flex;
-    align-items: flex-start; /* Align items to the start */
-    margin: 20px 0;
-    position: relative;
-}
+        .timeline-item {
+            display: flex;
+            align-items: flex-start;
+            /* Align items to the start */
+            margin: 20px 0;
+            position: relative;
+        }
 
-.timeline-number {
-    background: #4CAF50; /* Customize the color */
-    color: white;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: absolute; /* Position absolute for the counter */
-    left: -25px; /* Adjust to place the number correctly */
-    font-weight: bold;
-    font-size: 18px;
-    z-index: 1; /* Ensure the number is above the dot */
-}
+        .timeline-number {
+            background: #4CAF50;
+            /* Customize the color */
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            /* Position absolute for the counter */
+            left: -25px;
+            /* Adjust to place the number correctly */
+            font-weight: bold;
+            font-size: 18px;
+            z-index: 1;
+            /* Ensure the number is above the dot */
+        }
 
-.timeline-content {
-    background: white;
-    border: 1px solid #ddd;
-    border-radius: 5px;
-    padding: 15px;
-    margin-left: 20px; /* Space between number and content */
-    position: relative; /* Ensure the content can position relative to the dot */
-}
+        .timeline-content {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            margin-left: 20px;
+            /* Space between number and content */
+            position: relative;
+            /* Ensure the content can position relative to the dot */
+        }
 
-.timeline-content h4 {
-    margin: 0;
-    color: #333;
-}
+        .timeline-content h4 {
+            margin: 0;
+            color: #333;
+        }
 
-.timeline-content p {
-    margin: 5px 0 0;
-    color: #666;
-}
+        .contact_name {
+            padding-left: 106px;
+            padding-top: 8px;
+        }
 
-/* Connecting line */
-.timeline::before {
-    content: '';
-    position: absolute;
-    left: 10px; /* Adjust position */
-    top: 0;
-    bottom: 0;
-    width: 2px;
-    background: #ddd;
-    z-index: 0; /* Make sure the line is behind the items */
-}
+        .contact_name .user_name {
+            font-size: 14px;
+            font-weight: 600;
+        }
 
-/* Dot icon */
-.timeline-dot {
-    width: 10px; /* Size of the dot */
-    height: 10px;
-    background: #4CAF50; /* Dot color */
-    border-radius: 50%; /* Make it a circle */
-    position: absolute;
-    left: -6px; /* Adjust to position the dot next to the line */
-}
+        .user_image {
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
 
-.timeline-item:first-child .timeline-dot {
-    display: none; /* Hide dot for the first item */
-}
+        .timeline-content p {
+            margin: 5px 0 0;
+            color: #666;
+        }
+
+        /* Connecting line */
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            /* Adjust position */
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #ddd;
+            z-index: 0;
+            /* Make sure the line is behind the items */
+        }
+
+        /* Dot icon */
+        .timeline-dot {
+            width: 10px;
+            /* Size of the dot */
+            height: 10px;
+            background: #4CAF50;
+            /* Dot color */
+            border-radius: 50%;
+            /* Make it a circle */
+            position: absolute;
+            left: -6px;
+            /* Adjust to position the dot next to the line */
+        }
+
+        .timeline-item:first-child .timeline-dot {
+            display: none;
+            /* Hide dot for the first item */
+        }
 
 
+        .custom-shape-divider-bottom-1731908600 {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+        }
 
+        .custom-shape-divider-bottom-1731908600 svg {
+            position: relative;
+            display: block;
+            width: calc(100% + 1.3px);
+            height: 35px;
+        }
+
+        .custom-shape-divider-bottom-1731908600 .shape-fill {
+            fill: #FFFFFF;
+        }
     </style>
 @endpush
 
@@ -386,14 +469,14 @@
 @section('content')
     <div class="content">
         <div class="container-fluid pt-3">
-            <div class="row d-flex justify-content-center">
+            <div class="row">
                 <div class="col-12">
                     {{-- ----------------------- Preview Section  ----------------------- --}}
                     <div class="preview_background_section">
-                        <div class="card-carousel justify-content-center mb-3">
+                        <div class="card-carousel mb-3">
                             <!-- First Card -->
-                            @foreach ($cards as $card)
-                                <div class="mini-card {{ $card->profile_image == null ? 'personal' : '' }}">
+                            @foreach ($cards as $key => $card)
+                                {{-- <div class="mini-card {{ $card->profile_image == null ? 'personal' : '' }}">
                                     <div class="media">
                                         @if (isset($card->profile_image))
                                             <img src="{{ asset($card->profile_image) }}" class="mini_card_image"
@@ -434,6 +517,56 @@
                                         <input type="hidden" name="phone" value="{{ $card->phone }}">
                                     </div>
                                     <h1>Work</h1>
+                                </div> --}}
+                                <div class="form-check p-0">
+                                    <input class="form-check-input d-none" type="radio" name="card[]"
+                                        id="mini_card_{{ $key }}" checked>
+                                    <label class="form-check-label" for="mini_card_{{ $key }}">
+                                        <div class="mini-card {{ $card->profile_image == null ? 'personal' : '' }}">
+                                            <div class="media {{ $card->template_id == '2' ? 'card_shape2' : '' }}">
+                                                @if (isset($card->profile_image))
+                                                    <img src="{{ asset($card->profile_image) }}" class="mini_card_image"
+                                                        alt="{{ $card->first_name }} {{ $card->last_name }}">
+                                                @endif
+                                                @if ($card->template_id == '1')
+                                                    <svg preserveAspectRatio="xMinYMax meet" viewBox="0 0 246 57"
+                                                        xmlns="http://www.w3.org/2000/svg">
+                                                        <path
+                                                            d="M 214.7168,6.1113281 C 195.65271,5.9023124 172.37742,11.948182 137.87305,32.529297 110.16613,49.05604 86.980345,56.862784 65.015625,57 H 65 v 1 H 246 V 11.453125 C 236.0775,8.6129313 226.15525,6.2367376 214.7168,6.1113281 Z"
+                                                            fill="#ffffff" clip-rule="evenodd" fill-rule="evenodd">
+                                                        </path>
+                                                        <path
+                                                            d="M 0,35.773438 V 58 H 65 L 64.97852,57 C 43.192081,57.127508 22.605139,49.707997 0,35.773438 Z "
+                                                            fill="#ffffff" clip-rule="evenodd" fill-rule="evenodd">
+                                                        </path>
+                                                        <path fill="#8A2BE2" clip-rule="evenodd" fill-rule="evenodd"
+                                                            d="m 0,16.7221 v 19.052 C 45.4067,63.7643 82.6667,65.4583 137.873,32.5286 193.08,-0.401184 219.54,3.87965 246,11.4535 V 6.51403 C 185.24,-16.8661 135.913,29.331 97.6933,40.8564 59.4733,52.3818 33.6467,44.1494 0,16.7221 Z ">
+                                                        </path>
+                                                    </svg>
+                                                @elseif($card->template_id == '3')
+                                                    <div class="custom-shape-divider-bottom-1731908600">
+                                                        <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg"
+                                                            viewBox="0 0 1200 120" preserveAspectRatio="none">
+                                                            <path
+                                                                d="M598.97 114.72L0 0 0 120 1200 120 1200 0 598.97 114.72z"
+                                                                class="shape-fill"></path>
+                                                        </svg>
+                                                    </div>
+                                                @endif
+                                            </div>
+                                            <div class="">
+                                                <h1>Work</h1>
+                                            </div>
+                                            <input type="hidden" name="name"
+                                                value="{{ $card->first_name }} {{ $card->last_name }}">
+                                            <input type="hidden" name="address" value="{{ $card->location }}">
+                                            <input type="hidden" name="company" value="{{ $card->company }}">
+                                            <input type="hidden" name="job_title" value="{{ $card->job_title }}">
+                                            <input type="hidden" name="email" value="{{ $card->email }}">
+                                            <input type="hidden" name="country_code" value="{{ $card->country_code }}">
+                                            <input type="hidden" name="phone" value="{{ $card->phone }}">
+                                        </div>
+                                    </label>
                                 </div>
                             @endforeach
                         </div>
@@ -504,9 +637,11 @@
                                         <div class="col-xl-6">
                                             <div class="row">
                                                 <div class="col-md-3">
-                                                    <ul class="nav nav-pills email_nav_pills signature_nav mb-3 d-block" id="pills-tab" role="tablist">
+                                                    <ul class="nav nav-pills email_nav_pills signature_nav mb-3 d-block"
+                                                        id="pills-tab" role="tablist">
                                                         <li class="nav-item email_nav_item">
-                                                            <a class="nav-link active" id="pills-google-tab" data-toggle="pill" href="#pills-google" role="tab"
+                                                            <a class="nav-link active" id="pills-google-tab"
+                                                                data-toggle="pill" href="#pills-google" role="tab"
                                                                 aria-controls="pills-google" aria-selected="true">
                                                                 <div class="d-flex align-items-center">
                                                                     <div class="signature_icon">
@@ -520,8 +655,10 @@
                                                             </a>
                                                         </li>
                                                         <li class="nav-item outlookweb-nav-item">
-                                                            <a class="nav-link email_nav_item" id="pills-outlookweb-tab" data-toggle="pill" href="#pills-outlookweb" role="tab"
-                                                                aria-controls="pills-outlookweb" aria-selected="false">
+                                                            <a class="nav-link email_nav_item" id="pills-outlookweb-tab"
+                                                                data-toggle="pill" href="#pills-outlookweb"
+                                                                role="tab" aria-controls="pills-outlookweb"
+                                                                aria-selected="false">
                                                                 <div class="d-flex align-items-center">
                                                                     <div class="signature_icon">
                                                                         <i class="fa-brands fa-microsoft mr-3"></i>
@@ -534,8 +671,10 @@
                                                             </a>
                                                         </li>
                                                         <li class="nav-item email_nav_item">
-                                                            <a class="nav-link" id="pills-outlookwindows-tab" data-toggle="pill" href="#pills-outlookwindows" role="tab"
-                                                                aria-controls="pills-outlookwindows" aria-selected="false">
+                                                            <a class="nav-link" id="pills-outlookwindows-tab"
+                                                                data-toggle="pill" href="#pills-outlookwindows"
+                                                                role="tab" aria-controls="pills-outlookwindows"
+                                                                aria-selected="false">
                                                                 <div class="d-flex align-items-center">
                                                                     <div class="signature_icon">
                                                                         <i class="fa-brands fa-microsoft mr-3"></i>
@@ -548,8 +687,10 @@
                                                             </a>
                                                         </li>
                                                         <li class="nav-item email_nav_item">
-                                                            <a class="nav-link" id="pills-outlookmac-tab" data-toggle="pill" href="#pills-outlookmac" role="tab"
-                                                                aria-controls="pills-outlookmac" aria-selected="false">
+                                                            <a class="nav-link" id="pills-outlookmac-tab"
+                                                                data-toggle="pill" href="#pills-outlookmac"
+                                                                role="tab" aria-controls="pills-outlookmac"
+                                                                aria-selected="false">
                                                                 <div class="d-flex align-items-center">
                                                                     <div class="signature_icon">
                                                                         <i class="fa-brands fa-microsoft mr-3"></i>
@@ -562,8 +703,10 @@
                                                             </a>
                                                         </li>
                                                         <li class="nav-item email_nav_item">
-                                                            <a class="nav-link" id="pills-applemailmac-tab" data-toggle="pill" href="#pills-applemailmac" role="tab"
-                                                                aria-controls="pills-applemailmac" aria-selected="false">
+                                                            <a class="nav-link" id="pills-applemailmac-tab"
+                                                                data-toggle="pill" href="#pills-applemailmac"
+                                                                role="tab" aria-controls="pills-applemailmac"
+                                                                aria-selected="false">
                                                                 <div class="d-flex align-items-center">
                                                                     <div class="signature_icon">
                                                                         <i class="fa-brands fa-apple mr-3"></i>
@@ -576,8 +719,10 @@
                                                             </a>
                                                         </li>
                                                         <li class="nav-item email_nav_item">
-                                                            <a class="nav-link" id="pills-applemailiphone-tab" data-toggle="pill" href="#pills-applemailiphone" role="tab"
-                                                                aria-controls="pills-applemailiphone" aria-selected="false">
+                                                            <a class="nav-link" id="pills-applemailiphone-tab"
+                                                                data-toggle="pill" href="#pills-applemailiphone"
+                                                                role="tab" aria-controls="pills-applemailiphone"
+                                                                aria-selected="false">
                                                                 <div class="d-flex align-items-center">
                                                                     <div class="signature_icon">
                                                                         <i class="fa-brands fa-apple mr-3"></i>
@@ -590,7 +735,8 @@
                                                             </a>
                                                         </li>
                                                         <li class="nav-item email_nav_item">
-                                                            <a class="nav-link" id="pills-others-tab" data-toggle="pill" href="#pills-others" role="tab"
+                                                            <a class="nav-link" id="pills-others-tab" data-toggle="pill"
+                                                                href="#pills-others" role="tab"
                                                                 aria-controls="pills-others" aria-selected="false">
                                                                 <div class="d-flex align-items-center">
                                                                     <div class="signature_icon">
@@ -615,7 +761,8 @@
                                                                         <div class="timeline-number">1</div>
                                                                         <div class="timeline-content">
                                                                             <h4>Step 1: Generate</h4>
-                                                                            <p>Click the button to generate your content.</p>
+                                                                            <p>Click the button to generate your content.
+                                                                            </p>
                                                                         </div>
                                                                         <div class="timeline-dot"></div>
                                                                     </div>
@@ -623,7 +770,8 @@
                                                                         <div class="timeline-number">2</div>
                                                                         <div class="timeline-content">
                                                                             <h4>Step 2: Copy</h4>
-                                                                            <p>Copy the generated content to your clipboard.</p>
+                                                                            <p>Copy the generated content to your clipboard.
+                                                                            </p>
                                                                         </div>
                                                                         <div class="timeline-dot"></div>
                                                                     </div>
@@ -648,23 +796,27 @@
                                                         <div class="tab-pane fade" id="pills-outlookweb" role="tabpanel"
                                                             aria-labelledby="pills-outlookweb-tab">...</div>
 
-                                                        <div class="tab-pane fade" id="pills-outlookwindows" role="tabpanel"
-                                                            aria-labelledby="pills-outlookwindows-tab">...</div>
+                                                        <div class="tab-pane fade" id="pills-outlookwindows"
+                                                            role="tabpanel" aria-labelledby="pills-outlookwindows-tab">...
+                                                        </div>
 
                                                         <div class="tab-pane fade" id="pills-outlookmac" role="tabpanel"
-                                                        aria-labelledby="pills-outlookmac-tab">...</div>
+                                                            aria-labelledby="pills-outlookmac-tab">...</div>
 
-                                                        <div class="tab-pane fade" id="pills-outlookwindows" role="tabpanel"
-                                                        aria-labelledby="pills-outlookwindows-tab">...</div>
+                                                        <div class="tab-pane fade" id="pills-outlookwindows"
+                                                            role="tabpanel" aria-labelledby="pills-outlookwindows-tab">...
+                                                        </div>
 
-                                                        <div class="tab-pane fade" id="pills-applemailmac" role="tabpanel"
-                                                        aria-labelledby="pills-applemailmac-tab">...</div>
+                                                        <div class="tab-pane fade" id="pills-applemailmac"
+                                                            role="tabpanel" aria-labelledby="pills-applemailmac-tab">...
+                                                        </div>
 
-                                                        <div class="tab-pane fade" id="pills-applemailiphone" role="tabpanel"
-                                                        aria-labelledby="pills-applemailiphone-tab">...</div>
+                                                        <div class="tab-pane fade" id="pills-applemailiphone"
+                                                            role="tabpanel" aria-labelledby="pills-applemailiphone-tab">
+                                                            ...</div>
 
                                                         <div class="tab-pane fade" id="pills-others" role="tabpanel"
-                                                        aria-labelledby="pills-others-tab">...</div>
+                                                            aria-labelledby="pills-others-tab">...</div>
                                                     </div>
                                                 </div>
                                             </div>
@@ -685,7 +837,7 @@
                                                 <div class="contact_name">
                                                     <p class="user_name name m-0"></p>
                                                     <p class="address m-0"></p>
-                                                    <p class="title m-0"></p>
+                                                    <p class="title m-0 italic"></p>
                                                     <p class="department m-0"></p>
                                                 </div>
                                             </div>
@@ -730,7 +882,7 @@
                                                 <div class="contact_name">
                                                     <p class="user_name name m-0"></p>
                                                     <p class="address m-0"></p>
-                                                    <p class="title m-0"></p>
+                                                    <p class="title m-0 italic"></p>
                                                     <p class="department m-0"></p>
                                                 </div>
                                             </div>
@@ -766,10 +918,10 @@
                                     <div class="logo_code_section previewArea">
                                         <div class="qr_code_heading align-items-center p-3">
                                             <div class="">
-                                                <div class="contact_name">
+                                                <div class="contact_name p-0">
                                                     <p class="user_name name m-0">sh shuvo</p>
                                                     <p class="address m-0">Quaerat quod quo dol</p>
-                                                    <p class="title m-0">Bartlett Mcbride Co</p>
+                                                    <p class="title m-0 italic">Bartlett Mcbride Co</p>
                                                     <p class="department m-0"></p>
                                                 </div>
                                             </div>
@@ -804,10 +956,10 @@
                                     <div class="logo_code_section previewArea">
                                         <div class="qr_code_heading align-items-center p-3">
                                             <div class="">
-                                                <div class="contact_name">
+                                                <div class="contact_name p-0">
                                                     <p class="user_name name m-0">sh shuvo</p>
                                                     <p class="address m-0">Quaerat quod quo dol</p>
-                                                    <p class="title m-0">Bartlett Mcbride Co</p>
+                                                    <p class="title m-0 italic">Bartlett Mcbride Co</p>
                                                     <p class="department m-0"></p>
                                                 </div>
                                             </div>
