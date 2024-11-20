@@ -458,7 +458,7 @@ hr.divider {
 
 .btn-primary {
     padding: 8px 20px;
-    border-radius: 5px;
+    border-radius: 6px;
     color: #ffffff;
     background: var(--bg-primary) !important;
     border-color: var(--bg--primary) !important;

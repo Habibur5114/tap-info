@@ -78,7 +78,7 @@
             </div>
             <div class="row">
                 <div class="col-12 text-center mt-5 mb-5">
-                    <a href="{{ route('user.card.create') }}" class="btn btn-primary rounded-pill px-4 py-2">
+                    <a href="{{ route('user.card.create') }}" class="btn btn-primary rounded-2 px-4 py-2">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                             stroke-linejoin="round" class="lucide lucide-plus">
