@@ -15,6 +15,33 @@
         .slim .slim-file-hopper {
             cursor: pointer !important;
         }
+
+        .slim-result img {
+            width: 110px !important;
+            height: 110px !important;
+            border-radius: 100px;
+            margin: auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: absolute;
+            left: 0;
+            top: 17% !important;
+            right: 0;
+        }
+
+        .slim-label {
+            color: #000000 !important;
+            position: relative;
+            z-index: 5;
+            font-size: 16px;
+        }
+
+
+
+        .slim .slim-file-hopper {
+            border: 1px dashed #EEE !important;
+        }
     </style>
 @endpush
 
@@ -125,7 +152,7 @@
             $('.slim-btn-edit').hide();
             $('.slim-result').html(
                 `<img class="out" src="{{ asset(session('form3.photo')) }}" style="opacity: 1; z-index: 1;"><img class="in" src="{{ asset(session('form3.photo')) }}" style="opacity: 1; z-index: 2;"><img style="opacity:0">`
-                )
+            )
         </script>
     @endif
 @endpush
