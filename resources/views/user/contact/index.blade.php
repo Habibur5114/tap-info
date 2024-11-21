@@ -10,9 +10,9 @@
     <link rel="stylesheet" href="{{ asset('assets/css/dropify.min.css') }}">
     <style>
         .initials-circle {
-            width: 60px;
+            width: 35px;
             /* Size of the circle */
-            height: 60px;
+            height: 35px;
             background-color: #eff6ff;
             /* Background color */
             color: #2563eb;
@@ -20,11 +20,11 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            font-size: 24px;
+            font-size: 15px;
             /* Font size for initials */
             border-radius: 50%;
             /* Makes the shape circular */
-            font-weight: bold;
+            font-weight: 500;
             text-transform: uppercase;
         }
 
@@ -139,17 +139,18 @@
                     </div>
                     <div class="card">
                         <div class="card-body p-0 table-responsive">
-                            <table id="dataTables" class="table table-bordered border-0 text-center">
+                            <table id="dataTables" class="table table-bordered border-0">
                                 <thead>
                                     <tr>
-                                        <th>SN</th>
-                                        <th>{{ __('main.name') }}</th>
-                                        <th>{{ __('main.email') }}</th>
-                                        <th>{{ __('main.phone') }}</th>
-                                        <th>{{ __('main.job_title') }}</th>
-                                        <th>{{ __('main.company_name') }}</th>
-                                        <th>{{ __('main.message') }}</th>
-                                        <th>{{ __('main.actions') }}</th>
+                                        {{-- <th>SN</th> --}}
+                                        <th style="width:35%;">{{ __('main.name') }}</th>
+                                        {{-- <th>{{ __('main.email') }}</th> --}}
+                                        {{-- <th>{{ __('main.phone') }}</th> --}}
+                                        {{-- <th>{{ __('main.job_title') }}</th> --}}
+                                        {{-- <th>{{ __('main.company_name') }}</th> --}}
+                                        {{-- <th>{{ __('main.message') }}</th> --}}
+                                        <th style="width:35%;">Date Added</th>
+                                        <th style="width:8%;">Actions</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -160,13 +161,27 @@
                                             $initials = strtoupper(substr($firstName, 0, 1) . substr($lastName, 0, 1));
                                         @endphp
                                         <tr class="position-relative overflow-hidden">
-                                            <td><a class="text-dark"
+                                            {{-- <td><a class="text-dark"
                                                     href="{{ route('user.contact.view', $row->id) }}">{{ $key + 1 }}</a>
+                                            </td> --}}
+                                            <td>
+                                                <a class="text-dark" href="{{ route('user.contact.view', $row->id) }}">
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="mr-3">
+                                                            <div class="initials-circle">
+                                                                {{ $initials }}
+                                                            </div>
+                                                        </div>
+                                                        <div class="">
+                                                            <strong> {{ $row->first_name }} {{ $row->last_name }}</strong>
+                                                            <br>
+                                                            <small class="text-muted">{{ $row->email }}</small>
+                                                        </div>
+                                                    </div>
+                                                </a>
                                             </td>
-                                            <td><a class="text-dark"
-                                                    href="{{ route('user.contact.view', $row->id) }}">{{ $row->first_name }}
-                                                    {{ $row->last_name }}</a></td>
-                                            <td><a class="text-dark"
+                                            <td><span>{{ date('M d, Y', strtotime($row->created_at)) }}</span></td>
+                                            {{-- <td><a class="text-dark"
                                                     href="{{ route('user.contact.view', $row->id) }}">{{ $row->email }}</a>
                                             </td>
                                             <td><a class="text-dark"
@@ -180,7 +195,7 @@
                                             </td>
                                             <td><a class="text-dark"
                                                     href="{{ route('user.contact.view', $row->id) }}">{{ \Illuminate\Support\Str::limit($row->note, 35) }}</a>
-                                            </td>
+                                            </td> --}}
                                             <td class="">
                                                 <div class="btn-group text-left">
                                                     <button type="button" class="border-0 bg-white rounded-pill p-1 btn-sm"
@@ -243,7 +258,7 @@
     <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content  overflow-hidden">
-                <div class="modal-body py-xl-5">
+                <div class="modal-body py-4">
                     <div class="d-flex align-items-center">
                         <div class="mr-4">
                             <div class="danger_icon rounded-pill">
@@ -262,7 +277,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="card-footer d-block text-right">
+                <div class="modal-footer">
                     <button type="button" class="btn btn-white mr-3 px-4" data-dismiss="modal">Cancel</button>
                     <a id="confirmDelete" href="#" class="btn btn-danger px-4">Delete</a>
                 </div>

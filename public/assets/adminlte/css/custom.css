@@ -1103,9 +1103,8 @@ hr.divider {
 }
 
 
-table.dataTable td,
-table.dataTable th {
-    padding: 12px 10px;
+table.dataTable td, table.dataTable th {
+    padding: 5px 10px;
 }
 
 div.dataTables_wrapper div.dataTables_info {
@@ -1266,13 +1265,14 @@ div.dataTables_wrapper div.dataTables_length select {
 .contact_card {
     border: 1px solid #efefef;
     background: #fff;
-    padding: 18px 20px;
+    padding: 15px 20px;
     border-radius: 10px;
     cursor: pointer;
 }
 
 .contact_card a {
     color: #2c2929;
+    font-weight: 600;
 }
 
 .contact_card svg {
