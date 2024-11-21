@@ -8,7 +8,7 @@
     <!-- Sidebar -->
     <div class="sidebar pt-3">
         <!-- Sidebar Menu -->
-        <nav class="mt-2">
+        <nav class="">
             <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu"
                 data-accordion="false">
                 <div class="menu_lists">

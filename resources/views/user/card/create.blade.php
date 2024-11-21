@@ -443,10 +443,19 @@
     {{-- Colour change --}}
     <script>
         $(document).ready(function() {
+            function hexToRgb(hex) {
+                hex = hex.replace(/^#/, '');
+                var bigint = parseInt(hex, 16);
+                var r = (bigint >> 16) & 255;
+                var g = (bigint >> 8) & 255;
+                var b = bigint & 255;
+                return `${r}, ${g}, ${b}`;
+            }
             // Function to apply color based on the checked radio button
             function applyColor() {
                 // Get the value of the selected (checked) color radio button
                 var selectedColor = $('input[name="color"]:checked').val();
+                var selectedRgbColor = hexToRgb(selectedColor);
                 $('.card_shape .form-check-input[type="radio"]').each(function() {
                     var $label = $(this).next('.form-check-label'); // Get the associated label
                     if ($(this).prop('checked')) {
@@ -464,6 +473,17 @@
 
                 $('.shape svg path:last').css('fill', selectedColor);
                 $('.social_links a i').css('--selected-color', selectedColor);
+                let hoverStyle = `
+                    .social_links ul li a:hover {
+                        background: rgba(${selectedRgbColor}, 0.083) !important;
+                    }
+                `;
+                // Remove any existing hover style first
+                $('style.hover-effect').remove();
+                // Add the updated hover style dynamically
+                $('<style class="hover-effect">').text(hoverStyle).appendTo('head');
+
+
                 // Send selected color to the server via AJAX
                 $.ajax({
                     url: '{{route('user.card.card.info-update')}}', // Replace with your route URL
