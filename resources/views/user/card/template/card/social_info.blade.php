@@ -25,6 +25,70 @@
 
                 {{-- add social  field --}}
                 <div id="sortable">
+                    @foreach($fields as $fieldCounter => $field)
+                    {{-- @dd($fields) --}}
+                    @php
+                        $id = $field['id'];
+                        $item = DB::table('fields_inputs')->where('id', $id)->first();
+                    @endphp
+                        <div class="add_social_field mb-3 bg-white border-light p-3 shadow-sm">
+                            <div class="d-flex align-items-center justify-content-between mb-3">
+                                <div class="d-flex align-items-center">
+                                    <div class="sort_bar mr-3">
+                                        <img src="{{ asset('assets/images/icons/sort.svg') }}" alt="Sort">
+                                    </div>
+                                    <div class="social_name">
+                                        {{ ucfirst($field['name']) }}
+                                    </div>
+                                </div>
+                                <div class="close">
+                                    <button type="button" class="remove border-0 bg-transparent" onclick="removeSocialField(this)">
+                                        <img src="{{ asset('assets/images/icons/close.svg') }}" alt="Remove">
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="input-form">
+                                <div class="form-group">
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-white border-right-0">
+                                            <i class="{{ $field['icon'] }}"></i>
+                                        </span>
+                                        @if($item->type == 'link')
+                                        <input type="url" name="{{ $field['name'] }}_{{$fieldCounter}}" id="input_{{$item->type}}_{{$fieldCounter}}" class="form-control social_input_{{$fieldCounter}} social-input input_value_{{$fieldCounter}}"
+                                               placeholder="Enter {{ $field['name'] }} URL" value="{{ $field['url'] }}">
+                                    @elseif($item->type == 'pdf')
+                                        <input type="file" name="{{ $field['name'] }}_{{$fieldCounter}}" id="input_{{$item->type}}_{{$fieldCounter}}" class="form-control social-input input_value_{{$fieldCounter}}" accept=".pdf">
+                                    @elseif($item->type == 'date')
+                                        <input type="text" name="{{ $field['name'] }}_{{$fieldCounter}}" id="input_{{$item->type}}_{{$fieldCounter}}" class="form-control social-input input_value_{{$fieldCounter}} datetime-picker" value="{{ $field['url'] }}">
+                                    @elseif($item->type == 'username' || $item->type == 'email')
+                                        <input type="text" name="{{ $field['name'] }}_{{$fieldCounter}}" id="input_{{$item->type}}_{{$fieldCounter}}" class="form-control social_input_{{$fieldCounter}} social-input input_value_{{$fieldCounter}}"
+                                               placeholder="Enter {{ $field['name'] }}" value="{{ $field['url'] }}">
+                                    @elseif($item->type == 'address' || $item->type == 'note')
+                                        <textarea name="{{ $field['name'] }}_{{$fieldCounter}}" id="input_{{$item->type}}_{{$fieldCounter}}" class="form-control social-input input_value_{{$fieldCounter}}"
+                                                  placeholder="Enter {{ $field['name'] }}" rows="3">{{ $field['url'] }}</textarea>
+                                    @else
+                                        <input type="text" name="{{ $field['name'] }}_{{$fieldCounter}}" id="input_{{$item->type}}_{{$fieldCounter}}" class="form-control social_input_{{$fieldCounter}} social-input {{$item->type}} input_value_{{$fieldCounter}}"
+                                               placeholder="Enter {{ $field['name'] }}" value="{{ $field['url'] }}">
+                                              
+                                    @endif
+                                        {{-- <input type="text" name="{{ $field['name'] }}_{{$fieldCounter}}" id="input_{{$item->type}}_{{$fieldCounter}}" class="form-control social-input"
+                                            placeholder="Enter {{ $field['name'] }} URL" value="{{ $field['url'] }}"> --}}
+                                    </div>
+                                </div>
+                                <div class="form-group m-0">
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-white border-right-0" data-toggle="tooltip" data-placement="top"
+                                            title="This is the text that appears on the card">
+                                            <img src="{{ asset('assets/images/icons/info.svg') }}" alt="info">
+                                        </span>
+                                        <input type="text" name="{{ $field['name'] }}_display_text" id="{{ $field['name'] }}_display_text"
+                                            class="form-control" placeholder="Display Text" value="{{ $field['display_text'] }}">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+
                     {{-- <div class="add_social_field mb-3 bg-white border-light p-3 shadow-sm">
                         <div
                             class="d-flex align-items-center justify-content-between mb-3">

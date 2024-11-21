@@ -45,6 +45,8 @@ class CardController extends Controller
 
     public function create()
     {
+        // Session::forget('fields');
+        // dd(Session::all());
         $title = __('main.create_card');
         $sections = FieldsSection::with('inputs')->where('status', '1')->get();
         return view('user.card.create', compact('title', 'sections'));
@@ -165,6 +167,14 @@ class CardController extends Controller
 
         if($request->input('color')){
             $request->session()->put('selected_color', $request->input('color'));
+        }
+
+        $fields = $request->input('fields');
+
+        if ($fields && is_array($fields)) {
+            // Store the fields data in the session
+            session(['fields' => $fields]);
+            return response()->json(['message' => 'LocalStorage data stored in session successfully']);
         }
 
         // Return a JSON response for confirmation
