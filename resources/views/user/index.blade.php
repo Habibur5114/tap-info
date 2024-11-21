@@ -36,7 +36,7 @@
                                 </div>
                                 <div class="icon rounded-pill">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                                        viewBox="0 0 24 24" fill="none" stroke="rgb(143, 96, 222)" stroke-width="2"
+                                        viewBox="0 0 24 24" fill="none" stroke="#8A2BE2" stroke-width="2"
                                         stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shopping-bag">
                                         <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
                                         <path d="M3 6h18" />
@@ -55,7 +55,7 @@
                                 </div>
                                 <div class="icon rounded-pill">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                                        viewBox="0 0 24 24" fill="none" stroke="rgb(143, 96, 222)" stroke-width="2"
+                                        viewBox="0 0 24 24" fill="none" stroke="#8A2BE2" stroke-width="2"
                                         stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-eye">
                                         <path
                                             d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />
@@ -74,7 +74,7 @@
                                 </div>
                                 <div class="icon rounded-pill">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                                        viewBox="0 0 24 24" fill="none" stroke="rgb(143, 96, 222)" stroke-width="2"
+                                        viewBox="0 0 24 24" fill="none" stroke="#8A2BE2" stroke-width="2"
                                         stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-dollar-sign">
                                         <line x1="12" x2="12" y1="2" y2="22" />
                                         <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
@@ -92,7 +92,7 @@
                                 </div>
                                 <div class="icon rounded-pill">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                                        viewBox="0 0 24 24" fill="none" stroke="rgb(143, 96, 222)" stroke-width="2"
+                                        viewBox="0 0 24 24" fill="none" stroke="#8A2BE2" stroke-width="2"
                                         stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-user">
                                         <path d="M15 13a3 3 0 1 0-6 0" />
                                         <path
@@ -112,7 +112,7 @@
                                 </div>
                                 <div class="icon rounded-pill">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                                        viewBox="0 0 24 24" fill="none" stroke="rgb(143, 96, 222)" stroke-width="2"
+                                        viewBox="0 0 24 24" fill="none" stroke="#8A2BE2" stroke-width="2"
                                         stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-package">
                                         <path
                                             d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />
@@ -137,7 +137,6 @@
                                 <div>
                                     <a href="{{ route('user.card.create') }}" class="btn btn-sm btn-primary d-flex align-items-center">
                                         <span class="mr-1">{{ __('main.add_new_card') }}</span>
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
                                     </a>
                                 </div>
                             </div>
@@ -163,7 +162,7 @@
                                             <td>{{ $row->first_name ?? '' }}&nbsp;{{ $row->last_name ?? '' }}</td>
                                             <td>
                                                 <img src="{{ getProfile($row->profile_image) }}" width="50"
-                                                    class="rounded" alt="">
+                                                    class="rounded-pill" alt="">
                                             </td>
                                             <td><a href="{{ route('card.preview', $row->url_alias) }}" class="text-primary"
                                                     target="_blank">{{ $row->url_alias }}</a></td>
@@ -176,9 +175,9 @@
                                             </td>
                                             <td>
                                                 <div class="dropdown">
-                                                    <button class="border-0 bg-light rounded-pill p-1 btn-sm"
+                                                    <button class="border-0 bg-white rounded-pill p-1 btn-sm"
                                                         type="button" data-toggle="dropdown" aria-expanded="false">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgb(143, 96, 222)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-ellipsis"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-ellipsis"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
                                                     </button>
                                                     <div class="dropdown-menu">
                                                         <a href="{{ route('card.preview', $row->url_alias) }}"

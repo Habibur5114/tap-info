@@ -219,7 +219,7 @@
                         <a href="{{ route('admin.cpage.index') }}" class="nav-link  @yield('cpage')">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
                                 viewBox="0 0 24 24" class="nav-icon">
-                                <g fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round"
+                                <g fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round"
                                     stroke-width="1.5">
                                     <path d="M7 18h7m-7-4h1m-1-4h3M7 2h9.5L21 6.5V19" />
                                     <path d="M3 20.5v-14A1.5 1.5 0 0 1 4.5 5h9.752a.6.6 0 0 1 .424.176l3.148
@@ -237,7 +237,7 @@
                         <a href="{{ route('admin.seo.index') }}" class="nav-link @yield('seo')">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
                                 viewBox="0 0 24 24" class="nav-icon">
-                                <path fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round"
+                                <path fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round"
                                     stroke-width="2" d="M7
                             8H4a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H3m11 0h-4V8h4m-3 4h2m4-3a1 1 0 0 1 1-1h2a1 1 0 0 1
                             1 1v6a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1z" />
