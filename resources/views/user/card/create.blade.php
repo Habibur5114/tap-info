@@ -36,6 +36,9 @@
     $coverImage = session('card.cover_photo');
     $cardInfo = session('card_info');
     $selectedColor = session('selected_color');
+    $fields = session('fields', []);
+    // dd($fields);
+
 @endphp
 
 @section('content')
@@ -154,6 +157,38 @@
     <script src="{{ asset('assets/js/cropper.js') }}"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/intlTelInput.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script>
+         $('.datetime-picker').flatpickr({
+            enableTime: false,
+            dateFormat: "Y-m-d",
+         });
+
+         $('.social-input.phone').each(function() {
+                if (!$(this).data('iti')) {
+                    // Initialize intl-tel-input on the phone input
+                    var iti = intlTelInput(this, {
+                        initialCountry: "auto",
+                        geoIpLookup: function(callback) {
+                            $.get("https://ipinfo.io?token=004e35e9856277", function() {}, "jsonp")
+                                .always(function(resp) {
+                                    var countryCode = (resp && resp.country) ? resp.country : "us";
+                                    callback(countryCode);
+                                });
+                        },
+                        utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/utils.js"
+                    });
+                    $(this).data('iti', iti);
+                    // Get the corresponding hidden input for the country code
+                    var countryCodeInput = $(this).closest('.form-group').find('.country-code');
+                    var initialCountryCode = iti.getSelectedCountryData().dialCode;
+                    countryCodeInput.val(`+${initialCountryCode}`);
+                    $(this).on("countrychange", function() {
+                        var selectedCountryCode = iti.getSelectedCountryData().dialCode;
+                        countryCodeInput.val(`+${selectedCountryCode}`);
+                    });
+                }
+            });
+    </script>
     <script>
         // tooltip
         $(function() {
@@ -512,7 +547,9 @@
     <script>
         let fields = JSON.parse(localStorage.getItem('fields')) || {};
         $(document).ready(function() {
-            var fieldCounter = 0;
+            var fieldCounter = $('#sortable .add_social_field').length; // Get the current number of existing fields
+            console.log("Current field counter:", fieldCounter);
+            // var fieldCounter = 0;
             $('.btn-social').on('click', function() {
                 var name = $(this).data('name');
                 var placeholder = $(this).data('placeholder');
@@ -522,6 +559,7 @@
                 var icon = $(this).data('icon');
                 var id = $(this).data('id');
                 var baseLink = $(this).data('baselink');
+
 
                 // var socialName = $(this).text().trim();
                 // var socialType = $(this).data('social');
@@ -568,13 +606,13 @@
                                         <i class="${icon}"></i>
                                     </span>
                                        ${type === "note" || type === "address"
-                                            ? `<textarea id="input_${type}_${fieldCounter}" name="${name}_${fieldCounter}" class="form-control social-input ${type} input_value_${fieldCounter}" placeholder="${placeholder}" data-name=${name} data-id=${id} required></textarea>`
+                                            ? `<textarea id="input_${type}_${fieldCounter}" name="${name}_${fieldCounter}" class="form-control social-input ${type} input_value_${fieldCounter}" placeholder="${placeholder}" data-name=${name} data-id=${id} data-icon="${icon}" required></textarea>`
                                             : type === "date"
-                                                ? `<input id="input_${type}_${fieldCounter}" type="text" name="${name}_${fieldCounter}" class="form-control social-input ${type} input_value_${fieldCounter} datetime-picker" data-name=${name} data-id=${id} placeholder="${placeholder}" required>`
+                                                ? `<input id="input_${type}_${fieldCounter}" type="text" name="${name}_${fieldCounter}" class="form-control social-input ${type} input_value_${fieldCounter} datetime-picker" data-name=${name} data-id=${id} data-icon="${icon}" placeholder="${placeholder}" required>`
                                                 : type === "pdf"
-                                                    ? `<input id="input_${type}_${fieldCounter}" type="file" name="${name}_${fieldCounter}" class="form-control social-input ${type} input_value_${fieldCounter}" data-name=${name} data-id=${id} accept=".pdf" required>`
-                                                    : `<input id="input_${type}_${fieldCounter}" type="${type === 'link' ? 'url' : type === 'username' ? 'text' : type === 'email' ? 'email'  : 'text'}" name="${name}_${fieldCounter}" class="form-control social-input social_input_${fieldCounter} input_value_${fieldCounter} ${type}" placeholder="${placeholder}" data-name=${name} data-id=${id} ${baseLink ? `data-base_url=${baseLink}` : ''} required autofocus>`}
-                                        ${type === "phone" ? `<input type="hidden" name="${name}_country_code_${fieldCounter}" class="country-code input_value_${fieldCounter}" data-name=${name} data-id=${id}>` : ""}
+                                                    ? `<input id="input_${type}_${fieldCounter}" type="file" name="${name}_${fieldCounter}" class="form-control social-input ${type} input_value_${fieldCounter}" data-name=${name} data-id=${id} data-icon="${icon}" accept=".pdf" required>`
+                                                    : `<input id="input_${type}_${fieldCounter}" type="${type === 'link' ? 'url' : type === 'username' ? 'text' : type === 'email' ? 'email'  : 'text'}" name="${name}_${fieldCounter}" class="form-control social-input social_input_${fieldCounter} input_value_${fieldCounter} ${type}" placeholder="${placeholder}" data-name=${name} data-id=${id} data-icon="${icon}" ${baseLink ? `data-base_url=${baseLink}` : ''} required autofocus>`}
+                                        ${type === "phone" ? `<input type="hidden" name="${name}_country_code_${fieldCounter}" class="country-code input_value_${fieldCounter}" data-name=${name} data-icon="${icon}" data-id=${id}>` : ""}
                                     <div class="invalid-feedback"></div>
                                 </div>
                             </div>
@@ -803,10 +841,12 @@
             var outputClass = '.label_data_'+fieldCounter;
             var name = $(this).data('name');
             var id = $(this).data('id');
-
-
+            var icon = $(this).data('icon');
 
             let inputValue = $(this).val();
+
+            // console.log(inputValue);
+
 
 
             const types = ['link', 'username', 'email', 'number', 'date', 'note', 'address', 'pdf', 'phone'];
@@ -847,7 +887,8 @@
                 id: id,
                 name: name,
                 url: url,
-                display_text: display_text
+                display_text: display_text,
+                icon:icon
             };
             // Store updated sessionData in local storage
             localStorage.setItem('fields', JSON.stringify(fields));
@@ -865,30 +906,47 @@
 
             let fields = JSON.parse(localStorage.getItem('fields')) || {};
 
-                var display_text_element = $('#lable_' + fieldCounter);
+            var display_text_element = $('#lable_' + fieldCounter);
 
-                var display_text;
-                if (display_text_element.is('select')) {
-                    display_text = display_text_element.val();
-                } else if (display_text_element.is('input')) {
-                    display_text = display_text_element.val();
-                }
+            var display_text;
+            if (display_text_element.is('select')) {
+                display_text = display_text_element.val();
+            } else if (display_text_element.is('input')) {
+                display_text = display_text_element.val();
+            }
 
-                // Check if fieldCounter exists in the fields object
-                if (fields[fieldCounter]) {
-                    // Only update the display_text for the corresponding fieldCounter
-                    fields[fieldCounter].display_text = display_text || ''; // Update only the display_text
-                } else {
-                    // If fieldCounter doesn't exist, initialize it with display_text
-                    fields[fieldCounter] = {
-                        display_text: display_text || ''
-                    };
-                }
-
-
-                // Save the updated fields object back to localStorage
-                localStorage.setItem('fields', JSON.stringify(fields));
+            // Check if fieldCounter exists in the fields object
+            if (fields[fieldCounter]) {
+                // Only update the display_text for the corresponding fieldCounter
+                fields[fieldCounter].display_text = display_text || ''; // Update only the display_text
+            } else {
+                // If fieldCounter doesn't exist, initialize it with display_text
+                fields[fieldCounter] = {
+                    display_text: display_text || ''
+                };
+            }
+            // Save the updated fields object back to localStorage
+            localStorage.setItem('fields', JSON.stringify(fields));
         });
+
+        function storeLocalStorageToSession() {
+            let fields = JSON.parse(localStorage.getItem('fields')) || {};
+            $.ajax({
+                url: '{{ route('user.card.card.info-update') }}',
+                method: 'POST',
+                data: {
+                    fields: fields,
+                    _token: $('meta[name="csrf-token"]').attr('content')
+                },
+                success: function (response) {
+                    console.log("Data stored in session successfully:", response);
+                },
+                error: function (xhr, status, error) {
+                    console.error("Error storing data in session:", error);
+                }
+            });
+        }
+        storeLocalStorageToSession();
     </script>
 
     <script>
@@ -918,6 +976,7 @@
             });
         });
     </script>
+
      <script>
     //     $(document).ready(function() {
     //         // When a social button is clicked
