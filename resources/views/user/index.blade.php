@@ -29,7 +29,7 @@
 
                         <div class="col-lg-3 col-6 mb-3">
                             <div
-                                class="dash_card position-relative overflow-hidden bg-white rounded shadow-sm p-4 d-flex align-items-center justify-content-between">
+                                class="dash_card position-relative overflow-hidden bg-white rounded shadow-sm d-flex align-items-center justify-content-between">
                                 <div>
                                     <h3><a href="#" class="stretched-link">{{ $totalCard }}</a></h3>
                                     <p>{{ __('main.cards') }}</p>
@@ -48,7 +48,7 @@
 
                         <div class="col-lg-3 col-6 mb-3">
                             <div
-                                class="dash_card position-relative overflow-hidden bg-white rounded shadow-sm p-4 d-flex align-items-center justify-content-between">
+                                class="dash_card position-relative overflow-hidden bg-white rounded shadow-sm d-flex align-items-center justify-content-between">
                                 <div>
                                     <h3><a href="#" class="stretched-link">10</a></h3>
                                     <p>{{ __('main.most_viewd_cards') }}</p>
@@ -67,9 +67,10 @@
 
                         <div class="col-lg-3 col-6 mb-3">
                             <div
-                                class="dash_card position-relative overflow-hidden bg-white rounded shadow-sm p-4 d-flex align-items-center justify-content-between">
+                                class="dash_card position-relative overflow-hidden bg-white rounded shadow-sm d-flex align-items-center justify-content-between">
                                 <div>
-                                    <h3><a href="#" class="stretched-link">$ {{ number_format($totalTransaction, 2) }}</a> </h3>
+                                    <h3><a href="#" class="stretched-link">$
+                                            {{ number_format($totalTransaction, 2) }}</a> </h3>
                                     <p>{{ __('main.total_transaction') }}</p>
                                 </div>
                                 <div class="icon rounded-pill">
@@ -85,7 +86,7 @@
 
                         <div class="col-lg-3 col-6 mb-3">
                             <div
-                                class="dash_card position-relative overflow-hidden bg-white rounded shadow-sm p-4 d-flex align-items-center justify-content-between">
+                                class="dash_card position-relative overflow-hidden bg-white rounded shadow-sm d-flex align-items-center justify-content-between">
                                 <div>
                                     <h3><a href="#" class="stretched-link">{{ $totalContact }}</a></h3>
                                     <p>{{ __('main.new_contacts') }}</p>
@@ -105,7 +106,7 @@
 
                         <div class="col-lg-3 col-6 mb-3">
                             <div
-                                class="dash_card position-relative overflow-hidden bg-white rounded shadow-sm p-4 d-flex align-items-center justify-content-between">
+                                class="dash_card position-relative overflow-hidden bg-white rounded shadow-sm d-flex align-items-center justify-content-between">
                                 <div>
                                     <h3><a href="#" class="stretched-link">{{ $totalContact }}</a></h3>
                                     <p>{{ __('main.free_plan') }} (05 days left)</p>
@@ -135,14 +136,16 @@
                                     <h4 class="card-title">{{ __('main.latest_cards') }}</h4>
                                 </div>
                                 <div>
-                                    <a href="{{ route('user.card.create') }}" class="btn btn-sm btn-primary d-flex align-items-center">
+                                    <a href="{{ route('user.card.create') }}"
+                                        class="btn btn-sm btn-primary d-flex align-items-center">
                                         <span class="mr-1">{{ __('main.add_new_card') }}</span>
                                     </a>
                                 </div>
                             </div>
                         </div>
                         <div class="card-body p-0 table-responsive">
-                            <table id="dataTables" class="table table-bordered border-0 text-center" style="min-width:1000px;">
+                            <table id="dataTables" class="table table-bordered border-0 text-center"
+                                style="min-width:1000px;">
                                 <thead>
                                     <tr>
                                         <th>SN</th>
@@ -164,12 +167,13 @@
                                                 <img src="{{ getProfile($row->profile_image) }}" width="50"
                                                     class="rounded-pill" alt="">
                                             </td>
-                                            <td><a href="{{ route('card.preview', $row->url_alias) }}" class="text-primary"
-                                                    target="_blank">{{ $row->url_alias }}</a></td>
+                                            <td><a href="{{ route('card.preview', $row->url_alias) }}"
+                                                    class="text-primary" target="_blank">{{ $row->url_alias }}</a></td>
                                             <td>05</td>
                                             <td>{{ \Carbon\Carbon::parse($row->created_at)->format('d M, Y') }}</td>
                                             <td>
-                                                <span class="badge badge-{{ $row->status == '1' ? 'success' : 'danger' }}">
+                                                <span
+                                                    class="badge badge-{{ $row->status == '1' ? 'success' : 'danger' }}">
                                                     {{ $row->status == '1' ? __('main.active') : __('main.inactive') }}
                                                 </span>
                                             </td>
@@ -177,21 +181,42 @@
                                                 <div class="dropdown">
                                                     <button class="border-0 bg-white rounded-pill p-1 btn-sm"
                                                         type="button" data-toggle="dropdown" aria-expanded="false">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-ellipsis"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="24"
+                                                            height="24" viewBox="0 0 24 24" fill="none"
+                                                            stroke="black" stroke-width="2" stroke-linecap="round"
+                                                            stroke-linejoin="round" class="lucide lucide-ellipsis">
+                                                            <circle cx="12" cy="12" r="1" />
+                                                            <circle cx="19" cy="12" r="1" />
+                                                            <circle cx="5" cy="12" r="1" />
+                                                        </svg>
                                                     </button>
                                                     <div class="dropdown-menu">
                                                         <a href="{{ route('card.preview', $row->url_alias) }}"
                                                             target="_blank"
-                                                            class="dropdown-item">{{ __('main.preview') }}</a>
+                                                            class="dropdown-item">
+                                                            <img src="{{ asset('assets/images/icons/eye.svg') }}" alt="preview">
+                                                            {{ __('main.preview') }}
+                                                        </a>
+                                                        <a href="#" class="dropdown-item">
+                                                            <img src="{{ asset('assets/images/icons/share.svg') }}" alt="share">
+                                                            {{ __('main.share') }}
+                                                        </a>
                                                         <a href="#"
-                                                            class="dropdown-item">{{ __('main.share') }}</a>
-                                                        <a href="#"
-                                                            class="dropdown-item text-success">{{ __('main.set_as_live') }}</a>
+                                                            class="dropdown-item text-success">
+                                                            <img src="{{ asset('assets/images/icons/set_live.svg') }}" alt="set as live">
+                                                            {{ __('main.set_as_live') }}
+                                                        </a>
                                                         <a href="{{ route('user.card.edit', $row->id) }}"
-                                                            class="dropdown-item text-primary">{{ __('main.edit') }}</a>
+                                                            class="dropdown-item text-primary">
+                                                            <img src="{{ asset('assets/images/icons/edit.svg') }}" alt="edit">
+                                                            {{ __('main.edit') }}
+                                                        </a>
                                                         <a href="#"
                                                             onclick="return confirm('Are you sure you want to delete this card?')"
-                                                            class="dropdown-item text-danger">{{ __('main.delete') }}</a>
+                                                            class="dropdown-item text-danger">
+                                                            <img src="{{ asset('assets/images/icons/trash.svg') }}" alt="delete">
+                                                            {{ __('main.delete') }}
+                                                        </a>
                                                     </div>
                                                 </div>
                                             </td>

@@ -124,7 +124,7 @@ return [
     'connected_account_title' => 'Connect your Wave account with a third-party service to use it for login',
     'connect' => 'Connect',
     'user_address' => 'User Address',
-    'scan_business_card' => 'Scan Business Card',
+    'scan_business_card' => 'Upload a business card',
     'upload_business_card' => 'Upload Business Card',
     'continue' => 'Continue',
     'integrations' => 'Integrations',
