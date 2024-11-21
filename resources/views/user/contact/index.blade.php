@@ -168,11 +168,11 @@
                                             </td>
                                             <td class="">
                                                 <div class="btn-group text-left">
-                                                    <button type="button" class="border-0 bg-light rounded-pill p-1 btn-sm"
+                                                    <button type="button" class="border-0 bg-white rounded-pill p-1 btn-sm"
                                                         data-toggle="dropdown" aria-expanded="false">
                                                         <svg xmlns="http://www.w3.org/2000/svg" width="24"
                                                             height="24" viewBox="0 0 24 24" fill="none"
-                                                            stroke="rgb(143, 96, 222)" stroke-width="2"
+                                                            stroke="black" stroke-width="2"
                                                             stroke-linecap="round" stroke-linejoin="round"
                                                             class="lucide lucide-ellipsis">
                                                             <circle cx="12" cy="12" r="1"></circle>
@@ -183,8 +183,8 @@
                                                     <div class="dropdown-menu dropdown-menu-right">
                                                         <a href="{{ route('user.contact.view', $row->id) }}"
                                                             class="dropdown-item button-link position-relative">
-                                                            <svg xmlns="http://www.w3.org/2000/svg" width="20"
-                                                                height="20" viewBox="0 0 24 24" fill="none"
+                                                            <svg xmlns="http://www.w3.org/2000/svg" width="18"
+                                                                height="18" viewBox="0 0 24 24" fill="none"
                                                                 stroke="currentColor" stroke-width="2"
                                                                 stroke-linecap="round" stroke-linejoin="round"
                                                                 class="lucide lucide-eye">
@@ -196,8 +196,8 @@
                                                         </a>
                                                         <button class="dropdown-item btn btn-danger delete-btn text-danger"
                                                             data-id="{{ $row->id }}">
-                                                            <svg xmlns="http://www.w3.org/2000/svg" width="20"
-                                                                height="20" viewBox="0 0 24 24" fill="none"
+                                                            <svg xmlns="http://www.w3.org/2000/svg" width="18"
+                                                                height="18" viewBox="0 0 24 24" fill="none"
                                                                 stroke="currentColor" stroke-width="2"
                                                                 stroke-linecap="round" stroke-linejoin="round"
                                                                 class="lucide lucide-trash-2">

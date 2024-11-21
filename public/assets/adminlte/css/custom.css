@@ -458,7 +458,7 @@ hr.divider {
 
 .btn-primary {
     padding: 8px 20px;
-    border-radius: 6px;
+    border-radius: 8px;
     color: #ffffff;
     background: var(--bg-primary) !important;
     border-color: var(--bg--primary) !important;
@@ -994,7 +994,7 @@ hr.divider {
 .dash_card p {
     font-size: 14px;
     margin: 0;
-    color: var(--bg-primary);
+    color: #212121;
 }
 
 .dash_card .icon {
