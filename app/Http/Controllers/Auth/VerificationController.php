@@ -19,6 +19,7 @@ class VerificationController extends Controller
     |
     */
 
+    // use VerifiesEmails;
     use VerifiesEmails;
 
     /**

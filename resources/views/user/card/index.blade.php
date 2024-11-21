@@ -64,7 +64,7 @@
                                 </div>
                                 <div class="card-footer mt-auto">
                                     <div class="d-flex align-items-center justify-content-between">
-                                        <div class="name">Personal</div>
+                                        <div class="name">{{ $card->card_name ?? '' }}</div>
                                         <div class="date d-flex align-items-center">
                                             <img src="{{ asset('assets/images/icons/calendar.svg') }}" alt="Calendar">
                                             {{ date('M d, Y', strtotime($card->created_at)) }}
