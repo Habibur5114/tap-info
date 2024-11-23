@@ -52,6 +52,16 @@ class CardController extends Controller
         return view('user.card.create', compact('title', 'sections'));
     }
 
+    public function uploadFile(Request $request) {
+        if ($request->hasFile('file')) {
+            $file = $request->file('file');
+            $path = $file->store('uploads'); // Stores the file in the 'storage/app/uploads' directory
+            return response()->json(['fileURL' => asset('uploads/card-df/' . $path)]);
+        }
+
+        return response()->json(['error' => 'File not uploaded'], 400);
+    }
+
     public function updateCardinfo(Request $request)
     {
         $request->validate([

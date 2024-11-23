@@ -488,6 +488,7 @@
                 .on('input', updateCardInfo);
         });
     </script>
+
     {{-- Colour change --}}
     <script>
         $(document).ready(function() {
@@ -902,7 +903,39 @@
                 // inputValue = inputValue.replace(/^(https?:\/\/)?[^/]+\//, '').split('/').pop();
             } else if (type === 'pdf') {
                 // Extract the file name without the "C:\fakepath\"
-                inputValue = inputValue.replace(/^C:\\fakepath\\/, '');
+                // inputValue = inputValue.replace(/^C:\\fakepath\\/, '');
+                const fileInput = this.files[0]; // Get the first file
+                if (fileInput) {
+                    const formData = new FormData();
+                    formData.append('file', fileInput);
+
+                    $.ajax({
+                        url: '{{route('user.card.card.uploadFile')}}', // Replace with your server upload endpoint
+                        type: 'POST',
+                        data: formData,
+                        processData: false,
+                        contentType: false,
+                        success: function(response) {
+                            // Assuming the server returns the file's stored path or URL
+                            const fileURL = response.fileURL;
+
+                            let fields = JSON.parse(localStorage.getItem('fields')) || {};
+                            fields[fieldCounter] = {
+                                id: id,
+                                name: name,
+                                url: fileURL, // Use the file URL returned by the server
+                                display_text: fileInput.name,
+                                icon: icon
+                            };
+                            localStorage.setItem('fields', JSON.stringify(fields));
+
+                            console.log(`Stored file path returned from server: ${fileURL}`);
+                        },
+                        error: function(error) {
+                            console.error('File upload failed:', error);
+                        }
+                    });
+                }
             }else if (type === 'phone') {
                 // Assuming you're using an input mask for phone number and country code is stored separately
                 var countryCode = $(`.country-code.input_value_${fieldCounter}`).val();

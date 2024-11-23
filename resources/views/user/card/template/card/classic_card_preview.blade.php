@@ -84,7 +84,7 @@
                             <div>
                                 @if ($item->type == 'phone')
                                 <span class='label_data_{{$fieldCounter}}'>{{ $field['countryCode'] }}{{$field['url']}}</span>
-                                @elseif($item->type == 'username')
+                                @elseif($item->type == 'username' || $item->type == 'pdf')
                                 <span class='label_data_{{$fieldCounter}}'>{{ $field['display_text'] }}</span>
                                 @else
                                 <span class='label_data_{{$fieldCounter}}'>{{$field['url']}}</span>
