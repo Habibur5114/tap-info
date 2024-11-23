@@ -1102,8 +1102,20 @@ hr.divider {
     border-radius: 6px;
 }
 
+.subscription_card .icon svg {
+    color: var(--bg-primary);
+    background: #8a2be214;
+    width: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 50px;
+    border-radius: 50px;
+    padding: 7px;
+}
 
-table.dataTable td, table.dataTable th {
+table.dataTable td,
+table.dataTable th {
     padding: 5px 10px;
 }
 
@@ -1137,7 +1149,6 @@ div.dataTables_wrapper div.dataTables_paginate ul.pagination {
     font-size: 15px;
 }
 
-
 .form-control {
     padding: 10px 14px;
     font-size: 14px;
@@ -1151,10 +1162,6 @@ label {
     color: #212121;
 }
 
-.file-icon {
-    font-size: 24px !important;
-    font-weight: 300;
-}
 
 .user_contact_info p {
     font-size: 14px;
@@ -1283,6 +1290,18 @@ div.dataTables_wrapper div.dataTables_length select {
     padding: 9px;
 }
 
+#scanBusinessCardModal .icon svg {
+    background: #8a2be20f;
+    border-radius: 12px;
+    padding: 5px;
+}
+
+#scanBusinessCardModal .file-icon {
+    font-size: 19px !important;
+    font-weight: 300;
+}
+
+
 @media screen and (max-width:1200px) {
     .card_preview .card_info h2 {
         font-size: 17px;
@@ -1290,6 +1309,15 @@ div.dataTables_wrapper div.dataTables_length select {
         line-height: 29px;
         margin-top: 16px;
     }
+}
+
+
+@media (min-width: 576px) {
+    #scanBusinessCardModal .modal-dialog {
+        max-width: 425px;
+        margin: 1.75rem auto;
+    }
+
 }
 
 @media screen and (max-width:575px) {
@@ -1301,6 +1329,7 @@ div.dataTables_wrapper div.dataTables_length select {
         margin: 0;
     }
 }
+
 
 /* responsive */
 @media screen and (max-width:450px) {
