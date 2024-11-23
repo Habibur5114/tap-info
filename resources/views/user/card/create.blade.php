@@ -612,7 +612,7 @@
                                                 : type === "pdf"
                                                     ? `<input id="input_${type}_${fieldCounter}" type="file" name="${name}_${fieldCounter}" class="form-control social-input ${type} input_value_${fieldCounter}" data-name=${name} data-id=${id} data-icon="${icon}" accept=".pdf" required>`
                                                     : `<input id="input_${type}_${fieldCounter}" type="${type === 'link' ? 'url' : type === 'username' ? 'text' : type === 'email' ? 'email'  : 'text'}" name="${name}_${fieldCounter}" class="form-control social-input social_input_${fieldCounter} input_value_${fieldCounter} ${type}" placeholder="${placeholder}" data-name=${name} data-id=${id} data-icon="${icon}" ${baseLink ? `data-base_url=${baseLink}` : ''} required autofocus>`}
-                                        ${type === "phone" ? `<input type="hidden" name="${name}_country_code_${fieldCounter}" class="country-code input_value_${fieldCounter}" data-name=${name} data-icon="${icon}" data-id=${id}>` : ""}
+                                        ${type === "phone" ? `<input type="hidden" name="${name}_country_code_${fieldCounter}" class="country-code input_value_${fieldCounter}" data-name=${name} data-icon="${icon}" data-fieldCounter="${fieldCounter}" data-id=${id}>` : ""}
                                     <div class="invalid-feedback"></div>
                                 </div>
                             </div>
@@ -677,13 +677,19 @@
                         utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/utils.js"
                     });
                     $(this).data('iti', iti);
+
+                    // const fieldKey = $(this).data('fieldCounter');
                     // Get the corresponding hidden input for the country code
                     var countryCodeInput = $(this).closest('.form-group').find('.country-code');
                     var initialCountryCode = iti.getSelectedCountryData().dialCode;
+
                     countryCodeInput.val(`+${initialCountryCode}`);
+
                     $(this).on("countrychange", function() {
                         var selectedCountryCode = iti.getSelectedCountryData().dialCode;
                         countryCodeInput.val(`+${selectedCountryCode}`);
+
+                        // updateSessionWithPhoneData(fieldKey,selectedCountryCode);
                     });
                 }
             });
@@ -835,6 +841,8 @@
             }
         })
 
+
+
         //display area with formatted input values
         $(document).on('input', `.social-input`, function() {
             const fieldCounter = $(this).attr('id').split('_').pop();
@@ -939,6 +947,12 @@
                     _token: $('meta[name="csrf-token"]').attr('content')
                 },
                 success: function (response) {
+                    if(localStorage.getItem('fields')) {
+                        localStorage.removeItem('fields');
+                        console.log('Item exists');
+                    } else {
+                        console.log('Item does not exist');
+                    }
                     console.log("Data stored in session successfully:", response);
                 },
                 error: function (xhr, status, error) {
@@ -947,6 +961,37 @@
             });
         }
         storeLocalStorageToSession();
+
+        // function updateSessionWithPhoneData(fieldKey,selectedCountryCode) {
+        //      // Retrieve fields from localStorage
+        //     let fields = JSON.parse(localStorage.getItem('fields')) || {};
+        //     // Update or add the `country_code` to the relevant field
+        //     if (!fields[fieldKey]) {
+        //         fields[fieldKey] = {};
+        //     }
+        //     fields[fieldKey]['country_code'] = `+${selectedCountryCode}`;
+        //     console.log(fields[fieldKey]['country_code']);
+
+
+        //     // Save the updated fields back to localStorage
+        //     localStorage.setItem('fields', JSON.stringify(fields));
+
+        //     // Send the updated fields object to the server
+        //     $.ajax({
+        //         url: '{{ route('user.card.card.info-update') }}',
+        //         method: 'POST',
+        //         data: {
+        //             fields: fields,
+        //             _token: $('meta[name="csrf-token"]').attr('content'),
+        //         },
+        //         success: function (response) {
+        //             console.log("Session updated successfully:", response);
+        //         },
+        //         error: function (xhr, status, error) {
+        //             console.error("Error updating session:", error);
+        //         }
+        //     });
+        // }
     </script>
 
     <script>
