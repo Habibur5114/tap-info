@@ -45,7 +45,7 @@ class CardController extends Controller
 
     public function create()
     {
-        // Session::forget('fields');
+        Session::forget('fields');
         // dd(Session::all());
         $title = __('main.create_card');
         $sections = FieldsSection::with('inputs')->where('status', '1')->get();
