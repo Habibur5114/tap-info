@@ -347,7 +347,7 @@
     <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content overflow-hidden">
-                <div class="modal-body py-xl-5">
+                <div class="modal-body py-4">
                     <div class="d-flex align-items-center">
                         <div class="mr-4">
                             <div class="danger_icon rounded-pill">
@@ -360,7 +360,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="card-footer d-block text-right">
+                <div class="modal-footer">
                     <button type="button" class="btn btn-white mr-3 px-4" data-dismiss="modal">Cancel</button>
                     <a id="confirmDelete" href="#" class="btn btn-danger px-4">Delete</a>
                 </div>
