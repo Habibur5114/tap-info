@@ -82,7 +82,13 @@
                                 <i class="{{$item->icon}}"></i>
                             </div>
                             <div>
+                                @if ($item->type == 'phone')
+                                <span class='label_data_{{$fieldCounter}}'>{{ $field['countryCode'] }}{{$field['url']}}</span>
+                                @elseif($item->type == 'username')
+                                <span class='label_data_{{$fieldCounter}}'>{{ $field['display_text'] }}</span>
+                                @else
                                 <span class='label_data_{{$fieldCounter}}'>{{$field['url']}}</span>
+                                @endif
                                 @if ($item->label_type == 'dropdown' && $field['display_text'])
                                 <p class='lable_dropdown_{{$fieldCounter}} m-0' style='font-size: 15px; font-weight:300'>{{$field['display_text']}}</p>
                                 @endif

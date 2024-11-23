@@ -186,6 +186,19 @@
                         var selectedCountryCode = iti.getSelectedCountryData().dialCode;
                         countryCodeInput.val(`+${selectedCountryCode}`);
                     });
+
+                    $(this).on("input", function() {
+                        var fullPhoneNumber = iti.getNumber();
+                        console.log("Full Phone Number: " + fullPhoneNumber);
+
+                        // Get the current country dial code
+                        var dialCode = iti.getSelectedCountryData().dialCode;
+                        console.log("Country Dial Code: " + dialCode);
+                        var nationalNumber = fullPhoneNumber.replace("+" + dialCode, "").replace(/^0/, "");
+                        console.log("National Phone Number (without dial code): " + nationalNumber);
+                        $(this).val(nationalNumber);
+
+                    });
                 }
             });
     </script>
@@ -691,6 +704,19 @@
 
                         // updateSessionWithPhoneData(fieldKey,selectedCountryCode);
                     });
+                     // Remove country code if it already exists in the phone number
+                    $(this).on("input", function() {
+                        var fullPhoneNumber = iti.getNumber();
+                        console.log("Full Phone Number: " + fullPhoneNumber);
+
+                        // Get the current country dial code
+                        var dialCode = iti.getSelectedCountryData().dialCode;
+                        console.log("Country Dial Code: " + dialCode);
+                        var nationalNumber = fullPhoneNumber.replace("+" + dialCode, "").replace(/^0/, "");
+                        console.log("National Phone Number (without dial code): " + nationalNumber);
+                        $(this).val(nationalNumber);
+
+                    });
                 }
             });
         }
@@ -847,6 +873,8 @@
         $(document).on('input', `.social-input`, function() {
             const fieldCounter = $(this).attr('id').split('_').pop();
             var outputClass = '.label_data_'+fieldCounter;
+            // console.log(outputClass);
+
             var name = $(this).data('name');
             var id = $(this).data('id');
             var icon = $(this).data('icon');
@@ -859,6 +887,8 @@
 
             const types = ['link', 'username', 'email', 'number', 'date', 'note', 'address', 'pdf', 'phone'];
             const type = types.find(t => $(this).hasClass(t)) || null;
+
+            // console.log(fieldCounter);
 
             // const type = $(this).hasClass('link') ? 'link' : $(this).hasClass('username') ? 'username' : null;
             if (type === 'link') {
@@ -873,6 +903,10 @@
             } else if (type === 'pdf') {
                 // Extract the file name without the "C:\fakepath\"
                 inputValue = inputValue.replace(/^C:\\fakepath\\/, '');
+            }else if (type === 'phone') {
+                // Assuming you're using an input mask for phone number and country code is stored separately
+                var countryCode = $(`.country-code.input_value_${fieldCounter}`).val();
+                inputValue = `${countryCode} ${inputValue}`;
             }
 
             $(`.display_text_${fieldCounter}`).val(inputValue);
@@ -880,6 +914,8 @@
 
 
             var url = $('#input_' + type + '_' + fieldCounter).val();
+            console.log(url);
+
             var display_text = $('#lable_'+fieldCounter).val();
             // var display_text_element = $('#lable_' + fieldCounter);
             // var display_text;
@@ -896,21 +932,18 @@
                 name: name,
                 url: url,
                 display_text: display_text,
-                icon:icon
+                icon:icon,
+                countryCode:countryCode
             };
             // Store updated sessionData in local storage
             localStorage.setItem('fields', JSON.stringify(fields));
-            // console.log("Current session data:", fields);
-
-
-
-
         })
 
         $(document).on('input change', `.display_dropdown`, function() {
             const fieldCounter = $(this).attr('id').split('_').pop();
             var name = $(this).data('name');
             var id = $(this).data('id');
+
 
             let fields = JSON.parse(localStorage.getItem('fields')) || {};
 
@@ -947,12 +980,12 @@
                     _token: $('meta[name="csrf-token"]').attr('content')
                 },
                 success: function (response) {
-                    if(localStorage.getItem('fields')) {
-                        localStorage.removeItem('fields');
-                        console.log('Item exists');
-                    } else {
-                        console.log('Item does not exist');
-                    }
+                    // if(localStorage.getItem('fields')) {
+                    //     localStorage.removeItem('fields');
+                    //     console.log('Item exists');
+                    // } else {
+                    //     console.log('Item does not exist');
+                    // }
                     console.log("Data stored in session successfully:", response);
                 },
                 error: function (xhr, status, error) {
@@ -960,7 +993,29 @@
                 }
             });
         }
+        // function updateLocalStorage(fieldCounter, newValue) {
+        //     let fields = JSON.parse(localStorage.getItem('fields')) || {};
+        //     if (fields[fieldCounter]) {
+        //         fields[fieldCounter].display_text = newValue;
+        //     } else {
+        //         fields[fieldCounter] = {
+        //             display_text: newValue
+        //         };
+        //     }
+        //     localStorage.setItem('fields', JSON.stringify(fields));
+        //     console.log("Updated localStorage:", fields);
+        // }
+        function removeFromLocalStorage(fieldCounter) {
+            let fields = JSON.parse(localStorage.getItem('fields')) || {};
+            delete fields[fieldCounter];
+            localStorage.setItem('fields', JSON.stringify(fields));
+            console.log("Updated localStorage after removal:", fields);
+        }
+
         storeLocalStorageToSession();
+        // updateLocalStorage(fieldCounter, newValue);
+        // removeFromLocalStorage(fieldCounter);
+        // storeLocalStorageToSession();
 
         // function updateSessionWithPhoneData(fieldKey,selectedCountryCode) {
         //      // Retrieve fields from localStorage

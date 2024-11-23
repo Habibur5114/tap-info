@@ -51,40 +51,66 @@
                                 <div class="form-group">
                                     <div class="input-group">
                                         <span class="input-group-text bg-white border-right-0">
-                                            <i class="{{ $field['icon'] }}"></i>
+                                            <i class="{{ $item->icon }}"></i>
                                         </span>
                                         @if($item->type == 'link')
-                                        <input type="url" name="{{ $field['name'] }}_{{$fieldCounter}}" id="input_{{$item->type}}_{{$fieldCounter}}" class="form-control social_input_{{$fieldCounter}} social-input input_value_{{$fieldCounter}}"
-                                               placeholder="Enter {{ $field['name'] }} URL" value="{{ $field['url'] }}">
-                                    @elseif($item->type == 'pdf')
-                                        <input type="file" name="{{ $field['name'] }}_{{$fieldCounter}}" id="input_{{$item->type}}_{{$fieldCounter}}" class="form-control social-input input_value_{{$fieldCounter}}" accept=".pdf">
-                                    @elseif($item->type == 'date')
-                                        <input type="text" name="{{ $field['name'] }}_{{$fieldCounter}}" id="input_{{$item->type}}_{{$fieldCounter}}" class="form-control social-input input_value_{{$fieldCounter}} datetime-picker" value="{{ $field['url'] }}">
-                                    @elseif($item->type == 'username' || $item->type == 'email')
-                                        <input type="text" name="{{ $field['name'] }}_{{$fieldCounter}}" id="input_{{$item->type}}_{{$fieldCounter}}" class="form-control social_input_{{$fieldCounter}} social-input input_value_{{$fieldCounter}}"
-                                               placeholder="Enter {{ $field['name'] }}" value="{{ $field['url'] }}">
-                                    @elseif($item->type == 'address' || $item->type == 'note')
-                                        <textarea name="{{ $field['name'] }}_{{$fieldCounter}}" id="input_{{$item->type}}_{{$fieldCounter}}" class="form-control social-input input_value_{{$fieldCounter}}"
-                                                  placeholder="Enter {{ $field['name'] }}" rows="3">{{ $field['url'] }}</textarea>
-                                    @else
-                                        <input type="text" name="{{ $field['name'] }}_{{$fieldCounter}}" id="input_{{$item->type}}_{{$fieldCounter}}" class="form-control social_input_{{$fieldCounter}} social-input {{$item->type}} input_value_{{$fieldCounter}}"
-                                               placeholder="Enter {{ $field['name'] }}" value="{{ $field['url'] }}">
-                                              
-                                    @endif
+                                            <input type="url" name="{{ $field['name'] }}_{{$fieldCounter}}" id="input_{{$item->type}}_{{$fieldCounter}}" class="form-control {{$item->type}} social_input_{{$fieldCounter}} social-input input_value_{{$fieldCounter}}"
+                                                placeholder="Enter {{ $field['name'] }} URL" value="{{ $field['url'] }}" data-id="{{$field['id']}}" data-name={{$field['name']}} {{ $item->base_link ? 'data-base_url='.$item->base_link : '' }}>
+
+                                        @elseif ($item->type == 'phone')
+                                            <input type="text" name="{{ $field['name'] }}_{{$fieldCounter}}" id="input_{{$item->type}}_{{$fieldCounter}}" class="form-control {{$item->type}} social_input_{{$fieldCounter}} social-input {{$item->type}} input_value_{{$fieldCounter}}"
+                                                placeholder="Enter {{ $field['name'] }}" value="{{ $field['countryCode'] }}{{ $field['url'] }}" data-countryCode="{{ $field['countryCode'] }}" data-id="{{$field['id']}}" data-name={{$field['name']}}>
+                                            <input type="hidden" name="{{ $field['name'] }}_country_code_{{$fieldCounter}}" class="country-code input_value_{{$fieldCounter}}" value="{{ $field['countryCode'] }}"  data-name={{ $field['name'] }}>
+
+                                        @elseif($item->type == 'pdf')
+                                            <input type="file" name="{{ $field['name'] }}_{{$fieldCounter}}" id="input_{{$item->type}}_{{$fieldCounter}}" class="form-control {{$item->type}} social-input input_value_{{$fieldCounter}}" accept=".pdf" data-id="{{$field['id']}}" data-name={{$field['name']}}>
+
+                                        @elseif($item->type == 'date')
+                                            <input type="text" name="{{ $field['name'] }}_{{$fieldCounter}}" id="input_{{$item->type}}_{{$fieldCounter}}" class="form-control {{$item->type}} social-input input_value_{{$fieldCounter}} datetime-picker" value="{{ $field['url'] }}"
+                                                data-id="{{$field['id']}}" data-name={{$field['name']}}>
+
+                                        @elseif($item->type == 'username' || $item->type == 'email')
+                                            <input type="text" name="{{ $field['name'] }}_{{$fieldCounter}}" id="input_{{$item->type}}_{{$fieldCounter}}" class="form-control {{$item->type}} social_input_{{$fieldCounter}} social-input input_value_{{$fieldCounter}}"
+                                                placeholder="Enter {{ $field['name'] }}" value="{{ $field['url'] }}" data-id="{{$field['id']}}" data-name={{$field['name']}}>
+
+                                        @elseif($item->type == 'address' || $item->type == 'note')
+                                            <textarea name="{{ $field['name'] }}_{{$fieldCounter}}" id="input_{{$item->type}}_{{$fieldCounter}}" class="form-control {{$item->type}} social-input input_value_{{$fieldCounter}}"
+                                                    placeholder="Enter {{ $field['name'] }}" rows="3" data-id="{{$field['id']}}" data-name={{$field['name']}}>{{ $field['url'] }}</textarea>
+
+                                        @else
+                                            <input type="text" name="{{ $field['name'] }}_{{$fieldCounter}}" id="input_{{$item->type}}_{{$fieldCounter}}" class="form-control {{$item->type}} social_input_{{$fieldCounter}} social-input {{$item->type}} input_value_{{$fieldCounter}}"
+                                                placeholder="Enter {{ $field['name'] }}" value="{{ $field['url'] }}" data-id="{{$field['id']}}" data-name={{$field['name']}}>
+
+                                        @endif
                                         {{-- <input type="text" name="{{ $field['name'] }}_{{$fieldCounter}}" id="input_{{$item->type}}_{{$fieldCounter}}" class="form-control social-input"
                                             placeholder="Enter {{ $field['name'] }} URL" value="{{ $field['url'] }}"> --}}
                                     </div>
                                 </div>
-                                <div class="form-group m-0">
-                                    <div class="input-group">
-                                        <span class="input-group-text bg-white border-right-0" data-toggle="tooltip" data-placement="top"
-                                            title="This is the text that appears on the card">
-                                            <img src="{{ asset('assets/images/icons/info.svg') }}" alt="info">
-                                        </span>
-                                        <input type="text" name="{{ $field['name'] }}_display_text" id="{{ $field['name'] }}_display_text"
-                                            class="form-control" placeholder="Display Text" value="{{ $field['display_text'] }}">
+                                {{-- @dd($item->label_dropdown_options) --}}
+                                @if ($item->label_type == 'dropdown')
+                                    @php
+                                        $labelOptions = json_decode($item->label_dropdown_options);
+                                    @endphp
+                                    <div class="form-group m-0" bis_skin_checked="1">
+                                        <select id="lable_{{$fieldCounter}}" name="label_{{$fieldCounter}}" class="form-control display_dropdown display_dropdown_{{$fieldCounter}}" data-fieldcounter="{{$fieldCounter}}">
+                                            <option value="">No Label</option>
+                                            @foreach ($labelOptions as $option)
+                                                <option value="{{ $option }}" {{$field['display_text'] == $option ? 'selected' : ''}}>{{ ucfirst($option) }}</option>
+                                            @endforeach
+                                        </select>
                                     </div>
-                                </div>
+                                @else
+                                    <div class="form-group m-0">
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-white border-right-0" data-toggle="tooltip" data-placement="top"
+                                                title="This is the text that appears on the card">
+                                                <img src="{{ asset('assets/images/icons/info.svg') }}" alt="info">
+                                            </span>
+                                            <input type="text" name="label_{{ $fieldCounter }}" id="lable_{{ $fieldCounter }}"
+                                                class="form-control  display_text display_text_{{ $fieldCounter }}" placeholder="Display Text" value="{{ $field['display_text'] }}" data-fieldcounter={{ $fieldCounter }}>
+                                        </div>
+                                    </div>
+                                @endif
                             </div>
                         </div>
                     @endforeach
