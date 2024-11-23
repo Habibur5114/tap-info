@@ -335,7 +335,7 @@
                                     <form action="{{ route('user.destroy') }}" method="GET"
                                         onsubmit="return confirm('{{ __('main.confirm_delete_message') }}');">
                                         @csrf
-                                        <button class="btn btn-danger delete_btn">
+                                        <button class="btn btn-danger delete_btn px-4">
                                             {{ __('main.delete') }}
                                         </button>
                                     </form>

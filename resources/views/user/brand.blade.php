@@ -98,13 +98,13 @@
                                         </div>
                                         <div>
                                             <div class="input-group custome_color">
-                                                <label class="input-group-text p-0" for="icon_border_color">
+                                                <label class="input-group-text p-0 border-0 border-right-0" for="icon_border_color">
                                                     <input class="colour_btn" id="icon_border_color"
                                                         name="icon_border_color" type="color"
                                                         value="{{ old('icon_border_color') ?? ' #ffffff' }}" tabindex=""
                                                         placeholder="card color" required>
                                                 </label>
-                                                <input class="form-control" id="icon_border_color_code" type="text"
+                                                <input class="form-control border-left-0" id="icon_border_color_code" type="text"
                                                     value="#ffffff" disabled>
                                             </div>
                                         </div>
@@ -133,8 +133,9 @@
                                                 </svg>
                                             </div>
                                             <div>
-                                                <button class="add_btn">
-                                                    <i class="fa-solid fa-plus"></i> {{__('main.add')}}
+                                                <button class="btn btn-light " type="button">
+                                                    <svg  xmlns="http://www.w3.org/2000/svg"  width="20"  height="20"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-plus"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 5l0 14" /><path d="M5 12l14 0" /></svg>
+                                                    {{__('main.add')}}
                                                 </button>
                                             </div>
                                         </div>
@@ -156,10 +157,10 @@
                                             strengthen your
                                             branding with web app customization, custom QR Code logos, and much more!
                                         </p>
-                                        <button class="btn btn-outline-light border-1 text-dark">
-                                            {{ __('main.learn_more') }} <i class="fa-solid fa-chevron-right"></i>
+                                        <button class="btn btn-outline-light border-1 px-4 py-2 text-dark m-1 mr-sm-3">
+                                            {{ __('main.learn_more') }}
                                         </button>
-                                        <button class="btn btn-primary">
+                                        <button class="btn btn-primary px-4 py-2 m-1">
                                             {{ __('main.upgrade_to_professional') }}
                                         </button>
                                     </div>
@@ -167,7 +168,8 @@
                             </div>
 
                         </div>
-                        {{-- <div class="col-lg-5">
+                        {{--
+                        <div class="col-lg-5">
                             <div class="pt-5">
                                 <img src="{{ asset('assets/images/subscription.png') }}" class="w-100" alt="">
                             </div>
@@ -185,16 +187,15 @@
                                     {{ __('main.upgrade_to_professional') }}
                                 </button>
                             </div>
-                        </div> --}}
+                        </div>
+                        --}}
                     </div>
-
                 </div>
             </div>
         </div>
     </div>
     <!-- ======================= Setting end  ============================ -->
 @endsection
-
 @push('script')
     <script>
         $(document).ready(function() {

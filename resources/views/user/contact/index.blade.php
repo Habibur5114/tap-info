@@ -411,7 +411,8 @@
                 <div class="modal-body pb-4">
                     <div class=" text-center">
                         <div class="mb-3">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="65" height="65" viewBox="0 0 24 24"
+                            <div class="icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="65" height="65" viewBox="0 0 24 24"
                                 fill="none" stroke="#8A2BE2" stroke-width="1.5" stroke-linecap="round"
                                 stroke-linejoin="round" class="lucide lucide-scan-qr-code">
                                 <path d="M17 12v4a1 1 0 0 1-1 1h-4" />
@@ -423,6 +424,7 @@
                                 <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
                                 <rect x="7" y="7" width="5" height="5" rx="1" />
                             </svg>
+                        </div>
                         </div>
                         <h3 class="text-lg fw-bold">{{ __('main.scan_business_card') }}</h3>
                         <p class="text-muted text-sm">Create a contact from a business card image.</p>
