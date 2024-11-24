@@ -9,7 +9,22 @@
                     <a href="{{ route('user.integrations') }}"
                         class="nav-link d-flex align-items-center @yield('integrations')">
                         <div class="icon mr-2">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-monitor-cog"><path d="M12 17v4"/><path d="m15.2 4.9-.9-.4"/><path d="m15.2 7.1-.9.4"/><path d="m16.9 3.2-.4-.9"/><path d="m16.9 8.8-.4.9"/><path d="m19.5 2.3-.4.9"/><path d="m19.5 9.7-.4-.9"/><path d="m21.7 4.5-.9.4"/><path d="m21.7 7.5-.9-.4"/><path d="M22 13v2a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7"/><path d="M8 21h8"/><circle cx="18" cy="6" r="3"/></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-monitor-cog">
+                                <path d="M12 17v4" />
+                                <path d="m15.2 4.9-.9-.4" />
+                                <path d="m15.2 7.1-.9.4" />
+                                <path d="m16.9 3.2-.4-.9" />
+                                <path d="m16.9 8.8-.4.9" />
+                                <path d="m19.5 2.3-.4.9" />
+                                <path d="m19.5 9.7-.4-.9" />
+                                <path d="m21.7 4.5-.9.4" />
+                                <path d="m21.7 7.5-.9-.4" />
+                                <path d="M22 13v2a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7" />
+                                <path d="M8 21h8" />
+                                <circle cx="18" cy="6" r="3" />
+                            </svg>
                         </div>
                         <span>Integrations</span>
                     </a>
@@ -41,15 +56,29 @@
                 <li>
                     <a href="{{ route('user.setting') }}" class="nav-link d-flex align-items-center @yield('settings')">
                         <div class="icon mr-2">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-user">
+                                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                                <circle cx="12" cy="7" r="4" />
+                            </svg>
                         </div>
                         <span>Account</span>
                     </a>
                 </li>
                 <li>
-                    <a href="#" class="nav-link d-flex align-items-center @yield('settings')">
+                    <a href="#" class="nav-link d-flex align-items-center" data-toggle="modal"
+                        data-target="#profileShareModal">
                         <div class="icon mr-2">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-share-2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-share-2">
+                                <circle cx="18" cy="5" r="3" />
+                                <circle cx="6" cy="12" r="3" />
+                                <circle cx="18" cy="19" r="3" />
+                                <line x1="8.59" x2="15.42" y1="13.51" y2="17.49" />
+                                <line x1="15.41" x2="8.59" y1="6.51" y2="10.49" />
+                            </svg>
                         </div>
                         <span>Sharing</span>
                     </a>
@@ -58,7 +87,15 @@
                     <a href="{{ route('user.subscription') }}"
                         class="nav-link d-flex align-items-center @yield('subscription')">
                         <div class="icon mr-2">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-package"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/><path d="m7.5 4.27 9 5.15"/></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-package">
+                                <path
+                                    d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />
+                                <path d="M12 22V12" />
+                                <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" />
+                                <path d="m7.5 4.27 9 5.15" />
+                            </svg>
                         </div>
                         <span>Subscription</span>
                     </a>
@@ -66,15 +103,32 @@
                 <li>
                     <a href="{{ route('user.brand') }}" class="nav-link d-flex align-items-center @yield('brand')">
                         <div class="icon mr-2">
-                            <svg  xmlns="http://www.w3.org/2000/svg"  width="20"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="1.5"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-xbox-b"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 21a9 9 0 0 0 9 -9a9 9 0 0 0 -9 -9a9 9 0 0 0 -9 9a9 9 0 0 0 9 9z" /><path d="M13 12a2 2 0 1 1 0 4h-3v-4" /><path d="M13 12h-3" /><path d="M13 12a2 2 0 1 0 0 -4h-3v4" /></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="24"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" stroke-linejoin="round"
+                                class="icon icon-tabler icons-tabler-outline icon-tabler-xbox-b">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                <path d="M12 21a9 9 0 0 0 9 -9a9 9 0 0 0 -9 -9a9 9 0 0 0 -9 9a9 9 0 0 0 9 9z" />
+                                <path d="M13 12a2 2 0 1 1 0 4h-3v-4" />
+                                <path d="M13 12h-3" />
+                                <path d="M13 12a2 2 0 1 0 0 -4h-3v4" />
+                            </svg>
                         </div>
                         <span>Branding</span>
                     </a>
                 </li>
                 <li>
-                    <a href="{{ route('user.product') }}" class="nav-link d-flex align-items-center @yield('product')">
+                    <a href="{{ route('user.product') }}"
+                        class="nav-link d-flex align-items-center @yield('product')">
                         <div class="icon mr-2">
-                            <svg  xmlns="http://www.w3.org/2000/svg"  width="20" height="20"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="1.5"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-brand-producthunt"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M10 16v-8h2.5a2.5 2.5 0 1 1 0 5h-2.5" /><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" stroke-linejoin="round"
+                                class="icon icon-tabler icons-tabler-outline icon-tabler-brand-producthunt">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                <path d="M10 16v-8h2.5a2.5 2.5 0 1 1 0 5h-2.5" />
+                                <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+                            </svg>
                         </div>
                         <span>Product</span>
                     </a>
@@ -83,5 +137,58 @@
             </ul>
         </nav>
 
+    </div>
+</div>
+
+<!-- Profile share modal -->
+<div class="modal fade" id="profileShareModal" tabindex="-1" aria-labelledby="profileShareModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header d-flex justify-content-end">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <img src="{{ asset('assets/images/icons/close.svg') }}" alt="Close">
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="text-center">
+                    <h4>John Doe</h4>
+                    <p>Laravel Developer .Banani, Dhaka</p>
+                    <div class="qr_code">
+
+                    </div>
+                    <div class="">
+                        <ul>
+                            <li>
+                                <a href="#" class="d-flex  align-items-center">
+                                    <div class="mr-2">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-message-circle">
+                                            <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+                                        </svg>
+                                    </div>
+                                    <span>Share via SMS</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="d-flex  align-items-center">
+                                    <div class="mr-2">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-message-circle">
+                                            <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+                                        </svg>
+                                    </div>
+                                    <span>Share via Email</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
