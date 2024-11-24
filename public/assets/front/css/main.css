@@ -2404,3 +2404,57 @@ button.accordion-button.collapsed {
 .shop_gallery .swiper-prev {
     left: 0;
 }
+
+.pricing_toggle span {
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.pricing_toggle .form-check-input{
+    display: none;
+}
+
+.pricing_toggle .form-check-label {
+    border: 1px solid #dddddd;
+    width: 58px;
+    height: 30px;
+    border-radius: 50px;
+    background: #f7f7f7;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    -webkit-transition: all 0.4s ease;
+    -moz-transition: all 0.4s ease;
+    -ms-transition: all 0.4s ease;
+    -o-transition: all 0.4s ease;
+    margin-top: 7px;
+}
+
+.pricing_toggle .form-check-label:before {
+    position: absolute;
+    content: "";
+    top: 2px;
+    left: 2px;
+    width: 24px;
+    height: 24px;
+    border-radius: 100px;
+    background: #cccccc;
+    transition: all 0.4s ease;
+    -webkit-transition: all 0.4s ease;
+    -moz-transition: all 0.4s ease;
+    -ms-transition: all 0.4s ease;
+    -o-transition: all 0.4s ease;
+}
+
+.pricing_toggle .form-check-input:checked ~ label {
+    background: var(--bg-primary);
+}
+
+.pricing_toggle .form-check-input:checked ~ label:before {
+    background: #fff;
+    transform: translateX(28px);
+    transition: all 0.4s ease;
+    -webkit-transform: translateX(28px);
+    -ms-transform: translateX(28px);
+    -moz-transform: translateX(28px);
+}
