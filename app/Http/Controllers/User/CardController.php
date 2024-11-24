@@ -26,7 +26,6 @@ class CardController extends Controller
 {
     public function index()
     {
-        // session()->forget(['card', 'card_info', 'selected_color', 'fields']);
         $title = __('main.cards');
         $cards = Card::where('user_id', auth()->user()->id)->get();
         return view('user.card.index', compact('title', 'cards'));

@@ -18,6 +18,7 @@ class ForgetCardSession
     public function handle(Request $request, Closure $next)
     {
         if (Route::currentRouteName() !== 'user.card.create') {
+            // Forget session data if it's not on the 'user.card.create' route
             session()->forget(['card', 'card_info', 'selected_color', 'fields']);
         }
         return $next($request);
