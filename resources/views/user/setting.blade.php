@@ -165,7 +165,7 @@
                                             <textarea name="address" class="form-control" required>{{$user->address ?? old('address')}}</textarea>
                                         </div> --}}
                                         <div class="text-right">
-                                            <button type="submit" class="btn btn-primary border-1">
+                                            <button type="submit" class="btn btn-primary border-1 px-4 py-2">
                                                 {{ __('main.Submit') }}
                                             </button>
                                         </div>
