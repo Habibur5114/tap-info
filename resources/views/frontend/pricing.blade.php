@@ -12,6 +12,10 @@
     <meta name="keywords" content="{{ $seo->keywords ?? $meta_keywords }}">
 @endsection
 @push('style')
+    <style>
+
+
+    </style>
 @endpush
 
 <!-- ======================= breadcrumb start  ============================ -->
@@ -35,6 +39,16 @@
         </div>
         <div class="pricing-hero">
             <div class="row gy-3 g-sm-2 justify-content-center">
+
+                <div class="pricing_toggle d-flex align-items-center justify-content-center mb-4">
+                    <span class="me-3">Annually</span>
+                    <div class="form-check p-0 m-0">
+                        <input class="form-check-input" type="checkbox" value="" id="pricing_toggle">
+                        <label class="form-check-label" for="pricing_toggle"></label>
+                    </div>
+                    <span class="ms-3">Monthly</span>
+                </div>
+
                 @foreach ($plans as $item)
                     <div class="col-xl-3 col-lg-4 col-sm-6">
                         <div class="card h-100 pricing-header-wrapper p-4">
@@ -250,6 +264,19 @@
         });
     });
 </script>
+
+<script>
+    const toggle = document.getElementById('toggle');
+    const flexy = document.getElementById('flexy')
+
+    toggle.addEventListener('change', e => {
+        flexy.classList.toggle('show-monthly');
+    });
+</script>
+
+
+
+
 {{-- <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@24.5.0/build/js/intlTelInput.min.js"></script>
 
 <script>

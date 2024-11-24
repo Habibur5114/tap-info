@@ -177,7 +177,7 @@ td {
 }
 
 .grid_card .card_profile {
-    min-height: 220px;
+    height: 220px !important;
     background: rgb(143, 96, 222);
     color: rgb(255, 255, 255);
     position: relative;
@@ -1300,6 +1300,31 @@ div.dataTables_wrapper div.dataTables_length select {
     font-size: 19px !important;
     font-weight: 300;
 }
+#profileShareModal ul {
+    list-style: none;
+    padding: 0;
+}
+
+#profileShareModal ul li a {
+    font-size: 16px;
+    color: #595959;
+    border: 1px solid #EEE;
+    padding: 11px 15px;
+    margin-bottom: 8px;
+    text-align: center;
+    border-radius: 10px;
+    justify-content: center;
+}
+
+#profileShareModal ul li a:hover {
+    background: #fafafa;
+    color: #000000;
+}
+
+.modal-backdrop.show {
+    opacity: .7;
+}
+
 
 
 @media screen and (max-width:1200px) {
