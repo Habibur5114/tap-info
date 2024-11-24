@@ -286,7 +286,7 @@ return [
     'Press' => 'Press',
     'Legal' => 'Legal',
     'Create_a_FREE_Card' => 'Create a FREE Card',
-    'Profile_Login' => 'Profile_Login',
+    'Profile_Login' => 'Profile Login',
     'Contact_Manager' => 'Contact Manager',
     'Trust_Report' => 'Trust Report',
     'Privacy_Policy' => 'Privacy Policy',

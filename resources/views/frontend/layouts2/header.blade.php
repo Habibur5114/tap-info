@@ -114,7 +114,7 @@
                                 </button>
                                 <ul class="dropdown-menu">
                                     <div class="dropdown_menu">
-                                        <div class="bg-white p-4 w-auto p-lg-0">                                       
+                                        <div class="bg-white p-4 w-auto p-lg-0">
                                             <li><a class="dropdown-item" href="#">{{__('main.Individuals')}}</a></li>
                                             <li><a class="dropdown-item" href="#">{{__('main.Corporate')}}</a>
                                             </li>
@@ -122,7 +122,7 @@
                                     </div>
                                 </ul>
                             </div> --}}
-                            
+
                             <div class="dropdown">
                                 <button class="nav-link bg-transparent border-0 dropdown-toggle" type="button"
                                     data-bs-toggle="dropdown" aria-expanded="false">
@@ -140,19 +140,19 @@
                                             </li>
                                             <li><a class="dropdown-item" href="{{route('frontend.help.center')}}">{{__('main.help_center')}}</a>
                                             </li>
-                                            <li><a class="dropdown-item" href="#">{{__('main.Security')}}</a>
+                                            <li><a class="dropdown-item" href="{{route('frontend.security')}}">{{__('main.Security')}}</a>
                                             </li>
-                                            <li><a class="dropdown-item" href="#">{{__('main.Privacy')}}</a>
+                                            <li><a class="dropdown-item" href="{{route('frontend.privacy')}}">{{__('main.Privacy')}}</a>
                                             </li>
                                             <li><a class="dropdown-item" href="{{route('frontend.faq')}}">{{__('main.faq')}}</a> </li>
                                             <div class="border-bottom border-light-subtle py-2 mb-3"></div>
                                             <h6 class="text-uppercase">{{__('main.company')}}</h6>
                                             <li><a class="dropdown-item" href="{{route('frontend.about')}}">{{__('main.aboutus')}}</a>
                                             </li>
-                                            <li><a class="dropdown-item" href="#">{{__('main.Careers')}}</a>
+                                            <li><a class="dropdown-item" href="{{route('frontend.careers')}}">{{__('main.Careers')}}</a>
                                             </li>
-                                            <li><a class="dropdown-item" href="#">{{__('main.Press')}}</a> </li>
-                                            <li><a class="dropdown-item" href="#">{{__('main.Legal')}}</a> </li>
+                                            <li><a class="dropdown-item" href="{{route('frontend.press')}}">{{__('main.Press')}}</a> </li>
+                                            <li><a class="dropdown-item" href="{{route('frontend.legal')}}">{{__('main.Legal')}}</a> </li>
                                         </div>
                                     </div>
                                 </ul>

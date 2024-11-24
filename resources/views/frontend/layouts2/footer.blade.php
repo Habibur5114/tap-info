@@ -52,8 +52,8 @@
                             <div class="footer_links">
                                 <ul>
                                     <li><a href="{{ route('frontend.about') }}">{{__('main.aboutus')}}</a></li>
-                                    <li><a href="#">{{__('main.Press')}}</a></li>
-                                    <li><a href="#">{{__('main.Careers')}}</a></li>
+                                    <li><a href="{{route('frontend.press')}}">{{__('main.Press')}}</a></li>
+                                    <li><a href="{{route('frontend.careers')}}">{{__('main.Careers')}}</a></li>
                                     <li><a href="{{ route('frontend.contact') }}">{{__('main.contactus')}}</a></li>
                                     <li><a href="{{ route('frontend.trust-report') }}">{{__('main.Trust_Report')}}</a></li>
                                     <li><a href="{{ route('frontend.privacy-policy') }}">{{__('main.Privacy_Policy')}}</a></li>

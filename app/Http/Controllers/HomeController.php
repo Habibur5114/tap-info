@@ -170,6 +170,61 @@ class HomeController extends Controller
         $data['meta_keywords']  = $data['row']->seo_keywords;
         return view('frontend.custom_page', $data);
     }
+    public function security()
+    {
+        $settings = Setting::first();
+        $data['row']            = CustomPage::where('url_slug', 'security')->where('is_active', 1)->firstOrFail();
+        $data['title']          = $data['row']->title;
+        $data['og_title']       = $data['row']->title;
+        $data['og_description'] = $data['row']->meta_description;
+        $data['og_image']       = $settings->site_logo;
+        $data['meta_keywords']  = $data['row']->seo_keywords;
+        return view('frontend.custom_page', $data);
+    }
+    public function privacy()
+    {
+        $settings = Setting::first();
+        $data['row']            = CustomPage::where('url_slug', 'privacy')->where('is_active', 1)->firstOrFail();
+        $data['title']          = $data['row']->title;
+        $data['og_title']       = $data['row']->title;
+        $data['og_description'] = $data['row']->meta_description;
+        $data['og_image']       = $settings->site_logo;
+        $data['meta_keywords']  = $data['row']->seo_keywords;
+        return view('frontend.custom_page', $data);
+    }
+    public function careers()
+    {
+        $settings = Setting::first();
+        $data['row']            = CustomPage::where('url_slug', 'careers')->where('is_active', 1)->firstOrFail();
+        $data['title']          = $data['row']->title;
+        $data['og_title']       = $data['row']->title;
+        $data['og_description'] = $data['row']->meta_description;
+        $data['og_image']       = $settings->site_logo;
+        $data['meta_keywords']  = $data['row']->seo_keywords;
+        return view('frontend.custom_page', $data);
+    }
+    public function press()
+    {
+        $settings = Setting::first();
+        $data['row']            = CustomPage::where('url_slug', 'press')->where('is_active', 1)->firstOrFail();
+        $data['title']          = $data['row']->title;
+        $data['og_title']       = $data['row']->title;
+        $data['og_description'] = $data['row']->meta_description;
+        $data['og_image']       = $settings->site_logo;
+        $data['meta_keywords']  = $data['row']->seo_keywords;
+        return view('frontend.custom_page', $data);
+    }
+    public function legal()
+    {
+        $settings = Setting::first();
+        $data['row']            = CustomPage::where('url_slug', 'legal')->where('is_active', 1)->firstOrFail();
+        $data['title']          = $data['row']->title;
+        $data['og_title']       = $data['row']->title;
+        $data['og_description'] = $data['row']->meta_description;
+        $data['og_image']       = $settings->site_logo;
+        $data['meta_keywords']  = $data['row']->seo_keywords;
+        return view('frontend.custom_page', $data);
+    }
 
     public function faq()
     {
@@ -322,6 +377,19 @@ class HomeController extends Controller
         // $data['seo']            = Seo::where('page_slug', 'pricing')->first();
         // $data['plans']          = Plan::where('status', '1')->get();
         return view('frontend.sharing_business_card', $data);
+    }
+    public function businesscardscanner()
+    {
+        $settings = Setting::first();
+        $data['title']          = __('main.business_card_scanner');
+        $data['og_title']       = 'Business Card Scanner | TaponLink';
+        $data['faqs']           = DB::table('faqs')->where('status', 1)->orderBy('order_id', 'asc')->get();
+        $data['og_description'] = $settings->seo_meta_description;
+        $data['og_image']       = $settings->site_logo;
+        $data['meta_keywords']  = $settings->seo_keywords;
+        // $data['seo']            = Seo::where('page_slug', 'pricing')->first();
+        // $data['plans']          = Plan::where('status', '1')->get();
+        return view('frontend.business_card_scanner', $data);
     }
     public function nfcbusinesscards()
     {
