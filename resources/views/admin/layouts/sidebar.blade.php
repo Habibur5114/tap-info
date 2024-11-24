@@ -135,6 +135,13 @@
                         </a>
                     </li>
                 @endif
+                <li class="nav-item">
+                    <a href="{{ route('admin.product.index') }}" class="nav-link  @yield('product')">
+                        <i class="nav-icon fa-brands fa-product-hunt"></i>
+                        <p>{{ __('main.products') }}</p>
+                    </a>
+                </li>
+
 
                 <li class="nav-item @yield('backgroundDropdown')">
                     <a href="#" class="nav-link">

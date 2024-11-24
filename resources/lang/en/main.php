@@ -472,4 +472,15 @@ return [
     'seo_keywords' => 'SEO Keywords',
     'copy_right_text' => 'Copy Right Text',
     'rights_reserved' => 'All rights reserved',
+    'price' => 'Price',
+    'create_product' => 'Create Product',
+    'price_placeholder' => 'Price',
+    'product_create_error' => 'An unexpected error occured while create product',
+    'product_update_error' => 'An unexpected error occured while update product',
+    'product_create_success' => 'Product Created Successfully',
+    'product_update_success' => 'Product Updated Successfully',
+    'product_delete_success' => 'Product Deleted Successfully',
+    'product_view' => 'Product View',
+    'product_edit' => 'Product Edit',
+
 ];

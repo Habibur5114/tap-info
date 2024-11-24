@@ -34,6 +34,7 @@ use App\Http\Controllers\Admin\CustomerReviewController;
 use App\Http\Controllers\Admin\FaqCategoryController;
 use App\Http\Controllers\Admin\HomeContentController;
 use App\Http\Controllers\Admin\LanguageController as AdminLanguageController;
+use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\SeoController;
 use App\Http\Controllers\Admin\SettingsController as AdminSettingsController;
 use App\Http\Controllers\SliderController;
@@ -432,6 +433,15 @@ Route::middleware('setLanguage')->group(function () {
             Route::get('/edit/{id}', [PlanController::class, 'edit'])->name('edit');
             Route::post('/update/{id}', [PlanController::class, 'update'])->name('update');
             Route::post('/delete/{id}', [PlanController::class, 'delete'])->name('delete');
+        });
+
+        // Products
+        Route::group(['prefix' => 'product', 'as' => 'product.'], function(){
+            Route::get('/', [ProductController::class, 'index'])->name('index');
+            Route::get('/create', [ProductController::class, 'create'])->name('create');
+            Route::post('/store', [ProductController::class, 'store'])->name('store');
+            Route::get('/edit/{id}', [ProductController::class, 'edit'])->name('edit');
+            Route::post('/update/{id}', [ProductController::class, 'update'])->name('update');
         });
 
         // transaction
