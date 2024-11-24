@@ -62,7 +62,8 @@
                 </div>
                 {{-- --------------------- Card Form---------------------- --}}
                 <div class="col-lg-7 col-xl-9">
-                    <form action="#" method="post">
+                    <form action="{{route('user.card.store')}}" method="post" enctype="multipart/form-data">
+                        @csrf
                         <div class="position-relative">
                             <div class="card_tabs bg-white shadow-sm pt-3">
                                 <nav>
@@ -230,6 +231,35 @@
             });
 
         });
+    </script>
+    {{-- card name store --}}
+    <script>
+        $(document).ready(function () {
+            const nameField = $('#name');
+            // Trigger AJAX request when input value changes
+            nameField.on('input', function () {
+                const nameValue = $(this).val();
+                console.log(nameValue);
+
+
+                // Perform AJAX request to store the name in the session
+                $.ajax({
+                    url: '{{ route('user.card.card.info-update') }}',
+                    method: 'POST',
+                    data: {
+                        name: nameValue,
+                        _token: $('meta[name="csrf-token"]').attr('content')
+                    },
+                    success: function (response) {
+                        console.log('Name successfully stored in session:', response);
+                    },
+                    error: function (xhr, status, error) {
+                        console.error('Error storing name in session:', error);
+                    }
+                });
+            });
+        });
+
     </script>
 
     {{-- Card shape design Change  --}}
@@ -910,7 +940,7 @@
                     formData.append('file', fileInput);
 
                     $.ajax({
-                        url: '{{route('user.card.card.uploadFile')}}', // Replace with your server upload endpoint
+                        url: '{{route('user.card.card.uploadFile')}}',
                         type: 'POST',
                         data: formData,
                         processData: false,

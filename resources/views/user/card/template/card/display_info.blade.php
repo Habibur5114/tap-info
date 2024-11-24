@@ -25,7 +25,7 @@
         </label>
         <div class="row">
             <div class="col-xl-6">
-                <input type="text" name="name" id="name" class="form-control" required>
+                <input type="text" name="name" id="name" value="{{ session('card.card_name', old('name')) }}" class="form-control" required>
             </div>
         </div>
     </div>

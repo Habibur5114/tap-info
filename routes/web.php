@@ -105,8 +105,7 @@ Route::middleware('setLanguage')->group(function () {
 
         });
 
-        Route::middleware('card_check')->group(function () {
-
+        Route::middleware(['card_check', 'forget.card.session'])->group(function () {
             Route::get('/dashboard', [UserDashboardController::class, 'index'])->name('dashboard');
             Route::get('/profile', [UserDashboardController::class, 'profile'])->name('profile');
             Route::get('/setting', [UserDashboardController::class, 'setting'])->name('setting');

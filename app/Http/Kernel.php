@@ -71,7 +71,8 @@ class Kernel extends HttpKernel
         'setCardLanguage' => SetCardLanguage::class,
         'permission' => \App\Http\Middleware\PermissionMiddleware::class,
         'role_or_permission' => \Spatie\Permission\Middlewares\RoleOrPermissionMiddleware::class,
-        'card_check' => CheckUserHasCard::class
+        'card_check' => CheckUserHasCard::class,
+        'forget.card.session' => \App\Http\Middleware\ForgetCardSession::class,
 
     ];
 }

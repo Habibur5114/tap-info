@@ -9,6 +9,7 @@ use App\Models\Card;
 use App\Models\Inquiry;
 use App\Models\SocialIcon;
 use App\Mail\VcardContact;
+use App\Models\CardSocial;
 use App\Models\FieldSection;
 use App\Models\FieldsSection;
 use Brian2694\Toastr\Facades\Toastr;
@@ -25,6 +26,7 @@ class CardController extends Controller
 {
     public function index()
     {
+        // session()->forget(['card', 'card_info', 'selected_color', 'fields']);
         $title = __('main.cards');
         $cards = Card::where('user_id', auth()->user()->id)->get();
         return view('user.card.index', compact('title', 'cards'));
@@ -55,10 +57,9 @@ class CardController extends Controller
     public function uploadFile(Request $request) {
         if ($request->hasFile('file')) {
             $file = $request->file('file');
-            $path = $file->store('uploads'); // Stores the file in the 'storage/app/uploads' directory
-            return response()->json(['fileURL' => asset('uploads/card-df/' . $path)]);
+            $path = $file->store('uploads/card-file');
+            return response()->json(['fileURL' => asset('uploads/card-file/' . $path)]);
         }
-
         return response()->json(['error' => 'File not uploaded'], 400);
     }
 
@@ -82,6 +83,10 @@ class CardController extends Controller
             'company' => 'nullable',
             'headline' => 'nullable',
         ]);
+
+        if ($request->input('name')) {
+            session(['card.card_name' => $request->input('name')]);
+        }
 
         $selectedCardShape = $request->input('card_shape');
         if ($request->card_shape) {
@@ -211,60 +216,84 @@ class CardController extends Controller
 
         $user_id = Auth::user()->id;
 
-        $this->validate($request, [
-            'cover_image' => 'required',
-            'profile_image' => 'required',
-            'first_name' => 'required|string|max:60',
-            'last_name' => 'required|string|max:60',
-            'phone' => 'required|string|max:20',
-            'email' => 'required|string|max:60',
-            'address' => 'required|string|max:256',
-            'company_name' => 'required|string|max:60',
-            'designation' => 'required|string|max:60',
-        ]);
+        // $this->validate($request, [
+        //     'cover_image' => 'required',
+        //     'profile_image' => 'required',
+        //     'first_name' => 'required|string|max:60',
+        //     'last_name' => 'required|string|max:60',
+        //     'phone' => 'required|string|max:20',
+        //     'email' => 'required|string|max:60',
+        //     'address' => 'required|string|max:256',
+        //     'company_name' => 'required|string|max:60',
+        //     'designation' => 'required|string|max:60',
+        // ]);
+        $cardData       = Session::get('card', '');
+        $cardinfo       = Session::get('card_info', '');
+        $selected_color = Session::get('selected_color', '');
+        $fields         = Session::get('fields', []);
+        // dd($cardData, $cardinfo, $selected_color, $fields);
 
         DB::beginTransaction();
         try {
 
-            $card    = new Card();
-            $card->user_id      = $user_id;
-            $card->url_alias    = uniqid();
-            $card->default_language_code  = geDefaultLanguage()->iso_code;
-            $card->template_id  = $request->template_id;
-            $card->status       = 1;
-            $card->first_name   = $request->first_name;
-            $card->last_name    = $request->last_name;
-            $card->phone        = $request->phone;
-            $card->email        = $request->email;
-            $card->location     = $request->address;
-            $card->company      = $request->company_name;
-            $card->job_title    = $request->designation;
+            $card                 = new Card();
+            $card->user_id        = $user_id;
+            $card->url_alias      = uniqid();
+            $card->template_id    = $cardData['card_shape'];
+            $card->card_color     = $selected_color;
+            $card->card_name      = $cardData['card_name'];
+            $card->prefix         = $cardinfo['prefix'];
+            $card->first_name     = $cardinfo['first_name'];
+            $card->middle_name    = $cardinfo['middle_name'];
+            $card->last_name      = $cardinfo['last_name'];
+            $card->suffix         = $cardinfo['suffix'];
+            $card->accreditations = $cardinfo['accreditations'];
+            $card->preferred_name = $cardinfo['preferred_name'];
+            $card->maiden_name    = $cardinfo['maiden_name'];
+            $card->pronouns       = $cardinfo['pronouns'];
+            $card->company        = $cardinfo['company'];
+            $card->department     = $cardinfo['department'];
+            $card->job_title      = $cardinfo['title'];
+            $card->headline       = $cardinfo['headline'];
+            $card->status         = 1;
 
-            if ($request->has('profile_image_path')) {
-                $card->profile_image  = $request->profile_image_path;
+            if (isset($cardData['profile_image'])) {
+                $card->profile_image  = $cardData['profile_image'];
             }
-
-            if ($request->has('cover_image_path')) {
-                $card->cover_image  = $request->cover_image_path;
+            if (isset($cardData['cover_photo'])) {
+                $card->cover_image  = $cardData['cover_photo'];
             }
-
             $card->save();
 
-            $social_icon   = new SocialIcon();
-            $social_icon->vcard_id  = $card->id;
-            $social_icon->facebook  = $request->facebook;
-            $social_icon->twitter   = $request->twitter;
-            $social_icon->linkedin  = $request->linkedin;
-            $social_icon->whatsapp  = $request->whatsapp;
-            $social_icon->pinterest = $request->pinterest;
-            $social_icon->instagram = $request->instagram;
-            $social_icon->twitch    = $request->twitch;
-            $social_icon->xing      = $request->xing;
-            $social_icon->telegram  = $request->telegram;
-            $social_icon->website   = $request->website;
-            // $social_icon->spotify = $request->telegram;
-            // $social_icon->paypal = $request->paypal;
-            $social_icon->save();
+            if (!empty($fields)) {
+                foreach ($fields as $field) {
+                    $cardSocial                  = new CardSocial();
+                    $cardSocial->vcard_id        = $card->id;
+                    $cardSocial->user_id         = $user_id;
+                    $cardSocial->social_field_id = $field['id'];
+                    $cardSocial->name            = $field['name'];
+                    $cardSocial->url             = $field['url'];
+                    $cardSocial->country_code    = $field['countryCode'] ?? '';
+                    $cardSocial->display_text    = $field['display_text'];
+                    $cardSocial->save();
+                }
+            }
+
+            // $social_icon   = new SocialIcon();
+            // $social_icon->vcard_id  = $card->id;
+            // $social_icon->facebook  = $request->facebook;
+            // $social_icon->twitter   = $request->twitter;
+            // $social_icon->linkedin  = $request->linkedin;
+            // $social_icon->whatsapp  = $request->whatsapp;
+            // $social_icon->pinterest = $request->pinterest;
+            // $social_icon->instagram = $request->instagram;
+            // $social_icon->twitch    = $request->twitch;
+            // $social_icon->xing      = $request->xing;
+            // $social_icon->telegram  = $request->telegram;
+            // $social_icon->website   = $request->website;
+            // // $social_icon->spotify = $request->telegram;
+            // // $social_icon->paypal = $request->paypal;
+            // $social_icon->save();
         } catch (\Exception $e) {
             dd($e->getMessage());
             DB::rollback();
@@ -272,6 +301,7 @@ class CardController extends Controller
             return redirect()->back();
         }
         DB::commit();
+        session()->forget(['card', 'card_info', 'selected_color', 'fields']);
         Toastr::success(trans('Card created successfully'), trans('Success'), ["positionClass" => "toast-top-right"]);
         return redirect()->route('user.card.index');
     }

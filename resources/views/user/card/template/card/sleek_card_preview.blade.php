@@ -76,6 +76,32 @@
         </div>
         <div class="social_links">
             <ul class="m-0 pl-0">
+                @foreach($fields as $fieldCounter => $field)
+                {{-- @dd($fields) --}}
+                @php
+                    $id = $field['id'];
+                    $item = DB::table('fields_inputs')->where('id', $id)->first();
+                @endphp
+                    <li id="social_link_{{$fieldCounter}}" data-fieldcounter={{$fieldCounter}} data-id={{$field['id']}}>
+                        <a href="#" class="d-flex align-items-center">
+                            <div>
+                                <i class="{{$item->icon}}"></i>
+                            </div>
+                            <div>
+                                @if ($item->type == 'phone')
+                                <span class='label_data_{{$fieldCounter}}'>{{ $field['countryCode'] }}{{$field['url']}}</span>
+                                @elseif($item->type == 'username' || $item->type == 'pdf')
+                                <span class='label_data_{{$fieldCounter}}'>{{ $field['display_text'] }}</span>
+                                @else
+                                <span class='label_data_{{$fieldCounter}}'>{{$field['url']}}</span>
+                                @endif
+                                @if ($item->label_type == 'dropdown' && $field['display_text'])
+                                <p class='lable_dropdown_{{$fieldCounter}} m-0' style='font-size: 15px; font-weight:300'>{{$field['display_text']}}</p>
+                                @endif
+                            </div>
+                        </a>
+                    </li>
+                @endforeach
                 {{-- <li>
                     <a href="#" class="d-flex  align-items-center">
                         <i class="fas fa-globe"></i>
