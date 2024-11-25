@@ -28,6 +28,14 @@
             content: "";
             margin-left: .5rem;
         }
+        .input-group .input-group-text {
+            border-top-right-radius: 0px;
+            border-bottom-right-radius: 0px;
+        }
+        /* .input-group .form-control {
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0;
+        } */
     </style>
 @endpush
 
@@ -66,7 +74,7 @@
                                                     placeholder="{{__('main.name')}}" required>
                                             </div>
                                         </div>
-                                        <div class="col-lg-6">
+                                        {{-- <div class="col-lg-6">
                                             <div class="form-group">
                                                 <label for="code" class="form-lable">{{__('main.code')}} <span
                                                         class="text-danger">*</span></label>
@@ -74,13 +82,19 @@
                                                     value="{{ old('code') }}" class="form-control"
                                                     placeholder="{{__('main.code')}}" required>
                                             </div>
-                                        </div>
+                                        </div> --}}
                                         <div class="col-lg-6">
                                             <div class="form-group">
                                                 <label for="price" class="form-label">{{__('main.price')}} <span class="text-danger">*</span></label>
-                                                <input type="number" name="price" id="price"
+                                                <div class="input-group">
+                                                    <span class="input-group-text">$</span>
+                                                    <input type="number" name="price" id="price"
+                                                           value="{{ old('price') }}" class="form-control"
+                                                           placeholder="{{__('main.price_placeholder')}}" step=".01" required>
+                                                </div>
+                                                {{-- <input type="number" name="price" id="price"
                                                        value="{{ old('price') }}" class="form-control"
-                                                       placeholder="{{__('main.price_placeholder')}}" step=".01" required>
+                                                       placeholder="{{__('main.price_placeholder')}}" step=".01" required> --}}
                                             </div>
                                         </div>
                                         <div class="col-lg-6">

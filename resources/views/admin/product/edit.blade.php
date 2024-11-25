@@ -70,7 +70,7 @@
                                                 <label for="code" class="form-label">{{ __('main.code') }} <span class="text-danger">*</span></label>
                                                 <input type="text" name="code" id="code"
                                                        value="{{ old('code', $product->code) }}" class="form-control"
-                                                       placeholder="{{ __('main.code') }}" required>
+                                                       placeholder="{{ __('main.code') }}" readonly>
                                             </div>
                                         </div>
                                         <div class="col-lg-6">

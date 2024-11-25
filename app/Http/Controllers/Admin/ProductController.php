@@ -26,7 +26,7 @@ class ProductController extends Controller
     {
         $request->validate([
             'name' => 'required',
-            'code' => 'required',
+            // 'code' => 'required',
             'price' => 'required|numeric|min:0',
             'order_id' => 'nullable',
             'status' => 'required',
@@ -36,7 +36,8 @@ class ProductController extends Controller
         try {
             $product              = new Products();
             $product->name        = $request->name;
-            $product->code        = $request->code;
+            $maxCode = Products::max('code') ?? '1000';
+            $product->code        = $maxCode + 1;
             $product->price       = $request->price;
             $product->order_id    = $request->order_id  ?? Products::max('order_id') + 1;
             $product->status      = $request->status;
@@ -64,7 +65,6 @@ class ProductController extends Controller
     {
         $request->validate([
             'name' => 'required',
-            'code' => 'required|string|max:50|unique:products,code,' . $id,
             'price' => 'required',
             'order_id' => 'nullable',
             'status' => 'required',
@@ -75,7 +75,6 @@ class ProductController extends Controller
         try {
 
             $product->name        = $request->name;
-            $product->code        = $request->code;
             $product->price       = $request->price;
             $product->order_id    = $request->order_id;
             $product->status      = $request->status;
