@@ -892,7 +892,7 @@ hr.divider {
 
 .modal-content {
     border: none;
-    border-radius: 8px;
+    border-radius: 10px;
     background: #fff !important;
 }
 
@@ -1153,7 +1153,7 @@ div.dataTables_wrapper div.dataTables_paginate ul.pagination {
     padding: 10px 14px;
     font-size: 14px;
     border: 1px solid #eaeaea;
-    border-radius: 6px;
+    border-radius: 8px;
 }
 
 label {
