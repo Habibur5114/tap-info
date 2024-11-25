@@ -2458,3 +2458,11 @@ button.accordion-button.collapsed {
     -ms-transform: translateX(28px);
     -moz-transform: translateX(28px);
 }
+
+.pricing_toggle .form-check-input:checked ~ .yearlyPkg{
+    display:none;
+}
+
+.pricing_toggle .form-check-input:checked ~ .monthlyPkg{
+    display:none;
+}

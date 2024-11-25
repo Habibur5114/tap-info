@@ -50,8 +50,9 @@
                 </div>
 
                 @foreach ($plans as $item)
-                    <div class="col-xl-3 col-lg-4 col-sm-6">
-                        <div class="card h-100 pricing-header-wrapper p-4">
+                    <div class="col-xl-3 col-lg-4 col-sm-6 {{ $item->frequency == '2' ? 'yearlyPkg' : 'monthlyPkg' }}">
+                        <div
+                            class="card h-100 pricing-header-wrapper p-4 ">
                             <div class="pricing-header d-flex align-items-center justify-content-between mb-4">
                                 <div class="pricing-name mb-1">{{ $item->name }}</div>
                                 <div class="pricing-users">
@@ -120,7 +121,8 @@
                                     <div class="checkmark-wrapper me-2">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
                                             viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                            stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check">
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-check">
                                             <path d="M20 6 9 17l-5-5" />
                                         </svg>
                                     </div>
@@ -262,6 +264,15 @@
             countryCodeInput.value = selectedCountryData.dialCode;
             countryNameInput.value = selectedCountryData.iso2;
         });
+    });
+
+    document.getElementById('pricing_toggle').addEventListener('change', function() {
+        const isChecked = this.checked;
+        const yearlyPackages = document.querySelectorAll('.yearlyPkg');
+        const monthlyPackages = document.querySelectorAll('.monthlyPkg');
+
+        yearlyPackages.forEach(pkg => pkg.style.display = isChecked ? 'none' : 'block');
+        monthlyPackages.forEach(pkg => pkg.style.display = isChecked ? 'block' : 'none');
     });
 </script>
 
