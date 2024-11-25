@@ -1,19 +1,19 @@
 @extends('admin.layouts.master')
 @section('plan', 'active')
 
-@section('title') {{ $title ?? __('messages.plan.create_plan') }} @endsection
+@section('title') {{ $title ?? __('main.create_plan') }} @endsection
 @section('content')
     <div class="content-wrapper">
         <div class="content-header">
             <div class="container-fluid">
                 <div class="row mb-2">
                     <div class="col-sm-6">
-                        <h1 class="m-0">{{ $title ?? __('messages.plan.create_plan') }}</h1>
+                        <h1 class="m-0">{{ $title ?? __('main.create_plan') }}</h1>
                     </div>
                     <div class="col-sm-6">
                         <ol class="breadcrumb float-sm-right">
                             <li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">{{__('main.dashboard')}}</a></li>
-                            <li class="breadcrumb-item active">{{__('messages.plan.create_plan')}}</li>
+                            <li class="breadcrumb-item active">{{__('main.create_plan')}}</li>
                         </ol>
                     </div>
                 </div>
@@ -28,7 +28,7 @@
                             <div class="card-header">
                                 <div class="d-flex align-items-center justify-content-between">
                                     <div class="">
-                                        <h4 class="card-title">{{ $title ?? __('messages.plan.create_plan') }}</h4>
+                                        <h4 class="card-title">{{ $title ?? __('main.create_plan') }}</h4>
                                     </div>
                                     <div class="">
                                         <a href="{{ route('admin.plan.index') }}" class="btn btn-sm btn-primary">{{__('main.back')}}</a>
@@ -43,25 +43,25 @@
                                             <div class="row">
                                                 <div class="col-6">
                                                     <div class="form-group">
-                                                        <label for="" class="form-label">{{__('messages.plan.plan_name')}} (English)<span
+                                                        <label for="" class="form-label">{{__('main.plan_name')}} (English)<span
                                                                 class="text-danger">*</span></label>
-                                                        <input type="text" name="name" id="" placeholder="{{__('messages.plan.plan_name')}}"
+                                                        <input type="text" name="name" id="" placeholder="{{__('main.plan_name')}}"
                                                             class="form-control" required>
                                                     </div>
                                                 </div>
                                                 <div class="col-6">
                                                     <div class="form-group">
-                                                        <label for="" class="form-label">{{__('messages.plan.plan_name')}} (German)<span
+                                                        <label for="" class="form-label">{{__('main.plan_name')}} (German)<span
                                                                 class="text-danger">*</span></label>
-                                                        <input type="text" name="name_de" id="" placeholder="{{__('messages.plan.plan_name')}}"
+                                                        <input type="text" name="name_de" id="" placeholder="{{__('main.plan_name')}}"
                                                             class="form-control" required>
                                                     </div>
                                                 </div>
                                                 <div class="col-6">
                                                     <div class="form-group">
-                                                        <label for="" class="form-label">{{__('messages.plan.no_of_vcards')}} <span
+                                                        <label for="" class="form-label">{{__('main.no_of_vcards')}} <span
                                                                 class="text-danger">*</span></label>
-                                                        <input type="number" name="no_of_vcards" id="" placeholder="{{__('messages.plan.no_of_vcards')}}"
+                                                        <input type="number" name="no_of_vcards" id="" placeholder="{{__('main.no_of_vcards')}}"
                                                             class="form-control" required>
                                                     </div>
                                                 </div>
@@ -80,22 +80,22 @@
                                                 </div>
                                                 <div class="col-6">
                                                     <div class="form-group">
-                                                        <label for="" class="form-label">{{__('messages.plan.plan_price')}} <span
+                                                        <label for="" class="form-label">{{__('main.plan_price')}} <span
                                                                 class="text-danger">*</span></label>
-                                                        <input type="number" step="0.01" name="price" id="" placeholder="{{__('messages.plan.plan_price')}}"
+                                                        <input type="number" step="0.01" name="price" id="" placeholder="{{__('main.plan_price')}}"
                                                             class="form-control" required>
                                                     </div>
                                                 </div>
 
                                                 <div class="col-6">
                                                     <div class="form-group">
-                                                        <label for="" class="form-label">{{__('messages.plan.plan_type')}} <span
+                                                        <label for="" class="form-label">{{__('main.plan_type')}} <span
                                                                 class="text-danger">*</span></label>
                                                         <select name="frequency" id="" class="form-control"
                                                             required>
                                                             <option value="" class="d-none">{{__('main.select')}}</option>
-                                                            <option value="1">{{__('messages.plan.monthly')}}</option>
-                                                            <option value="2">{{__('messages.plan.yearly')}}</option>
+                                                            <option value="1">{{__('main.monthly')}}</option>
+                                                            <option value="2">{{__('main.yearly')}}</option>
                                                         </select>
                                                     </div>
                                                 </div>
@@ -142,8 +142,8 @@
                                                 </div>
                                                 <div class="col-6">
                                                     <div class="form-group">
-                                                        <label for="" class="form-label">{{__('messages.plan.order_number')}}</label>
-                                                        <input type="number" name="order_number" id="" placeholder="{{__('messages.plan.order_number')}}"
+                                                        <label for="" class="form-label">{{__('main.order_number')}}</label>
+                                                        <input type="number" name="order_number" id="" placeholder="{{__('main.order_number')}}"
                                                             class="form-control">
                                                     </div>
                                                 </div>
@@ -160,19 +160,19 @@
                                                     <div class="form-group">
                                                         <div class="row d-flex">
                                                             <div class="col-6">
-                                                                <label for="" class="form-label">{{__('messages.plan.feature')}} (English)</label>
+                                                                <label for="" class="form-label">{{__('main.feature')}} (English)</label>
                                                                 <input type="text" name="feature_name[]" id="feature_name"
-                                                                    class="form-control" placeholder="{{__('messages.plan.feature')}}">
+                                                                    class="form-control" placeholder="{{__('main.feature')}}">
                                                             </div>
                                                             <div class="col-6">
-                                                                <label for="" class="form-label">{{__('messages.plan.feature')}} (German)</label>
+                                                                <label for="" class="form-label">{{__('main.feature')}} (German)</label>
                                                                 <input type="text" name="feature_name_de[]" id="feature_name_de"
-                                                                    class="form-control" placeholder="{{__('messages.plan.feature')}}">
+                                                                    class="form-control" placeholder="{{__('main.feature')}}">
                                                             </div>
                                                         </div>
                                                         <div class="text-right mt-1">
                                                             <button type="button"
-                                                                class="addMoreFeature btn btn-xs btn-primary">{{__('messages.plan.add_more_feature')}}</button>
+                                                                class="addMoreFeature btn btn-xs btn-primary">{{__('main.add_more_feature')}}</button>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -206,19 +206,19 @@
                         <div class="form-group">
                             <div class="row d-flex">
                                 <div class="col-6">
-                                    <label for="" class="form-label">{{__('messages.plan.feature')}} (English)</label>
+                                    <label for="" class="form-label">{{__('main.feature')}} (English)</label>
                                     <input type="text" name="feature_name[]" id="feature_name" required
-                                        class="form-control" placeholder="{{__('messages.plan.feature')}}">
+                                        class="form-control" placeholder="{{__('main.feature')}}">
                                 </div>
                                 <div class="col-6">
                                     <label for="" class="form-label w-100 d-flex justify-content-between align-items-center" style="margin-top: 2.5px;">
-                                        <span>{{__('messages.plan.feature')}} (German) </span>
+                                        <span>{{__('main.feature')}} (German) </span>
                                             <button type="button" class="removeFeature btn rounded-0 border-0 btn-danger btn-sm py-0 px-2">
                                                 <i class="fa fa-times"></i>
                                             </button>
                                     </label>
                                     <input type="text" name="feature_name_de[]" id="feature_name_de" required
-                                        class="form-control" placeholder="{{__('messages.plan.feature')}}">
+                                        class="form-control" placeholder="{{__('main.feature')}}">
                                 </div>
                             </div>
 

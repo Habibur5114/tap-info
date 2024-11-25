@@ -16,7 +16,7 @@
                                     </div>
                                     <div class="">
                                         <a href="{{ route('admin.plan.create') }}"
-                                            class="btn btn-sm btn-primary">{{ __('messages.plan.add_plan') }}</a>
+                                            class="btn btn-sm btn-primary">{{ __('main.add_plan') }}</a>
                                     </div>
                                 </div>
                             </div>
@@ -25,10 +25,10 @@
                                     <thead>
                                         <tr>
                                             <th>SN</th>
-                                            <th>{{ __('messages.plan.plan_name') }}</th>
+                                            <th>{{ __('main.plan_name') }}</th>
                                             <th>{{ __('main.price') }}</th>
-                                            <th>{{ __('messages.plan.no_of_vcards') }}</th>
-                                            <th>{{ __('messages.plan.package_limitations') }}</th>
+                                            <th>{{ __('main.no_of_vcards') }}</th>
+                                            <th>{{ __('main.package_limitations') }}</th>
                                             <th>{{ __('main.digital_wallet') }}</th>
                                             <th>{{ __('main.self_branding') }}</th>
                                             <th>{{ __('main.analytics') }}</th>

@@ -20,7 +20,7 @@ class PlanController extends Controller
         return view('admin.plan.index', $data);
     }
     public  function create(){
-        $data['title'] = __('messages.plan.create_plan');
+        $data['title'] = __('main.create_plan');
         $data['currency'] = Currency::get();
         return view('admin.plan.create', $data);
     }
@@ -81,7 +81,7 @@ class PlanController extends Controller
     }
 
     public  function edit($id){
-        $data['title'] = __('messages.plan.edit_plan');
+        $data['title'] = __('main.edit_plan');
         $data['row'] = Plan::find($id);
         $data['features'] = PlanFeature::where('plan_id', $id)->get();
         $data['currency'] = Currency::get();
