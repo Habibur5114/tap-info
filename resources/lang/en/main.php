@@ -1,6 +1,14 @@
 <?php
 
 return [
+    'create_plan'=>'Create Plan',
+    'yes'=> 'Yes',
+    'no'=>'No',
+    'days' => 'Days',
+    'self_branding'=>'Self Branding',
+    'digital_wallet' =>'Digital Wallet',
+    'package_limitations' => 'Package Limitations',
+    'no_of_vcards' => 'No of Cards',
     'plans_subtitle'=>'Connecting with people starts with',
     'You should give feature post from admin under blog'=>'You should give feature post from admin under blog',
     'Corporate'=>'Corporate',
