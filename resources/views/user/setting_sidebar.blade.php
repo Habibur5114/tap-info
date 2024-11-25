@@ -141,8 +141,8 @@
 </div>
 
 <!-- Profile share modal -->
-<div class="modal fade" id="profileShareModal" tabindex="-1" aria-labelledby="profileShareModalLabel"
-    aria-hidden="true">
+<div class="modal fade" id="profileShareModal" data-backdrop="static" data-keyboard="false" tabindex="-1"
+    aria-labelledby="profileShareModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered" style="max-width:420px !important;">
         <div class="modal-content">
             <div class="modal-header d-flex justify-content-end pb-0">
@@ -150,7 +150,7 @@
                     <img src="{{ asset('assets/images/icons/close.svg') }}" alt="Close">
                 </button>
             </div>
-            <div class="modal-body">
+            <div class="modal-body px-4 pb-4">
 
                 <div class="profile_share text-center">
                     <h4>John Doe</h4>
@@ -229,7 +229,31 @@
 
                 {{-- share via SMS --}}
                 <div class="sms_share" style="display: none">
-                    SMS Share
+                    <div class="text-center">
+                        <div class="icon mb-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50"
+                                viewBox="0 0 24 24" fill="none" stroke="#8A2BE2" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-circle">
+                                <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+                            </svg>
+                        </div>
+                        <h3>Share via SMS</h3>
+                        <p>
+                            Taponlink will send a text message with your contact info and profile to:
+                        </p>
+                    </div>
+                    <form action="#" method="post">
+                        <div class="form-group">
+                            <input type="text" name="name" id="name" required class="form-control"
+                                placeholder="Name">
+                        </div>
+                        <div class="form-group">
+                            <input type="text" name="number" id="number" required class="form-control"
+                                placeholder="Phone Number">
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Share your Contact</button>
+                    </form>
+
                 </div>
                 <div class="email_share" style="display: none">
                     Email Share
@@ -238,5 +262,3 @@
         </div>
     </div>
 </div>
-
-

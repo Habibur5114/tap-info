@@ -1300,6 +1300,7 @@ div.dataTables_wrapper div.dataTables_length select {
     font-size: 19px !important;
     font-weight: 300;
 }
+
 #profileShareModal ul {
     list-style: none;
     padding: 0;
@@ -1325,6 +1326,54 @@ div.dataTables_wrapper div.dataTables_length select {
     opacity: .7;
 }
 
+.sms_share .icon {
+    border: 1px solid #ddd;
+    width: 70px;
+    height: 70px;
+    margin: auto;
+    border-radius: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 5px;
+}
+
+
+.sms_share .icon {
+    border: 1px solid #ddd;
+    width: 80px;
+    height: 80px;
+    margin: auto;
+    border-radius: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 5px;
+}
+
+.sms_share h3 {
+    font-size: 23px;
+    color: #212121;
+    font-weight: 600;
+}
+
+.sms_share p {
+    font-size: 16px;
+    color: #777;
+    font-weight: 400;
+}
+
+.sms_share .form-control {
+    padding: 14px 10px;
+    border: 1px solid #cbcbcb;
+    font-size: 15px;
+}
+
+.sms_share .btn {
+    padding: 14px 7px;
+    font-size: 16px;
+    font-weight: 500;
+}
 
 
 @media screen and (max-width:1200px) {

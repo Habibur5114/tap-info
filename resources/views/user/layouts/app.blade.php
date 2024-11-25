@@ -84,15 +84,27 @@
         @endif
     </script>
 
+
+    {{-- Share modal --}}
     <script>
         $(document).ready(function() {
-            $('body').on('click', '.smsShare, .emailShare', function() {
+            // Show the relevant section and hide profile_share when clicking .smsShare or .emailShare
+            $('body').on('click', '.smsShare, .emailShare', function(e) {
+                e.stopPropagation();
                 const target = $(this).hasClass('smsShare') ? '.sms_share' : '.email_share';
-                $(target).addClass('d-block');
-                $('.profile_share').addClass('d-none');
+                $(target).addClass('d-block').removeClass('d-none');
+                $('.profile_share').addClass('d-none').removeClass('d-block');
+            });
+            $('body').on('click', '.sms_share, .email_share', function(e) {
+                e.stopPropagation();
+            });
+            $('body').on('click', function() {
+                $('.sms_share, .email_share').addClass('d-none').removeClass('d-block');
+                $('.profile_share').addClass('d-block').removeClass('d-none');
             });
         });
     </script>
+
 
 
     {{-- custom js area  --}}
