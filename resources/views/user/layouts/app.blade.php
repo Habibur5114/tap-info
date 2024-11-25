@@ -84,8 +84,22 @@
         @endif
     </script>
 
+    <script>
+        $(document).ready(function() {
+            $('body').on('click', '.smsShare, .emailShare', function() {
+                const target = $(this).hasClass('smsShare') ? '.sms_share' : '.email_share';
+                $(target).addClass('d-block');
+                $('.profile_share').addClass('d-none');
+            });
+        });
+    </script>
+
+
     {{-- custom js area  --}}
     @stack('script')
+
+
+
 </body>
 
 </html>
