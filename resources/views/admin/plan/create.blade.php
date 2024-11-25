@@ -3,25 +3,9 @@
 
 @section('title') {{ $title ?? __('main.create_plan') }} @endsection
 @section('content')
-    <div class="content-wrapper">
-        <div class="content-header">
-            <div class="container-fluid">
-                <div class="row mb-2">
-                    <div class="col-sm-6">
-                        <h1 class="m-0">{{ $title ?? __('main.create_plan') }}</h1>
-                    </div>
-                    <div class="col-sm-6">
-                        <ol class="breadcrumb float-sm-right">
-                            <li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">{{__('main.dashboard')}}</a></li>
-                            <li class="breadcrumb-item active">{{__('main.create_plan')}}</li>
-                        </ol>
-                    </div>
-                </div>
-            </div>
-        </div>
-
+    <div class="content-wrapper">      
         <div class="content">
-            <div class="container-fluid">
+            <div class="container-fluid pt-3">
                 <div class="row">
                     <div class="col-12">
                         <div class="card">
@@ -43,20 +27,11 @@
                                             <div class="row">
                                                 <div class="col-6">
                                                     <div class="form-group">
-                                                        <label for="" class="form-label">{{__('main.plan_name')}} (English)<span
-                                                                class="text-danger">*</span></label>
-                                                        <input type="text" name="name" id="" placeholder="{{__('main.plan_name')}}"
-                                                            class="form-control" required>
+                                                        <label for="" class="form-label">{{__('main.name')}}<span class="text-danger">*</span></label>
+                                                        <input type="text" name="name" id="" placeholder="{{__('main.name')}}" class="form-control" required>
                                                     </div>
                                                 </div>
-                                                <div class="col-6">
-                                                    <div class="form-group">
-                                                        <label for="" class="form-label">{{__('main.plan_name')}} (German)<span
-                                                                class="text-danger">*</span></label>
-                                                        <input type="text" name="name_de" id="" placeholder="{{__('main.plan_name')}}"
-                                                            class="form-control" required>
-                                                    </div>
-                                                </div>
+                                               
                                                 <div class="col-6">
                                                     <div class="form-group">
                                                         <label for="" class="form-label">{{__('main.no_of_vcards')}} <span
@@ -113,8 +88,8 @@
                                                         <select name="digital_wallet" id="" class="form-control"
                                                             required>
                                                             <option value="" class="d-none">{{__('main.select')}}</option>
-                                                            <option value="1">{{__('main.yess')}}</option>
-                                                            <option value="0">{{__('main.noo')}}</option>
+                                                            <option value="1">{{__('main.yes')}}</option>
+                                                            <option value="0">{{__('main.no')}}</option>
                                                         </select>
                                                     </div>
                                                 </div>
@@ -124,8 +99,8 @@
                                                         <select name="self_branding" id="" class="form-control"
                                                             required>
                                                             <option value="" class="d-none">{{__('main.select')}}</option>
-                                                            <option value="1">{{__('main.yess')}}</option>
-                                                            <option value="0">{{__('main.noo')}}</option>
+                                                            <option value="1">{{__('main.yes')}}</option>
+                                                            <option value="0">{{__('main.no')}}</option>
                                                         </select>
                                                     </div>
                                                 </div>
@@ -135,8 +110,8 @@
                                                         <select name="analytics" id="" class="form-control"
                                                             required>
                                                             <option value="" class="d-none">{{__('main.select')}}</option>
-                                                            <option value="1">{{__('main.yess')}}</option>
-                                                            <option value="0">{{__('main.noo')}}</option>
+                                                            <option value="1">{{__('main.yes')}}</option>
+                                                            <option value="0">{{__('main.no')}}</option>
                                                         </select>
                                                     </div>
                                                 </div>
@@ -205,21 +180,15 @@
                     <div class="col-12 externalField">
                         <div class="form-group">
                             <div class="row d-flex">
-                                <div class="col-6">
+                                <div class="col-12">
                                     <label for="" class="form-label">{{__('main.feature')}} (English)</label>
                                     <input type="text" name="feature_name[]" id="feature_name" required
                                         class="form-control" placeholder="{{__('main.feature')}}">
-                                </div>
-                                <div class="col-6">
-                                    <label for="" class="form-label w-100 d-flex justify-content-between align-items-center" style="margin-top: 2.5px;">
-                                        <span>{{__('main.feature')}} (German) </span>
-                                            <button type="button" class="removeFeature btn rounded-0 border-0 btn-danger btn-sm py-0 px-2">
+                                          <button type="button" class="removeFeature btn rounded-0 border-0 btn-danger btn-sm py-0 px-2">
                                                 <i class="fa fa-times"></i>
                                             </button>
-                                    </label>
-                                    <input type="text" name="feature_name_de[]" id="feature_name_de" required
-                                        class="form-control" placeholder="{{__('main.feature')}}">
                                 </div>
+                              
                             </div>
 
                         </div>

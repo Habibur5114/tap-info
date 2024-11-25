@@ -16,7 +16,7 @@
                                     </div>
                                     <div class="">
                                         <a href="{{ route('admin.plan.create') }}"
-                                            class="btn btn-sm btn-primary">{{ __('main.add_plan') }}</a>
+                                            class="btn btn-sm btn-primary">{{ __('main.add_new') }}</a>
                                     </div>
                                 </div>
                             </div>
@@ -36,6 +36,20 @@
                                             <th>{{ __('main.actions') }}</th>
                                         </tr>
                                     </thead>
+                                    <tfoot>
+                                        <tr>
+                                            <th>SN</th>
+                                            <th>{{ __('main.name') }}</th>
+                                            <th>{{ __('main.price') }}</th>
+                                            <th>{{ __('main.no_of_vcards') }}</th>
+                                            <th>{{ __('main.package_limitations') }}</th>
+                                            <th>{{ __('main.digital_wallet') }}</th>
+                                            <th>{{ __('main.self_branding') }}</th>
+                                            <th>{{ __('main.analytics') }}</th>
+                                            <th>{{ __('main.status') }}</th>
+                                            <th>{{ __('main.actions') }}</th>
+                                        </tr>
+                                    </tfoot>
                                     <tbody>
                                         @foreach ($plan as $key => $row)
                                             <tr>
@@ -50,9 +64,9 @@
                                                 <td>{{ $row->currency }}{{ number_format($row->price, 2) }}</td>
                                                 <td>{{ $row->no_of_vcards }}</td>
                                                 <td>{{ $row->day }} {{ __('main.days') }}</td>
-                                                <td>{{ $row->digital_wallet == 1 ? __('main.yess') : __('main.noo') }}</td>
-                                                <td>{{ $row->self_branding == 1 ? __('main.yess') : __('main.noo') }}</td>
-                                                <td>{{ $row->analytics == 1 ? __('main.yess') : __('main.noo') }}</td>
+                                                <td>{{ $row->digital_wallet == 1 ? __('main.yes') : __('main.no') }}</td>
+                                                <td>{{ $row->self_branding == 1 ? __('main.yes') : __('main.no') }}</td>
+                                                <td>{{ $row->analytics == 1 ? __('main.yes') : __('main.no') }}</td>
                                                 <td>
                                                     @if ($row->status == 1)
                                                         <span class="badge badge-success">{{ __('main.active') }}</span>

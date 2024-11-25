@@ -1,6 +1,15 @@
 <?php
 
 return [
+    'plan_price'=> 'Plan Price',
+    'create_plan'=>'Create Plan',
+    'yes'=> 'Yes',
+    'no'=>'No',
+    'days' => 'Days',
+    'self_branding'=>'Self Branding',
+    'digital_wallet' =>'Digital Wallet',
+    'package_limitations' => 'Package Limitations',
+    'no_of_vcards' => 'No of Cards',
     'plans_subtitle'=>'Connecting with people starts with',
     'You should give feature post from admin under blog'=>'You should give feature post from admin under blog',
     'Corporate'=>'Corporate',
@@ -493,6 +502,8 @@ return [
     'plan_price' => 'Plan Price',
     'plan_type' => 'Plan Type',
     'days' => 'Days',
+    'monthly' => 'Monthly',
+    'yearly' => 'Yearly',
     'feature' => 'Feature',
     'add_more_feature' => 'Add More Feature',
     'edit_plan' => 'Edit Plan',
