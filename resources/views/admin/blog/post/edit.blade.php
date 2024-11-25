@@ -88,7 +88,7 @@ $row = $data['row'];
                                             <label for="image" class="form-lable">Featured Image</label>
                                             <input type="file" name="image" id="image" class="form-control">
                                             @if($row->image)
-                                            <img class="custom-img mt-2" src="{{ asset($row->image) }}" alt="Paris" width="60" height="80">
+                                            <img class="custom-img mt-2" src="{{ asset($row->image) }}" alt="Paris" width="80" style="max-height: 80px">
                                             @endif
                                         </div>
                                     </div>
@@ -103,7 +103,7 @@ $row = $data['row'];
                                     <div class="col-lg-12">
                                         <div class="form-group">
                                             <label for="title" class="form-lable">Tags <span class="text-danger">*</span></label>
-                                            <input type="text" name="tags[]" id="tags" value=" @if($row->tags)@foreach(json_decode($row->tags,true) as $key => $value){{ $value }} @endforeach @endif " class="form-control tags"data-role="tagsinput"required>
+                                            <input type="text" name="tags[]" id="tags" value=" @if($row->tags)@foreach(json_decode($row->tags,true) as $key => $value){{ $value }} @endforeach @endif " class="form-control tags"data-role="tagsinput" required>
                                         </div>
                                     </div>
                                     <div class="col-lg-6">

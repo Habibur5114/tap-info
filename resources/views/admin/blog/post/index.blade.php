@@ -47,8 +47,9 @@
                                             @foreach ($data['rows'] as $key => $row)
                                                 <tr>
                                                     <td>{{ $key + 1 }}</td>
-                                                    <td><img src="{{ asset($row->image) }}" width="80" height="80"
-                                                            alt="fdsfds"></td>
+                                                    <td><img class="img-thumbnail zoomable-image"
+                                                            src="{{ asset($row->image) }}" width="80"
+                                                            style="max-height: 80px" alt="No Image"></td>
                                                     <td>{{ $row->title }}</td>
                                                     <td>{{ $row->category?->name }}</td>
                                                     <td>{{ date('d M Y', strtotime($row->created_at)) }}</td>
@@ -119,5 +120,29 @@
         </div>
     </div>
 
+    <style>
+        /* Transition effect for smooth scaling */
+        .zoomable-image {
+            transition: transform 0.3s ease-in-out;
+        }
 
+        /* Enlarged state */
+        .zoomable-image.enlarged {
+            transform: scale(2);
+            /* Adjust the scale factor as needed */
+            z-index: 1000;
+            /* Bring the image to the front */
+            position: relative;
+            /* Ensures proper positioning */
+        }
+    </style>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.zoomable-image').forEach(function(image) {
+                image.addEventListener('click', function() {
+                    this.classList.toggle('enlarged');
+                });
+            });
+        });
+    </script>
 @endsection

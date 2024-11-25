@@ -56,7 +56,7 @@
                 <div class="single_blogs">
                     <div class="">
                         <div class="single_img mb-3">
-                            <img src="{{ getBlogPhoto($blog->image) }}" class="w-100 rounded" alt="">
+                            <img src="{{ getBlogPhoto($blog->image) }}" style="max-height: 600px; object-fit: cover; width: 100%;" class="w-100 rounded" alt="">
                         </div>
                         <div class="post_info mb-4">
                             <div class="d-flex align-items-center">

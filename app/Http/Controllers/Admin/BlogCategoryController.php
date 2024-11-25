@@ -57,6 +57,7 @@ class BlogCategoryController extends Controller
             $blog_category->status = $request->status;
             $blog_category->save();
         } catch (\Exception $e) {
+            dd($e);
             DB::rollback();
             Toastr::error(__('main.create_error'), 'Error', ["positionClass" => "toast-top-center"]);
             return redirect()->route('admin.blog-category.index');
