@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'plan_price'=> 'Plan Price',
     'create_plan'=>'Create Plan',
     'yes'=> 'Yes',
     'no'=>'No',
