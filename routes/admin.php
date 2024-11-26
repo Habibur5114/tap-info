@@ -1,6 +1,7 @@
 <?php
 
 
+use App\Http\Controllers\Admin\HelpCenterController;
 use App\Models\BlogCategory;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\MailController;
@@ -326,6 +327,16 @@ Route::middleware('setLanguage')->group(function () {
             Route::post('{id}/update', [BlogPostController::class, 'update'])->name('update');
             Route::get('{id}/view', [BlogPostController::class, 'view'])->name('view');
             Route::get('{id}/delete', [BlogPostController::class, 'delete'])->name('delete');
+        });
+
+        //Help Center
+        Route::group(['prefix' => 'help-center', 'as' => 'help-center.'], function () {
+            Route::get('/', [HelpCenterController::class, 'index'])->name('index');
+            Route::get('create', [HelpCenterController::class, 'create'])->name('create');
+            Route::post('store', [HelpCenterController::class, 'store'])->name('store');
+            Route::get('{id}/edit', [HelpCenterController::class, 'edit'])->name('edit');
+            Route::post('{id}/update', [HelpCenterController::class, 'update'])->name('update');
+            Route::get('{id}/delete', [HelpCenterController::class, 'delete'])->name('delete');
         });
 
         //Contact
