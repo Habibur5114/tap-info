@@ -11,4 +11,8 @@ class Blog extends Model
     public function category(){
         return $this->belongsTo(BlogCategory::class);
     }
+
+    public function rHelpCenter(){
+        return $this->belongsTo(HelpCenter::class,'help_center_id');
+    }
 }

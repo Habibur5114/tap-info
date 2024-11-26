@@ -1,4 +1,5 @@
 @extends('admin.layouts.master')
+@section('shop', 'menu-open')
 @section('product', 'active')
 
 @section('title') {{ $title ?? '' }} @endsection

@@ -451,8 +451,19 @@ Route::middleware('setLanguage')->group(function () {
             Route::get('/', [ProductController::class, 'index'])->name('index');
             Route::get('/create', [ProductController::class, 'create'])->name('create');
             Route::post('/store', [ProductController::class, 'store'])->name('store');
-            Route::get('/edit/{id}', [ProductController::class, 'edit'])->name('edit');
-            Route::post('/update/{id}', [ProductController::class, 'update'])->name('update');
+            Route::get('/{id}/edit', [ProductController::class, 'edit'])->name('edit');
+            Route::post('/{id}/update', [ProductController::class, 'update'])->name('update');
+            Route::post('/{id}/delete', [ProductController::class, 'delete'])->name('delete');
+        });
+
+        Route::group(['prefix' => 'category', 'as' => 'category.'], function () {
+            Route::get('/', [CategoryController::class, 'index'])->name('index');
+            Route::get('/create', [CategoryController::class, 'create'])->name('create');
+            Route::post('/store', [CategoryController::class, 'store'])->name('store');
+            Route::get('/{id}/edit', [CategoryController::class, 'edit'])->name('edit');
+            Route::post('/{id}/update', [CategoryController::class, 'update'])->name('update');
+            Route::post('/{id}/delete', [CategoryController::class, 'delete'])->name('delete');
+
         });
 
         // transaction

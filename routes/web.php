@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\ShopController;
 // admin
 use App\Http\Controllers\PhotoController;
 // user
@@ -55,8 +56,12 @@ Route::middleware('setLanguage')->group(function () {
     Route::post('contact-submit', [HomeController::class, 'contactSub'])->name('frontend.contact.submit');
     Route::get('digital-business-card-pricing', [HomeController::class, 'pricing'])->name('frontend.pricing');
     Route::get('faq', [HomeController::class, 'faq'])->name('frontend.faq');
-    Route::get('shop', [HomeController::class, 'shop'])->name('frontend.shop');
-    Route::get('shop/details/{slug?}', [HomeController::class, 'shopDetails'])->name('frontend.shop.details');
+
+
+    Route::get('shop/{category?}/{slug?}', [ShopController::class, 'shop'])->name('frontend.shop');
+    Route::get('shop/details/{slug?}', [ShopController::class, 'shopDetails'])->name('frontend.shop.details');
+
+
     Route::get('help-center', [HomeController::class, 'helpCenter'])->name('frontend.help.center');
     Route::get('trust-report', [HomeController::class, 'trustReport'])->name('frontend.trust-report');
 

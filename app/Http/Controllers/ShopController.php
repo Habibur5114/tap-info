@@ -1,0 +1,47 @@
+<?php
+
+namespace App\Http\Controllers;
+
+
+use Illuminate\Http\Request;
+use Brian2694\Toastr\Facades\Toastr;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\Artisan;
+use App\Models\Setting;
+
+class ShopController extends Controller
+{
+
+  
+
+ 
+    public function shop()
+    {
+        $settings = Setting::first();
+        $data['title']          = __('main.shop');
+        $data['og_title']       = 'Shop | TaponLink';
+        $data['og_description'] = $settings->seo_meta_description;
+        $data['og_image']       = $settings->site_logo;
+        $data['meta_keywords']  = $settings->seo_keywords;
+        // $data['seo']            = Seo::where('page_slug', 'pricing')->first();
+        // $data['plans']          = Plan::where('status', '1')->get();
+        return view('frontend.shop', $data);
+    }
+
+    public function shopDetails(){
+        $settings = Setting::first();
+        $data['title']          = __('main.shop');
+        $data['og_title']       = 'Shop | TaponLink';
+        $data['og_description'] = $settings->seo_meta_description;
+        $data['og_image']       = $settings->site_logo;
+        $data['meta_keywords']  = $settings->seo_keywords;
+        return view('frontend.shop_details', $data);
+    }
+
+}

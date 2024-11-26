@@ -144,11 +144,40 @@
                         </a>
                     </li>
                 @endif
-                <li class="nav-item">
+
+                {{-- <li class="nav-item">
                     <a href="{{ route('admin.product.index') }}" class="nav-link  @yield('product')">
                         <i class="nav-icon fa-brands fa-product-hunt"></i>
                         <p>{{ __('main.products') }}</p>
                     </a>
+                </li> --}}
+
+                <li class="nav-item @yield('shop')">
+                    <a href="#" class="nav-link">
+                        <i class="nav-icon fa fa-file-pen"></i>
+                        <p> {{ __('main.shop') }} <i class="fas fa-angle-left right"></i> </p>
+                    </a>
+                    <ul class="nav nav-treeview @yield('product')">
+                        @if (Auth::user()->can('admin.product.view'))
+                            <li class="nav-item">
+                                <a href="{{ route('admin.product.index') }}" class="nav-link @yield('product')">
+                                    <i class="far fa-circle nav-icon"></i>
+                                    <p>{{ __('main.product') }}</p>
+                                </a>
+                            </li>
+                        @endif
+
+                        @if (Auth::user()->can('admin.category.index'))
+                            <li class="nav-item">
+                                <a href="{{ route('admin.category.index') }}" class="nav-link  @yield('category')">
+                                    <i class="far fa-circle nav-icon"></i>
+                                    <p>{{ __('main.category') }}</p>
+                                </a>
+                            </li>
+                        @endif
+
+
+                    </ul>
                 </li>
 
 

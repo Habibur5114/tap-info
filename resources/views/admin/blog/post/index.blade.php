@@ -51,7 +51,13 @@
                                                             src="{{ asset($row->image) }}" width="80"
                                                             style="max-height: 80px" alt="No Image"></td>
                                                     <td>{{ $row->title }}</td>
-                                                    <td>{{ $row->category?->name }}</td>
+                                                    <td>{{ $row->category?->name }}
+                                                        @if($row->is_help_center_post ==1)
+                                                        <br>
+                                                        - {{ $row->rHelpCenter->title ?? '' }}
+
+                                                        @endif
+                                                    </td>
                                                     <td>{{ date('d M Y', strtotime($row->created_at)) }}</td>
                                                     <td>
                                                         @if ($row->is_feature_post == 1)
