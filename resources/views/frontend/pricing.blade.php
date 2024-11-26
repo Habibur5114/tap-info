@@ -75,59 +75,21 @@
                             </div>
                             <hr>
                             <div class="pricing-list-wrapper py-4">
-                                <div class="pricing-feature mb-2 d-flex align-items-center">
-                                    <div class="checkmark-wrapper me-2">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
-                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                            stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check">
-                                            <path d="M20 6 9 17l-5-5" />
-                                        </svg>
+                                @foreach ($item->features as $feature)
+                                    <div class="pricing-feature mb-2 d-flex align-items-center">
+                                        <div class="checkmark-wrapper me-2">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                                                viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                                class="lucide lucide-check">
+                                                <path d="M20 6 9 17l-5-5" />
+                                            </svg>
+                                        </div>
+                                        <div class="pricing-listed-feature">{{$feature->feature_name ?? null}}</div>
                                     </div>
-                                    <div class="pricing-listed-feature">Create unique digital business cards</div>
-                                </div>
-                                <div class="pricing-feature mb-2 d-flex align-items-center">
-                                    <div class="checkmark-wrapper me-2">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
-                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                            stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check">
-                                            <path d="M20 6 9 17l-5-5" />
-                                        </svg>
-                                    </div>
-                                    <div class="pricing-listed-feature">Add your photo, contact details, logo, and links
-                                    </div>
-                                </div>
-                                <div class="pricing-feature mb-2 d-flex align-items-center">
-                                    <div class="checkmark-wrapper me-2">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
-                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                            stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check">
-                                            <path d="M20 6 9 17l-5-5" />
-                                        </svg>
-                                    </div>
-                                    <div class="pricing-listed-feature">Unlimited card sharing</div>
-                                </div>
-                                <div class="pricing-feature mb-2 d-flex align-items-center">
-                                    <div class="checkmark-wrapper me-2">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
-                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                            stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check">
-                                            <path d="M20 6 9 17l-5-5" />
-                                        </svg>
-                                    </div>
-                                    <div class="pricing-listed-feature">Add your photo, contact details, logo, and links
-                                    </div>
-                                </div>
-                                <div class="pricing-feature mb-2 d-flex align-items-center">
-                                    <div class="checkmark-wrapper me-2">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
-                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                            stroke-linecap="round" stroke-linejoin="round"
-                                            class="lucide lucide-check">
-                                            <path d="M20 6 9 17l-5-5" />
-                                        </svg>
-                                    </div>
-                                    <div class="pricing-listed-feature">Unlimited card sharing</div>
-                                </div>
+                                @endforeach
+
+
                             </div>
                             <div class="pricing-footer mt-auto text-center">
                                 @if ($item->price == 0)
@@ -164,8 +126,7 @@
                             <div class="col-md-6 mb-3">
                                 <label for="firstName" class="form-label">{{ __('main.first_name') }} <span
                                         class="text-danger">*</span></label>
-                                <input type="text" class="form-control" id="firstName" name="first_name"
-                                    required>
+                                <input type="text" class="form-control" id="firstName" name="first_name" required>
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label for="lastName" class="form-label">{{ __('main.last_name') }} <span

@@ -2459,6 +2459,11 @@ button.accordion-button.collapsed {
     -moz-transform: translateX(28px);
 }
 
+
+.monthlyPkg{
+    display:none;
+}
+
 .pricing_toggle .form-check-input:checked ~ .yearlyPkg{
     display:none;
 }
