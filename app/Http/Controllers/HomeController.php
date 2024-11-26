@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Faq;
+use App\Models\FaqCategory;
 use App\Models\User;
 use App\Mail\TestMail;
 use App\Mail\VerificationEmail;
@@ -236,6 +237,8 @@ class HomeController extends Controller
         $data['meta_keywords']  = $settings->seo_keywords;
         $data['faqs']           = Faq::where('status', 1)->where('category_id', '1')->orderBy('order_id', 'asc')->get();
         $data['faq_others']     = Faq::where('status', 1)->where('category_id', '!=', 1)->orderBy('order_id', 'asc')->get();
+        $data['faq_categories']     = FaqCategory::where('status', 1)->orderBy('order_number', 'asc')->get();
+        // dd($data['faq_categories']);
         // $data['seo']            = Seo::where('page_slug', 'faq')->first();
         return view('frontend.faq', $data);
     }
@@ -412,6 +415,7 @@ class HomeController extends Controller
             'last_name'    => 'required|max:100|string',
             'email'       => 'required|max:80|string',
             'phone' => 'required',
+            'message' => 'required',
             'jobtitle'    => 'required|max:512|string',
             'employee_number' => 'required',
         ]);
@@ -426,6 +430,7 @@ class HomeController extends Controller
             $contact->phone        = $request->phone;
             $contact->jobtitle     = $request->jobtitle;
             $contact->website_url  = $request->website_url;
+            $contact->message  = $request->message;
             $contact->employee_number  = $request->employee_number;
             $contact->save();
 

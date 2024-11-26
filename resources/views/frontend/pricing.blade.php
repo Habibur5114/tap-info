@@ -197,6 +197,10 @@
                                 <input type="text" class="form-control" id="website_url" name="website_url">
                             </div>
                             <div class="col-md-12 mb-3">
+                                <label for="message" class="form-label">{{ __('main.message') }}</label>
+                                <input type="text" class="form-control" id="message" name="message" required>
+                            </div>
+                            <div class="col-md-12 mb-3">
                                 <label for="employee_number"
                                     class="form-label">{{ __('main.number_of_employees_at_company') }} <span
                                         class="text-danger">*</span></label>

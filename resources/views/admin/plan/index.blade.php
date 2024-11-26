@@ -83,7 +83,7 @@
                                                         <div class="dropdown-menu">
                                                             <a href="{{ route('admin.plan.edit', $row->id) }}"
                                                                 class="dropdown-item">{{ __('main.edit') }}</a>
-                                                            <a href="#" id="deleteData"
+                                                            <a href="{{ route('admin.plan.delete', $row->id) }}" id="deleteData"
                                                                 class="dropdown-item">{{ __('main.delete') }}</a>
                                                         </div>
                                                     </div>

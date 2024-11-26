@@ -28,7 +28,7 @@ class PlanController extends Controller
     public  function store(Request $request){
         $request->validate([
             'name' => 'required',
-            'name_de' => 'required',
+            'name_de' => 'nullable',
             'no_of_vcards' => 'required',
             'currency_id' => 'required',
             'price' => 'required',
@@ -71,6 +71,7 @@ class PlanController extends Controller
             }
 
         } catch (\Exception $e) {
+            dd($e);
             DB::rollback();
             Toastr::error(('An unexpected error occured while create plan'), 'Error', ["positionClass" => "toast-top-center"]);
             return back();
@@ -147,5 +148,11 @@ class PlanController extends Controller
         DB::commit();
         Toastr::success(trans('Plan has been updated successfully !'), 'Success', ["positionClass" => "toast-top-center"]);
         return redirect()->route('admin.plan.index');
+    }
+
+    public function delete($id){
+        Plan::find($id)->delete();
+        Toastr::success(trans('Plan Deleted Successfully!'), 'Success', ["positionClass" => "toast-top-center"]);
+        return redirect()->back();
     }
 }

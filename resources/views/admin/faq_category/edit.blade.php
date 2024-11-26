@@ -1,4 +1,4 @@
-<form action="{{ route('admin.faq-category.edit',$category->id) }}" method="post" enctype="multipart/form-data">
+<form action="{{ route('admin.faq-category.update',$category->id) }}" method="post" enctype="multipart/form-data">
     @csrf
     <div class="form-group">
         <label for="name" class="form-label">{{__('main.category_name')}}</label>
