@@ -36,7 +36,7 @@
                                             <th>{{ __('main.actions') }}</th>
                                         </tr>
                                     </thead>
-                                    <tfoot>
+                                    {{-- <tfoot>
                                         <tr>
                                             <th>SN</th>
                                             <th>{{ __('main.name') }}</th>
@@ -49,7 +49,7 @@
                                             <th>{{ __('main.status') }}</th>
                                             <th>{{ __('main.actions') }}</th>
                                         </tr>
-                                    </tfoot>
+                                    </tfoot> --}}
                                     <tbody>
                                         @foreach ($plan as $key => $row)
                                             <tr>
