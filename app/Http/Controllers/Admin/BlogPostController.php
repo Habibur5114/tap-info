@@ -50,6 +50,7 @@ class BlogPostController extends Controller
 
         $data['title']  = __('main.blog_post_create');
         $data['bog_category']   = BlogCategory::where('status', '1')->orderBy('id', 'desc')->get();
+        $data['help_center']   = DB::table('help_centers')->where('status', '1')->orderBy('id', 'desc')->get();
 
         return view('admin.blog.post.create', compact('data'));
     }
@@ -120,6 +121,11 @@ class BlogPostController extends Controller
             $blog_post->meta_title        = $request->meta_title;
             $blog_post->meta_keyword      = $request->meta_keyword;
             $blog_post->meta_description  = $request->meta_description;
+            if($request->is_help_center_post == 1){
+                $blog_post->help_center_id = $request->help_center_id;
+            }
+   
+            
 
             $blog_post->save();
         } catch (\Exception $e) {
@@ -142,6 +148,7 @@ class BlogPostController extends Controller
         $data['title'] = __('main.blog_edit');
         $data['row'] = Blog::find($id);
         $data['bog_category'] = BlogCategory::orderBy('id', 'desc')->get();
+        $data['help_center']   = DB::table('help_centers')->where('status', '1')->orderBy('id', 'desc')->get();
         return view('admin.blog.post.edit', compact('data'));
     }
 
@@ -185,6 +192,13 @@ class BlogPostController extends Controller
             $blog_post->meta_title        = $request->meta_title;
             $blog_post->meta_keyword      = $request->meta_keyword;
             $blog_post->meta_description  = $request->meta_description;
+
+            if($request->is_help_center_post == 1){
+                $blog_post->help_center_id = $request->help_center_id;
+            }else{
+                $blog_post->help_center_id = NULL;
+            }
+   
 
             if ($request->hasFile('image')) {
                 // Delete the existing image file if it exists

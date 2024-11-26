@@ -1,6 +1,6 @@
 @extends('frontend.layouts2.master')
 @section('title')
-    {{ $title ?? 'Taponlink' }}
+    {{ $title ?? '' }}
 @endsection
 
 @section('meta')
@@ -40,7 +40,7 @@
 <section class="home__categories mt-5 mb-5">
     <div class="container">
         <section class="knowledge-base">
-            <h3 class="fw-bolder fs-4 mb-4">{{ __('main.categories') }}</h3>
+            <h3 class="fw-bolder fs-4 mb-4"> {{ $setting->site_name }} {{ __('main.help_center') }}</h3>
             <section class="">
                 <div class="row gy-3">
                     <div class="col-md-6 col-xl-4">

@@ -1,6 +1,10 @@
 @extends('admin.layouts.master')
 @section('blogDropdown', 'menu-open')
 @section('blog-post', 'active')
+@php
+$row = $data['row'];
+@endphp
+
 @push('style')
 <link href="https://cdn.jsdelivr.net/npm/@yaireo/tagify/dist/tagify.css" rel="stylesheet" type="text/css" />
 <style>
@@ -37,15 +41,19 @@
             margin-left: .5rem;
         }
 </style>
+@if($row->is_help_center_post == 0)
+<style>
+     #help_centers_div{display: none;}
+</style>
+@endif 
+
 @endpush
 {{-- @section('blogDropdown', 'menu-open')
 @section('blockDropdownMenu', 'd-block')
 @section('post_create', 'active') --}}
 @section('title') {{ $data['title'] ?? '' }} @endsection
 
-@php
-$row = $data['row'];
-@endphp
+
 
 @section('content')
 <div class="content-wrapper">
@@ -73,7 +81,7 @@ $row = $data['row'];
                             <form action="{{ route('admin.blog-post.update',$row->id) }}" method="post" enctype="multipart/form-data">
                                 @csrf
                                 <div class="row">
-                                    <div class="col-lg-12">
+                                    <div class="col-lg-6">
                                         <div class="form-group">
                                             <label for="featured" class="form-lable">Featured Post</label>
                                             <div class="custom-control custom-switch">
@@ -83,6 +91,31 @@ $row = $data['row'];
                                             </div>
                                         </div>
                                     </div>
+                                    <div class="col-lg-6">
+                                        <div class="row">
+                                         <div class="col-6">
+                                             <div class="form-group">
+                                                 <label for="featured" class="form-lable">{{__('main.is_help_center_post')}}</label>
+                                                 <div class="custom-control custom-switch">
+                                                     <input type="checkbox" name="is_help_center_post" id="is_help_center_post"
+                                                         class="custom-control-input" value="1" {{ $row->is_help_center_post ? 'checked' : '' }}>
+                                                     <label class="custom-control-label" for="is_help_center_post">Yes</label>
+                                                 </div>
+                                             </div>
+                                         </div>
+                                         <div class="col-6">
+                                             <div class="form-group" id="help_centers_div">
+                                                 <label for="category" class="form-lable">{{__('main.help_center')}} </label>
+                                                 <select name="help_center_id" id="help_center_id" class="form-control" >
+                                                     <option value="" class="d-none">-- {{__('main.help_center')}} --</option>
+                                                     @foreach ($data['help_center'] as $hc)
+                                                         <option value="{{ $hc->id }}" {{ $row->help_center_id == $hc->id ? 'selected' : ''}}>{{ $hc->title }}</option>
+                                                     @endforeach
+                                                 </select>
+                                             </div>
+                                         </div>
+                                        </div>
+                                     </div>
                                     <div class="col-lg-6">
                                         <div class="form-group">
                                             <label for="image" class="form-lable">Featured Image</label>

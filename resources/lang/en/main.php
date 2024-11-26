@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'is_help_center_post'=>'Help Center Post',
     'plan_price'=> 'Plan Price',
     'create_plan'=>'Create Plan',
     'yes'=> 'Yes',

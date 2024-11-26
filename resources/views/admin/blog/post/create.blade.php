@@ -30,6 +30,7 @@
             content: "";
             margin-left: .5rem;
         }
+        #help_centers_div{display: none;}
     </style>
 @endpush
 
@@ -60,7 +61,7 @@
                                     enctype="multipart/form-data">
                                     @csrf
                                     <div class="row">
-                                        <div class="col-lg-12">
+                                        <div class="col-lg-6">
                                             <div class="form-group">
                                                 <label for="featured" class="form-lable">{{__('main.featured_post')}}</label>
                                                 <div class="custom-control custom-switch">
@@ -69,6 +70,31 @@
                                                     <label class="custom-control-label" for="featured">Yes</label>
                                                 </div>
                                             </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                           <div class="row">
+                                            <div class="col-6">
+                                                <div class="form-group">
+                                                    <label for="featured" class="form-lable">{{__('main.is_help_center_post')}}</label>
+                                                    <div class="custom-control custom-switch">
+                                                        <input type="checkbox" name="is_help_center_post" id="is_help_center_post"
+                                                            class="custom-control-input" value="1">
+                                                        <label class="custom-control-label" for="is_help_center_post">Yes</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="form-group" id="help_centers_div">
+                                                    <label for="category" class="form-lable">{{__('main.help_center')}} </label>
+                                                    <select name="help_center_id" id="help_center_id" class="form-control" >
+                                                        <option value="" class="d-none">-- {{__('main.help_center')}} --</option>
+                                                        @foreach ($data['help_center'] as $hc)
+                                                            <option value="{{ $hc->id }}" {{old('help_center_id') == $hc->id ? 'selected' : ''}}>{{ $hc->title }}</option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+                                            </div>
+                                           </div>
                                         </div>
                                         <div class="col-lg-6">
                                             <div class="form-group">
@@ -185,5 +211,16 @@
         var tagify = new Tagify(input, {
             originalInputValueFormat: valuesArr => valuesArr.map(item => item.value).join(',')
         })
+        
+    </script>
+
+    <script>
+        $(document).on('change', '#is_help_center_post', function () {
+            if ($(this).is(':checked')) {
+                $('#help_centers_div').show(); // Show the div
+            } else {
+                $('#help_centers_div').hide(); // Hide the div
+            }
+        });
     </script>
 @endpush
