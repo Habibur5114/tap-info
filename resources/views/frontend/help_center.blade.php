@@ -20,6 +20,34 @@
             background-repeat: no-repeat;
             position: relative;
         }
+
+        .search_form {
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 20%), 0 10px 10px -5px rgb(26 32 44 / 20%);
+            border-radius: 6px;
+            background: #fff;
+            max-width: 650px;
+            border: 1px solid #d3d3d3;
+            padding: 5px 12px;
+        }
+
+        .search_form .form-control {
+            border: none !important;
+            outline: none !important;
+            border-radius: 0px !important;
+            font-size: 18px;
+            color: #333;
+        }
+
+        .search_form .form-control::placeholder {
+            color: rgb(123 123 123);
+        }
+
+        .search_form .btn-primary {
+            background: rgba(113, 81, 173, 1);
+            padding: 5px 23px;
+            border-radius: 5px !important;
+            font-size: 16px;
+        }
     </style>
 @endpush
 @php
@@ -35,6 +63,16 @@
 <section id="main-content" class="hero hero-image ">
     <div class="container">
         <div class="hero-inner"></div>
+
+        <div class="search_form">
+            <form action="#" method="POST">
+                <div class="input-group">
+                    <input type="text" name="search" id="search" placeholder="Search" required
+                        class="form-control">
+                    <button type="submit" class="btn btn-primary">Search</button>
+                </div>
+            </form>
+        </div>
     </div>
 </section>
 <section class="home__categories mt-5 mb-5">
@@ -44,7 +82,7 @@
             <section class="">
                 <div class="row gy-3">
                     <div class="col-md-6 col-xl-4">
-                        <div class="help_card card bg-white rounded h-100 px-3 py-4 border-light border-light-subtle">
+                        <div class="help_card card bg-white rounded position-relative overflow-hidden h-100 px-3 py-4 border-light border-light-subtle">
                             <div class="card-body">
                                 <div class="mb-4">
                                     <svg width="50" height="50" viewBox="0 0 422 522" fill="none"
@@ -73,14 +111,15 @@
                                         </defs>
                                     </svg>
                                 </div>
-                                <h3>Digital Business Cards</h3>
-                                <p class="mb-0">Learn more about how to use your digital business cards, including creating, editing,
+                                <h3><a href="{{ route('frontend.help.center.category') }}"  class="stretched-link text-dark fw-bold">Digital Business Cards</a></h3>
+                                <p class="mb-0">Learn more about how to use your digital business cards, including
+                                    creating, editing,
                                     sharing, and more.</p>
                             </div>
                         </div>
                     </div>
                     <div class="col-md-6 col-xl-4">
-                        <div class="help_card card bg-white rounded h-100 px-3 py-4 border-light border-light-subtle">
+                        <div class="help_card card bg-white rounded position-relative overflow-hidden h-100 px-3 py-4 border-light border-light-subtle">
                             <div class="card-body">
                                 <div class="mb-4">
                                     <svg width="50" height="50" viewBox="0 0 522 522" fill="none"
@@ -106,14 +145,15 @@
                                         </defs>
                                     </svg>
                                 </div>
-                                <h3>Email Signatures</h3>
-                                <p class="mb-0">Learn how to turn every email into a networking opportunity with HiHello email
+                                <h3><a href="{{ route('frontend.help.center.category') }}"  class="stretched-link text-dark fw-bold">Email Signatures</a></h3>
+                                <p class="mb-0">Learn how to turn every email into a networking opportunity with
+                                    HiHello email
                                     signatures.</p>
                             </div>
                         </div>
                     </div>
                     <div class="col-md-6 col-xl-4">
-                        <div class="help_card card bg-white rounded h-100 px-3 py-4 border-light border-light-subtle">
+                        <div class="help_card card bg-white rounded position-relative overflow-hidden h-100 px-3 py-4 border-light border-light-subtle">
                             <div class="card-body">
                                 <div class="mb-4">
                                     <svg width="50" height="50" viewBox="0 0 522 522" fill="none"
@@ -140,14 +180,15 @@
                                     </svg>
 
                                 </div>
-                                <h3>Virtual Backgrounds</h3>
-                                <p class="mb-0">You can turn every meeting into an opportunity to connect by using a HiHello virtual
+                                <h3><a href="{{ route('frontend.help.center.category') }}"  class="stretched-link text-dark fw-bold">Virtual Backgrounds</a></h3>
+                                <p class="mb-0">You can turn every meeting into an opportunity to connect by using a
+                                    HiHello virtual
                                     background.</p>
                             </div>
                         </div>
                     </div>
                     <div class="col-md-6 col-xl-4">
-                        <div class="help_card card bg-white rounded h-100 px-3 py-4 border-light border-light-subtle">
+                        <div class="help_card card bg-white rounded position-relative overflow-hidden h-100 px-3 py-4 border-light border-light-subtle">
                             <div class="card-body">
                                 <div class="mb-4">
                                     <svg width="50" height="50" viewBox="0 0 522 522" fill="none"
@@ -174,14 +215,15 @@
                                     </svg>
 
                                 </div>
-                                <h3>Business Contact Manager</h3>
-                                <p class="mb-0">Learn more about managing your contacts through HiHello and how we can help you sync
+                                <h3><a href="{{ route('frontend.help.center.category') }}"  class="stretched-link text-dark fw-bold">Business Contact Manager</a></h3>
+                                <p class="mb-0">Learn more about managing your contacts through HiHello and how we
+                                    can help you sync
                                     with your other CRMs.</p>
                             </div>
                         </div>
                     </div>
                     <div class="col-md-6 col-xl-4">
-                        <div class="help_card card bg-white rounded h-100 px-3 py-4 border-light border-light-subtle">
+                        <div class="help_card card bg-white rounded position-relative overflow-hidden h-100 px-3 py-4 border-light border-light-subtle">
                             <div class="card-body">
                                 <div class="mb-4">
                                     <svg width="50" height="50" viewBox="0 0 522 522" fill="none"
@@ -196,14 +238,15 @@
 
 
                                 </div>
-                                <h3>Account, Subscriptions, & Billing</h3>
-                                <p class="mb-0">These guides provide information about managing and updating your account and
+                                <h3><a href="{{ route('frontend.help.center.category') }}"  class="stretched-link text-dark fw-bold">Account, Subscriptions, & Billing</a></h3>
+                                <p class="mb-0">These guides provide information about managing and updating your
+                                    account and
                                     subscription information.</p>
                             </div>
                         </div>
                     </div>
                     <div class="col-md-6 col-xl-4">
-                        <div class="help_card card bg-white rounded h-100 px-3 py-4 border-light border-light-subtle">
+                        <div class="help_card card bg-white rounded position-relative overflow-hidden h-100 px-3 py-4 border-light border-light-subtle">
                             <div class="card-body">
                                 <div class="mb-4">
                                     <svg width="50" height="50" viewBox="0 0 522 522" fill="none"
@@ -223,13 +266,13 @@
                                         </defs>
                                     </svg>
                                 </div>
-                                <h3>FAQs</h3>
+                                <h3><a href="{{ route('frontend.help.center.category') }}"  class="stretched-link text-dark fw-bold">FAQs</a></h3>
                                 <p class="mb-0">Quick answers for your digital card questions.</p>
                             </div>
                         </div>
                     </div>
                     <div class="col-md-6 col-xl-4">
-                        <div class="help_card card bg-white rounded h-100 px-3 py-4 border-light border-light-subtle">
+                        <div class="help_card card bg-white rounded position-relative overflow-hidden h-100 px-3 py-4 border-light border-light-subtle">
                             <div class="card-body">
                                 <div class="mb-4">
                                     <svg width="50" height="50" viewBox="0 0 522 522" fill="none"
@@ -262,13 +305,14 @@
                                     </svg>
 
                                 </div>
-                                <h3>Business / Enterprise Owners & Admins</h3>
-                                <p class="mb-0">Guides to help you smoothly set up, roll out, and manage your team's account.</p>
+                                <h3><a href="{{ route('frontend.help.center.category') }}"  class="stretched-link text-dark fw-bold">Business / Enterprise Owners & Admins</a></h3>
+                                <p class="mb-0">Guides to help you smoothly set up, roll out, and manage your team's
+                                    account.</p>
                             </div>
                         </div>
                     </div>
                     <div class="col-md-6 col-xl-4">
-                        <div class="help_card card bg-white rounded h-100 px-3 py-4 border-light border-light-subtle">
+                        <div class="help_card card bg-white rounded position-relative overflow-hidden h-100 px-3 py-4 border-light border-light-subtle">
                             <div class="card-body">
                                 <div class="mb-4">
                                     <svg width="50" height="50" viewBox="0 0 522 522" fill="none"
@@ -285,14 +329,15 @@
                                         </defs>
                                     </svg>
                                 </div>
-                                <h3>Business / Enterprise Account Members</h3>
-                                <p class="mb-0">Learn more about claiming your company-issued digital business card and networking
+                                <h3><a href="{{ route('frontend.help.center.category') }}"  class="stretched-link text-dark fw-bold">Business / Enterprise Account Members</a></h3>
+                                <p class="mb-0">Learn more about claiming your company-issued digital business card
+                                    and networking
                                     with HiHello.</p>
                             </div>
                         </div>
                     </div>
                     <div class="col-md-6 col-xl-4">
-                        <div class="help_card card bg-white rounded h-100 px-3 py-4 border-light border-light-subtle">
+                        <div class="help_card card bg-white rounded position-relative overflow-hidden h-100 px-3 py-4 border-light border-light-subtle">
                             <div class="card-body">
                                 <div class="mb-4">
                                     <svg width="50" height="50" viewBox="0 0 522 522" fill="none"
@@ -349,15 +394,16 @@
                                     </svg>
 
                                 </div>
-                                <h3>Additional Features</h3>
-                                <p class="mb-0">Our digital business cards offer features like real-time updates, analytics for
+                                <h3><a href="{{ route('frontend.help.center.category') }}"  class="stretched-link text-dark fw-bold">Additional Features</a></h3>
+                                <p class="mb-0">Our digital business cards offer features like real-time updates,
+                                    analytics for
                                     tracking interactions, and seamless integration with popular platforms to enhance
                                     your professional presence.</p>
                             </div>
                         </div>
                     </div>
                     <div class="col-12">
-                        <div class="help_card card bg-white rounded h-100 px-3 py-2 border-light border-light-subtle">
+                        <div class="help_card card bg-white rounded position-relative overflow-hidden h-100 px-3 py-2 border-light border-light-subtle">
                             <div class="card-body">
                                 <div class="mb-2">
                                     <svg width="45" height="45" viewBox="0 0 522 522" fill="none"
@@ -374,7 +420,7 @@
                                     </svg>
 
                                 </div>
-                                <h3 class="fw-bolder">Onboarding Center</h3>
+                                <h3><a href="{{ route('frontend.help.center.category') }}"  class="stretched-link text-dark fw-bold">Onboarding Center</a></h3>
                                 <p class="mb-0">Self-serve guides for a smooth, successful beginning with HiHello</p>
                             </div>
                         </div>

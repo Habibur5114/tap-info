@@ -330,6 +330,26 @@ class HomeController extends Controller
         return view('frontend.help_center', $data);
     }
 
+    public function helpCenterCategory(){
+        $settings = Setting::first();
+        $data['title']          = __('main.help_center');
+        $data['og_title']       = 'Help Center | TaponLink';
+        $data['og_description'] = $settings->seo_meta_description;
+        $data['og_image']       = $settings->site_logo;
+        $data['meta_keywords']  = $settings->seo_keywords;
+        return view('frontend.help_center_category', $data);
+    }
+
+    public function helpCenterDetails(){
+        $settings = Setting::first();
+        $data['title']          = __('main.help_center');
+        $data['og_title']       = 'Help Center | TaponLink';
+        $data['og_description'] = $settings->seo_meta_description;
+        $data['og_image']       = $settings->site_logo;
+        $data['meta_keywords']  = $settings->seo_keywords;
+        return view('frontend.help_center_details', $data);
+    }
+
     public function digitalBusinessCards()
     {
         $settings = Setting::first();
