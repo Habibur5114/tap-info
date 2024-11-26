@@ -104,14 +104,14 @@
                             </li>
                         @endif
 
-                        {{-- @if (Auth::user()->can('admin.help-center.index')) --}}
+                        @if (Auth::user()->can('admin.help-center.view'))
                             <li class="nav-item">
                                 <a href="{{ route('admin.help-center.index') }}" class="nav-link  @yield('help-center')">
                                     <i class="far fa-circle nav-icon"></i>
                                     <p>{{ __('main.help_center') }}</p>
                                 </a>
                             </li>
-                        {{-- @endif --}}
+                        @endif
 
                     </ul>
                 </li>
