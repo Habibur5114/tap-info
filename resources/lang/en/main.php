@@ -512,5 +512,6 @@ return [
     'no_of_days' => 'No Of Days',
     'help_center_create' => 'Help Center Create',
     'help_center_edit' => 'Help Center Edit',
+    'product_variant' => 'Product variant',
 
 ];
