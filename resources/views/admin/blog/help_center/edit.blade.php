@@ -91,8 +91,7 @@
                                                 @endif
                                             </div>
                                         </div>
-                                    </div>
-                                    <div class="row">
+
 
                                         <div class="col-lg-6">
                                             <div class="form-group">
@@ -134,11 +133,11 @@
                                             </div>
                                         </div>
 
-                                        <div class="col-lg-4">
-                                            <div class="form-group">
-                                                <button type="submit"
-                                                    class="btn btn-primary">{{ __('main.update') }}</button>
-                                            </div>
+
+                                    </div>
+                                    <div class="col-lg-4">
+                                        <div class="form-group">
+                                            <button type="submit" class="btn btn-primary">{{ __('main.update') }}</button>
                                         </div>
                                     </div>
                                 </form>
