@@ -9,25 +9,29 @@ ul {
     list-style: none;
 }
 
-a{
+a {
     text-decoration: none;
 }
 
+body {
+    font-family: "Nunito Sans", sans-serif;
+
+}
+
 .card_template {
-    max-width: 450px;
+    max-width: 480px;
     margin: auto;
+}
+
+.card_preview {
     box-shadow: rgba(122, 122, 122, 0.5) 0px 25px 50px, rgba(122, 122, 122, 0.2) 0px -5px 6px;
-    margin-top: 20px;
-    margin-bottom: 20px;
-    border-radius: 12px;
-    overflow: hidden;
+    border-radius: 15px;
+    margin-bottom: 140px !important;
 }
 
 .cover_photo {
-    min-height: 200px;
     background: var(--bg-primary);
 }
-
 
 .card_preview .shape {
     position: absolute;
@@ -41,7 +45,7 @@ a{
 }
 
 .card_preview .card_info h2 {
-    font-weight: 600;
+    font-weight: 800;
     font-size: 1.5rem;
     line-height: 2rem;
 }
@@ -91,7 +95,7 @@ a{
 
 .social_links .social_item {
     display: block;
-    padding: 12px 15px;
+    padding: 10px 15px;
     font-size: 1.1rem;
     line-height: 1.5rem;
     margin: 0px;
@@ -106,17 +110,57 @@ a{
 .social_links .icon {
     background: var(--bg-primary);
     border-radius: 100%;
-    transition-duration: 300ms;
     display: inline-flex;
     justify-content: center;
     align-items: center;
     color: #fff;
-    font-size: 19px;
+    font-size: 16px;
     margin-right: 10px;
-    padding: 15px;
+    width: 40px;
+    height: 40px;
 }
 
-.social_links .social_item:hover {
-    background: #7239d60f;
+.card_btn {
+    min-width: 15.375rem;
+    min-height: 3.25rem;
+    font-weight: 700;
+    font-size: 16px;
+    background: var(--bg-primary);
+    border-color: var(--bg-primary);
+    position: relative;
 }
 
+
+.site_link {
+    display: inline-block;
+    background: var(--bg-primary);
+    border-top-left-radius: 2rem;
+    border-top-right-radius: 2rem;
+    bottom: 0px;
+    color: #FFFFFF;
+    font-size: 14px;
+    margin-top: auto;
+    opacity: 0.85;
+    max-width: 449px;
+    width: 100%;
+    padding: 8px 0px;
+}
+
+.card_preview .goes_by_info span {
+    font-size: 1.1rem;
+    font-weight: 400;
+    line-height: 1.5rem;
+    color: #686868;
+}
+
+.card_preview .goes_by {
+    color: rgb(154, 154, 154) !important;
+}
+
+@media screen and (max-width:575px) {
+    .card_preview .card_info h2 {
+        font-size: 1.2rem;
+        line-height: 1.5rem;
+        margin-top: 19px;
+    }
+}
