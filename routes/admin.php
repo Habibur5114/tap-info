@@ -35,6 +35,7 @@ use App\Http\Controllers\Admin\CustomerReviewController;
 use App\Http\Controllers\Admin\FaqCategoryController;
 use App\Http\Controllers\Admin\HomeContentController;
 use App\Http\Controllers\Admin\LanguageController as AdminLanguageController;
+use App\Http\Controllers\Admin\ProductCategoryController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\ProductVariantController;
 use App\Http\Controllers\Admin\SeoController;
@@ -457,23 +458,23 @@ Route::middleware('setLanguage')->group(function () {
             Route::post('/{id}/delete', [ProductController::class, 'delete'])->name('delete');
         });
 
-        Route::group(['prefix' => 'category', 'as' => 'category.'], function () {
-            Route::get('/', [CategoryController::class, 'index'])->name('index');
-            Route::get('/create', [CategoryController::class, 'create'])->name('create');
-            Route::post('/store', [CategoryController::class, 'store'])->name('store');
-            Route::get('/{id}/edit', [CategoryController::class, 'edit'])->name('edit');
-            Route::post('/{id}/update', [CategoryController::class, 'update'])->name('update');
-            Route::post('/{id}/delete', [CategoryController::class, 'delete'])->name('delete');
+        Route::group(['prefix' => 'product-category', 'as' => 'product-category.'], function () {
+            Route::get('/', [ProductCategoryController::class, 'index'])->name('index');
+            Route::get('/create', [ProductCategoryController::class, 'create'])->name('create');
+            Route::post('/store', [ProductCategoryController::class, 'store'])->name('store');
+            Route::get('/{id}/edit', [ProductCategoryController::class, 'edit'])->name('edit');
+            Route::post('/{id}/update', [ProductCategoryController::class, 'update'])->name('update');
+            Route::get('/{id}/delete', [ProductCategoryController::class, 'delete'])->name('delete');
 
         });
         //product variant
         Route::group(['prefix' => 'product-variant', 'as' => 'product-variant.'], function(){
             Route::get('/{id}', [ProductVariantController::class, 'index'])->name('index');
-            Route::get('/create', [ProductVariantController::class, 'create'])->name('create');
-            Route::post('/store', [ProductVariantController::class, 'store'])->name('store');
-            Route::get('/edit/{id}', [ProductVariantController::class, 'edit'])->name('edit');
-            Route::post('/update/{id}', [ProductVariantController::class, 'update'])->name('delete');
-            Route::get('/delete/{id}', [ProductVariantController::class, 'delete'])->name('delete');
+            // Route::get('/create', [ProductVariantController::class, 'create'])->name('create');
+            // Route::post('/store', [ProductVariantController::class, 'store'])->name('store');
+            // Route::get('/edit/{id}', [ProductVariantController::class, 'edit'])->name('edit');
+            // Route::post('/update/{id}', [ProductVariantController::class, 'update'])->name('delete');
+            // Route::get('/delete/{id}', [ProductVariantController::class, 'delete'])->name('delete');
         });
 
         // transaction
