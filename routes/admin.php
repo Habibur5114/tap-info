@@ -469,12 +469,12 @@ Route::middleware('setLanguage')->group(function () {
         });
         //product variant
         Route::group(['prefix' => 'product-variant', 'as' => 'product-variant.'], function(){
-            Route::get('/{id}', [ProductVariantController::class, 'index'])->name('index');
-            // Route::get('/create', [ProductVariantController::class, 'create'])->name('create');
-            // Route::post('/store', [ProductVariantController::class, 'store'])->name('store');
-            // Route::get('/edit/{id}', [ProductVariantController::class, 'edit'])->name('edit');
-            // Route::post('/update/{id}', [ProductVariantController::class, 'update'])->name('delete');
-            // Route::get('/delete/{id}', [ProductVariantController::class, 'delete'])->name('delete');
+            Route::get('/{id?}', [ProductVariantController::class, 'index'])->name('index');
+            Route::get('/create/{id?}', [ProductVariantController::class, 'create'])->name('create');
+            Route::post('/store', [ProductVariantController::class, 'store'])->name('store');
+            Route::get('/edit/{id}', [ProductVariantController::class, 'edit'])->name('edit');
+            Route::post('/update/{id}', [ProductVariantController::class, 'update'])->name('update');
+            Route::get('/delete/{id}', [ProductVariantController::class, 'delete'])->name('delete');
         });
 
         // transaction
