@@ -24,7 +24,7 @@
     @endif
 
     <!-- favicon -->
-    <link rel="icon" type="image/png" href="{{ asset($setting->site_logo) }}" />
+    <link rel="icon" type="image/png" href="{{ asset($setting->favicon) }}" />
     {{-- <link rel="icon" type="image/png" href="{{ asset('assets/front/images/fav.png') }}"> --}}
 
 
