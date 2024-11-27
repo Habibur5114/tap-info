@@ -58,6 +58,8 @@ Route::middleware('setLanguage')->group(function () {
     Route::get('shop', [HomeController::class, 'shop'])->name('frontend.shop');
     Route::get('shop/details/{slug?}', [HomeController::class, 'shopDetails'])->name('frontend.shop.details');
     Route::get('help-center', [HomeController::class, 'helpCenter'])->name('frontend.help.center');
+    Route::get('help-center/category', [HomeController::class, 'helpCenterCategory'])->name('frontend.help.center.category');
+    Route::get('help-center/details', [HomeController::class, 'helpCenterDetails'])->name('frontend.help.center.details');
     Route::get('trust-report', [HomeController::class, 'trustReport'])->name('frontend.trust-report');
 
     Route::get('feature/{slug}', [HomeController::class, 'feature'])->name('frontend.feature');
