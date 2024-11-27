@@ -47,10 +47,10 @@ class ProductController extends Controller
         } catch (\Throwable $th) {
             dd($th);
             //throw $th;
-            Toastr::error(('main.product_create_error'), 'Error', ["positionClass" => "toast-top-center"]);
+            Toastr::error(('main.product_create_error'), 'Error', ["positionClass" => "toast-top-right"]);
             return back();
         }
-        Toastr::success(__('main.product_created_successfully'), 'Success', ["positionClass" => "toast-top-center"]);
+        Toastr::success(__('main.product_created_successfully'), 'Success', ["positionClass" => "toast-top-right"]);
         return redirect()->route('admin.product.index');
     }
 
@@ -83,10 +83,10 @@ class ProductController extends Controller
 
         } catch (\Throwable $th) {
             //throw $th;
-            Toastr::error(('main.product_update_error'), 'Error', ["positionClass" => "toast-top-center"]);
+            Toastr::error(('main.product_update_error'), 'Error', ["positionClass" => "toast-top-right"]);
             return back();
         }
-        Toastr::success(__('main.product_updated_successfully'), 'Success', ["positionClass" => "toast-top-center"]);
+        Toastr::success(__('main.product_updated_successfully'), 'Success', ["positionClass" => "toast-top-right"]);
         return redirect()->route('admin.product.index');
     }
 }
