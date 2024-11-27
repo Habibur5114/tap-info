@@ -4,7 +4,7 @@
 @section('settings_menu', 'menu-open')
 @section('general', 'active')
 
-@section('title') {{  __($data['title'] ?? '') }} @endsection
+@section('title') {{ __($data['title'] ?? '') }} @endsection
 
 @push('style')
 @endpush
@@ -30,7 +30,7 @@
                             @csrf
                             <div class="">
                                 <div class="">
-                                    <h5 class="">{{  __($data['title'] ?? '') }}</h5>
+                                    <h5 class="">{{ __($data['title'] ?? '') }}</h5>
                                 </div>
                                 <div class="">
                                     <div class="row">
@@ -42,7 +42,7 @@
                                                 <div class="card-body">
                                                     <div class="row">
                                                         <div class="col-lg-3">
-                                                            <img src="{{ getLogo($setting->site_logo) }}"  height="50px" />
+                                                            <img src="{{ getLogo($setting->site_logo) }}" height="50px" />
                                                             <div class="mb-3">
                                                                 <label class="form-label">{{ __('main.site_logo') }} <span
                                                                         class="text-danger">
@@ -97,6 +97,25 @@
                                                             </div>
                                                         </div>
 
+                                                        <div class="col-lg-3">
+                                                            @if ($setting->help_center_image)
+                                                                <img src="{{ getIcon($setting->help_center_image) }}"
+                                                                    height="50px" />
+                                                            @endif
+                                                            <div class="mb-3">
+                                                                <label class="form-label">{{ __('main.help_center') }}
+                                                                    <span
+                                                                        class="text-danger">
+                                                                        ({{ __('Recommended size : 728x680') }})</span>
+                                                                </label>
+                                                                <input type="file" class="form-control"
+                                                                    name="help_center_image"
+                                                                    placeholder="{{ __('main.help_center') }}..."
+                                                                    accept=".png,.jpg,.jpeg,.gif,.svg" />
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-6"></div>
+
                                                         <div class="col-lg-6">
                                                             <div class="mb-3">
                                                                 <label class="form-label">{{ __('main.app_name') }}</label>
@@ -109,32 +128,36 @@
                                                         <div class="col-lg-6">
                                                             <div class="mb-3">
                                                                 <label
-                                                                    class="form-label required">{{ __('main.site_title') }} <span class="text-danger">*</span></label>
-                                                                <input type="text" class="form-control"
-                                                                    name="site_name" value="{{ $setting->site_name }}"
+                                                                    class="form-label required">{{ __('main.site_title') }}
+                                                                    <span class="text-danger">*</span></label>
+                                                                <input type="text" class="form-control" name="site_name"
+                                                                    value="{{ $setting->site_name }}"
                                                                     placeholder="{{ __('main.site_title') }}..." required>
                                                             </div>
                                                         </div>
                                                         <div class="col-12">
                                                             <div class="mb-3">
                                                                 <label
-                                                                    class="form-label required">{{ __('main.seo_meta_description') }} <span class="text-danger">*</span></label>
-                                                                <textarea class="form-control" name="seo_meta_desc" rows="3" placeholder="{{ __('main.seo_meta_description') }}"
-                                                                    style="height: 120px !important;" required>{{ $setting->seo_meta_description }}</textarea>
+                                                                    class="form-label required">{{ __('main.seo_meta_description') }}
+                                                                    <span class="text-danger">*</span></label>
+                                                                <textarea class="form-control" name="seo_meta_desc" rows="3"
+                                                                    placeholder="{{ __('main.seo_meta_description') }}" style="height: 120px !important;" required>{{ $setting->seo_meta_description }}</textarea>
                                                             </div>
                                                         </div>
                                                         <div class="col-12">
                                                             <div class="mb-3">
-                                                                <label class="form-label">{{ __('main.seo_keywords') }} <span class="text-danger">*</span></label>
+                                                                <label class="form-label">{{ __('main.seo_keywords') }}
+                                                                    <span class="text-danger">*</span></label>
                                                                 <textarea class="form-control required" name="meta_keywords" rows="3"
                                                                     placeholder="{{ __('main.seo_keywords (Keyword 1, Keyword 2)') }}" style="height: 120px !important;" required>{{ $setting->seo_keywords }}</textarea>
                                                             </div>
                                                         </div>
                                                         <div class="col-12">
                                                             <div class="mb-3">
-                                                                <label class="form-label">{{ __('main.copy_right_text') }}</label>
-                                                                <textarea class="form-control required" name="copyright_text" rows="3" placeholder="{{ __('main.copy_right_text') }}"
-                                                                    style="height: 120px !important;" required>{{ $setting->copyright_text }}</textarea>
+                                                                <label
+                                                                    class="form-label">{{ __('main.copy_right_text') }}</label>
+                                                                <textarea class="form-control required" name="copyright_text" rows="3"
+                                                                    placeholder="{{ __('main.copy_right_text') }}" style="height: 120px !important;" required>{{ $setting->copyright_text }}</textarea>
                                                             </div>
                                                         </div>
                                                         {{-- <div class="col-12">
@@ -231,11 +254,13 @@
                                                                             <div class="mb-3">
                                                                                 <label
                                                                                     class="form-label required">{{ __('Google login Enable') }}</label>
-                                                                                <select type="text" class="form-select form-control"
+                                                                                <select type="text"
+                                                                                    class="form-select form-control"
                                                                                     placeholder="Enable Google login"
-                                                                                    id="select-tags-advanced" name="login_with_google">
+                                                                                    id="select-tags-advanced"
+                                                                                    name="login_with_google">
                                                                                     <option value="1"
-                                                                                        {{ $setting->login_with_google == '1' ? 'selected' : ''}}>
+                                                                                        {{ $setting->login_with_google == '1' ? 'selected' : '' }}>
                                                                                         {{ __('On') }}</option>
                                                                                     <option value="0"
                                                                                         {{ $setting->login_with_google == '0' ? 'selected' : '' }}>
@@ -250,25 +275,27 @@
                                                                                 <input type="text" class="form-control"
                                                                                     name="google_client_id"
                                                                                     value="{{ $setting->google_client_id }}"
-                                                                                    placeholder="{{ __('Client ID') }}..." >
+                                                                                    placeholder="{{ __('Client ID') }}...">
                                                                             </div>
                                                                         </div>
                                                                         <div class="col-lg-12">
                                                                             <div class="mb-3">
-                                                                                <label class="form-label">{{ __('Secret') }}</label>
+                                                                                <label
+                                                                                    class="form-label">{{ __('Secret') }}</label>
                                                                                 <input type="text" class="form-control"
                                                                                     name="google_client_secret"
                                                                                     value="{{ $setting->google_client_secret }}"
-                                                                                    placeholder="{{ __('Secret') }}..." >
+                                                                                    placeholder="{{ __('Secret') }}...">
                                                                             </div>
                                                                         </div>
                                                                         <div class="col-lg-12">
                                                                             <div class="mb-3">
-                                                                                <label class="form-label">{{ __('Redirect Link') }}</label>
+                                                                                <label
+                                                                                    class="form-label">{{ __('Redirect Link') }}</label>
                                                                                 <input type="text" class="form-control"
                                                                                     name="google_callback_url"
                                                                                     value="{{ $setting->google_callback_url }}"
-                                                                                    placeholder="{{ __('Redirect Link') }}..." >
+                                                                                    placeholder="{{ __('Redirect Link') }}...">
                                                                             </div>
                                                                         </div>
                                                                     </div>
@@ -287,14 +314,16 @@
                                                                             <div class="mb-3">
                                                                                 <label
                                                                                     class="form-label required">{{ __('Facebook login Enable') }}</label>
-                                                                                <select type="text" class="form-select form-control"
+                                                                                <select type="text"
+                                                                                    class="form-select form-control"
                                                                                     placeholder="Select a payment mode"
-                                                                                    id="select-tags-advanced" name="login_with_facebook">
+                                                                                    id="select-tags-advanced"
+                                                                                    name="login_with_facebook">
                                                                                     <option value="1"
-                                                                                        {{  $setting->login_with_facebook == '1' ? 'selected' : '' }}>
+                                                                                        {{ $setting->login_with_facebook == '1' ? 'selected' : '' }}>
                                                                                         {{ __('On') }}</option>
                                                                                     <option value="0"
-                                                                                        {{  $setting->login_with_facebook == '0' ? 'selected' : '' }}>
+                                                                                        {{ $setting->login_with_facebook == '0' ? 'selected' : '' }}>
                                                                                         {{ __('Off') }}</option>
                                                                                 </select>
                                                                             </div>
@@ -306,25 +335,27 @@
                                                                                 <input type="text" class="form-control"
                                                                                     name="facebook_client_id"
                                                                                     value="{{ $setting->facebook_client_id }}"
-                                                                                    placeholder="{{ __('Client Key') }}..." >
+                                                                                    placeholder="{{ __('Client Key') }}...">
                                                                             </div>
                                                                         </div>
                                                                         <div class="col-lg-12">
                                                                             <div class="mb-3">
-                                                                                <label class="form-label">{{ __('Secret') }}</label>
+                                                                                <label
+                                                                                    class="form-label">{{ __('Secret') }}</label>
                                                                                 <input type="text" class="form-control"
                                                                                     name="facebook_client_secret"
                                                                                     value="{{ $setting->facebook_client_secret }}"
-                                                                                    placeholder="{{ __('Secret') }}..." >
+                                                                                    placeholder="{{ __('Secret') }}...">
                                                                             </div>
                                                                         </div>
                                                                         <div class="col-lg-12">
                                                                             <div class="mb-3">
-                                                                                <label class="form-label">{{ __('Redirect Link') }}</label>
+                                                                                <label
+                                                                                    class="form-label">{{ __('Redirect Link') }}</label>
                                                                                 <input type="text" class="form-control"
                                                                                     name="facebook_callback_url"
                                                                                     value="{{ $setting->facebook_callback_url }}"
-                                                                                    placeholder="{{ __('Redirect Link') }}..." >
+                                                                                    placeholder="{{ __('Redirect Link') }}...">
                                                                             </div>
                                                                         </div>
                                                                     </div>
@@ -387,7 +418,7 @@
                                                                 <input type="text" class="form-control"
                                                                     name="paypal_client_key"
                                                                     value="{{ $config[4]->config_value }}"
-                                                                    placeholder="{{ __('Client Key') }}..." >
+                                                                    placeholder="{{ __('Client Key') }}...">
                                                             </div>
                                                         </div>
                                                         <div class="col-lg-12">
@@ -396,7 +427,7 @@
                                                                 <input type="text" class="form-control"
                                                                     name="paypal_secret"
                                                                     value="{{ $config[5]->config_value }}"
-                                                                    placeholder="{{ __('Secret') }}..." >
+                                                                    placeholder="{{ __('Secret') }}...">
                                                             </div>
                                                         </div>
                                                     </div>
@@ -435,7 +466,7 @@
                                                                     class="form-label required">{{ __('Mode') }}</label>
                                                                 <select type="text" class="form-select form-control"
                                                                     placeholder="Select a payment mode"
-                                                                    id="select-tags-advanced" name="paypal_mode" >
+                                                                    id="select-tags-advanced" name="paypal_mode">
                                                                     <option value="sandbox"
                                                                         {{ $config[3]->config_value == 'sandbox' ? 'selected' : '' }}>
                                                                         {{ __('Sandbox') }}</option>
@@ -453,7 +484,7 @@
                                                                 <input type="text" class="form-control"
                                                                     name="stripe_publishable_key"
                                                                     value="{{ $config[9]->config_value }}"
-                                                                    placeholder="{{ __('Publishable Key') }}..." >
+                                                                    placeholder="{{ __('Publishable Key') }}...">
                                                             </div>
                                                         </div>
                                                         <div class="col-lg-12">
@@ -463,7 +494,7 @@
                                                                 <input type="text" class="form-control"
                                                                     name="stripe_secret"
                                                                     value="{{ $config[10]->config_value }}"
-                                                                    placeholder="{{ __('Secret') }}..." >
+                                                                    placeholder="{{ __('Secret') }}...">
                                                             </div>
                                                         </div>
                                                     </div>
@@ -543,7 +574,8 @@
                                                         </div>
                                                         <div class="col-lg-6">
                                                             <div class="mb-3">
-                                                                <label class="form-label">{{ __('Office Address') }}</label>
+                                                                <label
+                                                                    class="form-label">{{ __('Office Address') }}</label>
                                                                 <textarea class="form-control" name="office_address" cols="1" rows="2">{{ $setting->address }}</textarea>
                                                                 @error('office_address')
                                                                     <span
@@ -553,7 +585,8 @@
                                                         </div>
                                                         <div class="col-lg-6">
                                                             <div class="mb-3">
-                                                                <label class="form-label">{{ __('Support Email') }}</label>
+                                                                <label
+                                                                    class="form-label">{{ __('Support Email') }}</label>
                                                                 <input type="support_email" name="support_email"
                                                                     class="form-control"
                                                                     value="{{ $setting->support_email }}">
@@ -565,7 +598,8 @@
                                                         </div>
                                                         <div class="col-lg-12">
                                                             <div class="mb-3">
-                                                                <label class="form-label">{{ __('Map Link') }} <span class="text-info">(Embed Link)</span></label>
+                                                                <label class="form-label">{{ __('Map Link') }} <span
+                                                                        class="text-info">(Embed Link)</span></label>
                                                                 <input type="map_link" name="map_link"
                                                                     class="form-control"
                                                                     value="{{ $setting->map_link }}">
@@ -611,7 +645,7 @@
                                                                 <input type="text" class="form-control"
                                                                     name="recaptcha_site_key"
                                                                     value="{{ $setting->recaptcha_site_key }}"
-                                                                    placeholder="{{ __('Recaptcha Site Key') }}..." >
+                                                                    placeholder="{{ __('Recaptcha Site Key') }}...">
                                                             </div>
                                                         </div>
                                                         <div class="col-lg-12">
@@ -621,7 +655,7 @@
                                                                 <input type="text" class="form-control"
                                                                     name="recaptcha_secret_key"
                                                                     value="{{ $setting->recaptcha_secret_key }}"
-                                                                    placeholder="{{ __('recaptcha_secret_key') }}..." >
+                                                                    placeholder="{{ __('recaptcha_secret_key') }}...">
                                                             </div>
                                                         </div>
                                                     </div>
