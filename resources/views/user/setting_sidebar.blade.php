@@ -145,7 +145,12 @@
     aria-labelledby="profileShareModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered" style="max-width:420px !important;">
         <div class="modal-content">
-            <div class="modal-header d-flex justify-content-end pb-0">
+            <div class="modal-header d-flex justify-content-between pb-0">
+                <div class="">
+                    <button type="button" class="back_btn border-0">
+                        <img src="{{ asset('assets/images/icons/back.svg') }}" alt="Back">
+                    </button>
+                </div>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <img src="{{ asset('assets/images/icons/close.svg') }}" alt="Close">
                 </button>
@@ -255,8 +260,35 @@
                     </form>
 
                 </div>
+
+
+                {{-- email share --}}
                 <div class="email_share" style="display: none">
-                    Email Share
+                    <div class="text-center">
+                        <div class="icon mb-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50"
+                                viewBox="0 0 24 24" fill="none" stroke="#8A2BE2" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail">
+                                <rect width="20" height="16" x="2" y="4" rx="2" />
+                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                            </svg>
+                        </div>
+                        <h3>Share via Email</h3>
+                        <p>
+                            Taponlink will send a email with your contact info and profile to:
+                        </p>
+                    </div>
+                    <form action="#" method="post">
+                        <div class="form-group">
+                            <input type="text" name="name" id="name" required class="form-control"
+                                placeholder="Name">
+                        </div>
+                        <div class="form-group">
+                            <input type="email" name="email" id="email" required class="form-control"
+                                placeholder="Phone email">
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Share your Contact</button>
+                    </form>
                 </div>
             </div>
         </div>
