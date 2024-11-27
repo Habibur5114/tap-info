@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\ProductCategory;
 use App\Models\Products;
 use Brian2694\Toastr\Facades\Toastr;
 use Illuminate\Http\Request;
@@ -12,13 +13,14 @@ class ProductController extends Controller
     public function index()
     {
         $data['title'] = __('main.products');
-        $data['products'] = Products::get();
+        $data['products'] = Products::with('category')->get();
         return view('admin.product.index', $data);
     }
 
     public function create()
     {
         $data['title'] = __('main.create_product');
+        $data['categories'] = ProductCategory::orderBy('order_number', 'asc')->get();
         return view('admin.product.create', $data);
     }
 
@@ -27,6 +29,7 @@ class ProductController extends Controller
         $request->validate([
             'name' => 'required',
             // 'code' => 'required',
+            'product_cat_id' => 'required',
             'price' => 'required|numeric|min:0',
             'order_id' => 'nullable',
             'status' => 'required',
@@ -34,18 +37,19 @@ class ProductController extends Controller
         ]);
 
         try {
-            $product              = new Products();
-            $product->name        = $request->name;
+            $product                  = new Products();
+            $product->name            = $request->name;
             $maxCode = Products::max('code') ?? '1000';
-            $product->code        = $maxCode + 1;
-            $product->price       = $request->price;
-            $product->order_id    = $request->order_id  ?? Products::max('order_id') + 1;
-            $product->status      = $request->status;
-            $product->description = $request->description;
+            $product->code            = $maxCode + 1;
+            $product->price           = $request->price;
+            $product->product_cat_id  = $request->product_cat_id;
+            $product->order_id        = $request->order_id  ?? Products::max('order_id') + 1;
+            $product->status          = $request->status;
+            $product->description     = $request->description;
             $product->save();
 
         } catch (\Throwable $th) {
-            dd($th);
+            // dd($th);
             //throw $th;
             Toastr::error(('main.product_create_error'), 'Error', ["positionClass" => "toast-top-right"]);
             return back();
@@ -58,6 +62,7 @@ class ProductController extends Controller
     {
         $data['title'] = __('main.product_edit');
         $data['product'] = Products::find($id);
+        $data['categories'] = ProductCategory::orderBy('order_number', 'asc')->get();
         return view('admin.product.edit', $data);
     }
 
@@ -74,11 +79,12 @@ class ProductController extends Controller
 
         try {
 
-            $product->name        = $request->name;
-            $product->price       = $request->price;
-            $product->order_id    = $request->order_id;
-            $product->status      = $request->status;
-            $product->description = $request->description;
+            $product->name            = $request->name;
+            $product->product_cat_id  = $request->product_cat_id;
+            $product->price           = $request->price;
+            $product->order_id        = $request->order_id;
+            $product->status          = $request->status;
+            $product->description     = $request->description;
             $product->save();
 
         } catch (\Throwable $th) {

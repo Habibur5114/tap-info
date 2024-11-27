@@ -27,6 +27,7 @@
                                         <tr>
                                             <th>SN</th>
                                             <th>{{ __('main.name') }}</th>
+                                            <th>{{ __('main.category_name') }}</th>
                                             <th>{{ __('main.code') }}</th>
                                             <th>{{ __('main.price') }}</th>
                                             <th>{{ __('main.order_number') }}</th>
@@ -41,6 +42,7 @@
                                                 <td>
                                                     {{ $row->name }}
                                                 </td>
+                                                <td>{{ $row->category->name }}</td>
                                                 <td>{{ $row->code }}</td>
                                                 <td>${{ number_format($row->price, 2) }}</td>
                                                 <td>{{ $row->order_id }}</td>

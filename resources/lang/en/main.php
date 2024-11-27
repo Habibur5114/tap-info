@@ -513,5 +513,11 @@ return [
     'help_center_create' => 'Help Center Create',
     'help_center_edit' => 'Help Center Edit',
     'product_variant' => 'Product variant',
-
+    'products_category' => 'Product Category',
+    'is_show_brand' => 'Is Show Brand',
+    'create_product_category' => 'Create Product Category',
+    'icon' => 'Icon',
+    'prd_cat_create_success' => 'Product Category Created Successfully',
+    'product_category_edit' => 'Edit Product Category',
+    'product_category_delete' => 'Product Category Deleted Successfully',
 ];

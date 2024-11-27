@@ -1,5 +1,6 @@
 @extends('admin.layouts.master')
 @section('title') {{ $title ?? '' }} @endsection
+@section('shop', 'menu-open')
 @section('product', 'active')
 @push('style')
     <style>
@@ -65,7 +66,7 @@
                                     enctype="multipart/form-data">
                                     @csrf
                                     <div class="row">
-                                        <div class="col-lg-6">
+                                        <div class="col-lg-4">
                                             <div class="form-group">
                                                 <label for="name" class="form-lable">{{__('main.name')}} <span
                                                         class="text-danger">*</span></label>
@@ -74,7 +75,19 @@
                                                     placeholder="{{__('main.name')}}" required>
                                             </div>
                                         </div>
-                                        {{-- <div class="col-lg-6">
+                                        <div class="col-lg-4">
+                                            <div class="form-group">
+                                                <label for="product_cat_id" class="form-lable">{{__('main.products_category')}}<span
+                                                    class="text-danger">*</span></label>
+                                                <select name="product_cat_id" id="product_cat_id" class="form-control" required>
+                                                    <option value="" class="d-none">{{__('main.select_category')}}</option>
+                                                    @foreach ($categories as $item)
+                                                    <option value="{{$item->id}}">{{$item->name}}</option>
+                                                    @endforeach
+                                                </select>
+                                            </div>
+                                        </div>
+                                        {{-- <div class="col-lg-4">
                                             <div class="form-group">
                                                 <label for="code" class="form-lable">{{__('main.code')}} <span
                                                         class="text-danger">*</span></label>
@@ -83,7 +96,7 @@
                                                     placeholder="{{__('main.code')}}" required>
                                             </div>
                                         </div> --}}
-                                        <div class="col-lg-6">
+                                        <div class="col-lg-4">
                                             <div class="form-group">
                                                 <label for="price" class="form-label">{{__('main.price')}} <span class="text-danger">*</span></label>
                                                 <div class="input-group">
@@ -97,7 +110,8 @@
                                                        placeholder="{{__('main.price_placeholder')}}" step=".01" required> --}}
                                             </div>
                                         </div>
-                                        <div class="col-lg-6">
+
+                                        <div class="col-lg-4">
                                             <div class="form-group">
                                                 <label for="order_id" class="form-label">{{__('main.order_number')}}</label>
                                                 <input type="number" name="order_id" id="order_id"
@@ -106,7 +120,7 @@
                                             </div>
                                         </div>
 
-                                        <div class="col-lg-6">
+                                        <div class="col-lg-4">
                                             <div class="form-group">
                                                 <label for="status" class="form-lable">{{__('main.published_status')}}</label>
                                                 <select name="status" id="status" class="form-control">
@@ -115,6 +129,7 @@
                                                 </select>
                                             </div>
                                         </div>
+
                                         <div class="col-12">
                                             <div class="form-group">
                                                 <label for="description" class="form-lable">{{__('main.description')}}</label>

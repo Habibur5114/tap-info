@@ -169,7 +169,7 @@
 
                         @if (Auth::user()->can('admin.category.index'))
                             <li class="nav-item">
-                                <a href="{{ route('admin.category.index') }}" class="nav-link  @yield('category')">
+                                <a href="{{ route('admin.product-category.index') }}" class="nav-link  @yield('category')">
                                     <i class="far fa-circle nav-icon"></i>
                                     <p>{{ __('main.category') }}</p>
                                 </a>
