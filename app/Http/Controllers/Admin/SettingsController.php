@@ -213,6 +213,9 @@ class SettingsController extends Controller
             }
             if ($request->help_center_image) {
                 $help_center_image = $request->file('help_center_image');
+                if (File::exists(public_path($setting->help_center_image))) {
+                    File::delete(public_path($setting->help_center_image));
+                }
                 $base_name = preg_replace('/\..+$/', '', $help_center_image->getClientOriginalName());
                 $base_name = explode(' ', $base_name);
                 $base_name = implode('-', $base_name);

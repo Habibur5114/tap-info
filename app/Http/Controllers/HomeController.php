@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Faq;
 use App\Models\FaqCategory;
+use App\Models\HelpCenter;
 use App\Models\User;
 use App\Mail\TestMail;
 use App\Mail\VerificationEmail;
@@ -320,11 +321,13 @@ class HomeController extends Controller
     public function helpCenter()
     {
         $settings = Setting::first();
+        $data['helpCenters'] = HelpCenter::where('status', '1')->orderBy('order_id','asc')->get();
         $data['title']          = __('main.help_center');
         $data['og_title']       = 'Help Center | TaponLink';
         $data['og_description'] = $settings->seo_meta_description;
         $data['og_image']       = $settings->site_logo;
         $data['meta_keywords']  = $settings->seo_keywords;
+        $data['help_center_image']       = $settings->help_center_image;
         // $data['seo']            = Seo::where('page_slug', 'pricing')->first();
         // $data['plans']          = Plan::where('status', '1')->get();
         return view('frontend.help_center', $data);

@@ -106,7 +106,7 @@
                                                                 <label class="form-label">{{ __('main.help_center') }}
                                                                     <span
                                                                         class="text-danger">
-                                                                        ({{ __('Recommended size : 728x680') }})</span>
+                                                                        ({{ __('Recommended size : 1920x380') }})</span>
                                                                 </label>
                                                                 <input type="file" class="form-control"
                                                                     name="help_center_image"
