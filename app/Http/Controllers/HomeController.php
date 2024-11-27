@@ -352,15 +352,16 @@ class HomeController extends Controller
 
     public function digitalBusinessCards()
     {
-        $settings = Setting::first();
-        $data['title']          = __('main.digital_business_cards');
-        $data['og_title']       = 'Digital Business Cards | TaponLink';
+       
         $data['partners']       = DB::table('partners')->where('status', 1)->orderBy('order_id', 'ASC')->get();
-        $data['og_description'] = $settings->seo_meta_description;
+    
+        $settings = Setting::first();
+        $data['row']            = CustomPage::where('url_slug', 'digital-business-cards')->where('is_active', 1)->firstOrFail();
+        $data['title']          = $data['row']->title;
+        $data['og_title']       = $data['row']->title;
+        $data['og_description'] = $data['row']->meta_description;
         $data['og_image']       = $settings->site_logo;
-        $data['meta_keywords']  = $settings->seo_keywords;
-        // $data['seo']            = Seo::where('page_slug', 'pricing')->first();
-        // $data['plans']          = Plan::where('status', '1')->get();
+        $data['meta_keywords']  = $data['row']->seo_keywords;
         return view('frontend.digital_business_card', $data);
     }
     public function virtualBackgrounds()
@@ -378,54 +379,77 @@ class HomeController extends Controller
     }
     public function businessContactManager()
     {
+       
+    
         $settings = Setting::first();
-        $data['title']          = __('main.business_contact_manager');
-        $data['og_title']       = 'Digital Business Cards | TaponLink';
-        $data['partners']       = DB::table('partners')->where('status', 1)->orderBy('order_id', 'ASC')->get();
-        $data['og_description'] = $settings->seo_meta_description;
+        $data['row']            = CustomPage::where('url_slug', 'business-contact-manager')->where('is_active', 1)->firstOrFail();
+        $data['title']          = $data['row']->title;
+        $data['og_title']       = $data['row']->title;
+        $data['og_description'] = $data['row']->meta_description;
         $data['og_image']       = $settings->site_logo;
-        $data['meta_keywords']  = $settings->seo_keywords;
-        // $data['seo']            = Seo::where('page_slug', 'pricing')->first();
-        // $data['plans']          = Plan::where('status', '1')->get();
+        $data['meta_keywords']  = $data['row']->seo_keywords;
+      
         return view('frontend.business_contact_manager', $data);
     }
     public function sharingBusinessCard()
     {
-        $settings = Setting::first();
-        $data['title']          = __('main.sharing_business_card');
-        $data['og_title']       = 'Sharing Business Card | TaponLink';
+        $settings = Setting::first();      
         $data['faqs']           = DB::table('faqs')->where('status', 1)->orderBy('order_id', 'asc')->get();
-        $data['og_description'] = $settings->seo_meta_description;
-        $data['og_image']       = $settings->site_logo;
-        $data['meta_keywords']  = $settings->seo_keywords;
-        // $data['seo']            = Seo::where('page_slug', 'pricing')->first();
-        // $data['plans']          = Plan::where('status', '1')->get();
+        $data['row']            = CustomPage::where('url_slug', 'sharing-business-card')->where('is_active', 1)->firstOrFail();
+        $data['title']          = $data['row']->title;
+        $data['og_title']       = $data['row']->title;
+        $data['og_description'] = $data['row']->meta_description;
+        $data['og_image']       = $data['row']->meta_image;
+        $data['meta_keywords']  = $data['row']->seo_keywords;
+     
         return view('frontend.sharing_business_card', $data);
     }
+
+
+    public function emailsignature()
+    {
+        $settings = Setting::first();
+   
+        $data['partners']       = DB::table('partners')->where('status', 1)->orderBy('order_id', 'ASC')->get();
+
+        $data['row']            = CustomPage::where('url_slug', 'email-signature')->where('is_active', 1)->firstOrFail();
+        $data['title']          = $data['row']->title;
+        $data['og_title']       = $data['row']->title;
+        $data['og_description'] = $data['row']->meta_description;
+        $data['og_image']       = $data['row']->meta_image;
+        $data['meta_keywords']  = $data['row']->seo_keywords;
+
+        return view('frontend.email_signature', $data);
+    }
+
+
     public function businesscardscanner()
     {
         $settings = Setting::first();
-        $data['title']          = __('main.business_card_scanner');
-        $data['og_title']       = 'Business Card Scanner | TaponLink';
-        $data['faqs']           = DB::table('faqs')->where('status', 1)->orderBy('order_id', 'asc')->get();
-        $data['og_description'] = $settings->seo_meta_description;
-        $data['og_image']       = $settings->site_logo;
-        $data['meta_keywords']  = $settings->seo_keywords;
-        // $data['seo']            = Seo::where('page_slug', 'pricing')->first();
-        // $data['plans']          = Plan::where('status', '1')->get();
+   
+        $data['partners']       = DB::table('partners')->where('status', 1)->orderBy('order_id', 'ASC')->get();
+
+        $data['row']            = CustomPage::where('url_slug', 'business-card-scanner')->where('is_active', 1)->firstOrFail();
+        $data['title']          = $data['row']->title;
+        $data['og_title']       = $data['row']->title;
+        $data['og_description'] = $data['row']->meta_description;
+        $data['og_image']       = $data['row']->meta_image;
+        $data['meta_keywords']  = $data['row']->seo_keywords;
+
         return view('frontend.business_card_scanner', $data);
     }
     public function nfcbusinesscards()
     {
         $settings = Setting::first();
-        $data['title']          = __('main.nFC_business_cards');
-        $data['og_title']       = 'NFC Business Cards | TaponLink';
-        $data['og_description'] = $settings->seo_meta_description;
-        $data['og_image']       = $settings->site_logo;
-        $data['meta_keywords']  = $settings->seo_keywords;
         $data['partners']       = DB::table('partners')->where('status', 1)->orderBy('order_id', 'ASC')->get();
-        // $data['seo']            = Seo::where('page_slug', 'pricing')->first();
-        // $data['plans']          = Plan::where('status', '1')->get();
+
+        $data['row']            = CustomPage::where('url_slug', 'nfc-business-cards')->where('is_active', 1)->firstOrFail();
+        $data['title']          = $data['row']->title;
+        $data['og_title']       = $data['row']->title;
+        $data['og_description'] = $data['row']->meta_description;
+        $data['og_image']       = $settings->site_logo;
+        $data['meta_keywords']  = $data['row']->seo_keywords;
+
         return view('frontend.nfcbusinesscards', $data);
     }
 
@@ -488,19 +512,7 @@ class HomeController extends Controller
         return redirect()->back();
     }
 
-    public function emailsignature()
-    {
-        $settings = Setting::first();
-        $data['title']          = __('main.email_signature');
-        $data['og_title']       = 'Email Signature | TaponLink';
-        $data['og_description'] = $settings->seo_meta_description;
-        $data['og_image']       = $settings->site_logo;
-        $data['meta_keywords']  = $settings->seo_keywords;
-        $data['partners']       = DB::table('partners')->where('status', 1)->orderBy('order_id', 'ASC')->get();
-        // $data['seo']            = Seo::where('page_slug', 'pricing')->first();
-        // $data['plans']          = Plan::where('status', '1')->get();
-        return view('frontend.email_signature', $data);
-    }
+  
     public function feature($slug)
     {
         $settings = Setting::first();

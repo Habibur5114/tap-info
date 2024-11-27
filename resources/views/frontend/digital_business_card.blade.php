@@ -31,49 +31,15 @@
 <div class="digital-card-table-content pt-5">
     <div class="">
         <div class="mt-5">
-            <p class="above-title">Connect with your customerS, anytime, anywhere</p>
-            <h2 class="heading-92">The Digital Business Card</h2>
-            <p class="sub-heading">platform that helps you
-                stand out. <br> look good.
-            </p>
-            <p class="subheading---esig">Create, customize, and share digital business cards with HiHello, the most trusted digital branding platform.</p>
-        </div>
-
-        <div class="text-center pt-3">
-            <img src="{{asset('assets/images/digital_business_cards_hero.webp')}}" class="img-fluid" alt="">
-        </div>
-        <div class="text-center pb-3">
-            <button class="btn btn-lg btn-primary px-5">
-                {{__('main.create_card')}}
-            </button>
+            <p class="above-title">{{ $row->meta_title }}</p>
+            <h2 class="heading-92">{{ $row->title }}</h2>
+            
+            <p class="subheading---esig">{{ $row->meta_description }}</p>
         </div>
 
         <div class="pt-5 pb-8 mt-3">
             <div class="container">
-                <div class="heading text-center">
-                    <h3>What is a digital business card?</h3>
-                    <p class="vbg_body-text">A digital business card app is the modern way to exchange contact information. Also known as virtual and electronic business cards, digital business cards are highly customizable, interactive, simple to share, and cost-effective alternatives to physical cards.</p>
-                </div>
-                <div class="row mt-5">
-                    <div class="col-md-4">
-                        <div class="card text-center border-0">
-                            <h2 class="text-primary">1000+</h2>
-                            <h4>brands entrust HiHello business cards</h4>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="card text-center border-0">
-                            <h2 class="text-primary">15M+</h2>
-                            <h4>HiHello cards were received in the past year</h4>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="card text-center border-0">
-                            <h2 class="text-primary">7x</h2>
-                            <h4>How many more times likely new connections are to follow up</h4>
-                        </div>
-                    </div>
-                </div>
+                {!! nl2br($row->body) !!}
             </div>
         </div>
 
