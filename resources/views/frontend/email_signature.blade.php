@@ -29,20 +29,23 @@
 <!-- ======================= breadcrumb end  ============================ -->
 
 <!-- ======================= pricing start  ============================ -->
-<div class="sharing-card-content pt-3">
+<div class="sharing-card-content pt-5">
     <div class="container">
         <div class="row">
-            <div class="col-12 p-3 text-center">
-                <div class="mt-2">
-                    <p class="above-title mt-5">MAKE AN IMPRESSION WITH EVERY EMAIL</p>
-                    <h2 class="heading-92 mt-5">{{__('main.email_signature')}}</h2>
-                    <p class="subheading---esig mt-5">Transform each email into a polished, professional display of your contact information.</p>
+            <div class="col-md-12">
+                <div class="mt-5">
+                    <p class="above-title">{{ $row->meta_title }}</p>
+                    <h2 class="heading-92">{{ $row->title }}</h2>
+                    
+                    <p class="subheading---esig">{{ $row->meta_description }}</p>
                 </div>
-                <div class="pt-3 pb-3 text-center">
-                    <button class="btn btn-lg btn-primary px-5">
-                        {{__('main.create_card')}}
-                    </button>
+        
+                <div class="pt-5 pb-8 mt-3">
+                    <div class="container">
+                        {!! nl2br($row->body) !!}
+                    </div>
                 </div>
+               
             </div>
         </div>
     </div>
@@ -72,38 +75,6 @@
 </div>
 @endif
 
-<div class="pt-5 pb-8">
-    <div class="container">
-        <div class="row d-flex justify-content-center">
-            <div class="col-10">
-                <div class="heading text-center">
-                    <h3>Turn every email into a branding opportunity</h3>
-                    <p class="vbg_body-text">Build trust and recognition across every email you send with a professional signature. With HiHello, you can transform your business card into an engaging and interactive email signature that helps strengthen your brand and converts recipients into customers.</p>
-                </div>
-                <div class="row mt-5">
-                    <div class="col-md-4">
-                        <div class="card text-center border-0">
-                            <h2 class="text-primary">1000+</h2>
-                            <h4>brands entrust HiHello business cards</h4>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="card text-center border-0">
-                            <h2 class="text-primary">15M+</h2>
-                            <h4>HiHello cards were received in the past year</h4>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="card text-center border-0">
-                            <h2 class="text-primary">7x</h2>
-                            <h4>How many more times likely new connections are to follow up</h4>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
 
 <section class="mt-2 mb-5">
     <div class="hero-header text-center mt-5 mb-5">

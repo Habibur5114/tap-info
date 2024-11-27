@@ -91,6 +91,7 @@
                                                             id="content_1">{!! $row->content_1 !!}</textarea>
                                                 </div>
                                             </div>
+
                                             @if(!empty($row->image_1))
                                                 <img src="{{ asset($row->image_1) }}" width="150" height="150" alt="First Image" class="my-2 mx-3">
                                             @endif
@@ -148,6 +149,16 @@
                                                     class="form-control" placeholder="Meta Description">{{$row->meta_description}}</textarea>
                                             </div>
                                         </div>
+
+                                        <div class="col-12 mb-3">
+                                            @if(!empty($row->meta_image))
+                                            <img src="{{ asset($row->meta_image) }}" width="150" height="150" alt="First Image" class="my-2 mx-3">
+                                            <br>
+                                            @endif
+                                            <label for="content1" class="form-lable">{{ __('main.image') }} <span class="text-info">(Preferred Size 600x600 px )</span></label>
+                                            <input type="file" class="form-control" name="image" accept=".png,.jpg,.jpeg,.webp" />
+                                        </div>
+
                                         <div class="col-lg-4">
                                             <div class="form-group">
                                                 <button type="submit" class="btn btn-success">{{__('main.update')}}</button>

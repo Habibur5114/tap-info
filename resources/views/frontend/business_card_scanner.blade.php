@@ -28,102 +28,29 @@
 <!-- ======================= breadcrumb end  ============================ -->
 
 <!-- ======================= pricing start  ============================ -->
-<div class="sharing-card-content pt-3 pb-3">
+<div class="sharing-card-content pt-5">
     <div class="container">
-        <div class="row d-flex justify-content-center">
-            <div class="col-xl-8">
-                <div class="row">
-                    <div class="col-md-8 p-3">
-                        <div class="mt-2">
-                            <p class="above-title text-start">NEVER MISS AN OPPORTUNITY</p>
-                            <h2 class="heading-92 text-start">{{__('main.business_card_scanner')}}</h2>
-                            <p class="subheading---esig text-start">Instantly transcribe and sync paper business cards
-                                to your CRM with an AI-powered business card scanner.</p>
-                        </div>
-                        <div class="pb-3">
-                            <button class="btn btn-lg btn-primary px-5">
-                                {{__('main.try_for_free')}}
-                            </button>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="text-center text-lg-start">
-                            <img src="{{ asset('assets/front/images/card_scanner_banner.png') }}" class="img-fluid" alt=""
-                                width="400">
-                        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="mt-5">
+                    <p class="above-title">{{ $row->meta_title }}</p>
+                    <h2 class="heading-92">{{ $row->title }}</h2>
+                    
+                    <p class="subheading---esig">{{ $row->meta_description }}</p>
+                </div>
+        
+                <div class="pt-5 pb-8 mt-3">
+                    <div class="container">
+                        {!! nl2br($row->body) !!}
                     </div>
                 </div>
+               
             </div>
         </div>
     </div>
 </div>
 
-<div class="our_partner pt-3 pb-3 mt-5">
-    <div class="container">
-        <div class="row justify-content-center">
-            <div class="col-xl-8">
-                <div class="row d-flex align-items-center">
-                    <div class="col-md-7">
-                        <img src="{{ asset('assets/front/images/website1.webp') }}" class="img-fluid" alt="" width="300">
-                    </div>
-                    <div class="col-md-5 text-center text-md-start">
-                        <h1>Capture leads in seconds</h1>
-                        <p class="heading-5-0">
-                            You can text or email your digital business card from within the HiHello app. Either enter
-                            in an
-                            email or phone number—or choose someone from your phone’s address book—and send your digital
-                            business card with a tap!
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-<div class="pt-3 pb-3 mt-5">
-    <div class="container">
-        <div class="row justify-content-center">
-            <div class="col-xl-8">
-                <div class="row d-flex align-items-center">
-                    <div class="col-md-5">
-                        <h1>Powered by AI, verified by humans</h1>
-                        <p class="heading-5-0">
-                            Built on multiple AI models, HiHello’s business card scanner captures information in
-                            seconds. If our AI is unable to provide an absolutely perfect transcription, then a
-                            real-life human comes in and completes a final verification because there’s no room for
-                            error when it comes to your contacts.
-                        </p>
-                    </div>
-                    <div class="col-md-7 text-center">
-                        <img src="{{ asset('assets/front/images/website2.webp') }}" class="img-fluid" alt="" width="400">
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-<div class="our_partner pt-3 pb-3 mt-5">
-    <div class="container">
-        <div class="row justify-content-center">
-            <div class="col-xl-8">
-                <div class="row d-flex align-items-center">
-                    <div class="col-md-7 text-center text-md-start">
-                        <img src="{{ asset('assets/front/images/website3.webp') }}" alt="" width="300">
-                    </div>
-                    <div class="col-md-5 text-start">
-                        <h1>Powered by AI, verified by humans</h1>
-                        <p class="heading-5-0">
-                            Built on multiple AI models, HiHello’s business card scanner captures information in
-                            seconds. If our AI is unable to provide an absolutely perfect transcription, then a
-                            real-life human comes in and completes a final verification because there’s no room for
-                            error when it comes to your contacts.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
+
 
 <section class="mt-2 mb-5">
     <div class="hero-header text-center mt-5 mb-5">
