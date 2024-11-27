@@ -1,9 +1,9 @@
 @extends('frontend.layouts2.master')
 @section('content')
-    <div class="not_found pb-5">
+    <div class="not_found pt-5 pb-5">
         <div class="container">
             <div class="error_page text-center">
-                <div class="">
+                <div class="mb-2">
                     <img src="{{ asset('assets/404.png') }}" class="img-fluid" alt="">
                 </div>
                 <h2 class="fw-bold fs-2 text-dark">Opps! Page Not Found!</h2>

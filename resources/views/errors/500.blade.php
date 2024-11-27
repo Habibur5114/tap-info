@@ -1,6 +1,6 @@
 @extends('frontend.layouts2.master')
 @section('content')
-    <div class="not_found pb-5">
+    <div class="not_found pt-5 pb-5">
         <div class="container">
             <div class="error_page text-center">
                 <div class="">
