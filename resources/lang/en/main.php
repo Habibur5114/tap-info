@@ -520,4 +520,13 @@ return [
     'prd_cat_create_success' => 'Product Category Created Successfully',
     'product_category_edit' => 'Edit Product Category',
     'product_category_delete' => 'Product Category Deleted Successfully',
+    'add_product_variant' => 'Add Product Variant',
+    'color_code' => 'Color Code',
+    'stock_qty' => 'Stock Qty',
+    'extra_price' => 'Extra Price',
+    'variant_create_success' => 'Product Variant Created Successfully',
+    'variant_update_success' => 'Product Variant Updated Successfully',
+    'edit_product_variant' => 'Edit Product Variant',
+
+
 ];

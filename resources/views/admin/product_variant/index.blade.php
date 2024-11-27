@@ -1,4 +1,5 @@
 @extends('admin.layouts.master')
+@section('shop', 'menu-open')
 @section('product', 'active')
 
 @section('title') {{ $title ?? '' }} @endsection
@@ -15,7 +16,7 @@
                                         <h4 class="card-title">{{ $title }}</h4>
                                     </div>
                                     <div class="">
-                                        <a href="{{ route('admin.product.create') }}"
+                                        <a href="{{ route('admin.product-variant.create', $product_id) }}"
                                             class="btn btn-sm btn-primary">{{ __('main.add_new') }}</a>
                                     </div>
                                 </div>
@@ -25,9 +26,11 @@
                                     <thead>
                                         <tr>
                                             <th>SN</th>
+                                            <th>{{ __('main.image') }}</th>
                                             <th>{{ __('main.name') }}</th>
-                                            <th>{{ __('main.code') }}</th>
-                                            <th>{{ __('main.price') }}</th>
+                                            <th>{{ __('main.color_code') }}</th>
+                                            <th>{{ __('main.stock_qty') }}</th>
+                                            <th>{{ __('main.extra_price') }}</th>
                                             <th>{{ __('main.order_number') }}</th>
                                             <th>{{ __('main.status') }}</th>
                                             <th>{{ __('main.actions') }}</th>
@@ -38,10 +41,14 @@
                                             <tr>
                                                 <td>{{ $key + 1 }}</td>
                                                 <td>
+                                                    <img src="{{asset($row->image)}}" alt="" class="img-fluid" height="100" width="100">
+                                                </td>
+                                                <td>
                                                     {{ $row->name }}
                                                 </td>
-                                                <td>{{ $row->code }}</td>
-                                                <td>${{ number_format($row->price, 2) }}</td>
+                                                <td>{{ $row->color_code }}</td>
+                                                <td>{{ $row->stock_qty }}</td>
+                                                <td>${{ number_format($row->extra_price, 2) }}</td>
                                                 <td>{{ $row->order_id }}</td>
                                                 <td>
                                                     @if ($row->status == 1)
@@ -57,12 +64,7 @@
                                                             {{ __('main.actions') }}
                                                         </button>
                                                         <div class="dropdown-menu">
-                                                            <a href="{{route('admin.product-variant.index', $row->id)}}"
-                                                                class="dropdown-item">
-                                                                <i class="fa-regular fa-pen-to-square"></i>
-                                                                {{ __('main.product_variant') }}
-                                                            </a>
-                                                            <a href="{{route('admin.product.edit', $row->id)}}"
+                                                            <a href="{{route('admin.product-variant.edit', $row->id)}}"
                                                                 class="dropdown-item">
                                                                 <i class="fa-regular fa-pen-to-square"></i>
                                                                 {{ __('main.edit') }}
