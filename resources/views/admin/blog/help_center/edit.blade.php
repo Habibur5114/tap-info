@@ -87,7 +87,7 @@
                                                 <input type="file" name="logo" id="logo" class="form-control">
                                                 @if ($row->logo)
                                                     <img class="custom-img mt-2" src="{{ asset($row->logo) }}"
-                                                        alt="Paris" width="80" style="max-height: 80px">
+                                                        alt="Paris" width="80">
                                                 @endif
                                             </div>
                                         </div>
