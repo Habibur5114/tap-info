@@ -57,10 +57,21 @@
                                                             {{ __('main.actions') }}
                                                         </button>
                                                         <div class="dropdown-menu">
+                                                            <a href="{{route('admin.product-variant.index', $row->id)}}"
+                                                                class="dropdown-item">
+                                                                <i class="fa-regular fa-pen-to-square"></i>
+                                                                {{ __('main.product_variant') }}
+                                                            </a>
                                                             <a href="{{route('admin.product.edit', $row->id)}}"
-                                                                class="dropdown-item">{{ __('main.edit') }}</a>
+                                                                class="dropdown-item">
+                                                                <i class="fa-regular fa-pen-to-square"></i>
+                                                                {{ __('main.edit') }}
+                                                            </a>
                                                             <a href="#" id="deleteData"
-                                                                class="dropdown-item">{{ __('main.delete') }}</a>
+                                                                class="dropdown-item">
+                                                                <i class="fa-solid fa-trash-can"></i>
+                                                                {{ __('main.delete') }}
+                                                            </a>
                                                         </div>
                                                     </div>
                                                 </td>
