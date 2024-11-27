@@ -250,7 +250,7 @@
                                 <div class="card-body p-5">
                                     <div class="text-center">
                                         <h4 class="mb-4">
-                                            @if ($localLanguage == 'en') 
+                                            @if ($localLanguage == 'en')
                                                 {{$row->name}}
                                             @elseif($localLanguage == 'de')
                                                 {{$row->name_de}}
@@ -264,7 +264,7 @@
                                     </div>
                                     <ul class="fa-ul pricing-list mt-4">
                                         @foreach ($row->features as $feature)
-                                            @if ($localLanguage == 'en') 
+                                            @if ($localLanguage == 'en')
                                                 <li>{{$feature->feature_name}}</li>
                                             @elseif($localLanguage == 'de')
                                                 <li>{{$feature->feature_name_de}}</li>

@@ -2,6 +2,9 @@
     .mb_xl_8 {
         margin-bottom: 80px !important;
     }
+    .testimonial_sec {
+        padding: 50px 0px 80px 0px !important;
+    }
 }
 
 @media screen and (max-width:1199px) {
@@ -173,6 +176,15 @@
         max-height: none;
         inset: 4% -7% 0% auto;
     }
+    .bento-header.white {
+        position: absolute;
+        bottom: 23px;
+        margin: 0px 20px;
+    }
+
+
+
+
 }
 
 @media screen and (min-width:768px) {

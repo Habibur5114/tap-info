@@ -552,8 +552,7 @@ h6 {
 }
 
 .testimonial_sec {
-    padding: 50px 0px 80px 0px !important;
-    background: #fdfdfd;
+    background: #f8f8f8;
     overflow: hidden;
     margin-top: -4px;
 }
@@ -871,11 +870,12 @@ h6 {
 
 .feature-image-overlay {
     z-index: 1;
-    background-image: linear-gradient(360deg, #000000b3, #fff0 46%);
+    background-image: linear-gradient(360deg, #000000fc, #fff0 50%);
     width: 100%;
     height: 100%;
     position: absolute;
     inset: 0%;
+    padding: 20px;
 }
 
 .bento-text-box.feature-image {
@@ -1856,7 +1856,7 @@ button.accordion-button.collapsed {
 }
 
 .blog_sidebar .categorie_list {
-    height: 500px;
+    max-height: 500px;
     overflow: hidden;
     overflow-y: auto;
     padding-right: 10px;
@@ -1902,7 +1902,6 @@ button.accordion-button.collapsed {
     /* Or any other style */
 }
 
-
 .post_info span {
     font-size: 16px;
     color: #393939;
@@ -1919,11 +1918,9 @@ button.accordion-button.collapsed {
     color: #212121;
 }
 
-
 .slim .slim-file-hopper {
     cursor: pointer !important;
 }
-
 
 /* shop page */
 .page-link {
@@ -1940,7 +1937,6 @@ button.accordion-button.collapsed {
     justify-content: center;
     border: 1px solid #EEE;
 }
-
 
 .single_product .color_lists input[type=radio] {
     display: none;
