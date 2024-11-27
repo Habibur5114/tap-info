@@ -59,7 +59,7 @@
         <div class="card_preview m-3 overflow-hidden">
             <div class="position-relative bg-white">
                 <div class="morder_card cover_photo">
-                    <img src="assets/images/about.jpg" class="img-fluid w-100" alt="Cover">
+                    <img src="assets/images/user4.png" class="img-fluid w-100" alt="Cover">
                 </div>
                 <div class="logo morder_card_logo position-relative">
                     <img src="http://taponlink.local/assets/images/user.jpg" alt="Cover">

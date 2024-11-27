@@ -78,7 +78,7 @@
         <div class="card_preview bg-white m-3 overflow-hidden">
             <div class="position-relative">
                 <div class="cover_photo sleek_cover_photo">
-                    <img src="assets/images/about.jpg" class="img-fluid w-100" alt="Cover">
+                    <img src="assets/images/avatar.png" class="img-fluid w-100" alt="Cover">
                 </div>
             </div>
             <div class="profile_info sleek_profile_info shadow-sm">
