@@ -21,7 +21,8 @@
                                     class="card_header {{ $card->template_id == '2' ? 'card_shape2' : '' }} {{ $card->template_id == '3' ? 'card_shape3' : '' }}">
                                     <div class="card_profile h-100">
                                         @if ($card->cover_image)
-                                            <img src="{{ asset($card->cover_image) }}" class="img-fluid" alt="{{ $card->first_name }} {{ $card->last_name }}">
+                                            <img src="{{ asset($card->cover_image) }}" class="img-fluid"
+                                                alt="{{ $card->first_name }} {{ $card->last_name }}">
                                         @endif
                                     </div>
                                     @if ($card->template_id == '1')
@@ -40,7 +41,8 @@
                                             </svg>
                                             <div class="logo_1 position-absolute">
                                                 <img src="{{ $card->profile_image ? asset($card->profile_image) : asset('assets/images/user.jpg') }}"
-                                                    width="50" class="rounded" alt="{{ $card->first_name }} {{ $card->last_name }}">
+                                                    width="50" class="rounded"
+                                                    alt="{{ $card->first_name }} {{ $card->last_name }}">
                                             </div>
                                         </div>
                                     @endif
@@ -48,14 +50,17 @@
                                 @if ($card->template_id == '2')
                                     <div class="logo_2 text-right">
                                         <img src="{{ $card->profile_image ? asset($card->profile_image) : asset('assets/images/user.jpg') }}"
-                                            width="70" class="rounded-pill" alt="{{ $card->first_name }} {{ $card->last_name }}">
+                                            width="70" class="rounded-pill"
+                                            alt="{{ $card->first_name }} {{ $card->last_name }}">
                                     </div>
                                 @endif
-                                <div class="card_info {{ $card->template_id == '3' ? 'template_3' : '' }} {{ $card->template_id == '2' ? '' : 'mt-4' }}">
+                                <div
+                                    class="card_info {{ $card->template_id == '3' ? 'template_3' : '' }} {{ $card->template_id == '2' ? '' : 'mt-4' }}">
                                     @if ($card->template_id == '3')
                                         <div class="logo_3 mb-3 text-center">
                                             <img src="{{ $card->profile_image ? asset($card->profile_image) : asset('assets/images/user.jpg') }}"
-                                                width="60" class="rounded-pill" alt="{{ $card->first_name }} {{ $card->last_name }}">
+                                                width="60" class="rounded-pill"
+                                                alt="{{ $card->first_name }} {{ $card->last_name }}">
                                         </div>
                                     @endif
                                     <div class="">

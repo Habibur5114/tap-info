@@ -96,30 +96,6 @@
                         </a>
                     </li>
                 @endforeach
-                {{-- <li>
-                    <a href="#" class="d-flex  align-items-center">
-                        <i class="fas fa-globe"></i>
-                        Website
-                    </a>
-                </li>
-                <li>
-                    <a href="#" class="d-flex  align-items-center">
-                        <i class="fa fa-link"></i>
-                        Link
-                    </a>
-                </li>
-                <li>
-                    <a href="#" class="d-flex  align-items-center">
-                        <i class="fab fa-facebook"></i>
-                        Facebook
-                    </a>
-                </li>
-                <li>
-                    <a href="#" class="d-flex  align-items-center">
-                        <i class="fab fa-x-twitter"></i>
-                        Twitter
-                    </a>
-                </li> --}}
             </ul>
         </div>
     </div>
