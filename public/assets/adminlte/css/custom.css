@@ -177,7 +177,7 @@ td {
 }
 
 .grid_card .card_profile {
-    height: 220px !important;
+    height: 170px !important;
     background: rgb(143, 96, 222);
     color: rgb(255, 255, 255);
     position: relative;
@@ -218,7 +218,7 @@ td {
 
 .grid_card .card_header.card_shape3 {
     inset: 0px;
-    clip-path: circle(100% at 50% -12%);
+    clip-path: circle(100% at 50% -36%);
 }
 
 .grid_card .card_info.template_3 {
@@ -903,6 +903,19 @@ hr.divider {
     align-items: center;
 }
 
+.modal-header .back_btn {
+    background: #fafafa;
+    width: 40px;
+    height: 40px;
+    border-radius: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    margin: 0;
+    opacity: .5;
+}
+
 .modal-header .close {
     background: #fafafa;
     width: 40px;
@@ -1326,20 +1339,8 @@ div.dataTables_wrapper div.dataTables_length select {
     opacity: .7;
 }
 
-.sms_share .icon {
-    border: 1px solid #ddd;
-    width: 70px;
-    height: 70px;
-    margin: auto;
-    border-radius: 50px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 5px;
-}
 
-
-.sms_share .icon {
+.sms_share .icon, .email_share .icon {
     border: 1px solid #ddd;
     width: 80px;
     height: 80px;
@@ -1351,28 +1352,37 @@ div.dataTables_wrapper div.dataTables_length select {
     padding: 5px;
 }
 
-.sms_share h3 {
+.sms_share h3, .email_share h3 {
     font-size: 23px;
     color: #212121;
     font-weight: 600;
 }
 
-.sms_share p {
+.sms_share p, .email_share p{
     font-size: 16px;
     color: #777;
     font-weight: 400;
 }
 
-.sms_share .form-control {
+.sms_share .form-control, .email_share .form-control{
     padding: 14px 10px;
     border: 1px solid #cbcbcb;
     font-size: 15px;
 }
 
-.sms_share .btn {
+.sms_share .btn, .email_share .btn{
     padding: 14px 7px;
     font-size: 16px;
     font-weight: 500;
+}
+
+
+@media (max-width: 1400px) {
+    .grid_card .row-cols-xl-5>* {
+        -ms-flex: 0 0 20%;
+        flex: 0 0 25%;
+        max-width: 25%;
+    }
 }
 
 
@@ -1382,6 +1392,19 @@ div.dataTables_wrapper div.dataTables_length select {
         font-weight: 600;
         line-height: 29px;
         margin-top: 16px;
+    }
+    .grid_card .row-cols-xl-5>* {
+        -ms-flex: 0 0 20%;
+        flex: 0 0 33%;
+        max-width: 33%;
+    }
+}
+
+@media screen and (max-width:767px) {
+    .grid_card .row-cols-xl-5>* {
+        -ms-flex: 0 0 20%;
+        flex: 0 0 50%;
+        max-width: 50%;
     }
 }
 
@@ -1424,5 +1447,10 @@ div.dataTables_wrapper div.dataTables_length select {
     .card_tabs .nav-tabs .nav-link {
         padding: 0px 0px 5px 0px;
         margin: 7px 11px;
+    }
+    .grid_card .row-cols-xl-5>* {
+        -ms-flex: 0 0 20%;
+        flex: 0 0 100%;
+        max-width: 100%;
     }
 }

@@ -88,20 +88,31 @@
     {{-- Share modal --}}
     <script>
         $(document).ready(function() {
-            // Show the relevant section and hide profile_share when clicking .smsShare or .emailShare
+            function toggleBackButton() {
+                if ($('.sms_share').hasClass('d-block') || $('.email_share').hasClass('d-block')) {
+                    $('.back_btn').addClass('d-block').removeClass('d-none');
+                } else {
+                    $('.back_btn').addClass('d-none').removeClass('d-block');
+                }
+            }
             $('body').on('click', '.smsShare, .emailShare', function(e) {
                 e.stopPropagation();
                 const target = $(this).hasClass('smsShare') ? '.sms_share' : '.email_share';
                 $(target).addClass('d-block').removeClass('d-none');
                 $('.profile_share').addClass('d-none').removeClass('d-block');
+                toggleBackButton();
             });
+
             $('body').on('click', '.sms_share, .email_share', function(e) {
                 e.stopPropagation();
             });
+
             $('body').on('click', function() {
                 $('.sms_share, .email_share').addClass('d-none').removeClass('d-block');
                 $('.profile_share').addClass('d-block').removeClass('d-none');
+                toggleBackButton();
             });
+            $('.back_btn').addClass('d-none').removeClass('d-block');
         });
     </script>
 
