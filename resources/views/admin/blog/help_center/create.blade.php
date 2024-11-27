@@ -64,18 +64,7 @@
                                     enctype="multipart/form-data">
                                     @csrf
                                     <div class="row">
-                                        <div class="col-lg-12">
-                                            <div class="form-group">
-                                                <label for="featured"
-                                                    class="form-lable">{{ __('main.featured_post') }}</label>
-                                                <div class="custom-control custom-switch">
-                                                    <input type="checkbox" name="is_feature_post" id="featured"
-                                                        class="custom-control-input" value="1">
-                                                    <label class="custom-control-label" for="featured">Yes</label>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-12">
+                                        <div class="col-lg-6">
                                             <div class="form-group">
                                                 <label for="logo" class="form-lable">{{ __('main.logo') }} <span
                                                         class="text-danger">*</span></label>
@@ -83,6 +72,9 @@
                                                     required>
                                             </div>
                                         </div>
+                                    </div>
+                                    <div class="row">
+
                                         <div class="col-lg-6">
                                             <div class="form-group">
                                                 <label for="title" class="form-lable">{{ __('main.title') }} <span
