@@ -492,7 +492,6 @@ return [
     'product_view' => 'Product View',
     'product_edit' => 'Product Edit',
     'plan_name' => 'Plan Name',
-    'no_of_vcards' => 'No Of vCards',
     'package_limitations' => 'Package Limitations',
     'self_branding' => 'Self Branding',
     'digital_wallet' => 'Digital Wallet',

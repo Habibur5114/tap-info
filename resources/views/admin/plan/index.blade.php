@@ -36,7 +36,7 @@
                                             <th>{{ __('main.actions') }}</th>
                                         </tr>
                                     </thead>
-                                    {{-- <tfoot>
+                                    <tfoot>
                                         <tr>
                                             <th>SN</th>
                                             <th>{{ __('main.name') }}</th>
@@ -49,17 +49,13 @@
                                             <th>{{ __('main.status') }}</th>
                                             <th>{{ __('main.actions') }}</th>
                                         </tr>
-                                    </tfoot> --}}
+                                    </tfoot>
                                     <tbody>
                                         @foreach ($plan as $key => $row)
                                             <tr>
                                                 <td>{{ $key + 1 }}</td>
                                                 <td>
-                                                    @if (checkFrontLanguageSession() == 'en')
-                                                        {{ $row->name }}
-                                                    @elseif(checkFrontLanguageSession() == 'de')
-                                                        {{ $row->name_de }}
-                                                    @endif
+                                                    {{ $row->name }} ({{ $row->frequency == 1 ? 'Monthly' : 'Yearly' }})
                                                 </td>
                                                 <td>{{ $row->currency }}{{ number_format($row->price, 2) }}</td>
                                                 <td>{{ $row->no_of_vcards }}</td>

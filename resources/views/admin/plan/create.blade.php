@@ -40,19 +40,7 @@
                                                             class="form-control" required>
                                                     </div>
                                                 </div>
-                                                <div class="col-6">
-                                                    <div class="form-group">
-                                                        <label for="" class="form-label">{{__('main.currency')}} <span
-                                                                class="text-danger">*</span></label>
-                                                        <select name="currency_id" id="" class="form-control"
-                                                            required>
-                                                            <option value="" class="d-none">{{__('main.select')}}</option>
-                                                            @foreach ($currency as $data)
-                                                                <option value="{{$data->id}}">{{$data->symbol}}</option>
-                                                            @endforeach
-                                                        </select>
-                                                    </div>
-                                                </div>
+                                             
                                                 <div class="col-6">
                                                     <div class="form-group">
                                                         <label for="" class="form-label">{{__('main.plan_price')}} <span
@@ -134,16 +122,12 @@
                                                 <div class="col-12">
                                                     <div class="form-group">
                                                         <div class="row d-flex">
-                                                            <div class="col-6">
-                                                                <label for="" class="form-label">{{__('main.feature')}} (English)</label>
+                                                            <div class="col-12">
+                                                                <label for="" class="form-label">{{__('main.feature')}}</label>
                                                                 <input type="text" name="feature_name[]" id="feature_name"
                                                                     class="form-control" placeholder="{{__('main.feature')}}">
                                                             </div>
-                                                            <div class="col-6">
-                                                                <label for="" class="form-label">{{__('main.feature')}} (German)</label>
-                                                                <input type="text" name="feature_name_de[]" id="feature_name_de"
-                                                                    class="form-control" placeholder="{{__('main.feature')}}">
-                                                            </div>
+                                                            
                                                         </div>
                                                         <div class="text-right mt-1">
                                                             <button type="button"
@@ -181,7 +165,7 @@
                         <div class="form-group">
                             <div class="row d-flex">
                                 <div class="col-12">
-                                    <label for="" class="form-label">{{__('main.feature')}} (English)</label>
+                                    <label for="" class="form-label">{{__('main.feature')}} </label>
                                     <input type="text" name="feature_name[]" id="feature_name" required
                                         class="form-control" placeholder="{{__('main.feature')}}">
                                           <button type="button" class="removeFeature btn rounded-0 border-0 btn-danger btn-sm py-0 px-2">

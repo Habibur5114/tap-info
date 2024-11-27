@@ -313,7 +313,7 @@ class HomeController extends Controller
         $data['og_image']       = $settings->site_logo;
         $data['meta_keywords']  = $settings->seo_keywords;
         // $data['seo']            = Seo::where('page_slug', 'pricing')->first();
-        $data['plans']          = Plan::with('features')->where('status', '1')->get();
+        $data['plans']          = Plan::with('features')->where('status', '1')->orderBy('order_number','asc')->get();
         // dd($data['plans']);
         return view('frontend.pricing', $data);
     }
@@ -328,6 +328,26 @@ class HomeController extends Controller
         // $data['seo']            = Seo::where('page_slug', 'pricing')->first();
         // $data['plans']          = Plan::where('status', '1')->get();
         return view('frontend.help_center', $data);
+    }
+
+    public function helpCenterCategory(){
+        $settings = Setting::first();
+        $data['title']          = __('main.help_center');
+        $data['og_title']       = 'Help Center | TaponLink';
+        $data['og_description'] = $settings->seo_meta_description;
+        $data['og_image']       = $settings->site_logo;
+        $data['meta_keywords']  = $settings->seo_keywords;
+        return view('frontend.help_center_category', $data);
+    }
+
+    public function helpCenterDetails(){
+        $settings = Setting::first();
+        $data['title']          = __('main.help_center');
+        $data['og_title']       = 'Help Center | TaponLink';
+        $data['og_description'] = $settings->seo_meta_description;
+        $data['og_image']       = $settings->site_logo;
+        $data['meta_keywords']  = $settings->seo_keywords;
+        return view('frontend.help_center_details', $data);
     }
 
     public function digitalBusinessCards()

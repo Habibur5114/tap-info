@@ -16,7 +16,7 @@ class PlanController extends Controller
 {
     public  function index(){
         $data['title'] = __('main.plan');
-        $data['plan'] = Plan::get();
+        $data['plan'] = Plan::orderBy('order_number','asc')->get();
         return view('admin.plan.index', $data);
     }
     public  function create(){
@@ -28,25 +28,22 @@ class PlanController extends Controller
     public  function store(Request $request){
         $request->validate([
             'name' => 'required',
-            'name_de' => 'nullable',
+
             'no_of_vcards' => 'required',
             'currency_id' => 'required',
             'price' => 'required',
             'frequency' => 'required',
             'day' => 'required',
-            'feature_name_de.*' => 'required_with:feature_name.*',
-        ], [
-            'feature_name_de.*.required_with' => 'If you filled the Feature Name in English, you must also fill the Feature Name in German.',
-        ]);
+         
+        ]
+    
+    );
 
         DB::beginTransaction();
         try {
             $plan                   = new Plan();
             $plan->name	            = $request->name;
-            $plan->name_de	        = $request->name_de;
             $plan->no_of_vcards	    = $request->no_of_vcards;
-            $plan->currency_id	    = $request->currency_id;
-            $plan->currency	        = getCurrencySymbol($request->currency_id);
             $plan->price	        = $request->price;
             $plan->status	        = $request->status ?? 1;
             $plan->frequency        = $request->frequency;
@@ -57,15 +54,14 @@ class PlanController extends Controller
             $plan->order_number     = $request->order_number ?? plan::max('order_number') + 1;
             $plan->save();
 
-            if ($request->has('feature_name') || $request->has('feature_name_de')) {
+            if ($request->has('feature_name')) {
                 $featureNames = $request->input('feature_name');
-                $featureNamesDe = $request->input('feature_name_de', []);
+              
 
                 foreach ($featureNames as $index => $featureName) {
                     $feature = new PlanFeature();
                     $feature->plan_id = $plan->id;
-                    $feature->feature_name = $featureName;
-                    $feature->feature_name_de = $featureNamesDe[$index] ?? null;
+                    $feature->feature_name = $featureName;       
                     $feature->save();
                 }
             }
@@ -92,28 +88,22 @@ class PlanController extends Controller
     public  function update($id, Request $request){
         $request->validate([
             'name' => 'required',
-            'name_de' => 'required',
+
             'no_of_vcards' => 'required',
-            'currency_id' => 'required',
             'price' => 'required',
             'frequency' => 'required',
             'day' => 'required',
-            'feature_name_de.*' => 'required_with:feature_name.*',
-        ], [
-            'feature_name_de.*.required_with' => 'If you filled the Feature Name in English, you must also fill the Feature Name in German.',
-        ]);
+   
+        ]
+    );
 
         DB::beginTransaction();
         try {
             $plan                   = Plan::find($id);
             $plan->name	            = $request->name;
-            $plan->name_de	        = $request->name_de;
+     
             $plan->no_of_vcards	    = $request->no_of_vcards;
-            $plan->currency_id	    = $request->currency_id;
-            if(isset($request->currency_id) && !empty($request->currency_id))
-            {
-                $plan->currency	        = getCurrencySymbol($request->currency_id);
-            }
+          
             $plan->price	        = $request->price;
             $plan->frequency        = $request->frequency;
             $plan->day	            = $request->day;
@@ -127,15 +117,15 @@ class PlanController extends Controller
 
             PlanFeature::where('plan_id', $id)->delete();
 
-            if ($request->has('feature_name') || $request->has('feature_name_de')) {
+            if ($request->has('feature_name')) {
                 $featureNames = $request->input('feature_name');
-                $featureNamesDe = $request->input('feature_name_de', []);
+              
 
                 foreach ($featureNames as $index => $featureName) {
                     $feature = new PlanFeature();
                     $feature->plan_id = $plan->id;
                     $feature->feature_name = $featureName;
-                    $feature->feature_name_de = $featureNamesDe[$index] ?? null;
+                 
                     $feature->save();
                 }
             }

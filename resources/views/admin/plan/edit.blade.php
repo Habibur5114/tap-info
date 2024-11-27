@@ -45,24 +45,11 @@
                                             <div class="row">
                                                 <div class="col-6">
                                                     <div class="form-group">
-                                                        <label for="" class="form-label">{{ __('main.plan_name') }}
-                                                            (English)<span
-                                                                class="text-danger">*</span></label>
-                                                        <input type="text" name="name" id=""
-                                                            placeholder="{{ __('main.plan_name') }}" class="form-control"
-                                                            value="{{ $row->name }}" required>
+                                                        <label for="" class="form-label">{{ __('main.plan_name') }}<span class="text-danger">*</span></label>
+                                                        <input type="text" name="name" id="" placeholder="{{ __('main.plan_name') }}" class="form-control" value="{{ $row->name }}" required>
                                                     </div>
                                                 </div>
-                                                <div class="col-6">
-                                                    <div class="form-group">
-                                                        <label for="" class="form-label">{{ __('main.plan_name') }}
-                                                            (German)<span
-                                                                class="text-danger">*</span></label>
-                                                        <input type="text" name="name_de" id=""
-                                                            placeholder="{{ __('main.plan_name') }}" class="form-control"
-                                                            value="{{ $row->name_de }}" required>
-                                                    </div>
-                                                </div>
+                                           
                                                 <div class="col-6">
                                                     <div class="form-group">
                                                         <label for=""
@@ -73,24 +60,7 @@
                                                             class="form-control" value="{{ $row->no_of_vcards }}" required>
                                                     </div>
                                                 </div>
-                                                <div class="col-6">
-                                                    <div class="form-group">
-                                                        <label for="" class="form-label">{{ __('main.currency') }}
-                                                            <span
-                                                                class="text-danger">*</span></label>
-                                                        <select name="currency_id" id="" class="form-control"
-                                                            required>
-                                                            <option value="" class="d-none">{{ __('main.select') }}
-                                                            </option>
-                                                            @foreach ($currency as $data)
-                                                                <option value="{{ $data->id }}"
-                                                                    {{ $row->currency_id == $data->id ? 'selected' : '' }}>
-                                                                    {{ $data->symbol }}
-                                                                </option>
-                                                            @endforeach
-                                                        </select>
-                                                    </div>
-                                                </div>
+                                               
                                                 <div class="col-6">
                                                     <div class="form-group">
                                                         <label for=""
@@ -208,32 +178,21 @@
                                                     <div class="form-group" id="oldFeature">
                                                         @foreach ($features as $feature)
                                                             <div class="row d-flex externalField mb-3">
-                                                                <div class="col-6">
+                                                                <div class="col-12">
                                                                     <label for=""
-                                                                        class="form-label">{{ __('main.feature') }}
-                                                                        (English)</label>
+                                                                        class="form-label">{{ __('main.feature') }} </label>
                                                                     <input type="text" name="feature_name[]"
                                                                         id="feature_name"
                                                                         value="{{ $feature->feature_name }}"
                                                                         class="form-control"
                                                                         placeholder="{{ __('main.feature') }}" required>
-                                                                </div>
-                                                                <div class="col-6">
-                                                                    <label for=""
-                                                                        class="form-label w-100 d-flex justify-content-between align-items-center"
-                                                                        style="margin-top: 2.5px;">
-                                                                        <span>{{ __('main.feature') }} (German) </span>
+
                                                                         <button type="button"
-                                                                            class="removeOldFeature btn rounded-0 border-0 btn-danger btn-sm py-0 px-2">
-                                                                            <i class="fa fa-times"></i>
-                                                                        </button>
-                                                                    </label>
-                                                                    <input type="text" name="feature_name_de[]"
-                                                                        id="feature_name_de"
-                                                                        value="{{ $feature->feature_name_de }}"
-                                                                        class="form-control"
-                                                                        placeholder="{{ __('main.feature') }}" required>
+                                                                        class="removeOldFeature btn rounded-0 border-0 btn-danger btn-sm py-0 px-2">
+                                                                        <i class="fa fa-times"></i>
+                                                                    </button>
                                                                 </div>
+                                                               
                                                             </div>
                                                         @endforeach
                                                         <div class="text-right mt-1">
@@ -272,21 +231,15 @@
                 <div class="col-12 externalField">
                     <div class="form-group">
                         <div class="row d-flex">
-                            <div class="col-6">
+                            <div class="col-12">
                                 <label for="" class="form-label">{{ __('main.feature') }} (English)</label>
                                 <input type="text" name="feature_name[]" id="feature_name" required
                                     class="form-control" placeholder="{{ __('main.feature') }}">
-                            </div>
-                            <div class="col-6">
-                                <label for="" class="form-label w-100 d-flex justify-content-between align-items-center" style="margin-top: 2.5px;">
-                                    <span>{{ __('main.feature') }} (German) </span>
-                                        <button type="button" class="removeFeature btn rounded-0 border-0 btn-danger btn-sm py-0 px-2">
+                                    <button type="button" class="removeFeature btn rounded-0 border-0 btn-danger btn-sm py-0 px-2">
                                             <i class="fa fa-times"></i>
                                         </button>
-                                </label>
-                                <input type="text" name="feature_name_de[]" id="feature_name_de" required
-                                    class="form-control" placeholder="{{ __('main.feature') }}">
                             </div>
+                            
                         </div>
 
                     </div>

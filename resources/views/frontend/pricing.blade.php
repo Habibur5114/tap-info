@@ -13,7 +13,7 @@
 @endsection
 @push('style')
     <style>
-
+.price_list li{font-size: 14px; margin-bottom: 8px; font-weight: 600;}
 
     </style>
 @endpush
@@ -75,19 +75,17 @@
                             </div>
                             <hr>
                             <div class="pricing-list-wrapper py-4">
-                                @foreach ($item->features as $feature)
-                                    <div class="pricing-feature mb-2 d-flex align-items-center">
-                                        <div class="checkmark-wrapper me-2">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
-                                                viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                                                class="lucide lucide-check">
-                                                <path d="M20 6 9 17l-5-5" />
-                                            </svg>
-                                        </div>
-                                        <div class="pricing-listed-feature">{{$feature->feature_name ?? null}}</div>
-                                    </div>
-                                @endforeach
+                                <ul class="list-unstyled price_list">
+                                    <li>Digital Wallet: {{ $item->digital_wallet == 1 ? 'Yes' : 'No' }} </li>
+                                    <li>Self Branding: {{ $item->self_branding == 1 ? 'Yes' : 'No' }}</li>
+                                    <li>Analytics: {{ $item->analytics == 1 ? 'Yes' : 'No' }}</li>
+                                    @foreach ($item->features as $feature)
+                                    <li>{{$feature->feature_name ?? ''}}</li>
+                                    
+                                @endforeach                                   
+                                   
+                                </ul>
+                            
 
 
                             </div>
