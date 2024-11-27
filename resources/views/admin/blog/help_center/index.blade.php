@@ -18,10 +18,9 @@
                                     </div>
                                     <div class="col-6">
                                         <div class="float-right">
-                                            @if (Auth::user()->can('admin.help-center.view'))
+                                            @if (Auth::user()->can('admin.help-center.create'))
                                                 <a href="{{ route('admin.help-center.create') }}"
-                                                    class="btn btn-primary btn-sm">Add
-                                                    New</a>
+                                                    class="btn btn-primary btn-sm">Add New </a>
                                             @endif
                                         </div>
                                     </div>
@@ -67,14 +66,14 @@
                                                             </button>
                                                             <div class="dropdown-menu">
 
-                                                                @if (Auth::user()->can('admin.help-center.view'))
+                                                                @if (Auth::user()->can('admin.help-center.edit'))
                                                                     <a href="{{ route('admin.help-center.edit', $row->id) }}"
                                                                         class="dropdown-item">
                                                                         <i class="fa-regular fa-pen-to-square"></i> Edit
                                                                     </a>
                                                                 @endif
 
-                                                                @if (Auth::user()->can('admin.help-center.view'))
+                                                                @if (Auth::user()->can('admin.help-center.delete'))
                                                                     <a href="{{ route('admin.help-center.delete', $row->id) }}"
                                                                         id="deleteData" class="dropdown-item">
                                                                         <i class="fa-solid fa-trash-can"></i> Delete

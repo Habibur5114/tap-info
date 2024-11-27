@@ -72,9 +72,6 @@
                                                     required>
                                             </div>
                                         </div>
-                                    </div>
-                                    <div class="row">
-
                                         <div class="col-lg-6">
                                             <div class="form-group">
                                                 <label for="title" class="form-lable">{{ __('main.title') }} <span
@@ -111,7 +108,9 @@
                                                 <textarea name="short_description" class="form-control" required>{{ old('short_description') }}</textarea>
                                             </div>
                                         </div>
+                                    </div>
 
+                                    <div class="row">                                        
                                         <div class="col-lg-4">
                                             <div class="form-group">
                                                 <button type="submit"
@@ -119,6 +118,11 @@
                                             </div>
                                         </div>
                                     </div>
+
+                        
+
+                                        
+                                   
                                 </form>
                             </div>
 

@@ -28,9 +28,7 @@ class HelpCenterController extends Controller
     public function index()
     {
 
-        if (is_null($this->user) || !$this->user->can('admin.help-center.view')) {
-            abort(403, 'Sorry !! You are Unauthorized.');
-        }
+      
 
         $data['title']  = 'Help Center';
         $data['rows']   =  HelpCenter::orderBy('order_id', 'asc')->get();
@@ -41,20 +39,14 @@ class HelpCenterController extends Controller
     public function create()
     {
 
-        if (is_null($this->user) || !$this->user->can('admin.help-center.create')) {
-            abort(403, 'Sorry !! You are Unauthorized.');
-        }
-
+        
         $data['title']  = __('main.help_center_create');
         return view('admin.blog.help_center.create', compact('data'));
     }
 
     public function store(Request $request)
     {
-        // dd($request->all());
-        if (is_null($this->user) || !$this->user->can('admin.help-center.store')) {
-            abort(403, 'Sorry !! You are Unauthorized.');
-        }
+       
 
         DB::beginTransaction();
         $this->validate($request, [
@@ -102,9 +94,7 @@ class HelpCenterController extends Controller
 
     public function edit($id)
     {
-        if (is_null($this->user) || !$this->user->can('admin.help-center.edit')) {
-            abort(403, 'Sorry !! You are Unauthorized.');
-        }
+        
 
         $data['title'] = __('main.help_center_edit');
         $data['row'] = HelpCenter::find($id);
@@ -113,9 +103,7 @@ class HelpCenterController extends Controller
 
     public function update(Request $request, $id)
     {
-        if (is_null($this->user) || !$this->user->can('admin.help-center.update')) {
-            abort(403, 'Sorry !! You are Unauthorized.');
-        }
+     
 
         $this->validate($request, [
             'logo'             => 'nullable',
@@ -166,9 +154,7 @@ class HelpCenterController extends Controller
 
     public function delete($id)
     {
-        if (is_null($this->user) || !$this->user->can('admin.help-center.delete')) {
-            abort(403, 'Sorry !! You are Unauthorized.');
-        }
+        
 
 
         DB::beginTransaction();
