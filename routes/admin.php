@@ -36,6 +36,7 @@ use App\Http\Controllers\Admin\FaqCategoryController;
 use App\Http\Controllers\Admin\HomeContentController;
 use App\Http\Controllers\Admin\LanguageController as AdminLanguageController;
 use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\ProductVariantController;
 use App\Http\Controllers\Admin\SeoController;
 use App\Http\Controllers\Admin\SettingsController as AdminSettingsController;
 use App\Http\Controllers\SliderController;
@@ -453,6 +454,15 @@ Route::middleware('setLanguage')->group(function () {
             Route::post('/store', [ProductController::class, 'store'])->name('store');
             Route::get('/edit/{id}', [ProductController::class, 'edit'])->name('edit');
             Route::post('/update/{id}', [ProductController::class, 'update'])->name('update');
+        });
+        //product variant
+        Route::group(['prefix' => 'product-variant', 'as' => 'product-variant.'], function(){
+            Route::get('/{id}', [ProductVariantController::class, 'index'])->name('index');
+            Route::get('/create', [ProductVariantController::class, 'create'])->name('create');
+            Route::post('/store', [ProductVariantController::class, 'store'])->name('store');
+            Route::get('/edit/{id}', [ProductVariantController::class, 'edit'])->name('edit');
+            Route::post('/update/{id}', [ProductVariantController::class, 'update'])->name('delete');
+            Route::get('/delete/{id}', [ProductVariantController::class, 'delete'])->name('delete');
         });
 
         // transaction
