@@ -28,6 +28,10 @@
             content: "";
             margin-left: .5rem;
         }
+        .input-group .input-group-text {
+            border-top-right-radius: 0px;
+            border-bottom-right-radius: 0px;
+        }
     </style>
 @endpush
 
@@ -76,9 +80,15 @@
                                         <div class="col-lg-6">
                                             <div class="form-group">
                                                 <label for="price" class="form-label">{{ __('main.price') }} <span class="text-danger">*</span></label>
-                                                <input type="number" name="price" id="price"
+                                                <div class="input-group">
+                                                    <span class="input-group-text">$</span>
+                                                    <input type="number" name="price" id="price"
+                                                           value="{{ old('price', $product->price) }}" class="form-control"
+                                                           placeholder="{{__('main.price_placeholder')}}" step=".01" required>
+                                                </div>
+                                                {{-- <input type="number" name="price" id="price"
                                                        value="{{ old('price', $product->price) }}" class="form-control"
-                                                       placeholder="{{ __('main.price_placeholder') }}" step=".01" required>
+                                                       placeholder="{{ __('main.price_placeholder') }}" step=".01" required> --}}
                                             </div>
                                         </div>
                                         <div class="col-lg-6">

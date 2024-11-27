@@ -486,8 +486,8 @@ return [
     'price_placeholder' => 'Price',
     'product_create_error' => 'An unexpected error occured while create product',
     'product_update_error' => 'An unexpected error occured while update product',
-    'product_create_success' => 'Product Created Successfully',
-    'product_update_success' => 'Product Updated Successfully',
+    'product_created_successfully' => 'Product Created Successfully',
+    'product_updated_successfully' => 'Product Updated Successfully',
     'product_delete_success' => 'Product Deleted Successfully',
     'product_view' => 'Product View',
     'product_edit' => 'Product Edit',
@@ -510,5 +510,8 @@ return [
     'yess' => 'Yes',
     'noo' => 'No',
     'no_of_days' => 'No Of Days',
+    'help_center_create' => 'Help Center Create',
+    'help_center_edit' => 'Help Center Edit',
+    'product_variant' => 'Product variant',
 
 ];

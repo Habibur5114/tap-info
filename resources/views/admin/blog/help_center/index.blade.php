@@ -1,5 +1,5 @@
 @extends('admin.layouts.master')
-@section('helpCenterDropdown', 'menu-open')
+@section('blogDropdown', 'menu-open')
 @section('help-center', 'active')
 
 @section('title') {{ $data['title'] ?? '' }} @endsection
@@ -18,7 +18,7 @@
                                     </div>
                                     <div class="col-6">
                                         <div class="float-right">
-                                            @if (Auth::user()->can('admin.help-center.index'))
+                                            @if (Auth::user()->can('admin.help-center.view'))
                                                 <a href="{{ route('admin.help-center.create') }}"
                                                     class="btn btn-primary btn-sm">Add
                                                     New</a>
@@ -33,11 +33,11 @@
                                     <thead>
                                         <tr>
                                             <th width="5%">SL</th>
-                                            <th width="15%">Featured Image</th>
-                                            <th width="25%">Post Title</th>
-                                            <th width="10%">Date</th>
-                                            <th width="10%">Feature Post</th>
-                                            <th width="10%">Published Status</th>
+                                            <th width="15%">Logo</th>
+                                            <th width="25%">Title</th>
+                                            <th width="10%">Short Description</th>
+                                            <th width="10%">Order</th>
+                                            <th width="10%">Status</th>
                                             <th width="10%">Action</th>
                                         </tr>
                                     </thead>
@@ -47,22 +47,16 @@
                                                 <tr>
                                                     <td>{{ $key + 1 }}</td>
                                                     <td><img class="img-thumbnail zoomable-image"
-                                                            src="{{ asset($row->image) }}" width="80"
+                                                            src="{{ asset($row->logo) }}" width="80"
                                                             style="max-height: 80px" alt="No Image"></td>
                                                     <td>{{ $row->title }}</td>
-                                                    <td>{{ date('d M Y', strtotime($row->created_at)) }}</td>
-                                                    <td>
-                                                        @if ($row->is_feature_post == 1)
-                                                            <span class="text-success">Yes</span>
-                                                        @else
-                                                            <span class="text-danger">No</span>
-                                                        @endif
-                                                    </td>
+                                                    <td>{{ $row->short_description }}</td>
+                                                    <td>{{ $row->order_id }}</td>
                                                     <td>
                                                         @if ($row->status == 1)
-                                                            <span class="text-success">Published</span>
+                                                            <span class="text-success">Active</span>
                                                         @else
-                                                            <span class="text-danger">Unpublished</span>
+                                                            <span class="text-danger">Inactive</span>
                                                         @endif
                                                     </td>
                                                     <td>
@@ -73,14 +67,14 @@
                                                             </button>
                                                             <div class="dropdown-menu">
 
-                                                                @if (Auth::user()->can('admin.help-center.index'))
+                                                                @if (Auth::user()->can('admin.help-center.view'))
                                                                     <a href="{{ route('admin.help-center.edit', $row->id) }}"
                                                                         class="dropdown-item">
                                                                         <i class="fa-regular fa-pen-to-square"></i> Edit
                                                                     </a>
                                                                 @endif
 
-                                                                @if (Auth::user()->can('admin.help-center.index'))
+                                                                @if (Auth::user()->can('admin.help-center.view'))
                                                                     <a href="{{ route('admin.help-center.delete', $row->id) }}"
                                                                         id="deleteData" class="dropdown-item">
                                                                         <i class="fa-solid fa-trash-can"></i> Delete

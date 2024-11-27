@@ -6,9 +6,14 @@
 @section('content')
     <div class="content">
         <div class="container-fluid">
+
+            <div class="text-center pt-5">
+                <h4 class="mb-0 fs-4 fw-bold text-muted">Welcome to your cards page!</h4>
+            </div>
+
             <div class="grid_card pt-5">
                 <div
-                    class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-3 row-cols-lg-3 row-cols-xl-4 row-cols-xxl-5 d-flex justify-content-center">
+                    class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-3 row-cols-lg-3 row-cols-xl-5 d-flex justify-content-center">
                     @foreach ($cards as $card)
                         <div class="col mb-5">
                             <div class="card h-100 position-relative">
@@ -78,8 +83,8 @@
             </div>
             <div class="row">
                 <div class="col-12 text-center mt-5 mb-5">
-                    <a href="{{ route('user.card.create') }}" class="btn btn-primary rounded-2 px-4 py-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                    <a href="{{ route('user.card.create') }}" class="btn btn-primary rounded-2 px-5 py-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                             stroke-linejoin="round" class="lucide lucide-plus">
                             <path d="M5 12h14" />

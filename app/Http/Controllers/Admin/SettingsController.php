@@ -211,6 +211,18 @@ class SettingsController extends Controller
                 // $request->site_logo->move(public_path('uploads/logo'), $site_logo);
                 // $setting->site_logo    = $site_logo;
             }
+            if ($request->help_center_image) {
+                $help_center_image = $request->file('help_center_image');
+                $base_name = preg_replace('/\..+$/', '', $help_center_image->getClientOriginalName());
+                $base_name = explode(' ', $base_name);
+                $base_name = implode('-', $base_name);
+                $base_name = Str::lower($base_name);
+                $image_name = $base_name . "-" . uniqid() . "." . $help_center_image->getClientOriginalExtension();
+                $file_path = '/uploads/help_center';
+                $help_center_image->move(public_path($file_path), $image_name);
+                $setting->help_center_image = $file_path . '/' . $image_name;
+
+            }
             $setting->update();
 
             $double_site_name = str_replace('"', '', trim($request->site_name, '"'));
