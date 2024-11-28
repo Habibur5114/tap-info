@@ -5,7 +5,9 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\ProductCategory;
 use App\Models\Products;
+use Illuminate\Support\Facades\File;
 use Brian2694\Toastr\Facades\Toastr;
+use DB;
 use Illuminate\Http\Request;
 
 class ProductController extends Controller
@@ -93,6 +95,27 @@ class ProductController extends Controller
             return back();
         }
         Toastr::success(__('main.product_updated_successfully'), 'Success', ["positionClass" => "toast-top-right"]);
+        return redirect()->route('admin.product.index');
+    }
+
+    public function delete($id)
+    {
+        
+
+        try {
+            $product = Products::find($id);
+            if ($product->colors()->count() > 0) {
+                DB::rollback();
+                Toastr::error(__('main.product_has_colors'), 'Error', ["positionClass" => "toast-top-right"]);
+                return redirect()->route('admin.product.index');
+            }
+            $product->delete();
+
+        } catch (\Exception $e) {
+            Toastr::error(__('main.delete_error'), 'Error', ["positionClass" => "toast-top-right"]);
+            return redirect()->route('admin.product.index');
+        }
+        Toastr::success(__('main.product_delete_success'), 'Success', ["positionClass" => "toast-top-right"]);
         return redirect()->route('admin.product.index');
     }
 }

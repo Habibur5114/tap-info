@@ -124,4 +124,21 @@ class ProductVariantController extends Controller
         Toastr::success(__('main.variant_update_success'), 'Success', ["positionClass" => "toast-top-right"]);
         return redirect()->route('admin.product-variant.index' ,$variant->product_id);
     }
+
+    public function delete($id)
+    {
+        try {
+            $variant = ProductColors::find($id);
+            if (File::exists( $variant->image)) {
+                File::delete( $variant->image);
+            }
+            $variant->delete();
+
+        } catch (\Exception $e) {
+            Toastr::error(__('main.delete_error'), 'Error', ["positionClass" => "toast-top-right"]);
+            return redirect()->route('admin.product-variant.index' ,$variant->product_id);
+        }
+        Toastr::success(__('main.variant_delete'), 'Success', ["positionClass" => "toast-top-right"]);
+        return redirect()->route('admin.product-variant.index' ,$variant->product_id);
+    }
 }

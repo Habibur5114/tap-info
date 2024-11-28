@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\ProductCategory;
+use DB;
 use Illuminate\Support\Str;
 use Brian2694\Toastr\Facades\Toastr;
 use Illuminate\Support\Facades\File;
@@ -163,8 +164,12 @@ class ProductCategoryController extends Controller
 
         try {
             $productCategory = ProductCategory::find($id);
-            if (File::exists('assets/images/blog/' . $productCategory->image)) {
-                File::delete('assets/images/blog/' . $productCategory->image);
+            if ($productCategory->products()->count() > 0) {
+                DB::rollback();
+                Toastr::error(__('main.product_category_has_products'), 'Error', ["positionClass" => "toast-top-right"]);                return redirect()->route('admin.product-category.index');
+            }
+            if (File::exists( $productCategory->image)) {
+                File::delete( $productCategory->image);
             }
             $productCategory->delete();
 
