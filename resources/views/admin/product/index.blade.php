@@ -74,11 +74,13 @@
                                                                     {{ __('main.edit') }}
                                                                 </a>
                                                             @endif
-                                                            <a href="{{ route('admin.product.delete', $row->id) }}"
-                                                                id="deleteData" class="dropdown-item">
-                                                                <i class="fa-solid fa-trash-can"></i>
-                                                                {{ __('main.delete') }}
-                                                            </a>
+                                                            @if (Auth::user()->can('admin.product.delete'))
+                                                                <a href="{{ route('admin.product.delete', $row->id) }}"
+                                                                    id="deleteData" class="dropdown-item">
+                                                                    <i class="fa-solid fa-trash-can"></i>
+                                                                    {{ __('main.delete') }}
+                                                                </a>
+                                                            @endif
                                                         </div>
                                                     </div>
                                                 </td>

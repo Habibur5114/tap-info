@@ -530,6 +530,7 @@ return [
     'edit_product_variant' => 'Edit Product Variant',
     'product_category_has_products' => 'You cannot delete this category because there are existing products associated with it.',
     'product_has_colors' => 'You cannot delete this Product because there are existing product variants.',
+    'edit_card' => 'Edit Card',
 
 
 ];
