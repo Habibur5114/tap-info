@@ -29,25 +29,19 @@
 @endsection
 <!-- ======================= breadcrumb end  ============================ -->
 
-<div class="sharing-card-content pt-5">
+<div class="sharing-card-content">
     <div class="container">
-        <div class="row">
-            <div class="col-md-12">
-                <div class="mt-5">
-                    <p class="above-title">{{ $row->meta_title }}</p>
-                    <h2 class="heading-92">{{ $row->title }}</h2>
-
-                    <p class="subheading---esig">{{ $row->meta_description }}</p>
-                </div>
-
-                <div class="pt-5 pb-8 mt-3">
-                    <div class="container">
-                        {!! nl2br($row->body) !!}
-                    </div>
-                </div>
-
-            </div>
+        <div class="py-5 text-center">
+            <h1 class="fs-6 fw-semibold mb-3 text-uppercase text-primary lh-sm">{{ $row->meta_title }}</h1>
+            <h2 class="fs-3 fs-lg-1 mb-3  fw-bold lh-sm">{{ $row->title }}</h2>
+            <p class="fs-6 text-muted">{{ $row->meta_description }}</p>
         </div>
+
+        @if (!empty($row->body))
+            <div>
+                {!! nl2br($row->body) !!}
+            </div>
+        @endif
     </div>
 </div>
 
@@ -78,7 +72,7 @@
 <div class="mt-2 mb-5">
     <div class="container">
         <div class="hero-header text-center mt-5 mb-5">
-            <h1 class="heading-53">{{ __('main.get_in_touch_with_our_sales_team') }}</h1>
+            <h1 class="fs-3 fs-lg-2 fw-bold">{{ __('main.get_in_touch_with_our_sales_team') }}</h1>
             <div class="text-block-29">
                 {{ __('main.have_a_general_question_about_our_product_plans_or_something_else') }}
             </div>

@@ -164,11 +164,9 @@ class BlogPostController extends Controller
             'tags'          => 'required',
             'category_id'   => 'required',
             'status'        => 'required',
-            'details'       => 'nullable',
-            'image'         => 'nullable',
+            'details'       => 'required',
             'short_description' => 'required|max:160',
             'meta_title'        =>'nullable|max:60',
-            'meta_keywords'     =>'nullable',
             'meta_description'  =>'nullable|max:160'
         ]);
         // dd($request->all());
