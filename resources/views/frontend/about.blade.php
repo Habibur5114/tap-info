@@ -14,7 +14,6 @@
 
 @push('style')
     <style>
-
     </style>
 @endpush
 
@@ -24,7 +23,6 @@
     <li class="breadcrumb-item">{{ __('main.aboutus') }}</li>
 @endsection
 <!-- ======================= breadcrumb end  ============================ -->
-
 
 <section class="about-section mb-5"
     style="background-image: url('{{ asset($row->meta_image) }}');">
@@ -40,16 +38,12 @@
     </div>
 </section>
 
-<div class="about_">
-    <div class="container">
-        <div class="">
-            {!! $row->body !!}
-        </div>
+<div class="about_section pb-5">
+    <div class="container overflow-hidden">
+        {!! $row->body !!}
     </div>
 </div>
 
-
 @endsection
-
 @push('script')
 @endpush

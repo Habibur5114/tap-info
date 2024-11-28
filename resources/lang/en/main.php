@@ -526,7 +526,10 @@ return [
     'extra_price' => 'Extra Price',
     'variant_create_success' => 'Product Variant Created Successfully',
     'variant_update_success' => 'Product Variant Updated Successfully',
+    'variant_delete' => 'Product Variant Deleted Successfully',
     'edit_product_variant' => 'Edit Product Variant',
+    'product_category_has_products' => 'You cannot delete this category because there are existing products associated with it.',
+    'product_has_colors' => 'You cannot delete this Product because there are existing product variants.',
 
 
 ];

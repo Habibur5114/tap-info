@@ -117,7 +117,7 @@ Route::middleware('setLanguage')->group(function () {
 
         });
 
-        Route::middleware(['card_check', 'forget.card.session'])->group(function () {
+        Route::middleware(['card_check'])->group(function () {
             Route::get('/dashboard', [UserDashboardController::class, 'index'])->name('dashboard');
             Route::get('/profile', [UserDashboardController::class, 'profile'])->name('profile');
             Route::get('/setting', [UserDashboardController::class, 'setting'])->name('setting');
@@ -207,6 +207,7 @@ Route::get('/admin', function () {
 Route::middleware('setCardLanguage')->group(function () {
     Route::get('/{card_url}', [HomeController::class, 'getPreview'])->name('card.preview');
 });
+
 Route::post('exchange-contact', [CardController::class, 'contact_submit'])->name('user.card.query.submit');
 
 Route::get('auth/{provider}', [SocialLoginController::class, 'redirectToProvider'])->name('provider.login');
