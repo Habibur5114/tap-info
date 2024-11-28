@@ -288,9 +288,14 @@ if (!function_exists('getSocialIcon')) {
     }
 }
 if (!function_exists('getCurrencySymbol')) {
-    function getCurrencySymbol($key)
+    function getCurrencySymbol($key=null)
     {
-        return Currency::where('id', $key)->first()->symbol;
+        if($key){
+            return Currency::where('id', $key)->first()->symbol;
+        }else{
+            return Currency::first()->symbol;
+        }
+        
     }
 }
 
