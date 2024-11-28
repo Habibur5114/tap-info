@@ -30,9 +30,51 @@
     </div>
 
     <div class="row gy-5  row-cols-1 row-cols-sm-2 row-cols-md-2 row-cols-lg-3 row-cols-xl-4">
-        @for ($i = 0; $i <4; $i++)
-            {{-- product --}}
+        @forelse ($products as $row)
             <div class="single_product position-relative">
+                <div class="product_tag">
+                    <span class="text-uppercase">New</span>
+                </div>
+                <div class="content_image position-relative mb-4 overflow-hidden text-center">
+                    <div class="img_1">
+                        <a href="{{ route('frontend.shop.details') }}">
+                            <img src="{{ asset('assets/images/products/1.webp') }}" class="w-100 rounded"
+                                alt="">
+                        </a>
+                    </div>
+                    <div class="img_2">
+                        <a href="{{ route('frontend.shop.details') }}">
+                            <img src="{{ asset('assets/images/products/2.webp') }}" class="w-100 rounded"
+                                alt="">
+                        </a>
+                    </div>
+                    <div class="add_to_cart position-absolute">
+                        <a href="#" class="btn btn-dark">Add to Cart</a>
+                    </div>
+                </div>
+                <div class="product_content ">
+                    <h3 class="mb-2"><a href="#" class="title">{{ $row->title }}</a></h3>
+                    <p class="price mb-2">{{ getCurrencySymbol(3) }} {{ $row->price }}</p>
+                </div>
+                <div class="color_variation">
+                    <div class="color_lists d-inline align-items-center">
+                        @foreach ($row->colors as $color)
+                            <div class="form-check d-inline">
+                                <input class="form-check-input" type="radio" name="color"
+                                    id="color_{{ $color->id }}" value="{{ $color->color_code }}">
+                                <label class="form-check-label color_{{ $color->id }}"
+                                    for="color_{{ $color->id }}"></label>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            </div>
+        @empty
+            <p class="text-center">No products available.</p>
+        @endforelse
+        {{-- @for ($i = 0; $i < 4; $i++) --}}
+        {{-- product --}}
+        {{-- <div class="single_product position-relative">
                 <div class="product_tag">
                     <span class="text-uppercase">WholeSale</span>
                 </div>
@@ -86,9 +128,9 @@
                         </div>
                     </div>
                 </div>
-            </div>
-            {{-- product --}}
-            <div class="single_product position-relative">
+            </div> --}}
+        {{-- product --}}
+        {{-- <div class="single_product position-relative">
                 <div class="product_tag">
                     <span class="text-uppercase bundle">Bundle</span>
                 </div>
@@ -142,9 +184,9 @@
                         </div>
                     </div>
                 </div>
-            </div>
-            {{-- product --}}
-            <div class="single_product position-relative">
+            </div> --}}
+        {{-- product --}}
+        {{-- <div class="single_product position-relative">
                 <div class="product_tag">
                     <span class="text-uppercase customize">Customize</span>
                 </div>
@@ -198,8 +240,8 @@
                         </div>
                     </div>
                 </div>
-            </div>
-        @endfor
+            </div> --}}
+        {{-- @endfor --}}
     </div>
 
 </div>

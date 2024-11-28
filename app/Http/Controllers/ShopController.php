@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 
+use App\Models\ProductColors;
+use App\Models\Products;
 use Illuminate\Http\Request;
 use Brian2694\Toastr\Facades\Toastr;
 use Illuminate\Http\RedirectResponse;
@@ -29,6 +31,9 @@ class ShopController extends Controller
         $data['og_description'] = $settings->seo_meta_description;
         $data['og_image']       = $settings->site_logo;
         $data['meta_keywords']  = $settings->seo_keywords;
+        // $data['productVariants']  = ProductColors::get();
+        $data['products']  = Products::with('colors')->get();
+        // dd($data['productVariants']);
         // $data['seo']            = Seo::where('page_slug', 'pricing')->first();
         // $data['plans']          = Plan::where('status', '1')->get();
         return view('frontend.shop', $data);
