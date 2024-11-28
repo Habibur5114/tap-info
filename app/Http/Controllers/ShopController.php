@@ -32,10 +32,14 @@ class ShopController extends Controller
         $data['og_image']       = $settings->site_logo;
         $data['meta_keywords']  = $settings->seo_keywords;
         // $data['productVariants']  = ProductColors::get();
-        $data['products']  = Products::with('colors')->get();
-        // dd($data['productVariants']);
-        // $data['seo']            = Seo::where('page_slug', 'pricing')->first();
-        // $data['plans']          = Plan::where('status', '1')->get();
+        $data['products']  = Products::where('status', 1)
+                            ->whereHas('colors', function ($query) {
+                                $query->where('status', 1);
+                            })
+                            ->with(['colors' => function ($query) {
+                                $query->where('status', 1);
+                            }])
+                            ->get();
         return view('frontend.shop', $data);
     }
 

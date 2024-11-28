@@ -30,48 +30,66 @@
     </div>
 
     <div class="row gy-5  row-cols-1 row-cols-sm-2 row-cols-md-2 row-cols-lg-3 row-cols-xl-4">
-        @forelse ($products as $row)
+        @foreach ($products as $row)
             <div class="single_product position-relative">
                 <div class="product_tag">
                     <span class="text-uppercase">New</span>
                 </div>
                 <div class="content_image position-relative mb-4 overflow-hidden text-center">
-                    <div class="img_1">
-                        <a href="{{ route('frontend.shop.details') }}">
-                            <img src="{{ asset('assets/images/products/1.webp') }}" class="w-100 rounded"
-                                alt="">
-                        </a>
-                    </div>
-                    <div class="img_2">
-                        <a href="{{ route('frontend.shop.details') }}">
-                            <img src="{{ asset('assets/images/products/2.webp') }}" class="w-100 rounded"
-                                alt="">
-                        </a>
-                    </div>
+                    {{-- Display the main image --}}
+                    @if ($row->colors->isNotEmpty())
+                        <div class="img_1" id="product_main_image_{{ $row->id }}">
+                            <a href="{{ route('frontend.shop.details', ['id' => $row->id]) }}">
+                                <img src="{{ asset($row->colors->first()->image) }}" class="w-100 rounded"
+                                    alt="{{ $row->title }}">
+                            </a>
+                        </div>
+                    @endif
+
+                    {{-- Display secondary images --}}
+                    @foreach ($row->colors->skip(1) as $color)
+                        <div class="img_2">
+                            <a href="{{ route('frontend.shop.details', ['id' => $row->id]) }}">
+                                <img src="{{ asset($color->image) }}" class="w-100 rounded" alt="{{ $row->title }}">
+                            </a>
+                        </div>
+                    @endforeach
+
+                    {{-- Add to cart button --}}
                     <div class="add_to_cart position-absolute">
                         <a href="#" class="btn btn-dark">Add to Cart</a>
                     </div>
                 </div>
-                <div class="product_content ">
-                    <h3 class="mb-2"><a href="#" class="title">{{ $row->title }}</a></h3>
-                    <p class="price mb-2">{{ getCurrencySymbol(3) }} {{ $row->price }}</p>
+                <div class="product_content">
+                    <h3 class="mb-2">
+                        <a href="{{ route('frontend.shop.details', ['id' => $row->id]) }}" class="title">
+                            {{ $row->title }}
+                        </a>
+                    </h3>
+                    <p class="price mb-2">{{ getCurrencySymbol() }} {{ number_format($row->price, 2) }}</p>
                 </div>
                 <div class="color_variation">
                     <div class="color_lists d-inline align-items-center">
                         @foreach ($row->colors as $color)
                             <div class="form-check d-inline">
-                                <input class="form-check-input" type="radio" name="color"
-                                    id="color_{{ $color->id }}" value="{{ $color->color_code }}">
-                                <label class="form-check-label color_{{ $color->id }}"
-                                    for="color_{{ $color->id }}"></label>
+                                {{-- @dd($color->color_code); --}}
+                                <label class="form-check-label" for="color_{{ $color->id }}"
+                                    style="background-color: {{ $color->color_code }}"
+                                    data-image="{{ asset($color->image) }}">
+                                    <input type="radio" name="color_{{ $row->id }}"
+                                        id="color_{{ $color->id }}" class="d-none">
+                                    <span class="color-swatch"
+                                        style="background-color: {{ $color->color_code }}"></span>
+                                </label>
                             </div>
                         @endforeach
                     </div>
                 </div>
             </div>
-        @empty
-            <p class="text-center">No products available.</p>
-        @endforelse
+        @endforeach
+
+
+
         {{-- @for ($i = 0; $i < 4; $i++) --}}
         {{-- product --}}
         {{-- <div class="single_product position-relative">
@@ -248,4 +266,21 @@
 @endsection
 
 @push('script')
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $(document).ready(function() {
+        // Unbind any existing click event handlers before attaching new ones
+        $('.form-check-label').off('click').on('click', function() {
+            // Get the image URL from the data attribute
+            var newImage = $(this).data('image');
+
+            // Debugging alert
+            // alert(newImage);
+
+            // Find the corresponding product's main image container
+            var productId = $(this).attr('for').split('_')[1];
+            $('#product_main_image_' + productId + ' img').attr('src', newImage);
+        });
+    });
+</script>
 @endpush
