@@ -4,7 +4,8 @@ namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Pagination\Paginator;
-use Session;
+use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\Request;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -25,9 +26,14 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        // if(Session::get('fields')){
-        //     if('current route' != 'card_create'){
-        //         // delete
+        // dd(Session::all());
+        // dd($this->app->request->path());
+        // $currentUrl = $this->app->request->path();
+
+        // // Check if the session has the required keys
+        // if (Session::has(['card', 'card_info', 'selected_color', 'fields'])) {
+        //     if ($currentUrl !== 'user/card/create') {
+        //         Session::forget(['card', 'card_info', 'selected_color', 'fields']);
         //     }
         // }
         $setting = getSetting();

@@ -10,4 +10,6 @@ class CardSocial extends Model
     use HasFactory;
 
     protected $table = "vcard_socials";
+
+    
 }

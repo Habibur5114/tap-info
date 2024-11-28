@@ -48,6 +48,7 @@ class CardController extends Controller
     {
         // Session::forget('fields');
         // dd(Session::all());
+        // dump(Session::all());
         $title = __('main.create_card');
         $sections = FieldsSection::with('inputs')->where('status', '1')->get();
         return view('user.card.create', compact('title', 'sections'));
@@ -56,10 +57,29 @@ class CardController extends Controller
     public function uploadFile(Request $request) {
         if ($request->hasFile('file')) {
             $file = $request->file('file');
-            $path = $file->store('uploads/card-file');
-            return response()->json(['fileURL' => asset('uploads/card-file/' . $path)]);
+            $directory = public_path('uploads/cards/pdf-files');
+            if (!File::exists($directory)) {
+                File::makeDirectory($directory, 0755, true);
+            }
+            $filename = $file->getClientOriginalName();
+            $file->move($directory, $filename);
+            return response()->json(['fileURL' => ('uploads/cards/pdf-files/' . $filename)]);
         }
         return response()->json(['error' => 'File not uploaded'], 400);
+    }
+
+    public function removeFieldFromSession(Request $request)
+    {
+        $fieldCounter = $request->input('fieldCounter');
+
+        // Check if 'fields' exists in the session
+        $fields = Session::get('fields', []);
+
+        if (isset($fields[$fieldCounter])) {
+            unset($fields[$fieldCounter]);
+            Session::put('fields', $fields);
+        }
+        return response()->json(['success' => true, 'message' => 'Field removed from session']);
     }
 
     public function updateCardinfo(Request $request)
@@ -88,9 +108,10 @@ class CardController extends Controller
         }
 
         $selectedCardShape = $request->input('card_shape');
+
         if ($request->card_shape) {
             session([
-                'card.card_shape'   => $request->input('card_shape'),
+                'card.card_shape'   =>  $selectedCardShape ,
             ]);
         }
         if ($request->filled('image_data') && $request->filled('image_type')) {
@@ -197,9 +218,12 @@ class CardController extends Controller
 
     public function edit($id)
     {
+
         $title = __('main.edit_card');
-        $card = Card::with('icons')->findOrFail($id);
-        return view('user.card.edit', compact('title', 'card'));
+        $card = Card::with('vcardSocials')->where('url_alias', $id)->first();
+        $sections = FieldsSection::with('inputs')->where('status', '1')->get();
+        // $card = Card::with('icons')->findOrFail($id);
+        return view('user.card.edit', compact('title', 'card', 'sections'));
     }
 
     public function analytics()
@@ -231,6 +255,7 @@ class CardController extends Controller
         $selected_color = Session::get('selected_color', '');
         $fields         = Session::get('fields', []);
         // dd($cardData, $cardinfo, $selected_color, $fields);
+        // dd(Session::all());
 
         DB::beginTransaction();
         try {
@@ -241,19 +266,19 @@ class CardController extends Controller
             $card->template_id    = $cardData['card_shape'];
             $card->card_color     = $selected_color;
             $card->card_name      = $cardData['card_name'];
-            $card->prefix         = $cardinfo['prefix'];
-            $card->first_name     = $cardinfo['first_name'];
-            $card->middle_name    = $cardinfo['middle_name'];
-            $card->last_name      = $cardinfo['last_name'];
-            $card->suffix         = $cardinfo['suffix'];
-            $card->accreditations = $cardinfo['accreditations'];
-            $card->preferred_name = $cardinfo['preferred_name'];
-            $card->maiden_name    = $cardinfo['maiden_name'];
-            $card->pronouns       = $cardinfo['pronouns'];
-            $card->company        = $cardinfo['company'];
-            $card->department     = $cardinfo['department'];
-            $card->job_title      = $cardinfo['title'];
-            $card->headline       = $cardinfo['headline'];
+            $card->prefix         = $cardinfo['prefix'] ?? '';
+            $card->first_name     = $cardinfo['first_name'] ?? '';
+            $card->middle_name    = $cardinfo['middle_name'] ?? '';
+            $card->last_name      = $cardinfo['last_name'] ?? '';
+            $card->suffix         = $cardinfo['suffix'] ?? '';
+            $card->accreditations = $cardinfo['accreditations'] ?? '';
+            $card->preferred_name = $cardinfo['preferred_name'] ?? '';
+            $card->maiden_name    = $cardinfo['maiden_name'] ?? '';
+            $card->pronouns       = $cardinfo['pronouns'] ?? '';
+            $card->company        = $cardinfo['company'] ?? '';
+            $card->department     = $cardinfo['department'] ?? '';
+            $card->job_title      = $cardinfo['title'] ?? '';
+            $card->headline       = $cardinfo['headline'] ?? '';
             $card->status         = 1;
 
             if (isset($cardData['profile_image'])) {
@@ -302,7 +327,7 @@ class CardController extends Controller
         DB::commit();
         session()->forget(['card', 'card_info', 'selected_color', 'fields']);
         Toastr::success(trans('Card created successfully'), trans('Success'), ["positionClass" => "toast-top-right"]);
-        return redirect()->route('user.card.index');
+        return redirect()->route('user.card.index')->with('clear_local_storage', true);
     }
 
     public function update($id, Request $request)

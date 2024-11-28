@@ -17,8 +17,7 @@
                     @foreach ($cards as $card)
                         <div class="col mb-5">
                             <div class="card h-100 position-relative">
-                                <div
-                                    class="card_header {{ $card->template_id == '2' ? 'card_shape2' : '' }} {{ $card->template_id == '3' ? 'card_shape3' : '' }}">
+                                <div class="card_header {{ $card->template_id == '2' ? 'card_shape2' : '' }} {{ $card->template_id == '3' ? 'card_shape3' : '' }}">
                                     <div class="card_profile h-100">
                                         @if ($card->cover_image)
                                             <img src="{{ asset($card->cover_image) }}" class="img-fluid"
@@ -64,7 +63,7 @@
                                         </div>
                                     @endif
                                     <div class="">
-                                        <a href="#" class="name stretched-link">
+                                        <a href="{{route('user.card.edit', $card->url_alias)}}" class="name stretched-link">
                                             {{ $card->first_name }} {{ $card->last_name }}
                                         </a>
                                     </div>

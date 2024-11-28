@@ -265,27 +265,22 @@
     {{-- Card shape design Change  --}}
     <script>
         $(document).ready(function() {
-            $('input[name="card_shape"]').on('change', function() {
-                var selectedCard = $(this).val(); // Get the selected card shape
-                // console.log(selectedCard);
-                // Hide all card previews
-                // $('.card-preview').addClass('d-none');
+            function updateCardPreview(selectedCard) {
+                // Hide all card previews before showing the selected one
+                $('#classic_card_preview').removeClass('d-block');
+                $('#modern_card_preview').removeClass('d-block');
+                $('#sleek_card_preview').removeClass('d-block');
 
                 // Show the selected card preview based on the selected value
                 if (selectedCard === '1') {
                     $('#classic_card_preview').addClass('d-block');
-                    $('#sleek_card_preview').removeClass('d-block');
-                    $('#modern_card_preview').removeClass('d-block');
                 } else if (selectedCard === '2') {
                     $('#modern_card_preview').addClass('d-block');
-                    $('#classic_card_preview').removeClass('d-block');
-                    $('#sleek_card_preview').removeClass('d-block');
                 } else if (selectedCard === '3') {
                     $('#sleek_card_preview').addClass('d-block');
-                    $('#modern_card_preview').removeClass('d-block');
-                    $('#classic_card_preview').removeClass('d-block');
                 }
 
+                // Make an AJAX request to update the card shape in the session
                 $.ajax({
                     url: '{{ route('user.card.card.info-update') }}', // Route to update card shape in session
                     method: 'POST',
@@ -294,11 +289,60 @@
                         _token: $('meta[name="csrf-token"]').attr('content') // Include CSRF token for security
                     },
                     success: function(response) {
+                        // Handle success if needed
                     },
                     error: function(xhr, status, error) {
+                        // Handle error if needed
                     }
                 });
+            }
+
+            // Trigger the update for the selected card when the page loads
+            var selectedCardOnLoad = $('input[name="card_shape"]:checked').val();
+            if (selectedCardOnLoad) {
+                updateCardPreview(selectedCardOnLoad);
+            }
+
+            // Listen for changes in the card shape input
+            $('input[name="card_shape"]').on('change', function() {
+                var selectedCard = $(this).val(); // Get the selected card shape
+                updateCardPreview(selectedCard); // Update the preview when the selection changes
             });
+
+            // $('input[name="card_shape"]').on('change', function() {
+            //     var selectedCard = $(this).val(); // Get the selected card shape
+            //     // console.log(selectedCard);
+            //     // Hide all card previews
+            //     // $('.card-preview').addClass('d-none');
+
+            //     // Show the selected card preview based on the selected value
+            //     if (selectedCard === '1') {
+            //         $('#classic_card_preview').addClass('d-block');
+            //         $('#sleek_card_preview').removeClass('d-block');
+            //         $('#modern_card_preview').removeClass('d-block');
+            //     } else if (selectedCard === '2') {
+            //         $('#modern_card_preview').addClass('d-block');
+            //         $('#classic_card_preview').removeClass('d-block');
+            //         $('#sleek_card_preview').removeClass('d-block');
+            //     } else if (selectedCard === '3') {
+            //         $('#sleek_card_preview').addClass('d-block');
+            //         $('#modern_card_preview').removeClass('d-block');
+            //         $('#classic_card_preview').removeClass('d-block');
+            //     }
+
+            //     $.ajax({
+            //         url: '{{ route('user.card.card.info-update') }}', // Route to update card shape in session
+            //         method: 'POST',
+            //         data: {
+            //             card_shape: selectedCard,
+            //             _token: $('meta[name="csrf-token"]').attr('content') // Include CSRF token for security
+            //         },
+            //         success: function(response) {
+            //         },
+            //         error: function(xhr, status, error) {
+            //         }
+            //     });
+            // });
         });
     </script>
 
@@ -674,6 +718,11 @@
                             $(this).val(baseLink + inputValue);
                         }
                     }
+                    if(type === 'link'){
+                        if (inputValue && !inputValue.startsWith('https://') && !inputValue.startsWith('http://')) {
+                            $(this).val('https://' + inputValue); // Prepend 'https://' if missing
+                        }
+                    }
                 });
                 // Initialize the flatpickr datetime picker for date fields
                 if (type === "date") {
@@ -842,6 +891,7 @@
             var socialField = $(button).closest('.add_social_field');
 
             var fieldCounter = socialField.data('fieldcounter');
+            console.log(fieldCounter);
 
             // Remove the social field from the form
             socialField.remove();
@@ -853,6 +903,8 @@
                     $(this).remove(); // Remove the <li> corresponding to the social field
                 }
             });
+
+            removeFromLocalStorage(fieldCounter);
 
         }
 
@@ -934,7 +986,8 @@
             } else if (type === 'pdf') {
                 // Extract the file name without the "C:\fakepath\"
                 // inputValue = inputValue.replace(/^C:\\fakepath\\/, '');
-                const fileInput = this.files[0]; // Get the first file
+                const fileInput = this.files[0];
+                inputValue = inputValue.replace(/^C:\\fakepath\\/, '');
                 if (fileInput) {
                     const formData = new FormData();
                     formData.append('file', fileInput);
@@ -945,6 +998,9 @@
                         data: formData,
                         processData: false,
                         contentType: false,
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
                         success: function(response) {
                             // Assuming the server returns the file's stored path or URL
                             const fileURL = response.fileURL;
@@ -954,7 +1010,7 @@
                                 id: id,
                                 name: name,
                                 url: fileURL, // Use the file URL returned by the server
-                                display_text: fileInput.name,
+                                display_text: inputValue,
                                 icon: icon
                             };
                             localStorage.setItem('fields', JSON.stringify(fields));
@@ -977,7 +1033,7 @@
 
 
             var url = $('#input_' + type + '_' + fieldCounter).val();
-            console.log(url);
+            // console.log(url);
 
             var display_text = $('#lable_'+fieldCounter).val();
             // var display_text_element = $('#lable_' + fieldCounter);
@@ -1022,7 +1078,7 @@
             // Check if fieldCounter exists in the fields object
             if (fields[fieldCounter]) {
                 // Only update the display_text for the corresponding fieldCounter
-                fields[fieldCounter].display_text = display_text || ''; // Update only the display_text
+                fields[fieldCounter].display_text = display_text || '';
             } else {
                 // If fieldCounter doesn't exist, initialize it with display_text
                 fields[fieldCounter] = {
@@ -1035,6 +1091,11 @@
 
         function storeLocalStorageToSession() {
             let fields = JSON.parse(localStorage.getItem('fields')) || {};
+            if (Object.keys(fields).length === 0) {
+                console.log("No fields to store.");
+                return;
+            }
+
             $.ajax({
                 url: '{{ route('user.card.card.info-update') }}',
                 method: 'POST',
@@ -1043,12 +1104,6 @@
                     _token: $('meta[name="csrf-token"]').attr('content')
                 },
                 success: function (response) {
-                    // if(localStorage.getItem('fields')) {
-                    //     localStorage.removeItem('fields');
-                    //     console.log('Item exists');
-                    // } else {
-                    //     console.log('Item does not exist');
-                    // }
                     console.log("Data stored in session successfully:", response);
                 },
                 error: function (xhr, status, error) {
@@ -1073,7 +1128,24 @@
             delete fields[fieldCounter];
             localStorage.setItem('fields', JSON.stringify(fields));
             console.log("Updated localStorage after removal:", fields);
+            $.ajax({
+                url: '{{route('user.card.card.removeFieldFromSession')}}',
+                method: 'POST',
+                data: {
+                    fieldCounter: fieldCounter,
+                    _token: $('meta[name="csrf-token"]').attr('content')
+                },
+                success: function(response) {
+                    console.log('Field removed from session:', response);
+                },
+                error: function(xhr, status, error) {
+                    console.error('Error removing field from session:', error);
+                }
+            });
         }
+        // $(document).on('click', '.remove', function() {
+        //     removeSocialField(this);
+        // });
 
         storeLocalStorageToSession();
         // updateLocalStorage(fieldCounter, newValue);

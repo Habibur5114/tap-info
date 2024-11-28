@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Session;
 use Illuminate\Http\Request;
 
 class ForgetCardSession
@@ -17,9 +18,13 @@ class ForgetCardSession
      */
     public function handle(Request $request, Closure $next)
     {
-        if (Route::currentRouteName() !== 'user.card.create') {
-            // Forget session data if it's not on the 'user.card.create' route
-            session()->forget(['card', 'card_info', 'selected_color', 'fields']);
+        $currentRouteName = $request->route() ? $request->route()->getName() : null;
+        if (Session::has('card') || Session::has('card_info') || Session::has('selected_color') || Session::has('fields')) {
+            if ($currentRouteName !== 'user.card.create' && $currentRouteName !== 'user.card.card.info-update' && $currentRouteName !== 'user.card.store' && $currentRouteName !== 'user.card.card.uploadFile') {
+                // dd('1');
+                Session::forget(['card', 'card_info', 'selected_color', 'fields']);
+                session()->flash('clear_local_storage', true);
+            }
         }
         return $next($request);
     }
