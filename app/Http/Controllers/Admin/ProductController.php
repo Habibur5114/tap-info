@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\Controller;
 use App\Models\ProductCategory;
 use App\Models\Products;
@@ -12,8 +13,24 @@ use Illuminate\Http\Request;
 
 class ProductController extends Controller
 {
+
+    public $user;
+    protected $products;
+    public function __construct(Products $products)
+    {
+        $this->products     = $products;
+        $this->middleware(function ($request, $next) {
+            $this->user = Auth::guard('admin')->user();
+            return $next($request);
+        });
+    }
+
     public function index()
     {
+        if (is_null($this->user) || !$this->user->can('admin.product.view')) {
+            abort(403, 'Sorry !! You are Unauthorized.');
+        }
+
         $data['title'] = __('main.products');
         $data['products'] = Products::with('category')->get();
         return view('admin.product.index', $data);
