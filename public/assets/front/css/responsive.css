@@ -58,6 +58,20 @@
         display: block;
     }
 
+   .blog_sidebar .offcanvas.offcanvas-start {
+        position: relative !important;
+        transform: none !important;
+    }
+
+    .blog_sidebar .offcanvas {
+        position: relative !important;
+        visibility: visible;
+        z-index: 1;
+        opacity: 1;
+        background-color: transparent !important;
+        border: none !important;
+    }
+
 }
 
 
@@ -75,7 +89,9 @@
         width: 100%;
     }
 
-
+    .blog_sidebar .offcanvas.offcanvas-start {
+        width: 350px;
+    }
 
     .dropdown_menu {
         background: transparent;

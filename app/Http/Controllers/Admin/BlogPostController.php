@@ -124,8 +124,8 @@ class BlogPostController extends Controller
             if($request->is_help_center_post == 1){
                 $blog_post->help_center_id = $request->help_center_id;
             }
-   
-            
+
+
 
             $blog_post->save();
         } catch (\Exception $e) {
@@ -198,7 +198,7 @@ class BlogPostController extends Controller
             }else{
                 $blog_post->help_center_id = NULL;
             }
-   
+
 
             if ($request->hasFile('image')) {
                 // Delete the existing image file if it exists

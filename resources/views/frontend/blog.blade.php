@@ -25,7 +25,27 @@
 @endsection
 <!-- ======================= breadcrumb end  ============================ -->
 
-<div class="blog_section">
+<div class="blog_section position-relative overflow-hidden">
+    @if (isset($catagories) && $catagories->count() > 0)
+        <div class="category_filter d-block d-lg-none">
+            <button type="button" data-bs-toggle="offcanvas" data-bs-target="#filterOffcanvas" type="button"
+                aria-controls="filterOffcanvas">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-sliders-horizontal">
+                    <line x1="21" x2="14" y1="4" y2="4" />
+                    <line x1="10" x2="3" y1="4" y2="4" />
+                    <line x1="21" x2="12" y1="12" y2="12" />
+                    <line x1="8" x2="3" y1="12" y2="12" />
+                    <line x1="21" x2="16" y1="20" y2="20" />
+                    <line x1="12" x2="3" y1="20" y2="20" />
+                    <line x1="14" x2="14" y1="2" y2="6" />
+                    <line x1="8" x2="8" y1="10" y2="14" />
+                    <line x1="16" x2="16" y1="18" y2="22" />
+                </svg>
+            </button>
+        </div>
+    @endif
     <div class="container">
         <div class="py-5 text-center">
             <div class="section_heading">
@@ -65,10 +85,10 @@
                     @foreach ($blogs as $item)
                         <div class="col-md-6 col-lg-6 col-xl-4">
                             <div class="card blog-card h-100 p-3 border-light border-light-subtle">
-                                <div class="">
+                                <div class="blog_image">
                                     <a href="{{ route('frontend.blogs.details', [$item->cat_slug, $item->slug]) }}">
-                                        <img src="{{ getBlogPhoto($item->image) }}" style="height: 200px; object-fit: cover; width: 100%;" class="rounded img-fluid"
-                                            alt="{{ $item->title }}">
+                                        <img src="{{ getBlogPhoto($item->image) }}"
+                                            class="rounded img-fluid" alt="{{ $item->title }}">
                                     </a>
                                 </div>
                                 <div class="card-body p-0 pt-3">
@@ -108,54 +128,40 @@
                 </div>
                 <div class="pagination_nav mt-5 mb-4 mb-lg-0 d-flex justify-content-center">
                     {{ $blogs->links() }}
-                    {{-- <nav aria-label="Page navigation">
-                        <ul class="pagination justify-content-center">
-                            <li class="page-item disabled">
-                                <a class="page-link" href="#" tabindex="-1">Previous</a>
-                            </li>
-                            <li class="page-item active"><a class="page-link" href="#">1</a></li>
-                            <li class="page-item"><a class="page-link" href="#">2</a></li>
-                            <li class="page-item"><a class="page-link" href="#">3</a></li>
-                            <li class="page-item">
-                                <a class="page-link" href="#">Next</a>
-                            </li>
-                        </ul>
-                    </nav> --}}
                 </div>
             </div>
             @if (isset($catagories) && $catagories->count() > 0)
                 <div class="col-lg-3">
-                    <div class="blog_sidebar sticky-top" style="top:6rem;">
-                        <div class="car">
-                            <div class="header mb-3">
-                                <h4>Blog Categories</h4>
+                    <div class="blog_sidebar">
+                        <div class="offcanvas offcanvas-start" id="filterOffcanvas"
+                            aria-labelledby="filterOffcanvasLabel" tabindex="-1">
+                            <div class="d-block d-lg-none">
+                                <div class="offcanvas-header bg-light bg-light-subtle">
+                                    <div class="offcanvas-title fs-6" id="filterOffcanvasLabel">Blog Categories</div>
+                                    <button class="btn-close border-0 bg-transparent" data-bs-dismiss="offcanvas"
+                                        type="button" aria-label="Close"></button>
+                                </div>
                             </div>
-                            <div class="categorie_list">
-                                <ul>
-                                    @foreach ($catagories as $item)
-                                        <li>
-                                            <a href="{{ route('frontend.blogs', ['category' => $item->slug]) }}"
-                                                class="cat_name {{ request('category') === $item->slug ? 'active' : '' }}">
-                                                {{ $item->name }}
-                                                <span class="cat_count float-end">{{ $item->posts_count }}</span>
-                                            </a>
-                                        </li>
-                                    @endforeach
-                                    {{-- <li><a href="#" class="cat_name">Health <span class="cat_count float-end">05</span></a></li>
-                                <li><a href="#" class="cat_name">Travel <span class="cat_count float-end">05</span></a></li>
-                                <li><a href="#" class="cat_name">Lifestyle <span class="cat_count float-end">05</span></a></li>
-                                <li><a href="#" class="cat_name">Finance <span class="cat_count float-end">05</span></a></li>
-                                <li><a href="#" class="cat_name">Business <span class="cat_count float-end">05</span></a></li>
-                                <li><a href="#" class="cat_name">Education <span class="cat_count float-end">05</span></a></li>
-                                <li><a href="#" class="cat_name">Entertainment <span class="cat_count float-end">05</span></a></li>
-                                <li><a href="#" class="cat_name">Sports <span class="cat_count float-end">05</span></a></li>
-                                <li><a href="#" class="cat_name">Food <span class="cat_count float-end">05</span></a></li>
-                                <li><a href="#" class="cat_name">Fashion <span class="cat_count float-end">05</span></a></li>
-                                <li><a href="#" class="cat_name">Parenting <span class="cat_count float-end">05</span></a></li>
-                                <li><a href="#" class="cat_name">Personal Development <span class="cat_count float-end">05</span></a></li>
-                                <li><a href="#" class="cat_name">Real Estate <span class="cat_count float-end">05</span></a></li>
-                                <li><a href="#" class="cat_name">Environment <span class="cat_count float-end">05</span></a></li> --}}
-                                </ul>
+                            <div class="offcanvas-body p-2">
+                                <div class="car">
+                                    <div class="header d-none d-lg-block mb-3">
+                                        <h4>Blog Categories</h4>
+                                    </div>
+                                    <div class="categorie_list">
+                                        <ul>
+                                            @foreach ($catagories as $item)
+                                                <li>
+                                                    <a href="{{ route('frontend.blogs', ['category' => $item->slug]) }}"
+                                                        class="cat_name {{ request('category') === $item->slug ? 'active' : '' }}">
+                                                        {{ $item->name }}
+                                                        <span
+                                                            class="cat_count float-end">{{ $item->posts_count }}</span>
+                                                    </a>
+                                                </li>
+                                            @endforeach
+                                        </ul>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -164,8 +170,6 @@
         </div>
     </div>
 </div>
-
 @endsection
-
 @push('script')
 @endpush
