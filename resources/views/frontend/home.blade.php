@@ -556,7 +556,7 @@
             <div class="row gy-4 gy-xl-0 d-flex justify-content-center">
                 <div class="col-xl-9 position-relative">
                     <div class="heading_sec mb-5 text-center">
-                        <h3 class="text-white">{{ $home->create_card_title }}</h3>
+                        <h3 class="text-white m-0">{{ $home->create_card_title }}</h3>
                         <p>{{ $home->create_card_subtitle }}</p>
                         <a href="{{ $home->create_card_link }}" class="btn btn-primary">{{ __('Get Started') }}</a>
                     </div>
@@ -570,12 +570,12 @@
     </div>
 
     @if ($faqs && count($faqs) > 0)
-        <div class="faq_section pt-8 pb-5">
+        <div class="faq_section pt-5 pb-5">
             <div class="container">
                 <div class="row gy-4 gy-xl-0 d-flex justify-content-center">
                     <div class="col-xl-9 position-relative">
                         <div class="heading_sec mb-5 text-center">
-                            <h3>{{ __('main.frequently_asked_questions') }}</h3>
+                            <h3 class="m-0">{{ __('main.frequently_asked_questions') }}</h3>
                         </div>
                         <div class="accordion accordion-flush" id="accordionFlushExample">
                             @foreach ($faqs as $key => $faq)

@@ -129,7 +129,7 @@
                                 <option value="5001+">5001+</option>
                             </select>
                         </div>
-                        <div class="col-md-12 mb-5 d-flex justify-content-center">
+                        <div class="col-md-12 d-flex justify-content-center">
                             <button class="btn btn-primary" type="submit">{{ __('main.schedule_a_demo') }}</button>
                         </div>
                     </div>

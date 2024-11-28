@@ -159,5 +159,6 @@
             countryNameInput.value = selectedCountryData.iso2;
         });
     });
+
 </script>
 @endpush
