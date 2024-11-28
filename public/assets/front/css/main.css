@@ -2127,11 +2127,11 @@ button.accordion-button.collapsed {
     -o-transition: all 0.3s ease;
 }
 
-.single_product:hover .content_image .img_2 {
+.single_product .img_2:hover {
     opacity: 1;
 }
 
-.single_product:hover .content_image .img_1 {
+.single_product .img_1:hover {
     opacity: 0;
 }
 
