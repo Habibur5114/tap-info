@@ -36,24 +36,19 @@
                     <span class="text-uppercase">New</span>
                 </div>
                 <div class="content_image position-relative mb-4 overflow-hidden text-center">
-                    {{-- Display the main image --}}
-                    @if ($row->colors->isNotEmpty())
-                        <div class="img_1" id="product_main_image_{{ $row->id }}">
-                            <a href="{{ route('frontend.shop.details', ['id' => $row->id]) }}">
-                                <img src="{{ asset($row->colors->first()->image) }}" class="w-100 rounded"
-                                    alt="{{ $row->title }}">
-                            </a>
-                        </div>
-                    @endif
+                    <div class="img_1">
+                        <a href="{{ route('frontend.shop.details', ['id' => $row->id]) }}">
+                            <img src="{{ asset($row->colors->first()->image) }}" class="product_image w-100 rounded"
+                                alt="{{ $row->name }}">
+                        </a>
+                    </div>
 
-                    {{-- Display secondary images --}}
-                    @foreach ($row->colors->skip(1) as $color)
-                        <div class="img_2">
-                            <a href="{{ route('frontend.shop.details', ['id' => $row->id]) }}">
-                                <img src="{{ asset($color->image) }}" class="w-100 rounded" alt="{{ $row->title }}">
-                            </a>
-                        </div>
-                    @endforeach
+                    <div class="img_2">
+                        <a href="{{ route('frontend.shop.details') }}">
+                            <img src="{{ asset('assets/images/products/2.webp') }}" class="w-100 rounded"
+                                alt="">
+                        </a>
+                    </div>
 
                     {{-- Add to cart button --}}
                     <div class="add_to_cart position-absolute">
@@ -63,23 +58,20 @@
                 <div class="product_content">
                     <h3 class="mb-2">
                         <a href="{{ route('frontend.shop.details', ['id' => $row->id]) }}" class="title">
-                            {{ $row->title }}
+                            {{ $row->name }}
                         </a>
                     </h3>
                     <p class="price mb-2">{{ getCurrencySymbol() }} {{ number_format($row->price, 2) }}</p>
                 </div>
                 <div class="color_variation">
                     <div class="color_lists d-inline align-items-center">
-                        @foreach ($row->colors as $color)
+                        @foreach ($row->colors as $key => $color)
                             <div class="form-check d-inline">
-                                {{-- @dd($color->color_code); --}}
+                                <input class="form-check-input color-selector" type="radio"
+                                    name="color_{{ $row->id }}" id="color_{{ $color->id }}"
+                                    data-image="{{ asset($color->image) }}" {{ $loop->first ? 'checked' : '' }}>
                                 <label class="form-check-label" for="color_{{ $color->id }}"
-                                    style="background-color: {{ $color->color_code }}"
-                                    data-image="{{ asset($color->image) }}">
-                                    <input type="radio" name="color_{{ $row->id }}"
-                                        id="color_{{ $color->id }}" class="d-none">
-                                    <span class="color-swatch"
-                                        style="background-color: {{ $color->color_code }}"></span>
+                                    style="background-color: {{ $color->color_code }}">
                                 </label>
                             </div>
                         @endforeach
@@ -88,7 +80,6 @@
             </div>
         @endforeach
     </div>
-
 </div>
 @endsection
 
@@ -96,17 +87,23 @@
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
     $(document).ready(function() {
-        // Unbind any existing click event handlers before attaching new ones
-        $('.form-check-label').off('click').on('click', function() {
-            // Get the image URL from the data attribute
-            var newImage = $(this).data('image');
+        // Handle color change
+        $('.color-selector').on('change', function() {
+            const $product = $(this).closest('.single_product');
+            const newImage = $(this).data('image');
+            const $productImage = $product.find('.product_image');
+            if (newImage) {
+                $productImage.attr('src', newImage);
+            }
+        });
 
-            // Debugging alert
-            // alert(newImage);
-
-            // Find the corresponding product's main image container
-            var productId = $(this).attr('for').split('_')[1];
-            $('#product_main_image_' + productId + ' img').attr('src', newImage);
+        // Set initial image based on the first selected color
+        $('.single_product').each(function() {
+            const $firstChecked = $(this).find('.color-selector:checked');
+            if ($firstChecked.length) {
+                const newImage = $firstChecked.data('image');
+                $(this).find('.product_image').attr('src', newImage);
+            }
         });
     });
 </script>
