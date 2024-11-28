@@ -16,8 +16,10 @@
                                         <h4 class="card-title">{{ $title }}</h4>
                                     </div>
                                     <div class="">
-                                        <a href="{{ route('admin.product.create') }}"
-                                            class="btn btn-sm btn-primary">{{ __('main.add_new') }}</a>
+                                        @if (Auth::user()->can('admin.product.create'))
+                                            <a href="{{ route('admin.product.create') }}"
+                                                class="btn btn-sm btn-primary">{{ __('main.add_new') }}</a>
+                                        @endif
                                     </div>
                                 </div>
                             </div>
@@ -65,11 +67,13 @@
                                                                 <i class="fa-regular fa-pen-to-square"></i>
                                                                 {{ __('main.product_variant') }}
                                                             </a>
-                                                            <a href="{{ route('admin.product.edit', $row->id) }}"
-                                                                class="dropdown-item">
-                                                                <i class="fa-regular fa-pen-to-square"></i>
-                                                                {{ __('main.edit') }}
-                                                            </a>
+                                                            @if (Auth::user()->can('admin.product.edit'))
+                                                                <a href="{{ route('admin.product.edit', $row->id) }}"
+                                                                    class="dropdown-item">
+                                                                    <i class="fa-regular fa-pen-to-square"></i>
+                                                                    {{ __('main.edit') }}
+                                                                </a>
+                                                            @endif
                                                             <a href="{{ route('admin.product.delete', $row->id) }}"
                                                                 id="deleteData" class="dropdown-item">
                                                                 <i class="fa-solid fa-trash-can"></i>
