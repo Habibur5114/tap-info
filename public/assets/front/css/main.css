@@ -131,7 +131,7 @@ h6 {
 .header_section {
     /* background: linear-gradient(193deg, #673ab721, #673ab700); */
     border-bottom: 1px solid #f7f7f7;
-    z-index: 9999;
+    z-index: 99;
 }
 
 .navbar-brand img {
@@ -1896,6 +1896,48 @@ button.accordion-button.collapsed {
     color: var(--bg-primary);
 }
 
+.blog_sidebar .offcanvas-header .btn-close {
+    outline: none !important;
+    box-shadow: none !important;
+    font-size: 12px;
+}
+
+.blog_image {
+    text-align: center !important;
+    display: flex;
+    -ms-flex-pack: center;
+    justify-content: center;
+    -ms-flex-align: center;
+    height: 250px;
+    overflow: hidden;
+}
+
+.blog-card img {
+    width: auto !important;
+    max-height: 250px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    overflow: hidden;
+}
+
+.category_filter button {
+    border: none;
+    background: var(--bg-primary);
+    padding: 8px 14px 8px 12px;
+    border-top-right-radius: 50px;
+    border-bottom-right-radius: 50px;
+    cursor: pointer;
+}
+
+.category_filter {
+    border: 0;
+    position: fixed;
+    top: 9%;
+    left: 0px;
+    z-index: 9;
+}
+
 .cat_name.active {
     font-weight: bold;
     color: var(--bg-primary) !important;
@@ -2236,7 +2278,8 @@ button.accordion-button.collapsed {
     border-color: #000000;
 }
 
-.shop_sections .shop_info .color h6, .quantity h6 {
+.shop_sections .shop_info .color h6,
+.quantity h6 {
     font-size: 18px;
     color: #383535;
 }
@@ -2376,7 +2419,8 @@ button.accordion-button.collapsed {
     opacity: 1;
 }
 
-.shop_gallery .swiper-prev, .shop_gallery .swiper-next {
+.shop_gallery .swiper-prev,
+.shop_gallery .swiper-next {
     position: absolute;
     top: 0;
     bottom: 0;
@@ -2406,7 +2450,7 @@ button.accordion-button.collapsed {
     font-weight: 600;
 }
 
-.pricing_toggle .form-check-input{
+.pricing_toggle .form-check-input {
     display: none;
 }
 
@@ -2442,11 +2486,11 @@ button.accordion-button.collapsed {
     -o-transition: all 0.4s ease;
 }
 
-.pricing_toggle .form-check-input:checked ~ label {
+.pricing_toggle .form-check-input:checked~label {
     background: var(--bg-primary);
 }
 
-.pricing_toggle .form-check-input:checked ~ label:before {
+.pricing_toggle .form-check-input:checked~label:before {
     background: #fff;
     transform: translateX(28px);
     transition: all 0.4s ease;
@@ -2456,14 +2500,14 @@ button.accordion-button.collapsed {
 }
 
 
-.monthlyPkg{
-    display:none;
+.monthlyPkg {
+    display: none;
 }
 
-.pricing_toggle .form-check-input:checked ~ .yearlyPkg{
-    display:none;
+.pricing_toggle .form-check-input:checked~.yearlyPkg {
+    display: none;
 }
 
-.pricing_toggle .form-check-input:checked ~ .monthlyPkg{
-    display:none;
+.pricing_toggle .form-check-input:checked~.monthlyPkg {
+    display: none;
 }
