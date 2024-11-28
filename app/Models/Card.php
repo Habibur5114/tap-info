@@ -13,6 +13,11 @@ class Card extends Model
     use HasFactory;
     protected $table = "vcards";
 
+    public function vcardSocials()
+    {
+        return $this->hasMany(CardSocial::class, 'vcard_id');
+    }
+
     public function icons(): HasOne
     {
         return $this->hasOne(SocialIcon::class, 'vcard_id');

@@ -31,7 +31,7 @@
                         $id = $field['id'];
                         $item = DB::table('fields_inputs')->where('id', $id)->first();
                     @endphp
-                        <div class="add_social_field mb-3 bg-white border-light p-3 shadow-sm">
+                        <div class="add_social_field mb-3 bg-white border-light p-3 shadow-sm" id="parentDiv{{$fieldCounter}}" data-fieldcounter="{{$fieldCounter}}">
                             <div class="d-flex align-items-center justify-content-between mb-3">
                                 <div class="d-flex align-items-center">
                                     <div class="sort_bar mr-3">
@@ -71,7 +71,7 @@
 
                                         @elseif($item->type == 'username' || $item->type == 'email')
                                             <input type="text" name="{{ $field['name'] }}_{{$fieldCounter}}" id="input_{{$item->type}}_{{$fieldCounter}}" class="form-control {{$item->type}} social_input_{{$fieldCounter}} social-input input_value_{{$fieldCounter}}"
-                                                placeholder="Enter {{ $field['name'] }}" value="{{ $field['url'] }}" data-id="{{$field['id']}}" data-name={{$field['name']}}>
+                                                placeholder="Enter {{ $field['name'] }}" value="{{ $field['url'] }}" data-id="{{$field['id']}}" data-name={{$field['name']}} {{ $item->base_link ? 'data-base_url='.$item->base_link : '' }}>
 
                                         @elseif($item->type == 'address' || $item->type == 'note')
                                             <textarea name="{{ $field['name'] }}_{{$fieldCounter}}" id="input_{{$item->type}}_{{$fieldCounter}}" class="form-control {{$item->type}} social-input input_value_{{$fieldCounter}}"

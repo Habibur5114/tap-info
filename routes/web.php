@@ -117,7 +117,7 @@ Route::middleware('setLanguage')->group(function () {
 
         });
 
-        Route::middleware(['card_check'])->group(function () {
+        Route::middleware(['card_check', 'forget.card.session'])->group(function () {
             Route::get('/dashboard', [UserDashboardController::class, 'index'])->name('dashboard');
             Route::get('/profile', [UserDashboardController::class, 'profile'])->name('profile');
             Route::get('/setting', [UserDashboardController::class, 'setting'])->name('setting');
@@ -143,6 +143,7 @@ Route::middleware('setLanguage')->group(function () {
                 Route::get('create', [CardController::class, 'create'])->name('create');
                 Route::post('card-info-update', [CardController::class, 'updateCardinfo'])->name('card.info-update');
                 Route::post('/upload-endpoint', [CardController::class, 'uploadFile'])->name('card.uploadFile');
+                Route::post('/remove-socialfield', [CardController::class, 'removeFieldFromSession'])->name('card.removeFieldFromSession');
                 Route::post('store', [CardController::class, 'store'])->name('store');
                 // Route::get('{id}/view', [CardController::class, 'view'])->name('view');
                 Route::get('{id}/edit', [CardController::class, 'edit'])->name('edit');
