@@ -21,7 +21,7 @@
                                     </div>
                                 </div>
                             </div>
-                             <div class="card-body table-responsive p-0">
+                            <div class="card-body table-responsive p-0">
                                 <table id="dataTables" class="table table-hover jsgrid-table">
                                     <thead>
                                         <tr>
@@ -60,18 +60,18 @@
                                                             {{ __('main.actions') }}
                                                         </button>
                                                         <div class="dropdown-menu">
-                                                            <a href="{{route('admin.product-variant.index', $row->id)}}"
+                                                            <a href="{{ route('admin.product-variant.index', $row->id) }}"
                                                                 class="dropdown-item">
                                                                 <i class="fa-regular fa-pen-to-square"></i>
                                                                 {{ __('main.product_variant') }}
                                                             </a>
-                                                            <a href="{{route('admin.product.edit', $row->id)}}"
+                                                            <a href="{{ route('admin.product.edit', $row->id) }}"
                                                                 class="dropdown-item">
                                                                 <i class="fa-regular fa-pen-to-square"></i>
                                                                 {{ __('main.edit') }}
                                                             </a>
-                                                            <a href="#" id="deleteData"
-                                                                class="dropdown-item">
+                                                            <a href="{{ route('admin.product.delete', $row->id) }}"
+                                                                id="deleteData" class="dropdown-item">
                                                                 <i class="fa-solid fa-trash-can"></i>
                                                                 {{ __('main.delete') }}
                                                             </a>

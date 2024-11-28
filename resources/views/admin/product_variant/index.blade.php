@@ -18,10 +18,12 @@
                                     <div class="">
                                         <a href="{{ route('admin.product-variant.create', $product_id) }}"
                                             class="btn btn-sm btn-primary">{{ __('main.add_new') }}</a>
+                                        <a href="{{ route('admin.product.index') }}"
+                                            class="btn btn-primary btn-sm">{{ __('main.back') }}</a>
                                     </div>
                                 </div>
                             </div>
-                             <div class="card-body table-responsive p-0">
+                            <div class="card-body table-responsive p-0">
                                 <table id="dataTables" class="table table-hover jsgrid-table">
                                     <thead>
                                         <tr>
@@ -41,7 +43,8 @@
                                             <tr>
                                                 <td>{{ $key + 1 }}</td>
                                                 <td>
-                                                    <img src="{{asset($row->image)}}" alt="" class="img-fluid" height="100" width="100">
+                                                    <img src="{{ asset($row->image) }}" alt="" class="img-fluid"
+                                                        height="100" width="100">
                                                 </td>
                                                 <td>
                                                     {{ $row->name }}
@@ -64,13 +67,13 @@
                                                             {{ __('main.actions') }}
                                                         </button>
                                                         <div class="dropdown-menu">
-                                                            <a href="{{route('admin.product-variant.edit', $row->id)}}"
+                                                            <a href="{{ route('admin.product-variant.edit', $row->id) }}"
                                                                 class="dropdown-item">
                                                                 <i class="fa-regular fa-pen-to-square"></i>
                                                                 {{ __('main.edit') }}
                                                             </a>
-                                                            <a href="#" id="deleteData"
-                                                                class="dropdown-item">
+                                                            <a href="{{ route('admin.product-variant.delete', $row->id) }}"
+                                                                id="deleteData" class="dropdown-item">
                                                                 <i class="fa-solid fa-trash-can"></i>
                                                                 {{ __('main.delete') }}
                                                             </a>

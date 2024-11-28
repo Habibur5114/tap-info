@@ -455,7 +455,7 @@ Route::middleware('setLanguage')->group(function () {
             Route::post('/store', [ProductController::class, 'store'])->name('store');
             Route::get('/{id}/edit', [ProductController::class, 'edit'])->name('edit');
             Route::post('/{id}/update', [ProductController::class, 'update'])->name('update');
-            Route::post('/{id}/delete', [ProductController::class, 'delete'])->name('delete');
+            Route::get('/{id}/delete', [ProductController::class, 'delete'])->name('delete');
         });
 
         Route::group(['prefix' => 'product-category', 'as' => 'product-category.'], function () {
