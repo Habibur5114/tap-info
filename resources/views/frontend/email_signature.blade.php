@@ -13,7 +13,6 @@
 @endsection
 
 @push('style')
-
     <style>
 
     </style>
@@ -29,108 +28,113 @@
 <!-- ======================= breadcrumb end  ============================ -->
 
 <!-- ======================= pricing start  ============================ -->
-<div class="sharing-card-content pt-5">
+<div class="sharing-card-content">
     <div class="container">
-        <div class="row">
-            <div class="col-md-12">
-                <div class="mt-5">
-                    <p class="above-title">{{ $row->meta_title }}</p>
-                    <h2 class="heading-92">{{ $row->title }}</h2>
-
-                    <p class="subheading---esig">{{ $row->meta_description }}</p>
-                </div>
-
-                <div class="pt-5 pb-8 mt-3">
-                    <div class="container">
-                        {!! nl2br($row->body) !!}
-                    </div>
-                </div>
-
-            </div>
+        <div class="py-5 text-center">
+            <h1 class="fs-6 fw-semibold mb-3 text-uppercase text-primary lh-sm">{{ $row->meta_title }}</h1>
+            <h2 class="fs-3 fs-lg-1 mb-3  fw-bold lh-sm">{{ $row->title }}</h2>
+            <p class="fs-6 text-muted">{{ $row->meta_description }}</p>
         </div>
+        @if (!empty($row->body))
+            <div>
+                {!! nl2br($row->body) !!}
+            </div>
+        @endif
     </div>
 </div>
 
-@if($partners && count($partners)>0)
-{{-- brand section --}}
-<div class="our_partner pt-5 pb-8">
-    <div class="container">
-        <div class="heading text-center pb-5">
-            <h3 >{{ $setting->site_name }} {{ __('main.is loved by individuals at brands like') }}</h3>
-        </div>
-        <div class="row d-flex justify-content-center">
-            <div class="col-xl-10">
-                <div class="gy-2 gx-2 row row-cols-2 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-6 d-flex align-items-center text-center">
-                    @foreach ($partners as $key => $partner)
-                    <div class="col">
-                        <div class="brand_logo">
-                            <img src="{{ asset($partner->logo)}}" class="img-fluid" width="100" alt="{{ $partner->title }}">
-                        </div>
+@if ($partners && count($partners) > 0)
+    {{-- brand section --}}
+    <div class="our_partner pt-5 pb-8">
+        <div class="container">
+            <div class="heading text-center pb-5">
+                <h3>{{ $setting->site_name }} {{ __('main.is loved by individuals at brands like') }}</h3>
+            </div>
+            <div class="row d-flex justify-content-center">
+                <div class="col-xl-10">
+                    <div
+                        class="gy-2 gx-2 row row-cols-2 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-6 d-flex align-items-center text-center">
+                        @foreach ($partners as $key => $partner)
+                            <div class="col">
+                                <div class="brand_logo">
+                                    <img src="{{ asset($partner->logo) }}" class="img-fluid" width="100"
+                                        alt="{{ $partner->title }}">
+                                </div>
+                            </div>
+                        @endforeach
                     </div>
-                    @endforeach
                 </div>
             </div>
         </div>
     </div>
-</div>
 @endif
 
 
 <section class="mt-2 mb-5">
-    <div class="hero-header text-center mt-5 mb-5">
-        <h1 class="fs-3 fs-lg-2 fw-bold">{{__('main.get_in_touch_with_our_sales_team')}}</h1>
-        <div class="text-block-29">{{__('main.have_a_general_question_about_our_product_plans_or_something_else')}}</div>
-    </div>
-    <div class="row d-flex justify-content-center">
-        <div class="col-xl-6">
-            <form action="{{route('frontend.sales-contact')}}" method="post">
-                @csrf
-                <div class="row">
-                    <div class="col-md-6 mb-3">
-                        <label for="firstName" class="form-label">{{__('main.first_name')}} <span class="text-danger">*</span></label>
-                        <input type="text" class="form-control" id="firstName" name="first_name"
-                            required>
-                    </div>
-                    <div class="col-md-6 mb-3">
-                        <label for="lastName" class="form-label">{{__('main.last_name')}} <span class="text-danger">*</span></label>
-                        <input type="text" class="form-control" id="lastName" name="last_name" required>
-                    </div>
-                    <div class="col-md-6 mb-3">
-                        <label for="email" class="form-label">{{__('main.email')}} <span class="text-danger">*</span></label>
-                        <input type="email" class="form-control" id="email" name="email" required>
-                    </div>
-                    <div class="col-md-6 mb-3">
-                        <label for="phone" class="form-label">{{__('main.email')}} <span class="text-danger">*</span></label>
-                        <div class="input-group">
-                            <input type="tel" class="form-control bg-transparent" id="phone"
-                                name="phone" required>
-                            <input type="hidden" id="country_code" name="country_code">
-                            <input type="hidden" id="country_name" name="country_name">
+    <div class="container">
+        <div class="hero-header text-center mt-5 mb-5">
+            <h1 class="fs-3 fs-lg-2 fw-bold">{{ __('main.get_in_touch_with_our_sales_team') }}</h1>
+            <div class="text-block-29">
+                {{ __('main.have_a_general_question_about_our_product_plans_or_something_else') }}</div>
+        </div>
+        <div class="row d-flex justify-content-center">
+            <div class="col-xl-8">
+                <form action="{{ route('frontend.sales-contact') }}" method="post">
+                    @csrf
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="firstName" class="form-label">{{ __('main.first_name') }} <span
+                                    class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="firstName" name="first_name" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="lastName" class="form-label">{{ __('main.last_name') }} <span
+                                    class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="lastName" name="last_name" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="email" class="form-label">{{ __('main.email') }} <span
+                                    class="text-danger">*</span></label>
+                            <input type="email" class="form-control" id="email" name="email" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="phone" class="form-label">{{ __('main.email') }} <span
+                                    class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <input type="tel" class="form-control bg-transparent" id="phone" name="phone"
+                                    required>
+                                <input type="hidden" id="country_code" name="country_code">
+                                <input type="hidden" id="country_name" name="country_name">
+                            </div>
+                        </div>
+                        <div class="col-md-12 mb-3">
+                            <label for="jobtitle" class="form-label">{{ __('main.job_title') }} <span
+                                    class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="jobtitle" name="jobtitle" required>
+                        </div>
+                        <div class="col-md-12 mb-3">
+                            <label for="website_url" class="form-label">{{ __('main.website_url') }}</label>
+                            <input type="text" class="form-control" id="website_url" name="website_url">
+                        </div>
+                        <div class="col-md-12 mb-3">
+                            <label for="employee_number"
+                                class="form-label">{{ __('main.number_of_employees_at_company') }} <span
+                                    class="text-danger">*</span></label>
+                            <select name="employee_number" id="employee_number" class="form-select form-control">
+                                <option disabled="" value="">
+                                    {{ __('main.what_is_the_total_number_of_employees_at_your_company') }}</option>
+                                <option value="5-100">5-100</option>
+                                <option value="101-1000">101-1000</option>
+                                <option value="1001-5000">1001-5000</option>
+                                <option value="5001+">5001+</option>
+                            </select>
+                        </div>
+                        <div class="col-md-12 mb-5 d-flex justify-content-center">
+                            <button class="btn btn-primary" type="submit">{{ __('main.schedule_a_demo') }}</button>
                         </div>
                     </div>
-                    <div class="col-md-12 mb-3">
-                        <label for="jobtitle" class="form-label">{{__('main.job_title')}} <span class="text-danger">*</span></label>
-                        <input type="text" class="form-control" id="jobtitle" name="jobtitle" required>
-                    </div>
-                    <div class="col-md-12 mb-3">
-                        <label for="website_url" class="form-label">{{__('main.website_url')}}</label>
-                        <input type="text" class="form-control" id="website_url" name="website_url">
-                    </div>
-                    <div class="col-md-12 mb-3">
-                        <label for="employee_number" class="form-label">{{__('main.number_of_employees_at_company')}} <span class="text-danger">*</span></label>
-                        <select name="employee_number" id="employee_number" class="form-select form-control">
-                            <option disabled="" value="">{{__('main.what_is_the_total_number_of_employees_at_your_company')}}</option>
-                            <option value="5-100">5-100</option>
-                            <option value="101-1000">101-1000</option>
-                            <option value="1001-5000">1001-5000</option>
-                            <option value="5001+">5001+</option>
-                        </select>
-                    </div>
-                    <div class="col-md-12 mb-5 d-flex justify-content-center">
-                        <button class="btn btn-primary" type="submit">{{__('main.schedule_a_demo')}}</button>
-                    </div>
-                </div>
-            </form>
+                </form>
+            </div>
         </div>
     </div>
 </section>
@@ -140,7 +144,7 @@
 
 @push('script')
 <script>
-    document.addEventListener("DOMContentLoaded", function () {
+    document.addEventListener("DOMContentLoaded", function() {
         const input = document.querySelector("#phone");
         const countryCodeInput = document.querySelector("#country_code");
         const countryNameInput = document.querySelector("#country_name");
@@ -154,7 +158,8 @@
                 fetch('https://ipinfo.io?token=004e35e9856277') // Replace with your IPInfo token
                     .then(response => response.json())
                     .then(data => {
-                        const countryCode = data && data.country ? data.country.toLowerCase() : 'us';
+                        const countryCode = data && data.country ? data.country.toLowerCase() :
+                            'us';
                         callback(countryCode);
                     })
                     .catch(() => {
@@ -172,12 +177,11 @@
         }
 
         // Update hidden inputs whenever the country changes
-        input.addEventListener("countrychange", function () {
+        input.addEventListener("countrychange", function() {
             const selectedCountryData = iti.getSelectedCountryData();
             countryCodeInput.value = selectedCountryData.dialCode;
             countryNameInput.value = selectedCountryData.iso2;
         });
     });
 </script>
-
 @endpush

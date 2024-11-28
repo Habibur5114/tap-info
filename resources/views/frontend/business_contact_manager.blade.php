@@ -21,33 +21,23 @@
 @section('content')
     <!-- ======================= breadcrumb start  ============================ -->
 @section('breadcrumb')
-
 @endsection
 <!-- ======================= breadcrumb end  ============================ -->
-<div class="sharing-card-content pt-5">
+<div class="sharing-card-content py-5">
     <div class="container">
-        <div class="row">
-            <div class="col-md-12">
-                <div class="mt-5">
-                    <p class="above-title">{{ $row->meta_title }}</p>
-                    <h2 class="heading-92">{{ $row->title }}</h2>
-                    
-                    <p class="subheading---esig">{{ $row->meta_description }}</p>
-                </div>
-        
-                <div class="pt-5 pb-8 mt-3">
-                    <div class="container">
-                        {!! nl2br($row->body) !!}
-                    </div>
-                </div>
-               
-            </div>
+        <div class="text-center pb-5">
+            <h1 class="fs-6 fw-semibold mb-3 text-uppercase text-primary lh-sm">{{ $row->meta_title }}</h1>
+            <h2 class="fs-3 fs-lg-1 mb-3  fw-bold lh-sm">{{ $row->title }}</h2>
+            <p class="fs-6 text-muted">{{ $row->meta_description }}</p>
         </div>
+
+        @if (!empty($row->body))
+            <div>
+                {!! nl2br($row->body) !!}
+            </div>
+        @endif
     </div>
 </div>
-
-
-
 @endsection
 
 @push('script')

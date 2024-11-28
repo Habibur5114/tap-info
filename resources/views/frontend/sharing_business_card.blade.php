@@ -41,8 +41,6 @@
                 {!! nl2br($row->body) !!}
             </div>
         @endif
-
-
     </div>
 </div>
 
@@ -61,7 +59,7 @@
                     <path d="M8.7 10.7l6.6 -3.4" />
                     <path d="M8.7 13.3l6.6 3.4" />
                 </svg>
-                <h3>{{ __('main.how_to_share_your_digital_business_card') }}</h3>
+                <h3 class="fs-3 fs-lg-2 fw-bold">{{ __('main.how_to_share_your_digital_business_card') }}</h3>
             </div>
             <div class="row d-flex justify-content-center gy-4">
                 <div class="col-md-6 col-xl-4">
