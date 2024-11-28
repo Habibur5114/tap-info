@@ -158,7 +158,7 @@
         <div class="pt-8 pb-8">
             <div class="container">
                 <div class="hero-header text-center mt-5 mb-5">
-                    <h1 class="heading-53">{{__('main.get_in_touch_with_our_sales_team')}}</h1>
+                    <h1 class="fs-3 fs-lg-2 fw-bold">{{__('main.get_in_touch_with_our_sales_team')}}</h1>
                     <div class="text-block-29">{{__('main.have_a_general_question_about_our_product_plans_or_something_else')}}</div>
                 </div>
                 <div class="row d-flex justify-content-center">

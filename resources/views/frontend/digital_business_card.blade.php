@@ -28,16 +28,19 @@
 <!-- ======================= breadcrumb end  ============================ -->
 
 <!-- ======================= pricing start  ============================ -->
-<div class="digital-card-table-content pt-5">
+<div class="digital-card-table-content">
     <div class="">
-        <div class="pb-5">
-            <p class="above-title">{{ $row->meta_title }}</p>
-            <h2 class="heading-92">{{ $row->title }}</h2>
-            <p class="subheading---esig">{{ $row->meta_description }}</p>
+
+        <div class="container">
+            <div class="py-5 text-center">
+                <h1 class="fs-6 mb-3 fw-semibold text-uppercase text-primary lh-sm">{{ $row->meta_title }}</h1>
+                <h2 class="fs-3 fs-lg-1 mb-3  fw-bold lh-sm">{{ $row->title }}</h2>
+                <p class="fs-6 text-muted">{{ $row->meta_description }}</p>
+            </div>
         </div>
 
-        @if (isset($row->body))
-            <div class="pb-8">
+        @if (!empty($row->body))
+            <div>
                 <div class="container">
                     {!! nl2br($row->body) !!}
                 </div>
@@ -45,11 +48,10 @@
         @endif
 
         @if ($partners && count($partners) > 0)
-            {{-- brand section --}}
-            <div class="our_partner pt-5 pb-8">
+            <div class="our_partner py-5">
                 <div class="container">
                     <div class="heading text-center pb-5">
-                        <h3>{{ __('main.our_partner') }}</h3>
+                        <h3 class="m-0">{{ __('main.our_partner') }}</h3>
                     </div>
                     <div class="row d-flex justify-content-center">
                         <div class="col-xl-10">
@@ -69,7 +71,6 @@
                 </div>
             </div>
         @endif
-
     </div>
 </div>
 

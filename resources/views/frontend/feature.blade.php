@@ -28,7 +28,7 @@
 <!-- ======================= pricing start  ============================ -->
 
 @if (!empty($feature->description))
-    <div class="py-5">
+    <div class="py-4">
         <div class="container">
             {!! $feature->description !!}
         </div>
@@ -65,7 +65,7 @@
 <section class="mt-2 mb-5">
     <div class="container">
         <div class="hero-header text-center mt-5 mb-5">
-            <h1 class="fs-2 fw-bold">{{ __('main.get_in_touch_with_our_sales_team') }}</h1>
+            <h1 class="fs-3 fs-lg-2 fw-bold">{{ __('main.get_in_touch_with_our_sales_team') }}</h1>
             <div class="text-block-29">
                 {{ __('main.have_a_general_question_about_our_product_plans_or_something_else') }}</div>
         </div>

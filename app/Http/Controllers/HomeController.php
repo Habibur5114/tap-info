@@ -355,9 +355,9 @@ class HomeController extends Controller
 
     public function digitalBusinessCards()
     {
-       
+
         $data['partners']       = DB::table('partners')->where('status', 1)->orderBy('order_id', 'ASC')->get();
-    
+
         $settings = Setting::first();
         $data['row']            = CustomPage::where('url_slug', 'digital-business-cards')->where('is_active', 1)->firstOrFail();
         $data['title']          = $data['row']->title;
@@ -382,8 +382,8 @@ class HomeController extends Controller
     }
     public function businessContactManager()
     {
-       
-    
+
+
         $settings = Setting::first();
         $data['row']            = CustomPage::where('url_slug', 'business-contact-manager')->where('is_active', 1)->firstOrFail();
         $data['title']          = $data['row']->title;
@@ -391,12 +391,12 @@ class HomeController extends Controller
         $data['og_description'] = $data['row']->meta_description;
         $data['og_image']       = $settings->site_logo;
         $data['meta_keywords']  = $data['row']->seo_keywords;
-      
+
         return view('frontend.business_contact_manager', $data);
     }
     public function sharingBusinessCard()
     {
-        $settings = Setting::first();      
+        $settings = Setting::first();
         $data['faqs']           = DB::table('faqs')->where('status', 1)->orderBy('order_id', 'asc')->get();
         $data['row']            = CustomPage::where('url_slug', 'sharing-business-card')->where('is_active', 1)->firstOrFail();
         $data['title']          = $data['row']->title;
@@ -404,7 +404,7 @@ class HomeController extends Controller
         $data['og_description'] = $data['row']->meta_description;
         $data['og_image']       = $data['row']->meta_image;
         $data['meta_keywords']  = $data['row']->seo_keywords;
-     
+
         return view('frontend.sharing_business_card', $data);
     }
 
@@ -412,7 +412,7 @@ class HomeController extends Controller
     public function emailsignature()
     {
         $settings = Setting::first();
-   
+
         $data['partners']       = DB::table('partners')->where('status', 1)->orderBy('order_id', 'ASC')->get();
 
         $data['row']            = CustomPage::where('url_slug', 'email-signature')->where('is_active', 1)->firstOrFail();
@@ -429,7 +429,7 @@ class HomeController extends Controller
     public function businesscardscanner()
     {
         $settings = Setting::first();
-   
+
         $data['partners']       = DB::table('partners')->where('status', 1)->orderBy('order_id', 'ASC')->get();
 
         $data['row']            = CustomPage::where('url_slug', 'business-card-scanner')->where('is_active', 1)->firstOrFail();
@@ -515,7 +515,7 @@ class HomeController extends Controller
         return redirect()->back();
     }
 
-  
+
     public function feature($slug)
     {
         $settings = Setting::first();
