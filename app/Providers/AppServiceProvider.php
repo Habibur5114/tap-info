@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Pagination\Paginator;
+use Session;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -24,8 +25,14 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
+        // if(Session::get('fields')){
+        //     if('current route' != 'card_create'){
+        //         // delete
+        //     }
+        // }
         $setting = getSetting();
         Paginator::useBootstrap();
         view()->share('setting', $setting);
+
     }
 }
