@@ -5,6 +5,8 @@ use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ShopController;
+use App\Http\Controllers\CartController;
+
 // admin
 use App\Http\Controllers\PhotoController;
 // user
@@ -58,8 +60,11 @@ Route::middleware('setLanguage')->group(function () {
     Route::get('faq', [HomeController::class, 'faq'])->name('frontend.faq');
 
 
-    Route::get('shop', [ShopController::class, 'shop'])->name('frontend.shop');
-    Route::get('shop/details/{id}', [ShopController::class, 'shopDetails'])->name('frontend.shop.details');
+    Route::get('shop/details/{slug?}', [ShopController::class, 'shopDetails'])->name('frontend.shop.details');
+    Route::get('shop/{category?}/{slug?}', [ShopController::class, 'shop'])->name('frontend.shop');
+    
+    Route::post('add-to-cart', [CartController::class, 'addToCart'])->name('frontend.addToCart');
+    Route::post('cart-view', [CartController::class, 'showCart'])->name('frontend.showCart');
 
 
     Route::get('help-center', [HomeController::class, 'helpCenter'])->name('frontend.help.center');
@@ -152,7 +157,6 @@ Route::middleware('setLanguage')->group(function () {
                 Route::post('upload/profie', [CardController::class, 'uploadImage'])->name('upload.image');
                 Route::post('upload/cover', [CardController::class, 'uploadCover'])->name('upload.cover');
                 Route::get('preview/template', [CardController::class, 'previewTemplate'])->name('preview.template');
-                Route::get('/{slug}', [CardController::class, 'cardSettings'])->name('cardSettings');
             });
 
             Route::group(['as' => 'support.', 'prefix' => 'support'], function () {

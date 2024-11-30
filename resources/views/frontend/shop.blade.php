@@ -37,16 +37,16 @@
                 </div>
                 <div class="content_image position-relative mb-4 overflow-hidden text-center">
                     <div class="img_1">
-                        <a href="{{ route('frontend.shop.details', $row->id) }}">
+                        <a href="{{ route('frontend.shop.details', $row->slug) }}">
                             <img src="{{ asset($row->colors->first()->image) }}" class="product_image w-100 rounded"
-                                alt="{{ $row->name }}">
+                                alt="First Image">
                         </a>
                     </div>
 
                     <div class="img_2">
-                        <a href="{{ route('frontend.shop.details', $row->id) }}">
-                            <img src="{{ asset('assets/images/products/2.webp') }}" class="w-100 rounded"
-                                alt="">
+                        <a href="{{ route('frontend.shop.details', $row->slug) }}">
+                            <img src="{{ asset($row->colors->skip(1)->first()->image) }}" class="w-100 rounded"
+                                alt="Second Image">
                         </a>
                     </div>
 
@@ -57,7 +57,7 @@
                 </div>
                 <div class="product_content">
                     <h3 class="mb-2">
-                        <a href="{{ route('frontend.shop.details', $row->id) }}" class="title">
+                        <a href="{{ route('frontend.shop.details', $row->slug) }}" class="title">
                             {{ $row->name }}
                         </a>
                     </h3>
@@ -68,8 +68,9 @@
                         @foreach ($row->colors as $key => $color)
                             <div class="form-check d-inline">
                                 <input class="form-check-input color-selector" type="radio"
-                                    name="color_{{ $row->id }}" id="color_{{ $color->id }}"
-                                    data-image="{{ asset($color->image) }}" {{ $loop->first ? 'checked' : '' }}>
+                                    name="color_{{ $row->slug }}" id="color_{{ $color->id }}"
+                                    data-id="{{ $color->id }}" data-image="{{ asset($color->image) }}"
+                                    {{ $loop->first ? 'checked' : '' }}>
                                 <label class="form-check-label" for="color_{{ $color->id }}"
                                     style="background-color: {{ $color->color_code }}">
                                 </label>
@@ -81,6 +82,7 @@
         @endforeach
     </div>
 </div>
+
 @endsection
 
 @push('script')
@@ -91,6 +93,8 @@
         $('.color-selector').on('change', function() {
             const $product = $(this).closest('.single_product');
             const newImage = $(this).data('image');
+            const colorId = $(this).data('id');
+
             const $productImage = $product.find('.product_image');
             if (newImage) {
                 $productImage.attr('src', newImage);
@@ -100,6 +104,7 @@
         // Set initial image based on the first selected color
         $('.single_product').each(function() {
             const $firstChecked = $(this).find('.color-selector:checked');
+
             if ($firstChecked.length) {
                 const newImage = $firstChecked.data('image');
                 $(this).find('.product_image').attr('src', newImage);
