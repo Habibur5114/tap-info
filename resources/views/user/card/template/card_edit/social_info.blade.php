@@ -23,13 +23,28 @@
                     </div>
                 </div>
 
+                @php
+                    $fieldsData = session('fields', $card->vcardSocials);
+                    dump($fieldsData);
+                @endphp
+
                 {{-- add social  field --}}
                 <div id="sortable">
-                    @foreach($card->vcardSocials as $fieldCounter => $field)
+                    @foreach($fieldsData as $field)
+                    {{-- @dd($field) --}}
+                    @php
+                        $fieldCounter = $loop->iteration; // Starts from 1 instead of 0
+                    @endphp
                     {{-- @dd($fields) --}}
                     @php
-                        $id = $field->social_field_id;
+                        $id = is_object($field->social_field_id) ? $field->social_field_id : $field['social_field_id'];
                         // dump($id);
+                        $name = is_object($field->name) ? $name : $field['name'];
+                        $url = is_object($field->url) ? $field->url : $field['url'];
+                        $displayText = is_object($field->display_text) ? $field->display_text : $field['display_text'];
+                        $countryCode = !empty($field['countryCode']) ? $field['countryCode'] : $field->country_code;
+                        // $id = $field->social_field_id;
+                        // dump($countryCode, $field->country_code, $field['countryCode']);
                         $item = DB::table('fields_inputs')->where('id', $id)->first();
                     @endphp
                         <div class="add_social_field mb-3 bg-white border-light p-3 shadow-sm" id="parentDiv{{$fieldCounter}}" data-fieldcounter="{{$fieldCounter}}">
@@ -39,7 +54,7 @@
                                         <img src="{{ asset('assets/images/icons/sort.svg') }}" alt="Sort">
                                     </div>
                                     <div class="social_name">
-                                        {{ ucfirst($field->name) }}
+                                        {{ ucfirst($name) }}
                                     </div>
                                 </div>
                                 <div class="close">
@@ -55,36 +70,36 @@
                                             <i class="{{ $item->icon }}"></i>
                                         </span>
                                         @if($item->type == 'link')
-                                            <input type="url" name="{{ $field->name }}_{{$fieldCounter}}" id="input_{{$item->type}}_{{$fieldCounter}}" class="form-control {{$item->type}} social_input_{{$fieldCounter}} social-input input_value_{{$fieldCounter}}"
-                                                placeholder="Enter {{ $field->name }} URL" value="{{ $field->url }}" data-id="{{$field->id}}" data-name={{$field->name}} {{ $item->base_link ? 'data-base_url='.$item->base_link : '' }}>
+                                            <input type="url" name="{{ $name }}_{{$fieldCounter}}" id="input_{{$item->type}}_{{$fieldCounter}}" class="form-control {{$item->type}} social_input_{{$fieldCounter}} social-input input_value_{{$fieldCounter}}"
+                                                placeholder="Enter {{ $name }} URL" value="{{ $url }}" data-id="{{$id}}" data-name={{$name}} {{ $item->base_link ? 'data-base_url='.$item->base_link : '' }}>
 
                                         @elseif ($item->type == 'phone')
-                                            <input type="text" name="{{ $field->name }}_{{$fieldCounter}}" id="input_{{$item->type}}_{{$fieldCounter}}" class="form-control {{$item->type}} social_input_{{$fieldCounter}} social-input {{$item->type}} input_value_{{$fieldCounter}}"
-                                                placeholder="Enter {{ $field->name }}" value="{{ $field['countryCode'] }}{{ $field->url }}" data-countryCode="{{ $field->country_code }}" data-id="{{$field->id}}" data-name={{$field->name}}>
-                                            <input type="hidden" name="{{ $field->name }}_country_code_{{$fieldCounter}}" class="country-code input_value_{{$fieldCounter}}" value="{{ $field['countryCode'] }}"  data-name={{ $field->name }}>
+                                            <input type="text" name="{{ $name }}_{{$fieldCounter}}" id="input_{{$item->type}}_{{$fieldCounter}}" class="form-control {{$item->type}} social_input_{{$fieldCounter}} social-input {{$item->type}} input_value_{{$fieldCounter}}"
+                                                placeholder="Enter {{ $name }}" value="{{ $countryCode }}{{ $url }}" data-countryCode="{{ $countryCode }}" data-id="{{$id}}" data-name={{$name}}>
+                                            <input type="hidden" name="{{ $name }}_country_code_{{$fieldCounter}}" class="country-code input_value_{{$fieldCounter}}" value="{{ $countryCode }}"  data-name={{ $name }}>
 
                                         @elseif($item->type == 'pdf')
-                                            <input type="file" name="{{ $field->name }}_{{$fieldCounter}}" id="input_{{$item->type}}_{{$fieldCounter}}" class="form-control {{$item->type}} social-input input_value_{{$fieldCounter}}" accept=".pdf" data-id="{{$field->id}}" data-name={{$field->name}}>
+                                            <input type="file" name="{{ $name }}_{{$fieldCounter}}" id="input_{{$item->type}}_{{$fieldCounter}}" class="form-control {{$item->type}} social-input input_value_{{$fieldCounter}}" accept=".pdf" data-id="{{$id}}" data-name={{$name}}>
 
                                         @elseif($item->type == 'date')
-                                            <input type="text" name="{{ $field->name }}_{{$fieldCounter}}" id="input_{{$item->type}}_{{$fieldCounter}}" class="form-control {{$item->type}} social-input input_value_{{$fieldCounter}} datetime-picker" value="{{ $field->url }}"
-                                                data-id="{{$field->id}}" data-name={{$field->name}}>
+                                            <input type="text" name="{{ $name }}_{{$fieldCounter}}" id="input_{{$item->type}}_{{$fieldCounter}}" class="form-control {{$item->type}} social-input input_value_{{$fieldCounter}} datetime-picker" value="{{ $url }}"
+                                                data-id="{{$id}}" data-name={{$name}}>
 
                                         @elseif($item->type == 'username' || $item->type == 'email')
-                                            <input type="text" name="{{ $field->name }}_{{$fieldCounter}}" id="input_{{$item->type}}_{{$fieldCounter}}" class="form-control {{$item->type}} social_input_{{$fieldCounter}} social-input input_value_{{$fieldCounter}}"
-                                                placeholder="Enter {{ $field->name }}" value="{{ $field->url }}" data-id="{{$field->id}}" data-name={{$field->name}} {{ $item->base_link ? 'data-base_url='.$item->base_link : '' }}>
+                                            <input type="text" name="{{ $name }}_{{$fieldCounter}}" id="input_{{$item->type}}_{{$fieldCounter}}" class="form-control {{$item->type}} social_input_{{$fieldCounter}} social-input input_value_{{$fieldCounter}}"
+                                                placeholder="Enter {{ $name }}" value="{{ $url }}" data-id="{{$id}}" data-name={{$name}} {{ $item->base_link ? 'data-base_url='.$item->base_link : '' }}>
 
                                         @elseif($item->type == 'address' || $item->type == 'note')
-                                            <textarea name="{{ $field->name }}_{{$fieldCounter}}" id="input_{{$item->type}}_{{$fieldCounter}}" class="form-control {{$item->type}} social-input input_value_{{$fieldCounter}}"
-                                                    placeholder="Enter {{ $field->name }}" rows="3" data-id="{{$field->id}}" data-name={{$field->name}}>{{ $field->url }}</textarea>
+                                            <textarea name="{{ $name }}_{{$fieldCounter}}" id="input_{{$item->type}}_{{$fieldCounter}}" class="form-control {{$item->type}} social-input input_value_{{$fieldCounter}}"
+                                                    placeholder="Enter {{ $name }}" rows="3" data-id="{{$id}}" data-name={{$name}}>{{ $url }}</textarea>
 
                                         @else
-                                            <input type="text" name="{{ $field->name }}_{{$fieldCounter}}" id="input_{{$item->type}}_{{$fieldCounter}}" class="form-control {{$item->type}} social_input_{{$fieldCounter}} social-input {{$item->type}} input_value_{{$fieldCounter}}"
-                                                placeholder="Enter {{ $field->name }}" value="{{ $field->url }}" data-id="{{$field->id}}" data-name={{$field->name}}>
+                                            <input type="text" name="{{ $name }}_{{$fieldCounter}}" id="input_{{$item->type}}_{{$fieldCounter}}" class="form-control {{$item->type}} social_input_{{$fieldCounter}} social-input {{$item->type}} input_value_{{$fieldCounter}}"
+                                                placeholder="Enter {{ $name }}" value="{{ $url }}" data-id="{{$id}}" data-name={{$name}}>
 
                                         @endif
-                                        {{-- <input type="text" name="{{ $field->name }}_{{$fieldCounter}}" id="input_{{$item->type}}_{{$fieldCounter}}" class="form-control social-input"
-                                            placeholder="Enter {{ $field->name }} URL" value="{{ $field->url }}"> --}}
+                                        {{-- <input type="text" name="{{ $name }}_{{$fieldCounter}}" id="input_{{$item->type}}_{{$fieldCounter}}" class="form-control social-input"
+                                            placeholder="Enter {{ $name }} URL" value="{{ $url }}"> --}}
                                     </div>
                                 </div>
                                 {{-- @dd($item->label_dropdown_options) --}}
@@ -96,7 +111,7 @@
                                         <select id="lable_{{$fieldCounter}}" name="label_{{$fieldCounter}}" class="form-control display_dropdown display_dropdown_{{$fieldCounter}}" data-fieldcounter="{{$fieldCounter}}">
                                             <option value="">No Label</option>
                                             @foreach ($labelOptions as $option)
-                                                <option value="{{ $option }}" {{$field->display_text == $option ? 'selected' : ''}}>{{ ucfirst($option) }}</option>
+                                                <option value="{{ $option }}" {{$displayText == $option ? 'selected' : ''}}>{{ ucfirst($option) }}</option>
                                             @endforeach
                                         </select>
                                     </div>
@@ -108,7 +123,7 @@
                                                 <img src="{{ asset('assets/images/icons/info.svg') }}" alt="info">
                                             </span>
                                             <input type="text" name="label_{{ $fieldCounter }}" id="lable_{{ $fieldCounter }}"
-                                                class="form-control  display_text display_text_{{ $fieldCounter }}" placeholder="Display Text" value="{{ $field->display_text }}" data-fieldcounter={{ $fieldCounter }}>
+                                                class="form-control  display_text display_text_{{ $fieldCounter }}" placeholder="Display Text" value="{{ $displayText }}" data-fieldcounter={{ $fieldCounter }}>
                                         </div>
                                     </div>
                                 @endif

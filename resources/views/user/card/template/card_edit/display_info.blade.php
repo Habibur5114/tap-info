@@ -3,8 +3,12 @@
     $cardShapes = config()->get('static_array.card_shape');
     // dd($cardShapes);
     $shapeKeys = array_keys($cardShapes); // Get the keys for looping
-    $selectedCardShape = session('card.card_shape', '1');
+    $selectedCardShape = session('card.card_shape');
+    // dump($selectedCardShape);
     $cardInfo = session('card_info');
+    $selectedColor = session('selected_color') ?? $card->card_color;
+    // dump($selectedColor);
+    // dd(session()->all());
 @endphp
 
 <div class="card_infomation">
@@ -36,166 +40,86 @@
         <h5 class="heading">Design</h5>
         <div class="card_shape d-inline pb-3">
             @foreach ($cardShapes as $key => $shape)
-            <div class="form-check d-inline p-0 m-0">
-                <input class="form-check-input" type="radio" name="card_shape" id="{{ $shape }}" value="{{ $key }}" {{ $card->template_id == $key ? 'checked' : '' }}>
-                <label class="form-check-label" for="{{ $shape }}">
-                    @switch($shape)
-                        @case('modern')
-                            <div class="premium_badge">
-                                <img src="{{ asset('assets/images/icons/premium-badge.svg') }}" alt="Premium Badge">
-                            </div>
-                        @break
-                        @case('sleek')
-                            <div class="premium_badge">
-                                <img src="{{ asset('assets/images/icons/premium-badge.svg') }}" alt="Premium Badge">
-                            </div>
-                        @break
-                    @endswitch
-                    <div class="shape_icon">
+                <div class="form-check d-inline p-0 m-0">
+                    <input class="form-check-input" type="radio" name="card_shape" id="{{ $shape }}" value="{{ $key }}"
+                    {{ session('card.card_shape') == $key ? 'checked' : ($card->template_id == $key && !session('card.card_shape') ? 'checked' : '') }}>
+                    <label class="form-check-label" for="{{ $shape }}">
                         @switch($shape)
-                            @case('classic')
-                                <!-- Classic SVG Icon -->
-                                <svg viewBox="0 0 72 72" focusable="false" class="chakra-icon chakra-icon css-n9imhz">
-                                    <g clip-path="url(#clip0_1931_53838)">
-                                        <path d="M0 -24H72V54H0V-24Z" fill="currentColor"></path>
-                                        <path d="M72 72.5V39.18C44.16 29.9533 29.568 63.3176 0 41.7337V72.5H72Z" fill="white">
-                                        </path>
-                                    </g>
-                                    <defs>
-                                        <clipPath id="clip0_1931_53838">
-                                            <rect fill="white" height="72" rx="16" width="72"></rect>
-                                        </clipPath>
-                                    </defs>
-                                </svg>
-                                @break
-
                             @case('modern')
-                                <!-- Modern SVG Icon -->
-                                <svg viewBox="0 0 72 72" focusable="false" class="chakra-icon chakra-icon css-n9imhz">
-                                    <g clip-path="url(#clip0_805_62524)">
-                                        <rect fill="white" height="72" rx="16" width="72"></rect>
-                                        <g clip-path="url(#clip1_805_62524)">
-                                            <path d="M0 -16.875H72V30.3333L0 55.637V-16.875Z" fill="url(#paint0_linear_805_62524)"></path>
-                                            <circle cx="53" cy="27.125" fill="#EDF2F7" r="14"></circle>
-                                        </g>
-                                    </g>
-                                    <defs>
-                                        <linearGradient gradientUnits="userSpaceOnUse" id="paint0_linear_805_62524" x1="36" x2="36" y1="-16.875" y2="55.637">
-                                            <stop offset="0" stop-color="currentColor"></stop>
-                                            <stop offset="0.75" stop-color="currentColor" stop-opacity="0.75"></stop>
-                                        </linearGradient>
-                                        <clipPath id="clip0_805_62524">
-                                            <rect fill="white" height="72" rx="16" width="72"></rect>
-                                        </clipPath>
-                                        <clipPath id="clip1_805_62524">
-                                            <rect fill="white" height="72.576" transform="translate(0 -16.875)" width="72"></rect>
-                                        </clipPath>
-                                    </defs>
-                                </svg>
-                                @break
-
+                                <div class="premium_badge">
+                                    <img src="{{ asset('assets/images/icons/premium-badge.svg') }}" alt="Premium Badge">
+                                </div>
+                            @break
                             @case('sleek')
-                                <!-- Sleek SVG Icon -->
-                                <svg viewBox="0 0 72 72" focusable="false" class="chakra-icon chakra-icon css-n9imhz">
-                                    <g clip-path="url(#a)">
-                                        <rect fill="#F5F5F5" height="72" rx="16" width="72"></rect>
-                                        <circle cx="36" cy="-6.75" fill="currentColor" r="59.625"></circle>
-                                        <path d="M15.75 42.75h41.625v13.5H15.75z" fill="#fff"></path>
-                                    </g>
-                                    <defs>
-                                        <clipPath id="a">
-                                            <rect fill="#fff" height="72" rx="16" width="72"></rect>
-                                        </clipPath>
-                                    </defs>
-                                </svg>
-                                @break
+                                <div class="premium_badge">
+                                    <img src="{{ asset('assets/images/icons/premium-badge.svg') }}" alt="Premium Badge">
+                                </div>
+                            @break
                         @endswitch
-                    </div>
-                    <span>{{ ucfirst($shape) }}</span>  <!-- Capitalize the key for display -->
-                </label>
-            </div>
-        @endforeach
-            {{-- <div class="form-check d-inline p-0 m-0">
-                <input class="form-check-input" type="radio" name="card_shape" id="classic" value="classic" checked>
-                <label class="form-check-label" for="classic">
-                    <div class="shape_icon">
-                        <svg viewBox="0 0 72 72" focusable="false" class="chakra-icon chakra-icon css-n9imhz">
-                            <g clip-path="url(#clip0_1931_53838)">
-                                <path d="M0 -24H72V54H0V-24Z" fill="currentColor"></path>
-                                <path d="M72 72.5V39.18C44.16 29.9533 29.568 63.3176 0 41.7337V72.5H72Z" fill="white">
-                                </path>
-                            </g>
-                            <defs>
-                                <clipPath id="clip0_1931_53838">
-                                    <rect fill="white" height="72" rx="16" width="72"></rect>
-                                </clipPath>
-                            </defs>
-                        </svg>
-                    </div>
-                    <span>Classic</span>
-                </label>
-            </div>
-            <div class="form-check d-inline p-0">
-                <input class="form-check-input" type="radio" name="card_shape" id="modern" value="Modern">
-                <label class="form-check-label" for="modern" data-toggle="tooltip" data-placement="top"
-                    title="Available with Taponlink Professional">
-                    <div class="premium_badge">
-                        <img src="{{ asset('assets/images/icons/premium-badge.svg') }}" alt="Premium Badge">
-                    </div>
-                    <div class="shape_icon">
-                        <svg viewBox="0 0 72 72" focusable="false" class="chakra-icon chakra-icon css-n9imhz">
-                            <g clip-path="url(#clip0_805_62524)">
-                                <rect fill="white" height="72" rx="16" width="72"></rect>
-                                <g clip-path="url(#clip1_805_62524)">
-                                    <path d="M0 -16.875H72V30.3333L0 55.637V-16.875Z"
-                                        fill="url(#paint0_linear_805_62524)">
-                                    </path>
-                                    <circle cx="53" cy="27.125" fill="#EDF2F7" r="14"></circle>
-                                </g>
-                            </g>
-                            <defs>
-                                <linearGradient gradientUnits="userSpaceOnUse" id="paint0_linear_805_62524"
-                                    x1="36" x2="36" y1="-16.875" y2="55.637">
-                                    <stop offset="0" stop-color="currentColor"></stop>
-                                    <stop offset="0.75" stop-color="currentColor" stop-opacity="0.75"></stop>
-                                </linearGradient>
-                                <clipPath id="clip0_805_62524">
-                                    <rect fill="white" height="72" rx="16" width="72"></rect>
-                                </clipPath>
-                                <clipPath id="clip1_805_62524">
-                                    <rect fill="white" height="72.576" transform="translate(0 -16.875)"
-                                        width="72"></rect>
-                                </clipPath>
-                            </defs>
-                        </svg>
-                    </div>
-                    <span>Modern</span>
-                </label>
-            </div>
-            <div class="form-check d-inline p-0">
-                <input class="form-check-input" type="radio" name="card_shape" value="sleek" id="sleek">
-                <label class="form-check-label" for="sleek" data-toggle="tooltip" data-placement="top"
-                    title="Available with Taponlink Professional">
-                    <div class="premium_badge">
-                        <img src="{{ asset('assets/images/icons/premium-badge.svg') }}" alt="Premium Badge">
-                    </div>
-                    <div class="shape_icon">
-                        <svg viewBox="0 0 72 72" focusable="false" class="chakra-icon chakra-icon css-n9imhz">
-                            <g clip-path="url(#a)">
-                                <rect fill="#F5F5F5" height="72" rx="16" width="72"></rect>
-                                <circle cx="36" cy="-6.75" fill="currentColor" r="59.625"></circle>
-                                <path d="M15.75 42.75h41.625v13.5H15.75z" fill="#fff"></path>
-                            </g>
-                            <defs>
-                                <clipPath id="a">
-                                    <rect fill="#fff" height="72" rx="16" width="72"></rect>
-                                </clipPath>
-                            </defs>
-                        </svg>
-                    </div>
-                    <span>Sleek</span>
-                </label>
-            </div> --}}
+                        <div class="shape_icon">
+                            @switch($shape)
+                                @case('classic')
+                                    <!-- Classic SVG Icon -->
+                                    <svg viewBox="0 0 72 72" focusable="false" class="chakra-icon chakra-icon css-n9imhz">
+                                        <g clip-path="url(#clip0_1931_53838)">
+                                            <path d="M0 -24H72V54H0V-24Z" fill="currentColor"></path>
+                                            <path d="M72 72.5V39.18C44.16 29.9533 29.568 63.3176 0 41.7337V72.5H72Z" fill="white">
+                                            </path>
+                                        </g>
+                                        <defs>
+                                            <clipPath id="clip0_1931_53838">
+                                                <rect fill="white" height="72" rx="16" width="72"></rect>
+                                            </clipPath>
+                                        </defs>
+                                    </svg>
+                                    @break
+
+                                @case('modern')
+                                    <!-- Modern SVG Icon -->
+                                    <svg viewBox="0 0 72 72" focusable="false" class="chakra-icon chakra-icon css-n9imhz">
+                                        <g clip-path="url(#clip0_805_62524)">
+                                            <rect fill="white" height="72" rx="16" width="72"></rect>
+                                            <g clip-path="url(#clip1_805_62524)">
+                                                <path d="M0 -16.875H72V30.3333L0 55.637V-16.875Z" fill="url(#paint0_linear_805_62524)"></path>
+                                                <circle cx="53" cy="27.125" fill="#EDF2F7" r="14"></circle>
+                                            </g>
+                                        </g>
+                                        <defs>
+                                            <linearGradient gradientUnits="userSpaceOnUse" id="paint0_linear_805_62524" x1="36" x2="36" y1="-16.875" y2="55.637">
+                                                <stop offset="0" stop-color="currentColor"></stop>
+                                                <stop offset="0.75" stop-color="currentColor" stop-opacity="0.75"></stop>
+                                            </linearGradient>
+                                            <clipPath id="clip0_805_62524">
+                                                <rect fill="white" height="72" rx="16" width="72"></rect>
+                                            </clipPath>
+                                            <clipPath id="clip1_805_62524">
+                                                <rect fill="white" height="72.576" transform="translate(0 -16.875)" width="72"></rect>
+                                            </clipPath>
+                                        </defs>
+                                    </svg>
+                                    @break
+
+                                @case('sleek')
+                                    <!-- Sleek SVG Icon -->
+                                    <svg viewBox="0 0 72 72" focusable="false" class="chakra-icon chakra-icon css-n9imhz">
+                                        <g clip-path="url(#a)">
+                                            <rect fill="#F5F5F5" height="72" rx="16" width="72"></rect>
+                                            <circle cx="36" cy="-6.75" fill="currentColor" r="59.625"></circle>
+                                            <path d="M15.75 42.75h41.625v13.5H15.75z" fill="#fff"></path>
+                                        </g>
+                                        <defs>
+                                            <clipPath id="a">
+                                                <rect fill="#fff" height="72" rx="16" width="72"></rect>
+                                            </clipPath>
+                                        </defs>
+                                    </svg>
+                                    @break
+                            @endswitch
+                        </div>
+                        <span>{{ ucfirst($shape) }}</span>  <!-- Capitalize the key for display -->
+                    </label>
+                </div>
+            @endforeach
         </div>
     </div>
 
@@ -269,52 +193,52 @@
                 <div class="color_lists d-inline align-items-center">
                     <div class="form-check d-inline">
                         <input class="form-check-input" type="radio" name="color" id="color_1"
-                            value="#8f60DE" {{$card->card_color == '#8f60DE' ? 'checked' : ''}}>
+                            value="#8f60DE" {{$selectedColor == '#8f60DE' ? 'checked' : ''}}>
                         <label class="form-check-label color_1" for="color_1"></label>
                     </div>
                     <div class="form-check d-inline">
                         <input class="form-check-input" type="radio" name="color" id="color_2"
-                            value="#3A59AE" {{$card->card_color == '#3A59AE' ? 'checked' : ''}}>
+                            value="#3A59AE" {{$selectedColor == '#3A59AE' ? 'checked' : ''}}>
                         <label class="form-check-label color_2" for="color_2"></label>
                     </div>
                     <div class="form-check d-inline">
                         <input class="form-check-input" type="radio" name="color" id="color_3"
-                            value="#628AF8" {{$card->card_color == '#628AF8' ? 'checked' : ''}}>
+                            value="#628AF8" {{$selectedColor == '#628AF8' ? 'checked' : ''}}>
                         <label class="form-check-label color_3" for="color_3"></label>
                     </div>
                     <div class="form-check d-inline">
                         <input class="form-check-input" type="radio" name="color" id="color_4"
-                            value="#6DD3C7" {{$card->card_color == '#6DD3C7' ? 'checked' : ''}}>
+                            value="#6DD3C7" {{$selectedColor == '#6DD3C7' ? 'checked' : ''}}>
                         <label class="form-check-label color_4" for="color_4"></label>
                     </div>
                     <div class="form-check d-inline">
                         <input class="form-check-input" type="radio" name="color" id="color_5"
-                            value="#3BB55D" {{$card->card_color == '#3BB55D' ? 'checked' : ''}}>
+                            value="#3BB55D" {{$selectedColor == '#3BB55D' ? 'checked' : ''}}>
                         <label class="form-check-label color_5" for="color_5"></label>
                     </div>
                     <div class="form-check d-inline">
                         <input class="form-check-input" type="radio" name="color" id="color_6"
-                            value="#FFC631" {{$card->card_color == '#FFC631' ? 'checked' : ''}}>
+                            value="#FFC631" {{$selectedColor == '#FFC631' ? 'checked' : ''}}>
                         <label class="form-check-label color_6" for="color_6"></label>
                     </div>
                     <div class="form-check d-inline">
                         <input class="form-check-input" type="radio" name="color" id="color_7"
-                            value="#FF8C39" {{$card->card_color == '#FF8C39' ? 'checked' : ''}}>
+                            value="#FF8C39" {{$selectedColor == '#FF8C39' ? 'checked' : ''}}>
                         <label class="form-check-label color_7" for="color_7"></label>
                     </div>
                     <div class="form-check d-inline">
                         <input class="form-check-input" type="radio" name="color" id="color_8"
-                            value="#EA3A2E" {{$card->card_color == '#EA3A2E' ? 'checked' : ''}}>
+                            value="#EA3A2E" {{$selectedColor == '#EA3A2E' ? 'checked' : ''}}>
                         <label class="form-check-label color_8" for="color_8"></label>
                     </div>
                     <div class="form-check d-inline">
                         <input class="form-check-input" type="radio" name="color" id="color_9"
-                            value="#EE85DD" {{$card->card_color == '#EE85DD' ? 'checked' : ''}}>
+                            value="#EE85DD" {{$selectedColor == '#EE85DD' ? 'checked' : ''}}>
                         <label class="form-check-label color_9" for="color_9"></label>
                     </div>
                     <div class="form-check d-inline">
                         <input class="form-check-input" type="radio" name="color" id="color_10"
-                            value="#4A4A4A" {{$card->card_color == '#4A4A4A' ? 'checked' : ''}}>
+                            value="#4A4A4A" {{$selectedColor == '#4A4A4A' ? 'checked' : ''}}>
                         <label class="form-check-label color_10" for="color_10"></label>
                     </div>
                 </div>
