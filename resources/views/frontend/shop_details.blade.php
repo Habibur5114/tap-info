@@ -95,7 +95,7 @@
             </div>
             <div class="col-lg-6">
                 <div class="shop_info">
-                    <h3>Taponlink Card Lux</h3>
+                    <h3>{{ $product->name }}</h3>
                     <div class="shop_rating mb-3">
                         <i class="star fa fa-star"></i>
                         <i class="star fa fa-star"></i>
@@ -104,19 +104,22 @@
                         <i class="star fa fa-star"></i>
                         <span>Based on 50,000+ reviews</span>
                     </div>
-                    <div class="price mb-3">$ 3,700.00</div>
+                    <div class="price mb-3">{{ getCurrencySymbol() }} {{ $product->price }}</div>
                     <div class="delivery_date mb-3"><strong class="text-primary">Delivery Between:</strong> Sat Nov 23 -
                         Sat Nov 30</div>
                     <div class="color mb-3">
                         <h6 class="mb-3">Color: <span id="color_name">Black</span></h6>
                         <div class="color_variation">
                             <div class="color_lists d-inline align-items-center">
-                                <div class="form-check d-inline">
-                                    <input class="form-check-input" type="radio" checked name="color" id="color_1"
-                                        value="#8f60DE">
-                                    <label class="form-check-label color_1" for="color_1"></label>
-                                </div>
-                                <div class="form-check d-inline">
+                                @foreach ($product->colors as $item)
+                                    <div class="form-check d-inline">
+                                        <input class="form-check-input" type="radio" checked name=""
+                                            id="" value="{{ $item->color_code }}">
+                                        <label class="form-check-label " for=""></label>
+                                    </div>
+                                @endforeach
+
+                                {{-- <div class="form-check d-inline">
                                     <input class="form-check-input" type="radio" name="color" id="color_2"
                                         value="#3A59AE">
                                     <label class="form-check-label color_2" for="color_2"></label>
@@ -135,7 +138,7 @@
                                     <input class="form-check-input" type="radio" name="color" id="color_5"
                                         value="#3BB55D">
                                     <label class="form-check-label color_5" for="color_5"></label>
-                                </div>
+                                </div> --}}
                             </div>
                         </div>
                     </div>

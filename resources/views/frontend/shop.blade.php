@@ -37,14 +37,14 @@
                 </div>
                 <div class="content_image position-relative mb-4 overflow-hidden text-center">
                     <div class="img_1">
-                        <a href="{{ route('frontend.shop.details', ['id' => $row->id]) }}">
+                        <a href="{{ route('frontend.shop.details', $row->id) }}">
                             <img src="{{ asset($row->colors->first()->image) }}" class="product_image w-100 rounded"
                                 alt="{{ $row->name }}">
                         </a>
                     </div>
 
                     <div class="img_2">
-                        <a href="{{ route('frontend.shop.details') }}">
+                        <a href="{{ route('frontend.shop.details', $row->id) }}">
                             <img src="{{ asset('assets/images/products/2.webp') }}" class="w-100 rounded"
                                 alt="">
                         </a>
@@ -57,7 +57,7 @@
                 </div>
                 <div class="product_content">
                     <h3 class="mb-2">
-                        <a href="{{ route('frontend.shop.details', ['id' => $row->id]) }}" class="title">
+                        <a href="{{ route('frontend.shop.details', $row->id) }}" class="title">
                             {{ $row->name }}
                         </a>
                     </h3>
