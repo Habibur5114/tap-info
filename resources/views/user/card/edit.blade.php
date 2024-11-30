@@ -79,7 +79,7 @@
                 </div>
                 {{-- --------------------- Card Form---------------------- --}}
                 <div class="col-lg-7 col-xl-9">
-                    <form action="{{ route('user.card.store') }}" method="post" enctype="multipart/form-data">
+                    <form action="{{ route('user.card.update', $card->url_alias) }}" method="post" enctype="multipart/form-data">
                         @csrf
                         <div class="position-relative">
                             <div class="card_tabs bg-white shadow-sm pt-3">

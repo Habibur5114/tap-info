@@ -216,11 +216,12 @@ class CardController extends Controller
         return response()->json(['selectedCardShape' => $selectedCardShape]);
     }
 
-    public function edit($id)
+    public function edit($slug)
     {
 
         $title = __('main.edit_card');
-        $card = Card::with('vcardSocials')->where('url_alias', $id)->first();
+        // dd(session()->all());
+        $card = Card::with('vcardSocials')->where('url_alias', $slug)->first();
         $sections = FieldsSection::with('inputs')->where('status', '1')->get();
         // $card = Card::with('icons')->findOrFail($id);
         return view('user.card.edit', compact('title', 'card', 'sections'));
@@ -328,91 +329,149 @@ class CardController extends Controller
         } catch (\Exception $e) {
             dd($e->getMessage());
             DB::rollback();
-            Toastr::error(trans('An unexpected error occured while create card'), trans('Error'), ["positionClass" => "toast-top-right"]);
+            Toastr::error(__('main.card_create_error'), __('Error'), ["positionClass" => "toast-top-right"]);
             return redirect()->back();
         }
         DB::commit();
         session()->forget(['card', 'card_info', 'selected_color', 'fields']);
-        Toastr::success(trans('Card created successfully'), trans('Success'), ["positionClass" => "toast-top-right"]);
+        Toastr::success(__('main.card_create_success'), __('Success'), ["positionClass" => "toast-top-right"]);
         return redirect()->route('user.card.index')->with('clear_local_storage', true);
     }
 
-    public function update($id, Request $request)
+    public function update($url)
     {
+        $user_id        = Auth::user()->id;
+        $cardData       = Session::get('card', '');
+        $cardinfo       = Session::get('card_info', '');
+        $selected_color = Session::get('selected_color' , '');
+        $fields         = Session::get('fields', []);
+        // dd($slug, $cardData, $cardinfo, $selected_color, $fields , session()->all());
 
-        $this->validate($request, [
-            'first_name' => 'required|string|max:60',
-            'last_name' => 'required|string|max:60',
-            'phone' => 'required|string|max:20',
-            'email' => 'required|string|max:60',
-            'address' => 'required|string|max:256',
-            'company_name' => 'required|string|max:60',
-            'designation' => 'required|string|max:60',
-        ]);
+        $card = Card::where('url_alias', $url)->first();
 
         DB::beginTransaction();
         try {
 
-            $card    = Card::find($id);
-            $card->template_id  = $request->theme_id;
-            // $card->status       = 1;
-            $card->first_name   = $request->first_name;
-            $card->last_name    = $request->last_name;
-            $card->phone        = $request->phone;
-            $card->email        = $request->email;
-            $card->location     = $request->address;
-            $card->company      = $request->company_name;
-            $card->job_title    = $request->designation;
-
-
-
-            if ($request->has('profile_image_path')) {
-
-                if (File::exists($card->profile_image)) {
-                    File::delete($card->profile_image);
-                }
-
-                $card->profile_image  = $request->profile_image_path;
+            if (!empty($cardData['card_shape'])) {
+                $card->template_id = $cardData['card_shape'];
             }
 
-            if ($request->has('cover_image_path')) {
-
-                if (File::exists($card->cover_image)) {
-                    File::delete($card->cover_image);
-                }
-
-                $card->cover_image  = $request->cover_image_path;
+            if (!empty($selected_color)) {
+                $card->card_color = $selected_color;
             }
 
+            if (!empty($cardData['card_name'])) {
+                $card->card_name = $cardData['card_name'];
+            }
+
+            if (!empty($cardinfo['prefix'])) {
+                $card->prefix = $cardinfo['prefix'];
+            }
+
+            if (!empty($cardinfo['first_name'])) {
+                $card->first_name = $cardinfo['first_name'];
+            }
+
+            if (!empty($cardinfo['middle_name'])) {
+                $card->middle_name = $cardinfo['middle_name'];
+            }
+
+            if (!empty($cardinfo['last_name'])) {
+                $card->last_name = $cardinfo['last_name'];
+            }
+
+            if (!empty($cardinfo['suffix'])) {
+                $card->suffix = $cardinfo['suffix'];
+            }
+
+            if (!empty($cardinfo['accreditations'])) {
+                $card->accreditations = $cardinfo['accreditations'];
+            }
+
+            if (!empty($cardinfo['preferred_name'])) {
+                $card->preferred_name = $cardinfo['preferred_name'];
+            }
+
+            if (!empty($cardinfo['maiden_name'])) {
+                $card->maiden_name = $cardinfo['maiden_name'];
+            }
+
+            if (!empty($cardinfo['pronouns'])) {
+                $card->pronouns = $cardinfo['pronouns'];
+            }
+
+            if (!empty($cardinfo['company'])) {
+                $card->company = $cardinfo['company'];
+            }
+
+            if (!empty($cardinfo['department'])) {
+                $card->department = $cardinfo['department'];
+            }
+
+            if (!empty($cardinfo['title'])) {
+                $card->job_title = $cardinfo['title'];
+            }
+
+            if (!empty($cardinfo['headline'])) {
+                $card->headline = $cardinfo['headline'];
+            }
+
+
+            if (isset($cardData['profile_image'])) {
+                if (File::exists(public_path($card->profile_image))) {
+                    File::delete(public_path($card->profile_image));
+                }
+                $card->profile_image  = $cardData['profile_image'];
+            }
+            if (isset($cardData['cover_photo'])) {
+                if (File::exists(public_path($card->cover_image))) {
+                    File::delete(public_path($card->cover_image));
+                }
+                $card->cover_image  = $cardData['cover_photo'];
+            }
             $card->save();
 
-            SocialIcon::where('vcard_id', $id)->first()->delete();
+            if (!empty($fields)) {
+                foreach ($fields as $field) {
+                    // Check if a CardSocial record exists with the same vcard_id and social_field_id
+                    $cardSocial = CardSocial::where('vcard_id', $card->id)
+                        ->where('social_field_id', $field['id'])
+                        ->first();
 
-            $social_icon   = new SocialIcon();
-            $social_icon->vcard_id  = $card->id;
-            $social_icon->facebook  = $request->facebook;
-            $social_icon->twitter   = $request->twitter;
-            $social_icon->linkedin  = $request->linkedin;
-            $social_icon->whatsapp  = $request->whatsapp;
-            $social_icon->pinterest = $request->pinterest;
-            $social_icon->instagram = $request->instagram;
-            $social_icon->twitch    = $request->twitch;
-            $social_icon->xing      = $request->xing;
-            $social_icon->telegram  = $request->telegram;
-            $social_icon->website   = $request->website;
-            // $social_icon->spotify = $request->telegram;
-            // $social_icon->paypal = $request->paypal;
-            $social_icon->save();
+                    if ($cardSocial) {
+                        // If the record exists, update it
+                        $cardSocial->name         = $field['name'];
+                        $cardSocial->url          = $field['url'];
+                        $cardSocial->country_code = $field['countryCode'] ?? '';
+                        $cardSocial->display_text = $field['display_text'];
+                        $cardSocial->save();
+                    } else {
+                        // If the record doesn't exist, create a new one
+                        $cardSocial                  = new CardSocial();
+                        $cardSocial->vcard_id        = $card->id;
+                        $cardSocial->user_id         = $user_id;
+                        $cardSocial->social_field_id = $field['id'];
+                        $cardSocial->name            = $field['name'];
+                        $cardSocial->url             = $field['url'];
+                        $cardSocial->country_code    = $field['countryCode'] ?? '';
+                        $cardSocial->display_text    = $field['display_text'];
+                        $cardSocial->save();
+                    }
+                }
+            }
+
+
         } catch (\Exception $e) {
             dd($e->getMessage());
             DB::rollback();
-            Toastr::error(trans('An unexpected error occured while create card'), trans('Error'), ["positionClass" => "toast-top-right"]);
+            Toastr::error(__('main.card_update_error'), __('Error'), ["positionClass" => "toast-top-right"]);
             return redirect()->back();
         }
 
         DB::commit();
-        Toastr::success(trans('Card created successfully'), trans('Success'), ["positionClass" => "toast-top-right"]);
-        return redirect()->route('user.card.index');
+        session()->forget(['card', 'card_info', 'selected_color', 'fields']);
+        Toastr::success(__('main.card_update_success'), __('Success'), ["positionClass" => "toast-top-right"]);
+        return redirect()->route('user.card.index')->with('clear_local_storage', true);
     }
 
     public function previewTemplate(Request $request)

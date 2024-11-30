@@ -531,6 +531,11 @@ return [
     'product_category_has_products' => 'You cannot delete this category because there are existing products associated with it.',
     'product_has_colors' => 'You cannot delete this Product because there are existing product variants.',
     'edit_card' => 'Edit Card',
+    'card_create_error' => 'An unexpected error occured while create card',
+    'card_create_success' => 'Card created successfully',
+    'card_update_error' => 'An unexpected error occured while update card',
+    'card_update_success' => 'Card updated successfully',
+
 
 
 ];

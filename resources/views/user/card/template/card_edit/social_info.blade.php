@@ -23,29 +23,42 @@
                     </div>
                 </div>
 
-                @php
+                {{-- @php
                     $fieldsData = session('fields', $card->vcardSocials);
-                    dump($fieldsData);
+                @endphp --}}
+                @php
+                    // Retrieve session data if available
+                    $fieldsData = session('fields', []);
+
+                    // If session data exists, merge with the database values
+                    if (!empty($fieldsData)) {
+                        $dbFieldsData = $card->vcardSocials;
+                        $fieldsData = array_merge($dbFieldsData->toArray(), $fieldsData);
+                    } else {
+                        $fieldsData = $card->vcardSocials;
+                    }
                 @endphp
 
                 {{-- add social  field --}}
                 <div id="sortable">
                     @foreach($fieldsData as $field)
-                    {{-- @dd($field) --}}
+                    {{-- @dd($field['id']) --}}
                     @php
                         $fieldCounter = $loop->iteration; // Starts from 1 instead of 0
                     @endphp
                     {{-- @dd($fields) --}}
                     @php
-                        $id = is_object($field->social_field_id) ? $field->social_field_id : $field['social_field_id'];
+                        $id = is_object($field) ? $field->social_field_id : $field['id'];
+                        $item = DB::table('fields_inputs')->where('id', $id)->first();
                         // dump($id);
-                        $name = is_object($field->name) ? $name : $field['name'];
-                        $url = is_object($field->url) ? $field->url : $field['url'];
-                        $displayText = is_object($field->display_text) ? $field->display_text : $field['display_text'];
-                        $countryCode = !empty($field['countryCode']) ? $field['countryCode'] : $field->country_code;
+                        $name = is_object($field) ? $field->name : $field['name'];
+                        $url = is_object($field) ? $field->url : $field['url'];
+                        $displayText = is_object($field) ? $field->display_text : $field['display_text'];
+                        if($item->type == 'phone'){
+                            $countryCode = is_object($field) ? $field->country_code : $field['countryCode'];
+                        }
                         // $id = $field->social_field_id;
                         // dump($countryCode, $field->country_code, $field['countryCode']);
-                        $item = DB::table('fields_inputs')->where('id', $id)->first();
                     @endphp
                         <div class="add_social_field mb-3 bg-white border-light p-3 shadow-sm" id="parentDiv{{$fieldCounter}}" data-fieldcounter="{{$fieldCounter}}">
                             <div class="d-flex align-items-center justify-content-between mb-3">
