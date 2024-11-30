@@ -43,8 +43,9 @@ class ShopController extends Controller
         return view('frontend.shop', $data);
     }
 
-    public function shopDetails(){
+    public function shopDetails($id){
         $settings = Setting::first();
+        $data['product']  = Products::find($id);
         $data['title']          = __('main.shop');
         $data['og_title']       = 'Shop | TaponLink';
         $data['og_description'] = $settings->seo_meta_description;
