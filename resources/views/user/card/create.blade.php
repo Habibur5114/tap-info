@@ -38,7 +38,6 @@
     $selectedColor = session('selected_color');
     $fields = session('fields', []);
     // dd($fields);
-
 @endphp
 
 @section('content')
