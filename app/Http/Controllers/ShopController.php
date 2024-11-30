@@ -31,7 +31,6 @@ class ShopController extends Controller
         $data['og_description'] = $settings->seo_meta_description;
         $data['og_image']       = $settings->site_logo;
         $data['meta_keywords']  = $settings->seo_keywords;
-        // $data['productVariants']  = ProductColors::get();
         $data['products']  = Products::where('status', 1)
                             ->whereHas('colors', function ($query) {
                                 $query->where('status', 1);
@@ -43,9 +42,12 @@ class ShopController extends Controller
         return view('frontend.shop', $data);
     }
 
-    public function shopDetails($id){
-        $settings = Setting::first();
-        $data['product']  = Products::find($id);
+    public function shopDetails($slug = null){
+        
+        if (!$slug) {
+            abort(404); // Handle missing slug
+        }        $settings = Setting::first();
+        $data['product'] = Products::where('slug', $slug)->first();
         $data['title']          = __('main.shop');
         $data['og_title']       = 'Shop | TaponLink';
         $data['og_description'] = $settings->seo_meta_description;

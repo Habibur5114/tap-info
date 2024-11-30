@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\File;
 use Brian2694\Toastr\Facades\Toastr;
 use DB;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 class ProductController extends Controller
 {
@@ -56,8 +57,15 @@ class ProductController extends Controller
         ]);
 
         try {
+            $slug = Str::slug($request->name);
+            $existingSlug = Products::where('slug', $slug)->exists();
+            if ($existingSlug) {
+                $slug = $slug . '-' . time();
+            }
+
             $product                  = new Products();
             $product->name            = $request->name;
+            $product->slug            = $request->slug;
             $maxCode = Products::max('code') ?? '1000';
             $product->code            = $maxCode + 1;
             $product->price           = $request->price;
@@ -97,6 +105,17 @@ class ProductController extends Controller
         $product = Products::findOrFail($id);
 
         try {
+            if ($product->name !== $request->name) {
+                $slug = Str::slug($request->name);
+    
+                // Check if the slug already exists
+                $existingSlug = Products::where('slug', $slug)->where('id', '!=', $id)->exists();
+                if ($existingSlug) {
+                    $slug = $slug . '-' . time(); // Append timestamp for uniqueness
+                }
+    
+                $product->slug = $slug;
+            }
 
             $product->name            = $request->name;
             $product->product_cat_id  = $request->product_cat_id;
