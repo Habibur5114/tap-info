@@ -234,6 +234,13 @@ class CardController extends Controller
         return view('user.card.analytics', compact('title', 'totalCards'));
     }
 
+    public function cardSettings($slug)
+    {
+        $title = __('main.card_settings');
+        $card = Card::find($slug);
+        return view('user.card.card_settings', compact('title', 'card'));
+    }
+
     public function store(Request $request)
     {
 

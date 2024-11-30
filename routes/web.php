@@ -152,6 +152,7 @@ Route::middleware('setLanguage')->group(function () {
                 Route::post('upload/profie', [CardController::class, 'uploadImage'])->name('upload.image');
                 Route::post('upload/cover', [CardController::class, 'uploadCover'])->name('upload.cover');
                 Route::get('preview/template', [CardController::class, 'previewTemplate'])->name('preview.template');
+                Route::get('/{slug}', [CardController::class, 'cardSettings'])->name('cardSettings');
             });
 
             Route::group(['as' => 'support.', 'prefix' => 'support'], function () {
