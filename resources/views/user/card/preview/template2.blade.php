@@ -28,11 +28,11 @@
         }
 
         .card_preview .morder_card_logo img {
-    width: 130px;
-    border-radius: 100px;
-    padding: 0;
-    background: #f4f4f4;
-}
+            width: 130px;
+            border-radius: 100px;
+            padding: 0;
+            background: #f4f4f4;
+        }
 
         .social_links .social_item:hover {
             background: #00c00a27;
