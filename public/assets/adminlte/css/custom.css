@@ -177,7 +177,7 @@ td {
 }
 
 .grid_card .card_profile {
-    height: 170px !important;
+    height: 200px !important;
     background: rgb(143, 96, 222);
     color: rgb(255, 255, 255);
     position: relative;
@@ -221,6 +221,12 @@ td {
     clip-path: circle(100% at 50% -36%);
 }
 
+.grid_card .logo_2 img {
+    background: #f4f4f4;
+}
+
+
+
 .grid_card .card_info.template_3 {
     text-align: center;
     background: #fff;
@@ -229,7 +235,7 @@ td {
     padding: 12px;
     border-radius: 12px;
     margin: auto !important;
-    margin-top: -47px !important;
+    margin-top: -72px !important;
     position: relative;
     margin-bottom: 20px !important;
 }
