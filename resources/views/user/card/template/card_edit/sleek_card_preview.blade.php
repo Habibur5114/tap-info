@@ -82,9 +82,9 @@
         </div>
         <div class="social_links">
             <ul class="m-0 pl-0">
-                @foreach($card->vcardSocials as $fieldCounter => $field)
-                {{-- @dd($fields) --}}
+                @foreach($card->vcardSocials as $field)
                 @php
+                    $fieldCounter = $loop->iteration;
                     $id = $field->social_field_id;
                     // dump($id);
                     $item = DB::table('fields_inputs')->where('id', $id)->first();

@@ -129,7 +129,7 @@
         <h5 class="heading">Add images</h5>
         <div class="input_file">
             <div class="form-group position-relative">
-                <div class="close_img" style="display:{{ $card->profile_image ? '' : 'none' }}">
+                <div class="close_img" style="display:{{ session('card.profile_image') || $card->profile_image ? '' : 'none' }}">
                     <button type="button" class="border-0 bg-transparent">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
                         fill="#ffffff" stroke="#ddd" stroke-width="2" stroke-linecap="round"
@@ -150,7 +150,7 @@
                 <input type="file" name="profile_image" class="form-control" id="input" style="display: none;" accept="image/*">
             </div>
             <div class="form-group position-relative">
-                <div class="close_img" style="display: {{$card->cover_image ? '' : 'none'}}">
+                <div class="close_img" style="display: {{ session('card.cover_photo') || $card->cover_image ? '' : 'none' }}">
                     <button type="button" class="border-0 bg-transparent">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
                             fill="#ffffff" stroke="#ddd" stroke-width="2" stroke-linecap="round"
