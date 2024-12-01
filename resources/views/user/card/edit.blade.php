@@ -52,7 +52,7 @@
     $cardInfo = session('card_info');
     $selectedColor = session('selected_color');
     $fields = session('fields', []);
-    // dd($fields);
+    // dd($selectedCardShape);
 @endphp
 
 @section('content')
@@ -65,17 +65,14 @@
                         class="card-preview {{ $selectedCardShape == '1' ? 'd-block' : '' }} {{ $selectedCardShape == null ? 'd-block' : 'd-none' }}">
                         @include('user.card.template.card_edit.classic_card_preview')
                     </div>
-                    <div id="modern_card_preview" class="card-preview {{ $selectedCardShape == '2' ? 'd-block' : '' }}"
-                        style="display: none;">
+                    <div id="modern_card_preview" class="card-preview {{ $selectedCardShape == '2' ? 'd-block' : '' }}"  style="display: none;">
                         @include('user.card.template.card_edit.modern_card_preview')
                     </div>
                     <div id="sleek_card_preview" class="card-preview {{ $selectedCardShape == '3' ? 'd-block' : '' }}"
                         style="display: none;">
                         @include('user.card.template.card_edit.sleek_card_preview')
                     </div>
-                    {{-- @include('user.card.template.card.classic_card_preview')
-                    @include('user.card.template.card.modern_card_preview')
-                    @include('user.card.template.card.sleek_card_preview') --}}
+                   
                 </div>
                 {{-- --------------------- Card Form---------------------- --}}
                 <div class="col-lg-7 col-xl-9">

@@ -75,6 +75,15 @@
             </div>
         </div>
         <div class="social_links bg-white">
+            
+            @php 
+
+            $fieldsData = session('fields', []);
+         
+
+            @endphp
+
+
             <ul class="m-0 pl-0">
                 @foreach($card->vcardSocials as $fieldCounter => $field)
                 {{-- @dd($fields) --}}
@@ -104,6 +113,10 @@
                         </a>
                     </li>
                 @endforeach
+
+            
+
+
             </ul>
         </div>
     </div>

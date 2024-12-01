@@ -31,12 +31,9 @@ class BlogPostController extends Controller
     public function index()
     {
 
-        if (is_null($this->user) || !$this->user->can('admin.blog-post.index')) {
-            abort(403, 'Sorry !! You are Unauthorized.');
-        }
 
         $data['title']  = 'Blog Post';
-        $data['rows']   =  Blog::with('category')->orderBy('id', 'desc')->get();
+        $data['rows']   =  Blog::with('category')->orderBy('order_id', 'asc')->get();
 
         return view('admin.blog.post.index', compact('data'));
     }
@@ -44,9 +41,6 @@ class BlogPostController extends Controller
     public function create()
     {
 
-        if (is_null($this->user) || !$this->user->can('admin.blog-post.create')) {
-            abort(403, 'Sorry !! You are Unauthorized.');
-        }
 
         $data['title']  = __('main.blog_post_create');
         $data['bog_category']   = BlogCategory::where('status', '1')->orderBy('id', 'desc')->get();

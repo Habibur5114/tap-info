@@ -82,6 +82,7 @@ class HomeController extends Controller
         $seo                    = CustomPage::where('url_slug', 'home')->first();
         $data['partners']       = DB::table('partners')->where('status', 1)->orderBy('order_id', 'ASC')->get();
         $data['sliders']        = DB::table('sliders')->where('status', 1)->orderBy('order_id', 'ASC')->get();
+        
         $data['blog']           = DB::table('blogs')->where('id', '1')->first();
         $data['blog2']          = DB::table('blogs')->where('id', '2')->first();
         $data['blog3']          = DB::table('blogs')->where('id', '3')->first();
@@ -89,6 +90,7 @@ class HomeController extends Controller
         $data['blog5']          = DB::table('blogs')->where('id', '5')->first();
         $data['blog6']          = DB::table('blogs')->where('id', '6')->first();
         $data['blog7']          = DB::table('blogs')->where('id', '7')->first();
+
         $data['home']           = DB::table('home_page_contents')->first();
         $data['reviews']        = DB::table('reviews')->where('status', 1)->orderBy('order_id', 'asc')->get();
         $data['faqs']           = DB::table('faqs')->where('category_id', '1')->where('status', 1)->orderBy('order_id', 'asc')->get();
