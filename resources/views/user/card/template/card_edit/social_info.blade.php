@@ -30,6 +30,7 @@
                     // Retrieve session data if available
                     $fieldsData = session('fields', []);
 
+
                     // If session data exists, merge with the database values
                     if (!empty($fieldsData)) {
                         $dbFieldsData = $card->vcardSocials;

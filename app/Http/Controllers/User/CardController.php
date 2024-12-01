@@ -238,7 +238,7 @@ class CardController extends Controller
     public function cardSettings($slug)
     {
         $title = __('main.card_settings');
-        $card = Card::find($slug);
+        $card = Card::where('url_alias', $slug)->first();
         return view('user.card.card_settings', compact('title', 'card'));
     }
 
@@ -246,18 +246,6 @@ class CardController extends Controller
     {
 
         $user_id = Auth::user()->id;
-
-        // $this->validate($request, [
-        //     'cover_image' => 'required',
-        //     'profile_image' => 'required',
-        //     'first_name' => 'required|string|max:60',
-        //     'last_name' => 'required|string|max:60',
-        //     'phone' => 'required|string|max:20',
-        //     'email' => 'required|string|max:60',
-        //     'address' => 'required|string|max:256',
-        //     'company_name' => 'required|string|max:60',
-        //     'designation' => 'required|string|max:60',
-        // ]);
         $cardData       = Session::get('card', '');
         $cardinfo       = Session::get('card_info', '');
         $selected_color = Session::get('selected_color', '');
