@@ -765,6 +765,7 @@
                 // Add focusout event for validation
                 $('#sortable').find('.social-input').last().on('focusout', function() {
                     checkRequiredField(this);
+                    // storeLocalStorageToSession();
                 });
 
                 addSocialLinkToList(icon, name, fieldCounter, id);
@@ -974,10 +975,12 @@
 
 
         //display area with formatted input values
-        $(document).on('input', `.social-input`, function() {
+        $(document).on('focusout', `.social-input`, function() {
             const fieldCounter = $(this).attr('id').split('_').pop();
             var outputClass = '.label_data_' + fieldCounter;
             // console.log(outputClass);
+            alert(1);
+            return false;
 
             var name = $(this).data('name');
             var id = $(this).data('id');
@@ -1075,7 +1078,9 @@
                 countryCode: countryCode
             };
             // Store updated sessionData in local storage
-            localStorage.setItem('fields', JSON.stringify(fields));
+            // localStorage.setItem('fields', JSON.stringify(fields));
+            // console.log('test: '+localStorage.getItem('fields'));
+
         })
 
         $(document).on('input change', `.display_dropdown`, function() {
