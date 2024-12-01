@@ -18,7 +18,7 @@
                                     </div>
                                     <div class="col-6">
                                         <div class="float-right">
-                                            @if (Auth::user()->can('admin.blog-post.index'))
+                                            @if (Auth::user()->can('admin.blog-post.create'))
                                                 <a href="{{ route('admin.blog-post.create') }}"
                                                     class="btn btn-primary btn-sm">Add
                                                     New</a>
@@ -52,10 +52,9 @@
                                                             style="max-height: 80px" alt="No Image"></td>
                                                     <td>{{ $row->title }}</td>
                                                     <td>{{ $row->category?->name }}
-                                                        @if($row->is_help_center_post ==1)
-                                                        <br>
-                                                        - {{ $row->rHelpCenter->title ?? '' }}
-
+                                                        @if ($row->is_help_center_post == 1)
+                                                            <br>
+                                                            - {{ $row->rHelpCenter->title ?? '' }}
                                                         @endif
                                                     </td>
                                                     <td>{{ date('d M Y', strtotime($row->created_at)) }}</td>
@@ -80,21 +79,21 @@
                                                                 {{ __('main.actions') }}
                                                             </button>
                                                             <div class="dropdown-menu">
-                                                                @if (Auth::user()->can('admin.blog-post.index'))
+                                                                @if (Auth::user()->can('admin.blog-post.view'))
                                                                     <a href="{{ route('admin.blog-post.view', $row->id) }}"
                                                                         class="dropdown-item">
                                                                         <i class="fa-solid fa-eye"></i> View
                                                                     </a>
                                                                 @endif
 
-                                                                @if (Auth::user()->can('admin.blog-post.index'))
+                                                                @if (Auth::user()->can('admin.blog-post.edit'))
                                                                     <a href="{{ route('admin.blog-post.edit', $row->id) }}"
                                                                         class="dropdown-item">
                                                                         <i class="fa-regular fa-pen-to-square"></i> Edit
                                                                     </a>
                                                                 @endif
 
-                                                                @if (Auth::user()->can('admin.blog-post.index'))
+                                                                @if (Auth::user()->can('admin.blog-post.delete'))
                                                                     <a href="{{ route('admin.blog-post.delete', $row->id) }}"
                                                                         id="deleteData" class="dropdown-item">
                                                                         <i class="fa-solid fa-trash-can"></i> Delete

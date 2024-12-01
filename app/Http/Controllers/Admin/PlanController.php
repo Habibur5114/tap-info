@@ -30,7 +30,6 @@ class PlanController extends Controller
             'name' => 'required',
 
             'no_of_vcards' => 'required',
-            'currency_id' => 'required',
             'price' => 'required',
             'frequency' => 'required',
             'day' => 'required',

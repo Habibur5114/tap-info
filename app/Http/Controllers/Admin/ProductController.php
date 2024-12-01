@@ -28,12 +28,9 @@ class ProductController extends Controller
 
     public function index()
     {
-        if (is_null($this->user) || !$this->user->can('admin.product.view')) {
-            abort(403, 'Sorry !! You are Unauthorized.');
-        }
 
         $data['title'] = __('main.products');
-        $data['products'] = Products::with('category')->get();
+        $data['products'] = Products::with('category')->orderBy('order_id','desc')->get();
         return view('admin.product.index', $data);
     }
 

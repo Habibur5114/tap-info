@@ -28,9 +28,6 @@ class FaqCategoryController extends Controller
 
     public function index()
     {
-        if (is_null($this->user) || !$this->user->can('admin.faq-category.index')) {
-            abort(403, 'Sorry !! You are Unauthorized.');
-        }
 
         $data['title'] = __('main.faq_category');
         $data['categoris'] = FaqCategory::orderBy('order_number')->get();
@@ -38,9 +35,6 @@ class FaqCategoryController extends Controller
     }
     public function store(Request $request)
     {
-        if (is_null($this->user) || !$this->user->can('admin.faq-category.create')) {
-            abort(403, 'Sorry !! You are Unauthorized.');
-        }
 
 
         $this->validate($request, [
@@ -75,9 +69,6 @@ class FaqCategoryController extends Controller
     }
     public function update(Request $request, $id)
     {
-        if (is_null($this->user) || !$this->user->can('admin.faq-category.edit')) {
-            abort(403, 'Sorry !! You are Unauthorized.');
-        }
 
         DB::beginTransaction();
         try {
@@ -106,17 +97,12 @@ class FaqCategoryController extends Controller
 
     public function delete($id)
     {
-        if (is_null($this->user) || !$this->user->can('admin.faq-category.delete')) {
-            abort(403, 'Sorry !! You are Unauthorized.');
-        }
 
-        DB::beginTransaction();
         try {
             $existstcategory = Faq::where('category_id', $id)->exists();
             // dd($usersUsingPlan);
 
             if ($existstcategory) {
-                DB::rollback();
                 Toastr::error(__('main.faq_category_exits_msg'), 'Error', ["positionClass" => "toast-top-right"]);
                 return redirect()->route('admin.faq-category.index');
             }
@@ -127,7 +113,6 @@ class FaqCategoryController extends Controller
             Toastr::error(__('main.delete_error'), 'Error', ["positionClass" => "toast-top-center"]);
             return redirect()->route('admin.faq-category.index');
         }
-        DB::commit();
         Toastr::success(__('main.back_cat_delete'), 'Success', ["positionClass" => "toast-top-center"]);
         return redirect()->route('admin.faq-category.index');
     }
