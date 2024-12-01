@@ -45,8 +45,8 @@
 
                     <div class="img_2">
                         <a href="{{ route('frontend.shop.details', $row->slug) }}">
-                            <img src="{{ asset($row->colors->skip(1)->first()->image) }}" class="w-100 rounded"
-                                alt="Second Image">
+                            <img src="{{ asset($row->colors->skip(1)->first()->image ?? $row->colors->first()->image) }}"
+                                class="w-100 rounded" alt="Second Image">
                         </a>
                     </div>
 

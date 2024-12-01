@@ -15,12 +15,14 @@
                                         <h4 class="card-title">{{ $title ?? __('main.plan') }}</h4>
                                     </div>
                                     <div class="">
-                                        <a href="{{ route('admin.plan.create') }}"
-                                            class="btn btn-sm btn-primary">{{ __('main.add_new') }}</a>
+                                        @if (Auth::user()->can('admin.plan.create'))
+                                            <a href="{{ route('admin.plan.create') }}"
+                                                class="btn btn-sm btn-primary">{{ __('main.add_new') }}</a>
+                                        @endif
                                     </div>
                                 </div>
                             </div>
-                             <div class="card-body table-responsive p-0">
+                            <div class="card-body table-responsive p-0">
                                 <table id="dataTables" class="table table-hover jsgrid-table">
                                     <thead>
                                         <tr>
@@ -55,7 +57,8 @@
                                             <tr>
                                                 <td>{{ $key + 1 }}</td>
                                                 <td>
-                                                    {{ $row->name }} ({{ $row->frequency == 1 ? 'Monthly' : 'Yearly' }})
+                                                    {{ $row->name }}
+                                                    ({{ $row->frequency == 1 ? 'Monthly' : 'Yearly' }})
                                                 </td>
                                                 <td>{{ $row->currency }}{{ number_format($row->price, 2) }}</td>
                                                 <td>{{ $row->no_of_vcards }}</td>
@@ -77,10 +80,15 @@
                                                             {{ __('main.actions') }}
                                                         </button>
                                                         <div class="dropdown-menu">
-                                                            <a href="{{ route('admin.plan.edit', $row->id) }}"
-                                                                class="dropdown-item">{{ __('main.edit') }}</a>
-                                                            <a href="{{ route('admin.plan.delete', $row->id) }}" id="deleteData"
-                                                                class="dropdown-item">{{ __('main.delete') }}</a>
+                                                            @if (Auth::user()->can('admin.plan.edit'))
+                                                                <a href="{{ route('admin.plan.edit', $row->id) }}"
+                                                                    class="dropdown-item">{{ __('main.edit') }}</a>
+                                                            @endif
+                                                            @if (Auth::user()->can('admin.plan.delete'))
+                                                                <a href="{{ route('admin.plan.delete', $row->id) }}"
+                                                                    id="deleteData"
+                                                                    class="dropdown-item">{{ __('main.delete') }}</a>
+                                                            @endif
                                                         </div>
                                                     </div>
                                                 </td>

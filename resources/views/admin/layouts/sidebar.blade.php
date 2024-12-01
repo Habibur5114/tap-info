@@ -80,41 +80,47 @@
                 </li>
                 --}}
 
-                <li class="nav-item @yield('blogDropdown')">
-                    <a href="#" class="nav-link">
-                        <i class="nav-icon fa fa-file-pen"></i>
-                        <p> {{ __('main.blog') }} <i class="fas fa-angle-left right"></i> </p>
-                    </a>
-                    <ul class="nav nav-treeview @yield('blockDropdownMenu')">
-                        @if (Auth::user()->can('admin.blog-category.index'))
-                            <li class="nav-item">
-                                <a href="{{ route('admin.blog-category.index') }}" class="nav-link @yield('blog-category')">
-                                    <i class="far fa-circle nav-icon"></i>
-                                    <p>{{ __('main.blog_category') }}</p>
-                                </a>
-                            </li>
-                        @endif
+                @if (Auth::user()->can('admin.blog-post.view') ||
+                        Auth::user()->can('admin.blog-category.index') ||
+                        Auth::user()->can('admin.help-center.view'))
+                    <li class="nav-item @yield('blogDropdown')">
+                        <a href="#" class="nav-link">
+                            <i class="nav-icon fa fa-file-pen"></i>
+                            <p> {{ __('main.blog') }} <i class="fas fa-angle-left right"></i> </p>
+                        </a>
+                        <ul class="nav nav-treeview @yield('blockDropdownMenu')">
+                            @if (Auth::user()->can('admin.blog-category.index'))
+                                <li class="nav-item">
+                                    <a href="{{ route('admin.blog-category.index') }}"
+                                        class="nav-link @yield('blog-category')">
+                                        <i class="far fa-circle nav-icon"></i>
+                                        <p>{{ __('main.blog_category') }}</p>
+                                    </a>
+                                </li>
+                            @endif
 
-                        @if (Auth::user()->can('admin.blog-post.index'))
-                            <li class="nav-item">
-                                <a href="{{ route('admin.blog-post.index') }}" class="nav-link  @yield('blog-post')">
-                                    <i class="far fa-circle nav-icon"></i>
-                                    <p>{{ __('main.blog_post') }}</p>
-                                </a>
-                            </li>
-                        @endif
+                            @if (Auth::user()->can('admin.blog-post.index'))
+                                <li class="nav-item">
+                                    <a href="{{ route('admin.blog-post.index') }}" class="nav-link  @yield('blog-post')">
+                                        <i class="far fa-circle nav-icon"></i>
+                                        <p>{{ __('main.blog_post') }}</p>
+                                    </a>
+                                </li>
+                            @endif
 
-                        @if (Auth::user()->can('admin.help-center.view'))
-                            <li class="nav-item">
-                                <a href="{{ route('admin.help-center.index') }}" class="nav-link  @yield('help-center')">
-                                    <i class="far fa-circle nav-icon"></i>
-                                    <p>{{ __('main.help_center') }}</p>
-                                </a>
-                            </li>
-                        @endif
+                            @if (Auth::user()->can('admin.help-center.view'))
+                                <li class="nav-item">
+                                    <a href="{{ route('admin.help-center.index') }}"
+                                        class="nav-link  @yield('help-center')">
+                                        <i class="far fa-circle nav-icon"></i>
+                                        <p>{{ __('main.help_center') }}</p>
+                                    </a>
+                                </li>
+                            @endif
 
-                    </ul>
-                </li>
+                        </ul>
+                    </li>
+                @endif
 
 
                 {{-- @if (Auth::user()->can('admin.category.index'))
@@ -152,33 +158,36 @@
                     </a>
                 </li> --}}
 
-                <li class="nav-item @yield('shop')">
-                    <a href="#" class="nav-link">
-                        <i class="nav-icon fa fa-file-pen"></i>
-                        <p> {{ __('main.shop') }} <i class="fas fa-angle-left right"></i> </p>
-                    </a>
-                    <ul class="nav nav-treeview @yield('product')">
-                        @if (Auth::user()->can('admin.product.view'))
-                            <li class="nav-item">
-                                <a href="{{ route('admin.product.index') }}" class="nav-link @yield('product')">
-                                    <i class="far fa-circle nav-icon"></i>
-                                    <p>{{ __('main.product') }}</p>
-                                </a>
-                            </li>
-                        @endif
+                @if (Auth::user()->can('admin.product.view') || Auth::user()->can('admin.category.index'))
+                    <li class="nav-item @yield('shop')">
+                        <a href="#" class="nav-link">
+                            <i class="nav-icon fa fa-file-pen"></i>
+                            <p> {{ __('main.shop') }} <i class="fas fa-angle-left right"></i> </p>
+                        </a>
+                        <ul class="nav nav-treeview @yield('product')">
+                            @if (Auth::user()->can('admin.product.view'))
+                                <li class="nav-item">
+                                    <a href="{{ route('admin.product.index') }}" class="nav-link @yield('product')">
+                                        <i class="far fa-circle nav-icon"></i>
+                                        <p>{{ __('main.product') }}</p>
+                                    </a>
+                                </li>
+                            @endif
 
-                        @if (Auth::user()->can('admin.category.index'))
-                            <li class="nav-item">
-                                <a href="{{ route('admin.product-category.index') }}" class="nav-link  @yield('category')">
-                                    <i class="far fa-circle nav-icon"></i>
-                                    <p>{{ __('main.category') }}</p>
-                                </a>
-                            </li>
-                        @endif
+                            @if (Auth::user()->can('admin.category.index'))
+                                <li class="nav-item">
+                                    <a href="{{ route('admin.product-category.index') }}"
+                                        class="nav-link  @yield('category')">
+                                        <i class="far fa-circle nav-icon"></i>
+                                        <p>{{ __('main.category') }}</p>
+                                    </a>
+                                </li>
+                            @endif
 
 
-                    </ul>
-                </li>
+                        </ul>
+                    </li>
+                @endif
 
 
                 <li class="nav-item @yield('backgroundDropdown')">
@@ -250,14 +259,14 @@
 
 
 
-                {{-- @if (Auth::user()->can('admin.faq.index')) --}}
-                <li class="nav-item">
-                    <a href="{{ route('admin.plan.index') }}" class="nav-link @yield('plan')">
-                        <i class="nav-icon fas fa-cubes"></i>
-                        <p>{{ __('main.plan') }}</p>
-                    </a>
-                </li>
-                {{-- @endif --}}
+                @if (Auth::user()->can('admin.plan.view'))
+                    <li class="nav-item">
+                        <a href="{{ route('admin.plan.index') }}" class="nav-link @yield('plan')">
+                            <i class="nav-icon fas fa-cubes"></i>
+                            <p>{{ __('main.plan') }}</p>
+                        </a>
+                    </li>
+                @endif
 
                 @if (Auth::user()->can('admin.cpage.index'))
                     <li class="nav-item">

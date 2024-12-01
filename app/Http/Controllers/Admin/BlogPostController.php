@@ -51,10 +51,6 @@ class BlogPostController extends Controller
 
     public function store(Request $request)
     {
-        if (is_null($this->user) || !$this->user->can('admin.blog-post.store')) {
-            abort(403, 'Sorry !! You are Unauthorized.');
-        }
-
         DB::beginTransaction();
         $this->validate($request, [
             'title'             => 'required|max:150',
@@ -66,7 +62,9 @@ class BlogPostController extends Controller
             'short_description' => 'required|max:160',
             'meta_title'        =>'required|max:60',
             'meta_keyword'      =>'required',
-            'meta_description'  =>'required|max:160'
+            'meta_description'  =>'required|max:160',
+            'is_help_center_post'  =>'nullable',
+            'help_center_id'    => 'required_if:is_help_center_post,1',
 
         ]);
         try {
@@ -116,10 +114,9 @@ class BlogPostController extends Controller
             $blog_post->meta_keyword      = $request->meta_keyword;
             $blog_post->meta_description  = $request->meta_description;
             if($request->is_help_center_post == 1){
+                $blog_post->is_help_center_post = 1 ;
                 $blog_post->help_center_id = $request->help_center_id;
             }
-
-
 
             $blog_post->save();
         } catch (\Exception $e) {
@@ -135,9 +132,6 @@ class BlogPostController extends Controller
 
     public function edit($id)
     {
-        if (is_null($this->user) || !$this->user->can('admin.blog-post.edit')) {
-            abort(403, 'Sorry !! You are Unauthorized.');
-        }
 
         $data['title'] = __('main.blog_edit');
         $data['row'] = Blog::find($id);
@@ -149,10 +143,6 @@ class BlogPostController extends Controller
     public function update(Request $request, $id)
     {
 
-        if (is_null($this->user) || !$this->user->can('admin.blog-post.update')) {
-            abort(403, 'Sorry !! You are Unauthorized.');
-        }
-
         $this->validate($request, [
             'title'         => 'required|max:150',
             'tags'          => 'required',
@@ -161,9 +151,10 @@ class BlogPostController extends Controller
             'details'       => 'required',
             'short_description' => 'required|max:160',
             'meta_title'        =>'nullable|max:60',
-            'meta_description'  =>'nullable|max:160'
+            'meta_description'  =>'nullable|max:160',
+            'is_help_center_post'  =>'nullable',
+            'help_center_id'    => 'required_if:is_help_center_post,1',         
         ]);
-        // dd($request->all());
 
         DB::beginTransaction();
         try {
@@ -186,8 +177,10 @@ class BlogPostController extends Controller
             $blog_post->meta_description  = $request->meta_description;
 
             if($request->is_help_center_post == 1){
+                $blog_post->is_help_center_post = 1 ;
                 $blog_post->help_center_id = $request->help_center_id;
             }else{
+                $blog_post->is_help_center_post = 0 ;
                 $blog_post->help_center_id = NULL;
             }
 
@@ -241,11 +234,6 @@ class BlogPostController extends Controller
     public function view($id)
     {
 
-        if (is_null($this->user) || !$this->user->can('admin.blog-post.view')) {
-            abort(403, 'Sorry !! You are Unauthorized.');
-        }
-
-
         $data['title'] = __('main.blog_view');
         $data['row'] = Blog::find($id);
         $data['bog_category'] = BlogCategory::orderBy('id', 'desc')->get();
@@ -255,10 +243,6 @@ class BlogPostController extends Controller
 
     public function delete($id)
     {
-        if (is_null($this->user) || !$this->user->can('admin.blog-post.delete')) {
-            abort(403, 'Sorry !! You are Unauthorized.');
-        }
-
 
         DB::beginTransaction();
         try {
