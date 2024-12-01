@@ -584,6 +584,8 @@
     <script>
         $(document).ready(function() {
             function hexToRgb(hex) {
+                // alert(hex);
+
                 hex = hex.replace(/^#/, '');
                 var bigint = parseInt(hex, 16);
                 var r = (bigint >> 16) & 255;
@@ -595,6 +597,8 @@
             function applyColor() {
                 // Get the value of the selected (checked) color radio button
                 var selectedColor = $('input[name="color"]:checked').val();
+                // console.log(selectedColor);
+
                 var selectedRgbColor = hexToRgb(selectedColor);
                 $('.card_shape .form-check-input[type="radio"]').each(function() {
                     var $label = $(this).next('.form-check-label');

@@ -7,6 +7,7 @@
     // dump($selectedCardShape);
     $cardInfo = session('card_info');
     $selectedColor = session('selected_color') ?? $card->card_color;
+    // dd($card->card_color);
     // dump($selectedColor);
     // dd(session()->all());
 @endphp
