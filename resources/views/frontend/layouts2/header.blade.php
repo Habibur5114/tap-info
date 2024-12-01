@@ -1,9 +1,12 @@
-
 @php
     $lang_code = checkFrontLanguageSession() ?? geDefaultLanguage()->iso_code;
     $languages = getAllLanguageWithFullData();
     $selectedLanguage = $languages->firstWhere('iso_code', $lang_code);
-    $feartures = DB::table('blogs')->where('is_feature_post','1')->where('status',1)->orderBy('order_id','asc')->get();
+    $feartures = DB::table('blogs')
+        ->where('is_feature_post', '1')
+        ->where('status', 1)
+        ->orderBy('order_id', 'asc')
+        ->get();
 @endphp
 <div class="header_section bg-white sticky-top">
     <div class="container">
@@ -18,15 +21,17 @@
                             <button class="nav-link py-3 bg-transparent border-0 dropdown-toggle" type="button"
                                 data-bs-toggle="dropdown" aria-expanded="false">
                                 <img class="flag" src="{{ asset($selectedLanguage->icon) }}"
-                                        alt="{{ $selectedLanguage->name }}" height="20" width="20">
-                                    {{ getLanguageByKey($lang_code) }}
+                                    alt="{{ $selectedLanguage->name }}" height="20" width="20">
+                                {{ getLanguageByKey($lang_code) }}
                                 <i class="dropdown_icon fa-solid fa-angle-down"></i>
                             </button>
                             <ul class="dropdown-menu dropdown-menu-end resource_menu">
                                 <div class="dropdown_menu p-3 py-2">
                                     @foreach ($languages as $language)
-                                        <li class="languageSelection mb-2 dropdown-item" data-prefix-value="{{ $language->iso_code }}">
-                                            <img class="flag me-2" src="{{ asset($language->icon) }}" alt="{{ $language->name }}" height="20" width="20">
+                                        <li class="languageSelection mb-2 dropdown-item"
+                                            data-prefix-value="{{ $language->iso_code }}">
+                                            <img class="flag me-2" src="{{ asset($language->icon) }}"
+                                                alt="{{ $language->name }}" height="20" width="20">
                                             <span style="cursor: pointer;">{{ $language->name }}</span>
                                         </li>
                                     @endforeach
@@ -52,23 +57,26 @@
                             <div class="dropdown">
                                 <button class="nav-link bg-transparent border-0 dropdown-toggle" type="button"
                                     data-bs-toggle="dropdown" aria-expanded="false">
-                                    {{__('main.Features')}}
+                                    {{ __('main.Features') }}
                                     <i class="dropdown_icon fa-solid fa-angle-down"></i>
                                 </button>
                                 <ul class="dropdown-menu">
                                     <div class="dropdown_menu">
                                         <div class="bg-white p-4 w-auto p-lg-0">
-                                            @if($feartures && count($feartures)>0)
+                                            @if ($feartures && count($feartures) > 0)
 
                                                 @foreach ($feartures as $frows)
-                                                <li>
-                                                    <a class="dropdown-item" href="{{ route('frontend.feature',['slug'=>$frows->slug]) }}">
-                                                        {{ $frows->title }}
-                                                    </a>
-                                                </li>
+                                                    <li>
+                                                        <a class="dropdown-item"
+                                                            href="{{ route('frontend.feature', ['slug' => $frows->slug]) }}">
+                                                            {{ $frows->title }}
+                                                        </a>
+                                                    </li>
                                                 @endforeach
                                             @else
-                                            <h6 class="text-uppercase">{{__('main.You should give feature post from admin under blog')}}</h6>
+                                                <h6 class="text-uppercase">
+                                                    {{ __('main.You should give feature post from admin under blog') }}
+                                                </h6>
                                             @endif
 
                                             {{-- <li>
@@ -126,56 +134,70 @@
                             <div class="dropdown">
                                 <button class="nav-link bg-transparent border-0 dropdown-toggle" type="button"
                                     data-bs-toggle="dropdown" aria-expanded="false">
-                                    {{__('main.Resources')}}
+                                    {{ __('main.Resources') }}
                                     <i class="dropdown_icon fa-solid fa-angle-down"></i>
                                 </button>
                                 <ul class="dropdown-menu resource_menu">
                                     <div class="dropdown_menu">
                                         <div class="bg-white p-4 w-auto p-lg-0">
-                                            <h6 class="text-uppercase">{{__('main.Learn')}}</h6>
+                                            <h6 class="text-uppercase">{{ __('main.Learn') }}</h6>
                                             <li>
-                                                <a class="dropdown-item" href="{{route('frontend.blogs')}}">
-                                                    {{__('main.blog')}}
+                                                <a class="dropdown-item" href="{{ route('frontend.blogs') }}">
+                                                    {{ __('main.blog') }}
                                                 </a>
                                             </li>
-                                            <li><a class="dropdown-item" href="{{route('frontend.help.center')}}">{{__('main.help_center')}}</a>
+                                            <li><a class="dropdown-item"
+                                                    href="{{ route('frontend.help.center') }}">{{ __('main.help_center') }}</a>
                                             </li>
-                                            <li><a class="dropdown-item" href="{{route('frontend.security')}}">{{__('main.Security')}}</a>
+                                            <li><a class="dropdown-item"
+                                                    href="{{ route('frontend.security') }}">{{ __('main.Security') }}</a>
                                             </li>
-                                            <li><a class="dropdown-item" href="{{route('frontend.privacy')}}">{{__('main.Privacy')}}</a>
+                                            <li><a class="dropdown-item"
+                                                    href="{{ route('frontend.privacy') }}">{{ __('main.Privacy') }}</a>
                                             </li>
-                                            <li><a class="dropdown-item" href="{{route('frontend.faq')}}">{{__('main.faq')}}</a> </li>
+                                            <li><a class="dropdown-item"
+                                                    href="{{ route('frontend.faq') }}">{{ __('main.faq') }}</a> </li>
                                             <div class="border-bottom border-light-subtle py-2 mb-3"></div>
-                                            <h6 class="text-uppercase">{{__('main.company')}}</h6>
-                                            <li><a class="dropdown-item" href="{{route('frontend.about')}}">{{__('main.aboutus')}}</a>
+                                            <h6 class="text-uppercase">{{ __('main.company') }}</h6>
+                                            <li><a class="dropdown-item"
+                                                    href="{{ route('frontend.about') }}">{{ __('main.aboutus') }}</a>
                                             </li>
-                                            <li><a class="dropdown-item" href="{{route('frontend.careers')}}">{{__('main.Careers')}}</a>
+                                            <li><a class="dropdown-item"
+                                                    href="{{ route('frontend.careers') }}">{{ __('main.Careers') }}</a>
                                             </li>
-                                            <li><a class="dropdown-item" href="{{route('frontend.press')}}">{{__('main.Press')}}</a> </li>
-                                            <li><a class="dropdown-item" href="{{route('frontend.legal')}}">{{__('main.Legal')}}</a> </li>
+                                            <li><a class="dropdown-item"
+                                                    href="{{ route('frontend.press') }}">{{ __('main.Press') }}</a>
+                                            </li>
+                                            <li><a class="dropdown-item"
+                                                    href="{{ route('frontend.legal') }}">{{ __('main.Legal') }}</a>
+                                            </li>
                                         </div>
                                     </div>
                                 </ul>
                             </div>
                             <li class="nav-item">
-                                <a class="nav-link" href="{{route('frontend.pricing')}}">{{__('main.pricing')}}</a>
+                                <a class="nav-link"
+                                    href="{{ route('frontend.pricing') }}">{{ __('main.pricing') }}</a>
                             </li>
                         @endif
                     </ul>
-                    <ul class="navbar-nav navbar_left ms-2 me-2 me-lg-0 ms-lg-auto navbar_right text-end d-lg-flex align-items-lg-center">
+                    <ul
+                        class="navbar-nav navbar_left ms-2 me-2 me-lg-0 ms-lg-auto navbar_right text-end d-lg-flex align-items-lg-center">
                         <div class="dropdown d-none d-lg-block">
                             <button class="nav-link bg-transparent border-0 dropdown-toggle" type="button"
                                 data-bs-toggle="dropdown" aria-expanded="false">
                                 <img class="flag" src="{{ asset($selectedLanguage->icon) }}"
-                                        alt="{{ $selectedLanguage->name }}" height="20" width="20">
-                                    {{ getLanguageByKey($lang_code) }}
+                                    alt="{{ $selectedLanguage->name }}" height="20" width="20">
+                                {{ getLanguageByKey($lang_code) }}
                                 <i class="dropdown_icon fa-solid fa-angle-down"></i>
                             </button>
                             <ul class="dropdown-menu resource_menu p-3 py-2">
                                 <div class="dropdown_menu">
                                     @foreach ($languages as $language)
-                                        <li class="languageSelection m-2 dropdown-item" data-prefix-value="{{ $language->iso_code }}">
-                                            <img class="flag me-2" src="{{ asset($language->icon) }}" alt="{{ $language->name }}" height="20" width="20">
+                                        <li class="languageSelection m-2 dropdown-item"
+                                            data-prefix-value="{{ $language->iso_code }}">
+                                            <img class="flag me-2" src="{{ asset($language->icon) }}"
+                                                alt="{{ $language->name }}" height="20" width="20">
                                             <span style="cursor: pointer;">{{ $language->name }}</span>
                                         </li>
                                     @endforeach
@@ -183,7 +205,7 @@
                             </ul>
                         </div>
 
-                       {{-- <li class="nav-link me-0 me-lg-2 me-xl-3">
+                        {{-- <li class="nav-link me-0 me-lg-2 me-xl-3">
                             <div class="dropdown">
                                 <a class="dropdown-toggle px-0 text-dark" href="#" role="button" id="dropdownMenuLink"
                                     data-bs-toggle="dropdown" aria-expanded="false">
@@ -207,7 +229,7 @@
                             <a href="{{ route('logout') }}"
                                 onclick="event.preventDefault(); document.getElementById('logout-form').submit();"
                                 class="btn btn-light login mb-3 mb-lg-0 me-0 me-lg-2 me-xl-3">
-                                {{__('main.logout')}}
+                                {{ __('main.logout') }}
                             </a>
 
                             <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
@@ -221,11 +243,15 @@
                                 @guest
                                     <a href="{{ route('login') }}"
                                         class="btn btn-light login mb-3 mb-lg-0 me-0 me-lg-2 me-xl-3">
-                                        {{__('main.Log in')}}
+                                        {{ __('main.Log in') }}
                                     </a>
                                 @endguest
-                                <a href="{{auth()->check() ? route('user.card.create') : route('register') }}" class="btn btn-primary">
-                                    {{__('main.Create_a_FREE_Card')}}
+                                <a href="{{ auth()->check() ? route('user.card.create') : route('register') }}"
+                                    class="btn btn-primary">
+                                    {{ __('main.Create_a_FREE_Card') }}
+                                </a>
+                                <a href="{{ route('frontend.showCart') }}" class="btn btn-primary">
+                                    <i class="fa-solid fa-cart-shopping"></i>
                                 </a>
                             </li>
                         @endif

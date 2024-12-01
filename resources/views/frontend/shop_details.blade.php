@@ -85,6 +85,7 @@
                         <div class="price mb-3">{{ getCurrencySymbol() }} <span
                                 id="product-price">{{ $product->price }}</span></div>
                         <input type="hidden" name="product_id" value="{{ $product->id }}">
+                        <input type="hidden" name="color_id" value="">
                         <input type="hidden" name="price" id="product-price" value="{{ $product->price }}">
                         <div class="delivery_date mb-3"><strong class="text-primary">Delivery Between:</strong> Sat Nov
                             23 -
@@ -96,7 +97,7 @@
                                     @foreach ($product->colors as $color)
                                         <div class="form-check d-inline swiper-slide">
                                             <input class="form-check-input color-selector" type="radio" name="color"
-                                                data-image="{{ asset($color->image) }}"
+                                                data-image="{{ asset($color->image) }}" data-id="{{ $color->id }}"
                                                 data-name="{{ $color->name }}" data-price="{{ $color->extra_price }}"
                                                 {{ $loop->first ? 'checked' : '' }} id="color_{{ $color->id }}"
                                                 value="{{ $color->color_code }}">
@@ -116,7 +117,8 @@
                                     <div class="qty_btn qty_minus">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22"
                                             viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                            stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-minus">
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-minus">
                                             <path d="M5 12h14" />
                                         </svg>
                                     </div>
@@ -315,6 +317,9 @@
         // Update the main image when a color is selected
         $(".color-selector").change(function() {
             var selectedImage = $(this).data("image");
+            var selectedColorId = $(this).data("id");
+            console.log(selectedColorId);
+
             var selectedColorName = $(this).data("name");
             var selectedColorPrice = $(this).data("price");
 
@@ -330,6 +335,7 @@
             // Update the product price
             $("#product-price").text(selectedColorPrice);
             $("input[name='price']").val(selectedColorPrice);
+            $("input[name='color_id']").val(selectedColorId);
 
             // Sync the gallery with the selected color
             var slideIndex = $(this).closest(".form-check").index();
