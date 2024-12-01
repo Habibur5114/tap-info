@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Setting;
 use Illuminate\Http\Request;
 
 class CartController extends Controller
@@ -34,7 +35,11 @@ class CartController extends Controller
     public function showCart()
     {
         $cart = session()->get('cart', []);
-        dd($cart);
-        // return view('cart.index', compact('cart'));
+        $settings = Setting::first();
+        $data['title']          = __('main.shop');
+        $data['og_title']       = 'Shop | TaponLink';
+        $data['og_description'] = $settings->seo_meta_description;
+        $data['og_image']       = $settings->site_logo;
+        $data['meta_keywords']  = $settings->seo_keywords;        return view('frontend.checkout', compact('cart'));
     }
 }

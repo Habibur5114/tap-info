@@ -64,7 +64,7 @@ Route::middleware('setLanguage')->group(function () {
     Route::get('shop/{category?}/{slug?}', [ShopController::class, 'shop'])->name('frontend.shop');
 
     Route::post('add-to-cart', [CartController::class, 'addToCart'])->name('frontend.addToCart');
-    Route::post('cart-view', [CartController::class, 'showCart'])->name('frontend.showCart');
+    Route::get('cart-view', [CartController::class, 'showCart'])->name('frontend.showCart');
 
 
     Route::get('help-center', [HomeController::class, 'helpCenter'])->name('frontend.help.center');
