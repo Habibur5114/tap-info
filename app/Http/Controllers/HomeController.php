@@ -238,9 +238,13 @@ class HomeController extends Controller
         $data['og_description'] = $settings->seo_meta_description;
         $data['og_image']       = $settings->site_logo;
         $data['meta_keywords']  = $settings->seo_keywords;
-        $data['faqs']           = Faq::where('status', 1)->where('category_id', '1')->orderBy('order_id', 'asc')->get();
-        $data['faq_others']     = Faq::where('status', 1)->where('category_id', '!=', 1)->orderBy('order_id', 'asc')->get();
-        $data['faq_categories']     = FaqCategory::where('status', 1)->orderBy('order_number', 'asc')->get();
+        $data['faq_categories']     = FaqCategory::where('status', 1)
+        ->whereHas('faqs',function($query){
+            $query->where('status', 1);
+        })
+        ->with(['faqs' => function($query){
+            $query->where('status', 1)->orderBy('order_id', 'asc');
+        }])->orderBy('order_number', 'asc')->get();
         // dd($data['faq_categories']);
         // $data['seo']            = Seo::where('page_slug', 'faq')->first();
         return view('frontend.faq', $data);

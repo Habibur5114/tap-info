@@ -36,10 +36,6 @@ class BlogCategoryController extends Controller
     public function store(Request $request)
     {
 
-        if (is_null($this->user) || !$this->user->can('admin.blog-category.store')) {
-            abort(403, 'Sorry !! You are Unauthorized.');
-        }
-
         DB::beginTransaction();
         try {
             $this->validate($request, [
@@ -68,11 +64,6 @@ class BlogCategoryController extends Controller
     }
     public function edit($id)
     {
-
-        if (is_null($this->user) || !$this->user->can('admin.blog-category.edit')) {
-            abort(403, 'Sorry !! You are Unauthorized.');
-        }
-
         $blog_category = BlogCategory::find($id);
         // dd($blog_category);
         $html = view('admin.blog.category.edit', compact('blog_category'))->render();
@@ -81,9 +72,6 @@ class BlogCategoryController extends Controller
 
     public function update(Request $request, $id)
     {
-        if (is_null($this->user) || !$this->user->can('admin.blog-category.update')) {
-            abort(403, 'Sorry !! You are Unauthorized.');
-        }
 
         DB::beginTransaction();
         try {
@@ -112,18 +100,13 @@ class BlogCategoryController extends Controller
 
     public function delete($id)
     {
-        if (is_null($this->user) || !$this->user->can('admin.blog-category.delete')) {
-            abort(403, 'Sorry !! You are Unauthorized.');
-        }
 
-        DB::beginTransaction();
         try {
             $existstBlog = Blog::where('category_id', $id)->exists();
             // dd($usersUsingPlan);
 
             if ($existstBlog) {
                 // If any user is using the plan, abort the deletion
-                DB::rollback();
                 Toastr::error(__('main.cat_exsites'), 'Error', ["positionClass" => "toast-top-right"]);
                 return redirect()->route('admin.blog-category.index');
             }
@@ -134,7 +117,6 @@ class BlogCategoryController extends Controller
             Toastr::error(trans('main.delete_error'), 'Error', ["positionClass" => "toast-top-center"]);
             return redirect()->route('admin.blog-category.index');
         }
-        DB::commit();
         Toastr::success(trans('main.cat_delete'), 'Success', ["positionClass" => "toast-top-center"]);
         return redirect()->route('admin.blog-category.index');
     }

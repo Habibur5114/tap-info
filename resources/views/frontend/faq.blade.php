@@ -31,7 +31,7 @@
 
         <div class="row d-flex justify-content-center">
             <div class="col-xl-9">
-                @foreach ( $faq_categories as $faq_category)
+                @foreach ($faq_categories as $faq_category)
                     <div class="section-header mb-4">
                         <h3 class="fw-bolder fs-5">
                             {{ $faq_category->name }}
