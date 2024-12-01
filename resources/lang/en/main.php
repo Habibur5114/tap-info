@@ -535,6 +535,7 @@ return [
     'card_create_success' => 'Card created successfully',
     'card_update_error' => 'An unexpected error occured while update card',
     'card_update_success' => 'Card updated successfully',
+    'card_settings' => 'Card Settings',
 
 
 

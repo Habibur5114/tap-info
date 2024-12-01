@@ -62,7 +62,7 @@ Route::middleware('setLanguage')->group(function () {
 
     Route::get('shop/details/{slug?}', [ShopController::class, 'shopDetails'])->name('frontend.shop.details');
     Route::get('shop/{category?}/{slug?}', [ShopController::class, 'shop'])->name('frontend.shop');
-    
+
     Route::post('add-to-cart', [CartController::class, 'addToCart'])->name('frontend.addToCart');
     Route::post('cart-view', [CartController::class, 'showCart'])->name('frontend.showCart');
 
@@ -157,6 +157,8 @@ Route::middleware('setLanguage')->group(function () {
                 Route::post('upload/profie', [CardController::class, 'uploadImage'])->name('upload.image');
                 Route::post('upload/cover', [CardController::class, 'uploadCover'])->name('upload.cover');
                 Route::get('preview/template', [CardController::class, 'previewTemplate'])->name('preview.template');
+                Route::get('/{slug}', [CardController::class, 'cardSettings'])->name('cardSettings');
+
             });
 
             Route::group(['as' => 'support.', 'prefix' => 'support'], function () {
