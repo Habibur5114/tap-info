@@ -68,7 +68,7 @@ class ProductCategoryController extends Controller
                 $image = $request->file('image');
                 $imageName = time() . '-' . $request->file('image')->getClientOriginalName();
                 $extension  = $image->getClientOriginalExtension();
-                $file_path  = 'uploads/category';
+                $file_path  = 'uploads/product/category';
                 $image->move(public_path($file_path), $imageName);
                 $imagePath  = $file_path . '/' . $imageName;
 
@@ -132,7 +132,7 @@ class ProductCategoryController extends Controller
                 $base_name  = Str::lower($base_name);
                 $image_name = $base_name . "-" . uniqid() . "." . $image->getClientOriginalExtension();
                 $extension  = $image->getClientOriginalExtension();
-                $file_path  = 'uploads/category';
+                $file_path  = 'uploads/product/category';
                 $image->move(public_path($file_path), $image_name);
                 $data->image  = $file_path . '/' . $image_name;
             }
@@ -158,26 +158,34 @@ class ProductCategoryController extends Controller
 
     public function delete($id)
     {
-        if (is_null($this->user) || !$this->user->can('admin.category.delete')) {
-            abort(403, 'Sorry !! You are Unauthorized.');
-        }
+       
+        DB::beginTransaction();
 
         try {
             $productCategory = ProductCategory::find($id);
             if ($productCategory->products()->count() > 0) {
-                DB::rollback();
-                Toastr::error(__('main.product_category_has_products'), 'Error', ["positionClass" => "toast-top-right"]);                return redirect()->route('admin.product-category.index');
+             
+                Toastr::error(__('main.product_category_has_products'), 'Error', ["positionClass" => "toast-top-right"]);                
+                
+                return redirect()->route('admin.product-category.index');
             }
-            if (File::exists( $productCategory->image)) {
-                File::delete( $productCategory->image);
-            }
+         
             $productCategory->delete();
 
         } catch (\Exception $e) {
+            DB::rollback();
             Toastr::error(__('main.delete_error'), 'Error', ["positionClass" => "toast-top-right"]);
             return redirect()->route('admin.product-category.index');
         }
+
+        if (File::exists( public_path($productCategory->image))) {
+            File::delete( public_path($productCategory->image));
+        }
+        DB::commit();
         Toastr::success(__('main.product_category_delete'), 'Success', ["positionClass" => "toast-top-right"]);
         return redirect()->route('admin.product-category.index');
+
+
+
     }
 }

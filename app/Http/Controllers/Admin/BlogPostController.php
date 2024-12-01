@@ -269,9 +269,10 @@ class BlogPostController extends Controller
         DB::beginTransaction();
         try {
             $blog_post = Blog::find($id);
-            if (File::exists('assets/images/blog/' . $blog_post->image)) {
-                File::delete('assets/images/blog/' . $blog_post->image);
+            if (File::exists(public_path($blog_post->image))) {          
+                File::delete(public_path($blog_post->image));
             }
+
             $blog_post->delete();
         } catch (\Exception $e) {
             DB::rollback();

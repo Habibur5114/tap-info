@@ -293,7 +293,7 @@ if (!function_exists('getCurrencySymbol')) {
         if($key){
             return Currency::where('id', $key)->first()->symbol;
         }else{
-            return Currency::first()->symbol;
+            return Currency::where('is_default', 1)->first()->symbol;
         }
         
     }
