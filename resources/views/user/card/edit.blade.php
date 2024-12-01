@@ -979,8 +979,8 @@
             const fieldCounter = $(this).attr('id').split('_').pop();
             var outputClass = '.label_data_' + fieldCounter;
             // console.log(outputClass);
-            alert(1);
-            return false;
+            // alert(1);
+            // return false;
 
             var name = $(this).data('name');
             var id = $(this).data('id');

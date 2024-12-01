@@ -625,7 +625,7 @@
             applyColor();
             // Listen for changes on the color radio buttons and apply the selected color
             $('input[name="color"]').on('change', function() {
-                applyColor();  // Re-apply color when the user selects a new radio button
+                applyColor(); 
             });
         });
     </script>
@@ -634,7 +634,7 @@
     <script>
         let fields = JSON.parse(localStorage.getItem('fields')) || {};
         $(document).ready(function() {
-            var fieldCounter = $('#sortable .add_social_field').length; // Get the current number of existing fields
+            var fieldCounter = $('#sortable .add_social_field').length;
             console.log("Current field counter:", fieldCounter);
             // var fieldCounter = 0;
             $('.btn-social').on('click', function() {
@@ -948,7 +948,6 @@
                 $(outputClass).hide();
             }
         })
-
 
 
         //display area with formatted input values
