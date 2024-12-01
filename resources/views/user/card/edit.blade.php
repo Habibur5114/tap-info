@@ -72,7 +72,7 @@
                         style="display: none;">
                         @include('user.card.template.card_edit.sleek_card_preview')
                     </div>
-                   
+
                 </div>
                 {{-- --------------------- Card Form---------------------- --}}
                 <div class="col-lg-7 col-xl-9">
@@ -364,15 +364,15 @@
     {{-- Image Cropper --}}
     <script>
         $(document).ready(function() {
-            var $avatar = $('#avatar'); // Profile image preview
-            var $avatar2 = $('#avatar2'); // Cover photo preview
-            var $input = $('#input'); // Profile image input
-            var $coverPhotoInput = $('#cover_photo'); // Cover photo input
-            var $image = $('#image'); // Image inside the modal for cropping
-            var $modal = $('#modal'); // Crop modal
+            var $avatar = $('#avatar');
+            var $avatar2 = $('#avatar2');
+            var $input = $('#input');
+            var $coverPhotoInput = $('#cover_photo');
+            var $image = $('#image');
+            var $modal = $('#modal');
             var cropper;
-            var currentImagePreview; // To track which preview is being edited
-            var croppedImageDataUrl; // Store cropped image data
+            var currentImagePreview;
+            var croppedImageDataUrl;
 
             // Show close icon only if an image is selected
             function toggleCloseIcon(imageId, show) {
@@ -410,9 +410,9 @@
                     var file = files[0];
                     var reader = new FileReader();
                     reader.onload = function(e) {
-                        $image.attr('src', e.target.result); // Set image source in the modal
-                        $modal.modal('show'); // Open the crop modal
-                        currentImagePreview = $imgPreview; // Track which image preview to update
+                        $image.attr('src', e.target.result);
+                        $modal.modal('show');
+                        currentImagePreview = $imgPreview;
                     };
                     reader.readAsDataURL(file);
                 }
@@ -446,7 +446,7 @@
                         width: width,
                         height: height,
                     });
-                    croppedImageDataUrl = canvas.toDataURL(); // Store cropped image data URL
+                    croppedImageDataUrl = canvas.toDataURL();
 
 
                     // Set the cropped image in the appropriate preview
@@ -462,18 +462,18 @@
                         $('.cover_photo img').attr('src', croppedImageDataUrl);
                     }
 
-                    toggleCloseIcon(currentImagePreview, true); // Show close icon
+                    toggleCloseIcon(currentImagePreview, true);
                     $modal.modal('hide'); // Close the modal
 
                     // AJAX to store image data in session
                     $.ajax({
-                        url: '{{ route('user.card.card.info-update') }}', // Backend route
+                        url: '{{ route('user.card.card.info-update') }}',
                         method: 'POST',
                         data: {
                             image_data: croppedImageDataUrl,
                             image_type: currentImagePreview.attr(
-                            'id'), // Identify if it's profile or cover
-                            _token: $('meta[name="csrf-token"]').attr('content') // CSRF token
+                            'id'),
+                            _token: $('meta[name="csrf-token"]').attr('content')
                         },
                         success: function(response) {
                             console.log('Image stored in session:', response.message);
@@ -540,15 +540,15 @@
                 $('.preview__preferred__name').text(preferredName);
                 // Show or hide "Goes by" based on preferred name value
                 if (preferredName || pronouns) {
-                    $('.preview__goes__by').show().addClass('d-inline'); // Show if preferred name is present
-                    $('.preview__pronouns__name em').html(`(${pronouns})`); // Add parentheses for pronouns
+                    $('.preview__goes__by').show().addClass('d-inline');
+                    $('.preview__pronouns__name em').html(`(${pronouns})`);
                 } else {
-                    $('.preview__goes__by').hide().removeClass('d-inline'); // Hide if preferred name is empty
-                    $('.preview__pronouns__name em').text(pronouns); // Just show pronouns without parentheses
+                    $('.preview__goes__by').hide().removeClass('d-inline');
+                    $('.preview__pronouns__name em').text(pronouns);
                 }
                 // AJAX request to store the data in session
                 $.ajax({
-                    url: '{{ route('user.card.card.info-update') }}', // Backend route for storing data
+                    url: '{{ route('user.card.card.info-update') }}',
                     method: 'POST',
                     data: {
                         prefix,
@@ -564,7 +564,7 @@
                         department,
                         company,
                         headline,
-                        _token: $('meta[name="csrf-token"]').attr('content') // CSRF token
+                        _token: $('meta[name="csrf-token"]').attr('content')
                     },
                     success: function(response) {
                         console.log('Card information stored in session:', response.message);
@@ -597,7 +597,7 @@
                 var selectedColor = $('input[name="color"]:checked').val();
                 var selectedRgbColor = hexToRgb(selectedColor);
                 $('.card_shape .form-check-input[type="radio"]').each(function() {
-                    var $label = $(this).next('.form-check-label'); // Get the associated label
+                    var $label = $(this).next('.form-check-label');
                     if ($(this).prop('checked')) {
                         $label.css({
                             'color': selectedColor
@@ -626,11 +626,11 @@
 
                 // Send selected color to the server via AJAX
                 $.ajax({
-                    url: '{{ route('user.card.card.info-update') }}', // Replace with your route URL
+                    url: '{{ route('user.card.card.info-update') }}',
                     method: 'POST',
                     data: {
                         color: selectedColor,
-                        _token: $('meta[name="csrf-token"]').attr('content') // Include CSRF token
+                        _token: $('meta[name="csrf-token"]').attr('content')
                     },
                     success: function(response) {},
                     error: function(xhr, status, error) {
@@ -642,7 +642,7 @@
             applyColor();
             // Listen for changes on the color radio buttons and apply the selected color
             $('input[name="color"]').on('change', function() {
-                applyColor(); // Re-apply color when the user selects a new radio button
+                applyColor();
             });
         });
     </script>
@@ -651,7 +651,7 @@
     <script>
         let fields = JSON.parse(localStorage.getItem('fields')) || {};
         $(document).ready(function() {
-            var fieldCounter = $('#sortable .add_social_field').length; // Get the current number of existing fields
+            var fieldCounter = $('#sortable .add_social_field').length;
             console.log("Current field counter:", fieldCounter);
             // var fieldCounter = 0;
             $('.btn-social').on('click', function() {
@@ -737,7 +737,7 @@
                     if (type === 'link') {
                         if (inputValue && !inputValue.startsWith('https://') && !inputValue
                             .startsWith('http://')) {
-                            $(this).val('https://' + inputValue); // Prepend 'https://' if missing
+                            $(this).val('https://' + inputValue);
                         }
                     }
                 });
@@ -842,9 +842,9 @@
 
         // Function to validate if field is empty
         function checkRequiredField(input) {
-            var validationMessage = "This field is required."; // Default message
-            var inputType = $(input).attr('type'); // Get the type of the input
-            var value = input.value.trim(); // Get the value of the input
+            var validationMessage = "This field is required.";
+            var inputType = $(input).attr('type');
+            var value = input.value.trim();
 
             // Clear any previous error messages
             $(input).removeClass('is-invalid');
@@ -853,7 +853,7 @@
             // Check if the input is empty
             if (!value) {
                 $(input).addClass('is-invalid');
-                $(input).siblings('.invalid-feedback').text(validationMessage); // Show required field message
+                $(input).siblings('.invalid-feedback').text(validationMessage);
                 return;
             }
 
@@ -869,7 +869,7 @@
                 $(input).siblings('.invalid-feedback').text('Text should be at least 3 characters long.');
             } else {
                 $(input).removeClass('is-invalid');
-                $(input).siblings('.invalid-feedback').text(''); // Clear any error messages
+                $(input).siblings('.invalid-feedback').text('');
             }
             // if (!input.value.trim()) {
             //     $(input).addClass('is-invalid');
@@ -917,7 +917,7 @@
             $('.social_links .m-0 li').each(function() {
                 // Match the fieldCounter of the <li> to the social field
                 if ($(this).data('fieldcounter') === fieldCounter) {
-                    $(this).remove(); // Remove the <li> corresponding to the social field
+                    $(this).remove();
                 }
             });
 
@@ -1001,7 +1001,6 @@
                 }
                 // inputValue = inputValue.replace(/^(https?:\/\/)?[^/]+\//, '').split('/').pop();
             } else if (type === 'pdf') {
-                // Extract the file name without the "C:\fakepath\"
                 // inputValue = inputValue.replace(/^C:\\fakepath\\/, '');
                 const fileInput = this.files[0];
                 inputValue = inputValue.replace(/^C:\\fakepath\\/, '');
@@ -1026,7 +1025,7 @@
                             fields[fieldCounter] = {
                                 id: id,
                                 name: name,
-                                url: fileURL, // Use the file URL returned by the server
+                                url: fileURL,
                                 display_text: inputValue,
                                 icon: icon
                             };
@@ -1128,18 +1127,6 @@
                 }
             });
         }
-        // function updateLocalStorage(fieldCounter, newValue) {
-        //     let fields = JSON.parse(localStorage.getItem('fields')) || {};
-        //     if (fields[fieldCounter]) {
-        //         fields[fieldCounter].display_text = newValue;
-        //     } else {
-        //         fields[fieldCounter] = {
-        //             display_text: newValue
-        //         };
-        //     }
-        //     localStorage.setItem('fields', JSON.stringify(fields));
-        //     console.log("Updated localStorage:", fields);
-        // }
         function removeFromLocalStorage(fieldCounter) {
             let fields = JSON.parse(localStorage.getItem('fields')) || {};
             delete fields[fieldCounter];
@@ -1160,45 +1147,9 @@
                 }
             });
         }
-        // $(document).on('click', '.remove', function() {
-        //     removeSocialField(this);
-        // });
 
         storeLocalStorageToSession();
-        // updateLocalStorage(fieldCounter, newValue);
-        // removeFromLocalStorage(fieldCounter);
-        // storeLocalStorageToSession();
 
-        // function updateSessionWithPhoneData(fieldKey,selectedCountryCode) {
-        //      // Retrieve fields from localStorage
-        //     let fields = JSON.parse(localStorage.getItem('fields')) || {};
-        //     // Update or add the `country_code` to the relevant field
-        //     if (!fields[fieldKey]) {
-        //         fields[fieldKey] = {};
-        //     }
-        //     fields[fieldKey]['country_code'] = `+${selectedCountryCode}`;
-        //     console.log(fields[fieldKey]['country_code']);
-
-
-        //     // Save the updated fields back to localStorage
-        //     localStorage.setItem('fields', JSON.stringify(fields));
-
-        //     // Send the updated fields object to the server
-        //     $.ajax({
-        //         url: '{{ route('user.card.card.info-update') }}',
-        //         method: 'POST',
-        //         data: {
-        //             fields: fields,
-        //             _token: $('meta[name="csrf-token"]').attr('content'),
-        //         },
-        //         success: function (response) {
-        //             console.log("Session updated successfully:", response);
-        //         },
-        //         error: function (xhr, status, error) {
-        //             console.error("Error updating session:", error);
-        //         }
-        //     });
-        // }
     </script>
 
     <script>
@@ -1227,56 +1178,5 @@
                 });
             });
         });
-    </script>
-
-    <script>
-        //     $(document).ready(function() {
-        //         // When a social button is clicked
-        //         $('.btn-social, .btn-communication, .btn-conferencing, .btn-payment').on('click', function() {
-        //             // Get the data-social attribute of the clicked button
-        //             let socialPlatform = $(this).data('social');
-        //             // Get the text of the button
-        //             let socialName = $(this).find('span').text();
-
-        //             // Display the social platform name in the input field
-        //             $('#social').val(socialName);
-
-        //             // Optionally, log it to the console for debugging
-        //             console.log("Selected platform:", socialPlatform);
-
-        //             // Additional action can be added here (e.g., AJAX request, UI update, etc.)
-        //         });
-
-        //         // Search functionality to filter social media buttons
-        //         $('#social').on('keyup', function() {
-        //             // Get the search input value
-        //             let searchTerm = $(this).val().toLowerCase();
-
-        //             // Flag to track if any match was found
-        //             let matchFound = false;
-
-        //             // Loop through each .social_wrap and check buttons inside it
-        //             $('.social_wrap').each(function() {
-        //                 let sectionMatchFound = false;
-        //                 // Loop through each button inside the current social_wrap
-        //                 $(this).find('.btn-social, .btn-communication, .btn-conferencing, .btn-payment').each(function() {
-        //                     let socialText = $(this).find('span').text().toLowerCase();
-
-        //                     if (socialText.includes(searchTerm)) {
-        //                         $(this).closest('li').show();  // Show the list item if match found
-        //                         sectionMatchFound = true;  // Mark that a match was found in this section
-        //                     } else {
-        //                         $(this).closest('li').hide();  // Hide if no match
-        //                     }
-        //                 });
-        //                 // If no match was found in this social_wrap, hide the entire section
-        //                 if (sectionMatchFound) {
-        //                     $(this).show();  // Show the social_wrap if any match is found in it
-        //                 } else {
-        //                     $(this).hide();  // Hide the social_wrap if no matches are found inside
-        //                 }
-        //             });
-        //         });
-        //     });
     </script>
 @endpush
