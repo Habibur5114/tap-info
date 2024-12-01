@@ -34,6 +34,9 @@
                                         aria-controls="nav-setting" aria-selected="false">
                                         Settings
                                     </button>
+                                    <a href="{{route('user.card.edit', $card->url_alias)}}" class="btn btn-outline-primary">
+                                        <i class="fa-solid fa-pen"></i> Edit Card
+                                    </a>
                                 </div>
                             </nav>
                         </div>
@@ -44,6 +47,12 @@
                                     <div class="tab-pane fade show active p-4" id="nav-share-info" role="tabpanel"
                                         aria-labelledby="nav-share-info-tab">
 
+                                        <h2>QR Code</h2>
+                                        <div>
+                                            <!-- Dynamically generate the QR code for the card's URL -->
+                                            {!! QrCode::size(150)->generate(route('card.preview', $card->url_alias)) !!}
+                                        </div>
+
                                     </div>
 
                                     {{-- setting --}}
@@ -53,7 +62,7 @@
                                     </div>
                                 </div>
                             </div>
-                        </div> 
+                        </div>
                     </div>
                 </div>
             </div>
