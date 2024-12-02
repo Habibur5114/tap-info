@@ -951,12 +951,31 @@
         }
 
         // shows social icon and text in preview
-        $(document).on('input', '.display_text', function() {
+        $(document).on('focusout', '.display_text', function() {
             var display_text = $(this).val();
+            var id = $(this).data('database_id');
+            alert(id);
             var fieldCounter = $(this).data('fieldcounter');
             var outputClass = '.label_data_' + fieldCounter;
 
             $(outputClass).text(display_text);
+
+            $.ajax({
+                url: '{{ route('user.card.addField') }}',
+                method: 'POST',
+                data: {
+                    id: id,
+                    display_text: display_text,
+                    field_counter: fieldCounter,
+                    _token: $('meta[name="csrf-token"]').attr('content')
+                },
+                success: function(response) {
+                    console.log('Data saved successfully:', response);
+                },
+                error: function(xhr, status, error) {
+                    console.error('Error saving data:', error);
+                }
+            });
         });
 
         // Shows dropdown value in Preview
@@ -972,32 +991,19 @@
             }
         })
 
-
-
-        //display area with formatted input values
         $(document).on('focusout', `.social-input`, function() {
             const fieldCounter = $(this).attr('id').split('_').pop();
             var outputClass = '.label_data_' + fieldCounter;
-            // console.log(outputClass);
-            // alert(1);
-            // return false;
-
             var name = $(this).data('name');
-            var id = $(this).data('id');
+            var id = $(this).data('database_id');
+            var socialFieldId = $(this).data('id');
             var icon = $(this).data('icon');
-
-            let inputValue = $(this).val();
-
-            // console.log(inputValue);
-
-
+            var inputValue = $(this).val();
+            var countryCode = $(`.country-code.input_value_${fieldCounter}`).val() || '';
 
             const types = ['link', 'username', 'email', 'number', 'date', 'note', 'address', 'pdf', 'phone'];
             const type = types.find(t => $(this).hasClass(t)) || null;
 
-            // console.log(fieldCounter);
-
-            // const type = $(this).hasClass('link') ? 'link' : $(this).hasClass('username') ? 'username' : null;
             if (type === 'link') {
                 inputValue = inputValue.replace(/^https?:\/\//, '');
             } else if (type === 'username') {
@@ -1006,82 +1012,154 @@
                 } else {
                     inputValue = inputValue.replace(/^(https?:\/\/)?[^/]+\//, '').split('/').pop();
                 }
-                // inputValue = inputValue.replace(/^(https?:\/\/)?[^/]+\//, '').split('/').pop();
-            } else if (type === 'pdf') {
-                // inputValue = inputValue.replace(/^C:\\fakepath\\/, '');
-                const fileInput = this.files[0];
-                inputValue = inputValue.replace(/^C:\\fakepath\\/, '');
-                if (fileInput) {
-                    const formData = new FormData();
-                    formData.append('file', fileInput);
-
-                    $.ajax({
-                        url: '{{ route('user.card.card.uploadFile') }}',
-                        type: 'POST',
-                        data: formData,
-                        processData: false,
-                        contentType: false,
-                        headers: {
-                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                        },
-                        success: function(response) {
-                            // Assuming the server returns the file's stored path or URL
-                            const fileURL = response.fileURL;
-
-                            let fields = JSON.parse(localStorage.getItem('fields')) || {};
-                            fields[fieldCounter] = {
-                                id: id,
-                                name: name,
-                                url: fileURL,
-                                display_text: inputValue,
-                                icon: icon
-                            };
-                            localStorage.setItem('fields', JSON.stringify(fields));
-
-                            console.log(`Stored file path returned from server: ${fileURL}`);
-                        },
-                        error: function(error) {
-                            console.error('File upload failed:', error);
-                        }
-                    });
-                }
             } else if (type === 'phone') {
-                // Assuming you're using an input mask for phone number and country code is stored separately
-                var countryCode = $(`.country-code.input_value_${fieldCounter}`).val();
                 inputValue = `${countryCode} ${inputValue}`;
             }
 
+            var displayText = $('#lable_' + fieldCounter).val();
+
+            // Update the display area
+            $(`.display_text_${fieldCounter}`).val(inputValue);
+            $('.label_data_' + fieldCounter).text(inputValue);
+
             $(`.display_text_${fieldCounter}`).val(inputValue);
             $(outputClass).text(inputValue);
+            var inputText = $('#input_' + type + '_' + fieldCounter).val();
+
+            // Send data to the server and save it in the database
+            $.ajax({
+                url: '{{ route('user.card.addField') }}',
+                method: 'POST',
+                data: {
+                    id: id,
+                    socialFieldId: socialFieldId,
+                    name: name,
+                    value: inputText,
+                    display_text: inputValue,
+                    country_code: countryCode,
+                    field_counter: fieldCounter,
+                    _token: $('meta[name="csrf-token"]').attr('content')
+                },
+                success: function(response) {
+                    console.log('Data saved successfully:', response);
+                },
+                error: function(xhr, status, error) {
+                    console.error('Error saving data:', error);
+                }
+            });
+        });
 
 
-            var url = $('#input_' + type + '_' + fieldCounter).val();
-            // console.log(url);
 
-            var display_text = $('#lable_' + fieldCounter).val();
-            // var display_text_element = $('#lable_' + fieldCounter);
-            // var display_text;
-            // if (display_text_element.is('select')) {
-            //     display_text = display_text_element.val();
-            // } else if (display_text_element.is('input')) {
-            //     display_text = display_text_element.val();
-            // }
-            // var ss = [fieldCounter,id,display_text, inputValue, url];
-            // Retrieve the fields from localStorage
-            let fields = JSON.parse(localStorage.getItem('fields')) || {};
-            fields[fieldCounter] = {
-                id: id,
-                name: name,
-                url: url,
-                display_text: display_text,
-                icon: icon,
-                countryCode: countryCode
-            };
-            // Store updated sessionData in local storage
-            // localStorage.setItem('fields', JSON.stringify(fields));
-            // console.log('test: '+localStorage.getItem('fields'));
 
-        })
+        // display area with formatted input values
+        // $(document).on('focusout', `.social-input`, function() {
+        //     const fieldCounter = $(this).attr('id').split('_').pop();
+        //     var outputClass = '.label_data_' + fieldCounter;
+        //     // console.log(outputClass);
+        //     // alert(1);
+        //     // return false;
+
+        //     var name = $(this).data('name');
+        //     var id = $(this).data('id');
+        //     var icon = $(this).data('icon');
+
+        //     let inputValue = $(this).val();
+
+        //     // console.log(inputValue);
+
+
+
+        //     const types = ['link', 'username', 'email', 'number', 'date', 'note', 'address', 'pdf', 'phone'];
+        //     const type = types.find(t => $(this).hasClass(t)) || null;
+
+        //     // console.log(fieldCounter);
+
+        //     // const type = $(this).hasClass('link') ? 'link' : $(this).hasClass('username') ? 'username' : null;
+        //     if (type === 'link') {
+        //         inputValue = inputValue.replace(/^https?:\/\//, '');
+        //     } else if (type === 'username') {
+        //         if (name === 'instagram' || name === 'x.com' || name === 'tiktok') {
+        //             inputValue = '@' + inputValue.replace(/^(https?:\/\/)?[^/]+\//, '').split('/').pop();
+        //         } else {
+        //             inputValue = inputValue.replace(/^(https?:\/\/)?[^/]+\//, '').split('/').pop();
+        //         }
+        //         // inputValue = inputValue.replace(/^(https?:\/\/)?[^/]+\//, '').split('/').pop();
+        //     } else if (type === 'pdf') {
+        //         // inputValue = inputValue.replace(/^C:\\fakepath\\/, '');
+        //         const fileInput = this.files[0];
+        //         inputValue = inputValue.replace(/^C:\\fakepath\\/, '');
+        //         if (fileInput) {
+        //             const formData = new FormData();
+        //             formData.append('file', fileInput);
+
+        //             $.ajax({
+        //                 url: '{{ route('user.card.card.uploadFile') }}',
+        //                 type: 'POST',
+        //                 data: formData,
+        //                 processData: false,
+        //                 contentType: false,
+        //                 headers: {
+        //                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        //                 },
+        //                 success: function(response) {
+        //                     // Assuming the server returns the file's stored path or URL
+        //                     const fileURL = response.fileURL;
+
+        //                     let fields = JSON.parse(localStorage.getItem('fields')) || {};
+        //                     fields[fieldCounter] = {
+        //                         id: id,
+        //                         name: name,
+        //                         url: fileURL,
+        //                         display_text: inputValue,
+        //                         icon: icon
+        //                     };
+        //                     localStorage.setItem('fields', JSON.stringify(fields));
+
+        //                     console.log(`Stored file path returned from server: ${fileURL}`);
+        //                 },
+        //                 error: function(error) {
+        //                     console.error('File upload failed:', error);
+        //                 }
+        //             });
+        //         }
+        //     } else if (type === 'phone') {
+        //         // Assuming you're using an input mask for phone number and country code is stored separately
+        //         var countryCode = $(`.country-code.input_value_${fieldCounter}`).val();
+        //         inputValue = `${countryCode} ${inputValue}`;
+        //     }
+
+        //     $(`.display_text_${fieldCounter}`).val(inputValue);
+        //     $(outputClass).text(inputValue);
+
+
+        //     var url = $('#input_' + type + '_' + fieldCounter).val();
+        //     // console.log(url);
+
+        //     var display_text = $('#lable_' + fieldCounter).val();
+        //     // var display_text_element = $('#lable_' + fieldCounter);
+        //     // var display_text;
+        //     // if (display_text_element.is('select')) {
+        //     //     display_text = display_text_element.val();
+        //     // } else if (display_text_element.is('input')) {
+        //     //     display_text = display_text_element.val();
+        //     // }
+        //     // var ss = [fieldCounter,id,display_text, inputValue, url];
+        //     // Retrieve the fields from localStorage
+        //     let fields = JSON.parse(localStorage.getItem('fields')) || {};
+        //     fields[fieldCounter] = {
+        //         id: id,
+        //         name: name,
+        //         url: url,
+        //         display_text: display_text,
+        //         icon: icon,
+        //         countryCode: countryCode
+        //     };
+        //     // Store updated sessionData in local storage
+        //     // localStorage.setItem('fields', JSON.stringify(fields));
+        //     // console.log('test: '+localStorage.getItem('fields'));
+
+        // })
 
         $(document).on('input change', `.display_dropdown`, function() {
             const fieldCounter = $(this).attr('id').split('_').pop();
