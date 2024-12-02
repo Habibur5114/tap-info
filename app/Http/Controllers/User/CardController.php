@@ -71,10 +71,7 @@ class CardController extends Controller
     public function removeFieldFromSession(Request $request)
     {
         $fieldCounter = $request->input('fieldCounter');
-
-        // Check if 'fields' exists in the session
         $fields = Session::get('fields', []);
-
         if (isset($fields[$fieldCounter])) {
             unset($fields[$fieldCounter]);
             Session::put('fields', $fields);
@@ -122,8 +119,6 @@ class CardController extends Controller
             if (strpos($imageData, 'base64') !== false) {
                 // Split the data to get only the base64 part
                 $image = explode(',', $imageData)[1];
-
-                // Generate a unique file name
                 $fileName = Auth::id() . '_' . time() . '.' . \Str::of($imageData)->after('data:image/')->before(';base64');
 
                 // Define the file path
@@ -216,32 +211,6 @@ class CardController extends Controller
         return response()->json(['selectedCardShape' => $selectedCardShape]);
     }
 
-    public function edit($slug)
-    {
-
-        $title = __('main.edit_card');
-        // dd(session()->all());
-        $card = Card::with('vcardSocials')->where('url_alias', $slug)->first();
-        $sections = FieldsSection::with('inputs')->where('status', '1')->orderBy('order_id','asc')->get();
-        // $card = Card::with('icons')->findOrFail($id);
-        return view('user.card.edit', compact('title', 'card', 'sections'));
-    }
-
-    public function analytics()
-    {
-        $user = auth()->user();
-        $title = __('main.analytics');
-        $totalCards = Card::where('user_id', $user->id)->count();
-        return view('user.card.analytics', compact('title', 'totalCards'));
-    }
-
-    public function cardSettings($slug)
-    {
-        $title = __('main.card_settings');
-        $card = Card::where('url_alias', $slug)->first();
-        return view('user.card.card_settings', compact('title', 'card'));
-    }
-
     public function store(Request $request)
     {
 
@@ -295,6 +264,7 @@ class CardController extends Controller
                     $cardSocial->url             = $field['url'];
                     $cardSocial->country_code    = $field['countryCode'] ?? '';
                     $cardSocial->display_text    = $field['display_text'];
+                    $cardSocial->order_id        = CardSocial::max('order_id') + 1;
                     $cardSocial->save();
                 }
             }
@@ -340,7 +310,7 @@ class CardController extends Controller
             'field_counter' => 'required|integer',
         ]);
         // dd($request->all());
-
+        $user_id        = Auth::user()->id;
         $existingField = CardSocial::where('id', $request->id)->first();
 
         if ($existingField) {
@@ -350,8 +320,12 @@ class CardController extends Controller
             if($request->value){
                 $existingField->url  = $request->value;
             }
-            $existingField->country_code = $request->country_code ?? '';
-            $existingField->display_text = $request->display_text;
+            if($request->countryCode){
+                $existingField->country_code = $request->countryCode;
+            }
+            if($request->display_text){
+                $existingField->display_text = $request->display_text;
+            }
             $existingField->save();
 
             $message = 'Field updated successfully.';
@@ -359,23 +333,78 @@ class CardController extends Controller
         } else {
             // Create new field
              $cardSocial                  = new CardSocial();
-             $cardSocial->vcard_id        = $card->id;
+             $cardSocial->vcard_id        = $request->cardId;
              $cardSocial->user_id         = $user_id;
-             $cardSocial->social_field_id = $field['id'];
-             $cardSocial->name            = $field['name'];
-             $cardSocial->url             = $field['url'];
-             $cardSocial->country_code    = $field['countryCode'] ?? '';
-             $cardSocial->display_text    = $field['display_text'];
+             $cardSocial->social_field_id = $request->socialFieldId;
+             $cardSocial->name            = $request->name;
+             $cardSocial->url             = $request->value;
+             if($request->countryCode){
+                $cardSocial->country_code    = $request->countryCode ?? '';
+             }
+             if($request->display_text){
+                 $cardSocial->display_text    = $request->display_text;
+             }
+             $cardSocial->order_id = CardSocial::max('order_id') + 1;
              $cardSocial->save();
 
             $message = 'New field created successfully.';
-            $id = $newField->id;
+            $id = $cardSocial->id;
         }
 
         return response()->json([
             'id' => $id,
             'message' => $message,
         ]);
+    }
+
+    public function removeField(Request $request)
+    {
+        $id = $request->input('id');
+        // Remove the field from the database
+        $cardSocial = CardSocial::where('id', $id)->delete();
+        return response()->json(['success' => true]);
+    }
+    public function updateOrder(Request $request)
+    {
+        $order = $request->input('order');
+        foreach ($order as $index => $id) {
+            $currentOrder = $index + 1;
+            $item = CardSocial::where('id', $id)->first();
+            // Get the current order of the item
+            if ($item->order_id != $currentOrder) {
+                CardSocial::where('id', $id)
+                    ->update(['order_id' => $currentOrder]);
+            }
+        }
+
+        return response()->json(['status' => 'success', 'message' => 'Order updated successfully']);
+    }
+
+
+    public function edit($slug)
+    {
+
+        $title = __('main.edit_card');
+        // dd(session()->all());
+        $card = Card::with('vcardSocials')->where('url_alias', $slug)->first();
+        $sections = FieldsSection::with('inputs')->where('status', '1')->orderBy('order_id','asc')->get();
+        // $card = Card::with('icons')->findOrFail($id);
+        return view('user.card.edit', compact('title', 'card', 'sections'));
+    }
+
+    public function analytics()
+    {
+        $user = auth()->user();
+        $title = __('main.analytics');
+        $totalCards = Card::where('user_id', $user->id)->count();
+        return view('user.card.analytics', compact('title', 'totalCards'));
+    }
+
+    public function cardSettings($slug)
+    {
+        $title = __('main.card_settings');
+        $card = Card::where('url_alias', $slug)->first();
+        return view('user.card.card_settings', compact('title', 'card'));
     }
 
 
@@ -473,35 +502,34 @@ class CardController extends Controller
             }
             $card->save();
 
-            if (!empty($fields)) {
-                foreach ($fields as $field) {
-                    // Check if a CardSocial record exists with the same vcard_id and social_field_id
-                    $cardSocial = CardSocial::where('vcard_id', $card->id)
-                        ->where('social_field_id', $field['id'])
-                        ->first();
+            // if (!empty($fields)) {
+            //     foreach ($fields as $field) {
+            //         // Check if a CardSocial record exists with the same vcard_id and social_field_id
+            //         $cardSocial = CardSocial::where('vcard_id', $card->id)
+            //             ->where('social_field_id', $field['id'])
+            //             ->first();
 
-                    if ($cardSocial) {
-                        // If the record exists, update it
-                        $cardSocial->name         = $field['name'];
-                        $cardSocial->url          = $field['url'];
-                        $cardSocial->country_code = $field['countryCode'] ?? '';
-                        $cardSocial->display_text = $field['display_text'];
-                        $cardSocial->save();
-                    } else {
-                        // If the record doesn't exist, create a new one
-                        $cardSocial                  = new CardSocial();
-                        $cardSocial->vcard_id        = $card->id;
-                        $cardSocial->user_id         = $user_id;
-                        $cardSocial->social_field_id = $field['id'];
-                        $cardSocial->name            = $field['name'];
-                        $cardSocial->url             = $field['url'];
-                        $cardSocial->country_code    = $field['countryCode'] ?? '';
-                        $cardSocial->display_text    = $field['display_text'];
-                        $cardSocial->save();
-                    }
-                }
-            }
-
+            //         if ($cardSocial) {
+            //             // If the record exists, update it
+            //             $cardSocial->name         = $field['name'];
+            //             $cardSocial->url          = $field['url'];
+            //             $cardSocial->country_code = $field['countryCode'] ?? '';
+            //             $cardSocial->display_text = $field['display_text'];
+            //             $cardSocial->save();
+            //         } else {
+            //             // If the record doesn't exist, create a new one
+            //             $cardSocial                  = new CardSocial();
+            //             $cardSocial->vcard_id        = $card->id;
+            //             $cardSocial->user_id         = $user_id;
+            //             $cardSocial->social_field_id = $field['id'];
+            //             $cardSocial->name            = $field['name'];
+            //             $cardSocial->url             = $field['url'];
+            //             $cardSocial->country_code    = $field['countryCode'] ?? '';
+            //             $cardSocial->display_text    = $field['display_text'];
+            //             $cardSocial->save();
+            //         }
+            //     }
+            // }
 
         } catch (\Exception $e) {
             dd($e->getMessage());
