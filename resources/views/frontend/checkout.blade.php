@@ -16,7 +16,9 @@
     <style>
         @media (min-width: 1025px) {
             .h-custom {
-                height: 100vh !important;
+                height: 100%;
+                overflow-y: auto;
+
             }
         }
 
@@ -52,11 +54,12 @@
                                 <div class="p-5">
                                     <div class="d-flex justify-content-between align-items-center mb-5">
                                         <h1 class="fw-bold mb-0">Shopping Cart</h1>
-                                        <h6 class="mb-0 text-muted">{{ $carts->count() }} items</h6>
+                                        <h6 class="mb-0 text-muted">{{ $carts->count() }}
+                                            item{{ $carts->count() > 1 ? 's' : '' }}</h6>
                                     </div>
-                                    <hr class="my-4">
                                     @forelse ($carts as $cart)
                                         <div class="row mb-4 d-flex justify-content-between align-items-center">
+                                            <hr class="my-4">
                                             <div class="col-md-2 col-lg-2 col-xl-2">
                                                 <img
                                                     src="{{ asset($cart['color']['image'] ?? null) }}"
@@ -97,11 +100,11 @@
                                                 </button>
                                             </div>
 
+                                            <hr class="my-4">
                                         </div>
 
-                                        <hr class="my-4">
                                     @empty
-                                        <p>Your Cart is empty</p>
+                                        <p class="text-center">Your Cart is empty</p>
                                     @endforelse
                                     <div class="pt-5">
                                         <h6 class="mb-0"><a href="{{ route('frontend.shop') }}" class="text-body"><i
@@ -115,8 +118,10 @@
                                     <hr class="my-4">
 
                                     <div class="d-flex justify-content-between mb-4">
-                                        <h5 class="text-uppercase">items 3</h5>
-                                        <h5>{{ getCurrencySymbol() }} 00</h5>
+                                        <h5 class="text-uppercase">item{{ $carts->count() > 1 ? 's' : '' }}
+                                            {{ $carts->count() }}</h5>
+                                        <h5 class="total-price">{{ getCurrencySymbol() }}
+                                            {{ $carts->sum(fn($cart) => $cart['price'] * $cart['quantity']) }}</h5>
                                     </div>
 
                                     <h5 class="text-uppercase mb-3">Shipping</h5>
@@ -144,7 +149,7 @@
 
                                     <div class="d-flex justify-content-between mb-5">
                                         <h5 class="text-uppercase">Total price</h5>
-                                        <h5 id="total-price">{{ getCurrencySymbol() }}
+                                        <h5 class="total-price">{{ getCurrencySymbol() }}
                                             {{ $carts->sum(fn($cart) => $cart['price'] * $cart['quantity']) }}</h5>
                                     </div>
 
@@ -165,63 +170,56 @@
 @endsection
 
 @push('script')
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-{{-- <script>
-    $(document).ready(function() {
-        // Handle color change
-        $('.color-selector').on('change', function() {
-            const $product = $(this).closest('.single_product');
-            const newImage = $(this).data('image');
-            const colorId = $(this).data('id');
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
-            const $productImage = $product.find('.product_image');
-            if (newImage) {
-                $productImage.attr('src', newImage);
-            }
-        });
-
-        // Set initial image based on the first selected color
-        $('.single_product').each(function() {
-            const $firstChecked = $(this).find('.color-selector:checked');
-
-            if ($firstChecked.length) {
-                const newImage = $firstChecked.data('image');
-                $(this).find('.product_image').attr('src', newImage);
-            }
-        });
-    });
-</script> --}}
 <script>
     $(document).ready(function() {
         $('.delete-item').on('click', function() {
             const cartId = $(this).data('cart-id');
             const $row = $(this).closest('.row');
 
-            if (confirm('Are you sure you want to remove this item?')) {
-                $.ajax({
-                    url: '{{ route('cart.delete') }}',
-                    method: 'POST',
-                    data: {
-                        _token: '{{ csrf_token() }}',
-                        cart_id: cartId
-                    },
-                    success: function(response) {
-                        if (response.status === 'success') {
-                            // Remove the item row
-                            $row.remove();
+            // SweetAlert confirmation dialog
+            Swal.fire({
+                title: 'Are you sure?',
+                text: 'Do you want to remove this item from the cart?',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Yes, remove it!',
+                cancelButtonText: 'No, cancel!'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $.ajax({
+                        url: '{{ route('cart.delete') }}',
+                        method: 'POST',
+                        data: {
+                            _token: '{{ csrf_token() }}',
+                            cart_id: cartId
+                        },
+                        success: function(response) {
+                            if (response.status === 'success') {
+                                // Remove the item row
+                                $row.remove();
 
-                            // Update cart count
-                            $('.cart-count').text(response.cart_count);
+                                // Update cart count
+                                $('.cart-count').text(response.cart_count);
 
-                            // Optionally show a success message
-                            alert(response.message);
+                                // Update total price
+                                $('.total-price').text(
+                                    `{{ getCurrencySymbol() }} ${response.total_price}`
+                                );
+
+                                // Show success message
+                                toastr.success(response.message);
+                            }
+                        },
+                        error: function() {
+                            alert('An error occurred. Please try again.');
                         }
-                    },
-                    error: function() {
-                        alert('An error occurred. Please try again.');
-                    }
-                });
-            }
+                    });
+                }
+            });
         });
 
 
@@ -237,8 +235,12 @@
                 success: function(response) {
                     if (response.status === 'success') {
                         // Update total price
-                        $('#total-price').text(
-                            `{{ getCurrencySymbol() }} ${response.total_price}`);
+                        $('.total-price').text(
+                            `{{ getCurrencySymbol() }} ${response.total_price}`
+                        );
+
+                        toastr.success(response.message);
+
                     }
                 },
                 error: function() {

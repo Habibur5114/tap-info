@@ -85,7 +85,7 @@
                         <div class="price mb-3">{{ getCurrencySymbol() }} <span
                                 id="product-price">{{ $product->price }}</span></div>
                         <input type="hidden" name="product_id" value="{{ $product->id }}">
-                        <input type="hidden" name="color_id" value="">
+                        <input type="hidden" name="color_id" value="{{ $product->colors?->first()->id }}">
                         <input type="hidden" name="price" id="product-price" value="{{ $product->price }}">
                         <div class="delivery_date mb-3"><strong class="text-primary">Delivery Between:</strong> Sat Nov
                             23 -
@@ -142,6 +142,8 @@
                         <div class="add_to_cart">
                             <button type="submit" class="btn btn-primary w-100 rounded-pill py-3">Add to
                                 Cart</button>
+                            <a href="{{ route('frontend.shop') }}"
+                                class="btn btn-success w-100 rounded-pill py-3 mt-2">Continue Shopping</a>
                         </div>
                 </form>
             </div>

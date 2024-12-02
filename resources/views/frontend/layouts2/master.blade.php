@@ -48,6 +48,30 @@
     {{-- js file --}}
     @include('frontend.layouts2.script')
 
+    {{-- toastr style --}}
+    <link rel="stylesheet" href="{{ asset('massage/toastr/toastr.css') }}">
+
+    {{-- toastr javascript --}}
+    <script src="{{ asset('massage/toastr/toastr.js') }}"></script>
+    <script>
+        @if (session('success'))
+            toastr.success('{{ session('success') }}');
+        @endif
+        @if (session('error'))
+            toastr.error('{{ session('error') }}');
+        @endif
+    </script>
+    <script>
+        @if ($errors->any())
+            @foreach ($errors->all() as $error)
+                toastr.error('{{ $error }}', 'Error', {
+                    closeButton: true,
+                    progressBar: true,
+                });
+            @endforeach
+        @endif
+    </script>
+
     <script>
         const input = document.querySelector("#phone");
         window.intlTelInput(input, {

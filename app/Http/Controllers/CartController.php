@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\ProductColors;
+use Brian2694\Toastr\Facades\Toastr;
 use App\Models\Products;
 use App\Models\Setting;
 use Illuminate\Http\Request;
@@ -40,8 +41,8 @@ class CartController extends Controller
         session()->put('cart', $cart);
         session()->put('cart_id', $cartId); // Save the updated cart_id
     
-        // Redirect back or to a cart page
-        return redirect()->back()->with('success', 'Product added to cart!');
+        // Toastr::success('Product Added to Cart.', 'Success', ["positionClass" => "toast-top-right"]);
+    return redirect()->back()->with('success', 'Product Added to Cart.');
     }
 
     public function showCart()
@@ -105,21 +106,26 @@ class CartController extends Controller
     {
         $cart = session()->get('cart', []);
     
-        // Remove the item with the given cart_id
-        if (isset($request->cart_id)) {
-            $cart = array_filter($cart, function ($item) use ($request) {
-                return $item['cart_id'] != $request->cart_id;
-            });
+        // Remove the item with the given product_id
+        $cart = array_filter($cart, function ($item) use ($request) {
+            return $item['cart_id'] != $request->cart_id;
+        });
     
-            session()->put('cart', array_values($cart)); // Reindex array
-        }
+        session()->put('cart', $cart);
+    
+        // Recalculate total price
+        $totalPrice = array_reduce($cart, function ($carry, $item) {
+            return $carry + ($item['price'] * $item['quantity']);
+        }, 0);
     
         return response()->json([
             'status' => 'success',
             'message' => 'Item removed from cart.',
             'cart_count' => count($cart),
+            'total_price' => $totalPrice,
         ]);
     }
+    
     
 
 }
