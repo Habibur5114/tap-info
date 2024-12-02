@@ -625,7 +625,7 @@
             applyColor();
             // Listen for changes on the color radio buttons and apply the selected color
             $('input[name="color"]').on('change', function() {
-                applyColor(); 
+                applyColor();
             });
         });
     </script>
@@ -1054,6 +1054,20 @@
             };
             // Store updated sessionData in local storage
             localStorage.setItem('fields', JSON.stringify(fields));
+            $.ajax({
+                url: '{{ route('user.card.card.info-update') }}',
+                method: 'POST',
+                data: {
+                    fields: fields,
+                    _token: $('meta[name="csrf-token"]').attr('content')
+                },
+                success: function (response) {
+                    console.log("Data stored in session successfully:", response);
+                },
+                error: function (xhr, status, error) {
+                    console.error("Error storing data in session:", error);
+                }
+            });
         })
 
         $(document).on('input change', `.display_dropdown`, function() {
@@ -1085,6 +1099,20 @@
             }
             // Save the updated fields object back to localStorage
             localStorage.setItem('fields', JSON.stringify(fields));
+            $.ajax({
+                url: '{{ route('user.card.card.info-update') }}',
+                method: 'POST',
+                data: {
+                    fields: fields,
+                    _token: $('meta[name="csrf-token"]').attr('content')
+                },
+                success: function (response) {
+                    console.log("Data stored in session successfully:", response);
+                },
+                error: function (xhr, status, error) {
+                    console.error("Error storing data in session:", error);
+                }
+            });
         });
 
         function storeLocalStorageToSession() {

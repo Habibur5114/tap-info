@@ -15,7 +15,7 @@ class Card extends Model
 
     public function vcardSocials()
     {
-        return $this->hasMany(CardSocial::class, 'vcard_id');
+        return $this->hasMany(CardSocial::class, 'vcard_id')->orderBy('order_id');
     }
 
     public function icons(): HasOne

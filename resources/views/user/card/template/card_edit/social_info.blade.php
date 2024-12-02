@@ -28,7 +28,7 @@
                     //  $fieldsData = session('fields', $card->vcardSocials);
                     // Retrieve session data if available
                     $fieldsData = session('fields', []);
-                    print_r($fieldsData);
+                    // print_r($fieldsData);
 
 
 
@@ -46,23 +46,20 @@
                     @foreach($fieldsData as $field)
                     {{-- @dd($field['id']) --}}
                     @php
-                        $fieldCounter = $loop->iteration; // Starts from 1 instead of 0
+                        $fieldCounter = $loop->iteration;
                     @endphp
                     {{-- @dd($fields) --}}
                     @php
                         $id = is_object($field) ? $field->social_field_id : $field['id'];
                         $item = DB::table('fields_inputs')->where('id', $id)->first();
-                        // dump($id);
                         $name = is_object($field) ? $field->name : $field['name'];
                         $url = is_object($field) ? $field->url : $field['url'];
-                        $displayText = is_object($field) ? $field->display_text : $field['display_text'];
+                        $displayText = is_object($field) ?? $field->display_text;
                         if($item->type == 'phone'){
                             $countryCode = is_object($field) ? $field->country_code : $field['countryCode'];
                         }
-                        // $id = $field->social_field_id;
-                        // dump($countryCode, $field->country_code, $field['countryCode']);
                     @endphp
-                        <div class="add_social_field mb-3 bg-white border-light p-3 shadow-sm" id="parentDiv{{$fieldCounter}}" data-fieldcounter="{{$fieldCounter}}">
+                        <div class="add_social_field mb-3 bg-white border-light p-3 shadow-sm" id="parentDiv{{$fieldCounter}}"  data-id="{{ $field->id }}"  data-fieldcounter="{{$fieldCounter}}">
                             <div class="d-flex align-items-center justify-content-between mb-3">
                                 <div class="d-flex align-items-center">
                                     <div class="sort_bar mr-3">
@@ -73,7 +70,7 @@
                                     </div>
                                 </div>
                                 <div class="close">
-                                    <button type="button" class="remove border-0 bg-transparent" onclick="removeSocialField(this)">
+                                    <button type="button" class="remove border-0 bg-transparent"  data-id="{{$field->id}}" onclick="removeSocialField(this)">
                                         <img src="{{ asset('assets/images/icons/close.svg') }}" alt="Remove">
                                     </button>
                                 </div>
@@ -126,7 +123,7 @@
                                         <select id="lable_{{$fieldCounter}}" name="label_{{$fieldCounter}}" class="form-control display_dropdown display_dropdown_{{$fieldCounter}}" data-database_id="{{$field->id}}" data-fieldcounter="{{$fieldCounter}}">
                                             <option value="">No Label</option>
                                             @foreach ($labelOptions as $option)
-                                                <option value="{{ $option }}" {{$displayText == $option ? 'selected' : ''}}>{{ ucfirst($option) }}</option>
+                                                <option value="{{ $option }}" {{$field->display_text == $option ? 'selected' : ''}}>{{ ucfirst($option) }}</option>
                                             @endforeach
                                         </select>
                                     </div>
@@ -138,7 +135,7 @@
                                                 <img src="{{ asset('assets/images/icons/info.svg') }}" alt="info">
                                             </span>
                                             <input type="text" name="label_{{ $fieldCounter }}" id="lable_{{ $fieldCounter }}"
-                                                class="form-control  display_text display_text_{{ $fieldCounter }}" placeholder="Display Text" value="{{ $displayText }}" data-database_id="{{$field->id}}" data-fieldcounter={{ $fieldCounter }}>
+                                                class="form-control  display_text display_text_{{ $fieldCounter }}" placeholder="Display Text" value="{{$field->display_text }}" data-database_id="{{$field->id}}" data-fieldcounter={{ $fieldCounter }}>
                                         </div>
                                     </div>
                                 @endif

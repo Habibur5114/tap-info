@@ -87,10 +87,21 @@
                     $id = $field->social_field_id;
                     // dump($id);
                     $item = DB::table('fields_inputs')->where('id', $id)->first();
+                    $link ='';
+                    if($item->type == 'link' || $item->type == 'username'){
+                        $link = $field->url;
+                    }elseif ($item->type == 'pdf') {
+                        $link = asset($field->url);
+                    }elseif ($item->type == 'phone') {
+                        $link = 'tel:' . $field->url;
+                    }elseif ($item->type == 'email') {
+                        $link = 'mailto:' . $field->url;
+                    }
+                    // dump($link, $item->type);
                     // dump($item);
                 @endphp
                     <li id="social_link_{{$fieldCounter}}" data-fieldcounter={{$fieldCounter}} data-id={{$field->social_field_id}}>
-                        <a href="#" class="d-flex align-items-center">
+                        <a href="{{$link}}" class="d-flex align-items-center">
                             <div>
                                 <i class="{{$item->icon}}"></i>
                             </div>
@@ -99,18 +110,24 @@
                                 <span class='label_data_{{$fieldCounter}}'>{{ $field->country_code }}{{$field->url}}</span>
                                 @elseif($item->type == 'username' || $item->type == 'pdf')
                                 <span class='label_data_{{$fieldCounter}}'>{{ $field->display_text }}</span>
+                                @elseif($item->type == 'link')
+                                <span class='label_data_{{$fieldCounter}}'>{{ $field->display_text }}</span>
                                 @else
                                 <span class='label_data_{{$fieldCounter}}'>{{$field->url}}</span>
                                 @endif
                                 @if ($item->label_type == 'dropdown' && $field->display_text)
-                                <p class='lable_dropdown_{{$fieldCounter}} m-0' style='font-size: 15px; font-weight:300'>{{$field->display_text}}</p>
+                                    @if ($item->type == 'phone')
+                                        <p class='lable_dropdown_{{$fieldCounter}} m-0' style='font-size: 15px; font-weight:300'>{{ucfirst($field->display_text)}}</p>
+                                    @else
+                                        <p class='lable_dropdown_{{$fieldCounter}} m-0' style='font-size: 15px; font-weight:300'>{{$field->display_text}}</p>
+                                    @endif
                                 @endif
                             </div>
                         </a>
                     </li>
                 @endforeach
-                @foreach($fields as $fieldCounter => $field)
-                {{-- @dd($fields) --}}
+                {{-- @foreach($fields as $fieldCounter => $field)
+
                 @php
                     $id = $field['id'];
                     $item = DB::table('fields_inputs')->where('id', $id)->first();
@@ -134,7 +151,7 @@
                             </div>
                         </a>
                     </li>
-                @endforeach
+                @endforeach --}}
                 {{-- <li>
                     <a href="#" class="d-flex  align-items-center">
                         <i class="fas fa-globe"></i>

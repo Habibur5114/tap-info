@@ -82,7 +82,7 @@ class HomeController extends Controller
         $seo                    = CustomPage::where('url_slug', 'home')->first();
         $data['partners']       = DB::table('partners')->where('status', 1)->orderBy('order_id', 'ASC')->get();
         $data['sliders']        = DB::table('sliders')->where('status', 1)->orderBy('order_id', 'ASC')->get();
-        
+
         $data['blog']           = DB::table('blogs')->where('id', '1')->first();
         $data['blog2']          = DB::table('blogs')->where('id', '2')->first();
         $data['blog3']          = DB::table('blogs')->where('id', '3')->first();
@@ -754,7 +754,8 @@ class HomeController extends Controller
     public function getPreview(Request $request, $cardurl)
     {
 
-        $card = Card::where('url_alias', $cardurl)->first();
+        $card = Card::with('vcardSocials')->where('url_alias', $cardurl)->first();
+        // dd($card);
 
 
         if (!isset($card) && !empty($card)) {

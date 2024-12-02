@@ -78,6 +78,7 @@
                 <div class="col-lg-7 col-xl-9">
                     <form action="{{ route('user.card.update', $card->url_alias) }}" method="post" enctype="multipart/form-data">
                         @csrf
+                        <input type="hidden" name="card_id" value="{{$card->id}}" id="card_id">
                         <div class="position-relative">
                             <div class="card_tabs bg-white shadow-sm pt-3">
                                 <nav>
@@ -911,13 +912,10 @@
         function removeSocialField(button) {
             // $(button).closest('.add_social_field');
             var socialField = $(button).closest('.add_social_field');
-
+            var id = $(button).data('id');
             var fieldCounter = socialField.data('fieldcounter');
-            console.log(fieldCounter);
-
             // Remove the social field from the form
             socialField.remove();
-
             // Remove the corresponding <li> element from the social links list
             $('.social_links .m-0 li').each(function() {
                 // Match the fieldCounter of the <li> to the social field
@@ -925,8 +923,21 @@
                     $(this).remove();
                 }
             });
+            $.ajax({
+                url: '{{ route('user.card.removeField') }}',
+                type: 'POST',
+                data: {
+                    id: id,
+                    _token: $('meta[name="csrf-token"]').attr('content')
+                },
+                success: function (response) {
+                    console.log("Field removed from database successfully:", response);
+                },
+                error: function (xhr, status, error) {
+                    console.error("Error removing field from database:", error);
+                }
+            });
 
-            removeFromLocalStorage(fieldCounter);
 
         }
 
@@ -954,7 +965,6 @@
         $(document).on('focusout', '.display_text', function() {
             var display_text = $(this).val();
             var id = $(this).data('database_id');
-            alert(id);
             var fieldCounter = $(this).data('fieldcounter');
             var outputClass = '.label_data_' + fieldCounter;
 
@@ -981,18 +991,37 @@
         // Shows dropdown value in Preview
         $(document).on('input change', '.display_dropdown, .dropdown', function() {
             var fieldCounter = $(this).data('fieldcounter');
+            var id = $(this).data('database_id');
+            // alert(id);
             var outputClass = '.lable_dropdown_' + fieldCounter;
             // Get the selected dropdown value
-            var dropdownText = $('.display_dropdown_' + fieldCounter + ' option:selected').text() || '';
+            var dropdownText = $('.display_dropdown_' + fieldCounter + ' option:selected').val() || '';
             if (dropdownText) {
                 $(outputClass).text(dropdownText).show();
             } else {
                 $(outputClass).hide();
             }
+            $.ajax({
+                url: '{{ route('user.card.addField') }}',
+                method: 'POST',
+                data: {
+                    id: id,
+                    display_text: dropdownText,
+                    field_counter: fieldCounter,
+                    _token: $('meta[name="csrf-token"]').attr('content')
+                },
+                success: function(response) {
+                    console.log('Data saved successfully:', response);
+                },
+                error: function(xhr, status, error) {
+                    console.error('Error saving data:', error);
+                }
+            });
         })
 
         $(document).on('focusout', `.social-input`, function() {
             const fieldCounter = $(this).attr('id').split('_').pop();
+            var cardId = $('#card_id').val();
             var outputClass = '.label_data_' + fieldCounter;
             var name = $(this).data('name');
             var id = $(this).data('database_id');
@@ -1000,6 +1029,8 @@
             var icon = $(this).data('icon');
             var inputValue = $(this).val();
             var countryCode = $(`.country-code.input_value_${fieldCounter}`).val() || '';
+            // alert(countryCode);
+
 
             const types = ['link', 'username', 'email', 'number', 'date', 'note', 'address', 'pdf', 'phone'];
             const type = types.find(t => $(this).hasClass(t)) || null;
@@ -1014,7 +1045,37 @@
                 }
             } else if (type === 'phone') {
                 inputValue = `${countryCode} ${inputValue}`;
+
+            }else if (type === 'pdf') {
+                const fileInput = this.files[0];
+                inputValue = inputValue.replace(/^C:\\fakepath\\/, '');
+                if (fileInput) {
+                    const formData = new FormData();
+                    formData.append('file', fileInput);
+
+                    $.ajax({
+                        url: '{{ route('user.card.card.uploadFile') }}',
+                        type: 'POST',
+                        data: formData,
+                        processData: false,
+                        contentType: false,
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        success: function(response) {
+                            if (response.fileURL) {
+                                inputText = response.fileURL;
+                                saveFieldData();
+                            }
+                        },
+                        error: function(error) {
+                            console.error('File upload failed:', error);
+                        }
+                    });
+                }
             }
+            console.log(inputValue, inputText);
+
 
             var displayText = $('#lable_' + fieldCounter).val();
 
@@ -1026,30 +1087,34 @@
             $(outputClass).text(inputValue);
             var inputText = $('#input_' + type + '_' + fieldCounter).val();
 
-            // Send data to the server and save it in the database
-            $.ajax({
-                url: '{{ route('user.card.addField') }}',
-                method: 'POST',
-                data: {
-                    id: id,
-                    socialFieldId: socialFieldId,
-                    name: name,
-                    value: inputText,
-                    display_text: inputValue,
-                    country_code: countryCode,
-                    field_counter: fieldCounter,
-                    _token: $('meta[name="csrf-token"]').attr('content')
-                },
-                success: function(response) {
-                    console.log('Data saved successfully:', response);
-                },
-                error: function(xhr, status, error) {
-                    console.error('Error saving data:', error);
-                }
-            });
+            if (type !== 'pdf') {
+            saveFieldData();
+            }
+
+            function saveFieldData() {
+                $.ajax({
+                    url: '{{ route('user.card.addField') }}',
+                    method: 'POST',
+                    data: {
+                        cardId:cardId,
+                        id: id,
+                        socialFieldId: socialFieldId,
+                        name: name,
+                        value: inputText,
+                        display_text: inputValue,
+                        countryCode: countryCode,
+                        field_counter: fieldCounter,
+                        _token: $('meta[name="csrf-token"]').attr('content')
+                    },
+                    success: function(response) {
+                        console.log('Data saved successfully:', response);
+                    },
+                    error: function(xhr, status, error) {
+                        console.error('Error saving data:', error);
+                    }
+                });
+            }
         });
-
-
 
 
         // display area with formatted input values
@@ -1161,36 +1226,36 @@
 
         // })
 
-        $(document).on('input change', `.display_dropdown`, function() {
-            const fieldCounter = $(this).attr('id').split('_').pop();
-            var name = $(this).data('name');
-            var id = $(this).data('id');
+        // $(document).on('input change', `.display_dropdown`, function() {
+        //     const fieldCounter = $(this).attr('id').split('_').pop();
+        //     var name = $(this).data('name');
+        //     var id = $(this).data('id');
 
 
-            let fields = JSON.parse(localStorage.getItem('fields')) || {};
+        //     let fields = JSON.parse(localStorage.getItem('fields')) || {};
 
-            var display_text_element = $('#lable_' + fieldCounter);
+        //     var display_text_element = $('#lable_' + fieldCounter);
 
-            var display_text;
-            if (display_text_element.is('select')) {
-                display_text = display_text_element.val();
-            } else if (display_text_element.is('input')) {
-                display_text = display_text_element.val();
-            }
+        //     var display_text;
+        //     if (display_text_element.is('select')) {
+        //         display_text = display_text_element.val();
+        //     } else if (display_text_element.is('input')) {
+        //         display_text = display_text_element.val();
+        //     }
 
-            // Check if fieldCounter exists in the fields object
-            if (fields[fieldCounter]) {
-                // Only update the display_text for the corresponding fieldCounter
-                fields[fieldCounter].display_text = display_text || '';
-            } else {
-                // If fieldCounter doesn't exist, initialize it with display_text
-                fields[fieldCounter] = {
-                    display_text: display_text || ''
-                };
-            }
-            // Save the updated fields object back to localStorage
-            localStorage.setItem('fields', JSON.stringify(fields));
-        });
+        //     // Check if fieldCounter exists in the fields object
+        //     if (fields[fieldCounter]) {
+        //         // Only update the display_text for the corresponding fieldCounter
+        //         fields[fieldCounter].display_text = display_text || '';
+        //     } else {
+        //         // If fieldCounter doesn't exist, initialize it with display_text
+        //         fields[fieldCounter] = {
+        //             display_text: display_text || ''
+        //         };
+        //     }
+        //     // Save the updated fields object back to localStorage
+        //     // localStorage.setItem('fields', JSON.stringify(fields));
+        // });
 
         function storeLocalStorageToSession() {
             let fields = JSON.parse(localStorage.getItem('fields')) || {};
@@ -1235,7 +1300,40 @@
             });
         }
 
-        storeLocalStorageToSession();
+        $(document).ready(function() {
+            // Initialize sortable
+            $("#sortable").sortable({
+
+                update: function(event, ui) {
+                    // Get the updated order of elements by data-id
+                    var sortedIDs = $("#sortable").sortable("toArray", { attribute: "data-id" });
+
+                    console.log("New Order of IDs: ", sortedIDs);
+
+                    // Optional: Send the sorted IDs to the server via AJAX
+                    $.ajax({
+                        url: '{{route('user.card.updateOrder')}}',
+                        method: 'POST',
+                        data: {
+                            order: sortedIDs,
+                            _token: '{{ csrf_token() }}' // Laravel CSRF token for security
+                        },
+                        success: function(response) {
+                            console.log('Order updated successfully!', response);
+                        },
+                        error: function(error) {
+                            console.error('Error updating order:', error);
+                        }
+                    });
+                }
+            });
+
+            // Make sure the sortable list items cannot be selected while dragging
+            $("#sortable").disableSelection();
+        });
+
+
+        // storeLocalStorageToSession();
 
     </script>
 

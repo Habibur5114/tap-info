@@ -155,6 +155,8 @@ Route::middleware('setLanguage')->group(function () {
                 // Route::get('{id}/view', [CardController::class, 'view'])->name('view');
                 Route::get('{id}/edit', [CardController::class, 'edit'])->name('edit');
                 Route::post('/addField', [CardController::class, 'addField'])->name('addField');
+                Route::post('/remove-field', [CardController::class, 'removeField'])->name('removeField');
+                Route::post('/updateOrder', [CardController::class, 'updateOrder'])->name('updateOrder');
                 Route::post('{id}/update', [CardController::class, 'update'])->name('update');
                 Route::get('{id}/delete', [CardController::class, 'getDelete'])->name('delete');
                 Route::post('upload/profie', [CardController::class, 'uploadImage'])->name('upload.image');

@@ -9,7 +9,7 @@
 @push('style')
     <style>
         :root {
-            --bg-primary: #00c00a;
+            --bg-primary: {{$card->card_color}};
         }
     </style>
     <link rel="stylesheet" href="{{ asset('assets/css/card_preview.css') }}">
@@ -60,28 +60,28 @@
         <div class="card_preview m-3 overflow-hidden">
             <div class="position-relative bg-white">
                 <div class="morder_card cover_photo">
-                    <img src="assets/images/user4.png" class="img-fluid w-100" alt="Cover">
+                    <img src="{{$card->cover_image ? asset($card->cover_image) : asset('assets/images/about.jpg')}}" class="img-fluid w-100" alt="Cover">
                 </div>
                 <div class="logo morder_card_logo position-relative">
-                    <img src="http://taponlink.local/assets/images/user.jpg" alt="Cover">
+                    <img src="{{$card->profile_image ? asset($card->profile_image) : asset('assets/images/user.jpg')}}" alt="Cover">
                 </div>
             </div>
             <div class="p-3 bg-white">
                 <div class="card_info mb-4">
                     <h2 class="preview__name">
-                        Alexander Henry Carter Smith Williams Johnson <span class="maiden-name">(Emily Brown)</span>
-                        <small>Jr.</small>
+                        {{$card->prefix}} {{$card->first_name}} {{$card->middle_name}} {{$card->last_name}} {{$card->suffix}}<span class="maiden-name">({{$card->maiden_name}})</span>
+                        <small>{{$card->accreditations}}</small>
                     </h2>
-                    <h5 class="preview__title">Senior Project Manager</h5>
-                    <h4 class="preview__department">Research and Development</h4>
+                    <h5 class="preview__title">{{$card->job_title}}</h5>
+                    <h4 class="preview__department">{{$card->department}}</h4>
                     <h6 class="preview__company">
-                        <em>Innovatech Solutions Inc.</em>
+                        <em>{{$card->company}}</em>
                     </h6>
 
                 </div>
                 <div class="mb-2">
                     <div class="headline mb-4 preview__headline" id="preview_headline">
-                        Dicta vel aliqua Al
+                        {{$card->headline}}
                     </div>
                     <div class="goes_by_info">
                         <div>
@@ -92,10 +92,9 @@
                                 </path>
                             </svg>
                             <span class="goes_by">Goes by </span>
-                            <span class="preferred_name preview__preferred__name" id="preview_preferred_name"> Hilel
-                                Neal (Animi esse nobis i)</span>
+                            <span class="preferred_name preview__preferred__name" id="preview_preferred_name">{{$card->preferred_name}}</span>
                             <span class="pronouns_name preview__pronouns__name" id="preview_pronouns_name">
-                                <em>(He/Him)</em>
+                                <em>({{$card->pronouns}})</em>
                             </span>
                         </div>
                     </div>
@@ -103,7 +102,50 @@
             </div>
             <div class="social_links bg-white">
                 <ul class="m-0 pl-0">
+                    @foreach($card->vcardSocials as $fieldCounter => $field)
+
+                    @php
+                        $id = $field->social_field_id;
+                        $item = DB::table('fields_inputs')->where('id', $id)->first();
+                        $link ='';
+                        if($item->type == 'link' || $item->type == 'username'){
+                            $link = $field->url;
+                        }elseif ($item->type == 'pdf') {
+                            $link = asset($field->url);
+                        }elseif ($item->type == 'phone') {
+                            $link = 'tel:' . $field->url;
+                        }elseif ($item->type == 'email') {
+                            $link = 'mailto:' . $field->url;
+                        }
+                        // dump($link, $item->type);
+                    @endphp
                     <li>
+                        <a href="{{$link}}" target="_blank" class="d-flex align-items-center social_item">
+                            <div>
+                                <i class="icon {{$item->icon}}"></i>
+                            </div>
+                            <div>
+                                @if ($item->type == 'phone')
+                                   <span>{{ $field->country_code }}{{$field->url}}</span>
+                                @elseif($item->type == 'username' || $item->type == 'pdf')
+                                   <span>{{ $field->display_text }}</span>
+                                @elseif($item->type == 'link')
+                                   <span>{{ $field->display_text }}</span>
+                                @else
+                                   <span>{{$field->url}}</span>
+                                @endif
+                                @if ($item->label_type == 'dropdown' && $field->display_text)
+                                    @if ($item->type == 'phone')
+                                        <p class='m-0' style='font-size: 15px; font-weight:300'>{{ucfirst($field->display_text)}}</p>
+                                    @else
+                                        <p class='m-0' style='font-size: 15px; font-weight:300'>{{$field->display_text}}</p>
+                                    @endif
+                                @endif
+                            </div>
+                        </a>
+                    </li>
+                    @endforeach
+                    {{-- <li>
                         <a href="#" class="d-flex align-items-center social_item">
                             <div>
                                 <i class="icon fas fa-globe"></i>
@@ -172,7 +214,7 @@
                                 <span>X.com</span>
                             </div>
                         </a>
-                    </li>
+                    </li> --}}
                 </ul>
             </div>
         </div>
