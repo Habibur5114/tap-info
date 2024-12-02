@@ -123,7 +123,7 @@
                                         $labelOptions = json_decode($item->label_dropdown_options);
                                     @endphp
                                     <div class="form-group m-0" bis_skin_checked="1">
-                                        <select id="lable_{{$fieldCounter}}" name="label_{{$fieldCounter}}" class="form-control display_dropdown display_dropdown_{{$fieldCounter}}" data-fieldcounter="{{$fieldCounter}}">
+                                        <select id="lable_{{$fieldCounter}}" name="label_{{$fieldCounter}}" class="form-control display_dropdown display_dropdown_{{$fieldCounter}}" data-database_id="{{$field->id}}" data-fieldcounter="{{$fieldCounter}}">
                                             <option value="">No Label</option>
                                             @foreach ($labelOptions as $option)
                                                 <option value="{{ $option }}" {{$displayText == $option ? 'selected' : ''}}>{{ ucfirst($option) }}</option>
@@ -138,7 +138,7 @@
                                                 <img src="{{ asset('assets/images/icons/info.svg') }}" alt="info">
                                             </span>
                                             <input type="text" name="label_{{ $fieldCounter }}" id="lable_{{ $fieldCounter }}"
-                                                class="form-control  display_text display_text_{{ $fieldCounter }}" placeholder="Display Text" value="{{ $displayText }}" data-fieldcounter={{ $fieldCounter }}>
+                                                class="form-control  display_text display_text_{{ $fieldCounter }}" placeholder="Display Text" value="{{ $displayText }}" data-database_id="{{$field->id}}" data-fieldcounter={{ $fieldCounter }}>
                                         </div>
                                     </div>
                                 @endif

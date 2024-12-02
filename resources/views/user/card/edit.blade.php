@@ -951,12 +951,31 @@
         }
 
         // shows social icon and text in preview
-        $(document).on('input', '.display_text', function() {
+        $(document).on('focusout', '.display_text', function() {
             var display_text = $(this).val();
+            var id = $(this).data('database_id');
+            alert(id);
             var fieldCounter = $(this).data('fieldcounter');
             var outputClass = '.label_data_' + fieldCounter;
 
             $(outputClass).text(display_text);
+
+            $.ajax({
+                url: '{{ route('user.card.addField') }}',
+                method: 'POST',
+                data: {
+                    id: id,
+                    display_text: display_text,
+                    field_counter: fieldCounter,
+                    _token: $('meta[name="csrf-token"]').attr('content')
+                },
+                success: function(response) {
+                    console.log('Data saved successfully:', response);
+                },
+                error: function(xhr, status, error) {
+                    console.error('Error saving data:', error);
+                }
+            });
         });
 
         // Shows dropdown value in Preview
@@ -972,7 +991,68 @@
             }
         })
 
-        //display area with formatted input values
+        $(document).on('focusout', `.social-input`, function() {
+            const fieldCounter = $(this).attr('id').split('_').pop();
+            var outputClass = '.label_data_' + fieldCounter;
+            var name = $(this).data('name');
+            var id = $(this).data('database_id');
+            var socialFieldId = $(this).data('id');
+            var icon = $(this).data('icon');
+            var inputValue = $(this).val();
+            var countryCode = $(`.country-code.input_value_${fieldCounter}`).val() || '';
+
+            const types = ['link', 'username', 'email', 'number', 'date', 'note', 'address', 'pdf', 'phone'];
+            const type = types.find(t => $(this).hasClass(t)) || null;
+
+            if (type === 'link') {
+                inputValue = inputValue.replace(/^https?:\/\//, '');
+            } else if (type === 'username') {
+                if (name === 'instagram' || name === 'x.com' || name === 'tiktok') {
+                    inputValue = '@' + inputValue.replace(/^(https?:\/\/)?[^/]+\//, '').split('/').pop();
+                } else {
+                    inputValue = inputValue.replace(/^(https?:\/\/)?[^/]+\//, '').split('/').pop();
+                }
+            } else if (type === 'phone') {
+                inputValue = `${countryCode} ${inputValue}`;
+            }
+
+            var displayText = $('#lable_' + fieldCounter).val();
+
+            // Update the display area
+            $(`.display_text_${fieldCounter}`).val(inputValue);
+            $('.label_data_' + fieldCounter).text(inputValue);
+
+            $(`.display_text_${fieldCounter}`).val(inputValue);
+            $(outputClass).text(inputValue);
+            var inputText = $('#input_' + type + '_' + fieldCounter).val();
+
+            // Send data to the server and save it in the database
+            $.ajax({
+                url: '{{ route('user.card.addField') }}',
+                method: 'POST',
+                data: {
+                    id: id,
+                    socialFieldId: socialFieldId,
+                    name: name,
+                    value: inputText,
+                    display_text: inputValue,
+                    country_code: countryCode,
+                    field_counter: fieldCounter,
+                    _token: $('meta[name="csrf-token"]').attr('content')
+                },
+                success: function(response) {
+                    console.log('Data saved successfully:', response);
+                },
+                error: function(xhr, status, error) {
+                    console.error('Error saving data:', error);
+                }
+            });
+        });
+
+
+
+
+        // display area with formatted input values
         // $(document).on('focusout', `.social-input`, function() {
         //     const fieldCounter = $(this).attr('id').split('_').pop();
         //     var outputClass = '.label_data_' + fieldCounter;
@@ -1057,7 +1137,6 @@
         //     // console.log(url);
 
         //     var display_text = $('#lable_' + fieldCounter).val();
-
         //     // var display_text_element = $('#lable_' + fieldCounter);
         //     // var display_text;
         //     // if (display_text_element.is('select')) {
@@ -1081,67 +1160,6 @@
         //     // console.log('test: '+localStorage.getItem('fields'));
 
         // })
-
-        $(document).on('focusout', `.social-input`, function() {
-            const fieldCounter = $(this).attr('id').split('_').pop();
-            var name = $(this).data('name');
-            var socialFieldId = $(this).data('id');
-            var id = $(this).data('database_id');
-            var icon = $(this).data('icon');
-            var inputValue = $(this).val();
-            var countryCode = $(`.country-code.input_value_${fieldCounter}`).val() || '';
-            console.log(socialFieldId, id);
-
-
-
-            const types = ['link', 'username', 'email', 'number', 'date', 'note', 'address', 'pdf', 'phone'];
-            const type = types.find(t => $(this).hasClass(t)) || null;
-
-            if (type === 'link') {
-                inputValue = inputValue.replace(/^https?:\/\//, '');
-            } else if (type === 'username') {
-                if (name === 'instagram' || name === 'x.com' || name === 'tiktok') {
-                    inputValue = '@' + inputValue.replace(/^(https?:\/\/)?[^/]+\//, '').split('/').pop();
-                } else {
-                    inputValue = inputValue.replace(/^(https?:\/\/)?[^/]+\//, '').split('/').pop();
-                }
-            } else if (type === 'phone') {
-                inputValue = `${countryCode} ${inputValue}`;
-            }
-
-            var displayText = $('#lable_' + fieldCounter).val();
-            var url = $('#input_' + type + '_' + fieldCounter).val();
-            console.log(url);
-
-            // Update the display area
-            $(`.display_text_${fieldCounter}`).val(inputValue);
-            $('.label_data_' + fieldCounter).text(inputValue);
-
-            // Send data to the server and save it in the database
-            $.ajax({
-                url: '{{ route('user.card.addField') }}',
-                method: 'POST',
-                data: {
-                    id: id,
-                    socialFieldId: socialFieldId,
-                    name: name,
-                    value: url,
-                    display_text: displayText,
-                    country_code: countryCode,
-                    field_counter: fieldCounter,
-                    _token: $('meta[name="csrf-token"]').attr('content') // CSRF Token for security
-                },
-                success: function(response) {
-                    console.log('Data saved successfully:', response);
-                    // Update the ID if needed
-                    $(`#social_link_${fieldCounter}`).attr('data-id', response.id);
-                },
-                error: function(xhr, status, error) {
-                    console.error('Error saving data:', error);
-                }
-            });
-        });
-
 
         $(document).on('input change', `.display_dropdown`, function() {
             const fieldCounter = $(this).attr('id').split('_').pop();
@@ -1171,7 +1189,7 @@
                 };
             }
             // Save the updated fields object back to localStorage
-            // localStorage.setItem('fields', JSON.stringify(fields));
+            localStorage.setItem('fields', JSON.stringify(fields));
         });
 
         function storeLocalStorageToSession() {

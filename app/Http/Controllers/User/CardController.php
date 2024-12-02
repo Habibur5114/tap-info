@@ -332,8 +332,8 @@ class CardController extends Controller
         // Validate the request
         $request->validate([
             'id' => 'nullable|integer',
-            'socialFieldId' => 'required|string',
-            'name' => 'required|string',
+            'socialFieldId' => 'nullable|string',
+            'name' => 'nullable|string',
             'value' => 'nullable|string',
             'display_text' => 'nullable|string',
             'country_code' => 'nullable|string',
@@ -344,8 +344,12 @@ class CardController extends Controller
         $existingField = CardSocial::where('id', $request->id)->first();
 
         if ($existingField) {
-            $existingField->name         = $request->name;
-            $existingField->url          = $request->value;
+            if($request->name){
+                $existingField->name = $request->name;
+            }
+            if($request->value){
+                $existingField->url  = $request->value;
+            }
             $existingField->country_code = $request->country_code ?? '';
             $existingField->display_text = $request->display_text;
             $existingField->save();

@@ -103,6 +103,8 @@
                                 <span class='label_data_{{$fieldCounter}}'>{{ $field->country_code }}{{$field->url}}</span>
                                 @elseif($item->type == 'username' || $item->type == 'pdf')
                                 <span class='label_data_{{$fieldCounter}}'>{{ $field->display_text }}</span>
+                                @elseif($item->type == 'link')
+                                <span class='label_data_{{$fieldCounter}}'>{{ $field->display_text }}</span>
                                 @else
                                 <span class='label_data_{{$fieldCounter}}'>{{$field->url}}</span>
                                 @endif
