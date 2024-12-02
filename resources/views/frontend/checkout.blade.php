@@ -54,8 +54,11 @@
                                 <div class="p-5">
                                     <div class="d-flex justify-content-between align-items-center mb-5">
                                         <h1 class="fw-bold mb-0">Shopping Cart</h1>
-                                        <h6 class="mb-0 text-muted">{{ $carts->count() }}
-                                            item{{ $carts->count() > 1 ? 's' : '' }}</h6>
+                                        <h6 class="mb-0 text-muted"><span class="cart-items">
+                                                {{ session('cart') ? array_sum(array_column(session('cart'), 'quantity')) : 0 }}
+                                            </span>
+                                            item{{ array_sum(array_column(session('cart'), 'quantity')) > 1 ? 's' : '' }}
+                                        </h6>
                                     </div>
                                     @forelse ($carts as $cart)
                                         <div class="row mb-4 d-flex justify-content-between align-items-center">
@@ -118,24 +121,25 @@
                                     <hr class="my-4">
 
                                     <div class="d-flex justify-content-between mb-4">
-                                        <h5 class="text-uppercase">item{{ $carts->count() > 1 ? 's' : '' }}
-                                            {{ $carts->count() }}</h5>
-                                        <h5 class="total-price">{{ getCurrencySymbol() }}
-                                            {{ $carts->sum(fn($cart) => $cart['price'] * $cart['quantity']) }}</h5>
+                                        <h5 class="text-uppercase">
+                                            item{{ array_sum(array_column(session('cart'), 'quantity')) > 1 ? 's' : '' }}
+                                            <span
+                                                class="cart-items">{{ session('cart') ? array_sum(array_column(session('cart'), 'quantity')) : 0 }}</span>
+                                        </h5>
+                                        <h5>{{ getCurrencySymbol() }}
+                                            <sapn class="total-price">
+                                                {{ $carts->sum(fn($cart) => $cart['price'] * $cart['quantity']) }}
+                                            </sapn>
+                                        </h5>
                                     </div>
 
-                                    <h5 class="text-uppercase mb-3">Shipping</h5>
-
-                                    <div class="mb-4 pb-2">
-                                        <select data-mdb-select-init>
-                                            <option value="1">Standard-Delivery- €5.00</option>
-                                            <option value="2">Two</option>
-                                            <option value="3">Three</option>
-                                            <option value="4">Four</option>
-                                        </select>
+                                    <div class="d-flex justify-content-between mb-4">
+                                        <h5 class="text-uppercase mb-3">Shipping Fee</h5>
+                                        <h5 class=" mb-3">{{ getCurrencySymbol() }} {{ $shipping_cost ?? 0 }}</h5>
                                     </div>
 
-                                    <h5 class="text-uppercase mb-3">Give code</h5>
+
+                                    {{-- <h5 class="text-uppercase mb-3">Give code</h5>
 
                                     <div class="mb-5">
                                         <div data-mdb-input-init class="form-outline">
@@ -143,19 +147,30 @@
                                                 class="form-control form-control-lg" />
                                             <label class="form-label" for="form3Examplea2">Enter your code</label>
                                         </div>
-                                    </div>
+                                    </div> --}}
 
                                     <hr class="my-4">
 
                                     <div class="d-flex justify-content-between mb-5">
                                         <h5 class="text-uppercase">Total price</h5>
-                                        <h5 class="total-price">{{ getCurrencySymbol() }}
-                                            {{ $carts->sum(fn($cart) => $cart['price'] * $cart['quantity']) }}</h5>
+                                        <h5>{{ getCurrencySymbol() }}
+                                            <sapn class="sub-total-price">
+                                                @php
+                                                    if (
+                                                        $carts->sum(fn($cart) => $cart['price'] * $cart['quantity']) ==
+                                                        0
+                                                    ) {
+                                                        $shipping_cost = 0;
+                                                    }
+                                                @endphp
+                                                {{ $carts->sum(fn($cart) => $cart['price'] * $cart['quantity']) + $shipping_cost }}
+                                            </sapn>
+                                        </h5>
                                     </div>
 
                                     <button type="button" data-mdb-button-init data-mdb-ripple-init
                                         class="btn btn-dark btn-block btn-lg"
-                                        data-mdb-ripple-color="dark">Register</button>
+                                        data-mdb-ripple-color="dark">Checkout</button>
 
                                 </div>
                             </div>
@@ -170,8 +185,6 @@
 @endsection
 
 @push('script')
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
 <script>
     $(document).ready(function() {
         $('.delete-item').on('click', function() {
@@ -203,11 +216,16 @@
                                 $row.remove();
 
                                 // Update cart count
-                                $('.cart-count').text(response.cart_count);
+                                $('#cart-count').text(response.cart_count);
+                                $('.cart-items').text(response.cart_count);
 
                                 // Update total price
                                 $('.total-price').text(
-                                    `{{ getCurrencySymbol() }} ${response.total_price}`
+                                    `${response.total_price}`
+                                );
+                                $('.sub-total-price').text(
+                                    (parseFloat(response.total_price) +
+                                        parseFloat('{{ $shipping_cost }}'))
                                 );
 
                                 // Show success message
@@ -236,10 +254,16 @@
                     if (response.status === 'success') {
                         // Update total price
                         $('.total-price').text(
-                            `{{ getCurrencySymbol() }} ${response.total_price}`
+                            `${response.total_price}`
                         );
-
+                        $('.sub-total-price').text(
+                            (parseFloat(response.total_price) + parseFloat(
+                                '{{ $shipping_cost }}'))
+                        );
                         toastr.success(response.message);
+                        $('#cart-count').text(response.cart_count);
+                        $('.cart-items').text(response.cart_count);
+
 
                     }
                 },

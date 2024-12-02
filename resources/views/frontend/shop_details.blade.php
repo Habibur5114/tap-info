@@ -1,8 +1,11 @@
 @extends('frontend.layouts2.master')
 
-@section('title'){{ $title ?? '' }}@endsection
+@section('title')
+    {{ $title ?? '' }}
+@endsection
 
-@section('meta')<meta property="og:title" content="{{ $seo->title ?? $og_title }}" />
+@section('meta')
+    <meta property="og:title" content="{{ $seo->title ?? $og_title }}" />
     <meta property="og:description" content="{{ $seo->description ?? $og_description }}" />
     <meta property="og:image" content="{{ asset($seo->image ?? $og_image) }}" />
     <meta name="description" content="{{ $seo->meta_description ?? $og_description }}">
@@ -67,7 +70,7 @@
                 </div>
             </div>
             <div class="col-lg-6">
-                <form action="{{ route('frontend.addToCart') }}" method="post">
+                <form id="addToCartForm" action="{{ route('frontend.addToCart') }}" method="post">
                     @csrf
                     <div class="shop_info">
                         <h3>{{ $product->name }}</h3>
@@ -84,9 +87,9 @@
                         <input type="hidden" name="product_id" value="{{ $product->id }}">
                         <input type="hidden" name="color_id" value="{{ $product->colors?->first()->id }}">
                         <input type="hidden" name="price" id="product-price" value="{{ $product->price }}">
-                        <div class="delivery_date mb-3"><strong class="text-primary">Delivery Between:</strong> Sat Nov
+                        {{-- <div class="delivery_date mb-3"><strong class="text-primary">Delivery Between:</strong> Sat Nov
                             23 -
-                            Sat Nov 30</div>
+                            Sat Nov 30</div> --}}
                         <div class="color mb-3">
                             <h6 class="mb-3">Color: <span id="color_name">{{ $color->name }}</span></h6>
                             <div class="color_variation">
@@ -406,6 +409,43 @@
             if (quantity > 1) {
                 $("#qty_number").val(quantity - 1);
             }
+        });
+    });
+</script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $(document).ready(function() {
+        $('#addToCartForm').on('submit', function(e) {
+            e.preventDefault(); // Prevent the default form submission
+
+            let formData = $(this).serialize(); // Serialize the form data
+
+            $.ajax({
+                url: $(this).attr('action'), // Use the form's action attribute
+                method: 'POST', // Use POST method
+                data: formData,
+                success: function(response) {
+                    // Handle success response
+                    toastr.success(response.success);
+                    $('#cart-count').text(response.cart_count);
+                },
+                error: function(xhr) {
+                    // Handle error response
+                    if (xhr.status === 422) {
+                        // Validation errors
+                        let errors = xhr.responseJSON.errors;
+                        let errorMessage = Object.values(errors).join('\n');
+                        toastr.error(errorMessage);
+                    } else if (xhr.status === 400) {
+                        // Custom application errors
+                        let errorMessage = xhr.responseJSON.error || 'An error occurred.';
+                        toastr.error(errorMessage);
+                    } else {
+                        // General errors
+                        toastr.error('Something went wrong. Please try again.');
+                    }
+                }
+            });
         });
     });
 </script>

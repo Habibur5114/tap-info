@@ -15,7 +15,7 @@ class ProductVariantController extends Controller
     public function index($p_id)
     {
         $data['title'] = __('main.product_variant');
-        $data['productColors'] = ProductColors::where('product_id', $p_id)->orderBy('order_id')->get();
+        $data['productColors'] = ProductColors::where('product_id', $p_id)->orderBy('order_id','asc')->get();
         $data['product_id'] = $p_id;
         return view('admin.product_variant.index', $data);
     }

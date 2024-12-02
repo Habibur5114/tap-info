@@ -30,7 +30,7 @@ class ProductController extends Controller
     {
 
         $data['title'] = __('main.products');
-        $data['products'] = Products::with('category')->orderBy('order_id','desc')->get();
+        $data['products'] = Products::with('category')->orderBy('order_id','asc')->get();
         return view('admin.product.index', $data);
     }
 

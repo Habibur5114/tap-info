@@ -250,9 +250,24 @@
                                     class="btn btn-primary">
                                     {{ __('main.Create_a_FREE_Card') }}
                                 </a>
+                                <style>
+                                    #cart-count {
+                                        position: absolute;
+                                        top: 10px;
+                                        right: -10px;
+                                        /* padding: 5px 10px; */
+                                        border-radius: 50%;
+                                        font-size: 12px;
+                                    }
+                                </style>
                                 <a href="{{ route('frontend.showCart') }}" class="btn btn-primary">
                                     <i class="fa-solid fa-cart-shopping"></i>
+                                    <span id="cart-count" class="badge bg-danger notification">
+                                        {{ session('cart') ? array_sum(array_column(session('cart'), 'quantity')) : 0 }}
+                                    </span>
                                 </a>
+
+
                             </li>
                         @endif
                     </ul>
