@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\ProductColors;
+use App\Models\Products;
 use App\Models\Setting;
 use Illuminate\Http\Request;
 
@@ -13,12 +14,20 @@ class CartController extends Controller
         // Get product details from request
         $productId = $request->product_id;
         $colorId = $request->color_id;
-        $color = $request->color;  // Color selected
-        $quantity = $request->qty;  // Quantity selected
-        $price = $request->price;  // Price (could be base or color specific)
+        $color = $request->color; // Color selected
+        $quantity = $request->qty; // Quantity selected
+        $price = $request->price; // Price (could be base or color-specific)
         
+        // Get the current cart and cart ID tracker
+        $cart = session()->get('cart', []);
+        $cartId = session()->get('cart_id', 0); // Get last used cart_id (defaults to 0)
+    
+        // Increment cart ID
+        $cartId++;
+    
         // Prepare product data
         $productData = [
+            'cart_id' => $cartId,
             'product_id' => $productId,
             'color_id' => $colorId,
             'color' => $color,
@@ -27,7 +36,9 @@ class CartController extends Controller
         ];
     
         // Store product data in session
-        session()->push('cart', $productData);  // 'cart' is the session key
+        $cart[] = $productData;
+        session()->put('cart', $cart);
+        session()->put('cart_id', $cartId); // Save the updated cart_id
     
         // Redirect back or to a cart page
         return redirect()->back()->with('success', 'Product added to cart!');
@@ -44,15 +55,71 @@ class CartController extends Controller
 
         $cart = session()->get('cart', []);
 
-        foreach ($cart as $item) {
+        // Fetch the color information and add it to the cart items
+        foreach ($cart as &$item) {
+            if (isset($item['product_id'])) {
+                $product = Products::find($item['product_id']); // Fetch product by ID
+                $item['product'] = $product ? $product->toArray() : null; // Ensure it's in array format
+            }
             if (isset($item['color_id'])) {
-                $item['color'] = ProductColors::find($item['color_id']); // Fetch color by ID
+                $color = ProductColors::find($item['color_id']); // Fetch color by ID
+                $item['color'] = $color ? $color->toArray() : null; // Ensure it's in array format
             }
         }
+        
     
-        $data['cart'] = $cart;
-        dd($data['cart']);
-
+        $data['carts'] = collect($cart);
+// dd($data['carts']);
         return view('frontend.checkout', $data);
     }
+
+    public function updateQuantity(Request $request)
+    {
+        $cart = session()->get('cart', []);
+
+        // Find the cart item by cart_id
+        foreach ($cart as &$item) {
+            if ($item['cart_id'] == $request->cart_id) {
+                $item['quantity'] = $request->quantity; // Update quantity
+                break;
+            }
+        }
+
+        // Update session
+        session()->put('cart', $cart);
+
+        // Recalculate total price
+        $totalPrice = array_reduce($cart, function ($carry, $item) {
+            return $carry + ($item['price'] * $item['quantity']);
+        }, 0);
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Cart updated successfully.',
+            'total_price' => $totalPrice,
+        ]);
+    }
+
+
+    public function delete(Request $request)
+    {
+        $cart = session()->get('cart', []);
+    
+        // Remove the item with the given cart_id
+        if (isset($request->cart_id)) {
+            $cart = array_filter($cart, function ($item) use ($request) {
+                return $item['cart_id'] != $request->cart_id;
+            });
+    
+            session()->put('cart', array_values($cart)); // Reindex array
+        }
+    
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Item removed from cart.',
+            'cart_count' => count($cart),
+        ]);
+    }
+    
+
 }

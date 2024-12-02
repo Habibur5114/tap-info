@@ -52,114 +52,59 @@
                                 <div class="p-5">
                                     <div class="d-flex justify-content-between align-items-center mb-5">
                                         <h1 class="fw-bold mb-0">Shopping Cart</h1>
-                                        <h6 class="mb-0 text-muted">3 items</h6>
+                                        <h6 class="mb-0 text-muted">{{ $carts->count() }} items</h6>
                                     </div>
                                     <hr class="my-4">
+                                    @forelse ($carts as $cart)
+                                        <div class="row mb-4 d-flex justify-content-between align-items-center">
+                                            <div class="col-md-2 col-lg-2 col-xl-2">
+                                                <img
+                                                    src="{{ asset($cart['color']['image'] ?? null) }}"
+                                                    class="img-fluid rounded-3" alt="Cotton T-shirt">
+                                            </div>
+                                            <div class="col-md-3 col-lg-3 col-xl-3">
+                                                <h6 class="text-muted">Color: {{ $cart['color']['name'] ?? null }}</h6>
+                                                <h6 class="mb-0">{{ $cart['product']['name'] ?? null }}</h6>
+                                            </div>
+                                            <div class="col-md-3 col-lg-3 col-xl-2 d-flex">
+                                                <button data-mdb-button-init
+                                                    class="btn btn-link px-2 decrement-quantity"
+                                                    data-cart-id="{{ $cart['cart_id'] }}">
+                                                    <i class="fas fa-minus"></i>
+                                                </button>
 
-                                    <div class="row mb-4 d-flex justify-content-between align-items-center">
-                                        <div class="col-md-2 col-lg-2 col-xl-2">
-                                            <img
-                                                src="https://mdbcdn.b-cdn.net/img/Photos/new-templates/bootstrap-shopping-carts/img5.webp"
-                                                class="img-fluid rounded-3" alt="Cotton T-shirt">
-                                        </div>
-                                        <div class="col-md-3 col-lg-3 col-xl-3">
-                                            <h6 class="text-muted">Shirt</h6>
-                                            <h6 class="mb-0">Cotton T-shirt</h6>
-                                        </div>
-                                        <div class="col-md-3 col-lg-3 col-xl-2 d-flex">
-                                            <button data-mdb-button-init data-mdb-ripple-init class="btn btn-link px-2"
-                                                onclick="this.parentNode.querySelector('input[type=number]').stepDown()">
-                                                <i class="fas fa-minus"></i>
-                                            </button>
+                                                <input type="number"
+                                                    class="form-control form-control-sm quantity-input"
+                                                    value="{{ $cart['quantity'] }}"
+                                                    data-cart-id="{{ $cart['cart_id'] }}" min="1" />
 
-                                            <input id="form1" min="0" name="quantity" value="1"
-                                                type="number" class="form-control form-control-sm" />
+                                                <button data-mdb-button-init
+                                                    class="btn btn-link px-2 increment-quantity"
+                                                    data-cart-id="{{ $cart['cart_id'] }}">
+                                                    <i class="fas fa-plus"></i>
+                                                </button>
+                                            </div>
 
-                                            <button data-mdb-button-init data-mdb-ripple-init class="btn btn-link px-2"
-                                                onclick="this.parentNode.querySelector('input[type=number]').stepUp()">
-                                                <i class="fas fa-plus"></i>
-                                            </button>
-                                        </div>
-                                        <div class="col-md-3 col-lg-2 col-xl-2 offset-lg-1">
-                                            <h6 class="mb-0">€ 44.00</h6>
-                                        </div>
-                                        <div class="col-md-1 col-lg-1 col-xl-1 text-end">
-                                            <a href="#!" class="text-muted"><i class="fas fa-times"></i></a>
-                                        </div>
-                                    </div>
 
-                                    <hr class="my-4">
+                                            <div class="col-md-3 col-lg-2 col-xl-2 offset-lg-1">
+                                                <h6 class="mb-0">{{ getCurrencySymbol() }}
+                                                    {{ $cart['price'] ?? $cart['product']->price }}</h6>
+                                            </div>
+                                            <div class="col-md-1 col-lg-1 col-xl-1 text-end">
+                                                <button class="btn btn-link text-muted delete-item"
+                                                    data-cart-id="{{ $cart['cart_id'] }}">
+                                                    <i class="fas fa-times"></i>
+                                                </button>
+                                            </div>
 
-                                    <div class="row mb-4 d-flex justify-content-between align-items-center">
-                                        <div class="col-md-2 col-lg-2 col-xl-2">
-                                            <img
-                                                src="https://mdbcdn.b-cdn.net/img/Photos/new-templates/bootstrap-shopping-carts/img6.webp"
-                                                class="img-fluid rounded-3" alt="Cotton T-shirt">
                                         </div>
-                                        <div class="col-md-3 col-lg-3 col-xl-3">
-                                            <h6 class="text-muted">Shirt</h6>
-                                            <h6 class="mb-0">Cotton T-shirt</h6>
-                                        </div>
-                                        <div class="col-md-3 col-lg-3 col-xl-2 d-flex">
-                                            <button data-mdb-button-init data-mdb-ripple-init class="btn btn-link px-2"
-                                                onclick="this.parentNode.querySelector('input[type=number]').stepDown()">
-                                                <i class="fas fa-minus"></i>
-                                            </button>
 
-                                            <input id="form1" min="0" name="quantity" value="1"
-                                                type="number" class="form-control form-control-sm" />
-
-                                            <button data-mdb-button-init data-mdb-ripple-init class="btn btn-link px-2"
-                                                onclick="this.parentNode.querySelector('input[type=number]').stepUp()">
-                                                <i class="fas fa-plus"></i>
-                                            </button>
-                                        </div>
-                                        <div class="col-md-3 col-lg-2 col-xl-2 offset-lg-1">
-                                            <h6 class="mb-0">€ 44.00</h6>
-                                        </div>
-                                        <div class="col-md-1 col-lg-1 col-xl-1 text-end">
-                                            <a href="#!" class="text-muted"><i class="fas fa-times"></i></a>
-                                        </div>
-                                    </div>
-
-                                    <hr class="my-4">
-
-                                    <div class="row mb-4 d-flex justify-content-between align-items-center">
-                                        <div class="col-md-2 col-lg-2 col-xl-2">
-                                            <img
-                                                src="https://mdbcdn.b-cdn.net/img/Photos/new-templates/bootstrap-shopping-carts/img7.webp"
-                                                class="img-fluid rounded-3" alt="Cotton T-shirt">
-                                        </div>
-                                        <div class="col-md-3 col-lg-3 col-xl-3">
-                                            <h6 class="text-muted">Shirt</h6>
-                                            <h6 class="mb-0">Cotton T-shirt</h6>
-                                        </div>
-                                        <div class="col-md-3 col-lg-3 col-xl-2 d-flex">
-                                            <button data-mdb-button-init data-mdb-ripple-init class="btn btn-link px-2"
-                                                onclick="this.parentNode.querySelector('input[type=number]').stepDown()">
-                                                <i class="fas fa-minus"></i>
-                                            </button>
-
-                                            <input id="form1" min="0" name="quantity" value="1"
-                                                type="number" class="form-control form-control-sm" />
-
-                                            <button data-mdb-button-init data-mdb-ripple-init class="btn btn-link px-2"
-                                                onclick="this.parentNode.querySelector('input[type=number]').stepUp()">
-                                                <i class="fas fa-plus"></i>
-                                            </button>
-                                        </div>
-                                        <div class="col-md-3 col-lg-2 col-xl-2 offset-lg-1">
-                                            <h6 class="mb-0">€ 44.00</h6>
-                                        </div>
-                                        <div class="col-md-1 col-lg-1 col-xl-1 text-end">
-                                            <a href="#!" class="text-muted"><i class="fas fa-times"></i></a>
-                                        </div>
-                                    </div>
-
-                                    <hr class="my-4">
-
+                                        <hr class="my-4">
+                                    @empty
+                                        <p>Your Cart is empty</p>
+                                    @endforelse
                                     <div class="pt-5">
-                                        <h6 class="mb-0"><a href="#!" class="text-body"><i
+                                        <h6 class="mb-0"><a href="{{ route('frontend.shop') }}" class="text-body"><i
                                                     class="fas fa-long-arrow-alt-left me-2"></i>Back to shop</a></h6>
                                     </div>
                                 </div>
@@ -171,7 +116,7 @@
 
                                     <div class="d-flex justify-content-between mb-4">
                                         <h5 class="text-uppercase">items 3</h5>
-                                        <h5>€ 132.00</h5>
+                                        <h5>{{ getCurrencySymbol() }} 00</h5>
                                     </div>
 
                                     <h5 class="text-uppercase mb-3">Shipping</h5>
@@ -199,7 +144,8 @@
 
                                     <div class="d-flex justify-content-between mb-5">
                                         <h5 class="text-uppercase">Total price</h5>
-                                        <h5>€ 137.00</h5>
+                                        <h5 id="total-price">{{ getCurrencySymbol() }}
+                                            {{ $carts->sum(fn($cart) => $cart['price'] * $cart['quantity']) }}</h5>
                                     </div>
 
                                     <button type="button" data-mdb-button-init data-mdb-ripple-init
@@ -220,7 +166,7 @@
 
 @push('script')
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<script>
+{{-- <script>
     $(document).ready(function() {
         // Handle color change
         $('.color-selector').on('change', function() {
@@ -242,6 +188,89 @@
                 const newImage = $firstChecked.data('image');
                 $(this).find('.product_image').attr('src', newImage);
             }
+        });
+    });
+</script> --}}
+<script>
+    $(document).ready(function() {
+        $('.delete-item').on('click', function() {
+            const cartId = $(this).data('cart-id');
+            const $row = $(this).closest('.row');
+
+            if (confirm('Are you sure you want to remove this item?')) {
+                $.ajax({
+                    url: '{{ route('cart.delete') }}',
+                    method: 'POST',
+                    data: {
+                        _token: '{{ csrf_token() }}',
+                        cart_id: cartId
+                    },
+                    success: function(response) {
+                        if (response.status === 'success') {
+                            // Remove the item row
+                            $row.remove();
+
+                            // Update cart count
+                            $('.cart-count').text(response.cart_count);
+
+                            // Optionally show a success message
+                            alert(response.message);
+                        }
+                    },
+                    error: function() {
+                        alert('An error occurred. Please try again.');
+                    }
+                });
+            }
+        });
+
+
+        function updateCart(cartId, quantity) {
+            $.ajax({
+                url: '{{ route('cart.update') }}',
+                method: 'POST',
+                data: {
+                    _token: '{{ csrf_token() }}',
+                    cart_id: cartId,
+                    quantity: quantity
+                },
+                success: function(response) {
+                    if (response.status === 'success') {
+                        // Update total price
+                        $('#total-price').text(
+                            `{{ getCurrencySymbol() }} ${response.total_price}`);
+                    }
+                },
+                error: function() {
+                    alert('Failed to update quantity. Please try again.');
+                }
+            });
+        }
+
+        // Handle increment button click
+        $('.increment-quantity').on('click', function() {
+            const cartId = $(this).data('cart-id');
+            const $input = $(`.quantity-input[data-cart-id="${cartId}"]`);
+            let quantity = parseInt($input.val()) + 1;
+            $input.val(quantity);
+            updateCart(cartId, quantity);
+        });
+
+        // Handle decrement button click
+        $('.decrement-quantity').on('click', function() {
+            const cartId = $(this).data('cart-id');
+            const $input = $(`.quantity-input[data-cart-id="${cartId}"]`);
+            let quantity = Math.max(parseInt($input.val()) - 1, 1); // Prevent quantity < 1
+            $input.val(quantity);
+            updateCart(cartId, quantity);
+        });
+
+        // Handle manual quantity change
+        $('.quantity-input').on('change', function() {
+            const cartId = $(this).data('cart-id');
+            const quantity = Math.max(parseInt($(this).val()), 1); // Prevent quantity < 1
+            $(this).val(quantity);
+            updateCart(cartId, quantity);
         });
     });
 </script>
