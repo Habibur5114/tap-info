@@ -36,9 +36,9 @@ class ShopController extends Controller
                                 $query->where('status', 1);
                             })
                             ->with(['colors' => function ($query) {
-                                $query->where('status', 1);
+                                $query->where('status', 1)->orderBy('order_id','asc');
                             }])
-                            ->get();
+                            ->orderBy('order_id','asc')->get();
         return view('frontend.shop', $data);
     }
 

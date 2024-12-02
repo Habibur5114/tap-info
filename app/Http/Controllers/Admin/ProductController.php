@@ -62,7 +62,7 @@ class ProductController extends Controller
 
             $product                  = new Products();
             $product->name            = $request->name;
-            $product->slug            = $request->slug;
+            $product->slug            = $slug;
             $maxCode = Products::max('code') ?? '1000';
             $product->code            = $maxCode + 1;
             $product->price           = $request->price;
