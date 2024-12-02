@@ -326,6 +326,56 @@ class CardController extends Controller
         return redirect()->route('user.card.index')->with('clear_local_storage', true);
     }
 
+
+    public function addField(Request $request)
+    {
+        // Validate the request
+        $request->validate([
+            'id' => 'nullable|integer',
+            'socialFieldId' => 'required|string',
+            'name' => 'required|string',
+            'value' => 'nullable|string',
+            'display_text' => 'nullable|string',
+            'country_code' => 'nullable|string',
+            'field_counter' => 'required|integer',
+        ]);
+        // dd($request->all());
+
+        $existingField = CardSocial::where('id', $request->id)->first();
+
+        if ($existingField) {
+            $existingField->name         = $request->name;
+            $existingField->url          = $request->value;
+            $existingField->country_code = $request->country_code ?? '';
+            $existingField->display_text = $request->display_text;
+            $existingField->save();
+
+            $message = 'Field updated successfully.';
+            $id = $existingField->id;
+        } else {
+            // Create new field
+             $cardSocial                  = new CardSocial();
+             $cardSocial->vcard_id        = $card->id;
+             $cardSocial->user_id         = $user_id;
+             $cardSocial->social_field_id = $field['id'];
+             $cardSocial->name            = $field['name'];
+             $cardSocial->url             = $field['url'];
+             $cardSocial->country_code    = $field['countryCode'] ?? '';
+             $cardSocial->display_text    = $field['display_text'];
+             $cardSocial->save();
+
+            $message = 'New field created successfully.';
+            $id = $newField->id;
+        }
+
+        return response()->json([
+            'id' => $id,
+            'message' => $message,
+        ]);
+    }
+
+
+
     public function update($url)
     {
         $user_id        = Auth::user()->id;

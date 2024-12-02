@@ -23,13 +23,13 @@
                     </div>
                 </div>
 
-             
+
                 @php
                     //  $fieldsData = session('fields', $card->vcardSocials);
                     // Retrieve session data if available
                     $fieldsData = session('fields', []);
                     print_r($fieldsData);
-                   
+
 
 
                     // If session data exists, merge with the database values
@@ -86,31 +86,31 @@
                                         </span>
                                         @if($item->type == 'link')
                                             <input type="url" name="{{ $name }}_{{$fieldCounter}}" id="input_{{$item->type}}_{{$fieldCounter}}" class="form-control {{$item->type}} social_input_{{$fieldCounter}} social-input input_value_{{$fieldCounter}}"
-                                                placeholder="Enter {{ $name }} URL" value="{{ $url }}" data-id="{{$id}}" data-name={{$name}} {{ $item->base_link ? 'data-base_url='.$item->base_link : '' }}>
+                                                placeholder="Enter {{ $name }} URL" value="{{ $url }}" data-database_id="{{$field->id}}" data-id="{{$id}}" data-name={{$name}} {{ $item->base_link ? 'data-base_url='.$item->base_link : '' }}>
 
                                         @elseif ($item->type == 'phone')
                                             <input type="text" name="{{ $name }}_{{$fieldCounter}}" id="input_{{$item->type}}_{{$fieldCounter}}" class="form-control {{$item->type}} social_input_{{$fieldCounter}} social-input {{$item->type}} input_value_{{$fieldCounter}}"
-                                                placeholder="Enter {{ $name }}" value="{{ $countryCode }}{{ $url }}" data-countryCode="{{ $countryCode }}" data-id="{{$id}}" data-name={{$name}}>
+                                                placeholder="Enter {{ $name }}" value="{{ $countryCode }}{{ $url }}" data-countryCode="{{ $countryCode }}" data-database_id="{{$field->id}}" data-id="{{$id}}" data-name={{$name}}>
                                             <input type="hidden" name="{{ $name }}_country_code_{{$fieldCounter}}" class="country-code input_value_{{$fieldCounter}}" value="{{ $countryCode }}"  data-name={{ $name }}>
 
                                         @elseif($item->type == 'pdf')
-                                            <input type="file" name="{{ $name }}_{{$fieldCounter}}" id="input_{{$item->type}}_{{$fieldCounter}}" class="form-control {{$item->type}} social-input input_value_{{$fieldCounter}}" accept=".pdf" data-id="{{$id}}" data-name={{$name}}>
+                                            <input type="file" name="{{ $name }}_{{$fieldCounter}}" id="input_{{$item->type}}_{{$fieldCounter}}" class="form-control {{$item->type}} social-input input_value_{{$fieldCounter}}" accept=".pdf" data-database_id="{{$field->id}}" data-id="{{$id}}" data-name={{$name}}>
 
                                         @elseif($item->type == 'date')
                                             <input type="text" name="{{ $name }}_{{$fieldCounter}}" id="input_{{$item->type}}_{{$fieldCounter}}" class="form-control {{$item->type}} social-input input_value_{{$fieldCounter}} datetime-picker" value="{{ $url }}"
-                                                data-id="{{$id}}" data-name={{$name}}>
+                                                data-database_id="{{$field->id}}" data-id="{{$id}}" data-name={{$name}}>
 
                                         @elseif($item->type == 'username' || $item->type == 'email')
                                             <input type="text" name="{{ $name }}_{{$fieldCounter}}" id="input_{{$item->type}}_{{$fieldCounter}}" class="form-control {{$item->type}} social_input_{{$fieldCounter}} social-input input_value_{{$fieldCounter}}"
-                                                placeholder="Enter {{ $name }}" value="{{ $url }}" data-id="{{$id}}" data-name={{$name}} {{ $item->base_link ? 'data-base_url='.$item->base_link : '' }}>
+                                                placeholder="Enter {{ $name }}" value="{{ $url }}" data-database_id="{{$field->id}}" data-id="{{$id}}" data-name={{$name}} {{ $item->base_link ? 'data-base_url='.$item->base_link : '' }}>
 
                                         @elseif($item->type == 'address' || $item->type == 'note')
                                             <textarea name="{{ $name }}_{{$fieldCounter}}" id="input_{{$item->type}}_{{$fieldCounter}}" class="form-control {{$item->type}} social-input input_value_{{$fieldCounter}}"
-                                                    placeholder="Enter {{ $name }}" rows="3" data-id="{{$id}}" data-name={{$name}}>{{ $url }}</textarea>
+                                                    placeholder="Enter {{ $name }}" rows="3" data-database_id="{{$field->id}}" data-id="{{$id}}" data-name={{$name}}>{{ $url }}</textarea>
 
                                         @else
                                             <input type="text" name="{{ $name }}_{{$fieldCounter}}" id="input_{{$item->type}}_{{$fieldCounter}}" class="form-control {{$item->type}} social_input_{{$fieldCounter}} social-input {{$item->type}} input_value_{{$fieldCounter}}"
-                                                placeholder="Enter {{ $name }}" value="{{ $url }}" data-id="{{$id}}" data-name={{$name}}>
+                                                placeholder="Enter {{ $name }}" value="{{ $url }}" data-database_id="{{$field->id}}" data-id="{{$id}}" data-name={{$name}}>
 
                                         @endif
                                         {{-- <input type="text" name="{{ $name }}_{{$fieldCounter}}" id="input_{{$item->type}}_{{$fieldCounter}}" class="form-control social-input"
@@ -145,7 +145,7 @@
                             </div>
                         </div>
                     @endforeach
-                   
+
                 </div>
 
             </div>
@@ -186,7 +186,7 @@
                         </div>
                     </div>
                 @endforeach
-                
+
 
             </div>
         </div>
