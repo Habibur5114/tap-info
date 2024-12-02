@@ -44,7 +44,7 @@ class ProductController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'name' => 'required',
+            'name' => 'required|string|max:1024',
             // 'code' => 'required',
             'product_cat_id' => 'required',
             'price' => 'required|numeric|min:0',
@@ -59,6 +59,7 @@ class ProductController extends Controller
             if ($existingSlug) {
                 $slug = $slug . '-' . time();
             }
+            $cat = ProductCategory::find($request->product_cat_id);
 
             $product                  = new Products();
             $product->name            = $request->name;
@@ -67,6 +68,7 @@ class ProductController extends Controller
             $product->code            = $maxCode + 1;
             $product->price           = $request->price;
             $product->product_cat_id  = $request->product_cat_id;
+            $product->product_cat_slug  = $cat->slug;
             $product->order_id        = $request->order_id  ?? Products::max('order_id') + 1;
             $product->status          = $request->status;
             $product->description     = $request->description;
@@ -93,7 +95,7 @@ class ProductController extends Controller
     public function update(Request $request, $id)
     {
         $request->validate([
-            'name' => 'required',
+            'name' => 'required|string|max:1024',
             'price' => 'required',
             'order_id' => 'nullable',
             'status' => 'required',
@@ -102,20 +104,22 @@ class ProductController extends Controller
         $product = Products::findOrFail($id);
 
         try {
-            if ($product->name !== $request->name) {
-                $slug = Str::slug($request->name);
-    
-                // Check if the slug already exists
-                $existingSlug = Products::where('slug', $slug)->where('id', '!=', $id)->exists();
-                if ($existingSlug) {
-                    $slug = $slug . '-' . time(); // Append timestamp for uniqueness
-                }
-    
-                $product->slug = $slug;
-            }
+
+            // if ($product->name !== $request->name) {
+            //     $slug = Str::slug($request->name);  
+      
+            //     $existingSlug = Products::where('slug', $slug)->where('id', '!=', $id)->exists();
+            //     if ($existingSlug) {
+            //         $slug = $slug . '-' . time(); 
+            //     }    
+            //     $product->slug = $slug;
+            // }
+
+            $cat = ProductCategory::find($request->product_cat_id);
 
             $product->name            = $request->name;
             $product->product_cat_id  = $request->product_cat_id;
+            $product->product_cat_slug  = $cat->slug;
             $product->price           = $request->price;
             $product->order_id        = $request->order_id;
             $product->status          = $request->status;

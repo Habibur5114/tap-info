@@ -16,6 +16,14 @@ class Products extends Model
 
     public function colors()
     {
-        return $this->hasMany(ProductColors::class, 'product_id');
+        return $this->hasMany(ProductColors::class, 'product_id')->orderBy('order_id','asc');
     }
+
+    public function colorsActive()
+    {
+        return $this->hasMany(ProductColors::class, 'product_id')->where('product_colors.status',1)->orderBy('product_colors.order_id','asc');
+    }
+    
+    
+
 }

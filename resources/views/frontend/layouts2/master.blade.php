@@ -4,12 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="author" content="Md. Rabin Mia">
+    <meta name="author" content="dhakasoftwares.com">
     <title>@yield('title')</title>
     <meta name="robots" content="noindex, nofollow">
-    <meta name="Developed By" content="Arobil Limited,Sajjel Hossain">
-    <meta name="Developer" content="Arobil Limited">
-    <meta property="og:site_name" content="{{ $settings->site_name ?? 'Taponlink' }}">
+    <meta name="Developed By" content="dhakasoftwares.com">
+    <meta name="Developer" content="dhakasoftwares.com">
+    <meta property="og:site_name" content="{{ $settings->site_name ?? '' }}">
     <meta property="og:url" content="">
     <meta property="og:type" content="WEBSITE">
     <meta name="csrf-token" id="csrf-token" content="{{ csrf_token() }}">
@@ -17,16 +17,15 @@
 
     @if (View::hasSection('meta'))
         @yield('meta')
-    @else
-        <meta property="og:title" content="{{ $settings->site_name ?? config('app.name') }} - @yield('title')" />
-        <meta property="og:description" content="Welcome to venmeo" />
-        <meta property="og:image" content="" />
+    @else 
+
+    <meta property="og:title" content="{{ $settings->site_name ?? config('app.name') }} - @yield('title')" />
+    <meta property="og:description" content="{{ $settings->seo_meta_desc }}" />
+    <meta property="og:image" content="{{ asset($settings->seo_image) }}" />
     @endif
 
     <!-- favicon -->
     <link rel="icon" type="image/png" href="{{ asset($setting->favicon) }}" />
-    {{-- <link rel="icon" type="image/png" href="{{ asset('assets/front/images/fav.png') }}"> --}}
-
 
 
     <!-- css -->

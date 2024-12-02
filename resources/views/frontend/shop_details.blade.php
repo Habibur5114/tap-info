@@ -1,11 +1,8 @@
 @extends('frontend.layouts2.master')
 
-@section('title')
-    {{ $title ?? 'Taponlink' }}
-@endsection
+@section('title'){{ $title ?? '' }}@endsection
 
-@section('meta')
-    <meta property="og:title" content="{{ $seo->title ?? $og_title }}" />
+@section('meta')<meta property="og:title" content="{{ $seo->title ?? $og_title }}" />
     <meta property="og:description" content="{{ $seo->description ?? $og_description }}" />
     <meta property="og:image" content="{{ asset($seo->image ?? $og_image) }}" />
     <meta name="description" content="{{ $seo->meta_description ?? $og_description }}">

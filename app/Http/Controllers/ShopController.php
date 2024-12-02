@@ -23,37 +23,43 @@ class ShopController extends Controller
   
 
  
-    public function shop()
+    public function shop($category=null,$slug=null)
     {
+
+        if(!empty($category) && !empty($slug)){
+
         $settings = Setting::first();
-        $data['title']          = __('main.shop');
-        $data['og_title']       = 'Shop | TaponLink';
-        $data['og_description'] = $settings->seo_meta_description;
-        $data['og_image']       = $settings->site_logo;
+        $product = Products::where('slug', $slug)->first();
+        $data['title']          = $product->name;
+        $data['og_title']       = $product->name;
+        $data['og_description'] = $product->name;
+        $data['og_image']       = $product->colorsActive[0]->image ?? '';
         $data['meta_keywords']  = $settings->seo_keywords;
-        $data['products']  = Products::where('status', 1)
-                            ->whereHas('colors', function ($query) {
-                                $query->where('status', 1);
-                            })
-                            ->with(['colors' => function ($query) {
-                                $query->where('status', 1)->orderBy('order_id','asc');
-                            }])
-                            ->orderBy('order_id','asc')->get();
-        return view('frontend.shop', $data);
+
+        $data['product'] = $product;
+        return view('frontend.shop_details', $data);
+
+        }else{
+
+            $settings = Setting::first();
+            $data['title']          = __('main.shop');
+            $data['og_title']       = 'Shop | TaponLink';
+            $data['og_description'] = $settings->seo_meta_description;
+            $data['og_image']       = $settings->site_logo;
+            $data['meta_keywords']  = $settings->seo_keywords;
+            $data['products']  = Products::where('status', 1)
+                                ->whereHas('colors', function ($query) {
+                                    $query->where('status', 1);
+                                })
+                                ->with(['colors' => function ($query) {
+                                    $query->where('status', 1)->orderBy('order_id','asc');
+                                }])
+                                ->orderBy('order_id','asc')->get();
+    
+            return view('frontend.shop', $data);
+        }
+    
     }
 
-    public function shopDetails($slug = null){
-        
-        if (!$slug) {
-            abort(404); // Handle missing slug
-        }        $settings = Setting::first();
-        $data['product'] = Products::where('slug', $slug)->first();
-        $data['title']          = __('main.shop');
-        $data['og_title']       = 'Shop | TaponLink';
-        $data['og_description'] = $settings->seo_meta_description;
-        $data['og_image']       = $settings->site_logo;
-        $data['meta_keywords']  = $settings->seo_keywords;
-        return view('frontend.shop_details', $data);
-    }
 
 }
