@@ -12,26 +12,28 @@ class CartController extends Controller
 {
     public function addToCart(Request $request)
     {
-        // Get product details from request
+        $cart = session()->get('cart', []);
+    
+        // Check if the color_id exists in the cart
+        foreach ($cart as $item) {
+            if ($item['color_id'] == $request->color_id) {
+                return response()->json(['error' => 'This item is already in your cart.'], 400);
+            }
+        }
+    
         $productId = $request->product_id;
         $colorId = $request->color_id;
-        $color = $request->color; // Color selected
-        $quantity = $request->qty; // Quantity selected
-        $price = $request->price; // Price (could be base or color-specific)
+        $quantity = $request->qty; 
+        $price = $request->price; 
         
-        // Get the current cart and cart ID tracker
-        $cart = session()->get('cart', []);
-        $cartId = session()->get('cart_id', 0); // Get last used cart_id (defaults to 0)
-    
         // Increment cart ID
-        $cartId++;
+        $cartId = session()->get('cart_id', 0) + 1;
     
         // Prepare product data
         $productData = [
             'cart_id' => $cartId,
             'product_id' => $productId,
             'color_id' => $colorId,
-            'color' => $color,
             'quantity' => $quantity,
             'price' => $price,
         ];
@@ -39,11 +41,16 @@ class CartController extends Controller
         // Store product data in session
         $cart[] = $productData;
         session()->put('cart', $cart);
-        session()->put('cart_id', $cartId); // Save the updated cart_id
+        session()->put('cart_id', $cartId);
     
-        // Toastr::success('Product Added to Cart.', 'Success', ["positionClass" => "toast-top-right"]);
-    return redirect()->back()->with('success', 'Product Added to Cart.');
+        $cartCount = array_sum(array_column($cart, 'quantity'));
+
+        return response()->json([
+            'success' => 'Product added to cart.',
+            'cart_count' => $cartCount
+        ]);
     }
+    
 
     public function showCart()
     {
@@ -53,6 +60,7 @@ class CartController extends Controller
         $data['og_description'] = $settings->seo_meta_description;
         $data['og_image']       = $settings->site_logo;
         $data['meta_keywords']  = $settings->seo_keywords; 
+        $data['shipping_cost']  = $settings->default_shipping_cost; 
 
         $cart = session()->get('cart', []);
 
@@ -70,7 +78,6 @@ class CartController extends Controller
         
     
         $data['carts'] = collect($cart);
-// dd($data['carts']);
         return view('frontend.checkout', $data);
     }
 
@@ -78,7 +85,6 @@ class CartController extends Controller
     {
         $cart = session()->get('cart', []);
 
-        // Find the cart item by cart_id
         foreach ($cart as &$item) {
             if ($item['cart_id'] == $request->cart_id) {
                 $item['quantity'] = $request->quantity; // Update quantity
@@ -86,16 +92,17 @@ class CartController extends Controller
             }
         }
 
-        // Update session
         session()->put('cart', $cart);
 
-        // Recalculate total price
         $totalPrice = array_reduce($cart, function ($carry, $item) {
             return $carry + ($item['price'] * $item['quantity']);
         }, 0);
 
+        $cartCount = array_sum(array_column($cart, 'quantity'));
+
         return response()->json([
             'status' => 'success',
+            'cart_count' => $cartCount,
             'message' => 'Cart updated successfully.',
             'total_price' => $totalPrice,
         ]);
@@ -118,10 +125,12 @@ class CartController extends Controller
             return $carry + ($item['price'] * $item['quantity']);
         }, 0);
     
+        $cartCount = array_sum(array_column($cart, 'quantity'));
+
         return response()->json([
             'status' => 'success',
             'message' => 'Item removed from cart.',
-            'cart_count' => count($cart),
+            'cart_count' => $cartCount,
             'total_price' => $totalPrice,
         ]);
     }

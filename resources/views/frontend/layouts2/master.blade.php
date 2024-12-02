@@ -17,11 +17,10 @@
 
     @if (View::hasSection('meta'))
         @yield('meta')
-    @else 
-
-    <meta property="og:title" content="{{ $settings->site_name ?? config('app.name') }} - @yield('title')" />
-    <meta property="og:description" content="{{ $settings->seo_meta_desc }}" />
-    <meta property="og:image" content="{{ asset($settings->seo_image) }}" />
+    @else
+        <meta property="og:title" content="{{ $settings->site_name ?? config('app.name') }} - @yield('title')" />
+        <meta property="og:description" content="{{ $settings->seo_meta_desc }}" />
+        <meta property="og:image" content="{{ asset($settings->seo_image) }}" />
     @endif
 
     <!-- favicon -->
@@ -46,6 +45,8 @@
 
     {{-- js file --}}
     @include('frontend.layouts2.script')
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     {{-- toastr style --}}
     <link rel="stylesheet" href="{{ asset('massage/toastr/toastr.css') }}">
