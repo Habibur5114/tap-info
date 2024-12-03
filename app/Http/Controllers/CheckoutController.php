@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\City;
+use App\Models\Country;
 use App\Models\Setting;
 use Illuminate\Http\Request;
 
@@ -16,6 +18,8 @@ class CheckoutController extends Controller
         $data['og_image']       = $settings->site_logo;
         $data['meta_keywords']  = $settings->seo_keywords; 
         $data['shipping_cost']  = $settings->default_shipping_cost; 
+        $data['countries']  = Country::get(); 
+        $data['cities']  = City::get(); 
         return view("frontend.checkouts",$data);
     }
 }

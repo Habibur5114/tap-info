@@ -15,9 +15,9 @@
 @push('style')
     <style>
         /* body {
-                                                                                                                                                                                                                                                                                            height: 100vh;
-                                                                                                                                                                                                                                                                                            overflow: hidden;
-                                                                                                                                                                                                                                                                                        } */
+                                                                                                                                                                                                                                                                                                                                                height: 100vh;
+                                                                                                                                                                                                                                                                                                                                                overflow: hidden;
+                                                                                                                                                                                                                                                                                                                                            } */
 
         .left-section {
             overflow-y: auto;
@@ -100,33 +100,9 @@
             <div class="col-md-7 left-section">
                 <div class="row justify-content-end">
                     <div class="col-md-8 m-5 p-5">
-                        <div class="row justify-content-center">
-                            <div class="col-md-3">
-                                <a href="#" class="btn btn-md btn-custom-blue">Payment Method</a>
-                            </div>
-                        </div>
-                        <div class="hr-with-text">
-                            <span>OR</span>
-                        </div>
                         <form>
                             <div class="mb-3">
-                                <h4>Contact</h4>
-                                <input type="email" class="form-control" id="email" placeholder="Email">
-                            </div>
-                            <div class="mb-3 d-flex align-items-center">
-                                <input type="checkbox" class="form-check-input me-2" id="newsletter">
-                                <label for="newsletter" class="form-label mb-0">Email me with news and offers</label>
-                            </div>
-
-                            <div class="my-3">
                                 <h3>Shipping Address</h3>
-                                <label for="" class="form-label">Payment Method</label>
-                                <select class="form-select" id="">
-                                    <option selected>Select Country/Region</option>
-
-                                </select>
-                            </div>
-                            <div class="mb-3">
                                 <div class="row">
                                     <div class="col-md-6">
                                         <input type="text" class="form-control" id=""
@@ -142,24 +118,57 @@
                             <div class="mb-3">
                                 <textarea class="form-control" id="address" rows="2" placeholder="Address"></textarea>
                             </div>
-                            <div class="mb-3">
+                            {{-- <div class="mb-3">
                                 <textarea class="form-control" id="address" rows="2" placeholder="Apartment,Suite,etc (Optional) "></textarea>
-                            </div>
+                            </div> --}}
                             <div class="mb-3">
                                 <div class="row">
                                     <div class="col-md-6">
-                                        <input type="text" class="form-control" id="" placeholder="City">
+                                        <label for="" class="form-label">Country</label>
+                                        <select class="form-select" id="">
+                                            <option selected disabled>Select Country</option>
+                                            @foreach ($countries as $item)
+                                                <option value="{{ $item->id }}">{{ $item->name }}
+                                                </option>
+                                            @endforeach
+                                        </select>
                                     </div>
                                     <div class="col-md-6">
-                                        <input type="text" class="form-control" id=""
-                                            placeholder="Postal Code">
+                                        <label for="" class="form-label">City</label>
+                                        <select class="form-select" id="">
+                                            <option selected disabled>Select City</option>
+                                            @foreach ($cities as $item)
+                                                <option value="{{ $item->id }}">{{ $item->name }}
+                                                </option>
+                                            @endforeach
+                                        </select>
                                     </div>
                                 </div>
 
                             </div>
-                            <div class="md-3">
-                                <input type="number" class="form-control" id="" placeholder="Phone">
+                            <div class="mb-3">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <input type="text" class="form-control" id=""
+                                            placeholder="Postal Code">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <input type="number" class="form-control" id="" placeholder="Phone">
+                                    </div>
+                                </div>
+
                             </div>
+                            <div class="mb-3">
+                                <label for="" class="form-label">Payment Method</label>
+                                <select class="form-select" id="">
+                                    <option selected>Select Pyment Method</option>
+                                    <option value="1">Stripe</option>
+                                    <option value="2">PayPal</option>
+                                    <option value="3">Cash on Delivery</option>
+
+                                </select>
+                            </div>
+
                             {{-- <div class="mb-3">
                                 <label for="payment" class="form-label">Payment Method</label>
                                 <select class="form-select" id="payment">
