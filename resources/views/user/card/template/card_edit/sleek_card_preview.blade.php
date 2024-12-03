@@ -25,13 +25,24 @@
 <div class="card_template sleek_card_preview">
     <div class="card_preview">
         <div class="position-relative">
-            <div class="cover_photo sleek_cover_photo">
-                <img src="{{ $coverImage ? asset($coverImage) : asset($card->cover_image) }}" class="img-fluid w-100" alt="Cover">
+            <div class="cover_photo sleek_cover_photo"
+                            @if (!$card->cover_image && !$coverImage)
+                                style="height: 315px; background: {{$card->card_color}}"
+                            @endif>
+                @if ($card->cover_image || $coverImage)
+                    <img src="{{ $coverImage ? asset($coverImage) : asset($card->cover_image) }}" class="cover_img_src img-fluid w-100" alt="Cover">
+                @endif
             </div>
         </div>
         <div class="profile_info sleek_profile_info">
             <div class="logo sleek_card_logo mb-3 position-relative">
-                <img src="{{ $profileImage ? asset($profileImage) : asset($card->profile_image) }}" class="img-fluid" alt="User name">
+                @if ($card->profile_image || $profileImage)
+                    <img src="{{$card->profile_image ? asset($card->profile_image) : asset($profileImage)}}" class="img-fluid profile_img_src"
+                        alt="User name">
+                @else
+                    <img src="{{asset('assets/images/user.jpg')}}" class="img-fluid"
+                        alt="User name">
+                @endif
             </div>
             <div class="card_info p-0 border-0">
                 <h2 class="preview__name" id="preview_name">

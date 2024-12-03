@@ -52,7 +52,7 @@
     $cardInfo = session('card_info');
     $selectedColor = session('selected_color');
     $fields = session('fields', []);
-    // dd($selectedCardShape);
+    // dd($selectedCardShape, $profileImage, $coverImage);
 @endphp
 
 @section('content')
@@ -456,17 +456,14 @@
 
                     // Update the cover photo and profile image in the HTML structure
                     if (currentImagePreview.attr('id') === 'avatar') {
-                        // Update profile image
-                        $('.logo img').attr('src', croppedImageDataUrl);
+                        $('.profile_img_src').attr('src', croppedImageDataUrl);
                     } else if (currentImagePreview.attr('id') === 'avatar2') {
-                        // Update cover photo
-                        $('.cover_photo img').attr('src', croppedImageDataUrl);
+                        $('.cover_img_src').attr('src', croppedImageDataUrl);
                     }
 
                     toggleCloseIcon(currentImagePreview, true);
-                    $modal.modal('hide'); // Close the modal
+                    $modal.modal('hide');
 
-                    // AJAX to store image data in session
                     $.ajax({
                         url: '{{ route('user.card.card.info-update') }}',
                         method: 'POST',
@@ -492,18 +489,52 @@
                 var $formGroup = $(this).closest('.form-group');
                 var $imgPreview = $formGroup.find('img');
                 var defaultImgSrc = "{{ asset('assets/images/icons/plus.svg') }}";
+                var imageType = $imgPreview.attr('id');
+                var card_id = {{$card->id}};
+
+                if (!confirm('Are you sure you want to remove this image?')) {
+                    return;
+                }
+
+                // Send AJAX request to delete the image from the database
+                $.ajax({
+                    url: "{{ route('user.card.image.delete') }}",
+                    method: 'POST',
+                    data: {
+                        _token: "{{ csrf_token() }}",
+                        image_type: imageType,
+                        card_id: card_id
+                    },
+                    success: function(response) {
+                        if (response.success) {
+                            $imgPreview.attr('src', defaultImgSrc);
+                            $formGroup.find('.close_img_btn').hide();
+
+                            if (imageType === 'avatar') {
+                                $('#input').val('');
+                            } else if (imageType === 'avatar2') {
+                                $('#cover_photo').val('');
+                            }
+                        } else {
+                            alert('Failed to delete the image. Please try again.');
+                        }
+                    },
+                    error: function() {
+                        alert('An error occurred. Please try again.');
+                    }
+                });
 
                 // Reset the image preview to default
-                $imgPreview.attr('src', defaultImgSrc);
-                // Hide the close icon
-                $formGroup.find('.close_img').hide();
+                // $imgPreview.attr('src', defaultImgSrc);
+                // // Hide the close icon
+                // $formGroup.find('.close_img').hide();
 
-                // Clear the file input
-                if ($imgPreview.attr('id') === 'avatar') {
-                    $input.val('');
-                } else if ($imgPreview.attr('id') === 'avatar2') {
-                    $coverPhotoInput.val('');
-                }
+                // // Clear the file input
+                // if ($imgPreview.attr('id') === 'avatar') {
+                //     $input.val('');
+                // } else if ($imgPreview.attr('id') === 'avatar2') {
+                //     $coverPhotoInput.val('');
+                // }
             });
         });
     </script>
@@ -609,6 +640,12 @@
                         });
                         $('html').css('--selected-color', selectedColor);
                         $('html').css('--selected-border-color', selectedColor);
+                        // Update the background color of the cover_photo if no cover image exists
+                        if (!$('.cover_photo').attr('data-has-image')) {
+                            $('.cover_photo').css({
+                                'background': selectedColor
+                            });
+                        }
                     } else {
                         $label.css({
                             'color': selectedColor,
@@ -831,7 +868,7 @@
                 options = JSON.parse(options); // Convert string to array
             }
             if (labelType.trim() == "dropdown" && Array.isArray(options) && options.length > 0) {
-                var dropdown = `<div class="form-group m-0"><select id="lable_${fieldCounter}" name="label_${fieldCounter}" class="form-control display_dropdown display_dropdown_${fieldCounter}" data-fieldcounter=${fieldCounter} />
+                var dropdown = `<div class="form-group m-0"><select id="lable_${fieldCounter}" name="label_${fieldCounter}" class="form-control display_dropdown display_dropdown_${fieldCounter}" data-database_id="" data-fieldcounter=${fieldCounter} />
                                     <option value="">No Label</option>`;
                 options.forEach(option => {
                     dropdown += `<option value="${option}">${option}</option>`;
@@ -841,7 +878,7 @@
             } else {
                 return `
                     <div class="form-group m-0">
-                        <input type="text" id="lable_${fieldCounter}" name="label_${fieldCounter}" class="form-control display_text display_text_${fieldCounter}" placeholder="Display Text" data-fieldcounter=${fieldCounter} />
+                        <input type="text" id="lable_${fieldCounter}" name="label_${fieldCounter}" class="form-control display_text display_text_${fieldCounter}" placeholder="Display Text" data-database_id="" data-fieldcounter=${fieldCounter} />
                     </div>`;
             }
         }
@@ -1029,7 +1066,6 @@
             var icon = $(this).data('icon');
             var inputValue = $(this).val();
             var countryCode = $(`.country-code.input_value_${fieldCounter}`).val() || '';
-            // alert(countryCode);
 
 
             const types = ['link', 'username', 'email', 'number', 'date', 'note', 'address', 'pdf', 'phone'];
@@ -1045,7 +1081,6 @@
                 }
             } else if (type === 'phone') {
                 inputValue = `${countryCode} ${inputValue}`;
-
             }else if (type === 'pdf') {
                 const fileInput = this.files[0];
                 inputValue = inputValue.replace(/^C:\\fakepath\\/, '');
@@ -1074,10 +1109,10 @@
                     });
                 }
             }
-            console.log(inputValue, inputText);
+            // console.log(inputValue, inputText);
 
 
-            var displayText = $('#lable_' + fieldCounter).val();
+
 
             // Update the display area
             $(`.display_text_${fieldCounter}`).val(inputValue);
@@ -1086,6 +1121,7 @@
             $(`.display_text_${fieldCounter}`).val(inputValue);
             $(outputClass).text(inputValue);
             var inputText = $('#input_' + type + '_' + fieldCounter).val();
+
 
             if (type !== 'pdf') {
             saveFieldData();
@@ -1108,6 +1144,19 @@
                     },
                     success: function(response) {
                         console.log('Data saved successfully:', response);
+                        let existingIds = $(`#lable_${fieldCounter}`).attr('data-database_id') || '';
+
+                        if (response.id) {
+                            // Check if existingIds is empty, and set or append the new ID accordingly
+                            if (existingIds.trim() === '') {
+                                existingIds = response.id;
+                            } else {
+                                existingIds += `,${response.id}`;
+                            }
+                            $(`#lable_${fieldCounter}`).attr('data-database_id', existingIds);
+                            // $(`#label_${fieldCounter}`).attr('data-database_id', response.id);
+                            console.log('Updated database_id:', response.id);
+                        }
                     },
                     error: function(xhr, status, error) {
                         console.error('Error saving data:', error);

@@ -295,7 +295,7 @@ if (!function_exists('getCurrencySymbol')) {
         }else{
             return Currency::where('is_default', 1)->first()->symbol;
         }
-        
+
     }
 }
 
@@ -477,3 +477,26 @@ function recaptchaVerifier($request){
 
     return 1;
 }
+
+if (!function_exists('hexToRgba')) {
+    function hexToRgba($hex, $opacity) {
+        // Check if hex is valid (3 or 6 characters, with or without #)
+        if (preg_match('/^#?([a-fA-F0-9]{3}|[a-fA-F0-9]{6})$/', $hex)) {
+            $hex = ltrim($hex, '#');
+
+            if (strlen($hex) == 3) {
+                $r = hexdec(str_repeat(substr($hex, 0, 1), 2));
+                $g = hexdec(str_repeat(substr($hex, 1, 1), 2));
+                $b = hexdec(str_repeat(substr($hex, 2, 1), 2));
+            } else {
+                $r = hexdec(substr($hex, 0, 2));
+                $g = hexdec(substr($hex, 2, 2));
+                $b = hexdec(substr($hex, 4, 2));
+            }
+
+            return "rgba($r, $g, $b, $opacity)";
+        }
+    }
+}
+
+

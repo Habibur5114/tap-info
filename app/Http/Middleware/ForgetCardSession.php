@@ -20,7 +20,7 @@ class ForgetCardSession
     {
         $currentRouteName = $request->route() ? $request->route()->getName() : null;
         if (Session::has('card') || Session::has('card_info') || Session::has('selected_color') || Session::has('fields')) {
-            if ($currentRouteName !== 'user.card.create' && $currentRouteName !== 'user.card.card.info-update' && $currentRouteName !== 'user.card.store' && $currentRouteName !== 'user.card.edit' && $currentRouteName !== 'user.card.update' && $currentRouteName !== 'user.card.card.uploadFile') {
+            if ($currentRouteName !== 'user.card.create' && $currentRouteName !== 'user.card.card.info-update' && $currentRouteName !== 'user.card.store' && $currentRouteName !== 'user.card.edit' && $currentRouteName !== 'user.card.update' && $currentRouteName !== 'user.card.card.uploadFile' && $currentRouteName !== 'user.card.image.delete') {
                 // dd('1');
                 Session::forget(['card', 'card_info', 'selected_color', 'fields']);
                 session()->flash('clear_local_storage', true);
