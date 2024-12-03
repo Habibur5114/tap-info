@@ -262,7 +262,8 @@
                                 </style>
                                 <a href="{{ route('frontend.showCart') }}" class="btn btn-primary">
                                     <i class="fa-solid fa-cart-shopping"></i>
-                                    <span id="cart-count" class="badge bg-danger notification">
+                                    <span id="cart-count"
+                                        class="badge bg-danger notification {{ session('cart') && array_sum(array_column(session('cart'), 'quantity')) > 0 ? '' : 'd-none' }}">
                                         {{ session('cart') ? array_sum(array_column(session('cart'), 'quantity')) : 0 }}
                                     </span>
                                 </a>

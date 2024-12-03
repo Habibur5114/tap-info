@@ -29,7 +29,7 @@ class ShopController extends Controller
         if(!empty($category) && !empty($slug)){
 
         $settings = Setting::first();
-        $product = Products::where('slug', $slug)->first();
+        $product = Products::with('colorsActive')->where('slug', $slug)->first();
         $data['title']          = $product->name;
         $data['og_title']       = $product->name;
         $data['og_description'] = $product->name;
@@ -47,13 +47,7 @@ class ShopController extends Controller
             $data['og_description'] = $settings->seo_meta_description;
             $data['og_image']       = $settings->site_logo;
             $data['meta_keywords']  = $settings->seo_keywords;
-            $data['products']  = Products::where('status', 1)
-                                ->whereHas('colors', function ($query) {
-                                    $query->where('status', 1);
-                                })
-                                ->with(['colors' => function ($query) {
-                                    $query->where('status', 1)->orderBy('order_id','asc');
-                                }])
+            $data['products']  = Products::where('status', 1)->with('colorsActive')
                                 ->orderBy('order_id','asc')->get();
     
             return view('frontend.shop', $data);

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CheckoutController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -67,6 +68,8 @@ Route::middleware('setLanguage')->group(function () {
     Route::get('cart-view', [CartController::class, 'showCart'])->name('frontend.showCart');
     Route::post('/cart/update', [CartController::class, 'updateQuantity'])->name('cart.update');
     Route::post('/cart/delete', [CartController::class, 'delete'])->name('cart.delete');
+    
+    Route::get('checkout', [CheckoutController::class, 'checkout'])->name('frontend.checkout');
 
 
     Route::get('help-center', [HomeController::class, 'helpCenter'])->name('frontend.help.center');

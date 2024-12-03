@@ -17,7 +17,11 @@ class CartController extends Controller
         // Check if the color_id exists in the cart
         foreach ($cart as $item) {
             if ($item['color_id'] == $request->color_id) {
-                return response()->json(['error' => 'This item is already in your cart.'], 400);
+                if ($item['product_id'] != $request->product_id) {
+                    return response()->json(['error' => 'Something went wrong,please reload.'], 400);
+                }else{
+                    return response()->json(['error' => 'This item is already in your cart.'], 400);
+                }
             }
         }
     
@@ -78,7 +82,7 @@ class CartController extends Controller
         
     
         $data['carts'] = collect($cart);
-        return view('frontend.checkout', $data);
+        return view('frontend.cart', $data);
     }
 
     public function updateQuantity(Request $request)

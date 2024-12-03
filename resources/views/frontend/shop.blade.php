@@ -39,15 +39,15 @@
                     <div class="img_1">
                         <a
                             href="{{ route('frontend.shop', ['category' => $row->product_cat_slug, 'slug' => $row->slug]) }}">
-                            <img src="{{ asset($row->colors->first()->image) }}" class="product_image w-100 rounded"
-                                alt="First Image">
+                            <img src="{{ asset($row->colorsActive->first()->image) }}"
+                                class="product_image w-100 rounded" alt="First Image">
                         </a>
                     </div>
 
                     <div class="img_2">
                         <a
                             href="{{ route('frontend.shop', ['category' => $row->product_cat_slug, 'slug' => $row->slug]) }}">
-                            <img src="{{ asset($row->colors->skip(1)->first()->image ?? $row->colors->first()->image) }}"
+                            <img src="{{ asset($row->colorsActive->skip(1)->first()->image ?? $row->colorsActive->first()->image) }}"
                                 class="w-100 rounded" alt="Second Image">
                         </a>
                     </div>
@@ -58,7 +58,7 @@
                             action="{{ route('frontend.addToCart') }}" method="post">
                             @csrf
                             <input type="hidden" name="product_id" value="{{ $row->id }}">
-                            <input type="hidden" name="color_id" value="{{ $row->colors?->first()->id }}">
+                            <input type="hidden" name="color_id" value="{{ $row->colorsActive?->first()->id }}">
                             <input type="hidden" name="price" id="product-price" value="{{ $row->price }}">
                             <input type="hidden" class="qty" id="qty_number" name="qty" readonly value="1">
                             <button type="submit" class="btn btn-dark">Add to Cart</button>
@@ -76,7 +76,7 @@
                 </div>
                 <div class="color_variation">
                     <div class="color_lists d-inline align-items-center">
-                        @foreach ($row->colors as $key => $color)
+                        @foreach ($row->colorsActive as $key => $color)
                             <div class="form-check d-inline">
                                 <input class="form-check-input color-selector" type="radio"
                                     name="color_{{ $row->slug }}" id="color_{{ $color->id }}"
@@ -142,7 +142,8 @@
                 data: formData,
                 success: function(response) {
                     toastr.success(response.success);
-                    $('#cart-count').text(response.cart_count);
+                    // $('#cart-count').text(response.cart_count);
+                    updateCartCount(response.cart_count);
                     $form[0].reset();
                 },
                 error: function(xhr) {
@@ -160,6 +161,20 @@
                 }
             });
         });
+
+        function updateCartCount(cartCount) {
+            $('#cart-count').text(cartCount);
+
+            // Show or hide the cart count based on the quantity
+            if (cartCount > 0) {
+                $('#cart-count').removeClass('d-none');
+            } else {
+                $('#cart-count').addClass('d-none');
+            }
+
+            // Update cart item display in other places (like cart items in the sidebar)
+            $('.cart-items').text(cartCount);
+        }
     });
 </script>
 @endpush

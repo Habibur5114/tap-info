@@ -483,7 +483,9 @@
                 success: function(response) {
                     // Handle success response
                     toastr.success(response.success);
-                    $('#cart-count').text(response.cart_count);
+                    // $('#cart-count').text(response.cart_count);
+                    updateCartCount(response.cart_count);
+
                 },
                 error: function(xhr) {
                     // Handle error response
@@ -503,6 +505,20 @@
                 }
             });
         });
+
+        function updateCartCount(cartCount) {
+            $('#cart-count').text(cartCount);
+
+            // Show or hide the cart count based on the quantity
+            if (cartCount > 0) {
+                $('#cart-count').removeClass('d-none');
+            } else {
+                $('#cart-count').addClass('d-none');
+            }
+
+            // Update cart item display in other places (like cart items in the sidebar)
+            $('.cart-items').text(cartCount);
+        }
     });
 </script>
 @endpush

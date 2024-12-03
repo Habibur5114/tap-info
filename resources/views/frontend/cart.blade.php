@@ -101,7 +101,8 @@
 
                                             <div class="col-md-3 col-lg-2 col-xl-2 offset-lg-1">
                                                 <h6 class="mb-0">{{ getCurrencySymbol() }}
-                                                    {{ $cart['price'] ?? $cart['product']->price }}</h6>
+                                                    {{ number_format($cart['price'] ?? @$cart['product']->price, 2) }}
+                                                </h6>
                                             </div>
                                             <div class="col-md-1 col-lg-1 col-xl-1 text-end">
                                                 <button class="btn btn-link text-muted delete-item"
@@ -135,14 +136,15 @@
                                         </h5>
                                         <h5>{{ getCurrencySymbol() }}
                                             <sapn class="total-price">
-                                                {{ $carts->sum(fn($cart) => $cart['price'] * $cart['quantity']) }}
+                                                {{ number_format($carts->sum(fn($cart) => $cart['price'] * $cart['quantity']), 2) }}
                                             </sapn>
                                         </h5>
                                     </div>
 
                                     <div class="d-flex justify-content-between mb-4">
                                         <h5 class="text-uppercase mb-3">Shipping Fee</h5>
-                                        <h5 class=" mb-3">{{ getCurrencySymbol() }} {{ $shipping_cost ?? 0 }}</h5>
+                                        <h5 class=" mb-3">{{ getCurrencySymbol() }}
+                                            {{ number_format($shipping_cost, 2) ?? 0.0 }}</h5>
                                     </div>
 
 
@@ -170,14 +172,14 @@
                                                         $shipping_cost = 0;
                                                     }
                                                 @endphp
-                                                {{ $carts->sum(fn($cart) => $cart['price'] * $cart['quantity']) + $shipping_cost }}
+                                                {{ number_format($carts->sum(fn($cart) => $cart['price'] * $cart['quantity']) + $shipping_cost, 2) }}
                                             </sapn>
                                         </h5>
                                     </div>
 
-                                    <button type="button" data-mdb-button-init data-mdb-ripple-init
-                                        class="btn btn-dark btn-block btn-lg"
-                                        data-mdb-ripple-color="dark">Checkout</button>
+                                    <a href="{{ route('frontend.checkout') }}" data-mdb-button-init
+                                        data-mdb-ripple-init class="btn btn-dark btn-block btn-lg"
+                                        data-mdb-ripple-color="dark">Checkout</a>
 
                                 </div>
                             </div>
@@ -223,16 +225,18 @@
                                 $row.remove();
 
                                 // Update cart count
-                                $('#cart-count').text(response.cart_count);
+                                // $('#cart-count').text(response.cart_count);
+                                updateCartCount(response.cart_count);
                                 $('.cart-items').text(response.cart_count);
 
                                 // Update total price
                                 $('.total-price').text(
-                                    `${response.total_price}`
+                                    `${parseFloat(response.total_price).toFixed(2)}`
                                 );
                                 $('.sub-total-price').text(
                                     (parseFloat(response.total_price) +
                                         parseFloat('{{ $shipping_cost }}'))
+                                    .toFixed(2)
                                 );
 
                                 // Show success message
@@ -261,14 +265,15 @@
                     if (response.status === 'success') {
                         // Update total price
                         $('.total-price').text(
-                            `${response.total_price}`
+                            `${parseFloat(response.total_price).toFixed(2)}`
                         );
                         $('.sub-total-price').text(
                             (parseFloat(response.total_price) + parseFloat(
-                                '{{ $shipping_cost }}'))
+                                '{{ $shipping_cost }}')).toFixed(2)
                         );
                         toastr.success(response.message);
-                        $('#cart-count').text(response.cart_count);
+                        // $('#cart-count').text(response.cart_count);
+                        updateCartCount(response.cart_count);
                         $('.cart-items').text(response.cart_count);
 
 
@@ -278,6 +283,20 @@
                     alert('Failed to update quantity. Please try again.');
                 }
             });
+        }
+
+        function updateCartCount(cartCount) {
+            $('#cart-count').text(cartCount);
+
+            // Show or hide the cart count based on the quantity
+            if (cartCount > 0) {
+                $('#cart-count').removeClass('d-none');
+            } else {
+                $('#cart-count').addClass('d-none');
+            }
+
+            // Update cart item display in other places (like cart items in the sidebar)
+            $('.cart-items').text(cartCount);
         }
 
         // Handle increment button click
