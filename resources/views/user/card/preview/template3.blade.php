@@ -9,7 +9,7 @@
 @push('style')
     <style>
         :root {
-            --bg-primary: #f76511;
+            --bg-primary: {{$card->card_color}};
         }
     </style>
     <link rel="stylesheet" href="{{ asset('assets/css/card_preview.css') }}">
@@ -32,12 +32,12 @@
         }
 
         .social_links .social_item:hover {
-            background: #f7651146;
+            background: {{ hexToRgba($card->card_color, 0.2) }};
         }
 
         .card_btn:hover {
-            background-color: #dd5405 !important;
-            border-color: #dd5405 !important;
+            background-color: {{ hexToRgba($card->card_color, 0.8) }} !important;
+            border-color: {{ hexToRgba($card->card_color, 0.8) }} !important;
         }
 
 
@@ -77,53 +77,111 @@
     <div class="card_template">
         <div class="card_preview bg-white m-3 overflow-hidden">
             <div class="position-relative">
-                <div class="cover_photo sleek_cover_photo">
-                    <img src="assets/images/avatar.png" class="img-fluid w-100" alt="Cover">
+                <div class="cover_photo sleek_cover_photo" style="{{!$card->cover_image ? 'height: 350px' : ''}}">
+                    <img src="{{ asset($card->cover_image )}}" class="img-fluid w-100" alt="">
                 </div>
             </div>
-            <div class="profile_info sleek_profile_info shadow-sm">
+            <div class="profile_info sleek_profile_info shadow-sm {{(!$card->prefix && !$card->first_name && !$card->middle_name && !$card->last_name && !$card->suffix &&
+                !$card->maiden_name && !$card->accreditations && !$card->job_title && !$card->department && !$card->company) ? 'p-4' : '' }}">
                 <div class="logo sleek_card_logo mb-3 position-relative">
-                    <img src="http://taponlink.local/assets/images/user.jpg" class="img-fluid" alt="User name">
+                    <img src="{{$card->profile_image ? asset($card->profile_image) : asset('assets/images/user.jpg')}}" class="img-fluid" alt="">
                 </div>
                 <div class="card_info p-0 border-0">
                     <h2 class="preview__name">
-                        Alexander Henry Carter Smith Williams Johnson <span class="maiden-name">(Emily Brown)</span>
-                        <small>Jr.</small>
+                         {{$card->prefix}} {{$card->first_name}} {{$card->middle_name}} {{$card->last_name}} {{$card->suffix}}
+                        @if ($card->maiden_name)
+                            <span class="maiden-name">({{$card->maiden_name}})</span>
+                        @endif
+                        @if ($card->accreditations)
+                            <small>{{$card->accreditations}}</small>
+                        @endif
                     </h2>
-                    <h5 class="preview__title">Senior Project Manager</h5>
-                    <h4 class="preview__department">Research and Development</h4>
-                    <h6 class="preview__company">
-                        <em>Innovatech Solutions Inc.</em>
-                    </h6>
+                    @if ($card->job_title)
+                        <h5 class="preview__title">{{$card->job_title}}</h5>
+                    @endif
+                    @if ($card->department)
+                        <h4 class="preview__department">{{$card->department}}</h4>
+                    @endif
+                    @if ($card->company)
+                        <h6 class="preview__company">
+                            <em>{{$card->company}}</em>
+                        </h6>
+                    @endif
 
                 </div>
             </div>
-            <div class="p-3 bg-white">
-                <div class="mb-2">
-                    <div class="headline mb-4 preview__headline">
-                        Dicta vel aliqua Al
-                    </div>
-                    <div class="goes_by_info">
-                        <div>
-                            <svg class="svg_cls" viewBox="0 0 14 14" height="0.875rem" weight="0.875rem"
-                                fill="rgb(154, 154, 154)" stroke="#E2E8F0">
-                                <path
-                                    d="M0 3C0 1.89543 0.895431 1 2 1H12C13.1046 1 14 1.89543 14 3V8.625C14 9.72957 13.1046 10.625 12 10.625H5.41128C5.14607 10.625 4.89171 10.7304 4.70418 10.9179L2.26213 13.3599C2.07314 13.5489 1.75 13.4151 1.75 13.1478V11.2083C1.75 10.8862 1.48883 10.625 1.16667 10.625C0.522335 10.625 0 10.1027 0 9.45833V3ZM6.125 4.5H4.375V6.25H5.25V7.125C5.37305 7.125 5.48698 7.10221 5.5918 7.05664C5.69661 7.01107 5.78776 6.94954 5.86523 6.87207C5.94271 6.7946 6.00651 6.70117 6.05664 6.5918C6.10677 6.48242 6.12956 6.36849 6.125 6.25V4.5ZM9.625 4.5H7.875V6.25H8.75V7.125C8.87305 7.125 8.98698 7.10221 9.0918 7.05664C9.19661 7.01107 9.28776 6.94954 9.36523 6.87207C9.44271 6.7946 9.50651 6.70117 9.55664 6.5918C9.60677 6.48242 9.62956 6.36849 9.625 6.25V4.5Z">
-                                </path>
-                            </svg>
-                            <span class="goes_by">Goes by </span>
-                            <span class="preferred_name preview__preferred__name" id="preview_preferred_name"> Hilel
-                                Neal (Animi esse nobis i)</span>
-                            <span class="pronouns_name preview__pronouns__name" id="preview_pronouns_name">
-                                <em>(He/Him)</em>
-                            </span>
+            @if ($card->headline || $card->preferred_name || $card->pronouns)
+                <div class="p-3 bg-white">
+                    <div class="mb-2">
+                        <div class="headline mb-4 preview__headline">
+                            {{$card->headline}}
                         </div>
+                        @if ($card->preferred_name || $card->pronouns)
+                            <div class="goes_by_info">
+                                <div>
+                                    <svg class="svg_cls" viewBox="0 0 14 14" height="0.875rem" weight="0.875rem"
+                                        fill="rgb(154, 154, 154)" stroke="#E2E8F0">
+                                        <path
+                                            d="M0 3C0 1.89543 0.895431 1 2 1H12C13.1046 1 14 1.89543 14 3V8.625C14 9.72957 13.1046 10.625 12 10.625H5.41128C5.14607 10.625 4.89171 10.7304 4.70418 10.9179L2.26213 13.3599C2.07314 13.5489 1.75 13.4151 1.75 13.1478V11.2083C1.75 10.8862 1.48883 10.625 1.16667 10.625C0.522335 10.625 0 10.1027 0 9.45833V3ZM6.125 4.5H4.375V6.25H5.25V7.125C5.37305 7.125 5.48698 7.10221 5.5918 7.05664C5.69661 7.01107 5.78776 6.94954 5.86523 6.87207C5.94271 6.7946 6.00651 6.70117 6.05664 6.5918C6.10677 6.48242 6.12956 6.36849 6.125 6.25V4.5ZM9.625 4.5H7.875V6.25H8.75V7.125C8.87305 7.125 8.98698 7.10221 9.0918 7.05664C9.19661 7.01107 9.28776 6.94954 9.36523 6.87207C9.44271 6.7946 9.50651 6.70117 9.55664 6.5918C9.60677 6.48242 9.62956 6.36849 9.625 6.25V4.5Z">
+                                        </path>
+                                    </svg>
+                                    <span class="goes_by">Goes by </span>
+                                    <span class="preferred_name preview__preferred__name" id="preview_preferred_name"> {{$card->preferred_name}}</span>
+                                    <span class="pronouns_name preview__pronouns__name" id="preview_pronouns_name">
+                                        <em>({{$card->pronouns}})</em>
+                                    </span>
+                                </div>
+                            </div>
+                        @endif
                     </div>
                 </div>
-            </div>
+            @endif
             <div class="social_links bg-white">
                 <ul class="m-0 pl-0">
+                    @foreach($card->vcardSocials as $fieldCounter => $field)
+
+                    @php
+                        $id = $field->social_field_id;
+                        $item = DB::table('fields_inputs')->where('id', $id)->first();
+                        $link ='';
+                        if($item->type == 'link' || $item->type == 'username'){
+                            $link = $field->url;
+                        }elseif ($item->type == 'pdf') {
+                            $link = asset($field->url);
+                        }elseif ($item->type == 'phone') {
+                            $link = 'tel:' . $field->url;
+                        }elseif ($item->type == 'email') {
+                            $link = 'mailto:' . $field->url;
+                        }
+                        // dump($link, $item->type);
+                    @endphp
                     <li>
+                        <a href="{{$link}}" target="_blank" class="d-flex align-items-center social_item">
+                            <div>
+                                <i class="icon {{$item->icon}}"></i>
+                            </div>
+                            <div>
+                                @if ($item->type == 'phone')
+                                   <span>{{ $field->country_code }}{{$field->url}}</span>
+                                @elseif($item->type == 'username' || $item->type == 'pdf')
+                                   <span>{{ $field->display_text }}</span>
+                                @elseif($item->type == 'link')
+                                   <span>{{ $field->display_text }}</span>
+                                @else
+                                   <span>{{$field->url}}</span>
+                                @endif
+                                @if ($item->label_type == 'dropdown' && $field->display_text)
+                                    @if ($item->type == 'phone')
+                                        <p class='m-0' style='font-size: 15px; font-weight:300'>{{ucfirst($field->display_text)}}</p>
+                                    @else
+                                        <p class='m-0' style='font-size: 15px; font-weight:300'>{{$field->display_text}}</p>
+                                    @endif
+                                @endif
+                            </div>
+                        </a>
+                    </li>
+                    @endforeach
+                    {{-- <li>
                         <a href="#" class="d-flex align-items-center social_item">
                             <div>
                                 <i class="icon fas fa-globe"></i>
@@ -192,7 +250,7 @@
                                 <span>X.com</span>
                             </div>
                         </a>
-                    </li>
+                    </li> --}}
                 </ul>
             </div>
         </div>

@@ -357,6 +357,55 @@ class CardController extends Controller
         ]);
     }
 
+    public function deleteImage(Request $request)
+    {
+        $card_id = $request->input('card_id');
+        $imageType = $request->input('image_type');
+
+        // Fetch the card or user based on the ID
+        $card = Card::find($card_id);
+
+        if ($card) {
+            if ($imageType === 'avatar') {
+                // Delete the avatar image
+                if ($card->profile_image) {
+                    if (File::exists(public_path($card->profile_image))) {
+                        File::delete(public_path($card->profile_image));
+                    }
+                    $card->profile_image = null;
+                } elseif (Session::has('card.profile_image')) {
+                    $sessionImage = Session::get('card.profile_image');
+                    if (File::exists(public_path($sessionImage))) {
+                        File::delete(public_path($sessionImage));
+                    }
+                    Session::forget('card.profile_image');
+                }
+            } elseif ($imageType === 'avatar2') {
+                // Delete the cover photo from the database or session
+                if ($card->cover_image) {
+                    if (File::exists(public_path($card->cover_image))) {
+                        File::delete(public_path($card->cover_image));
+                    }
+                    $card->cover_image = null;
+                } elseif (Session::has('card.cover_photo')) {
+                    $sessionImage = Session::get('card.cover_photo');
+                    if (File::exists(public_path($sessionImage))) {
+                        File::delete(public_path($sessionImage));
+                    }
+                    Session::forget('card.cover_photo');
+                }
+            }
+
+            $card->save();
+
+            return response()->json(['success' => true]);
+        }
+
+        return response()->json(['success' => false, 'message' => 'Failed to delete the image.']);
+    }
+
+
+
     public function removeField(Request $request)
     {
         $id = $request->input('id');

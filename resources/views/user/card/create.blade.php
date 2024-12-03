@@ -436,12 +436,10 @@
                     console.log(currentImagePreview);
 
                       // Update the cover photo and profile image in the HTML structure
-                    if (currentImagePreview.attr('id') === 'avatar') {
-                        // Update profile image
-                        $('.logo img').attr('src', croppedImageDataUrl);
+                      if (currentImagePreview.attr('id') === 'avatar') {
+                        $('.profile_img_src').attr('src', croppedImageDataUrl);
                     } else if (currentImagePreview.attr('id') === 'avatar2') {
-                        // Update cover photo
-                        $('.cover_photo img').attr('src', croppedImageDataUrl);
+                        $('.cover_img_src').attr('src', croppedImageDataUrl);
                     }
 
                     toggleCloseIcon(currentImagePreview, true); // Show close icon

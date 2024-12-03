@@ -1,8 +1,14 @@
 <div class="card_template classic_card_preview">
     <div class="card_preview">
         <div class="position-relative">
-            <div class="cover_photo">
-                <img src="{{ $card->cover_image ? asset($card->cover_image) : asset('assets/images/about.jpg') }}" class="img-fluid w-100" alt="Cover">
+            <div class="cover_photo"
+                        @if (!$card->cover_image && !$coverImage)
+                            style="height: 300px; background: {{$card->card_color}}"
+                        @endif>
+                @if ($card->cover_image || $coverImage)
+                    <img src="{{ $coverImage ? asset($coverImage) : asset($card->cover_image) }}" class="cover_img_src img-fluid w-100" alt="Cover">
+                @endif
+                {{-- <img src="{{ $card->cover_image ? asset($card->cover_image) : asset('assets/images/about.jpg') }}" class="img-fluid w-100" alt="Cover"> --}}
                 <div class="shape">
                     <div class="position-relative">
                         <svg preserveAspectRatio="xMinYMax meet" viewBox="0 0 246 57"
@@ -18,8 +24,13 @@
                                 fill="#7239d6" fill-rule="evenodd"></path>
                         </svg>
                         <div class="logo">
-                            <img src="{{ $profileImage ? asset($profileImage) : asset($card->profile_image) }}" class="img-fluid"
-                                alt="User name">
+                            @if ($card->profile_image || $profileImage)
+                                <img src="{{$card->profile_image ? asset($card->profile_image) : asset($profileImage)}}" class="profile_img_src img-fluid"
+                                    alt="User name">
+                            @else
+                                <img src="{{asset('assets/images/user.jpg')}}" class="img-fluid"
+                                    alt="User name">
+                            @endif
                         </div>
                     </div>
                 </div>

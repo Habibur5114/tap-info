@@ -26,12 +26,12 @@
     <div class="card_preview">
         <div class="position-relative">
             <div class="cover_photo sleek_cover_photo">
-                <img src="{{ $coverImage ? asset($coverImage) : asset('assets/images/about.jpg') }}" class="img-fluid w-100" alt="Cover">
+                <img src="{{ $coverImage ? asset($coverImage) : asset('assets/images/about.jpg') }}" class="cover_img_src img-fluid w-100" alt="Cover">
             </div>
         </div>
         <div class="profile_info sleek_profile_info">
             <div class="logo sleek_card_logo mb-3 position-relative">
-                <img src="{{ $profileImage ? asset($profileImage) : asset('assets/images/user.jpg') }}" class="img-fluid" alt="User name">
+                <img src="{{ $profileImage ? asset($profileImage) : asset('assets/images/user.jpg') }}" class="profile_img_src img-fluid" alt="User name">
             </div>
             <div class="card_info p-0 border-0">
                 <h2 class="preview__name" id="preview_name">

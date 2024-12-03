@@ -18,7 +18,7 @@
                         <div class="col mb-5">
                             <div class="card h-100 position-relative">
                                 <div class="card_header {{ $card->template_id == '2' ? 'card_shape2' : '' }} {{ $card->template_id == '3' ? 'card_shape3' : '' }}">
-                                    <div class="card_profile h-100">
+                                    <div class="card_profile h-100" style="background: {{$card->card_color}} !important;">
                                         @if ($card->cover_image)
                                         <a href="{{route('user.card.cardSettings', $card->url_alias)}}">
                                             <img src="{{ asset($card->cover_image) }}" class="img-fluid"
@@ -37,8 +37,8 @@
                                                     d="M 0,35.773438 V 58 H 65 L 64.97852,57 C 43.192081,57.127508 22.605139,49.707997 0,35.773438 Z "
                                                     fill="white" fill-rule="evenodd"></path>
                                                 <path clip-rule="evenodd"
-                                                    d="m 0,16.7221 v 19.052 C 45.4067,63.7643 82.6667,65.4583 137.873,32.5286 193.08,-0.401184 219.54,3.87965 246,11.4535 V 6.51403 C 185.24,-16.8661 135.913,29.331 97.6933,40.8564 59.4733,52.3818 33.6467,44.1494 0,16.7221 Z "
-                                                    fill-rule="evenodd"></path>
+                                                    d="m 0,16.7221 v 19.052 C 45.4067,63.7643 82.6667,65.4583 137.873,32.5286 193.08,-0.401184 219.54,3.87965 246,11.4535 V 6.51403 C 185.24,-16.8661 135.913,29.331 97.6933,40.8564 59.4733,52.3818 33.6467,44.1494 0,16.7221 Z"
+                                                    fill="{{ $card->card_color }}" fill-rule="evenodd"></path>
                                             </svg>
                                             <div class="logo_1 position-absolute">
                                                 <img src="{{ $card->profile_image ? asset($card->profile_image) : asset('assets/images/user.jpg') }}"

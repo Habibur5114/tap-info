@@ -2,7 +2,7 @@
     <div class="card_preview">
         <div class="position-relative">
             <div class="cover_photo">
-                <img src="{{ $coverImage ? asset($coverImage) : asset('assets/images/about.jpg') }}" class="img-fluid w-100" alt="Cover">
+                <img src="{{ $coverImage ? asset($coverImage) : asset('assets/images/about.jpg') }}" class="cover_img_src img-fluid w-100" alt="Cover">
                 <div class="shape">
                     <div class="position-relative">
                         <svg preserveAspectRatio="xMinYMax meet" viewBox="0 0 246 57"
@@ -18,7 +18,7 @@
                                 fill="#7239d6" fill-rule="evenodd"></path>
                         </svg>
                         <div class="logo">
-                            <img src="{{ $profileImage ? asset($profileImage) : asset('assets/images/user.jpg') }}" class="img-fluid"
+                            <img src="{{ $profileImage ? asset($profileImage) : asset('assets/images/user.jpg') }}" class="profile_img_src img-fluid"
                                 alt="User name">
                         </div>
                     </div>

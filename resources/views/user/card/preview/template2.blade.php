@@ -35,12 +35,12 @@
         }
 
         .social_links .social_item:hover {
-            background: #00c00a27;
+            background: {{ hexToRgba($card->card_color, 0.2) }};
         }
 
         .card_btn:hover {
-            background-color: #059c0c !important;
-            border-color: #059c0c !important;
+            background-color: {{ hexToRgba($card->card_color, 0.8) }} !important;
+            border-color: {{ hexToRgba($card->card_color, 0.8) }} !important;
         }
 
 
@@ -59,18 +59,23 @@
     <div class="card_template">
         <div class="card_preview m-3 overflow-hidden">
             <div class="position-relative bg-white">
-                <div class="morder_card cover_photo">
-                    <img src="{{$card->cover_image ? asset($card->cover_image) : asset('assets/images/about.jpg')}}" class="img-fluid w-100" alt="Cover">
+                <div class="morder_card cover_photo" style="{{!$card->cover_image ? 'height: 350px' : ''}}">
+                    <img src="{{ asset($card->cover_image )}}" class="img-fluid w-100" alt="">
                 </div>
                 <div class="logo morder_card_logo position-relative">
-                    <img src="{{$card->profile_image ? asset($card->profile_image) : asset('assets/images/user.jpg')}}" alt="Cover">
+                    <img src="{{$card->profile_image ? asset($card->profile_image) : asset('assets/images/user.jpg')}}" alt="">
                 </div>
             </div>
             <div class="p-3 bg-white">
                 <div class="card_info mb-4">
                     <h2 class="preview__name">
-                        {{$card->prefix}} {{$card->first_name}} {{$card->middle_name}} {{$card->last_name}} {{$card->suffix}}<span class="maiden-name">({{$card->maiden_name}})</span>
-                        <small>{{$card->accreditations}}</small>
+                        {{$card->prefix}} {{$card->first_name}} {{$card->middle_name}} {{$card->last_name}} {{$card->suffix}}
+                        @if ($card->maiden_name)
+                            <span class="maiden-name">({{$card->maiden_name}})</span>
+                        @endif
+                        @if ($card->accreditations)
+                            <small>{{$card->accreditations}}</small>
+                        @endif
                     </h2>
                     <h5 class="preview__title">{{$card->job_title}}</h5>
                     <h4 class="preview__department">{{$card->department}}</h4>
@@ -83,21 +88,23 @@
                     <div class="headline mb-4 preview__headline" id="preview_headline">
                         {{$card->headline}}
                     </div>
-                    <div class="goes_by_info">
-                        <div>
-                            <svg class="svg_cls" viewBox="0 0 14 14" height="0.875rem" weight="0.875rem"
-                                fill="rgb(154, 154, 154)" stroke="#E2E8F0">
-                                <path
-                                    d="M0 3C0 1.89543 0.895431 1 2 1H12C13.1046 1 14 1.89543 14 3V8.625C14 9.72957 13.1046 10.625 12 10.625H5.41128C5.14607 10.625 4.89171 10.7304 4.70418 10.9179L2.26213 13.3599C2.07314 13.5489 1.75 13.4151 1.75 13.1478V11.2083C1.75 10.8862 1.48883 10.625 1.16667 10.625C0.522335 10.625 0 10.1027 0 9.45833V3ZM6.125 4.5H4.375V6.25H5.25V7.125C5.37305 7.125 5.48698 7.10221 5.5918 7.05664C5.69661 7.01107 5.78776 6.94954 5.86523 6.87207C5.94271 6.7946 6.00651 6.70117 6.05664 6.5918C6.10677 6.48242 6.12956 6.36849 6.125 6.25V4.5ZM9.625 4.5H7.875V6.25H8.75V7.125C8.87305 7.125 8.98698 7.10221 9.0918 7.05664C9.19661 7.01107 9.28776 6.94954 9.36523 6.87207C9.44271 6.7946 9.50651 6.70117 9.55664 6.5918C9.60677 6.48242 9.62956 6.36849 9.625 6.25V4.5Z">
-                                </path>
-                            </svg>
-                            <span class="goes_by">Goes by </span>
-                            <span class="preferred_name preview__preferred__name" id="preview_preferred_name">{{$card->preferred_name}}</span>
-                            <span class="pronouns_name preview__pronouns__name" id="preview_pronouns_name">
-                                <em>({{$card->pronouns}})</em>
-                            </span>
+                    @if ($card->preferred_name || $card->pronouns)
+                        <div class="goes_by_info">
+                            <div>
+                                <svg class="svg_cls" viewBox="0 0 14 14" height="0.875rem" weight="0.875rem"
+                                    fill="rgb(154, 154, 154)" stroke="#E2E8F0">
+                                    <path
+                                        d="M0 3C0 1.89543 0.895431 1 2 1H12C13.1046 1 14 1.89543 14 3V8.625C14 9.72957 13.1046 10.625 12 10.625H5.41128C5.14607 10.625 4.89171 10.7304 4.70418 10.9179L2.26213 13.3599C2.07314 13.5489 1.75 13.4151 1.75 13.1478V11.2083C1.75 10.8862 1.48883 10.625 1.16667 10.625C0.522335 10.625 0 10.1027 0 9.45833V3ZM6.125 4.5H4.375V6.25H5.25V7.125C5.37305 7.125 5.48698 7.10221 5.5918 7.05664C5.69661 7.01107 5.78776 6.94954 5.86523 6.87207C5.94271 6.7946 6.00651 6.70117 6.05664 6.5918C6.10677 6.48242 6.12956 6.36849 6.125 6.25V4.5ZM9.625 4.5H7.875V6.25H8.75V7.125C8.87305 7.125 8.98698 7.10221 9.0918 7.05664C9.19661 7.01107 9.28776 6.94954 9.36523 6.87207C9.44271 6.7946 9.50651 6.70117 9.55664 6.5918C9.60677 6.48242 9.62956 6.36849 9.625 6.25V4.5Z">
+                                    </path>
+                                </svg>
+                                <span class="goes_by">Goes by </span>
+                                <span class="preferred_name preview__preferred__name" id="preview_preferred_name">{{$card->preferred_name}}</span>
+                                <span class="pronouns_name preview__pronouns__name" id="preview_pronouns_name">
+                                    <em>({{$card->pronouns}})</em>
+                                </span>
+                            </div>
                         </div>
-                    </div>
+                    @endif
                 </div>
             </div>
             <div class="social_links bg-white">

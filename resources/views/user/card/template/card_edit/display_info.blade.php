@@ -151,7 +151,7 @@
                 <input type="file" name="profile_image" class="form-control" id="input" style="display: none;" accept="image/*">
             </div>
             <div class="form-group position-relative">
-                <div class="close_img" style="display: {{ session('card.cover_photo') || $card->cover_image ? '' : 'none' }}">
+                <div class="close_img" style="display: {{ session('card.cover_photo') || $card->cover_image ? '' : 'none' }}" >
                     <button type="button" class="border-0 bg-transparent">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
                             fill="#ffffff" stroke="#ddd" stroke-width="2" stroke-linecap="round"
@@ -164,7 +164,8 @@
                 </div>
                 <label class="custom_file text-center m-0 position-relative overflow-hidden" for="cover_photo">
                     <div class="">
-                        <img src="{{ session('card.cover_photo') ? asset(session('card.cover_photo')) : ($card->cover_image ? asset($card->cover_image) : asset('assets/images/icons/plus.svg')) }}" alt="cover photo" id="avatar2">
+                        <img src="{{ session('card.cover_photo') ? asset(session('card.cover_photo')) : ($card->cover_image ? asset($card->cover_image) : asset('assets/images/icons/plus.svg')) }}"
+                            alt="cover photo" id="avatar2">
                     </div>
                     <span>Cover Photo</span>
                 </label>
