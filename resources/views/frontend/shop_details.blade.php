@@ -13,6 +13,63 @@
 @endsection
 
 @push('style')
+    {{-- <style>
+        .swiperThumbs {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            /* Center the swiper container */
+            align-items: center;
+            /* Vertically center the swiper */
+            width: 100%;
+            /* Ensure it spans full width */
+            height: 100%;
+            /* Ensure it spans full height */
+        }
+
+        #swiperThumbs {
+            display: flex;
+            justify-content: center;
+            /* Center the swiper-slide items */
+            align-items: center;
+            /* Vertically align the images */
+            gap: 10px;
+            /* Add space between the images if needed */
+        }
+
+        .swiper-slide img {
+            max-width: 100%;
+            /* Ensure images fit within their container */
+            height: auto;
+            /* Maintain aspect ratio */
+            object-fit: cover;
+            /* Optional: Ensure images cover the area of the swiper */
+        }
+
+        .swiper-prev,
+        .swiper-next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            /* Vertically center the buttons */
+            background: rgba(0, 0, 0, 0.5);
+            /* Optional: Add background color to the arrows */
+            padding: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .swiper-prev {
+            left: 10px;
+            /* Position the previous button on the left */
+        }
+
+        .swiper-next {
+            right: 10px;
+            /* Position the next button on the right */
+        }
+    </style> --}}
 @endpush
 @php
     $lang = checkFrontLanguageSession() ?? geDefaultLanguage()->iso_code;
@@ -43,7 +100,7 @@
                         {{-- <div class="swiper-button-next"></div> --}}
                         {{-- <div class="swiper-button-prev"></div> --}}
                     </div>
-                    <div thumbsSlider="" class=" swiper swiperThumbs">
+                    <div thumbsSlider="" id="swiperThumbs" class=" swiper swiperThumbs">
                         <div class="swiper-wrapper">
                             @foreach ($product->colors as $color)
                                 <div class="swiper-slide">
@@ -320,7 +377,6 @@
         $(".color-selector").change(function() {
             var selectedImage = $(this).data("image");
             var selectedColorId = $(this).data("id");
-            console.log(selectedColorId);
 
             var selectedColorName = $(this).data("name");
             var selectedColorPrice = $(this).data("price");

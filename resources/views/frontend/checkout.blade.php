@@ -54,10 +54,17 @@
                                 <div class="p-5">
                                     <div class="d-flex justify-content-between align-items-center mb-5">
                                         <h1 class="fw-bold mb-0">Shopping Cart</h1>
-                                        <h6 class="mb-0 text-muted"><span class="cart-items">
-                                                {{ session('cart') ? array_sum(array_column(session('cart'), 'quantity')) : 0 }}
-                                            </span>
-                                            item{{ array_sum(array_column(session('cart'), 'quantity')) > 1 ? 's' : '' }}
+                                        @php
+                                            $cart = session('cart');
+                                            $totalQuantity =
+                                                $cart && is_array($cart)
+                                                    ? array_sum(array_column($cart, 'quantity'))
+                                                    : 0;
+                                        @endphp
+
+                                        <h6 class="mb-0 text-muted">
+                                            <span class="cart-items">{{ $totalQuantity }}</span>
+                                            item{{ $totalQuantity > 1 ? 's' : '' }}
                                         </h6>
                                     </div>
                                     @forelse ($carts as $cart)
@@ -122,7 +129,7 @@
 
                                     <div class="d-flex justify-content-between mb-4">
                                         <h5 class="text-uppercase">
-                                            item{{ array_sum(array_column(session('cart'), 'quantity')) > 1 ? 's' : '' }}
+                                            item{{ $totalQuantity > 1 ? 's' : '' }}
                                             <span
                                                 class="cart-items">{{ session('cart') ? array_sum(array_column(session('cart'), 'quantity')) : 0 }}</span>
                                         </h5>

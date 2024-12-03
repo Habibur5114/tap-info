@@ -37,14 +37,16 @@
                 </div>
                 <div class="content_image position-relative mb-4 overflow-hidden text-center">
                     <div class="img_1">
-                        <a href="{{ route('frontend.shop', ['category'=>$row->product_cat_slug,'slug'=>$row->slug]) }}">
+                        <a
+                            href="{{ route('frontend.shop', ['category' => $row->product_cat_slug, 'slug' => $row->slug]) }}">
                             <img src="{{ asset($row->colors->first()->image) }}" class="product_image w-100 rounded"
                                 alt="First Image">
                         </a>
                     </div>
 
                     <div class="img_2">
-                        <a href="{{ route('frontend.shop', ['category'=>$row->product_cat_slug,'slug'=>$row->slug]) }}">
+                        <a
+                            href="{{ route('frontend.shop', ['category' => $row->product_cat_slug, 'slug' => $row->slug]) }}">
                             <img src="{{ asset($row->colors->skip(1)->first()->image ?? $row->colors->first()->image) }}"
                                 class="w-100 rounded" alt="Second Image">
                         </a>
@@ -52,12 +54,21 @@
 
                     {{-- Add to cart button --}}
                     <div class="add_to_cart position-absolute">
-                        <a href="#" class="btn btn-dark">Add to Cart</a>
+                        <form id="addToCartForm-{{ $row->id }}" class="addToCartForm"
+                            action="{{ route('frontend.addToCart') }}" method="post">
+                            @csrf
+                            <input type="hidden" name="product_id" value="{{ $row->id }}">
+                            <input type="hidden" name="color_id" value="{{ $row->colors?->first()->id }}">
+                            <input type="hidden" name="price" id="product-price" value="{{ $row->price }}">
+                            <input type="hidden" class="qty" id="qty_number" name="qty" readonly value="1">
+                            <button type="submit" class="btn btn-dark">Add to Cart</button>
+                        </form>
                     </div>
                 </div>
                 <div class="product_content">
                     <h3 class="mb-2">
-                        <a href="{{ route('frontend.shop', ['category'=>$row->product_cat_slug,'slug'=>$row->slug]) }}" class="title">
+                        <a href="{{ route('frontend.shop', ['category' => $row->product_cat_slug, 'slug' => $row->slug]) }}"
+                            class="title">
                             {{ $row->name }}
                         </a>
                     </h3>
@@ -69,8 +80,8 @@
                             <div class="form-check d-inline">
                                 <input class="form-check-input color-selector" type="radio"
                                     name="color_{{ $row->slug }}" id="color_{{ $color->id }}"
-                                    data-id="{{ $color->id }}" data-image="{{ asset($color->image) }}"
-                                    {{ $loop->first ? 'checked' : '' }}>
+                                    data-price="{{ $color->extra_price }}" data-id="{{ $color->id }}"
+                                    data-image="{{ asset($color->image) }}" {{ $loop->first ? 'checked' : '' }}>
                                 <label class="form-check-label" for="color_{{ $color->id }}"
                                     style="background-color: {{ $color->color_code }}">
                                 </label>
@@ -94,11 +105,17 @@
             const $product = $(this).closest('.single_product');
             const newImage = $(this).data('image');
             const colorId = $(this).data('id');
+            // var selectedColorId = $(this).data("id");
+
+            var selectedColorName = $(this).data("name");
+            var selectedColorPrice = $(this).data("price");
 
             const $productImage = $product.find('.product_image');
             if (newImage) {
                 $productImage.attr('src', newImage);
             }
+            $("input[name='price']").val(selectedColorPrice);
+            $("input[name='color_id']").val(colorId);
         });
 
         // Set initial image based on the first selected color
@@ -109,6 +126,39 @@
                 const newImage = $firstChecked.data('image');
                 $(this).find('.product_image').attr('src', newImage);
             }
+        });
+    });
+</script>
+<script>
+    $(document).ready(function() {
+        $('.addToCartForm').on('submit', function(e) {
+            e.preventDefault();
+            const $form = $(this);
+            const formData = $form.serialize();
+
+            $.ajax({
+                url: $form.attr('action'),
+                method: 'POST',
+                data: formData,
+                success: function(response) {
+                    toastr.success(response.success);
+                    $('#cart-count').text(response.cart_count);
+                    $form[0].reset();
+                },
+                error: function(xhr) {
+                    // Handle error response
+                    if (xhr.status === 422) {
+                        let errors = xhr.responseJSON.errors;
+                        let errorMessage = Object.values(errors).join('\n');
+                        toastr.error(errorMessage);
+                    } else if (xhr.status === 400) {
+                        let errorMessage = xhr.responseJSON.error || 'An error occurred.';
+                        toastr.error(errorMessage);
+                    } else {
+                        toastr.error('Something went wrong. Please try again.');
+                    }
+                }
+            });
         });
     });
 </script>
