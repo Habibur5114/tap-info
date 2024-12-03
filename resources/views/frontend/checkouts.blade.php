@@ -14,73 +14,11 @@
 
 @push('style')
     <style>
-        /* body {
-                                                                                                                                                                                                                                                                                                                                                height: 100vh;
-                                                                                                                                                                                                                                                                                                                                                overflow: hidden;
-                                                                                                                                                                                                                                                                                                                                            } */
-
-        .left-section {
-            overflow-y: auto;
-            height: 100vh;
-            padding: 20px;
-        }
-
-        .right-section {
-            background-color: #f8f9fa;
-            padding: 20px;
-            height: 100vh;
-            position: sticky;
-            top: 0;
-        }
-
         /* Styling the placeholder */
         ::placeholder {
             color: #888787 !important;
             font-weight: bold;
             /* Bold text */
-        }
-
-        .btn-custom-blue {
-            background-color: #275280;
-            /* Replace with your desired blue shade */
-            color: #fff;
-            /* White text */
-            border: none;
-            /* Remove border if needed */
-        }
-
-        .btn-custom-blue:hover {
-            background-color: #04284e;
-            /* Darker shade for hover effect */
-        }
-    </style>
-    <style>
-        .hr-with-text {
-            display: flex;
-            align-items: center;
-            text-align: center;
-            margin: 20px 0;
-        }
-
-        .hr-with-text::before,
-        .hr-with-text::after {
-            content: '';
-            flex: 1;
-            border-bottom: 1px solid #ccc;
-        }
-
-        .hr-with-text:not(:empty)::before {
-            margin-right: 10px;
-        }
-
-        .hr-with-text:not(:empty)::after {
-            margin-left: 10px;
-        }
-
-        .hr-with-text span {
-            color: #666;
-            font-weight: bold;
-            font-size: 14px;
         }
     </style>
 @endpush
@@ -102,7 +40,7 @@
                     <div class="col-md-8 m-5 p-5">
                         <form>
                             <div class="mb-3">
-                                <h3>Shipping Address</h3>
+                                <h3>Shipping Information</h3>
                                 <div class="row">
                                     <div class="col-md-6">
                                         <input type="text" class="form-control" id=""
@@ -158,26 +96,40 @@
                                 </div>
 
                             </div>
-                            <div class="mb-3">
-                                <label for="" class="form-label">Payment Method</label>
-                                <select class="form-select" id="">
-                                    <option selected>Select Pyment Method</option>
-                                    <option value="1">Stripe</option>
-                                    <option value="2">PayPal</option>
-                                    <option value="3">Cash on Delivery</option>
 
-                                </select>
+                            <div class="mb-3">
+                                <label class="form-label">Select Payment Method</label>
+                                <div class="d-flex">
+                                    <div class="form-check d-flex align-items-center m-3">
+                                        <input type="radio" class="form-check-input me-2" id="paypal"
+                                            name="payment-method" value="paypal" checked>
+                                        <label class="form-check-label d-flex align-items-center" for="paypal">
+                                            <img src="https://www.paypalobjects.com/webstatic/icon/pp258.png"
+                                                alt="PayPal" width="30" class="me-2 rounded-circle">
+                                            PayPal
+                                        </label>
+                                    </div>
+                                    <div class="form-check d-flex align-items-center m-3">
+                                        <input type="radio" class="form-check-input me-2" id="stripe"
+                                            name="payment-method" value="stripe">
+                                        <label class="form-check-label d-flex align-items-center" for="stripe">
+                                            <img src="https://stripe.com/img/v3/home/twitter.png" alt="Stripe"
+                                                width="30" class="me-2 rounded-circle">
+                                            Stripe
+                                        </label>
+                                    </div>
+                                    <div class="form-check d-flex align-items-center m-3">
+                                        <input type="radio" class="form-check-input me-2" id="cod"
+                                            name="payment-method" value="cod">
+                                        <label class="form-check-label d-flex align-items-center" for="cod">
+                                            {{-- <img src="https://via.placeholder.com/30?text=COD" alt="Cash on Delivery"
+                                                width="30" class="me-2 rounded-circle"> --}}
+                                            Cash on Delivery
+                                        </label>
+                                    </div>
+                                </div>
                             </div>
 
-                            {{-- <div class="mb-3">
-                                <label for="payment" class="form-label">Payment Method</label>
-                                <select class="form-select" id="payment">
-                                    <option selected>Select payment method</option>
-                                    <option value="1">Credit Card</option>
-                                    <option value="2">PayPal</option>
-                                    <option value="3">Cash on Delivery</option>
-                                </select>
-                            </div> --}}
                             <button type="submit" class="btn btn-lg btn-dark mt-4 p-2">Submit</button>
                         </form>
                     </div>
@@ -189,40 +141,54 @@
                     <div class="col-md-8">
                         <h2>Order Summary</h2>
                         <div class="p-5">
-                            <h3 class="fw-bold mb-5 mt-2 pt-1">Summary</h3>
-                            <hr class="my-4">
+                            {{-- <h3 class="fw-bold mb-5 mt-2 pt-1">Summary</h3> --}}
+                            @forelse ($carts as $cart)
+                                <div class="row mb-4 d-flex justify-content-between align-items-center"
+                                    style="font-size: 12px">
+                                    <div class="col-md-2 col-lg-2 col-xl-2 col-2">
+                                        <img
+                                            src="{{ asset($cart['color']['image'] ?? null) }}"
+                                            class="img-fluid rounded-3" width="50px" alt="Cotton T-shirt">
+                                    </div>
+                                    <div class="col-md-4 col-lg-4 col-xl-4 col-2 d-flex justify-content-between">
+                                        <div>
+                                            <p class="mb-0">{{ $cart['product']['name'] ?? null }}</p>
+                                            <small class="text-muted">{{ $cart['color']['name'] ?? null }}</small>
+                                        </div>
+                                        <p class="mx-1">x{{ $cart['quantity'] }}</p>
+                                    </div>
+
+                                    <div class="col-md-3 col-lg-3 col-xl-3 col-2 offset-lg-1">
+                                        <p class="mb-0">{{ getCurrencySymbol() }}
+                                            {{ number_format(@$cart['price'] * @$cart['quantity'], 2) }}
+                                        </p>
+                                    </div>
+                                </div>
+
+                            @empty
+                                <p class="text-center">Your Cart is empty</p>
+                            @endforelse
+                            <hr class="my-4 border-top border-dark">
 
                             <div class="d-flex justify-content-between mb-4">
-                                <h5 class="text-uppercase">
+                                <h6 class="text-uppercase">
                                     items
                                     <span
                                         class="cart-items">3</span>
-                                </h5>
-                                <h5>{{ getCurrencySymbol() }}
+                                </h6>
+                                <h6>{{ getCurrencySymbol() }}
                                     <sapn class="total-price">
                                         30.00
                                     </sapn>
-                                </h5>
+                                </h6>
                             </div>
 
                             <div class="d-flex justify-content-between mb-4">
-                                <h5 class="text-uppercase mb-3">Shipping Fee</h5>
-                                <h5 class=" mb-3">{{ getCurrencySymbol() }}
-                                    10.00</h5>
+                                <h6 class="text-uppercase mb-3">Shipping Fee</h6>
+                                <h6 class=" mb-3">{{ getCurrencySymbol() }}
+                                    10.00</h6>
                             </div>
-
-
-                            {{-- <h5 class="text-uppercase mb-3">Give code</h5>
-
-                                <div class="mb-5">
-                                    <div data-mdb-input-init class="form-outline">
-                                        <input type="text" id="form3Examplea2"
-                                            class="form-control form-control-lg" />
-                                        <label class="form-label" for="form3Examplea2">Enter your code</label>
-                                    </div>
-                                </div> --}}
-
-                            <hr class="my-4">
+                            <hr class="my-4 border-top border-dark">
 
                             <div class="d-flex justify-content-between mb-5">
                                 <h5 class="text-uppercase">Total price</h5>
