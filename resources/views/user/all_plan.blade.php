@@ -96,20 +96,23 @@
                                     </div>
 
                                     <div class="pricing-footer mt-auto text-center">
-                                        <a href="#" class="btn btn-outline-primary w-100">{{__('main.subscribe_now')}}</a>
+                                        <a href="{{route('user.checkout', $item->id)}}" class="btn btn-outline-primary w-100">
+                                            {{__('main.subscribe_now')}}
+                                        </a>
                                     </div>
                                 </div>
                             </div>
                         @endforeach
                     </div>
                 </div>
-
-
             </div>
         </div>
     </div>
+
     <!-- ======================= Setting end  ============================ -->
 @endsection
 
 @push('script')
+
+
 @endpush

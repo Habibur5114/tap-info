@@ -553,6 +553,12 @@ return [
     'plan_already_exists' => 'This plan is already used can not delete this plan',
     'allPlans' => 'All Plans',
     'subscribe_now' => 'Subscribe Now',
+    'payment_methods' => 'Payment Methods',
+    'pay_with_stripe' => 'Pay with Stripe',
+    'pay_with_paypal' => 'Pay with PayPal',
+    'proceed_to_payment' => 'Proceed to Payment',
+    'failed_to_retrieve_payment_approval_link' => 'Failed to retrieve payment approval link',
+    'something_went_wrong_with_the_PayPal_payment' => 'Something went wrong with the PayPal payment',
 
 
 
