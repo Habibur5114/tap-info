@@ -44,38 +44,41 @@
             <div class="col-12 col-md-7 left-section order-2 order-md-1">
                 <div class="row justify-content-center justify-content-md-end">
                     <div class="col-12 col-md-8 m-3 p-4">
-                        <form>
+                        <form action="{{ route('frontend.storeOrder') }}" method="post">
+                            @csrf
                             <div class="mb-3">
                                 <h3>Shipping Information</h3>
                                 <div class="row">
                                     <div class="col-12 col-md-6">
-                                        <input type="text" class="form-control" placeholder="First Name">
+                                        <input type="text" class="form-control" name="shipping_fname"
+                                            placeholder="First Name">
                                     </div>
                                     <div class="col-12 col-md-6 mt-3 mt-md-0">
-                                        <input type="text" class="form-control" placeholder="Last Name">
+                                        <input type="text" class="form-control" name="shipping_lname"
+                                            placeholder="Last Name">
                                     </div>
                                 </div>
                             </div>
                             <div class="mb-3">
-                                <textarea class="form-control" rows="2" placeholder="Address"></textarea>
+                                <textarea class="form-control" rows="2" name="shipping_address" placeholder="Address"></textarea>
                             </div>
                             <div class="mb-3">
                                 <div class="row">
                                     <div class="col-12 col-md-6">
                                         <label for="" class="form-label">Country</label>
-                                        <select class="form-select">
+                                        <select class="form-select" name="shipping_country">
                                             <option selected disabled>Select Country</option>
                                             @foreach ($countries as $item)
-                                                <option value="{{ $item->id }}">{{ $item->name }}</option>
+                                                <option value="{{ $item->name }}">{{ $item->name }}</option>
                                             @endforeach
                                         </select>
                                     </div>
                                     <div class="col-12 col-md-6 mt-3 mt-md-0">
                                         <label for="" class="form-label">City</label>
-                                        <select class="form-select">
+                                        <select class="form-select" name="shipping_city">
                                             <option selected disabled>Select City</option>
                                             @foreach ($cities as $item)
-                                                <option value="{{ $item->id }}">{{ $item->name }}</option>
+                                                <option value="{{ $item->name }}">{{ $item->name }}</option>
                                             @endforeach
                                         </select>
                                     </div>
@@ -84,10 +87,12 @@
                             <div class="mb-3">
                                 <div class="row">
                                     <div class="col-12 col-md-6">
-                                        <input type="text" class="form-control" placeholder="Postal Code">
+                                        <input type="text" class="form-control" name="shipping_postcode"
+                                            placeholder="Postal Code">
                                     </div>
                                     <div class="col-12 col-md-6 mt-3 mt-md-0">
-                                        <input type="number" class="form-control" placeholder="Phone">
+                                        <input type="number" name="shipping_phone" class="form-control"
+                                            placeholder="Phone">
                                     </div>
                                 </div>
                             </div>
@@ -121,27 +126,55 @@
                                     </div>
                                 </div>
                             </div>
-                            <button type="submit" class="btn btn-lg btn-dark mt-4 w-100">Submit</button>
+                            <input type="hidden" name="type" value="1">
+                            <input type="hidden" name="order_date" value="{{ \Carbon\Carbon::now() }}">
+                            <input type="hidden" name="user_id" value="{{ auth()->user()->id }}">
+                            <input type="hidden" name="quantity" value="{{ $totalQuantity }}">
+                            <input type="hidden" name="total_price"
+                                value="{{ $carts->sum(fn($cart) => $cart['price'] * $cart['quantity']) }}">
+                            <input type="hidden" name="grand_total_price"
+                                value="{{ $carts->sum(fn($cart) => $cart['price'] * $cart['quantity']) + $shipping_cost }}">
+
+                            @foreach ($carts as $index => $cart)
+                                <input type="hidden" name="order_details[{{ $index }}][product_id]"
+                                    value="{{ $cart['product']['id'] }}">
+                                <input type="hidden" name="order_details[{{ $index }}][product_name]"
+                                    value="{{ $cart['product']['name'] }}">
+                                <input type="hidden" name="order_details[{{ $index }}][product_color_id]"
+                                    value="{{ $cart['color']['id'] }}">
+                                <input type="hidden" name="order_details[{{ $index }}][product_color_name]"
+                                    value="{{ $cart['color']['name'] }}">
+                                <input type="hidden" name="order_details[{{ $index }}][quantity]"
+                                    value="{{ $cart['quantity'] }}">
+                                <input type="hidden" name="order_details[{{ $index }}][line_price]"
+                                    value="{{ $cart['price'] }}">
+                                <input type="hidden" name="order_details[{{ $index }}][total_price]"
+                                    value="{{ $cart['price'] * $cart['quantity'] }}">
+                            @endforeach
+                            <button type="submit" class="btn btn-lg btn-primary mt-4 w-100">Submit</button>
                         </form>
                     </div>
                 </div>
             </div>
-            <div class="col-12 col-md-5 right-section order-1 order-md-2" style="background-color: #e1dfec;">
+            <div class="col-12 col-md-5 right-section order-1 order-md-2 bg-body-tertiary">
                 <div class="row justify-content-start">
                     <div class="col-12 col-md-9">
-                        <h3 class="mx-3 p-3">Order Summary</h3>
                         <div class="p-4">
+                            <h3 class=" my-4">Order Summary</h3>
                             @forelse ($carts as $cart)
-                                <div class="row mb-4 d-flex justify-content-between align-items-center"
-                                    style="font-size: 12px">
+                                <div class="row mb-4 d-flex justify-content-between align-items-center">
                                     <div class="col-3">
                                         <img src="{{ asset($cart['color']['image'] ?? null) }}"
                                             class="img-fluid rounded-3" width="50px" alt="Product Image">
                                     </div>
                                     <div class="col-5">
-                                        <p class="mb-0">{{ $cart['product']['name'] ?? null }}</p>
-                                        <small class="text-muted">{{ $cart['color']['name'] ?? null }}</small>
-                                        <p>x{{ $cart['quantity'] }}</p>
+                                        <div class="d-flex justify-content-between">
+                                            <div class="">
+                                                <p class="mb-0">{{ $cart['product']['name'] ?? null }}</p>
+                                                <small class="text-muted">{{ $cart['color']['name'] ?? null }}</small>
+                                            </div>
+                                            <p>x{{ $cart['quantity'] }}</p>
+                                        </div>
                                     </div>
                                     <div class="col-4 text-end">
                                         <p class="mb-0">{{ getCurrencySymbol() }}

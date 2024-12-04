@@ -102,21 +102,19 @@
     $(document).ready(function() {
         // Handle color change
         $('.color-selector').on('change', function() {
-            // const $product = $(this).closest('.single_product');
+            const $product = $(this).closest('.single_product');
             const newImage = $(this).data('image');
-            // const colorId = $(this).data('id');
-            const $product = $form.closest('.single_product'); // Get the product container
-            const selectedColorId = $product.find('.color-selector:checked').data('id');
-            var selectedColorName = $product.find('.color-selector:checked').data('name');
-            var selectedColorPrice = $product.find('.color-selector:checked').data('price');
+            const colorId = $(this).data('id');
+            const selectedColorName = $(this).data('name');
+            const selectedColorPrice = $(this).data('price');
 
-            // var selectedColorName = $(this).data("name");
-            // var selectedColorPrice = $(this).data("price");
-
+            // Update product image
             const $productImage = $product.find('.product_image');
             if (newImage) {
                 $productImage.attr('src', newImage);
             }
+
+            // Update hidden fields for price and color
             $("input[name='price']").val(selectedColorPrice);
             $("input[name='color_id']").val(colorId);
         });
@@ -128,10 +126,15 @@
             if ($firstChecked.length) {
                 const newImage = $firstChecked.data('image');
                 $(this).find('.product_image').attr('src', newImage);
+
+                // Set initial price and color data
+                $("input[name='price']").val($firstChecked.data('price'));
+                $("input[name='color_id']").val($firstChecked.data('id'));
             }
         });
     });
 </script>
+
 <script>
     $(document).ready(function() {
         $('.addToCartForm').on('submit', function(e) {
