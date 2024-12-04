@@ -445,6 +445,7 @@ Route::middleware('setLanguage')->group(function () {
             Route::post('/store', [PlanController::class, 'store'])->name('store');
             Route::get('/edit/{id}', [PlanController::class, 'edit'])->name('edit');
             Route::post('/update/{id}', [PlanController::class, 'update'])->name('update');
+            Route::get('/view/{id}', [PlanController::class, 'view'])->name('view');
             Route::get('/delete/{id}', [PlanController::class, 'delete'])->name('delete');
         });
 

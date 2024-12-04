@@ -161,7 +161,7 @@ class OnboardingController extends Controller
         try {
             $card               = new Card();
             $card->user_id      = $user->id;
-            $card->card_name    = 'Personal';
+            $card->card_name    = 'Professional';
             $card->url_alias    = uniqid();
             $card->first_name   = $form1['first_name'];
             $card->last_name    = $form1['last_name'];
@@ -171,6 +171,7 @@ class OnboardingController extends Controller
             $card->company      = $form2['company'];
             $card->location     = $form2['location'];
             $card->template_id  = '1';
+            $card->card_color   = '#8f60DE';
 
             if (isset($form3['photo'])) {
                 $card->profile_image = $form3['photo'];
@@ -181,23 +182,23 @@ class OnboardingController extends Controller
 
 
             // work
-            $workCard = new Card();
-            $workCard->user_id      = $user->id;
-            $workCard->card_name    = 'Work';
-            $workCard->url_alias    = uniqid();
-            $workCard->first_name   = $form1['first_name'];
-            $workCard->last_name    = $form1['last_name'];
-            $workCard->phone        = $form1['phone_number'];
-            $workCard->country_code = $form1['dial_code'];
-            $workCard->job_title    = $form2['job_title'];
-            $workCard->company      = $form2['company'];
-            $workCard->location     = $form2['location'];
-            $workCard->template_id  = '1';
-            $workCard->status       = 1;
-            if (isset($form3['photo'])) {
-                $workCard->profile_image = $form3['photo'];
-            }
-            $workCard->save();
+            // $workCard = new Card();
+            // $workCard->user_id      = $user->id;
+            // $workCard->card_name    = 'Work';
+            // $workCard->url_alias    = uniqid();
+            // $workCard->first_name   = $form1['first_name'];
+            // $workCard->last_name    = $form1['last_name'];
+            // $workCard->phone        = $form1['phone_number'];
+            // $workCard->country_code = $form1['dial_code'];
+            // $workCard->job_title    = $form2['job_title'];
+            // $workCard->company      = $form2['company'];
+            // $workCard->location     = $form2['location'];
+            // $workCard->template_id  = '1';
+            // $workCard->status       = 1;
+            // if (isset($form3['photo'])) {
+            //     $workCard->profile_image = $form3['photo'];
+            // }
+            // $workCard->save();
 
 
             Session::forget('card');

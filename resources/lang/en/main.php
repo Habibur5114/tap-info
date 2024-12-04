@@ -537,6 +537,22 @@ return [
     'card_update_success' => 'Card updated successfully',
     'card_settings' => 'Card Settings',
     'checkout' => 'Checkout',
+    'add_more' => 'Add More',
+    'view_plan' => 'View Plan',
+    'plan_features' => 'Plan Features',
+    'plan_details' => 'Plan Details',
+    'sl' => 'Sl',
+    'featured_image' => 'Featured Image',
+    'post_title' => 'Post Title',
+    'plan_create_error' => 'An unexpected error occured while create plan',
+    'plan_create_success' => 'Plan created successfully',
+    'plan_update_error' => 'An unexpected error occured while update plan',
+    'plan_update_success' => 'Plan updated successfully',
+    'plan_delete_error' => 'An unexpected error occured while delete plan',
+    'plan_delete_success' => 'Plan deleted successfully',
+    'plan_already_exists' => 'This plan is already used can not delete this plan',
+    'allPlans' => 'All Plans',
+    'subscribe_now' => 'Subscribe Now',
 
 
 
