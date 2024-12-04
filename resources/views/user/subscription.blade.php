@@ -38,9 +38,9 @@
                                         </div>
                                         <div>
                                             <div>
-                                                <button class="btn btn-light rounded-pill px-4 border-1 text-dark">
+                                                <a href="{{route('user.allPlan')}}" class="btn btn-light rounded-pill px-4 border-1 text-dark">
                                                     {{ __('main.upgrade') }}
-                                                </button>
+                                                </a>
                                             </div>
                                         </div>
                                     </div>

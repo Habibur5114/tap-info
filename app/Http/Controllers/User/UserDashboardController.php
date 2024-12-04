@@ -205,6 +205,12 @@ class UserDashboardController extends Controller
         $title = __('main.subscription');
         return view('user.subscription', compact('title'));
     }
+    public function allPlan()
+    {
+        $data['title'] = __('main.allPlans');
+        $data['plans']          = Plan::with('features')->where('status', '1')->orderBy('order_number','asc')->get();
+        return view('user.all_plan', $data);
+    }
     public function brand()
     {
         $title = __('main.brand');

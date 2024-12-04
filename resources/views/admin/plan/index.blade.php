@@ -60,7 +60,7 @@
                                                     {{ $row->name }}
                                                     ({{ $row->frequency == 1 ? 'Monthly' : 'Yearly' }})
                                                 </td>
-                                                <td>{{ $row->currency }}{{ number_format($row->price, 2) }}</td>
+                                                <td>{{getCurrencySymbol()}} {{ $row->currency }}{{ number_format($row->price, 2) }}</td>
                                                 <td>{{ $row->no_of_vcards }}</td>
                                                 <td>{{ $row->day }} {{ __('main.days') }}</td>
                                                 <td>{{ $row->digital_wallet == 1 ? __('main.yes') : __('main.no') }}</td>
@@ -68,9 +68,9 @@
                                                 <td>{{ $row->analytics == 1 ? __('main.yes') : __('main.no') }}</td>
                                                 <td>
                                                     @if ($row->status == 1)
-                                                        <span class="badge badge-success">{{ __('main.active') }}</span>
+                                                        <span class="text-success">{{ __('main.active') }}</span>
                                                     @else
-                                                        <span class="badge badge-danger">{{ __('main.deactive') }}</span>
+                                                        <span class="text-danger">{{ __('main.deactive') }}</span>
                                                     @endif
                                                 </td>
                                                 <td>
@@ -80,14 +80,24 @@
                                                             {{ __('main.actions') }}
                                                         </button>
                                                         <div class="dropdown-menu">
+                                                            @if (Auth::user()->can('admin.plan.view'))
+                                                                <a href="{{ route('admin.plan.view', $row->id) }}"
+                                                                    class="dropdown-item">
+                                                                    <i class="fa-solid fa-eye"></i> {{__('main.view')}}
+                                                                </a>
+                                                            @endif
                                                             @if (Auth::user()->can('admin.plan.edit'))
                                                                 <a href="{{ route('admin.plan.edit', $row->id) }}"
-                                                                    class="dropdown-item">{{ __('main.edit') }}</a>
+                                                                    class="dropdown-item">
+                                                                    <i class="fa-regular fa-pen-to-square"></i> {{ __('main.edit') }}
+                                                                </a>
                                                             @endif
                                                             @if (Auth::user()->can('admin.plan.delete'))
                                                                 <a href="{{ route('admin.plan.delete', $row->id) }}"
                                                                     id="deleteData"
-                                                                    class="dropdown-item">{{ __('main.delete') }}</a>
+                                                                    class="dropdown-item">
+                                                                    <i class="fa-solid fa-trash-can"></i> {{__('main.delete')}}
+                                                                </a>
                                                             @endif
                                                         </div>
                                                     </div>

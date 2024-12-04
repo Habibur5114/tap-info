@@ -68,7 +68,7 @@ Route::middleware('setLanguage')->group(function () {
     Route::get('cart-view', [CartController::class, 'showCart'])->name('frontend.showCart');
     Route::post('/cart/update', [CartController::class, 'updateQuantity'])->name('cart.update');
     Route::post('/cart/delete', [CartController::class, 'delete'])->name('cart.delete');
-    
+
     Route::get('checkout', [CheckoutController::class, 'checkout'])->name('frontend.checkout')->middleware('auth');
 
 
@@ -136,6 +136,7 @@ Route::middleware('setLanguage')->group(function () {
             Route::get('/setting/exportContacts', [UserDashboardController::class, 'exportContacts'])->name('exportContacts');
             Route::post('/export-contacts/mail', [UserDashboardController::class, 'export'])->name('export.contacts');
             Route::get('/setting/subscription', [UserDashboardController::class, 'subscription'])->name('subscription');
+            Route::get('/setting/plans', [UserDashboardController::class, 'allPlan'])->name('allPlan');
             Route::get('/setting/branding', [UserDashboardController::class, 'brand'])->name('brand');
             Route::get('/setting/products', [UserDashboardController::class, 'product'])->name('product');
             Route::post('/profile/update', [UserDashboardController::class, 'profileUpdate'])->name('profile.update');

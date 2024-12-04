@@ -2,27 +2,24 @@
 @section('plan', 'active')
 
 @section('title') {{ $title ?? '' }} @endsection
+
+@push('style')
+<style>
+    button.removeOldFeature.btn.btn-danger.btn-sm {
+        border-radius: 0px 5px 5px 0px;
+        padding: 0px 12px;
+    }
+    button.removeFeature.btn.btn-danger.btn-sm {
+        border-radius: 0px 6px 5px 0px;
+        padding: 0px 12px;
+    }
+</style>
+
+@endpush
 @section('content')
     <div class="content-wrapper">
-        <div class="content-header">
-            <div class="container-fluid">
-                <div class="row mb-2">
-                    <div class="col-sm-6">
-                        <h1 class="m-0">{{ $title ?? __('main.edit_plan') }}</h1>
-                    </div>
-                    <div class="col-sm-6">
-                        <ol class="breadcrumb float-sm-right">
-                            <li class="breadcrumb-item"><a
-                                    href="{{ route('admin.dashboard') }}">{{ __('main.dashboard') }}</a></li>
-                            <li class="breadcrumb-item active">{{ __('main.edit_plan') }}</li>
-                        </ol>
-                    </div>
-                </div>
-            </div>
-        </div>
-
         <div class="content">
-            <div class="container-fluid">
+            <div class="container-fluid pt-3">
                 <div class="row">
                     <div class="col-12">
                         <div class="card">
@@ -40,17 +37,17 @@
                             <div class="card-body">
                                 <form method="POST" action="{{ route('admin.plan.update', $row->id) }}">
                                     @csrf
-                                    <div class="row d-flex align-items-center justify-content-center">
-                                        <div class="col-xl-6">
-                                            <div class="row">
-                                                <div class="col-6">
+                                    <div class="row d-flex align-items-center justify-content-between">
+                                        <div class="col-xl-12">
+                                            <div class="row" >
+                                                <div class="col-4">
                                                     <div class="form-group">
                                                         <label for="" class="form-label">{{ __('main.plan_name') }}<span class="text-danger">*</span></label>
                                                         <input type="text" name="name" id="" placeholder="{{ __('main.plan_name') }}" class="form-control" value="{{ $row->name }}" required>
                                                     </div>
                                                 </div>
-                                           
-                                                <div class="col-6">
+
+                                                <div class="col-4">
                                                     <div class="form-group">
                                                         <label for=""
                                                             class="form-label">{{ __('main.no_of_vcards') }} <span
@@ -60,8 +57,8 @@
                                                             class="form-control" value="{{ $row->no_of_vcards }}" required>
                                                     </div>
                                                 </div>
-                                               
-                                                <div class="col-6">
+
+                                                <div class="col-4">
                                                     <div class="form-group">
                                                         <label for=""
                                                             class="form-label">{{ __('main.plan_price') }} <span
@@ -72,7 +69,7 @@
                                                     </div>
                                                 </div>
 
-                                                <div class="col-6">
+                                                <div class="col-4">
                                                     <div class="form-group">
                                                         <label for="" class="form-label">{{ __('main.plan_type') }}
                                                             <span
@@ -90,7 +87,7 @@
                                                         </select>
                                                     </div>
                                                 </div>
-                                                <div class="col-6">
+                                                <div class="col-4">
                                                     <div class="form-group">
                                                         <label for="" class="form-label">{{ __('main.days') }}
                                                             <span
@@ -100,7 +97,7 @@
                                                             class="form-control" value="{{ $row->day }}" required>
                                                     </div>
                                                 </div>
-                                                <div class="col-6">
+                                                <div class="col-4">
                                                     <div class="form-group">
                                                         <label for=""
                                                             class="form-label">{{ __('main.digital_wallet') }}</label>
@@ -117,7 +114,7 @@
                                                         </select>
                                                     </div>
                                                 </div>
-                                                <div class="col-6">
+                                                <div class="col-4">
                                                     <div class="form-group">
                                                         <label for=""
                                                             class="form-label">{{ __('main.self_branding') }}</label>
@@ -134,7 +131,7 @@
                                                         </select>
                                                     </div>
                                                 </div>
-                                                <div class="col-6">
+                                                <div class="col-4">
                                                     <div class="form-group">
                                                         <label for=""
                                                             class="form-label">{{ __('main.analytics') }}</label>
@@ -151,7 +148,7 @@
                                                         </select>
                                                     </div>
                                                 </div>
-                                                <div class="col-6">
+                                                <div class="col-4">
                                                     <div class="form-group">
                                                         <label for=""
                                                             class="form-label">{{ __('main.order_number') }}</label>
@@ -160,7 +157,7 @@
                                                             class="form-control" value="{{ $row->order_number }}">
                                                     </div>
                                                 </div>
-                                                <div class="col-6">
+                                                <div class="col-4">
                                                     <div class="form-group">
                                                         <label for=""
                                                             class="form-label">{{ __('main.status') }}</label>
@@ -175,6 +172,31 @@
                                                     </div>
                                                 </div>
                                                 <div class="col-12">
+                                                    <div class="form-group" id="oldFeature">
+                                                        <div class="row" id="plan_field">
+                                                            @foreach ($features as $feature)
+                                                                <div class="col-4 externalField mb-3">
+                                                                    <label for="" class="form-label">{{ __('main.feature') }} </label>
+                                                                    <div class="input-group">
+                                                                        <input type="text" name="feature_name[]" id="feature_name"
+                                                                            value="{{ $feature->feature_name }}" class="form-control"
+                                                                            placeholder="{{ __('main.feature') }}" required>
+                                                                        <button type="button"
+                                                                            class="removeOldFeature btn btn-danger btn-sm">
+                                                                            <i class="fa fa-times"></i>
+                                                                        </button>
+                                                                    </div>
+                                                                </div>
+                                                            @endforeach
+                                                        </div>
+                                                        <div class="mt-1">
+                                                            <button type="button"
+                                                                class="addMoreFeature btn btn-xs btn-primary p-2"><i class="fa fa-plus"></i> {{ __('main.add_more_feature') }}</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                {{-- <div class="col-4">
                                                     <div class="form-group" id="oldFeature">
                                                         @foreach ($features as $feature)
                                                             <div class="row d-flex externalField mb-3">
@@ -192,7 +214,7 @@
                                                                         <i class="fa fa-times"></i>
                                                                     </button>
                                                                 </div>
-                                                               
+
                                                             </div>
                                                         @endforeach
                                                         <div class="text-right mt-1">
@@ -200,15 +222,12 @@
                                                                 class="addMoreFeature btn btn-xs btn-primary">{{ __('main.add_more_feature') }}</button>
                                                         </div>
                                                     </div>
-                                                </div>
-                                            </div>
-                                            <div class="">
-                                                <div id="plan_field" class="row"></div>
+                                                </div> --}}
                                             </div>
                                             <div class="col-12">
-                                                <div class="mt-4 text-center">
+                                                <div class="mt-4">
                                                     <button type="submit"
-                                                        class="btn btn-success">{{ __('main.update') }}</button>
+                                                        class="btn btn-primary">{{ __('main.update') }}</button>
                                                 </div>
                                             </div>
                                         </div>
@@ -228,22 +247,18 @@
         $(document).ready(function() {
             $('body').on('click', '.addMoreFeature', function() {
                 var input = `
-                <div class="col-12 externalField">
-                    <div class="form-group">
-                        <div class="row d-flex">
-                            <div class="col-12">
-                                <label for="" class="form-label">{{ __('main.feature') }} (English)</label>
+               <div class="col-4 externalField">
+                        <div class="form-group">
+                            <label for="" class="form-label">{{__('main.feature')}}</label>
+                            <div class="input-group">
                                 <input type="text" name="feature_name[]" id="feature_name" required
-                                    class="form-control" placeholder="{{ __('main.feature') }}">
-                                    <button type="button" class="removeFeature btn rounded-0 border-0 btn-danger btn-sm py-0 px-2">
-                                            <i class="fa fa-times"></i>
-                                        </button>
+                                    class="form-control" placeholder="{{__('main.feature')}}">
+                                <button type="button" class="removeFeature btn btn-danger btn-sm">
+                                    <i class="fa fa-times"></i>
+                                </button>
                             </div>
-                            
                         </div>
-
                     </div>
-                </div>
                 `;
                 $('#plan_field').append(input);
             });
