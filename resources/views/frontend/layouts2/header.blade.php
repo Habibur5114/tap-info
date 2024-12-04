@@ -260,7 +260,7 @@
                                         font-size: 12px;
                                     }
                                 </style>
-                                <a href="{{ route('frontend.showCart') }}" class="btn btn-primary">
+                                <a href="{{ route('frontend.showCart') }}" class="btn btn-outline-info p-2">
                                     <i class="fa-solid fa-cart-shopping"></i>
                                     <span id="cart-count"
                                         class="badge bg-danger notification {{ session('cart') && array_sum(array_column(session('cart'), 'quantity')) > 0 ? '' : 'd-none' }}">

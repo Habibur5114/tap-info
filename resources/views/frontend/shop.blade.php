@@ -102,13 +102,16 @@
     $(document).ready(function() {
         // Handle color change
         $('.color-selector').on('change', function() {
-            const $product = $(this).closest('.single_product');
+            // const $product = $(this).closest('.single_product');
             const newImage = $(this).data('image');
-            const colorId = $(this).data('id');
-            // var selectedColorId = $(this).data("id");
+            // const colorId = $(this).data('id');
+            const $product = $form.closest('.single_product'); // Get the product container
+            const selectedColorId = $product.find('.color-selector:checked').data('id');
+            var selectedColorName = $product.find('.color-selector:checked').data('name');
+            var selectedColorPrice = $product.find('.color-selector:checked').data('price');
 
-            var selectedColorName = $(this).data("name");
-            var selectedColorPrice = $(this).data("price");
+            // var selectedColorName = $(this).data("name");
+            // var selectedColorPrice = $(this).data("price");
 
             const $productImage = $product.find('.product_image');
             if (newImage) {

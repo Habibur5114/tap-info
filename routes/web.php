@@ -69,7 +69,7 @@ Route::middleware('setLanguage')->group(function () {
     Route::post('/cart/update', [CartController::class, 'updateQuantity'])->name('cart.update');
     Route::post('/cart/delete', [CartController::class, 'delete'])->name('cart.delete');
     
-    Route::get('checkout', [CheckoutController::class, 'checkout'])->name('frontend.checkout');
+    Route::get('checkout', [CheckoutController::class, 'checkout'])->name('frontend.checkout')->middleware('auth');
 
 
     Route::get('help-center', [HomeController::class, 'helpCenter'])->name('frontend.help.center');
