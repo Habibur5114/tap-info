@@ -20,6 +20,7 @@ use App\Http\Controllers\User\CardController;
 use App\Http\Controllers\User\OnboardingController;
 use App\Http\Controllers\User\ContactController;
 use App\Http\Controllers\User\EmailSignaturesController;
+use App\Http\Controllers\User\PaymentController;
 use App\Http\Controllers\User\SupportController;
 use App\Http\Controllers\User\TransactionController;
 use App\Http\Controllers\User\UserDashboardController;
@@ -137,6 +138,7 @@ Route::middleware('setLanguage')->group(function () {
             Route::post('/export-contacts/mail', [UserDashboardController::class, 'export'])->name('export.contacts');
             Route::get('/setting/subscription', [UserDashboardController::class, 'subscription'])->name('subscription');
             Route::get('/setting/plans', [UserDashboardController::class, 'allPlan'])->name('allPlan');
+            Route::get('/setting/checkout/{plan_id}', [UserDashboardController::class, 'checkout'])->name('checkout');
             Route::get('/setting/branding', [UserDashboardController::class, 'brand'])->name('brand');
             Route::get('/setting/products', [UserDashboardController::class, 'product'])->name('product');
             Route::post('/profile/update', [UserDashboardController::class, 'profileUpdate'])->name('profile.update');
@@ -214,6 +216,11 @@ Route::middleware('setLanguage')->group(function () {
             Route::group(['as' => 'analytics.', 'prefix' => 'analytics'], function () {
                 Route::get('/', [CardController::class, 'analytics'])->name('index');
             });
+
+            // Route::post('/process-payment', [PaymentController::class, 'processPayment'])->name('process.payment');
+            // Route::get('/payment-paypalsuccess', [PaymentController::class, 'paypalSuccess'])->name('payment.paypalSuccess');
+            // Route::get('/payment-stripesuccess', [PaymentController::class, 'stripeSuccess'])->name('payment.stripeSuccess');
+            // Route::get('/payment-cancel', [PaymentController::class, 'paymentCancel'])->name('payment.cancel');
         });
     });
 

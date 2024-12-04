@@ -211,6 +211,12 @@ class UserDashboardController extends Controller
         $data['plans']          = Plan::with('features')->where('status', '1')->orderBy('order_number','asc')->get();
         return view('user.all_plan', $data);
     }
+    public function checkout($planId)
+    {
+        $data['title'] = __('main.checkout');
+        $data['planId'] = $planId;
+        return view('user.checkout', $data);
+    }
     public function brand()
     {
         $title = __('main.brand');
