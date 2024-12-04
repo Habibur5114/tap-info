@@ -659,12 +659,12 @@ hr.divider {
     box-shadow: none !important;
 }
 
-.card_create_form .tab-content {
+/* .card_create_form .tab-content {
     height: 763px;
     overflow: hidden;
     overflow-y: auto;
     padding-bottom: 46px;
-}
+} */
 
 .card_shape .form-check-label {
     width: 100px;
