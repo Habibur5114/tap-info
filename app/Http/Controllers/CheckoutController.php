@@ -11,8 +11,9 @@ use App\Models\Products;
 use App\Models\Setting;
 use Brian2694\Toastr\Facades\Toastr;
 use Illuminate\Http\Request;
-use Stripe\Stripe;
-use Stripe\Token;
+use Session;
+use Stripe;
+use Illuminate\Support\Facades\DB;
 use Stripe\Charge;
 
 class CheckoutController extends Controller
@@ -91,34 +92,42 @@ class CheckoutController extends Controller
 
     private function processStripePayment(Request $request)
     {
-        \Stripe\Stripe::setApiKey(env('STRIPE_KEY'));
-    
-        // Get the token from the form submission
-        $stripeToken = $request->stripeToken;
-        if (!$stripeToken) {
-            return redirect()->route('payment.failed')->with('error', 'Payment token missing.');
-        }
-    
         try {
-            $charge = \Stripe\Charge::create([
-                'amount' => $request->grand_total_price * 100, // Amount in cents
-                'currency' => 'usd',
-                'description' => 'Order Payment',
-                'source' => $stripeToken, // This is the key change
+
+            $stripe = new \Stripe\StripeClient(config('services.stripe.secret'));
+            $response = $stripe->checkout->sessions->create([
+                'line_items' => [
+                    [
+                        'price_data' => [
+                            'currency' => 'USD',
+                            'product_data' => [
+                                'price_id' => $request->product_id,
+                            ],
+                            'unit_amount' => $request->grand_total_price * 100,
+                        ],
+                        'quantity' => $request->quantity,
+                    ],
+                ],
+                'mode' => 'payment',
+                'success_url' => route('payment.success').'session_id={CHECKOUT_SESSION_ID}',
+                'cancel_url' => route('cancel'),
             ]);
+            dd($response);
     
-            // Check if the payment was successful
-            if ($charge->status == 'succeeded') {
-                return $this->storeOrderInDatabase($request);
-            } else {
-                return redirect()->route('payment.failed')->with('error', 'Stripe payment failed.');
-            }
+            // if ($charge->status === 'succeeded') {
+            //     Session::flash('success', 'Payment successful!');
+            //     return $this->storeOrderInDatabase($request);
+            // } else {
+            //     return redirect()->route('payment.failed')->with('error', 'Stripe payment failed.');
+            // }
         } catch (\Exception $e) {
             dd($e);
-            // Handle errors and show a meaningful message
+            \Log::error('Stripe Payment Error: ' . $e->getMessage());
             return redirect()->route('payment.failed')->with('error', 'Payment failed: ' . $e->getMessage());
         }
     }
+    
+    
     
 
     
