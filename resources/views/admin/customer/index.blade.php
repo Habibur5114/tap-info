@@ -144,6 +144,13 @@
                                                                 </a>
 
                                                                 @endif
+                                                                <li>
+                                                                    <a href="javascript:void(0);" class="dropdown-item open-subscription-modal"
+                                                                        style="font-size: 16px;"  data-bs-toggle="modal" data-bs-target="#subscription_modal" data-id="{{ $row->id }}">
+                                                                        <i class="fa-solid fa-cubes"></i>
+                                                                        Subscription
+                                                                    </a>
+                                                                </li>
 
                                                                 @if (Auth::user()->can('admin.customer.edit'))
                                                                     <a href="{{ route('admin.customer.edit', $row->id) }}"
@@ -217,6 +224,20 @@
         </div>
     </div>
 
+    <div class="modal fade" id="subscription_modal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">Subscription</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="modal_body"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
 
 
 @endsection
@@ -240,6 +261,38 @@
         $(document).ready(function(){
             $('#search').on('change', function() {
                 $('#filter_form').submit();
+            });
+        });
+
+        $(document).on('click', '.open-subscription-modal', function() {
+            let id = $(this).data('id');
+
+            $.get('customer/subscription/' + id, function(response) {
+                // Inject the fetched HTML content into the modal body
+                $('#modal_body').html(response.html);
+                // Show the modal
+                $('#subscription_modal').modal('show');
+
+                $('#plan_id').off('change').on('change', function () {
+                    const selectedOption = $(this).find(':selected');
+                    // console.log(selectedOption);
+
+                    const duration = selectedOption.attr('data-duration');
+
+                    // console.log(duration);
+
+                    if (duration) {
+                        // console.log('duration has value');
+                        $('#plan-duration-container').show();
+                        $('#plan_duration').val(duration);
+                    } else {
+                        // console.log('duration has no value');
+                        $('#plan-duration-container').hide();
+                        $('#plan_duration').val('');
+                    }
+                });
+            }).fail(function() {
+                alert('Failed to load subscription details. Please try again.');
             });
         });
     </script>

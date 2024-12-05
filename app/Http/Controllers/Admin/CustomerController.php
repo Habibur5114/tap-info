@@ -286,4 +286,52 @@ class CustomerController extends Controller
         return view('admin.customer.view', compact('data'));
     }
 
+    public function fetchSubscriptionModal($id)
+    {
+        $user = User::with('userPlan')->findOrFail($id);
+        $plans = Plan::where('status', '1')->get();
+
+        $html = view('admin.customer.subscriprion', compact('user', 'plans'))->render();
+
+        return response()->json(['html' => $html]);
+    }
+
+    public function assignPricing(Request $request)
+    {
+        $this->validate($request, [
+            'plan_id'           => 'exists:pricings,id',
+        ]);
+        // dd($request->all());
+        DB::beginTransaction();
+        try {
+            $plan = Plan::find($request->plan_id);
+
+            $user = User::findOrFail($request->user_id);
+
+            $user->current_pan_id          = $request->plan_id;
+            $user->current_pan_expire_date = date('Y-m-d', strtotime('+' . $request->plan_duration . ' days'));
+            $user->save();
+
+            $userPlan = new User();
+            $userPlan->user_id        = $request->user_id;
+            $userPlan->plan_id        = $plan->id;
+            $userPlan->plan_duration  = $request->plan_duration;
+            $userPlan->expired_date   = date('Y-m-d', strtotime('+' . $request->plan_duration . ' days'));
+            $userPlan->is_admin       = '1';
+            $userPlan->admin_id       = auth()->user()->id;
+            $userPlan->save();
+
+
+        } catch (\Throwable $th) {
+            // dd($th);
+            //throw $th;
+            DB::rollback();
+            Toastr::error(__('main.subscription_error'), 'Error', ["positionClass" => "toast-top-center"]);
+            return redirect()->route('admin.customer.index');
+        }
+        DB::commit();
+        Toastr::success(__('main.subscription_success'), 'Success', ["positionClass" => "toast-top-center"]);
+        return redirect()->route('admin.customer.index');
+    }
+
 }

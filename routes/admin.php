@@ -252,7 +252,8 @@ Route::middleware('setLanguage')->group(function () {
             Route::get('{id}/view', [CustomerController::class, 'view'])->name('view');
             Route::get('{id}/delete', [CustomerController::class, 'delete'])->name('delete');
             Route::post('update-password', [CustomerController::class, 'updatePassword'])->name('password.change');
-
+            Route::get('/subscription/{id}', [CustomerController::class, 'fetchSubscriptionModal'])->name('subscriptionModal');
+            Route::post('/assign-plan', [CustomerController::class, 'assignPricing'])->name('assign.plan');
         });
 
         // location
@@ -481,6 +482,7 @@ Route::middleware('setLanguage')->group(function () {
         // transaction
         Route::group(['prefix' => 'transaction', 'as' => 'transaction.'], function () {
             Route::get('/', [TransactionController::class, 'index'])->name('index');
+            Route::get('/invoice/{id}', [TransactionController::class, 'showInvoice'])->name('invoice.show');
             Route::get('{id}/invoic-download', [TransactionController::class, 'invoiceDownload'])->name('invoice');
         });
     });

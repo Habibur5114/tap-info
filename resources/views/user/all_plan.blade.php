@@ -50,6 +50,8 @@
 @endpush
 @php
     $data['plans'] = $plans;
+    $data['user'] = $user;
+    $currentPlanId = $user->current_pan_id;
 @endphp
 @section('breadcrumb')
     <li class="breadcrumb-item active">{{ __('main.subscription') }}</li>
@@ -96,9 +98,14 @@
                                     </div>
 
                                     <div class="pricing-footer mt-auto text-center">
-                                        <a href="{{route('user.checkout', $item->id)}}" class="btn btn-outline-primary w-100">
+                                        <a href="{{ route('user.checkout', $item->id) }}"
+                                            class="btn {{ $currentPlanId == $item->id ? 'btn-success' : 'btn-outline-primary' }} w-100 {{ $currentPlanId == $item->id ? 'disabled' : '' }}"
+                                            {{ $currentPlanId == $item->id ? 'aria-disabled="true"' : '' }}>
+                                             {{ $currentPlanId == $item->id ? __('main.active_plan') : __('main.subscribe_now') }}
+                                         </a>
+                                        {{-- <a href="{{route('user.checkout', $item->id)}}" class="btn btn-outline-primary w-100">
                                             {{__('main.subscribe_now')}}
-                                        </a>
+                                        </a> --}}
                                     </div>
                                 </div>
                             </div>

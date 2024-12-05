@@ -42,11 +42,11 @@
                         </a>
                     </li>
                 @endif
-                @if (Auth::user()->can('admin.transaction.index'))
+                @if (Auth::user()->can('admin.transaction.view'))
                     <li class="nav-item">
                         <a href="{{ route('admin.transaction.index') }}" class="nav-link @yield('transaction')">
                             <i class="nav-icon fa fa-dollar"></i>
-                            <p>{{ __('main.transaction') }}</p>
+                            <p>{{ __('main.transactions') }}</p>
                         </a>
                     </li>
                 @endif
