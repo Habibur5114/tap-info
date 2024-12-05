@@ -73,6 +73,23 @@ Route::middleware('setLanguage')->group(function () {
     Route::get('checkout', [CheckoutController::class, 'checkout'])->name('frontend.checkout')->middleware('auth');
     Route::post('order-store', [CheckoutController::class, 'storeOrder'])->name('frontend.storeOrder')->middleware('auth');
 
+    Route::controller(CheckoutController::class)->group(function(){
+
+        // Route::get('stripe', 'stripe');
+    
+        Route::post('stripe', 'storeOrderInDatabase')->name('stripe.post');
+    
+    });
+
+    Route::get('/payment/failed', function() {
+        return view('frontend.payment.payment_failed')->with('error', 'Payment was not successful.');
+    })->name('payment.failed')->middleware('auth');
+
+    Route::get('/order/success', function() {
+        return view('frontend.payment.payment_success')->with('message', 'Your order was successfully placed!');
+    })->name('payment.success')->middleware('auth');
+    
+
 
     Route::get('help-center', [HomeController::class, 'helpCenter'])->name('frontend.help.center');
     Route::get('help-center/category', [HomeController::class, 'helpCenterCategory'])->name('frontend.help.center.category');

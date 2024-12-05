@@ -9,7 +9,11 @@ use App\Models\OrderDetail;
 use App\Models\ProductColors;
 use App\Models\Products;
 use App\Models\Setting;
+use Brian2694\Toastr\Facades\Toastr;
 use Illuminate\Http\Request;
+use Stripe\Stripe;
+use Stripe\Token;
+use Stripe\Charge;
 
 class CheckoutController extends Controller
 {
@@ -47,53 +51,148 @@ class CheckoutController extends Controller
 
     public function storeOrder(Request $request)
     {
-        // $validatedData = $request->validate([
-        //     'shipping_fname' => 'required|string|max:255',
-        //     'shipping_lname' => 'required|string|max:255',
-        //     'shipping_address' => 'required|string|max:500',
-        //     'shipping_country' => 'required|string|exists:countries,name',
-        //     'shipping_city' => 'required|string|max:255',
-        //     'shipping_postcode' => 'required|string|max:20',
-        //     'shipping_phone' => 'required|string|regex:/^[0-9]{6,15}$/',
-        //     'payment-method' => 'required|string|in:paypal,stripe,cod',
-        //     'type' => 'required|integer|in:1,2',
-        //     'order_date' => 'required|date|before_or_equal:now',
-        //     'user_id' => 'required|integer|exists:users,id',
-        //     'quantity' => 'required|integer|min:1',
-        //     'total_price' => 'required|numeric|min:0',
-        //     'grand_total_price' => 'required|numeric|min:0|gte:total_price',
-        // ]);
+        // Validate the input data
+        $validatedData = $request->validate([
+            'shipping_fname' => 'required|string|max:30',
+            'shipping_lname' => 'required|string|max:30',
+            'shipping_address' => 'required|string|max:500',
+            'shipping_country' => 'required',
+            'shipping_city' => 'nullable',
+            'shipping_postcode' => 'required|string|max:20',
+            'shipping_phone' => 'required|string|regex:/^[0-9]{6,15}$/',
+            'payment_method' => 'required|string|in:paypal,stripe,cod',
+            'type' => 'required|integer|in:1,2',
+            'order_date' => 'required|date',
+            'user_id' => 'required|integer|exists:users,id',
+            'quantity' => 'required|integer|min:1',
+            'total_price' => 'required|numeric|min:0',
+            'grand_total_price' => 'required|numeric|min:0',
+        ]);
+
+ 
     
-        $order = new Order;
-        $order->order_number = 1000;
-        $order->user_id = $request->user_id;
-        $order->quantity = $request->quantity;
-        $order->total_price = $request->total_price;
-        $order->grand_total = $request->grand_total_price;
-        $order->order_date = $request->order_date;
-        $order->payment_method = $request->payment_method;
-        $order->type = $request->type;
-        $order->save();
-
-        $orderDetails = $request->order_details; // Assuming this is an array of order details
-
-        if (is_array($orderDetails)) {
-            foreach ($orderDetails as $detail) {
-                $orderDetail = new OrderDetail();
-                $orderDetail->order_id = $order->id; // Associate with the created order
-                $orderDetail->product_id = $detail['product_id'];
-                $orderDetail->product_name = $detail['product_name'];
-                $orderDetail->product_color_id = $detail['product_color_id'];
-                $orderDetail->product_color_name = $detail['product_color_name'];
-                $orderDetail->quantity = $detail['quantity'];
-                $orderDetail->line_price = $detail['line_price'];
-                $orderDetail->total_price = $detail['total_price'];
-                $orderDetail->save();
-            }
+        // Proceed payment based on selected method
+        switch ($request->payment_method) {
+            case 'paypal':
+                return $this->processPayPalPayment($request);
+            
+            case 'stripe':
+                return $this->processStripePayment($request);
+            
+            case 'cod':
+                // For COD, we skip external payment processing and directly store the order
+                return $this->storeOrderInDatabase($request);
+            
+            default:
+                return redirect()->back()->with('error', 'Invalid payment method selected.');
         }
-        
-    
-        return redirect()->back()->with('success','Order Created Successfullly.');
     }
+
+
+    private function processStripePayment(Request $request)
+    {
+        \Stripe\Stripe::setApiKey(env('STRIPE_KEY'));
+    
+        // Get the token from the form submission
+        $stripeToken = $request->stripeToken;
+        if (!$stripeToken) {
+            return redirect()->route('payment.failed')->with('error', 'Payment token missing.');
+        }
+    
+        try {
+            $charge = \Stripe\Charge::create([
+                'amount' => $request->grand_total_price * 100, // Amount in cents
+                'currency' => 'usd',
+                'description' => 'Order Payment',
+                'source' => $stripeToken, // This is the key change
+            ]);
+    
+            // Check if the payment was successful
+            if ($charge->status == 'succeeded') {
+                return $this->storeOrderInDatabase($request);
+            } else {
+                return redirect()->route('payment.failed')->with('error', 'Stripe payment failed.');
+            }
+        } catch (\Exception $e) {
+            dd($e);
+            // Handle errors and show a meaningful message
+            return redirect()->route('payment.failed')->with('error', 'Payment failed: ' . $e->getMessage());
+        }
+    }
+    
+
+    
+    private function processPayPalPayment(Request $request)
+    {
+        dd('paypal');
+        // Your PayPal integration code here
+        // After successful payment, redirect back with success
+
+        if ($paymentSuccess) {
+            return $this->storeOrderInDatabase($request);
+        }
+
+        // Handle payment failure
+        return redirect()->route('payment.failed')->with('error', 'PayPal payment failed.');
+    }
+
+
+    private function storeOrderInDatabase(Request $request)
+    {
+        dd($request->all());
+        try {
+            // Create the order in the database
+            $order = new Order();
+            $order->order_number = Order::generateOrderNumber(1000); // Generate order number
+            $order->user_id = $request->user_id;
+            $order->quantity = $request->quantity;
+            $order->total_price = $request->total_price;
+            $order->grand_total = $request->grand_total_price;
+            $order->order_date = $request->order_date;
+            $order->payment_method = $request->payment_method;
+            // if($order->payment_method == 'dob') {
+            //     $order->payment_status = 0;
+            // }
+            $order->type = $request->type;
+            $order->shipping_fname = $request->shipping_fname;
+            $order->shipping_lname = $request->shipping_lname;
+            $order->shipping_address = $request->shipping_address;
+            $order->shipping_country = $request->shipping_country;
+            $order->shipping_city = $request->shipping_city;
+            $order->shipping_postcode = $request->shipping_postcode;
+            $order->shipping_phone = $request->shipping_phone;
+            $order->save();
+
+            // Handle order details
+            $orderDetails = $request->input('order_details', []);
+            if (is_array($orderDetails)) {
+                foreach ($orderDetails as $detail) {
+                    $orderDetail = new OrderDetail();
+                    $orderDetail->order_id = $order->id;
+                    $orderDetail->product_id = $detail['product_id'] ?? null;
+                    $orderDetail->product_name = $detail['product_name'] ?? '';
+                    $orderDetail->product_color_id = $detail['product_color_id'] ?? null;
+                    $orderDetail->product_color_name = $detail['product_color_name'] ?? '';
+                    $orderDetail->quantity = $detail['quantity'] ?? 1;
+                    $orderDetail->line_price = $detail['line_price'] ?? 0;
+                    $orderDetail->total_price = $detail['total_price'] ?? 0;
+                    $orderDetail->save();
+                }
+            }
+
+            // Clear cart session
+            session()->forget('cart');
+            return redirect()->route('payment.success')->with('success', 'Order placed successfully!');
+            
+        } catch (\Exception $e) {
+            dd($e);
+            return redirect()->route('payment.failed')->with('error', 'Order creation failed. Please try again.');
+        }
+    }
+
+
+    
+    
+
     
 }
