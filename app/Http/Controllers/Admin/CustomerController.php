@@ -299,7 +299,7 @@ class CustomerController extends Controller
     public function assignPricing(Request $request)
     {
         $this->validate($request, [
-            'plan_id'           => 'exists:pricings,id',
+            'plan_id'           => 'exists:plans,id',
         ]);
         // dd($request->all());
         DB::beginTransaction();
@@ -307,19 +307,15 @@ class CustomerController extends Controller
             $plan = Plan::find($request->plan_id);
 
             $user = User::findOrFail($request->user_id);
-
             $user->current_pan_id          = $request->plan_id;
-            $user->current_pan_expire_date = date('Y-m-d', strtotime('+' . $request->plan_duration . ' days'));
+            $user->current_pan_name        = $plan->name;
+            $user->current_pan_start_date  = now()->format('Y-m-d');
+            $user->current_pan_valid_date  = date('Y-m-d', strtotime('+' . $request->plan_duration . ' days'));
+            $user->card_limit              = $plan->no_of_vcards;
+            $user->digital_wallet          = $plan->digital_wallet;
+            $user->self_branding           = $plan->self_branding;
+            $user->analytics               = $plan->analytics;
             $user->save();
-
-            $userPlan = new User();
-            $userPlan->user_id        = $request->user_id;
-            $userPlan->plan_id        = $plan->id;
-            $userPlan->plan_duration  = $request->plan_duration;
-            $userPlan->expired_date   = date('Y-m-d', strtotime('+' . $request->plan_duration . ' days'));
-            $userPlan->is_admin       = '1';
-            $userPlan->admin_id       = auth()->user()->id;
-            $userPlan->save();
 
 
         } catch (\Throwable $th) {
