@@ -39,13 +39,13 @@
                     @include('user.setting_sidebar')
                 </div>
                 <div class="col-xl-9">
-                    <form class="checkout_form" action=""
+                    <form class="checkout_form" action="{{route('user.process.payment')}}"
                         method="POST" class="rbt-profile-row rbt-default-form row row--15">
                         @csrf
                         <div class="card checkout-wrapper p-3">
                             <!-- Checkout Header -->
                             <div class="checkout-header mb-4">
-                                <h4 class="text-primary">{{__('main.checkout')}}</h4>
+                                <h3 class="">{{__('main.checkout')}}</h3>
                             </div>
                             <input type="hidden" name="plan_id" value="{{ $planId }}">
                             <!-- Payment Methods -->
@@ -55,14 +55,14 @@
                                     <!-- Stripe Payment Option -->
                                     <input class="form-check-input" type="radio" name="paymentMethod" id="stripeRadio" value="stripe" checked>
                                     <label class="form-check-label" for="stripeRadio">
-                                        <i class="fab fa-stripe-s mx-2"></i>  {{__('pay_with_stripe')}}
+                                        <i class="fab fa-stripe-s mx-2"></i>  {{__('main.pay_with_stripe')}}
                                     </label>
                                 </div>
                                 <div class="form-check">
                                     <!-- PayPal Payment Option -->
                                     <input class="form-check-input" type="radio" name="paymentMethod" id="paypalRadio" value="paypal">
                                     <label class="form-check-label" for="paypalRadio">
-                                        <i class="fab fa-paypal mx-2"></i>  {{__('pay_with_paypal')}}
+                                        <i class="fab fa-paypal mx-2"></i>  {{__('main.pay_with_paypal')}}
                                     </label>
                                 </div>
                             </div>

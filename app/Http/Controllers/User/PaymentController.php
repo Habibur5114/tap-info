@@ -3,10 +3,13 @@
 namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
+use App\Mail\PlanPurchaseMail;
 use App\Models\Plan;
+use App\Models\Transaction;
 use Illuminate\Support\Facades\DB;
 use Brian2694\Toastr\Facades\Toastr;
 use App\Models\User;
+use Illuminate\Support\Facades\Mail;
 use Srmklive\PayPal\Services\PayPal as PayPalClient;
 use Illuminate\Http\Request;
 
@@ -30,7 +33,7 @@ class PaymentController extends Controller
     // Process payment
     public function processPayment(Request $request)
     {
-        $paymentMethod = $request->input('payment_method');
+        $paymentMethod = $request->input('paymentMethod');
         if ($paymentMethod === 'paypal') {
             return $this->processPayPalPayment($request);
         } elseif ($paymentMethod === 'stripe') {
@@ -41,12 +44,6 @@ class PaymentController extends Controller
     // PayPal payment processing
     public function processPayPalPayment(Request $request)
     {
-        // Retrieve PayPal credentials from config table
-        // $config = DB::table('config')->whereIn('id', [5, 6])->pluck('config_value', 'id');
-        // $paypalClientId = $config[5];
-        // $paypalSecret = $config[6];
-
-        // Retrieve plan details
         $plan_id = $request->plan_id;
         $plan = Plan::find($plan_id);
 
@@ -117,12 +114,12 @@ class PaymentController extends Controller
     {
         $config = DB::table('config')->select('config_value')->whereIn('id', ['10', '11'])->get()->pluck('config_value');
         $stripe     = new \Stripe\StripeClient($config[1]);
-        $plan_id = $request->pricing_id;
-        $plan = Pricing::find($plan_id);
+        $plan_id = $request->plan_id;
+        $plan = Plan::find($plan_id);
         // dd($plan);
-        $plan_name = $plan->title;
+        $plan_name = $plan->name;
         $plan_price = $plan->price;
-        $plan_duration = $plan->duration;
+        $plan_duration = $plan->day;
         $user_id = auth()->user()->id;
         $amountInCents = intval($plan_price * 100);
         $response = $stripe->checkout->sessions->create([
@@ -141,8 +138,8 @@ class PaymentController extends Controller
                 'plan_id' => $plan_id,
             ],
             'mode' => 'payment',
-            'success_url' => route('user.dashboard.payment.stripeSuccess') . '?session_id={CHECKOUT_SESSION_ID}',
-            'cancel_url' => route('user.dashboard.payment.cancel'),
+            'success_url' => route('user.payment.stripeSuccess') . '?session_id={CHECKOUT_SESSION_ID}',
+            'cancel_url' => route('user.payment.cancel'),
         ]);
 
         if (isset($response->id) && $response->id != '') {
@@ -164,52 +161,79 @@ class PaymentController extends Controller
             $user_id = $referenceIdData['user_id'] ?? null;
             $plan_id = $referenceIdData['plan_id'] ?? null;
 
-            $plan = Pricing::find($plan_id);
+            $plan = Plan::find($plan_id);
             $trx_id = uniqid();
+            $details = json_encode([
+                'payer' => [
+                    'name' => $response['payer']['name']['given_name'] . ' ' . $response['payer']['name']['surname'],
+                    'email' => $response['payer']['email_address'],
+                    'payer_id' => $response['payer']['payer_id'],
+                    'country' => $response['payer']['address']['country_code']
+                ],
+                'shipping' => [
+                    'full_name' => $response['purchase_units'][0]['shipping']['name']['full_name'],
+                    'address_line_1' => $response['purchase_units'][0]['shipping']['address']['address_line_1'],
+                    'city' => $response['purchase_units'][0]['shipping']['address']['admin_area_2'],
+                    'state' => $response['purchase_units'][0]['shipping']['address']['admin_area_1'],
+                    'postal_code' => $response['purchase_units'][0]['shipping']['address']['postal_code'],
+                    'country' => $response['purchase_units'][0]['shipping']['address']['country_code']
+                ],
+                'payment_gateway' => 'PayPal',
+                'capture_id' => $response['purchase_units'][0]['payments']['captures'][0]['id'],
+                'order_id' => $response['id'],
+                'status' => $response['status']
+            ]);
 
-            $userPlan = new UserPlans();
-                $userPlan->user_id        = $user_id;
-                $userPlan->plan_id        = $plan_id;
-                $userPlan->plan_duration  = $plan->duration;
-                $userPlan->expired_date   = date('Y-m-d', strtotime('+' . $plan->duration . ' days'));
-                $userPlan->save();
 
-                $user = User::find($userPlan->user_id);
+                $user = User::find($user_id);
                 $user->current_pan_id          = $plan_id;
-                $user->current_pan_expire_date = $userPlan->expired_date;
+                $user->current_pan_name        = $plan->name;
+                $user->current_pan_start_date  = now()->format('Y-m-d');
+                $user->current_pan_valid_date  = date('Y-m-d', strtotime('+' . $plan->day . ' days'));
+                $user->card_limit              = $plan->no_of_vcards;
+                $user->digital_wallet          = $plan->digital_wallet;
+                $user->self_branding           = $plan->self_branding;
+                $user->analytics               = $plan->analytics;
+                $user->payment_status          = '1';
                 $user->save();
 
-                $trnx                  = new Transaction();
-                $trnx->transaction_id  = $trx_id;
-                $trnx->payment_method  = 'paypal';
-                $trnx->plan_id         = $plan_id;
-                $trnx->user_plan_id    = $userPlan->id;
-                $trnx->user_id         = $user_id;
-                $trnx->amount          = $plan->price;
-                $trnx->currency_symbol = '$';
-                $trnx->payment_status  = 'paid';
+                $trnx                      = new Transaction();
+                $trnx->transaction_id      = $response['id'];
+                $trnx->transaction_number  = $trx_id;
+                $trnx->user_id             = $user_id;
+                $trnx->plan_id             = $plan_id;
+                $trnx->amount              = $plan->price;
+                $trnx->pay_date            = now()->format('Y-m-d');
+                $trnx->payment_method      = 'paypal';
+                $trnx->currency            = '$';
+                $trnx->details             = $details;
+                $trnx->status              = '1';
+                $trnx->card_limit          = $plan->no_of_vcards;
+                $trnx->digital_wallet      = $plan->digital_wallet;
+                $trnx->self_branding       = $plan->self_branding;
+                $trnx->analytics           = $plan->analytics;
                 $trnx->save();
 
                 $mailData = [
-                    'title' => 'Order Submit Succesfully for' . ' ' . $plan->title  ,
+                    'title' => 'Plan Purchase Succesfully for' . ' ' . $plan->title  ,
                     'data' => [
-                        'plan_name' => $plan->title,
+                        'plan_name' => $plan->name,
                         'plan_price' => $plan->price,
-                        'plan_duration' => $plan->duration,
-                        'expired_date' => $userPlan->expired_date,
+                        'plan_duration' => $plan->day,
+                        'expired_date' => $user->current_pan_valid_date,
                         'user_name' => $user->name,
                         'user_email' => $user->email,
-                        'details' => route('user.dashboard.viewInvoice',  $trnx->transaction_id ),
+                        // 'details' => route('user.dashboard.viewInvoice',  $trnx->transaction_id ),
                     ]
                 ];
-                Mail::to($user->email)->send(new InvoiceMail($mailData));
+                Mail::to($user->email)->send(new PlanPurchaseMail($mailData));
 
 
-            Toastr::success('Your payment was successful, and your plan actived successfully.');
-            return redirect()->route('user.dashboard.plansBilling');
+            Toastr::success(__('main.payment_success'));
+            return redirect()->route('user.subscription');
         } else {
-            Toastr::error('Something Wrong Please try again later.');
-            return redirect()->route('user.dashboard.plansBilling');
+            Toastr::error(__('main.payment_error'));
+            return redirect()->route('user.subscription');
 
         }
     }
@@ -224,69 +248,93 @@ class PaymentController extends Controller
 
             // Retrieve the session details from Stripe
             $response = $stripe->checkout->sessions->retrieve($request->session_id);
+            $created_at = date('Y-m-d H:i:s', $response['created']);
+            $expires_at = date('Y-m-d H:i:s', $response['expires_at']);
+            $user_id = $response->metadata->user_id;
             $trx_id = uniqid();
             $plan_id = $response->metadata->plan_id;
-            $plan = Pricing::find($plan_id);
+            $plan = Plan::find($plan_id);
+            $details = json_encode([
+                'session_id' => $response['id'],
+                'amount_subtotal' => $response['amount_subtotal'],
+                'amount_total' => $response['amount_total'],
+                'currency' => $response['currency'],
+                'payment_status' => $response['payment_status'],
+                'payment_intent' => $response['payment_intent'],
+                'cancel_url' => $response['cancel_url'],
+                'success_url' => $response['success_url'],
+                'created_at' => $created_at,
+                'expires_at' => $expires_at,
+                'mode' => $response['mode'],
+                'livemode' => $response['livemode'],
+                'metadata' => $response['metadata']->toArray()
+            ]);
 
 
             if ($response && $response->id) {
-
-                $userPlan = new UserPlans();
-                $userPlan->user_id        = $response->metadata->user_id;
-                $userPlan->plan_id        = $plan_id;
-                $userPlan->plan_duration  = $plan->duration;
-                $userPlan->expired_date   = date('Y-m-d', strtotime('+' . $plan->duration . ' days'));
-                $userPlan->save();
-
-                $user = User::find($userPlan->user_id);
+                $user                          = User::find($user_id);
                 $user->current_pan_id          = $plan_id;
-                $user->current_pan_expire_date = $userPlan->expired_date;
+                $user->current_pan_name        = $plan->name;
+                $user->current_pan_start_date  = now()->format('Y-m-d');
+                $user->current_pan_valid_date  = date('Y-m-d', strtotime('+' . $plan->day . ' days'));
+                $user->card_limit              = $plan->no_of_vcards;
+                $user->digital_wallet          = $plan->digital_wallet;
+                $user->self_branding           = $plan->self_branding;
+                $user->analytics               = $plan->analytics;
+                $user->payment_status          = '1';
                 $user->save();
 
-                $trnx                  = new Transaction();
-                $trnx->transaction_id  = $trx_id;
-                $trnx->payment_method  = 'stripe';
-                $trnx->plan_id         = $plan_id;
-                $trnx->user_plan_id    = $userPlan->id;
-                $trnx->user_id         = $response->metadata->user_id;
-                $trnx->amount          = $plan->price;
-                $trnx->currency_symbol = '$';
-                $trnx->payment_status  = 'paid';
+                $trnx                      = new Transaction();
+                $trnx->transaction_id      = $response['id'];
+                $trnx->transaction_number  = $trx_id;
+                $trnx->user_id             = $user_id;
+                $trnx->plan_id             = $plan_id;
+                $trnx->amount              = $plan->price;
+                $trnx->pay_date            = now()->format('Y-m-d');
+                $trnx->payment_method      = 'stripe';
+                $trnx->currency            = '$';
+                $trnx->details             = $details;
+                $trnx->status              = '1';
+                $trnx->card_limit          = $plan->no_of_vcards;
+                $trnx->digital_wallet      = $plan->digital_wallet;
+                $trnx->self_branding       = $plan->self_branding;
+                $trnx->analytics           = $plan->analytics;
+                $trnx->save();
                 $trnx->save();
 
 
                 $mailData = [
-                    'title' => 'Order Submit Succesfully for' . ' ' . $plan->title  ,
+                    'title' => 'Plan Purchase Succesfully for' . ' ' . $plan->title  ,
                     'data' => [
-                        'plan_name' => $plan->title,
+                        'plan_name' => $plan->name,
                         'plan_price' => $plan->price,
-                        'plan_duration' => $plan->duration,
-                        'expired_date' => $userPlan->expired_date,
+                        'plan_duration' => $plan->day,
+                        'expired_date' => $user->current_pan_valid_date,
                         'user_name' => $user->name,
                         'user_email' => $user->email,
-                        'details' => route('user.dashboard.viewInvoice',  $trnx->transaction_id ),
+                        // 'details' => route('user.dashboard.viewInvoice',  $trnx->transaction_id ),
                     ]
                 ];
-                Mail::to($user->email)->send(new InvoiceMail($mailData));
+                Mail::to($user->email)->send(new PlanPurchaseMail($mailData));
 
                 // Success message and redirect
-                Toastr::success('Your payment was successful, and your plan actived successfully.');
-                return redirect()->route('user.dashboard.plansBilling');
+                Toastr::success(__('main.payment_success'));
+                return redirect()->route('user.subscription');
             } else {
                 // Handle case where session retrieval fails
-                Toastr::error('Failed to retrieve payment details.');
-                return redirect()->route('user.dashboard.plansBilling');
+                Toastr::error(__('main.payment_error'));
+                return redirect()->route('user.subscription');
             }
         } else {
             // Handle case where session_id is missing
-            Toastr::error('Invalid session. Payment could not be verified.');
-            return redirect()->route('user.dashboard.plansBilling');
+            Toastr::error(__('main.payment_invalid_session'));
+            return redirect()->route('user.subscription');
         }
     }
 
     public function paymentCancel()
     {
-        Toastr::error('Your payment could not be processed. Please try again or contact support if the issue persists.');
-        return redirect()->route('user.dashboard.plansBilling');
+        Toastr::error(__('main.payment_cancel_message'));
+        return redirect()->route('user.subscription');
     }
 }

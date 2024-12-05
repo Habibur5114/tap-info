@@ -559,6 +559,10 @@ return [
     'proceed_to_payment' => 'Proceed to Payment',
     'failed_to_retrieve_payment_approval_link' => 'Failed to retrieve payment approval link',
     'something_went_wrong_with_the_PayPal_payment' => 'Something went wrong with the PayPal payment',
+    'payment_success' => 'Thank you for your payment! Your transaction was successful.',
+    'payment_error'   => 'We encountered an issue with processing your payment. Please try again later or contact support if the problem persists.',
+    'payment_invalid_session' => 'Invalid session. Payment could not be verified.',
+    'payment_cancel_message' => 'Your payment could not be processed. Please try again or contact support if the issue persists.'
 
 
 
