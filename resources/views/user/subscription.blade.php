@@ -32,8 +32,17 @@
                                                 <svg  xmlns="http://www.w3.org/2000/svg"  width="35"  height="35"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="1.5"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-credit-card"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 5m0 3a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3z" /><path d="M3 10l18 0" /><path d="M7 15l.01 0" /><path d="M11 15l2 0" /></svg>
                                             </div>
                                             <div class="ml-3">
-                                                <h5 class="card-title">Taponlink Free</h5>
-                                                <p class="text-muted m-0 text-sm">No Billing.</p>
+                                                <?php
+                                                    $expireDate = new DateTime($user->current_pan_valid_date);
+                                                    $now = new DateTime();
+                                                    $remmening = $expireDate->diff($now)->days;
+                                                ?>
+                                                @if ($user->current_pan_id)
+                                                    <h5 class="">{{$user->userPlan->name}}</h5>
+                                                    <p class="text-muted m-0 text-sm">{{$remmening}} {{ __('main.days remaining') }}</p>
+                                                @endif
+                                                {{-- <h5 class="card-title">Taponlink Free</h5>
+                                                <p class="text-muted m-0 text-sm">No Billing.</p> --}}
                                             </div>
                                         </div>
                                         <div>

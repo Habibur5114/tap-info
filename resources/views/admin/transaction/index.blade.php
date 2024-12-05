@@ -8,24 +8,8 @@
 @endphp
 @section('content')
     <div class="content-wrapper">
-        <div class="content-header">
-            <div class="container-fluid">
-                <div class="row mb-2">
-                    <div class="col-sm-6">
-                        <h1 class="m-0">{{ $title ?? __('messages.transaction.all_transaction') }}</h1>
-                    </div>
-                    <div class="col-sm-6">
-                        <ol class="breadcrumb float-sm-right">
-                            <li class="breadcrumb-item"><a
-                                    href="{{ route('admin.dashboard') }}">{{ __('main.dashboard') }}</a></li>
-                            <li class="breadcrumb-item active">{{ $title }}</li>
-                        </ol>
-                    </div>
-                </div>
-            </div>
-        </div>
         <div class="content">
-            <div class="container-fluid">
+            <div class="container-fluid pt-3">
                 <div class="row">
                     <div class="col-12">
                         <div class="card">
@@ -37,12 +21,12 @@
                                     <thead>
                                         <tr>
                                             <th>SN</th>
-                                            <th>{{ __('messages.transaction.trans_id') }}</th>
-                                            <th>{{ __('messages.transaction.customer_name') }}</th>
-                                            <th>{{__('messages.transaction.plan_name')}}</th>
-                                            <th>{{ __('messages.transaction.payment_gateway') }}</th>
-                                            <th>{{ __('main.amount') }}</th>
-                                            <th>{{__('messages.transaction.transactions_date')}}</th>
+                                            <th>{{ __('main.transaction_nubmer') }}</th>
+                                            <th>{{ __('main.customer_name') }}</th>
+                                            <th>{{__('main.plan_name')}}</th>
+                                            <th>{{ __('main.payment_method') }}</th>
+                                            <th>{{ __('main.price') }}</th>
+                                            <th>{{__('main.transactions_date')}}</th>
                                             <th>{{ __('main.status') }}</th>
                                             <th>{{ __('main.actions') }}</th>
                                         </tr>
@@ -53,21 +37,23 @@
                                                 <td>{{$loop->iteration}}</td>
                                                 <td>{{$item->transaction_number}}</td>
                                                 <td><a href="{{route('admin.customer.view', $item->user_id)}}">{{$item->user->name}}</a></td>
-                                                <td>{{ $localLanguage == 'en' ? $item->plan->name : $item->plan->name_de}}</td>
+                                                <td>{{ $item->plan->name}}</td>
                                                 <td>{{$item->payment_method}}</td>
-                                                <td>{{getDefaultCurrencySymbol()}} {{$item->amount}}</td>
+                                                <td>{{getCurrencySymbol()}} {{$item->amount}}</td>
                                                 <td>{{date('d F, Y',strtotime($item->pay_date))}}</td>
                                                 <td>
                                                     @if ($item->status == '1')
-                                                    <span class="badge badge-success">{{__('main.paid')}}</span>
+                                                    <span class="text-success">{{__('main.paid')}}</span>
                                                     @else
-                                                    <span class="badge badge-warning">{{__('main.due')}}</span>
+                                                    <span class="text-warning">{{__('main.due')}}</span>
                                                     @endif
                                                 </td>
                                                 <td>
-                                                    <a href="{{route('admin.transaction.invoice', $item->id)}}"
-                                                        class="btn btn-xs btn-primary">{{ __('main.invoice') }}
-                                                        <i class="fa fa-download"></i></a>
+                                                    <a href="{{route('admin.transaction.invoice.show', $item->id)}}"
+                                                        class="btn btn-xs btn-primary">
+                                                        <i class="fa fa-eye"></i>
+                                                        {{ __('main.view') }}
+                                                    </a>
                                                 </td>
                                             </tr>
                                         @endforeach

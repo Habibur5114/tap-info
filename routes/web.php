@@ -228,6 +228,7 @@ Route::middleware('setLanguage')->group(function () {
 
             Route::group(['as' => 'transaction.', 'prefix' => 'transaction'], function () {
                 Route::get('/', [TransactionController::class, 'index'])->name('index');
+                Route::get('/invoice/{id}', [TransactionController::class, 'showInvoice'])->name('invoice.show');
                 Route::get('{id}/invoice-download', [TransactionController::class, 'invoiceDownload'])->name('invoice.download');
             });
 

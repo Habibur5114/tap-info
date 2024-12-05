@@ -203,12 +203,14 @@ class UserDashboardController extends Controller
     public function subscription()
     {
         $title = __('main.subscription');
-        return view('user.subscription', compact('title'));
+        $user = Auth::user();
+        return view('user.subscription', compact('title', 'user'));
     }
     public function allPlan()
     {
         $data['title'] = __('main.allPlans');
-        $data['plans']          = Plan::with('features')->where('status', '1')->orderBy('order_number','asc')->get();
+        $data['user'] = Auth::user();
+        $data['plans'] = Plan::with('features')->where('is_default', '0')->where('status', '1')->orderBy('order_number','asc')->get();
         return view('user.all_plan', $data);
     }
     public function checkout($planId)
