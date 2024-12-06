@@ -17,9 +17,27 @@ use Stripe\Stripe;
 use Stripe\Token;
 use Stripe\Charge;
 use Illuminate\Support\Facades\DB;
+use Srmklive\PayPal\Services\PayPal as PayPalClient;
+
 
 class CheckoutController extends Controller
 {
+    public function __construct()
+    {
+        $config = DB::table('config')->where('config_key', 'like', '%paypal%')->get();
+        $mode = $config[0]->config_value;
+        $paypal_client_id = $config[1]->config_value;
+        $paypal_secret = $config[2]->config_value;
+        config()->set('paypal.mode', $mode);
+        if ($mode == 'sandbox') {
+            config()->set('paypal.sandbox.client_id', $paypal_client_id);
+            config()->set('paypal.sandbox.client_secret', $paypal_secret);
+        } else {
+            config()->set('paypal.live.client_id', $paypal_client_id);
+            config()->set('paypal.live.client_secret', $paypal_secret);
+        }
+    }
+
     public function checkout()
     {
         $settings = Setting::first();
@@ -91,6 +109,127 @@ class CheckoutController extends Controller
         }
     }
 
+    private function processPayPalPayment(Request $request)
+    {
+
+        $name = $request->Shippingfname . $request->lname;
+        $amount = $request->grand_total_price;
+
+        $user_id = auth()->user()->id;
+
+        // Set PayPal credentials
+        $provider = new PayPalClient;
+        $provider->setApiCredentials(config('paypal'));
+        $paypalToken = $provider->getAccessToken();
+
+        // Create PayPal order
+        $response = $provider->createOrder([
+            "intent" => "CAPTURE",
+            "application_context" => [
+                "return_url" => route('paypalSuccess'),
+                "cancel_url" => route('cancel'),
+            ],
+            "purchase_units" => [
+                [
+                    "amount" => [
+                        "currency_code" => "USD",
+                        "value" => $amount,
+                    ],
+                    "description" => $name,
+                    "reference_id" => json_encode([
+                        "user_id" => $user_id,
+                    ]),
+                ]
+            ]
+        ]);
+
+        // Handle response
+        if (isset($response['id']) && $response['id'] != null) {
+            // Redirect to the PayPal approval URL
+            foreach ($response['links'] as $links) {
+                if ($links['rel'] === 'approve') {
+                    return redirect()->away($links['href']);
+                }
+            }
+
+            Toastr::error(__('main.failed_to_retrieve_payment_approval_link'), 'Error', ["positionClass" => "toast-top-right"]);
+            return redirect()->route('user.allPlan');
+        } else {
+            Toastr::error(__('main.something_went_wrong_with_the_PayPal_payment'), 'Error', ["positionClass" => "toast-top-right"]);
+            return redirect()->route('user.subscription');
+        }
+    }
+
+    public function paypalSuccess(Request $request)
+    {
+        $provider = new PayPalClient;
+        $provider->setApiCredentials(config('paypal'));
+        $provider->getAccessToken();
+        $response = $provider->capturePaymentOrder($request['token']);
+        dd($response);
+        if (isset($response['status']) && $response['status'] == 'COMPLETED') {
+
+            $referenceIdData = json_decode($response['purchase_units'][0]['reference_id'], true);
+            $user_id = $referenceIdData['user_id'] ?? null;
+
+            $trx_id = uniqid();
+            $details = json_encode([
+                'payer' => [
+                    'name' => $response['payer']['name']['given_name'] . ' ' . $response['payer']['name']['surname'],
+                    'email' => $response['payer']['email_address'],
+                    'payer_id' => $response['payer']['payer_id'],
+                    'country' => $response['payer']['address']['country_code']
+                ],
+                'shipping' => [
+                    'full_name' => $response['purchase_units'][0]['shipping']['name']['full_name'],
+                    'address_line_1' => $response['purchase_units'][0]['shipping']['address']['address_line_1'],
+                    'city' => $response['purchase_units'][0]['shipping']['address']['admin_area_2'],
+                    'state' => $response['purchase_units'][0]['shipping']['address']['admin_area_1'],
+                    'postal_code' => $response['purchase_units'][0]['shipping']['address']['postal_code'],
+                    'country' => $response['purchase_units'][0]['shipping']['address']['country_code']
+                ],
+                'payment_gateway' => 'PayPal',
+                'capture_id' => $response['purchase_units'][0]['payments']['captures'][0]['id'],
+                'order_id' => $response['id'],
+                'status' => $response['status']
+            ]);
+
+
+            $user = User::find($user_id);
+
+            $trnx                      = new Transaction();
+            $trnx->transaction_id      = $response['id'];
+            $trnx->transaction_number  = $trx_id;
+            $trnx->user_id             = $user_id;
+            $trnx->amount              = $plan->price;
+            $trnx->pay_date            = now()->format('Y-m-d');
+            $trnx->payment_method      = 'paypal';
+            $trnx->currency            = '$';
+            $trnx->details             = $details;
+            $trnx->status              = '1';
+            $trnx->save();
+
+            $mailData = [
+                'title' => 'Plan Purchase Succesfully for' . ' ' . $plan->title,
+                'data' => [
+                    'name' => $plan->name,
+                    'price' => $plan->price,
+                    'user_name' => $user->name,
+                    'user_email' => $user->email,
+                    // 'details' => route('user.dashboard.viewInvoice',  $trnx->transaction_id ),
+                ]
+            ];
+            Mail::to($user->email)->send(new PlanPurchaseMail($mailData));
+
+
+            Toastr::success(__('main.payment_success'));
+            return redirect()->route('user.subscription');
+        } else {
+            Toastr::error(__('main.payment_error'));
+            return redirect()->route('user.subscription');
+        }
+    }
+
     private function processCod(Request $request)
     {
         $this->createOrderAndDetails($request);
@@ -158,13 +297,13 @@ class CheckoutController extends Controller
             $response = $stripe->checkout->sessions->retrieve($request->session_id);
 
             $user_id = $response->metadata->user_id;
-            $amount = $response['amount_total']/100;
+            $amount = $response['amount_total'] / 100;
             $created_at = date('Y-m-d H:i:s', $response['created']);
             $expires_at = date('Y-m-d H:i:s', $response['expires_at']);
             $trx_id = uniqid();
             $details = json_encode([
                 'session_id' => $response['id'],
-                'amount_subtotal' => $response['amount_subtotal']/100,
+                'amount_subtotal' => $response['amount_subtotal'] / 100,
                 'amount_total' => $amount,
                 'currency' => $response['currency'],
                 'payment_status' => $response['payment_status'],
@@ -182,7 +321,7 @@ class CheckoutController extends Controller
             if ($response && $response->id) {
 
                 $trnx                      = new Transaction();
-                $trnx->transaction_id      = $response['payment_intent']; 
+                $trnx->transaction_id      = $response['payment_intent'];
                 $trnx->transaction_number  = $trx_id;
                 $trnx->user_id             = $user_id;
                 $trnx->amount              = $amount;
@@ -208,21 +347,6 @@ class CheckoutController extends Controller
         }
     }
 
-
-
-    private function processPayPalPayment(Request $request)
-    {
-        dd('paypal');
-        // Your PayPal integration code here
-        // After successful payment, redirect back with success
-
-        if ($paymentSuccess) {
-            return $this->storeOrderInDatabase($request);
-        }
-
-        // Handle payment failure
-        return redirect()->route('payment.failed')->with('error', 'PayPal payment failed.');
-    }
 
 
 
@@ -282,5 +406,11 @@ class CheckoutController extends Controller
             \Log::error('Order Creation Failed: ' . $e->getMessage());
             throw new \Exception('Failed to create order.');
         }
+    }
+
+    public function cancel()
+    {
+        Toastr::error(__('main.payment_cancel_message'));
+        return redirect()->route('frontend.checkout');
     }
 }

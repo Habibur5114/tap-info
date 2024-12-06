@@ -74,6 +74,7 @@ Route::middleware('setLanguage')->group(function () {
     Route::post('order-store', [CheckoutController::class, 'processOrderMethods'])->name('frontend.storeOrder')->middleware('auth');
 
     Route::get('success', [CheckoutController::class, 'stripeSuccess'])->name('success')->middleware('auth');
+    Route::get('/shop-paypal-success', [CheckoutController::class, 'paypalSuccess'])->name('paypalSuccess')->middleware('auth');
     Route::get('cancel', [CheckoutController::class, 'cancel'])->name('cancel')->middleware('auth');
 
 
