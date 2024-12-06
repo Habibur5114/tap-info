@@ -71,23 +71,12 @@ Route::middleware('setLanguage')->group(function () {
     Route::post('/cart/delete', [CartController::class, 'delete'])->name('cart.delete');
 
     Route::get('checkout', [CheckoutController::class, 'checkout'])->name('frontend.checkout')->middleware('auth');
-    Route::post('order-store', [CheckoutController::class, 'storeOrder'])->name('frontend.storeOrder')->middleware('auth');
+    Route::post('order-store', [CheckoutController::class, 'processOrderMethods'])->name('frontend.storeOrder')->middleware('auth');
 
-    Route::controller(CheckoutController::class)->group(function(){
+    Route::get('success', [CheckoutController::class, 'stripeSuccess'])->name('success')->middleware('auth');
+    Route::get('cancel', [CheckoutController::class, 'cancel'])->name('cancel')->middleware('auth');
 
-        // Route::get('stripe', 'stripe');
-    
-        Route::post('stripe', 'storeOrderInDatabase')->name('stripe.post');
-    
-    });
 
-    Route::get('/payment/failed', function() {
-        return view('frontend.payment.payment_failed')->with('error', 'Payment was not successful.');
-    })->name('payment.failed')->middleware('auth');
-
-    Route::get('/order/success', function() {
-        return view('frontend.payment.payment_success')->with('message', 'Your order was successfully placed!');
-    })->name('payment.success')->middleware('auth');
     
 
 

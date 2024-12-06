@@ -117,19 +117,14 @@
                                             Stripe
                                         </label>
                                     </div>
-                                    {{-- <div class="form-check d-flex align-items-center m-2">
+                                    <div class="form-check d-flex align-items-center m-2">
                                         <input type="radio" class="form-check-input me-2" id="cod"
                                             name="payment_method" value="cod">
                                         <label class="form-check-label d-flex align-items-center" for="cod">
                                             Cash on Delivery
                                         </label>
-                                    </div> --}}
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="mb-3">
-                                <label for="card-element" class="form-label">Credit or Debit Card</label>
-                                <div id="card-element"></div>
-                                <div id="card-errors" role="alert"></div>
                             </div>
                             <input type="hidden" name="type" value="1">
                             <input type="hidden" name="order_date"
@@ -159,42 +154,6 @@
                             @endforeach
                             <button type="submit" class="btn btn-lg btn-primary mt-4 w-100">Submit</button>
                         </form>
-
-                        {{-- <script>
-                            document.addEventListener('DOMContentLoaded', function() {
-                                var stripe = Stripe(
-                                    'sk_test_51KbYm2Gh5kKYxQzXlZLFkENyfxZBouldMhZ4wlUQW8TsphxjX0xxgd3ZxV5kFn9z9lfCuozl0EcUGBD6dS5qXDFr00LXUVFOAl'
-                                ); // Replace with your Stripe public key
-                                var elements = stripe.elements();
-                                var card = elements.create('card');
-                                card.mount('#card-element');
-
-                                var form = document.getElementById('payment-form');
-                                form.addEventListener('submit', function(event) {
-                                    event.preventDefault(); // Prevent default form submission
-
-                                    // Create a Stripe token when the form is submitted
-                                    stripe.createToken(card).then(function(result) {
-                                        if (result.error) {
-                                            // If an error occurs, show the error message
-                                            var errorElement = document.getElementById('card-errors');
-                                            errorElement.textContent = result.error.message;
-                                        } else {
-                                            // Add the token to the form as a hidden input field
-                                            var stripeToken = result.token.id;
-                                            var hiddenInput = document.createElement('input');
-                                            hiddenInput.setAttribute('type', 'hidden');
-                                            hiddenInput.setAttribute('name', 'stripeToken');
-                                            hiddenInput.setAttribute('value', stripeToken);
-                                            form.appendChild(hiddenInput);
-
-                                            // Now submit the form
-                                            form.submit(); // Submit the form with the Stripe token included
-                                        }
-                                    });
-                                });
-                            });
-                        </script> --}}
 
                     </div>
                 </div>
@@ -265,40 +224,4 @@
 @endsection
 
 @push('script')
-{{-- <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        var stripe = Stripe(
-            'pk_test_51QSZ4GP9ZjxXC1lq6cSXRHcaMQMCk9deM71dLO9L2QJBVklWKUItcf9OXiV8LxWZ1xEXrODi9mAwDVOzATAgpeHu00YPf4mwNO'
-            ); // Replace with your Stripe public key
-        var elements = stripe.elements();
-        var card = elements.create('card');
-        card.mount('#card-element'); // Mount the Stripe card element in the form
-
-        var form = document.getElementById('payment-form');
-
-        form.addEventListener('submit', function(event) {
-            event.preventDefault(); // Prevent default form submission
-
-            // Create a Stripe token when the form is submitted
-            stripe.createToken(card).then(function(result) {
-                if (result.error) {
-                    // If an error occurs, show the error message
-                    var errorElement = document.getElementById('card-errors');
-                    errorElement.textContent = result.error.message;
-                } else {
-                    // Add the token to the form as a hidden input field
-                    var stripeToken = result.token.id;
-                    var hiddenInput = document.createElement('input');
-                    hiddenInput.setAttribute('type', 'hidden');
-                    hiddenInput.setAttribute('name', 'stripeToken');
-                    hiddenInput.setAttribute('value', stripeToken);
-                    form.appendChild(hiddenInput);
-
-                    // Now submit the form
-                    form.submit(); // Submit the form with the Stripe token included
-                }
-            });
-        });
-    });
-</script> --}}
 @endpush

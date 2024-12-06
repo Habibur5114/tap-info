@@ -9,11 +9,14 @@ use App\Models\OrderDetail;
 use App\Models\ProductColors;
 use App\Models\Products;
 use App\Models\Setting;
+use App\Models\Transaction;
+use App\Models\User;
 use Brian2694\Toastr\Facades\Toastr;
 use Illuminate\Http\Request;
 use Stripe\Stripe;
 use Stripe\Token;
 use Stripe\Charge;
+use Illuminate\Support\Facades\DB;
 
 class CheckoutController extends Controller
 {
@@ -24,10 +27,10 @@ class CheckoutController extends Controller
         $data['og_title']       = 'Checkout | TaponLink';
         $data['og_description'] = $settings->seo_meta_description;
         $data['og_image']       = $settings->site_logo;
-        $data['meta_keywords']  = $settings->seo_keywords; 
-        $data['shipping_cost']  = $settings->default_shipping_cost; 
-        $data['countries']  = Country::get(); 
-        $data['cities']  = City::get(); 
+        $data['meta_keywords']  = $settings->seo_keywords;
+        $data['shipping_cost']  = $settings->default_shipping_cost;
+        $data['countries']  = Country::get();
+        $data['cities']  = City::get();
 
         $cart = session()->get('cart', []);
 
@@ -42,14 +45,14 @@ class CheckoutController extends Controller
                 $item['color'] = $color ? $color->toArray() : null; // Ensure it's in array format
             }
         }
-        
-    
+
+
         $data['carts'] = collect($cart);
 
-        return view("frontend.checkouts",$data);
+        return view("frontend.checkouts", $data);
     }
 
-    public function storeOrder(Request $request)
+    public function processOrderMethods(Request $request)
     {
         // Validate the input data
         $validatedData = $request->validate([
@@ -69,59 +72,144 @@ class CheckoutController extends Controller
             'grand_total_price' => 'required|numeric|min:0',
         ]);
 
- 
-    
+
+
         // Proceed payment based on selected method
         switch ($request->payment_method) {
             case 'paypal':
                 return $this->processPayPalPayment($request);
-            
+
             case 'stripe':
                 return $this->processStripePayment($request);
-            
+
             case 'cod':
                 // For COD, we skip external payment processing and directly store the order
-                return $this->storeOrderInDatabase($request);
-            
+                return $this->processCod($request);
+
             default:
                 return redirect()->back()->with('error', 'Invalid payment method selected.');
         }
     }
 
+    private function processCod(Request $request)
+    {
+        $this->createOrderAndDetails($request);
+
+        return redirect()->route('frontend.checkout')->with('success', 'Order placed successfully!');
+    }
+
 
     private function processStripePayment(Request $request)
     {
-        \Stripe\Stripe::setApiKey(env('STRIPE_KEY'));
-    
-        // Get the token from the form submission
-        $stripeToken = $request->stripeToken;
-        if (!$stripeToken) {
-            return redirect()->route('payment.failed')->with('error', 'Payment token missing.');
-        }
-    
+
         try {
-            $charge = \Stripe\Charge::create([
-                'amount' => $request->grand_total_price * 100, // Amount in cents
-                'currency' => 'usd',
-                'description' => 'Order Payment',
-                'source' => $stripeToken, // This is the key change
+            $config = DB::table('config')->select('config_value')->whereIn('id', ['2', '10', '11'])->get()->pluck('config_value');
+            // dd($config);
+
+            $stripe = new \Stripe\StripeClient($config[2]);
+
+            $response = $stripe->checkout->sessions->create([
+                'line_items' => [[
+                    'price_data' => [
+                        'currency' => $config[0],
+                        'product_data' => [
+                            'name' => $request->shipping_fname . $request->shipping_lname,
+                        ],
+                        'unit_amount' => $request->grand_total_price * 100,
+                    ],
+                    'quantity' => 1,
+                ]],
+                'metadata' => [
+                    'user_id' => auth()->user()->id,
+                ],
+                'mode' => 'payment',
+                'success_url' => route('success') . '?session_id={CHECKOUT_SESSION_ID}',
+                'cancel_url' => route('cancel'),
             ]);
-    
-            // Check if the payment was successful
-            if ($charge->status == 'succeeded') {
-                return $this->storeOrderInDatabase($request);
+            // dd($response);
+
+            if (isset($response->id) && $response->id != '') {
+
+                $this->createOrderAndDetails($request);
+
+
+                return redirect($response->url);
             } else {
-                return redirect()->route('payment.failed')->with('error', 'Stripe payment failed.');
+                return redirect()->route('cancel');
             }
         } catch (\Exception $e) {
             dd($e);
             // Handle errors and show a meaningful message
-            return redirect()->route('payment.failed')->with('error', 'Payment failed: ' . $e->getMessage());
+            return redirect()->route('frontend.checkout')->with('error', 'Payment failed: ' . $e->getMessage());
         }
     }
-    
 
-    
+
+
+    public function stripeSuccess(Request $request)
+    {
+        if (isset($request->session_id)) {
+            // Initialize Stripe client with secret key
+            $config = DB::table('config')->select('config_value')->whereIn('id', ['10', '11'])->get()->pluck('config_value');
+
+            $stripe = new \Stripe\StripeClient($config[1]);
+
+            // Retrieve the session details from Stripe
+            $response = $stripe->checkout->sessions->retrieve($request->session_id);
+
+            $user_id = $response->metadata->user_id;
+            $amount = $response['amount_total']/100;
+            $created_at = date('Y-m-d H:i:s', $response['created']);
+            $expires_at = date('Y-m-d H:i:s', $response['expires_at']);
+            $trx_id = uniqid();
+            $details = json_encode([
+                'session_id' => $response['id'],
+                'amount_subtotal' => $response['amount_subtotal']/100,
+                'amount_total' => $amount,
+                'currency' => $response['currency'],
+                'payment_status' => $response['payment_status'],
+                'payment_intent' => $response['payment_intent'],
+                'cancel_url' => $response['cancel_url'],
+                'success_url' => $response['success_url'],
+                'created_at' => $created_at,
+                'expires_at' => $expires_at,
+                'mode' => $response['mode'],
+                'livemode' => $response['livemode'],
+                'metadata' => $response['metadata']->toArray()
+            ]);
+
+
+            if ($response && $response->id) {
+
+                $trnx                      = new Transaction();
+                $trnx->transaction_id      = $response['payment_intent']; 
+                $trnx->transaction_number  = $trx_id;
+                $trnx->user_id             = $user_id;
+                $trnx->amount              = $amount;
+                $trnx->pay_date            = now()->format('Y-m-d');
+                $trnx->payment_method      = 'stripe';
+                $trnx->currency            = $response['currency'];
+                $trnx->details             = $details;
+                $trnx->status              = '1';
+                $trnx->save();
+
+                // Success message and redirect
+                Toastr::success(__('main.payment_success'));
+                return redirect()->route('frontend.checkout');
+            } else {
+                // Handle case where session retrieval fails
+                Toastr::error(__('main.payment_error'));
+                return redirect()->route('frontend.checkout');
+            }
+        } else {
+            // Handle case where session_id is missing
+            Toastr::error(__('main.payment_invalid_session'));
+            return redirect()->route('user.subscription');
+        }
+    }
+
+
+
     private function processPayPalPayment(Request $request)
     {
         dd('paypal');
@@ -137,9 +225,10 @@ class CheckoutController extends Controller
     }
 
 
-    private function storeOrderInDatabase(Request $request)
+
+    private function createOrderAndDetails(Request $request)
     {
-        dd($request->all());
+        DB::beginTransaction();
         try {
             // Create the order in the database
             $order = new Order();
@@ -150,9 +239,10 @@ class CheckoutController extends Controller
             $order->grand_total = $request->grand_total_price;
             $order->order_date = $request->order_date;
             $order->payment_method = $request->payment_method;
-            // if($order->payment_method == 'dob') {
-            //     $order->payment_status = 0;
-            // }
+
+            // Handle payment status for "dob" payment method
+            $order->payment_status = $order->payment_method === 'dob' ? 0 : 1;
+
             $order->type = $request->type;
             $order->shipping_fname = $request->shipping_fname;
             $order->shipping_lname = $request->shipping_lname;
@@ -182,17 +272,15 @@ class CheckoutController extends Controller
 
             // Clear cart session
             session()->forget('cart');
-            return redirect()->route('payment.success')->with('success', 'Order placed successfully!');
-            
+
+            DB::commit();
+
+            // Return the created order for further use
+            return $order;
         } catch (\Exception $e) {
-            dd($e);
-            return redirect()->route('payment.failed')->with('error', 'Order creation failed. Please try again.');
+            DB::rollBack();
+            \Log::error('Order Creation Failed: ' . $e->getMessage());
+            throw new \Exception('Failed to create order.');
         }
     }
-
-
-    
-    
-
-    
 }
