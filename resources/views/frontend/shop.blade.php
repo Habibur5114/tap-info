@@ -73,7 +73,8 @@
                         </a>
                     </h3>
                     <p class="price mb-2">{{ getCurrencySymbol() }} <span
-                            id="product-price">{{ number_format($row->price, 2) }}</span></p>
+                            class="product-price">{{ number_format($row->colorsActive->first()->extra_price ?? $row->price, 2) }}</span>
+                    </p>
                 </div>
                 <div class="color_variation">
                     <div class="color_lists d-inline align-items-center">
@@ -110,6 +111,7 @@
                 if ($firstChecked.length) {
                     const selectedColorId = $firstChecked.data('id');
                     const selectedColorPrice = $firstChecked.data('price');
+
                     const newImage = $firstChecked.data('image');
 
                     // Set the product image
@@ -136,6 +138,14 @@
             const $productImage = $product.find('.product_image');
             if (newImage) {
                 $productImage.attr('src', newImage);
+            }
+
+            // Update the product price
+            // Update the product price
+            const $productPrice = $product.find('.product-price');
+            if ($productPrice.length) {
+                $productPrice.text(parseFloat(selectedColorPrice).toFixed(
+                    2)); // Ensure the price has 2 decimal places
             }
 
             // Update hidden fields for price and color

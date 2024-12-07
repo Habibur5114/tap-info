@@ -376,6 +376,7 @@ class CheckoutController extends Controller
 
     private function createOrderAndDetails(Request $request)
     {
+        // dd($request->all());
         DB::beginTransaction();
         try {
             // Create the order in the database
@@ -388,8 +389,11 @@ class CheckoutController extends Controller
             $order->order_date = $request->order_date;
             $order->payment_method = $request->payment_method;
 
-            // Handle payment status for "dob" payment method
-            $order->payment_status = $order->payment_method === 'dob' ? 0 : 1;
+            if($request->payment_method === "cod"){
+               $order->payment_status = 0 ;
+            }else{
+                $order->payment_status = 1 ;
+            }
 
             $order->type = $request->type;
             $order->shipping_fname = $request->shipping_fname;
