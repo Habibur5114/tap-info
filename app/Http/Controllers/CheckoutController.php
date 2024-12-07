@@ -112,10 +112,14 @@ class CheckoutController extends Controller
     private function processPayPalPayment(Request $request)
     {
 
-        $name = $request->Shippingfname . $request->lname;
+        $name = $request->shipping_fname . $request->shipping_lname;
         $amount = $request->grand_total_price;
 
         $user_id = auth()->user()->id;
+
+        // Store all request data as JSON
+        $requestData = $request->all(); // Collect all request data
+        $requestJson = json_encode($requestData);
 
         // Set PayPal credentials
         $provider = new PayPalClient;
@@ -135,18 +139,18 @@ class CheckoutController extends Controller
                         "currency_code" => "USD",
                         "value" => $amount,
                     ],
-                    "description" => $name,
+                    "description" => $name, 
                     "reference_id" => json_encode([
                         "user_id" => $user_id,
                     ]),
+                    'request'=>$requestJson,
+
                 ]
             ]
         ]);
 
         // Handle response
         if (isset($response['id']) && $response['id'] != null) {
-
-            $this->createOrderAndDetails($request);
 
             // Redirect to the PayPal approval URL
             foreach ($response['links'] as $links) {
@@ -156,10 +160,10 @@ class CheckoutController extends Controller
             }
 
             Toastr::error(__('main.failed_to_retrieve_payment_approval_link'), 'Error', ["positionClass" => "toast-top-right"]);
-            return redirect()->route('user.allPlan');
+            return redirect()->route('frontend.checkout');
         } else {
             Toastr::error(__('main.something_went_wrong_with_the_PayPal_payment'), 'Error', ["positionClass" => "toast-top-right"]);
-            return redirect()->route('user.subscription');
+            return redirect()->route('frontend.checkout');
         }
     }
 
@@ -170,6 +174,8 @@ class CheckoutController extends Controller
         $provider->getAccessToken();
         $response = $provider->capturePaymentOrder($request['token']);
         // dd($response);
+        $amount = $response['purchase_units'][0]['payments']['captures'][0]['amount']['value'];
+        $currency = $response['purchase_units'][0]['payments']['captures'][0]['amount']['currency_code'];
         if (isset($response['status']) && $response['status'] == 'COMPLETED') {
 
             $referenceIdData = json_decode($response['purchase_units'][0]['reference_id'], true);
@@ -204,21 +210,26 @@ class CheckoutController extends Controller
             $trnx->transaction_id      = $response['id'];
             $trnx->transaction_number  = $trx_id;
             $trnx->user_id             = $user_id;
-            $trnx->amount              = $response['amount'];
+            $trnx->amount              = $amount;
             $trnx->pay_date            = now()->format('Y-m-d');
             $trnx->payment_method      = 'paypal';
-            $trnx->currency            = '$';
+            $trnx->currency            = $currency;
             $trnx->details             = $details;
             $trnx->status              = '1';
             $trnx->save();
 
+             // Retrieve and decode the custom_id (which contains the original request data)
+            $request = $response['purchase_units'][0]['request'] ?? '{}';
+            $decodedRequest = json_decode($request, true);
 
+            // Pass the decodedRequest data to createOrderAndDetails
+            $this->createOrderAndDetails($decodedRequest);  // Pass as array
 
             Toastr::success(__('main.payment_success'));
-            return redirect()->route('user.subscription');
+            return redirect()->route('frontend.checkout');
         } else {
             Toastr::error(__('main.payment_error'));
-            return redirect()->route('user.subscription');
+            return redirect()->route('cancel');
         }
     }
 
@@ -239,6 +250,11 @@ class CheckoutController extends Controller
 
             $stripe = new \Stripe\StripeClient($config[2]);
 
+            // Save full request data in a temporary storage (e.g., database)
+            $user_id = auth()->user()->id;
+            $tempDataId = uniqid(); // Unique ID for this payment
+            \Cache::put("payment_request_{$tempDataId}", $request->all(), now()->addMinutes(30)); // Store for 30 minutes
+
             $response = $stripe->checkout->sessions->create([
                 'line_items' => [[
                     'price_data' => [
@@ -251,8 +267,10 @@ class CheckoutController extends Controller
                     'quantity' => 1,
                 ]],
                 'metadata' => [
-                    'user_id' => auth()->user()->id,
-                ],
+                'user_id' => $user_id,
+                'temp_data_id' => $tempDataId, // Reference the saved request data
+                 ],
+
                 'mode' => 'payment',
                 'success_url' => route('success') . '?session_id={CHECKOUT_SESSION_ID}',
                 'cancel_url' => route('cancel'),
@@ -261,7 +279,7 @@ class CheckoutController extends Controller
 
             if (isset($response->id) && $response->id != '') {
 
-                $this->createOrderAndDetails($request);
+                // $this->createOrderAndDetails($request);
 
 
                 return redirect($response->url);
@@ -323,6 +341,14 @@ class CheckoutController extends Controller
                 $trnx->details             = $details;
                 $trnx->status              = '1';
                 $trnx->save();
+
+                 // Decode metadata
+                 $metadata = $response['metadata'];
+                 $tempDataId = $metadata['temp_data_id'];
+                 $requestData = \Cache::get("payment_request_{$tempDataId}");
+
+                 $this->createOrderAndDetails(new Request($requestData));
+
 
                 // Success message and redirect
                 Toastr::success(__('main.payment_success'));
