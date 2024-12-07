@@ -120,15 +120,10 @@ class CheckoutController extends Controller
 
     private function processPayPalPayment(Request $request)
     {
+        // dd(session()->all());
 
         $name = $request->shipping_fname . $request->shipping_lname;
         $amount = $request->grand_total_price;
-
-        $user_id = auth()->user()->id;
-
-        // Store all request data as JSON
-        $requestData = $request->all(); // Collect all request data
-        $requestJson = json_encode($requestData);
 
         // Set PayPal credentials
         $provider = new PayPalClient;
@@ -150,16 +145,19 @@ class CheckoutController extends Controller
                     ],
                     "description" => $name, 
                     "reference_id" => json_encode([
-                        "user_id" => $user_id,
+                        'user_id' => $request->user_id,
                     ]),
-                    'request'=>$requestJson,
-
                 ]
             ]
         ]);
 
         // Handle response
         if (isset($response['id']) && $response['id'] != null) {
+
+             // Store all request data in session
+            $requestData = $request->all();
+            $orderInfos = session()->get('orderInfos',[]);
+            $orders = session()->put('orderInfos', $requestData);
 
             // Redirect to the PayPal approval URL
             foreach ($response['links'] as $links) {
@@ -171,6 +169,7 @@ class CheckoutController extends Controller
             Toastr::error(__('main.failed_to_retrieve_payment_approval_link'), 'Error', ["positionClass" => "toast-top-right"]);
             return redirect()->route('frontend.checkout');
         } else {
+
             Toastr::error(__('main.something_went_wrong_with_the_PayPal_payment'), 'Error', ["positionClass" => "toast-top-right"]);
             return redirect()->route('frontend.checkout');
         }
@@ -189,6 +188,7 @@ class CheckoutController extends Controller
 
             $referenceIdData = json_decode($response['purchase_units'][0]['reference_id'], true);
             $user_id = $referenceIdData['user_id'] ?? null;
+            
 
             $trx_id = uniqid();
             $details = json_encode([
@@ -227,12 +227,10 @@ class CheckoutController extends Controller
             $trnx->status              = '1';
             $trnx->save();
 
-             // Retrieve and decode the custom_id (which contains the original request data)
-            $request = $response['purchase_units'][0]['request'] ?? '{}';
-            $decodedRequest = json_decode($request, true);
+            $orderInfos = session()->get('orderInfos', []);
+            $requestObject = new Request($orderInfos);
 
-            // Pass the decodedRequest data to createOrderAndDetails
-            $this->createOrderAndDetails($decodedRequest);  // Pass as array
+            $this->createOrderAndDetails($requestObject);  // Pass as array
 
             Toastr::success(__('main.payment_success'));
             return redirect()->route('frontend.checkout');
@@ -287,9 +285,6 @@ class CheckoutController extends Controller
             // dd($response);
 
             if (isset($response->id) && $response->id != '') {
-
-                // $this->createOrderAndDetails($request);
-
 
                 return redirect($response->url);
             } else {
@@ -363,6 +358,8 @@ class CheckoutController extends Controller
                 Toastr::success(__('main.payment_success'));
                 return redirect()->route('frontend.checkout');
             } else {
+                session()->forget('orderInfos');
+
                 // Handle case where session retrieval fails
                 Toastr::error(__('main.payment_error'));
                 return redirect()->route('frontend.checkout');
@@ -370,7 +367,7 @@ class CheckoutController extends Controller
         } else {
             // Handle case where session_id is missing
             Toastr::error(__('main.payment_invalid_session'));
-            return redirect()->route('user.subscription');
+            return redirect()->route('cancel');
         }
     }
 
@@ -379,6 +376,7 @@ class CheckoutController extends Controller
 
     private function createOrderAndDetails(Request $request)
     {
+        // dd($request->all());
         DB::beginTransaction();
         try {
             // Create the order in the database
@@ -391,8 +389,11 @@ class CheckoutController extends Controller
             $order->order_date = $request->order_date;
             $order->payment_method = $request->payment_method;
 
-            // Handle payment status for "dob" payment method
-            $order->payment_status = $order->payment_method === 'dob' ? 0 : 1;
+            if($request->payment_method === "cod"){
+               $order->payment_status = 0 ;
+            }else{
+                $order->payment_status = 1 ;
+            }
 
             $order->type = $request->type;
             $order->shipping_fname = $request->shipping_fname;
@@ -423,6 +424,7 @@ class CheckoutController extends Controller
 
             // Clear cart session
             session()->forget('cart');
+            session()->forget('orderInfos');
 
             DB::commit();
 
@@ -430,13 +432,15 @@ class CheckoutController extends Controller
             return $order;
         } catch (\Exception $e) {
             DB::rollBack();
-            \Log::error('Order Creation Failed: ' . $e->getMessage());
-            throw new \Exception('Failed to create order.');
+
+            return redirect()->route('cancel');
         }
     }
 
     public function cancel()
     {
+        session()->forget('orderInfos');
+
         Toastr::error(__('main.payment_cancel_message'));
         return redirect()->route('frontend.checkout');
     }

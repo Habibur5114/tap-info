@@ -36,6 +36,9 @@
 @endpush
 @php
     $lang = checkFrontLanguageSession() ?? geDefaultLanguage()->iso_code;
+    if ($carts->sum(fn($cart) => $cart['price'] * $cart['quantity']) == 0) {
+        $shipping_cost = 0;
+    }
 @endphp
 @section('content')
     <!-- ======================= breadcrumb start  ============================ -->
@@ -164,14 +167,6 @@
                                         <h5 class="text-uppercase">Total price</h5>
                                         <h5>{{ getCurrencySymbol() }}
                                             <sapn class="sub-total-price">
-                                                @php
-                                                    if (
-                                                        $carts->sum(fn($cart) => $cart['price'] * $cart['quantity']) ==
-                                                        0
-                                                    ) {
-                                                        $shipping_cost = 0;
-                                                    }
-                                                @endphp
                                                 {{ number_format($carts->sum(fn($cart) => $cart['price'] * $cart['quantity']) + $shipping_cost, 2) }}
                                             </sapn>
                                         </h5>
