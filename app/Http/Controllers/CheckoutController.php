@@ -70,6 +70,15 @@ class CheckoutController extends Controller
         return view("frontend.checkouts", $data);
     }
 
+    public $cities;
+    
+    public function getCityByCountry(Request $request)
+    {
+        $countryId = $request->input('id');
+        $this->cities = City::where('country_id', $countryId)->get();
+        return response()->json($this->cities);
+    }
+
     public function processOrderMethods(Request $request)
     {
         // Validate the input data

@@ -50,36 +50,47 @@
                                 <h3>Shipping Information</h3>
                                 <div class="row">
                                     <div class="col-12 col-md-6">
+                                        <label for="" class="form-label">First Name <span
+                                                class="text-danger">*</span></label>
                                         <input type="text" class="form-control" name="shipping_fname"
-                                            placeholder="First Name" required>
+                                            value="{{ auth()->user()->name ?? null }}" placeholder="First Name"
+                                            required>
                                     </div>
                                     <div class="col-12 col-md-6 mt-3 mt-md-0">
+                                        <label for="" class="form-label">Last Name <span
+                                                class="text-danger">*</span></label>
                                         <input type="text" class="form-control" name="shipping_lname"
-                                            placeholder="Last Name" required>
+                                            value="{{ auth()->user()->last_name ?? null }}" placeholder="Last Name"
+                                            required>
                                     </div>
                                 </div>
                             </div>
                             <div class="mb-3">
-                                <textarea class="form-control" rows="2" name="shipping_address" placeholder="Address" required></textarea>
+                                <label for="" class="form-label">Address <span
+                                        class="text-danger">*</span></label>
+                                <textarea class="form-control" rows="1" name="shipping_address" placeholder="Address" required>{{ auth()->user()->address ?? null }}</textarea>
                             </div>
                             <div class="mb-3">
                                 <div class="row">
                                     <div class="col-12 col-md-6">
-                                        <label for="" class="form-label">Country</label>
-                                        <select class="form-select" name="shipping_country" required>
+                                        <label for="" class="form-label">Country <span
+                                                class="text-danger">*</span></label>
+                                        <select class="form-select py-2" name="shipping_country"
+                                            onchange="setCity(this)" required>
                                             <option selected disabled>Select Country</option>
                                             @foreach ($countries as $item)
-                                                <option value="{{ $item->name }}">{{ $item->name }}</option>
+                                                <option data-id="{{ $item->id }}" value="{{ $item->name }}">
+                                                    {{ $item->name }}</option>
                                             @endforeach
                                         </select>
                                     </div>
                                     <div class="col-12 col-md-6 mt-3 mt-md-0">
                                         <label for="" class="form-label">City</label>
-                                        <select class="form-select" name="shipping_city" required>
+                                        <select class="form-select py-2" name="shipping_city" id="cityId" required>
                                             <option selected disabled>Select City</option>
-                                            @foreach ($cities as $item)
-                                                <option value="{{ $item->name }}">{{ $item->name }}</option>
-                                            @endforeach
+                                            {{-- @foreach ($cities as $item)
+                                                <option value="{{ $item->id }}">{{ $item->name }}</option>
+                                            @endforeach --}}
                                         </select>
                                     </div>
                                 </div>
@@ -87,40 +98,48 @@
                             <div class="mb-3">
                                 <div class="row">
                                     <div class="col-12 col-md-6">
+                                        <label for="" class="form-label">Postal Code <span
+                                                class="text-danger">*</span></label>
                                         <input type="text" class="form-control" name="shipping_postcode"
                                             placeholder="Postal Code" required>
                                     </div>
                                     <div class="col-12 col-md-6 mt-3 mt-md-0" required>
+                                        <label for="" class="form-label">Phone <span
+                                                class="text-danger">*</span></label>
                                         <input type="number" name="shipping_phone" class="form-control"
-                                            placeholder="Phone">
+                                            value="{{ auth()->user()->phone ?? null }}" placeholder="Phone">
                                     </div>
                                 </div>
                             </div>
                             <div class="mb-3">
-                                <label class="form-label">Select Payment Method</label>
+                                <label class="form-label">Select Payment Method<span
+                                        class="text-danger">*</span></label>
                                 <div class="d-flex flex-wrap">
-                                    <div class="form-check d-flex align-items-center m-2">
-                                        <input type="radio" class="form-check-input me-2" id="paypal"
-                                            name="payment_method" value="paypal" checked>
-                                        <label class="form-check-label d-flex align-items-center" for="paypal">
+                                    <div class="form-check d-flex align-items-center m-2" style="cursor: pointer;">
+                                        <input type="radio" class="form-check-input me-2" style="cursor: pointer;"
+                                            id="paypal" name="payment_method" value="paypal" checked>
+                                        <label class="form-check-label d-flex align-items-center"
+                                            style="cursor: pointer;" for="paypal">
                                             <img src="https://www.paypalobjects.com/webstatic/icon/pp258.png"
                                                 alt="PayPal" width="30" class="me-2 rounded-circle">
                                             PayPal
                                         </label>
                                     </div>
-                                    <div class="form-check d-flex align-items-center m-2">
+                                    <div class="form-check d-flex align-items-center m-2" style="cursor: pointer;">
                                         <input type="radio" class="form-check-input me-2" id="stripe"
-                                            name="payment_method" value="stripe">
-                                        <label class="form-check-label d-flex align-items-center" for="stripe">
+                                            name="payment_method" value="stripe" style="cursor: pointer;">
+                                        <label class="form-check-label d-flex align-items-center" for="stripe"
+                                            style="cursor: pointer;">
                                             <img src="https://stripe.com/img/v3/home/twitter.png" alt="Stripe"
                                                 width="30" class="me-2 rounded-circle">
                                             Stripe
                                         </label>
                                     </div>
-                                    <div class="form-check d-flex align-items-center m-2">
+                                    <div class="form-check d-flex align-items-center m-2" style="cursor: pointer;">
                                         <input type="radio" class="form-check-input me-2" id="cod"
-                                            name="payment_method" value="cod">
-                                        <label class="form-check-label d-flex align-items-center" for="cod">
+                                            name="payment_method" value="cod" style="cursor: pointer;">
+                                        <label class="form-check-label d-flex align-items-center" for="cod"
+                                            style="cursor: pointer;">
                                             Cash on Delivery
                                         </label>
                                     </div>
@@ -225,4 +244,25 @@
 @endsection
 
 @push('script')
+<script>
+    function setCity(selectElement) {
+        var countryId = selectElement.options[selectElement.selectedIndex].getAttribute('data-id');
+        $.ajax({
+            type: "GET",
+            url: "{{ route('get-city-by-country') }}",
+            data: {
+                id: countryId,
+            },
+            dataType: "JSON", // Corrected typo in 'dataType'
+            success: function(response) {
+                var option =
+                    '<option value="" disabled selected>--Select City--</option>';
+                $.each(response, function(key, value) {
+                    option += '<option value="' + value.id + '">' + value.name + '</option>';
+                });
+                $('#cityId').html(option); // Corrected to use 'html()' instead of 'append()'
+            }
+        });
+    }
+</script>
 @endpush
