@@ -71,6 +71,8 @@ Route::middleware('setLanguage')->group(function () {
     Route::post('/cart/delete', [CartController::class, 'delete'])->name('cart.delete');
 
     Route::get('checkout', [CheckoutController::class, 'checkout'])->name('frontend.checkout')->middleware('auth');
+    Route::get('/get-city-by-country',[ CheckoutController::class,'getCityByCountry' ])->name('get-city-by-country');
+
     Route::post('order-store', [CheckoutController::class, 'processOrderMethods'])->name('frontend.storeOrder')->middleware('auth');
 
     Route::get('success', [CheckoutController::class, 'stripeSuccess'])->name('success')->middleware('auth');
