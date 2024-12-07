@@ -78,7 +78,7 @@ Route::middleware('setLanguage')->group(function () {
     Route::get('cancel', [CheckoutController::class, 'cancel'])->name('cancel')->middleware('auth');
 
 
-    
+
 
 
     Route::get('help-center', [HomeController::class, 'helpCenter'])->name('frontend.help.center');

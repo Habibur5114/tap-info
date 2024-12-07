@@ -131,6 +131,7 @@ class RegisterController extends Controller
         //     return null;
         // }
         $paln = Plan::where('is_default','1')->first();
+        // dd($paln);
         if($paln == ''){
             return false;
         }
@@ -140,10 +141,16 @@ class RegisterController extends Controller
         $firstName = $names[0] ?? '';
         $lastName = $names[1] ?? '';
 
-        // $current_pan_id = $paln->id;
-        // $current_pan_name = $paln->name;
-        // $day = $paln->day;
-        // $current_pan_valid_date = Carbon::now()->addDays((int)$day);
+        $current_pan_id = $paln->id;
+        $current_pan_name = $paln->name;
+        $day = $paln->day;
+        $card_limit = $paln->no_of_vcards;
+        $digital_wallet = $paln->digital_wallet;
+        $self_branding = $paln->self_branding;
+        $analytics = $paln->analytics;
+        $current_pan_start_date =  now()->format('Y-m-d');
+        $current_pan_valid_date = Carbon::now()->addDays((int)$day);
+        // dd($current_pan_id, $current_pan_name,$day,$card_limit, $digital_wallet, $self_branding, $analytics, $current_pan_start_date, $current_pan_valid_date);
 
         try{
             // Mail::to($data['email'])->send(new WellcomeMail($data));
@@ -156,18 +163,23 @@ class RegisterController extends Controller
         Mail::to($data['email'])->send(new VerificationEmail($data, $verificationCode));
         return User::create([
             // 'name' => $data['name'] ?? '',
-            'name' => $firstName,
-            'last_name' => $lastName,
-            'email' => $data['email'],
-            'verification_code' => $verificationCode,
+            'name'                   => $firstName,
+            'last_name'              => $lastName,
+            'email'                  => $data['email'],
+            'verification_code'      => $verificationCode,
+            'current_pan_id'         => $current_pan_id,
+            'current_pan_name'       => $current_pan_name,
+            'current_pan_start_date' => $current_pan_start_date,
+            'current_pan_valid_date' => $current_pan_valid_date,
+            'card_limit'             => $card_limit,
+            'digital_wallet'         => $digital_wallet,
+            'self_branding'          => $self_branding,
+            'analytics'              => $analytics,
+            'password'               => bcrypt($data['password']),
             // 'phone' => $data['phone'],
             // 'address' => $data['address'],
-            // 'current_pan_id' => $current_pan_id,
-            // 'current_pan_name' => $current_pan_name,
-            // 'current_pan_valid_date' => $current_pan_valid_date,
             // 'username' => $username,
             // 'user_code' => $user_code,
-            'password' => bcrypt($data['password']),
         ]);
 
 
