@@ -155,6 +155,7 @@
                             <button
                                 type="submit" class="btn btn-lg btn-primary mt-4 w-100">Submit</button>
                         </form>
+
                     </div>
                 </div>
             </div>
@@ -224,5 +225,4 @@
 @endsection
 
 @push('script')
-<script src="https://js.stripe.com/v3/"></script>
 @endpush

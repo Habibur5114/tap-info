@@ -10,7 +10,7 @@
         <select name="plan_id" id="plan_id" class="form-control" required>
             <option value="" disabled selected>{{__('main.select_plan')}}</option>
             @foreach ($plans as $plan)
-                <option value="{{ $plan->id }}"  data-duration="{{ $plan->duration }}">
+                <option value="{{ $plan->id }}"  data-duration="{{ $plan->day }}">
                     {{ $plan->name }} ({{$plan->frequency == '1' ? 'Monthly' : 'Yearly'}})
                 </option>
             @endforeach

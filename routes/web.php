@@ -71,8 +71,15 @@ Route::middleware('setLanguage')->group(function () {
     Route::post('/cart/delete', [CartController::class, 'delete'])->name('cart.delete');
 
     Route::get('checkout', [CheckoutController::class, 'checkout'])->name('frontend.checkout')->middleware('auth');
-    Route::post('order-store', [CheckoutController::class, 'storeOrder'])->name('frontend.storeOrder')->middleware('auth');
+    Route::post('order-store', [CheckoutController::class, 'processOrderMethods'])->name('frontend.storeOrder')->middleware('auth');
+
+    Route::get('success', [CheckoutController::class, 'stripeSuccess'])->name('success')->middleware('auth');
+    Route::get('/shop-paypal-success', [CheckoutController::class, 'paypalSuccess'])->name('paypalSuccess')->middleware('auth');
+    Route::get('cancel', [CheckoutController::class, 'cancel'])->name('cancel')->middleware('auth');
+
+
     
+
 
     Route::get('help-center', [HomeController::class, 'helpCenter'])->name('frontend.help.center');
     Route::get('help-center/category', [HomeController::class, 'helpCenterCategory'])->name('frontend.help.center.category');
