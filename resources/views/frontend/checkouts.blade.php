@@ -86,7 +86,7 @@
                                     </div>
                                     <div class="col-12 col-md-6 mt-3 mt-md-0">
                                         <label for="" class="form-label">City</label>
-                                        <select class="form-select py-2" name="shipping_city" id="cityId" required>
+                                        <select class="form-select py-2" name="shipping_city" id="cityId">
                                             <option selected disabled>Select City</option>
                                             {{-- @foreach ($cities as $item)
                                                 <option value="{{ $item->id }}">{{ $item->name }}</option>
