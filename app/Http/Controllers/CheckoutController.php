@@ -145,6 +145,9 @@ class CheckoutController extends Controller
 
         // Handle response
         if (isset($response['id']) && $response['id'] != null) {
+
+            $this->createOrderAndDetails($request);
+
             // Redirect to the PayPal approval URL
             foreach ($response['links'] as $links) {
                 if ($links['rel'] === 'approve') {
@@ -166,7 +169,7 @@ class CheckoutController extends Controller
         $provider->setApiCredentials(config('paypal'));
         $provider->getAccessToken();
         $response = $provider->capturePaymentOrder($request['token']);
-        dd($response);
+        // dd($response);
         if (isset($response['status']) && $response['status'] == 'COMPLETED') {
 
             $referenceIdData = json_decode($response['purchase_units'][0]['reference_id'], true);
@@ -201,7 +204,7 @@ class CheckoutController extends Controller
             $trnx->transaction_id      = $response['id'];
             $trnx->transaction_number  = $trx_id;
             $trnx->user_id             = $user_id;
-            $trnx->amount              = $plan->price;
+            $trnx->amount              = $response['amount'];
             $trnx->pay_date            = now()->format('Y-m-d');
             $trnx->payment_method      = 'paypal';
             $trnx->currency            = '$';
@@ -209,17 +212,6 @@ class CheckoutController extends Controller
             $trnx->status              = '1';
             $trnx->save();
 
-            $mailData = [
-                'title' => 'Plan Purchase Succesfully for' . ' ' . $plan->title,
-                'data' => [
-                    'name' => $plan->name,
-                    'price' => $plan->price,
-                    'user_name' => $user->name,
-                    'user_email' => $user->email,
-                    // 'details' => route('user.dashboard.viewInvoice',  $trnx->transaction_id ),
-                ]
-            ];
-            Mail::to($user->email)->send(new PlanPurchaseMail($mailData));
 
 
             Toastr::success(__('main.payment_success'));
