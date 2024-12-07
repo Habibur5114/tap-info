@@ -2,7 +2,7 @@
     <div class="card-body p-0">
         <nav class="settings-menu">
             <div class="card-header">
-                <h3 class="card-title">General Settings</h3>
+                <h3 class="card-title">{{ __('main.general_settings') }}</h3>
             </div>
             <ul>
                 <li>
@@ -26,7 +26,7 @@
                                 <circle cx="18" cy="6" r="3" />
                             </svg>
                         </div>
-                        <span>Integrations</span>
+                        <span>{{ __('main.integrations') }}</span>
                     </a>
                 </li>
                 <li>
@@ -44,13 +44,13 @@
                             </svg>
 
                         </div>
-                        <span>Export Contacts</span>
+                        <span>{{ __('main.export_contacts') }}</span>
                     </a>
                 </li>
             </ul>
 
             <div class="card-header">
-                <h3 class="card-title">Personal Settings</h3>
+                <h3 class="card-title">{{ __('main.personal_settings') }}</h3>
             </div>
             <ul>
                 <li>
@@ -63,7 +63,7 @@
                                 <circle cx="12" cy="7" r="4" />
                             </svg>
                         </div>
-                        <span>Account</span>
+                        <span>{{ __('main.account') }}</span>
                     </a>
                 </li>
                 <li>
@@ -80,7 +80,7 @@
                                 <line x1="15.41" x2="8.59" y1="6.51" y2="10.49" />
                             </svg>
                         </div>
-                        <span>Sharing</span>
+                        <span>{{ __('main.sharing') }}</span>
                     </a>
                 </li>
                 <li>
@@ -97,7 +97,22 @@
                                 <path d="m7.5 4.27 9 5.15" />
                             </svg>
                         </div>
-                        <span>Subscription</span>
+                        <span>{{ __('main.subscription') }}</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{route('user.transaction.index')}}" class="nav-link d-flex align-items-center @yield('transactions')">
+                        <div class="icon mr-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"
+                                stroke-linecap="round" stroke-linejoin="round"
+                                class="lucide lucide-circle-dollar-sign">
+                                <circle cx="12" cy="12" r="10" />
+                                <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8" />
+                                <path d="M12 18V6" />
+                            </svg>
+                        </div>
+                        <span>{{ __('main.transactions') }}</span>
                     </a>
                 </li>
                 <li>
@@ -114,7 +129,7 @@
                                 <path d="M13 12a2 2 0 1 0 0 -4h-3v4" />
                             </svg>
                         </div>
-                        <span>Branding</span>
+                        <span>{{ __('main.branding') }}</span>
                     </a>
                 </li>
                 <li>
@@ -130,7 +145,7 @@
                                 <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
                             </svg>
                         </div>
-                        <span>Product</span>
+                        <span>{{ __('main.product') }}</span>
                     </a>
                 </li>
 

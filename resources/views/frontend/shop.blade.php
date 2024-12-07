@@ -72,7 +72,8 @@
                             {{ $row->name }}
                         </a>
                     </h3>
-                    <p class="price mb-2">{{ getCurrencySymbol() }} {{ number_format($row->price, 2) }}</p>
+                    <p class="price mb-2">{{ getCurrencySymbol() }} <span
+                            id="product-price">{{ number_format($row->price, 2) }}</span></p>
                 </div>
                 <div class="color_variation">
                     <div class="color_lists d-inline align-items-center">
@@ -100,38 +101,54 @@
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
     $(document).ready(function() {
+        // Function to initialize the product's selected color details
+        function initializeProductDetails() {
+            $('.single_product').each(function() {
+                const $product = $(this);
+                const $firstChecked = $product.find('.color-selector:checked');
+
+                if ($firstChecked.length) {
+                    const selectedColorId = $firstChecked.data('id');
+                    const selectedColorPrice = $firstChecked.data('price');
+                    const newImage = $firstChecked.data('image');
+
+                    // Set the product image
+                    if (newImage) {
+                        $product.find('.product_image').attr('src', newImage);
+                    }
+
+                    // Update hidden fields with the initial color ID and price
+                    $product.find("input[name='color_id']").val(selectedColorId);
+                    $product.find("input[name='price']").val(selectedColorPrice);
+
+                }
+            });
+        }
+
         // Handle color change
         $('.color-selector').on('change', function() {
-            // const $product = $(this).closest('.single_product');
+            const $product = $(this).closest('.single_product');
             const newImage = $(this).data('image');
-            // const colorId = $(this).data('id');
-            const $product = $form.closest('.single_product'); // Get the product container
-            const selectedColorId = $product.find('.color-selector:checked').data('id');
-            var selectedColorName = $product.find('.color-selector:checked').data('name');
-            var selectedColorPrice = $product.find('.color-selector:checked').data('price');
+            const colorId = $(this).data('id');
+            const selectedColorPrice = $(this).data('price');
 
-            // var selectedColorName = $(this).data("name");
-            // var selectedColorPrice = $(this).data("price");
-
+            // Update product image
             const $productImage = $product.find('.product_image');
             if (newImage) {
                 $productImage.attr('src', newImage);
             }
-            $("input[name='price']").val(selectedColorPrice);
-            $("input[name='color_id']").val(colorId);
+
+            // Update hidden fields for price and color
+            $product.find("input[name='price']").val(selectedColorPrice);
+            $product.find("input[name='color_id']").val(colorId);
         });
 
-        // Set initial image based on the first selected color
-        $('.single_product').each(function() {
-            const $firstChecked = $(this).find('.color-selector:checked');
-
-            if ($firstChecked.length) {
-                const newImage = $firstChecked.data('image');
-                $(this).find('.product_image').attr('src', newImage);
-            }
-        });
+        // Initialize product details on page load
+        initializeProductDetails();
     });
 </script>
+
+
 <script>
     $(document).ready(function() {
         $('.addToCartForm').on('submit', function(e) {

@@ -178,8 +178,13 @@
                                     </div>
 
                                     <a href="{{ route('frontend.checkout') }}" data-mdb-button-init
-                                        data-mdb-ripple-init class="btn btn-dark btn-block btn-lg"
-                                        data-mdb-ripple-color="dark">Checkout</a>
+                                        data-mdb-ripple-init
+                                        class="btn btn-dark btn-block btn-lg {{ $cart ? '' : 'disabled' }}"
+                                        data-mdb-ripple-color="dark"
+                                        {{ $cart ? '' : 'aria-disabled=true tabindex=-1' }}>
+                                        Checkout
+                                    </a>
+
 
                                 </div>
                             </div>

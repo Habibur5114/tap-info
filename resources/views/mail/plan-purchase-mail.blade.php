@@ -3,12 +3,13 @@
 
 ## Plan Details
 - **Plan Name:** {{ $mailData['data']['plan_name'] }}
-- **Plan Duration (in days):** {{ $mailData['data']['plan_day'] }} days
+- **Plan Duration (in days):** {{ $mailData['data']['plan_duration'] }} days
 - **Plan Price:** {{ $mailData['data']['plan_price'] }}
+- **Plan Expired Date:** {{ $mailData['data']['expired_date'] }}
 
-@component('mail::button', ['url' => $mailData['data']['details']])
+{{-- @component('mail::button')
 View Transaction Details
-@endcomponent
+@endcomponent --}}
 
 Thanks,<br>
 {{ config('app.name') }}

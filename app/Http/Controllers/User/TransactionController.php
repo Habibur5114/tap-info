@@ -20,6 +20,19 @@ class TransactionController extends Controller
         return view('user.transaction', compact('title', 'transactions'));
     }
 
+    public function showInvoice($id)
+    {
+        $row = Transaction::with('plan', 'user')->find($id);
+
+        if (!$row) {
+            return redirect()->route('user.transactions')->with('error', __('main.invoice_not_found'));
+        }
+
+        return view('user.show_invoice', [
+            'row' => $row
+        ]);
+    }
+
     public function invoiceDownload($id)
     {
         $row = Transaction::with('plan','user')->find($id);

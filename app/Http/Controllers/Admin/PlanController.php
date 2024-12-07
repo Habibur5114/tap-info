@@ -8,6 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Currency;
 use App\Models\Plan;
 use App\Models\PlanFeature;
+use App\Models\User;
 use Brian2694\Toastr\Facades\Toastr;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -19,6 +20,7 @@ class PlanController extends Controller
         $data['plan'] = Plan::orderBy('order_number','asc')->get();
         return view('admin.plan.index', $data);
     }
+
     public  function create(){
         $data['title'] = __('main.create_plan');
         $data['currency'] = Currency::get();
@@ -28,14 +30,12 @@ class PlanController extends Controller
     public  function store(Request $request){
         $request->validate([
             'name' => 'required',
-
             'no_of_vcards' => 'required',
             'price' => 'required',
             'frequency' => 'required',
             'day' => 'required',
-         
         ]
-    
+
     );
 
         DB::beginTransaction();
@@ -55,12 +55,12 @@ class PlanController extends Controller
 
             if ($request->has('feature_name')) {
                 $featureNames = $request->input('feature_name');
-              
+
 
                 foreach ($featureNames as $index => $featureName) {
                     $feature = new PlanFeature();
                     $feature->plan_id = $plan->id;
-                    $feature->feature_name = $featureName;       
+                    $feature->feature_name = $featureName;
                     $feature->save();
                 }
             }
@@ -68,11 +68,11 @@ class PlanController extends Controller
         } catch (\Exception $e) {
             dd($e);
             DB::rollback();
-            Toastr::error(('An unexpected error occured while create plan'), 'Error', ["positionClass" => "toast-top-center"]);
+            Toastr::error(__('main.plan_create_error'), 'Error', ["positionClass" => "toast-top-right"]);
             return back();
         }
         DB::commit();
-        Toastr::success(trans('Plan has been created successfully !'), 'Success', ["positionClass" => "toast-top-center"]);
+        Toastr::success(__('main.plan_create_success'), 'Success', ["positionClass" => "toast-top-right"]);
         return redirect()->route('admin.plan.index');
     }
 
@@ -86,23 +86,19 @@ class PlanController extends Controller
 
     public  function update($id, Request $request){
         $request->validate([
-            'name' => 'required',
-
-            'no_of_vcards' => 'required',
-            'price' => 'required',
-            'frequency' => 'required',
-            'day' => 'required',
-   
-        ]
-    );
+                'name' => 'required',
+                'no_of_vcards' => 'required',
+                'price' => 'required',
+                'frequency' => 'required',
+                'day' => 'required',
+            ]
+        );
 
         DB::beginTransaction();
         try {
             $plan                   = Plan::find($id);
             $plan->name	            = $request->name;
-     
             $plan->no_of_vcards	    = $request->no_of_vcards;
-          
             $plan->price	        = $request->price;
             $plan->frequency        = $request->frequency;
             $plan->day	            = $request->day;
@@ -111,37 +107,71 @@ class PlanController extends Controller
             $plan->self_branding    = $request->self_branding;
             $plan->analytics        = $request->analytics;
             $plan->order_number     = $request->order_number;
-
             $plan->save();
 
             PlanFeature::where('plan_id', $id)->delete();
 
             if ($request->has('feature_name')) {
                 $featureNames = $request->input('feature_name');
-              
+
 
                 foreach ($featureNames as $index => $featureName) {
                     $feature = new PlanFeature();
                     $feature->plan_id = $plan->id;
                     $feature->feature_name = $featureName;
-                 
+
                     $feature->save();
                 }
             }
-
         } catch (\Exception $e) {
             DB::rollback();
-            Toastr::error(('An unexpected error occured while updating plan'), 'Error', ["positionClass" => "toast-top-center"]);
+            Toastr::error(__('main.plan_update_error'), 'Error', ["positionClass" => "toast-top-right"]);
             return back();
         }
         DB::commit();
-        Toastr::success(trans('Plan has been updated successfully !'), 'Success', ["positionClass" => "toast-top-center"]);
+        Toastr::success(__('main.plan_update_success'), 'Success', ["positionClass" => "toast-top-right"]);
         return redirect()->route('admin.plan.index');
     }
 
+    public  function view($id){
+        $data['title'] = __('main.view_plan');
+        $data['row'] = Plan::find($id);
+        $data['features'] = PlanFeature::where('plan_id', $id)->get();
+        $data['currency'] = Currency::get();
+        return view('admin.plan.view', $data);
+    }
+
     public function delete($id){
-        Plan::find($id)->delete();
-        Toastr::success(trans('Plan Deleted Successfully!'), 'Success', ["positionClass" => "toast-top-center"]);
-        return redirect()->back();
+        DB::beginTransaction();
+        try {
+
+            // Check if any user is using this plan
+            $usersUsingPlan = User::where('current_pan_id', $id)->exists();
+            // dd($usersUsingPlan);
+            if ($usersUsingPlan) {
+                // If any user is using the plan, abort the deletion
+                DB::rollback();
+                Toastr::error(__('main.plan_already_exists'), 'Error', ["positionClass" => "toast-top-right"]);
+                return redirect()->route('admin.plan.index');
+            }
+            $plan = Plan::find($id);
+            $plan->features()->delete();
+            $plan->delete();
+        } catch (\Exception $e) {
+            DB::rollback();
+            Toastr::error(__('main.plan_delete_error'), 'Error', ["positionClass" => "toast-top-right"]);
+            return redirect()->route('admin.plan.index');
+        }
+        DB::commit();
+        Toastr::success(__('main.plan_delete_success'), 'success', ["positionClass" => "toast-top-right"]);
+        return redirect()->route('admin.plan.index');
+
+
+
+
+
+        // Plan::find($id)->delete();
+        // Toastr::success(trans('Plan Deleted Successfully!'), 'Success', ["positionClass" => "toast-top-right"]);
+        // return redirect()->back();
     }
 }

@@ -14,14 +14,13 @@
                             <div class="card-header">
                                 <div class="row align-items-center">
                                     <div class="col-6">
-                                        <h3 class="card-title">Manage {{ $data['title'] ?? '' }} </h3>
+                                        <h3 class="card-title">{{__('main.manage')}} {{ $data['title'] ?? '' }} </h3>
                                     </div>
                                     <div class="col-6">
                                         <div class="float-right">
                                             @if (Auth::user()->can('admin.blog-post.create'))
                                                 <a href="{{ route('admin.blog-post.create') }}"
-                                                    class="btn btn-primary btn-sm">Add
-                                                    New</a>
+                                                    class="btn btn-primary btn-sm">{{__('main.add_new')}}</a>
                                             @endif
                                         </div>
                                     </div>
@@ -32,14 +31,14 @@
                                 <table id="dataTables" class="table table-hover jsgrid-table">
                                     <thead>
                                         <tr>
-                                            <th width="5%">SL</th>
-                                            <th width="15%">Featured Image</th>
-                                            <th width="25%">Post Title</th>
-                                            <th width="15%">Category</th>
-                                            <th width="10%">Date</th>
-                                            <th width="10%">Feature Post</th>
-                                            <th width="10%">Published Status</th>
-                                            <th width="10%">Action</th>
+                                            <th width="5%">{{__('main.sl')}}</th>
+                                            <th width="15%">{{__('main.featured_image')}}</th>
+                                            <th width="25%">{{__('main.post_title')}}</th>
+                                            <th width="15%">{{__('main.category')}}</th>
+                                            <th width="10%">{{__('main.data')}}</th>
+                                            <th width="10%">{{__('main.featured_post')}}</th>
+                                            <th width="10%">{{__('main.status')}}}</th>
+                                            <th width="10%">{{__('main.actions')}}</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -60,16 +59,16 @@
                                                     <td>{{ date('d M Y', strtotime($row->created_at)) }}</td>
                                                     <td>
                                                         @if ($row->is_feature_post == 1)
-                                                            <span class="text-success">Yes</span>
+                                                            <span class="text-success">{{__('main.yes')}}</span>
                                                         @else
-                                                            <span class="text-danger">No</span>
+                                                            <span class="text-danger">{{__('main.no')}}</span>
                                                         @endif
                                                     </td>
                                                     <td>
                                                         @if ($row->status == 1)
-                                                            <span class="text-success">Published</span>
+                                                            <span class="text-success">{{__('main.published')}}</span>
                                                         @else
-                                                            <span class="text-danger">Unpublished</span>
+                                                            <span class="text-danger">{{__('main.unpublished')}}</span>
                                                         @endif
                                                     </td>
                                                     <td>
@@ -82,21 +81,21 @@
                                                                 @if (Auth::user()->can('admin.blog-post.view'))
                                                                     <a href="{{ route('admin.blog-post.view', $row->id) }}"
                                                                         class="dropdown-item">
-                                                                        <i class="fa-solid fa-eye"></i> View
+                                                                        <i class="fa-solid fa-eye"></i> {{__('main.view')}}
                                                                     </a>
                                                                 @endif
 
                                                                 @if (Auth::user()->can('admin.blog-post.edit'))
                                                                     <a href="{{ route('admin.blog-post.edit', $row->id) }}"
                                                                         class="dropdown-item">
-                                                                        <i class="fa-regular fa-pen-to-square"></i> Edit
+                                                                        <i class="fa-regular fa-pen-to-square"></i> {{__('main.edit')}}
                                                                     </a>
                                                                 @endif
 
                                                                 @if (Auth::user()->can('admin.blog-post.delete'))
                                                                     <a href="{{ route('admin.blog-post.delete', $row->id) }}"
                                                                         id="deleteData" class="dropdown-item">
-                                                                        <i class="fa-solid fa-trash-can"></i> Delete
+                                                                        <i class="fa-solid fa-trash-can"></i> {{__('main.delete')}}
                                                                     </a>
                                                                 @endif
 

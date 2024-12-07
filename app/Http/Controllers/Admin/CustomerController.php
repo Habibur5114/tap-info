@@ -286,4 +286,48 @@ class CustomerController extends Controller
         return view('admin.customer.view', compact('data'));
     }
 
+    public function fetchSubscriptionModal($id)
+    {
+        $user = User::with('userPlan')->findOrFail($id);
+        $plans = Plan::where('status', '1')->get();
+
+        $html = view('admin.customer.subscriprion', compact('user', 'plans'))->render();
+
+        return response()->json(['html' => $html]);
+    }
+
+    public function assignPricing(Request $request)
+    {
+        $this->validate($request, [
+            'plan_id'           => 'exists:plans,id',
+        ]);
+        // dd($request->all());
+        DB::beginTransaction();
+        try {
+            $plan = Plan::find($request->plan_id);
+
+            $user = User::findOrFail($request->user_id);
+            $user->current_pan_id          = $request->plan_id;
+            $user->current_pan_name        = $plan->name;
+            $user->current_pan_start_date  = now()->format('Y-m-d');
+            $user->current_pan_valid_date  = date('Y-m-d', strtotime('+' . $request->plan_duration . ' days'));
+            $user->card_limit              = $plan->no_of_vcards;
+            $user->digital_wallet          = $plan->digital_wallet;
+            $user->self_branding           = $plan->self_branding;
+            $user->analytics               = $plan->analytics;
+            $user->save();
+
+
+        } catch (\Throwable $th) {
+            // dd($th);
+            //throw $th;
+            DB::rollback();
+            Toastr::error(__('main.subscription_error'), 'Error', ["positionClass" => "toast-top-center"]);
+            return redirect()->route('admin.customer.index');
+        }
+        DB::commit();
+        Toastr::success(__('main.subscription_success'), 'Success', ["positionClass" => "toast-top-center"]);
+        return redirect()->route('admin.customer.index');
+    }
+
 }

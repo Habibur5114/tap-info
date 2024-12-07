@@ -20,6 +20,7 @@ use App\Http\Controllers\User\CardController;
 use App\Http\Controllers\User\OnboardingController;
 use App\Http\Controllers\User\ContactController;
 use App\Http\Controllers\User\EmailSignaturesController;
+use App\Http\Controllers\User\PaymentController;
 use App\Http\Controllers\User\SupportController;
 use App\Http\Controllers\User\TransactionController;
 use App\Http\Controllers\User\UserDashboardController;
@@ -68,8 +69,16 @@ Route::middleware('setLanguage')->group(function () {
     Route::get('cart-view', [CartController::class, 'showCart'])->name('frontend.showCart');
     Route::post('/cart/update', [CartController::class, 'updateQuantity'])->name('cart.update');
     Route::post('/cart/delete', [CartController::class, 'delete'])->name('cart.delete');
-    
+
     Route::get('checkout', [CheckoutController::class, 'checkout'])->name('frontend.checkout')->middleware('auth');
+    Route::post('order-store', [CheckoutController::class, 'processOrderMethods'])->name('frontend.storeOrder')->middleware('auth');
+
+    Route::get('success', [CheckoutController::class, 'stripeSuccess'])->name('success')->middleware('auth');
+    Route::get('/shop-paypal-success', [CheckoutController::class, 'paypalSuccess'])->name('paypalSuccess')->middleware('auth');
+    Route::get('cancel', [CheckoutController::class, 'cancel'])->name('cancel')->middleware('auth');
+
+
+
 
 
     Route::get('help-center', [HomeController::class, 'helpCenter'])->name('frontend.help.center');
@@ -136,6 +145,8 @@ Route::middleware('setLanguage')->group(function () {
             Route::get('/setting/exportContacts', [UserDashboardController::class, 'exportContacts'])->name('exportContacts');
             Route::post('/export-contacts/mail', [UserDashboardController::class, 'export'])->name('export.contacts');
             Route::get('/setting/subscription', [UserDashboardController::class, 'subscription'])->name('subscription');
+            Route::get('/setting/plans', [UserDashboardController::class, 'allPlan'])->name('allPlan');
+            Route::get('/setting/checkout/{plan_id}', [UserDashboardController::class, 'checkout'])->name('checkout');
             Route::get('/setting/branding', [UserDashboardController::class, 'brand'])->name('brand');
             Route::get('/setting/products', [UserDashboardController::class, 'product'])->name('product');
             Route::post('/profile/update', [UserDashboardController::class, 'profileUpdate'])->name('profile.update');
@@ -207,12 +218,18 @@ Route::middleware('setLanguage')->group(function () {
 
             Route::group(['as' => 'transaction.', 'prefix' => 'transaction'], function () {
                 Route::get('/', [TransactionController::class, 'index'])->name('index');
+                Route::get('/invoice/{id}', [TransactionController::class, 'showInvoice'])->name('invoice.show');
                 Route::get('{id}/invoice-download', [TransactionController::class, 'invoiceDownload'])->name('invoice.download');
             });
 
             Route::group(['as' => 'analytics.', 'prefix' => 'analytics'], function () {
                 Route::get('/', [CardController::class, 'analytics'])->name('index');
             });
+
+            // Route::post('/process-payment', [PaymentController::class, 'processPayment'])->name('process.payment');
+            // Route::get('/payment-paypalsuccess', [PaymentController::class, 'paypalSuccess'])->name('payment.paypalSuccess');
+            // Route::get('/payment-stripesuccess', [PaymentController::class, 'stripeSuccess'])->name('payment.stripeSuccess');
+            // Route::get('/payment-cancel', [PaymentController::class, 'paymentCancel'])->name('payment.cancel');
         });
     });
 
