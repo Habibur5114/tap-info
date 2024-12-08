@@ -15,10 +15,16 @@ class Order extends Model
     {
         return $this->hasMany(OrderDetail::class);
     }
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 
     public static function generateOrderNumber($start = 1000)
     {
         $lastOrder = self::latest('id')->first();
         return $lastOrder ? $lastOrder->order_number + 1 : $start;
     }
+
+
 }

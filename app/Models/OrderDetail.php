@@ -14,4 +14,8 @@ class OrderDetail extends Model
     {
         return $this->belongsTo(Order::class);
     }
+    public function color()
+    {
+        return $this->belongsTo(ProductColors::class,'product_color_id','id');
+    }
 }

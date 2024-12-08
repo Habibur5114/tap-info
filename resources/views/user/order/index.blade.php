@@ -70,9 +70,10 @@
                     <div class="card">
                         <div class="card-body p-0 table-responsive">
 
-                            <table id="dataTables" class="table table-striped table-bordered text-center">
-                                <thead class="thead">
+                            <table id="dataTables" class="table table-bordered border-0">
+                                <thead>
                                     <tr>
+                                        {{-- <th>SN</th> --}}
                                         <th style="width:15%;">{{ __('main.order_number') }}</th>
                                         <th style="width:8%;">{{ __('main.qty') }}</th>
                                         <th style="width:10%;">{{ __('main.total_price') }}</th>
@@ -83,61 +84,41 @@
                                 </thead>
                                 <tbody>
                                     @foreach ($orders as $key => $row)
-                                        <tr>
+                                        <tr class="position-relative overflow-hidden">
+
                                             <td>{{ $row->order_number ?? null }}</td>
                                             <td>{{ $row->quantity ?? null }}</td>
-                                            <td>{{ number_format($row->grand_total, 2) ?? 'N/A' }}</td>
+                                            <td>{{ $row->grand_total ?? null }}</td>
+
                                             <td>
-                                                {!! $row->payment_status == 1
-                                                    ? '<span class="text-success font-weight-bold">Paid</span>'
-                                                    : '<span class="text-danger font-weight-bold">Due</span>' !!}
+                                                <span
+                                                    class="badge badge-{{ $row->payment_status == '1' ? 'success' : 'danger' }}">
+                                                    {{ $row->payment_status == '1' ? __('main.paid') : __('main.due') }}
+                                                </span>
                                             </td>
-                                            <td><span>{{ date('M d, Y', strtotime($row->created_at)) }}</span></td>
-                                            <td>
-                                                <div class="btn-group">
-                                                    <button type="button"
-                                                        class="btn btn-sm btn-outline-secondary dropdown-toggle"
+                                            <td><span>{{ date('M d, Y', strtotime($row->order_date)) }}</span></td>
+
+                                            <td class="">
+                                                <div class="dropdown">
+                                                    <button class="border-0 bg-white rounded-pill p-1 btn-sm" type="button"
                                                         data-toggle="dropdown" aria-expanded="false">
                                                         <svg xmlns="http://www.w3.org/2000/svg" width="24"
-                                                            height="24" viewBox="0 0 24 24" fill="none"
-                                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                                            stroke-linejoin="round" class="lucide lucide-ellipsis">
-                                                            <circle cx="12" cy="12" r="1"></circle>
-                                                            <circle cx="19" cy="12" r="1"></circle>
-                                                            <circle cx="5" cy="12" r="1"></circle>
+                                                            height="24" viewBox="0 0 24 24" fill="none" stroke="black"
+                                                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                                            class="lucide lucide-ellipsis">
+                                                            <circle cx="12" cy="12" r="1" />
+                                                            <circle cx="19" cy="12" r="1" />
+                                                            <circle cx="5" cy="12" r="1" />
                                                         </svg>
                                                     </button>
-                                                    <div class="dropdown-menu dropdown-menu-right">
-                                                        <a href="{{ route('user.contact.view', $row->id) }}"
+                                                    <div class="dropdown-menu">
+                                                        <a href="{{ route('user.order.view', $row->id) }}"
                                                             class="dropdown-item">
-                                                            <svg xmlns="http://www.w3.org/2000/svg" width="18"
-                                                                height="18" viewBox="0 0 24 24" fill="none"
-                                                                stroke="currentColor" stroke-width="2"
-                                                                stroke-linecap="round" stroke-linejoin="round"
-                                                                class="lucide lucide-eye">
-                                                                <path
-                                                                    d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />
-                                                                <circle cx="12" cy="12" r="3" />
-                                                            </svg>
-                                                            {{ __('main.view_contact') }}
+                                                            <img src="{{ asset('assets/images/icons/eye.svg') }}"
+                                                                alt="preview">
+                                                            {{ __('main.view_details') }}
                                                         </a>
-                                                        <button class="dropdown-item btn btn-danger delete-btn text-danger"
-                                                            data-id="{{ $row->id }}">
-                                                            <svg xmlns="http://www.w3.org/2000/svg" width="18"
-                                                                height="18" viewBox="0 0 24 24" fill="none"
-                                                                stroke="currentColor" stroke-width="2"
-                                                                stroke-linecap="round" stroke-linejoin="round"
-                                                                class="lucide lucide-trash-2">
-                                                                <path d="M3 6h18" />
-                                                                <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
-                                                                <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
-                                                                <line x1="10" x2="10" y1="11"
-                                                                    y2="17" />
-                                                                <line x1="14" x2="14" y1="11"
-                                                                    y2="17" />
-                                                            </svg>
-                                                            Delete
-                                                        </button>
+
                                                     </div>
                                                 </div>
                                             </td>
@@ -148,59 +129,6 @@
 
                         </div>
                     </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Delete Confirmation Modal -->
-    <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content  overflow-hidden">
-                <div class="modal-body py-4">
-                    <div class="d-flex align-items-center">
-                        <div class="mr-4">
-                            <div class="danger_icon rounded-pill">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
-                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                    stroke-linejoin="round" class="lucide lucide-triangle-alert">
-                                    <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
-                                    <path d="M12 9v4" />
-                                    <path d="M12 17h.01" />
-                                </svg>
-                            </div>
-                        </div>
-                        <div class="">
-                            <h4>Deleting Contact</h4>
-                            <p class="m-0">Are you sure you want to delete this contact?</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-white mr-3 px-4" data-dismiss="modal">Cancel</button>
-                    <a id="confirmDelete" href="#" class="btn btn-danger px-4">Delete</a>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Contact View -->
-    <div class="modal fade" id="viewContactModal" tabindex="-1" aria-labelledby="viewContactModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content shadow-sm">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="viewContactModalLabel">{{ __('main.contact_view') }}</h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
-                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                            stroke-linejoin="round" class="lucide lucide-x">
-                            <path d="M18 6 6 18" />
-                            <path d="m6 6 12 12" />
-                        </svg>
-                    </button>
-                </div>
-                <div class="modal-body" id="modal_body">
                 </div>
             </div>
         </div>
