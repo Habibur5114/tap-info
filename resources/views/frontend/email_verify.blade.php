@@ -120,18 +120,12 @@
                 @endif
             </div>
             <div class="d-flex justify-content-center mb-3">
-                <input type="text" maxlength="1" class="form-control verification-input" id="digit1"
-                    name="digit1" required>
-                <input type="text" maxlength="1" class="form-control verification-input" id="digit2"
-                    name="digit2" required>
-                <input type="text" maxlength="1" class="form-control verification-input" id="digit3"
-                    name="digit3" required>
-                <input type="text" maxlength="1" class="form-control verification-input" id="digit4"
-                    name="digit4" required>
-                <input type="text" maxlength="1" class="form-control verification-input" id="digit5"
-                    name="digit5" required>
-                <input type="text" maxlength="1" class="form-control verification-input" id="digit6"
-                    name="digit6" required>
+                <input type="text" maxlength="1" class="form-control verification-input" id="digit1" name="digit1" required>
+                <input type="text" maxlength="1" class="form-control verification-input" id="digit2" name="digit2" required>
+                <input type="text" maxlength="1" class="form-control verification-input" id="digit3" name="digit3" required>
+                <input type="text" maxlength="1" class="form-control verification-input" id="digit4" name="digit4" required>
+                <input type="text" maxlength="1" class="form-control verification-input" id="digit5" name="digit5" required>
+                <input type="text" maxlength="1" class="form-control verification-input" id="digit6" name="digit6" required>
             </div>
 
             <div class="text-center pt-3 mb-3">
@@ -140,8 +134,12 @@
         </form>
         <form action="{{ route('resend.mailverify-code') }}" method="POST" id="resendCodeForm">
             @csrf
-            <p class="text-center">Didn't receive the code? <button type="submit"
-                    class="border-0 text-decoration-underline bg-transparent text-primary">Resend</button></p>
+            <p class="text-center">
+                Didn't receive the code?
+                <button type="submit" class="border-0 text-decoration-underline bg-transparent text-primary">
+                    Resend
+                </button>
+            </p>
         </form>
     </div>
 
