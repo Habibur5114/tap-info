@@ -595,4 +595,10 @@ return [
     'in_days' => 'in days',
     'subscription_error' => 'An error occurred while updating the customer subscription plan. Please try again.',
     'subscription_success' => 'Customer subscription plan updated successfully.',
+    'orders' => 'Orders',
+    'product_details' => 'product Details',
+    'qty' => 'Qty',
+    'total_price' => 'Total Price',
+    'order_time' => 'Order Time',
+    
 ];

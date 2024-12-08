@@ -11,14 +11,15 @@ class ProductPurchaseMail extends Mailable
 {
     use Queueable, SerializesModels;
 
+    public $data;
     /**
      * Create a new message instance.
      *
      * @return void
      */
-    public function __construct()
+    public function __construct($data)
     {
-        //
+        $this->data = $data;
     }
 
     /**
@@ -28,6 +29,8 @@ class ProductPurchaseMail extends Mailable
      */
     public function build()
     {
-        return $this->markdown('mail.product-purchased');
+        return $this->subject("Confirmation: Plan Purchase Successfully" ." ".config('app.name'))
+        ->markdown('mail.product-purchased')->from(getSetting()->email)
+        ->with('mailData', $this->data);;
     }
 }

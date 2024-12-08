@@ -154,6 +154,7 @@
                                 value="{{ $carts->sum(fn($cart) => $cart['price'] * $cart['quantity']) }}">
                             <input type="hidden" name="grand_total_price"
                                 value="{{ $carts->sum(fn($cart) => $cart['price'] * $cart['quantity']) + $shipping_cost }}">
+                            <input type="hidden" name="shipping_cost" value="{{ $shipping_cost }}">
 
                             @foreach ($carts as $index => $cart)
                                 <input type="hidden" name="order_details[{{ $index }}][product_id]"
@@ -258,7 +259,7 @@
                 var option =
                     '<option value="" disabled selected>Select City</option>';
                 $.each(response, function(key, value) {
-                    option += '<option value="' + value.id + '">' + value.name + '</option>';
+                    option += '<option value="' + value.name + '">' + value.name + '</option>';
                 });
                 $('#cityId').html(option); // Corrected to use 'html()' instead of 'append()'
             }
