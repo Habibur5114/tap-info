@@ -3,7 +3,7 @@
 @section('title')
     {{ $title ?? 'Taponlink' }}
 @endsection
-@section('order', 'active')
+@section('orders', 'active')
 
 @push('style')
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@24.5.0/build/css/intlTelInput.css">
@@ -52,54 +52,6 @@
             border-radius: 10px;
         }
     </style>
-    <style>
-        /* Table custom styling */
-        table {
-            width: 100%;
-            margin-bottom: 20px;
-        }
-
-        td {
-            vertical-align: middle;
-        }
-
-        th {
-            text-align: left;
-            font-weight: bold;
-        }
-
-        /* Button & Dropdown styling */
-        .btn-group button {
-            border-radius: 50px;
-            padding: 8px 12px;
-        }
-
-        .dropdown-menu {
-            min-width: 150px;
-        }
-
-        .dropdown-item {
-            font-size: 14px;
-            padding: 8px 15px;
-        }
-
-        /* Product list styling */
-        ul {
-            padding-left: 0;
-            margin-bottom: 0;
-        }
-
-        ul li {
-            display: flex;
-            justify-content: space-between;
-            padding: 8px;
-            border-bottom: 1px solid #f0f0f0;
-        }
-
-        ul li span {
-            font-size: 14px;
-        }
-    </style>
 @endpush
 
 @section('breadcrumb')
@@ -118,14 +70,13 @@
                     <div class="card">
                         <div class="card-body p-0 table-responsive">
 
-                            <table id="dataTables" class="table table-striped table-bordered">
-                                <thead class="thead-dark">
+                            <table id="dataTables" class="table table-striped table-bordered text-center">
+                                <thead class="thead">
                                     <tr>
                                         <th style="width:15%;">{{ __('main.order_number') }}</th>
-                                        <th style="width:30%;">{{ __('main.product_details') }}</th>
                                         <th style="width:8%;">{{ __('main.qty') }}</th>
                                         <th style="width:10%;">{{ __('main.total_price') }}</th>
-                                        <th style="width:10%;">{{ __('main.status') }}</th>
+                                        <th style="width:10%;">{{ __('main.payment_status') }}</th>
                                         <th style="width:20%;">{{ __('main.order_time') }}</th>
                                         <th style="width:8%;">{{ __('main.action') }}</th>
                                     </tr>
@@ -134,18 +85,6 @@
                                     @foreach ($orders as $key => $row)
                                         <tr>
                                             <td>{{ $row->order_number ?? null }}</td>
-                                            <td>
-                                                <ul style="list-style-type: none; padding: 0; margin: 0;">
-                                                    @foreach ($row->orderDetails as $color)
-                                                        <li
-                                                            style="padding: 5px 0; font-size: 14px; display: flex; justify-content: space-between; border-bottom: 1px solid #f0f0f0;">
-                                                            <span><strong>{{ $color->product_name ?? 'N/A' }}</strong></span>
-                                                            <span style="color: #555; font-style: italic;">Color:
-                                                                {{ $color->product_color_name ?? 'N/A' }}</span>
-                                                        </li>
-                                                    @endforeach
-                                                </ul>
-                                            </td>
                                             <td>{{ $row->quantity ?? null }}</td>
                                             <td>{{ number_format($row->grand_total, 2) ?? 'N/A' }}</td>
                                             <td>

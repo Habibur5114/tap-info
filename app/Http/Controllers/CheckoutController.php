@@ -236,7 +236,7 @@ class CheckoutController extends Controller
             $this->createOrderAndDetails($requestObject); 
 
             Toastr::success(__('main.payment_success'));
-            return redirect()->route('frontend.checkout');
+            return redirect()->route('user.order.index');
         } else {
             Toastr::error(__('main.payment_error'));
             return redirect()->route('cancel');
@@ -247,7 +247,7 @@ class CheckoutController extends Controller
     {
         $this->createOrderAndDetails($request);
 
-        return redirect()->route('frontend.checkout')->with('success', 'Order placed successfully!');
+        return redirect()->route('user.order.index')->with('success', 'Order placed successfully!');
     }
 
 
@@ -359,7 +359,7 @@ class CheckoutController extends Controller
 
                 // Success message and redirect
                 Toastr::success(__('main.payment_success'));
-                return redirect()->route('frontend.checkout');
+                return redirect()->route('user.order.index');
             } else {
 
                 // Handle case where session retrieval fails
@@ -424,8 +424,8 @@ class CheckoutController extends Controller
                 }
             }
 
+            $adminEmail = Setting::first()->email:
             $user = User::find($request->user_id);
-            $admins = Admin::where('status', 1)->get();
             $mailData = [
                 'title' => 'Thank you for purchasing from us.',
                 'data' => [
@@ -436,11 +436,9 @@ class CheckoutController extends Controller
             ];
             
             Mail::to($user->email)->send(new ProductPurchaseMail($mailData));
+            Mail::to($adminEmail)->send(new ProductPurchaseMail($mailData));
 
             // Send email to all admins
-            foreach ($admins as $admin) {
-                Mail::to($admin->email)->send(new ProductPurchaseMail($mailData));
-            }
 
             // Clear cart session
             session()->forget('cart');

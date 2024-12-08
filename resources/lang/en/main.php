@@ -600,5 +600,6 @@ return [
     'qty' => 'Qty',
     'total_price' => 'Total Price',
     'order_time' => 'Order Time',
+    'payment_status' => 'Payment Status',
     
 ];
