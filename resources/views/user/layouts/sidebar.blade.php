@@ -2,7 +2,8 @@
     <!-- Brand Logo -->
 
     <a href="{{ route('user.dashboard') }}" class="brand-link py-0 text-center">
-        <img src="{{ getLogo($setting->site_logo) }}" alt="{{ $setting->site_name }}" class="img-fluid" style="height: 60px;">
+        <img src="{{ getLogo($setting->site_logo) }}" alt="{{ $setting->site_name }}" class="img-fluid"
+            style="height: 60px;">
     </a>
 
     <!-- Sidebar -->
@@ -44,6 +45,38 @@
                         </a>
                     </li>
                     <li class="nav-item mb-3">
+                        <a href="{{ route('user.order.index') }}" class="nav-link @yield('card')">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-shopping-cart">
+                                <circle cx="9" cy="21" r="2"></circle>
+                                <circle cx="19" cy="21" r="2"></circle>
+                                <path d="M2.5 2h3l3.6 7.59a2 2 0 0 0 1.8 1.21h7.2a2 2 0 0 0 1.8-1.21L18.5 2h3"></path>
+                                <path d="M7.5 6h11l1.5 9h-14l1.5-9z"></path>
+                            </svg>
+
+                            <p>
+                                {{ __('main.orders') }}
+                            </p>
+                        </a>
+                    </li>
+                    <li class="nav-item mb-3">
+                        <a href="{{ route('user.card.index') }}" class="nav-link @yield('card')">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-id-card">
+                                <path d="M16 10h2" />
+                                <path d="M16 14h2" />
+                                <path d="M6.17 15a3 3 0 0 1 5.66 0" />
+                                <circle cx="9" cy="11" r="2" />
+                                <rect x="2" y="5" width="20" height="14" rx="2" />
+                            </svg>
+                            <p>
+                                {{ __('main.cards') }}
+                            </p>
+                        </a>
+                    </li>
+                    <li class="nav-item mb-3">
                         <a href="{{ route('user.contact.index') }}" class="nav-link @yield('contact')">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
@@ -60,9 +93,9 @@
 
                     <li class="nav-item mb-3">
                         <a href="{{ route('user.background.index') }}" class="nav-link @yield('background')">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                                stroke-linejoin="round" class="lucide lucide-image">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-image">
                                 <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
                                 <circle cx="9" cy="9" r="2" />
                                 <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
@@ -75,7 +108,13 @@
 
                     <li class="nav-item mb-3">
                         <a href="{{ route('user.email_signatures.index') }}" class="nav-link @yield('email_signatures')">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-signature"><path d="m21 17-2.156-1.868A.5.5 0 0 0 18 15.5v.5a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1c0-2.545-3.991-3.97-8.5-4a1 1 0 0 0 0 5c4.153 0 4.745-11.295 5.708-13.5a2.5 2.5 0 1 1 3.31 3.284"/><path d="M3 21h18"/></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-signature">
+                                <path
+                                    d="m21 17-2.156-1.868A.5.5 0 0 0 18 15.5v.5a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1c0-2.545-3.991-3.97-8.5-4a1 1 0 0 0 0 5c4.153 0 4.745-11.295 5.708-13.5a2.5 2.5 0 1 1 3.31 3.284" />
+                                <path d="M3 21h18" />
+                            </svg>
                             <p>
                                 {{ __('main.Email Signatures') }}
                             </p>
@@ -143,7 +182,11 @@
                     </li>
                     <li class="nav-item mb-3"><a href="{{ route('user.support.index') }}"
                             class="nav-link @yield('support')">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-circle"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-circle">
+                                <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+                            </svg>
                             <p>
                                 {{ __('main.Support') }}
                             </p>
@@ -151,7 +194,14 @@
                     </li>
                     <li class="nav-item mb-3"><a href="{{ route('frontend.help.center') }}" target="_blank"
                             class="nav-link">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-circle-question"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" stroke-linejoin="round"
+                                class="lucide lucide-message-circle-question">
+                                <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+                                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                                <path d="M12 17h.01" />
+                            </svg>
                             <p>
                                 {{ __('main.help_center') }}
                             </p>

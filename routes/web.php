@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\User\CustomerOrderController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -233,6 +234,9 @@ Route::middleware('setLanguage')->group(function () {
             // Route::get('/payment-stripesuccess', [PaymentController::class, 'stripeSuccess'])->name('payment.stripeSuccess');
             // Route::get('/payment-cancel', [PaymentController::class, 'paymentCancel'])->name('payment.cancel');
         });
+
+        Route::get('/product-order', [CustomerOrderController::class, 'index'])->name('order.index');
+
     });
 
 });

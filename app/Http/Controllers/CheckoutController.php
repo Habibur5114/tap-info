@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\ProductPurchaseMail;
+use App\Models\Admin;
 use App\Models\City;
 use App\Models\Country;
 use App\Models\Order;
@@ -13,6 +15,7 @@ use App\Models\Transaction;
 use App\Models\User;
 use Brian2694\Toastr\Facades\Toastr;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 use Session;
 use Stripe;
 use Illuminate\Support\Facades\DB;
@@ -81,6 +84,7 @@ class CheckoutController extends Controller
 
     public function processOrderMethods(Request $request)
     {
+        // dd($request->all());
         // Validate the input data
         $validatedData = $request->validate([
             'shipping_fname' => 'required|string|max:30',
@@ -120,8 +124,7 @@ class CheckoutController extends Controller
 
     private function processPayPalPayment(Request $request)
     {
-        // dd(session()->all());
-
+        // dd($request->all());
         $name = $request->shipping_fname . $request->shipping_lname;
         $amount = $request->grand_total_price;
 
@@ -230,7 +233,7 @@ class CheckoutController extends Controller
             $orderInfos = session()->get('orderInfos', []);
             $requestObject = new Request($orderInfos);
 
-            $this->createOrderAndDetails($requestObject);  // Pass as array
+            $this->createOrderAndDetails($requestObject); 
 
             Toastr::success(__('main.payment_success'));
             return redirect()->route('frontend.checkout');
@@ -267,7 +270,7 @@ class CheckoutController extends Controller
                     'price_data' => [
                         'currency' => $config[0],
                         'product_data' => [
-                            'name' => $request->shipping_fname . $request->shipping_lname,
+                            'name' => $request->shipping_fname . " " . $request->shipping_lname,
                         ],
                         'unit_amount' => $request->grand_total_price * 100,
                     ],
@@ -351,14 +354,13 @@ class CheckoutController extends Controller
                  $tempDataId = $metadata['temp_data_id'];
                  $requestData = \Cache::get("payment_request_{$tempDataId}");
 
-                 $this->createOrderAndDetails(new Request($requestData));
+                $this->createOrderAndDetails(new Request($requestData));
 
 
                 // Success message and redirect
                 Toastr::success(__('main.payment_success'));
                 return redirect()->route('frontend.checkout');
             } else {
-                session()->forget('orderInfos');
 
                 // Handle case where session retrieval fails
                 Toastr::error(__('main.payment_error'));
@@ -420,6 +422,24 @@ class CheckoutController extends Controller
                     $orderDetail->total_price = $detail['total_price'] ?? 0;
                     $orderDetail->save();
                 }
+            }
+
+            $user = User::find($request->user_id);
+            $admins = Admin::where('status', 1)->get();
+            $mailData = [
+                'title' => 'Thank you for purchasing from us.',
+                'data' => [
+                    'user_email' => $user->email,
+                    'invoice_id' => $order->order_number,
+                ],
+                'orderData' => $request->all(),
+            ];
+            
+            Mail::to($user->email)->send(new ProductPurchaseMail($mailData));
+
+            // Send email to all admins
+            foreach ($admins as $admin) {
+                Mail::to($admin->email)->send(new ProductPurchaseMail($mailData));
             }
 
             // Clear cart session
