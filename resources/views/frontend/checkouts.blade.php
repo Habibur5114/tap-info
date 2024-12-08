@@ -256,7 +256,7 @@
             dataType: "JSON", // Corrected typo in 'dataType'
             success: function(response) {
                 var option =
-                    '<option value="" disabled selected>--Select City--</option>';
+                    '<option value="" disabled selected>Select City</option>';
                 $.each(response, function(key, value) {
                     option += '<option value="' + value.id + '">' + value.name + '</option>';
                 });
