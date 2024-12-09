@@ -189,6 +189,15 @@
                     </li>
                 @endif
 
+                @if (Auth::user()->can('admin.order.view'))
+                    <li class="nav-item">
+                        <a href="{{ route('admin.product-order.index') }}" class="nav-link @yield('orders')">
+                            <i class="fas fa-shopping-cart nav-icon"></i>
+                            <p>{{ __('main.orders') }}</p>
+                        </a>
+                    </li>
+                @endif
+
 
                 <li class="nav-item @yield('backgroundDropdown')">
                     <a href="#" class="nav-link">
@@ -216,7 +225,8 @@
 
                         {{-- @if (Auth::user()->can('admin.blog-post.index')) --}}
                         <li class="nav-item">
-                            <a href="{{ route('admin.background-image.index') }}" class="nav-link  @yield('background-image')">
+                            <a href="{{ route('admin.background-image.index') }}"
+                                class="nav-link  @yield('background-image')">
                                 <i class="far fa-circle nav-icon"></i>
                                 <p>{{ __('main.background_image') }}</p>
                             </a>

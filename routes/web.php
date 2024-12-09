@@ -236,6 +236,7 @@ Route::middleware('setLanguage')->group(function () {
         });
 
         Route::get('/product-order', [CustomerOrderController::class, 'index'])->name('order.index');
+        Route::get('/product-order/{id}', [CustomerOrderController::class, 'viewDetails'])->name('order.view');
 
     });
 

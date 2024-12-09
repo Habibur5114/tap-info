@@ -2,6 +2,7 @@
 
 
 use App\Http\Controllers\Admin\HelpCenterController;
+use App\Http\Controllers\Admin\ProductOrderController;
 use App\Models\BlogCategory;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\MailController;
@@ -477,6 +478,15 @@ Route::middleware('setLanguage')->group(function () {
             Route::get('/edit/{id}', [ProductVariantController::class, 'edit'])->name('edit');
             Route::post('/update/{id}', [ProductVariantController::class, 'update'])->name('update');
             Route::get('/delete/{id}', [ProductVariantController::class, 'delete'])->name('delete');
+        });
+        //product Order
+        Route::group(['prefix' => 'product-order', 'as' => 'product-order.'], function(){
+            Route::get('/', [ProductOrderController::class, 'index'])->name('index');
+            Route::get('/view/{id}', [ProductOrderController::class, 'viewDetails'])->name('view');
+            // Route::post('/store', [ProductOrderController::class, 'store'])->name('store');
+            // Route::get('/edit/{id}', [ProductOrderController::class, 'edit'])->name('edit');
+            // Route::post('/update/{id}', [ProductOrderController::class, 'update'])->name('update');
+            // Route::get('/delete/{id}', [ProductOrderController::class, 'delete'])->name('delete');
         });
 
         // transaction
