@@ -277,12 +277,12 @@
                                         <table class="table-invoice">
                                             <thead>
                                                 <tr>
-                                                    <th>{{ __('sl') }}</th>
-                                                    <th>{{ __('main.product') }}</th>
-                                                    <th>{{ __('main.color_code') }}</th>
-                                                    <th>{{ __('main.qty') }}</th>
-                                                    <th>{{ __('main.unit_price') }}</th>
-                                                    <th>{{ __('main.amount') }}</th>
+                                                    <th>Sl</th>
+                                                    <th>Product</th>
+                                                    <th>Color Code</th>
+                                                    <th>Qty</th>
+                                                    <th>Unit Price</th>
+                                                    <th>Amount</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -306,10 +306,10 @@
                                             </tbody>
                                         </table>
                                     </div>
-                                    <div class="row justify-content-between mt-2">
+                                    <div class="row justify-content-between">
                                         <div class="mt-3">
-                                            <p>{{ __('main.currency') }}: {{ getCurrencySymbol() }}</p>
-                                            <p>{{ __('main.payment_method') }}:
+                                            <p>Currency: {{ getCurrencySymbol() }}</p>
+                                            <p>Payment Method:
                                                 {{ $orders->payment_method == 'cod' ? 'Cash on Delivery' : ucfirst($orders->payment_method) }}
                                             </p>
                                             {{-- <p>{{ __('main.payment_status') }}: {!! $orders->payment_status == '1'
@@ -324,22 +324,22 @@
                                                         {{ number_format($orders->total_price, 2) }}</td>
                                                 </tr>
                                                 <tr>
-                                                    <td>{{ __('main.vat') }}:</td>
+                                                    <td>VAT:</td>
                                                     <td>{{ getCurrencySymbol() }} {{ number_format($orders->vat, 2) }}
                                                     </td>
                                                 </tr>
                                                 <tr>
-                                                    <td>{{ __('main.payment_fee') }}:</td>
+                                                    <td>Payment Fee:</td>
                                                     <td>{{ getCurrencySymbol() }}
                                                         {{ number_format($orders->payment_fee, 2) }}</td>
                                                 </tr>
                                                 <tr>
-                                                    <td>{{ __('main.shipping_cost') }}:</td>
+                                                    <td>Shipping Cost:</td>
                                                     <td>{{ getCurrencySymbol() }}
                                                         {{ number_format($shipping_fee, 2) }}</td>
                                                 </tr>
                                                 <tr>
-                                                    <td><b>{{ __('main.grand_total_price') }}:</b></td>
+                                                    <td><b>Grand Total Price:</b></td>
                                                     <td><b>{{ getCurrencySymbol() }}
                                                             {{ number_format($orders->grand_total, 2) }}</b>
                                                     </td>
@@ -348,31 +348,6 @@
                                         </div>
 
                                     </div>
-
-                                    {{-- <div class="invoice-summary">
-                                        <div class="row">
-                                            <div class="col-sm-6 text-left">
-                                                <span class="text-secondary-d1">Thank you for your business</span>
-                                            </div>
-                                            <div class="col-sm-6 text-right">
-                                                <div class="row">
-                                                    <div class="col-7">Subtotal:</div>
-                                                    <div class="col-5">{{ getCurrencySymbol() }}
-                                                        {{ number_format($orders->subtotal, 2) }}</div>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="col-7">Tax (10%):</div>
-                                                    <div class="col-5">{{ getCurrencySymbol() }}
-                                                        {{ number_format($orders->tax, 2) }}</div>
-                                                </div>
-                                                <div class="row font-weight-bold">
-                                                    <div class="col-7">Total Amount:</div>
-                                                    <div class="col-5 total-amount">{{ getCurrencySymbol() }}
-                                                        {{ number_format($orders->total, 2) }}</div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div> --}}
                                 </div>
                             </div>
                         </div>
