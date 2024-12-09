@@ -427,46 +427,58 @@
                 </li> --}}
 
 
-
-                <li class="nav-item">
-                    <a href="{{ route('admin.admins.index') }}" class="nav-link @yield('admin-user')">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 36 36"
-                            class="nav-icon">
-                            <path fill="white" d="M14.68 14.81a6.76 6.76 0 1 1 6.76-6.75a6.77 6.77
-                            0 0 1-6.76 6.75m0-11.51a4.76 4.76 0 1 0 4.76 4.76a4.76 4.76 0 0 0-4.76-4.76"
-                                class="clr-i-outline clr-i-outline-path-1" />
-                            <path fill="white" d="M16.42
-                            31.68A2.14 2.14 0 0 1 15.8 30H4v-5.78a14.81 14.81 0 0 1 11.09-4.68h.72a2.2 2.2 0 0 1 .62-1.85l.12-.11c-.47 0-1-.06-1.46-.06A16.47 16.47 0 0 0 2.2 23.26a1
-                            1 0 0 0-.2.6V30a2 2 0 0 0 2 2h12.7Z" class="clr-i-outline clr-i-outline-path-2" />
-                            <path fill="white" d="M26.87 16.29a.37.37 0 0 1 .15 0a.42.42 0 0 0-.15 0"
-                                class="clr-i-outline clr-i-outline-path-3" />
-                            <path fill="white" d="m33.68 23.32l-2-.61a7.21 7.21 0 0 0-.58-1.41l1-1.86A.38.38 0 0 0 32 19l-1.45-1.45a.36.36
-                            0 0 0-.44-.07l-1.84 1a7.15 7.15 0 0 0-1.43-.61l-.61-2a.36.36 0 0 0-.36-.24h-2.05a.36.36 0 0 0-.35.26l-.61 2a7 7 0 0 0-1.44.6l-1.82-1a.35.35 0 0
-                            0-.43.07L17.69 19a.38.38 0 0 0-.06.44l1 1.82a6.77 6.77 0 0 0-.63 1.43l-2 .6a.36.36 0 0 0-.26.35v2.05A.35.35 0 0 0 16 26l2 .61a7 7 0 0 0 .6 1.41l-1
-                            1.91a.36.36 0 0 0 .06.43l1.45 1.45a.38.38 0 0 0 .44.07l1.87-1a7.09 7.09 0 0 0 1.4.57l.6 2a.38.38 0 0 0 .35.26h2.05a.37.37 0 0 0 .35-.26l.61-2.05a6.92
-                            6.92 0 0 0 1.38-.57l1.89 1a.36.36 0 0 0 .43-.07L32 30.4a.35.35 0 0 0 0-.4l-1-1.88a7 7 0 0 0 .58-1.39l2-.61a.36.36 0 0 0 .26-.35v-2.1a.36.36 0 0
-                            0-.16-.35M24.85 28a3.34 3.34 0 1 1 3.33-3.33A3.34 3.34 0 0 1 24.85 28"
-                                class="clr-i-outline clr-i-outline-path-4" />
-                            <path fill="none" d="M0 0h36v36H0z" />
-                        </svg>
-                        <p>{{ __('main.admins') }}</p>
+                <li class="nav-item @yield('manage-admin')">
+                    <a href="#" class="nav-link">
+                        <i class="fa-solid fa-user-shield"></i>
+                        <p> {{ __('main.manage_admin') }} <i class="fas fa-angle-left right"></i> </p>
                     </a>
-                </li>
+                    <ul class="nav nav-treeview @yield('product')">
+                        <li class="nav-item">
+                            <a href="{{ route('admin.admins.index') }}" class="nav-link @yield('admin-user')">
+                                {{-- <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                    viewBox="0 0 36 36" class="nav-icon">
+                                    <path fill="white" d="M14.68 14.81a6.76 6.76 0 1 1 6.76-6.75a6.77 6.77
+                                        0 0 1-6.76 6.75m0-11.51a4.76 4.76 0 1 0 4.76 4.76a4.76 4.76 0 0 0-4.76-4.76"
+                                        class="clr-i-outline clr-i-outline-path-1" />
+                                    <path fill="white" d="M16.42
+                                        31.68A2.14 2.14 0 0 1 15.8 30H4v-5.78a14.81 14.81 0 0 1 11.09-4.68h.72a2.2 2.2 0 0 1 .62-1.85l.12-.11c-.47 0-1-.06-1.46-.06A16.47 16.47 0 0 0 2.2 23.26a1
+                                        1 0 0 0-.2.6V30a2 2 0 0 0 2 2h12.7Z"
+                                        class="clr-i-outline clr-i-outline-path-2" />
+                                    <path fill="white" d="M26.87 16.29a.37.37 0 0 1 .15 0a.42.42 0 0 0-.15 0"
+                                        class="clr-i-outline clr-i-outline-path-3" />
+                                    <path fill="white" d="m33.68 23.32l-2-.61a7.21 7.21 0 0 0-.58-1.41l1-1.86A.38.38 0 0 0 32 19l-1.45-1.45a.36.36
+                                        0 0 0-.44-.07l-1.84 1a7.15 7.15 0 0 0-1.43-.61l-.61-2a.36.36 0 0 0-.36-.24h-2.05a.36.36 0 0 0-.35.26l-.61 2a7 7 0 0 0-1.44.6l-1.82-1a.35.35 0 0
+                                        0-.43.07L17.69 19a.38.38 0 0 0-.06.44l1 1.82a6.77 6.77 0 0 0-.63 1.43l-2 .6a.36.36 0 0 0-.26.35v2.05A.35.35 0 0 0 16 26l2 .61a7 7 0 0 0 .6 1.41l-1
+                                        1.91a.36.36 0 0 0 .06.43l1.45 1.45a.38.38 0 0 0 .44.07l1.87-1a7.09 7.09 0 0 0 1.4.57l.6 2a.38.38 0 0 0 .35.26h2.05a.37.37 0 0 0 .35-.26l.61-2.05a6.92
+                                        6.92 0 0 0 1.38-.57l1.89 1a.36.36 0 0 0 .43-.07L32 30.4a.35.35 0 0 0 0-.4l-1-1.88a7 7 0 0 0 .58-1.39l2-.61a.36.36 0 0 0 .26-.35v-2.1a.36.36 0 0
+                                        0-.16-.35M24.85 28a3.34 3.34 0 1 1 3.33-3.33A3.34 3.34 0 0 1 24.85 28"
+                                        class="clr-i-outline clr-i-outline-path-4" />
+                                    <path fill="none" d="M0 0h36v36H0z" />
+                                </svg> --}}
+                                <i class="far fa-circle nav-icon"></i>
+                                <p>{{ __('main.admins') }}</p>
+                            </a>
+                        </li>
 
-                <li class="nav-item">
-                    <a href="{{ route('admin.roles.index') }}" class="nav-link @yield('admin-roles')">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                            class="nav-icon">
-                            <circle cx="17" cy="15.5" r="1.12" fill="white" fill-rule="evenodd" />
-                            <path fill="white" fill-rule="evenodd"
-                                d="M17 17.5c-.73 0-2.19.36-2.24 1.08c.5.71 1.32 1.17 2.24 1.17s1.74-.46 2.24-1.17c-.05-.72-1.51-1.08-2.24-1.08" />
-                            <path fill="white" fill-rule="evenodd"
-                                d="M18 11.09V6.27L10.5 3L3 6.27v4.91c0 4.54 3.2 8.79 7.5 9.82c.55-.13 1.08-.32 1.6-.55A5.973 5.973
-                            0 0 0 17 23c3.31 0 6-2.69 6-6c0-2.97-2.16-5.43-5-5.91M11 17c0 .56.08 1.11.23 1.62c-.24.11-.48.22-.73.3c-3.17-1-5.5-4.24-5.5-7.74v-3.6l5.5-2.4l5.5
-                            2.4v3.51c-2.84.48-5 2.94-5 5.91m6 4c-2.21 0-4-1.79-4-4s1.79-4 4-4s4 1.79 4 4s-1.79 4-4 4" />
-                        </svg>
-                        <p>{{ __('main.admin_roles') }}</p>
-                    </a>
+                        <li class="nav-item">
+                            <a href="{{ route('admin.roles.index') }}" class="nav-link @yield('admin-roles')">
+                                {{-- <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                    viewBox="0 0 24 24" class="nav-icon">
+                                    <circle cx="17" cy="15.5" r="1.12" fill="white"
+                                        fill-rule="evenodd" />
+                                    <path fill="white" fill-rule="evenodd"
+                                        d="M17 17.5c-.73 0-2.19.36-2.24 1.08c.5.71 1.32 1.17 2.24 1.17s1.74-.46 2.24-1.17c-.05-.72-1.51-1.08-2.24-1.08" />
+                                    <path fill="white" fill-rule="evenodd"
+                                        d="M18 11.09V6.27L10.5 3L3 6.27v4.91c0 4.54 3.2 8.79 7.5 9.82c.55-.13 1.08-.32 1.6-.55A5.973 5.973
+                                        0 0 0 17 23c3.31 0 6-2.69 6-6c0-2.97-2.16-5.43-5-5.91M11 17c0 .56.08 1.11.23 1.62c-.24.11-.48.22-.73.3c-3.17-1-5.5-4.24-5.5-7.74v-3.6l5.5-2.4l5.5
+                                        2.4v3.51c-2.84.48-5 2.94-5 5.91m6 4c-2.21 0-4-1.79-4-4s1.79-4 4-4s4 1.79 4 4s-1.79 4-4 4" />
+                                </svg> --}}
+                                <i class="far fa-circle nav-icon"></i>
+                                <p>{{ __('main.admin_roles') }}</p>
+                            </a>
+                        </li>
+
+                    </ul>
                 </li>
 
                 {{-- <li class="nav-item">

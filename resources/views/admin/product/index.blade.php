@@ -24,15 +24,16 @@
                                 </div>
                             </div>
                             <div class="card-body table-responsive p-0">
-                                <table id="dataTables" class="table table-hover jsgrid-table">
+                                <table id="dataTables" class="table table-hover jsgrid-table text-center">
                                     <thead>
                                         <tr>
-                                            <th>SN</th>
+                                            <th>{{ __('main.sl') }}</th>
                                             <th>{{ __('main.name') }}</th>
                                             <th>{{ __('main.category_name') }}</th>
-                                            <th>{{ __('main.code') }}</th>
+                                            {{-- <th>{{ __('main.code') }}</th> --}}
                                             <th>{{ __('main.price') }}</th>
-                                            <th>{{ __('main.order_number') }}</th>
+                                            <th>{{ __('main.order_no') }}</th>
+                                            <th>{{ __('main.varients') }}</th>
                                             <th>{{ __('main.status') }}</th>
                                             <th>{{ __('main.actions') }}</th>
                                         </tr>
@@ -45,9 +46,10 @@
                                                     {{ $row->name }}
                                                 </td>
                                                 <td>{{ $row->category->name }}</td>
-                                                <td>{{ $row->code }}</td>
+                                                {{-- <td>{{ $row->code }}</td> --}}
                                                 <td>${{ number_format($row->price, 2) }}</td>
                                                 <td>{{ $row->order_id }}</td>
+                                                <td>{{ $row->colors->count() }}</td>
                                                 <td>
                                                     @if ($row->status == 1)
                                                         <span class="text-success">{{ __('main.published') }}</span>

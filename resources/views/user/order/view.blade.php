@@ -92,8 +92,8 @@
                         <!-- Invoice Header -->
                         <div class="invoice-header">
                             <div>
-                                {{-- <h4>{{ __('main.order_details') }}</h4> --}}
-                                <h6 class="text-muted">Order Number: {{ $orders->order_number }}</h6>
+                                <h4>{{ __('main.order_details') }}</h4>
+                                <h6 class="text-muted mt-3">Order Number: {{ $orders->order_number }}</h6>
                                 <p class="text-muted">Date: {{ date('M d, Y', strtotime($orders->created_at)) }}</p>
                             </div>
                             {{-- <div>
@@ -112,7 +112,7 @@
                                         <th>{{ __('main.color_code') }}</th>
                                         <th>{{ __('main.qty') }}</th>
                                         <th>{{ __('main.unit_price') }}</th>
-                                        <th>{{ __('main.total_price') }}</th>
+                                        <th>{{ __('main.amount') }}</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -132,12 +132,49 @@
                                 </tbody>
                             </table>
                         </div>
+                        <div class="row justify-content-between">
+                            <div class="mt-3">
+                                <p>{{ __('main.currency') }}: {{ getCurrencySymbol() }}</p>
+                                <p>{{ __('main.payment_method') }}:
+                                    {{ $orders->payment_method == 'cod' ? 'Cash on Delivery' : ucfirst($orders->payment_method) }}
+                                </p>
+                                <p>{{ __('main.payment_status') }}: {!! $orders->payment_status == '1'
+                                    ? '<span class="text-success">' . __('main.paid') . '</span>'
+                                    : '<span class="text-danger">' . __('main.due') . '</span>' !!}</p>
+                            </div>
+                            <div class="">
+                                <table class="table table-borderless" style="width: auto; margin-left: auto;">
+                                    <tr>
+                                        <td><b>Total:</b></td>
+                                        <td>{{ getCurrencySymbol() }}
+                                            {{ number_format($orders->total_price, 2) }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>{{ __('main.vat') }}:</td>
+                                        <td>{{ getCurrencySymbol() }} {{ number_format($orders->vat, 2) }}
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>{{ __('main.payment_fee') }}:</td>
+                                        <td>{{ getCurrencySymbol() }}
+                                            {{ number_format($orders->payment_fee, 2) }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>{{ __('main.shipping_cost') }}:</td>
+                                        <td>{{ getCurrencySymbol() }}
+                                            {{ number_format($shipping_fee, 2) }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td><b>{{ __('main.grand_total_price') }}:</b></td>
+                                        <td><b>{{ getCurrencySymbol() }}
+                                                {{ number_format($orders->grand_total, 2) }}</b>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
 
-                        <!-- Invoice Total -->
-                        <div class="invoice-total">
-                            {{ __('main.grand_total_price') }}: {{ getCurrencySymbol() }}
-                            {{ number_format($orders->grand_total, 2) }}
                         </div>
+
                     </div>
                 </div>
             </div>

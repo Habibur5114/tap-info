@@ -424,7 +424,7 @@ class CheckoutController extends Controller
                 }
             }
 
-            $adminEmail = Setting::first()->email:
+            $adminEmail = Setting::first()->email;
             $user = User::find($request->user_id);
             $mailData = [
                 'title' => 'Thank you for purchasing from us.',
