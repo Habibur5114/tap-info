@@ -96,7 +96,7 @@ body:not(.layout-fixed) .main-sidebar {
 
 .dropdown-item {
     font-size: 15px;
-    padding: 8px 10px;
+    padding: 10px 10px;
     outline: none !important;
     box-shadow: none !important;
     border-radius: 7px;
@@ -660,10 +660,10 @@ hr.divider {
 }
 
 .card_create_form .tab-content {
-    height: 782px;
+    height: 712px;
     overflow: hidden;
     overflow-y: auto;
-    padding-bottom: 46px;
+    padding-bottom: 0px;
 }
 
 .card_shape .form-check-label {
@@ -837,7 +837,7 @@ hr.divider {
 
 .card_template {
     overflow: hidden;
-    height: 880px;
+    height: 840px;
     overflow-y: auto;
     max-width: 30rem;
     margin: auto;
@@ -1488,11 +1488,11 @@ div.dataTables_wrapper div.dataTables_length select {
     border-radius: 6px;
 }
 
-
-
-
-
-
+.card_settings_btn .btn {
+    border: 1px solid #EEE;
+    height: 39px;
+    width: 45px;
+}
 
 
 
