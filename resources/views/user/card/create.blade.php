@@ -10,7 +10,9 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/css/intlTelInput.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
     <style>
-
+        body {
+            overflow: hidden;
+        }
         .card_shape .form-check-input[type="radio"]:checked + .form-check-label {
             color: var(--selected-color, #7239d6);
             border-color: var(--selected-border-color, #7239d6);
@@ -108,7 +110,7 @@
                                 </div>
                             </div>
                             {{-- save button --}}
-                            <div class="card_fixed_btn bg-white p-2 justify-content-end d-flex z-3 position-relative">
+                            <div class="card_fixed_btn bg-white py-3 pr-5 justify-content-end d-flex z-3 position-relative">
                                 <button type="button" class="btn btn-light mr-4">Cancel</button>
                                 <button type="submit" class="btn btn-primary">Save</button>
                             </div>
