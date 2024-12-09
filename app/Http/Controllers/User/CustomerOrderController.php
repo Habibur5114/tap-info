@@ -42,8 +42,8 @@ class CustomerOrderController extends Controller
         $data['orders']            = Order::find($id);
         $data['orders']->load('orderDetails');
         $data['shipping_fee'] = $settings->default_shipping_cost;
-        $data['title']          = __('main.order_details');
-        $data['og_title']       = 'Order Details | TaponLink';
+        $data['title']          = __('main.invoice');
+        $data['og_title']       = 'Invoice | TaponLink';
         $data['og_description'] = $settings->seo_meta_description;
         $data['og_image']       = $settings->site_logo;
         $data['site_name']       = $settings->site_name;

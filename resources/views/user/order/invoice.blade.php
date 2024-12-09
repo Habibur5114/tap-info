@@ -1,7 +1,7 @@
 @extends('user.layouts.app')
 
 @section('title')
-    {{ $title ?? 'Taponlink' }}
+    {{ $title . $orders->order_number ?? 'Taponlink' }}
 @endsection
 
 @section('orders', 'active')
@@ -273,7 +273,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="invoice-details mt-4">
+                                    <div class="invoice-details table-responsive mt-4">
                                         <table class="table-invoice">
                                             <thead>
                                                 <tr>

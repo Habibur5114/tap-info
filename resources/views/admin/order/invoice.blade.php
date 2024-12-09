@@ -1,7 +1,7 @@
 @extends('admin.layouts.master')
 @section('orders', 'active')
 
-@section('title') {{ $title ?? '' }} @endsection
+@section('title') {{ $title . $orders->order_number ?? '' }} @endsection
 @section('content')
     <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" />
     <style>
@@ -194,7 +194,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="card-body table-responsive p-0">
+                            <div class="card-body  p-0">
 
                                 <div class="page-content container">
                                     <div class="page-header text-blue-d2">
@@ -279,8 +279,8 @@
                                                     </div>
                                                 </div>
 
-                                                <div class="invoice-details mt-4">
-                                                    <table class="table-invoice">
+                                                <div class="invoice-details table-responsive mt-4">
+                                                    <table class="table-invoice table">
                                                         <thead>
                                                             <tr>
                                                                 <th>{{ __('sl') }}</th>
