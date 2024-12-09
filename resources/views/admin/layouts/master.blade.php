@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+
 <head>
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, minimum-scale=1, initial-scale=1, maximum-scale=1, user-scalable=0" />
+    <meta name="viewport"
+        content="width=device-width, minimum-scale=1, initial-scale=1, maximum-scale=1, user-scalable=0" />
     <meta name="csrf-token" id="csrf-token" content="{{ csrf_token() }}">
     <link rel="icon" type="image/png" href="{{ asset($setting->favicon) }}" />
 
@@ -28,10 +30,12 @@
         .select2-container--default .select2-selection--single .select2-selection__arrow {
             height: 44px !important;
         }
+
         ul.dropdown-menu.p-2.show {
             left: -50px !important;
             top: 32px;
         }
+
         .flag {
             width: 25px;
             height: 15px;
@@ -84,14 +88,14 @@
             e.preventDefault();
             var link = $(this).attr("href");
             Swal.fire({
-                title: "{{__('main.want_to_delete')}}",
-                text: "{{__('main.permanently_delete')}}",
+                title: "{{ __('main.want_to_delete') }}",
+                text: "{{ __('main.permanently_delete') }}",
                 icon: 'warning',
                 showCancelButton: true,
                 confirmButtonColor: '#8bc34a',
                 cancelButtonColor: '#d33',
-                cancelButtonText: "{{__('main.cancel')}}",
-                confirmButtonText: "{{__('main.yes_delete')}}",
+                cancelButtonText: "{{ __('main.cancel') }}",
+                confirmButtonText: "{{ __('main.yes_delete') }}",
             }).then((willDelete) => {
                 if (willDelete.isConfirmed) {
                     window.location.href = link;

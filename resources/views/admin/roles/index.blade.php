@@ -1,5 +1,5 @@
 @extends('admin.layouts.master')
-
+@section('manage-admin', 'menu-open')
 @section('admin-roles', 'active')
 @section('title') Admin| roles @endsection
 

@@ -59,6 +59,7 @@
 @endsection
 
 @section('content')
+    {{-- @dd($orders); --}}
     <div class="content">
         <div class="container-fluid pt-3">
             <div class="row">
@@ -73,29 +74,37 @@
                             <table id="dataTables" class="table table-bordered border-0">
                                 <thead>
                                     <tr>
-                                        {{-- <th>SN</th> --}}
-                                        <th style="width:15%;">{{ __('main.order_number') }}</th>
-                                        <th style="width:8%;">{{ __('main.qty') }}</th>
+                                        <th
+                                            style="width:5%;">{{ __('main.sl') }}</th>
+                                        <th style="width:10%;">
+                                            {{ __('main.order_no') }}</th>
+                                        <th style="width:5%;">{{ __('main.qty') }}</th>
+                                        <th style="width:10%;">{{ __('main.discount') }}</th>
                                         <th style="width:10%;">{{ __('main.total_price') }}</th>
+                                        <th style="width:15%;">{{ __('main.payment_method') }}</th>
                                         <th style="width:10%;">{{ __('main.payment_status') }}</th>
-                                        <th style="width:20%;">{{ __('main.order_time') }}</th>
+                                        <th style="width:20%;">{{ __('main.order_date') }}</th>
                                         <th style="width:8%;">{{ __('main.action') }}</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     @foreach ($orders as $key => $row)
                                         <tr class="position-relative overflow-hidden">
-
+                                            <td>{{ $key + 1 }}</td>
                                             <td>{{ $row->order_number ?? null }}</td>
                                             <td>{{ $row->quantity ?? null }}</td>
-                                            <td>{{ $row->grand_total ?? null }}</td>
-
-                                            <td>
-                                                <span
-                                                    class="badge badge-{{ $row->payment_status == '1' ? 'success' : 'danger' }}">
-                                                    {{ $row->payment_status == '1' ? __('main.paid') : __('main.due') }}
-                                                </span>
+                                            <td>{{ getCurrencySymbol() }}
+                                                {{ number_format($row->discount ?? null, 2) }}</td>
+                                            <td>{{ getCurrencySymbol() }}
+                                                {{ number_format($row->grand_total ?? null, 2) }}</td>
+                                            <td>{{ $row->payment_method == 'cod' ? 'Cash on Delivery' : ucfirst($row->payment_method) }}
                                             </td>
+                                            <td>
+                                                {!! $row->payment_status == '1'
+                                                    ? '<span class="text-success">' . __('main.paid') . '</span>'
+                                                    : '<span class="text-danger">' . __('main.due') . '</span>' !!}
+                                            </td>
+
                                             <td><span>{{ date('M d, Y', strtotime($row->order_date)) }}</span></td>
 
                                             <td class="">
@@ -117,6 +126,11 @@
                                                             <img src="{{ asset('assets/images/icons/eye.svg') }}"
                                                                 alt="preview">
                                                             {{ __('main.view_details') }}
+                                                        </a>
+                                                        <a href="{{ route('user.order.invoice', $row->id) }}"
+                                                            class="dropdown-item">
+                                                            <i class="fa-regular fa-file-lines p-1"></i>
+                                                            {{ __('main.invoice') }}
                                                         </a>
 
                                                     </div>

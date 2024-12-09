@@ -489,6 +489,8 @@ Route::middleware('setLanguage')->group(function () {
             // Route::get('/delete/{id}', [ProductOrderController::class, 'delete'])->name('delete');
         });
 
+        Route::get('/product-invoice/{id}', [ProductOrderController::class, 'invoice'])->name('order.invoice');
+
         // transaction
         Route::group(['prefix' => 'transaction', 'as' => 'transaction.'], function () {
             Route::get('/', [TransactionController::class, 'index'])->name('index');

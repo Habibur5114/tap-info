@@ -106,8 +106,9 @@
                                     <div class="col-12 col-md-6 mt-3 mt-md-0" required>
                                         <label for="" class="form-label">Phone <span
                                                 class="text-danger">*</span></label>
-                                        <input type="number" name="shipping_phone" class="form-control"
-                                            value="{{ auth()->user()->phone ?? null }}" placeholder="Phone">
+                                        <input type="text" name="shipping_phone" class="form-control"
+                                            value="{{ auth()->user()->phone ?? null }}" maxlength="15"
+                                            placeholder="Phone">
                                     </div>
                                 </div>
                             </div>
