@@ -23,7 +23,7 @@
     </style>
 @endpush
 <div class="card_template sleek_card_preview">
-    <div class="card_preview">
+    <div class="card_preview bg-white">
         <div class="position-relative">
             <div class="cover_photo sleek_cover_photo"
                             @if (!$card->cover_image && !$coverImage)
