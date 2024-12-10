@@ -575,8 +575,8 @@ return [
     'transactions' => 'Transactions',
     'branding' => 'Branding',
     'product' => 'Product',
-    'paid' => 'Paid',
-    'due' => 'Due',
+    'paid' => 'PAID',
+    'due' => 'DUE',
     'invoice' => 'Invoice',
     'purchase_date' => 'Purchase Date',
     'plan_validity' => 'Plan Validity',
@@ -615,5 +615,10 @@ return [
     'manage_admin' => 'Manage Admin',
     'amount' => 'Amount',
     'customer_email' => 'Customer Email',
+    'pending' => 'Pending',
+    'confirmed' => 'Confirmed',
+    'shipped' => 'Shipped',
+    'delivered' => 'Delivered',
+    'completed' => 'Completed',
     
 ];

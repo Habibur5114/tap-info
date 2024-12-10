@@ -189,7 +189,7 @@
 @endsection
 
 @section('content')
-    <div class="content">
+    <div class="content" id="printableArea">
         <div class="container-fluid pt-3">
             <div class="row">
                 <div class="col-12">
@@ -197,11 +197,11 @@
                     <div class="page-content container">
                         <div class="page-header text-blue-d2">
                             <h1 class="page-title text-secondary-d1">
-                                Invoice
+                                {{-- Invoice
                                 <small class="page-info">
                                     <i class="fa fa-angle-double-right text-80"></i>
                                     Order No: {{ $orders->order_number }}
-                                </small>
+                                </small> --}}
                             </h1>
 
                             <div class="page-tools">
@@ -211,6 +211,11 @@
                                         <i class="mr-1 fa fa-print text-primary-m1 text-120 w-2"></i>
                                         Print
                                     </a>
+                                    {{-- <a class="btn bg-white btn-light mx-1px text-95 btn-print" href="#"
+                                        data-title="Print" onclick="printDiv('printableArea')">
+                                        <i class="mr-1 fa fa-print text-primary-m1 text-120 w-2"></i>
+                                        Print
+                                    </a> --}}
                                 </div>
                             </div>
                         </div>
@@ -219,54 +224,46 @@
                             <div class="row mt-4">
                                 <div class="col-12 col-lg-12">
                                     <div class="row">
-                                        <div class="col-12 text-center">
-                                            <img src="{{ asset($setting->site_logo) }}" width="150px" alt=""><br>
-                                            <h5 class="mt-2">{{ $site_name }}</h5>
-                                            <h6>{{ $address }}</h6>
-                                            <h6>Emai:{{ $email }}</h6>
-                                            <h6>Phone:{{ $phone }}</h6>
-                                        </div>
+
                                     </div>
 
-                                    <hr class="row brc-default-l1 mx-n1 mb-4" />
+                                    {{-- <hr class="row brc-default-l1 mx-n1 mb-4" /> --}}
 
                                     <div class="row">
                                         <div class="col-sm-6">
                                             <div>
-                                                <span class="text-sm text-grey-m2 align-middle">To:</span>
-                                                <span
-                                                    class="text-600 text-110 text-blue align-middle">{{ $orders->shipping_fname }}
-                                                    {{ $orders->shipping_lname }}</span>
+                                                <img src="{{ asset($setting->site_logo) }}" width="150px" alt="">
                                             </div>
                                             <div class="text-grey-m2">
-                                                <div class="my-1">{{ $orders->shipping_address }}</div>
-                                                <div class="my-1">{{ $orders->shipping_city }},
-                                                    {{ $orders->shipping_country }}</div>
+                                                <div class="my-1">{{ $address }}</div>
+                                                <div class="my-1"><b>Email:</b> {{ $email }}</div>
                                                 <div class="my-1"><i
                                                         class="fa fa-phone fa-flip-horizontal text-secondary"></i> <b
-                                                        class="text-600">{{ $orders->shipping_phone }}</b></div>
+                                                        class="text-600"> {{ $phone }}</b></div>
                                             </div>
                                         </div>
 
                                         <div class="col-sm-6 text-right">
-                                            <div class="text-grey-m2">
-                                                <div class="mt-1 mb-2 text-secondary-m1 text-600 text-125">Invoice</div>
-                                                <div class="my-2"><i
-                                                        class="fa fa-circle text-blue-m2 text-xs mr-1"></i><span
-                                                        class="text-600 text-90">Order
-                                                        No::</span>{{ $orders->order_number }}</div>
-                                                <div class="my-2"><i
-                                                        class="fa fa-circle text-blue-m2 text-xs mr-1"></i><span
-                                                        class="text-600 text-90">Order
-                                                        Date:</span>{{ date('M d, Y', strtotime($orders->order_date)) }}
+                                            <div class="text-grey-m2 ">
+                                                <div class="mt-1 mb-2 text-secondary-m1 text-600 text-125">Invoice
+                                                    #{{ $orders->order_number }}</div>
+                                                <div>
+                                                    <span
+                                                        class="text-600 text-110 text-blue align-middle">{{ $orders->shipping_fname }}
+                                                        {{ $orders->shipping_lname }}</span>
                                                 </div>
-                                                <div class="my-2"><i
-                                                        class="fa fa-circle text-blue-m2 text-xs mr-1"></i><span
+                                                <div class="text-grey-m2">
+                                                    <div class="my-1">{{ $orders->shipping_address }}</div>
+                                                    <div class="my-1">{{ $orders->shipping_phone }}</div>
+                                                </div>
+                                                <div class="">{{ date('M d, Y', strtotime($orders->order_date)) }}
+                                                </div>
+                                                <div class=""><span
                                                         class="text-600 text-90">Payment Status:</span>
                                                     @if ($orders->payment_status == 0)
-                                                        <b class="text-danger">Due</b>
+                                                        <b class="text-danger">DUE</b>
                                                     @else
-                                                        <b class="text-success">Paid</b>
+                                                        <b class="text-success">PAID</b>
                                                     @endif
                                                 </div>
                                             </div>
@@ -277,9 +274,8 @@
                                         <table class="table-invoice">
                                             <thead>
                                                 <tr>
-                                                    <th>Sl</th>
                                                     <th>Product</th>
-                                                    <th>Color Code</th>
+                                                    <th>Color</th>
                                                     <th>Qty</th>
                                                     <th>Unit Price</th>
                                                     <th>Amount</th>
@@ -289,9 +285,8 @@
                                                 @forelse ($orders->orderDetails as $key=>$item)
                                                     <tr>
 
-                                                        <td>{{ $key + 1 }}</td>
                                                         <td>{{ $item->product_name ?? 'N/A' }}</td>
-                                                        <td>{{ $item->color->color_code ?? 'N/A' }}</td>
+                                                        <td>{{ $item->color->name ?? 'N/A' }}</td>
                                                         <td>{{ $item->quantity }}</td>
                                                         <td>{{ getCurrencySymbol() }}
                                                             {{ number_format($item->line_price, 2) }}</td>
@@ -312,42 +307,40 @@
                                             <p>Payment Method:
                                                 {{ $orders->payment_method == 'cod' ? 'Cash on Delivery' : ucfirst($orders->payment_method) }}
                                             </p>
-                                            {{-- <p>{{ __('main.payment_status') }}: {!! $orders->payment_status == '1'
-                                                ? '<span class="text-success">' . __('main.paid') . '</span>'
-                                                : '<span class="text-danger">' . __('main.due') . '</span>' !!}</p> --}}
                                         </div>
-                                        <div class="">
-                                            <table class="table table-borderless" style="width: auto; margin-left: auto;">
-                                                <tr>
-                                                    <td><b>Total:</b></td>
-                                                    <td>{{ getCurrencySymbol() }}
-                                                        {{ number_format($orders->total_price, 2) }}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td>VAT:</td>
-                                                    <td>{{ getCurrencySymbol() }} {{ number_format($orders->vat, 2) }}
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td>Payment Fee:</td>
-                                                    <td>{{ getCurrencySymbol() }}
-                                                        {{ number_format($orders->payment_fee, 2) }}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td>Shipping Cost:</td>
-                                                    <td>{{ getCurrencySymbol() }}
-                                                        {{ number_format($shipping_fee, 2) }}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td><b>Grand Total Price:</b></td>
-                                                    <td><b>{{ getCurrencySymbol() }}
-                                                            {{ number_format($orders->grand_total, 2) }}</b>
-                                                    </td>
-                                                </tr>
-                                            </table>
+                                        <div class="mx-5">
+                                            <div style="width: auto; margin-left: auto;">
+                                                <div class="d-flex justify-content-between mb-2">
+                                                    <span><b>Total:</b></span>
+                                                    <span>{{ getCurrencySymbol() }}
+                                                        {{ number_format($orders->total_price, 2) }}</span>
+                                                </div>
+                                                <div class="d-flex justify-content-between mb-2">
+                                                    <span>VAT:</span>
+                                                    <span>{{ getCurrencySymbol() }}
+                                                        {{ number_format($orders->vat, 2) }}</span>
+                                                </div>
+                                                <div class="d-flex justify-content-between mb-2">
+                                                    <span>Payment Fee:</span>
+                                                    <span>{{ getCurrencySymbol() }}
+                                                        {{ number_format($orders->payment_fee, 2) }}</span>
+                                                </div>
+                                                <div class="d-flex justify-content-between mb-2">
+                                                    <span>Shipping Cost:</span>
+                                                    <span>{{ getCurrencySymbol() }}
+                                                        {{ number_format($shipping_fee, 2) }}</span>
+                                                </div>
+                                                <div class="d-flex justify-content-between border-top pt-2 mt-2 mb-5">
+                                                    <span><b>Grand Total:</b> </span>
+                                                    <span><b>{{ getCurrencySymbol() }}
+                                                            {{ number_format($orders->grand_total, 2) }}</b></span>
+                                                </div>
+                                            </div>
+
                                         </div>
 
                                     </div>
+                                    <p class="text-secondary text-center mt-5">{{ __('main.thank_you_message') }}</p>
                                 </div>
                             </div>
                         </div>
@@ -360,4 +353,16 @@
 @endsection
 
 @push('script')
+    <script>
+        function printDiv(divId) {
+            var printContents = document.getElementById(divId).innerHTML;
+            var originalContents = document.body.innerHTML;
+
+            document.body.innerHTML = printContents;
+
+            window.print();
+
+            document.body.innerHTML = originalContents;
+        }
+    </script>
 @endpush

@@ -65,6 +65,8 @@ class CartController extends Controller
         $data['og_image']       = $settings->site_logo;
         $data['meta_keywords']  = $settings->seo_keywords; 
         $data['shipping_cost']  = $settings->default_shipping_cost; 
+        $data['default_payment_fee']  = $settings->default_payment_fee; 
+        $data['default_vat']  = $settings->default_vat; 
 
         $cart = session()->get('cart', []);
 
@@ -104,11 +106,15 @@ class CartController extends Controller
 
         $cartCount = array_sum(array_column($cart, 'quantity'));
 
+        $defaultVat = Setting::first()->default_vat;
+        $vatAmount = ($totalPrice * $defaultVat) / 100; // Calculate VAT
+
         return response()->json([
             'status' => 'success',
             'cart_count' => $cartCount,
             'message' => 'Cart updated successfully.',
             'total_price' => $totalPrice,
+            'vat_amount' => $vatAmount,
         ]);
     }
 
@@ -131,11 +137,15 @@ class CartController extends Controller
     
         $cartCount = array_sum(array_column($cart, 'quantity'));
 
+        $defaultVat = Setting::first()->default_vat;
+        $vatAmount = ($totalPrice * $defaultVat) / 100; // Calculate VAT
+
         return response()->json([
             'status' => 'success',
             'message' => 'Item removed from cart.',
             'cart_count' => $cartCount,
             'total_price' => $totalPrice,
+            'vat_amount' => $vatAmount,
         ]);
     }
     

@@ -26,11 +26,19 @@
     $lang = checkFrontLanguageSession() ?? geDefaultLanguage()->iso_code;
 
     $cart = session('cart');
-    $totalQuantity = $cart && is_array($cart) ? array_sum(array_column($cart, 'quantity')) : 0;
 
-    if ($carts->sum(fn($cart) => $cart['price'] * $cart['quantity']) == 0) {
+    $total_price = $carts->sum(fn($cart) => $cart['price'] * $cart['quantity']);
+    $vat_amount = ($total_price * $default_vat) / 100;
+    $vat_amount = ($total_price * $default_vat) / 100;
+    if ($total_price == 0) {
         $shipping_cost = 0;
     }
+
+    $totalQuantity = $cart && is_array($cart) ? array_sum(array_column($cart, 'quantity')) : 0;
+
+    $cod_grand_total = $total_price + $shipping_cost + $vat_amount;
+    $payment_fee = ($cod_grand_total * $default_payment_fee) / 100;
+    $grand_total = $total_price + $shipping_cost + $vat_amount + $payment_fee;
 @endphp
 @section('content')
     <!-- ======================= breadcrumb start  ============================ -->
@@ -151,11 +159,11 @@
                                 value="{{ \Carbon\Carbon::now()->toDateString() }}">
                             <input type="hidden" name="user_id" value="{{ auth()->user()->id }}">
                             <input type="hidden" name="quantity" value="{{ $totalQuantity }}">
-                            <input type="hidden" name="total_price"
-                                value="{{ $carts->sum(fn($cart) => $cart['price'] * $cart['quantity']) }}">
-                            <input type="hidden" name="grand_total_price"
-                                value="{{ $carts->sum(fn($cart) => $cart['price'] * $cart['quantity']) + $shipping_cost }}">
+                            <input type="hidden" name="total_price" value="{{ $total_price ?? null }}">
+                            <input type="hidden" name="grand_total_price" value="{{ $grand_total ?? null }}">
+                            <input type="hidden" name="payment_fee" value="{{ $payment_fee }}">
                             <input type="hidden" name="shipping_cost" value="{{ $shipping_cost }}">
+                            <input type="hidden" name="vat" value="{{ $vat_amount }}">
 
                             @foreach ($carts as $index => $cart)
                                 <input type="hidden" name="order_details[{{ $index }}][product_id]"
@@ -220,18 +228,28 @@
                                     <span class="cart-items">{{ $totalQuantity }}</span>
                                 </h6>
                                 <h6>{{ getCurrencySymbol() }} <span
-                                        class="total-price">{{ number_format($carts->sum(fn($cart) => $cart['price'] * $cart['quantity']), 2) }}</span>
+                                        class="total-price">{{ number_format($total_price, 2) }}</span>
                                 </h6>
                             </div>
+                            <div class="d-flex justify-content-between">
+                                <h6 class="text-uppercase">Vat({{ $default_vat }}%)</h6>
+                                <h6>{{ getCurrencySymbol() }} {{ number_format($vat_amount, 2) ?? 0.0 }}</h6>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <h6 class="text-uppercase">Payment Fee(<span
+                                        class="payment-fee-percentage">{{ $default_payment_fee }}%</span>)</h6>
+                                <h6 class="payment-fee">{{ getCurrencySymbol() }}
+                                    {{ number_format($payment_fee, 2) ?? 0.0 }}</h6>
+                            </div>
                             <div class="d-flex justify-content-between mb-4">
-                                <h6 class="text-uppercase mb-3">Shipping Fee</h6>
+                                <h6 class="text-uppercase mb-3">Shipping Cost</h6>
                                 <h6>{{ getCurrencySymbol() }} {{ number_format($shipping_cost, 2) ?? 0.0 }}</h6>
                             </div>
                             <hr class="my-4 border-top border-dark">
                             <div class="d-flex justify-content-between">
                                 <h5 class="text-uppercase">Total price</h5>
-                                <h5>{{ getCurrencySymbol() }}
-                                    {{ number_format($carts->sum(fn($cart) => $cart['price'] * $cart['quantity']) + $shipping_cost, 2) }}
+                                <h5 class="grand-total">{{ getCurrencySymbol() }}
+                                    {{ number_format($grand_total, 2) }}
                                 </h5>
                             </div>
                         </div>
@@ -265,6 +283,51 @@
                 $('#cityId').html(option); // Corrected to use 'html()' instead of 'append()'
             }
         });
+    }
+
+    // Handle payment fee adjustment for COD
+    document.querySelectorAll('input[name="payment_method"]').forEach(input => {
+        input.addEventListener('change', function() {
+            var paymentFeeElement = document.querySelector('.payment-fee');
+            var paymentFeePercentageElement = document.querySelector('.payment-fee-percentage');
+            var grandTotalElement = document.querySelector('.grand-total');
+            var hiddenGrandTotalField = document.querySelector('input[name="grand_total_price"]');
+            var hiddenPaymentFeeField = document.querySelector('input[name="payment_fee"]');
+
+            var codSelected = this.value === 'cod';
+
+            if (codSelected) {
+                // Set payment fee and percentage to 0 for COD
+                paymentFeeElement.textContent = "{{ getCurrencySymbol() }} 0.00";
+                paymentFeePercentageElement.textContent = "0%";
+                updateGrandTotal(0, hiddenGrandTotalField,
+                hiddenPaymentFeeField); // Pass 0 as payment fee
+            } else {
+                // Calculate and update payment fee and percentage for other methods
+                var feePercentage = {{ $default_payment_fee }};
+                var totalBeforeFee = {{ $total_price + $shipping_cost + $vat_amount }};
+                var newPaymentFee = (totalBeforeFee * feePercentage) / 100;
+
+                paymentFeeElement.textContent = "{{ getCurrencySymbol() }} " + newPaymentFee.toFixed(
+                2);
+                paymentFeePercentageElement.textContent = feePercentage + "%";
+                updateGrandTotal(newPaymentFee, hiddenGrandTotalField,
+                hiddenPaymentFeeField); // Update with calculated fee
+            }
+        });
+    });
+
+    function updateGrandTotal(paymentFee, hiddenGrandTotalField, hiddenPaymentFeeField) {
+        var totalPrice = {{ $total_price + $shipping_cost + $vat_amount }};
+        var grandTotalElement = document.querySelector('.grand-total');
+        var newGrandTotal = totalPrice + paymentFee;
+
+        // Update visible total price
+        grandTotalElement.textContent = "{{ getCurrencySymbol() }} " + newGrandTotal.toFixed(2);
+
+        // Update hidden fields
+        hiddenGrandTotalField.value = newGrandTotal.toFixed(2);
+        hiddenPaymentFeeField.value = paymentFee.toFixed(2);
     }
 </script>
 @endpush
