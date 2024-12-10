@@ -211,10 +211,6 @@ h6 {
     -o-transition: all 0.3s ease;
 }
 
-.header_section .navbar_left .dropdown:hover .dropdown_icon {
-    transform: rotate(180deg);
-}
-
 
 .header_section .dropdown-toggle::after {
     display: none;

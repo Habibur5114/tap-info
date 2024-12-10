@@ -72,6 +72,10 @@
         border: none !important;
     }
 
+    .header_section .navbar_left .dropdown:hover .dropdown_icon {
+        transform: rotate(180deg);
+    }
+
 }
 
 

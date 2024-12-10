@@ -1,11 +1,22 @@
-.sidebar-dark-primary .nav-sidebar>.nav-item>.nav-link.active,
-.sidebar-light-primary .nav-sidebar>.nav-item>.nav-link.active {
-    background-color: #353f8a !important;
-    color: #fff;
+.sidebar-dark-primary .nav-sidebar>.nav-item>.nav-link.active, .sidebar-light-primary .nav-sidebar>.nav-item>.nav-link.active {
+    background-color: #8a2be2 !important;
+    color: #fff !important;
 }
-
+.sidebar {
+    background: #ffffff;
+}
 .elevation-4 {
     box-shadow: none !important;
+}
+
+.nav-sidebar .nav-item>.nav-link {
+    color: #212121 !important;
+    font-size: 16px;
+}
+
+.nav-sidebar .nav-item>.nav-link:hover {
+    color: #8a2be2 !important;
+    background: #8a2be217 !important;
 }
 
 [class*=sidebar-dark-] {

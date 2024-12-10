@@ -7,7 +7,7 @@
 
 @push('style')
     <style>
-        @media screen and (min-width:768px) {
+        @media screen and (min-width:992px) {
             body {
                 overflow: hidden;
             }
