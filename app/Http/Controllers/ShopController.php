@@ -47,7 +47,7 @@ class ShopController extends Controller
             $data['og_description'] = $settings->seo_meta_description;
             $data['og_image']       = $settings->site_logo;
             $data['meta_keywords']  = $settings->seo_keywords;
-            $data['products']  = Products::where('status', 1)->with('colorsActive')
+            $data['products']  = Products::whereHas('colorsActive')->where('status', 1)->with('colorsActive')
                                 ->orderBy('order_id','asc')->get();
     
             return view('frontend.shop', $data);

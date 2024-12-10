@@ -39,7 +39,7 @@
                     <div class="img_1">
                         <a
                             href="{{ route('frontend.shop', ['category' => $row->product_cat_slug, 'slug' => $row->slug]) }}">
-                            <img src="{{ asset($row->colorsActive->first()->image) }}"
+                            <img src="{{ asset(@$row->colorsActive->first()->image) }}"
                                 class="product_image w-100 rounded" alt="First Image">
                         </a>
                     </div>
@@ -47,7 +47,7 @@
                     <div class="img_2">
                         <a
                             href="{{ route('frontend.shop', ['category' => $row->product_cat_slug, 'slug' => $row->slug]) }}">
-                            <img src="{{ asset($row->colorsActive->skip(1)->first()->image ?? $row->colorsActive->first()->image) }}"
+                            <img src="{{ asset(@$row->colorsActive->skip(1)->first()->image ?? @$row->colorsActive->first()->image) }}"
                                 class="w-100 rounded" alt="Second Image">
                         </a>
                     </div>
@@ -58,7 +58,7 @@
                             action="{{ route('frontend.addToCart') }}" method="post">
                             @csrf
                             <input type="hidden" name="product_id" value="{{ $row->id }}">
-                            <input type="hidden" name="color_id" value="{{ $row->colorsActive?->first()->id }}">
+                            <input type="hidden" name="color_id" value="{{ @$row->colorsActive?->first()->id }}">
                             <input type="hidden" name="price" id="product-price" value="{{ $row->price }}">
                             <input type="hidden" class="qty" id="qty_number" name="qty" readonly value="1">
                             <button type="submit" class="btn btn-dark">Add to Cart</button>
