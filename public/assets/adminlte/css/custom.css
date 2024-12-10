@@ -1522,14 +1522,7 @@ div.dataTables_wrapper div.dataTables_length select {
     }
 }
 
-@media screen and (max-width:991px) {
-    .card_share_wrap .qr_code {
-        border-bottom: none !important;
-        border-right: 2px solid #E2E8F0 !important;
-    }
-}
-
-@media screen and (min-width:768px) {
+@media screen and (min-width:992px) {
     .card_create_form .tab-content {
         height: 712px;
         overflow: hidden;
@@ -1537,6 +1530,15 @@ div.dataTables_wrapper div.dataTables_length select {
         padding-bottom: 0px;
     }
 }
+
+@media screen and (max-width:991px) {
+    .card_share_wrap .qr_code {
+        border-bottom: none !important;
+        border-right: 2px solid #E2E8F0 !important;
+    }
+}
+
+
 
 @media screen and (max-width:767px) {
     .grid_card .row-cols-xl-5>* {
