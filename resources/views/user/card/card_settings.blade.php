@@ -49,7 +49,7 @@
                 {{-- --------------------- Card Preview---------------------- --}}
                 <div class="col-lg-5 col-xl-3">
                     <div class="card-preview">
-                        
+
                     </div>
                 </div>
                 {{-- --------------------- Card Form---------------------- --}}
