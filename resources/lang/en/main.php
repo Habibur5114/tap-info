@@ -614,5 +614,6 @@ return [
     'varients' => 'Varients',
     'manage_admin' => 'Manage Admin',
     'amount' => 'Amount',
+    'customer_email' => 'Customer Email',
     
 ];
