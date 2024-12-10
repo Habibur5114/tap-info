@@ -15,7 +15,7 @@
                                 <p>{{ __('main.total_cards') }}</p>
                             </div>
                             <div class="icon">
-                                <i class="fa-solid fa-cart-shopping"></i>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shopping-cart"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
                             </div>
                             <a href="{{ route('admin.card.index') }}" class="small-box-footer">More info
                                 <i class="fas fa-arrow-circle-right"></i></a>
@@ -45,7 +45,7 @@
                                 <p>{{ __('main.total_users') }}</p>
                             </div>
                             <div class="icon">
-                                <i class="fa-solid fa-user-plus"></i>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                             </div>
                             <a href="{{ route('admin.customer.index') }}" class="small-box-footer">More info <i
                                     class="fas fa-arrow-circle-right"></i></a>
@@ -59,7 +59,7 @@
                                 <p>{{ __('main.total_transaction') }}</p>
                             </div>
                             <div class="icon">
-                                <i class="fa-solid fa-dollar-sign"></i>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-dollar-sign"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
                             </div>
                             <a href="{{ route('admin.transaction.index') }}" class="small-box-footer">More info
                                 <i class="fas fa-arrow-circle-right"></i></a>
@@ -107,23 +107,12 @@
                     </div> --}}
                 </div>
                 <div class="row">
-                    <div class="col-lg-6 col-6">
+                    <div class="col-xl-6">
                         <div class="card">
-                            <div class="card-header ui-sortable-handle" style="cursor: move;">
+                            <div class="card-header">
                                 <h3 class="card-title">
-                                    <i class="fas fa-chart-pie mr-1"></i>
                                     Sales
                                 </h3>
-                                <div class="card-tools">
-                                    <ul class="nav nav-pills ml-auto">
-                                        <li class="nav-item">
-                                            <a class="nav-link active" href="#revenue-chart" data-toggle="tab">Area</a>
-                                        </li>
-                                        {{-- <li class="nav-item">
-                                            <a class="nav-link" href="#sales-chart" data-toggle="tab">Donut</a>
-                                        </li> --}}
-                                    </ul>
-                                </div>
                             </div>
                             <div class="card-body">
                                 <div class="tab-content p-0">
@@ -152,26 +141,12 @@
                         </div>
                     </div>
                     {{-- card creation --}}
-                    <div class="col-lg-6 col-6">
+                    <div class="col-xl-6">
                         <div class="card">
-                            <div class="card-header ui-sortable-handle" style="cursor: move;">
+                            <div class="card-header">
                                 <h3 class="card-title">
-                                    <i class="fas fa-id-card mr-1"></i>
                                     Card Creations
                                 </h3>
-                                <div class="card-tools">
-                                    <ul class="nav nav-pills ml-auto">
-                                        <li class="nav-item">
-                                            <a class="nav-link active" href="#card-creation-chart"
-                                                data-toggle="tab">Area</a>
-                                        </li>
-                                        {{-- Uncomment to add a second chart type
-                                        <li class="nav-item">
-                                            <a class="nav-link" href="#card-creation-pie-chart" data-toggle="tab">Pie</a>
-                                        </li>
-                                        --}}
-                                    </ul>
-                                </div>
                             </div>
                             <div class="card-body">
                                 <div class="tab-content p-0">
@@ -204,7 +179,7 @@
 
                 </div>
                 <div class="row">
-                    <div class="col-md-6">
+                    <div class="col-xl-6">
                         <div class="">
                             <div class="card">
                                 <div class="card-header">
@@ -213,8 +188,7 @@
                                             <h4 class="card-title">{{ __('main.users') }}</h4>
                                         </div>
                                         <div class="">
-                                            <a href="{{ route('admin.card.index') }}"
-                                                class="btn btn-sm btn-primary">{{ __('main.view_all') }}</a>
+                                            <a href="{{ route('admin.card.index') }}" class="btn btn-sm btn-primary">{{ __('main.view_all') }}</a>
                                         </div>
                                     </div>
                                 </div>
@@ -333,7 +307,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-6">
+                    <div class="col-xl-6">
                         <div class="">
                             <div class="card">
                                 <div class="card-header">

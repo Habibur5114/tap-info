@@ -37,7 +37,7 @@
                                             <th width="15%">{{__('main.category')}}</th>
                                             <th width="10%">{{__('main.data')}}</th>
                                             <th width="10%">{{__('main.featured_post')}}</th>
-                                            <th width="10%">{{__('main.status')}}}</th>
+                                            <th width="10%">{{__('main.status')}}</th>
                                             <th width="10%">{{__('main.actions')}}</th>
                                         </tr>
                                     </thead>

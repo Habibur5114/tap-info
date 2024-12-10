@@ -4,11 +4,15 @@
 @section('title') {{ $data['title'] ?? __('main.user') }} @endsection
 
 @push('style')
-<style>
-   span.input-group-text {
-        border-radius: 0 3px 3px 0;
-    }
-</style>
+    <style>
+        span.input-group-text {
+            border-radius: 0 3px 3px 0;
+        }
+
+        .add_new {
+            padding: 6px 15px;
+        }
+    </style>
 @endpush
 @php
     $localLanguage = Session::get('languageName');
@@ -24,21 +28,37 @@
                             <div class="card-header">
                                 <div class="d-sm-flex align-items-center justify-content-between">
                                     <div class="mb-3 mb-sm-0">
-                                        <h3 class="">{{ __('main.customer_list') }} </h3>
+                                        <h4 class="card-title d-block">{{ __('main.customer_list') }} </h4>
                                     </div>
                                     <div class="">
                                         <div class="d-flex align-items-center">
-                                            <div class="mr-3">
-                                                <form action="{{route('admin.customer.index')}}" method="GET" id="filter_form">
-                                                    <select class="form-select form-control pt-0 pb-0" name="search" id="search" style="height: 36px !important;">
+                                            <div class="mr-2">
+                                                <form action="{{ route('admin.customer.index') }}" method="GET"
+                                                    id="filter_form">
+                                                    <select class="form-select form-control pt-0 pb-0" name="search"
+                                                        id="search" style="height: 36px !important;">
                                                         <option value="" class="d-none">Select</option>
-                                                        <option value="all" {{ Request::get('search') == 'all' ? 'selected' : '' }}>All</option>
-                                                        <option value="2" {{ Request::get('search') == '2' ? 'selected' : '' }}>Paid</option>
-                                                        <option value="3" {{ Request::get('search') == '3' ? 'selected' : '' }}>Free</option>
-                                                        <option value="4" {{ Request::get('search') == '4' ? 'selected' : '' }}>Not Verified</option>
-                                                        <option value="5" {{ Request::get('search') == '5' ? 'selected' : '' }}>Verified</option>
-                                                        <option value="6" {{ Request::get('search') == '6' ? 'selected' : '' }}>Publish</option>
-                                                        <option value="7" {{ Request::get('search') == '7' ? 'selected' : '' }}>Unpublish</option>
+                                                        <option value="all"
+                                                            {{ Request::get('search') == 'all' ? 'selected' : '' }}>All
+                                                        </option>
+                                                        <option value="2"
+                                                            {{ Request::get('search') == '2' ? 'selected' : '' }}>Paid
+                                                        </option>
+                                                        <option value="3"
+                                                            {{ Request::get('search') == '3' ? 'selected' : '' }}>Free
+                                                        </option>
+                                                        <option value="4"
+                                                            {{ Request::get('search') == '4' ? 'selected' : '' }}>Not
+                                                            Verified</option>
+                                                        <option value="5"
+                                                            {{ Request::get('search') == '5' ? 'selected' : '' }}>Verified
+                                                        </option>
+                                                        <option value="6"
+                                                            {{ Request::get('search') == '6' ? 'selected' : '' }}>Publish
+                                                        </option>
+                                                        <option value="7"
+                                                            {{ Request::get('search') == '7' ? 'selected' : '' }}>Unpublish
+                                                        </option>
                                                     </select>
 
                                                 </form>
@@ -46,9 +66,8 @@
                                             <div class="">
                                                 @if (Auth::user()->can('admin.customer.create'))
                                                     <a href="{{ route('admin.customer.create') }}"
-                                                        class="btn btn-primary btn-sm">{{ __('main.add_new') }}</a>
+                                                        class="btn btn-primary add_new btn-sm">{{ __('main.add_new') }}</a>
                                                 @endif
-
                                             </div>
                                         </div>
                                     </div>
@@ -60,7 +79,7 @@
                                     <thead>
                                         <tr>
                                             <th>SL</th>
-                                            <th >{{ __('main.image') }}</th>
+                                            <th>{{ __('main.image') }}</th>
                                             <th>{{ __('main.contact') }}</th>
                                             {{-- <th>{{ __('main.email') }}</th>
                                             <th>{{ __('main.phone') }}</th> --}}
@@ -83,33 +102,39 @@
                                                 <tr>
                                                     <td>{{ $key + 1 }}</td>
                                                     <td>
-                                                        <img src="{{getProfile($row->image)}}" class="img-fluid" alt="" width="80" height="80" >
+                                                        <img src="{{ getProfile($row->image) }}" class="img-fluid rounded"
+                                                            alt="" width="50" height="50">
                                                     </td>
                                                     <td>
                                                         <div>
-                                                            <p class="mb-0 pb-1">{{ $row->name }} {{$row->last_name}}</p>
-                                                            <p class="mb-0 pb-1"><a href="mailto:{{$row->email}}">{{ $row->email }}</a></p>
-                                                            <p class="mb-0 pb-1"><a href="tel:{{$row->phone}}">{{ $row->phone ? '+'.$row->dial_code.$row->phone : ''}}</a></p>
+                                                            <p class="mb-0 pb-1">{{ $row->name }} {{ $row->last_name }}
+                                                            </p>
+                                                            <p class="mb-0 pb-1"><a
+                                                                    href="mailto:{{ $row->email }}">{{ $row->email }}</a>
+                                                            </p>
+                                                            <p class="mb-0 pb-1"><a
+                                                                    href="tel:{{ $row->phone }}">{{ $row->phone ? '+' . $row->dial_code . $row->phone : '' }}</a>
+                                                            </p>
                                                         </div>
 
                                                     </td>
 
                                                     <td><strong>TEST</strong>
-                                                        ( {{$day}} {{ __('Days Left') }})</td>
+                                                        ({{ $day }} {{ __('Days Left') }})
+                                                    </td>
                                                     <td>
                                                         <div>
-                                                            <p class="mb-0 pb-1"> {{ __('main.card') }} - {{count($row->card)}} </p>
+                                                            <p class="mb-0 pb-1"> {{ __('main.card') }} -
+                                                                {{ count($row->card) }} </p>
                                                             <p class="mb-0 pb-1"> {{ __('main.contact') }} - 0 </p>
                                                             <p class="mb-0 pb-1"> {{ __('main.contact_message') }} - 0 </p>
                                                         </div>
                                                     </td>
                                                     <td>
                                                         @if ($row->status == 1)
-                                                            <span
-                                                                class="text-success">{{ __('Published') }}</span>
+                                                            <span class="text-success">{{ __('Published') }}</span>
                                                         @else
-                                                            <span
-                                                                class="text-danger">{{ __('Unpublished') }}</span>
+                                                            <span class="text-danger">{{ __('Unpublished') }}</span>
                                                         @endif
                                                     </td>
                                                     <td>{{ $row->created_at }}</td>
@@ -121,32 +146,36 @@
                                                             </button>
                                                             <div class="dropdown-menu">
                                                                 @if (Auth::user()->can('admin.card.index'))
-                                                                    <a href="{{route('admin.card.index',['user_id'=>$row->id])}}"
+                                                                    <a href="{{ route('admin.card.index', ['user_id' => $row->id]) }}"
                                                                         class="cards  dropdown-item"
                                                                         data-id="{{ $row->id }}"
-                                                                        title="{{__('main.cards')}}">
-                                                                        <i class="fa-regular fa-address-card"></i> {{ __('main.cards') }}
+                                                                        title="{{ __('main.cards') }}">
+                                                                        <i class="fa-regular fa-address-card"></i>
+                                                                        {{ __('main.cards') }}
                                                                     </a>
                                                                 @endif
-                                                                    @if (Auth::user()->can('admin.customer.edit'))
+                                                                @if (Auth::user()->can('admin.customer.edit'))
                                                                     <a href="javascript:void(0)"
                                                                         class="pass_change  dropdown-item"
                                                                         data-id="{{ $row->id }}"
                                                                         title="Password Edit">
-                                                                        <i class="fa-solid fa-key"></i> {{ __('Change Password') }}
+                                                                        <i class="fa-solid fa-key"></i>
+                                                                        {{ __('Change Password') }}
                                                                     </a>
                                                                 @endif
                                                                 @if (Auth::user()->can('admin.customer.view'))
-
-                                                                <a href="{{ route('admin.customer.view', $row->id) }}"
-                                                                    class="view dropdown-item">
-                                                                    <i class="fa-solid fa-eye"></i> {{ __('main.view') }}
-                                                                </a>
-
+                                                                    <a href="{{ route('admin.customer.view', $row->id) }}"
+                                                                        class="view dropdown-item">
+                                                                        <i class="fa-solid fa-eye"></i>
+                                                                        {{ __('main.view') }}
+                                                                    </a>
                                                                 @endif
                                                                 <li>
-                                                                    <a href="javascript:void(0);" class="dropdown-item open-subscription-modal"
-                                                                        style="font-size: 16px;"  data-bs-toggle="modal" data-bs-target="#subscription_modal" data-id="{{ $row->id }}">
+                                                                    <a href="javascript:void(0);"
+                                                                        class="dropdown-item open-subscription-modal"
+                                                                        style="font-size: 16px;" data-bs-toggle="modal"
+                                                                        data-bs-target="#subscription_modal"
+                                                                        data-id="{{ $row->id }}">
                                                                         <i class="fa-solid fa-cubes"></i>
                                                                         Subscription
                                                                     </a>
@@ -155,15 +184,16 @@
                                                                 @if (Auth::user()->can('admin.customer.edit'))
                                                                     <a href="{{ route('admin.customer.edit', $row->id) }}"
                                                                         class="edit dropdown-item">
-                                                                        <i class="fa-regular fa-pen-to-square"></i> {{ __('main.edit') }}
+                                                                        <i class="fa-regular fa-pen-to-square"></i>
+                                                                        {{ __('main.edit') }}
                                                                     </a>
                                                                 @endif
 
                                                                 @if (Auth::user()->can('admin.customer.delete'))
                                                                     <a href="{{ route('admin.customer.delete', $row->id) }}"
-                                                                        id="deleteData"
-                                                                        class="dropdown-item">
-                                                                        <i class="fa-solid fa-trash-can"></i> {{ __('main.delete') }}
+                                                                        id="deleteData" class="dropdown-item">
+                                                                        <i class="fa-solid fa-trash-can"></i>
+                                                                        {{ __('main.delete') }}
                                                                     </a>
                                                                 @endif
                                                             </div>
@@ -192,7 +222,7 @@
                 <div class="modal-header">
                     <h5 class="modal-title" id="editPasswordModalLabel">{{ __('main.change_password') }}</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
+                        <img src="{{ asset('assets/images/icons/close.svg') }}" alt="">
                     </button>
                 </div>
                 <div class="modal-body">
@@ -201,10 +231,11 @@
                         @csrf
                         <input type="hidden" name="user_id" id="user_id">
                         <div class="form-group">
-                            <label for="code" class="form-label">{{__('main.Password')}} <span class="text-danger">*</span></label>
+                            <label for="code" class="form-label">{{ __('main.Password') }} <span
+                                    class="text-danger">*</span></label>
                             <div class="input-group input-group-flat">
                                 <input type="password" name="password" id="password-field" class="form-control"
-                                    placeholder="{{__('main.new_password')}}" autocomplete="off" required>
+                                    placeholder="{{ __('main.new_password') }}" autocomplete="off" required>
                                 <span class="input-group-text">
                                     <a href="javascript:void(0)"
                                         class="link-secondary fa fa-fw fa-eye field-icon toggle-password"
@@ -224,16 +255,17 @@
         </div>
     </div>
 
-    <div class="modal fade" id="subscription_modal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal fade" id="subscription_modal" tabindex="-1" aria-labelledby="exampleModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h1 class="modal-title fs-5" id="exampleModalLabel">Subscription</h1>
+                    <div class="modal-title fs-5" id="exampleModalLabel">Subscription</div>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
+                        <img src="{{ asset('assets/images/icons/close.svg') }}" alt="">
                     </button>
                 </div>
-                <div class="modal-body">
+                <div class="modal-body p-lg-4">
                     <div id="modal_body"></div>
                 </div>
             </div>
@@ -260,7 +292,7 @@
                 input.attr("type", "password");
             }
         });
-        $(document).ready(function(){
+        $(document).ready(function() {
             $('#search').on('change', function() {
                 $('#filter_form').submit();
             });
@@ -275,7 +307,7 @@
                 // Show the modal
                 $('#subscription_modal').modal('show');
 
-                $('#plan_id').off('change').on('change', function () {
+                $('#plan_id').off('change').on('change', function() {
                     const selectedOption = $(this).find(':selected');
                     // console.log(selectedOption);
 

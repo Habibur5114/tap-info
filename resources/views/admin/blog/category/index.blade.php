@@ -49,9 +49,9 @@
                                                     <td>{{ $row->order_number }}</td>
                                                     <td>
                                                         @if ($row->status == 1)
-                                                            <span class="badge badge-success">Published</span>
+                                                            <span class="text-success">Published</span>
                                                         @else
-                                                            <span class="badge badge-danger">Unpublished</span>
+                                                            <span class="text-danger">Unpublished</span>
                                                         @endif
 
                                                     </td>
@@ -100,7 +100,7 @@
                 <div class="modal-header">
                     <h5 class="modal-title" id="addCategoryModalLabel">Add Category</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
+                        <img src="{{ asset('assets/images/icons/close.svg') }}" alt="Close">
                     </button>
                 </div>
                 <div class="modal-body">
@@ -133,7 +133,6 @@
         </div>
     </div>
 
-
     {{-- edit modal --}}
     <div class="modal fade" id="editCategoryModal" tabindex="-1" aria-labelledby="editCategoryModalLabel"
         aria-hidden="true">
@@ -142,12 +141,11 @@
                 <div class="modal-header">
                     <h5 class="modal-title" id="editCategoryModalLabel">Edit Category</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
+                        <img src="{{ asset('assets/images/icons/close.svg') }}" alt="Close">
                     </button>
                 </div>
                 <div class="modal-body">
                     <div id="modal_body"></div>
-
                 </div>
             </div>
         </div>
