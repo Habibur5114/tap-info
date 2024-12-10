@@ -1,9 +1,11 @@
 <aside class="main-sidebar sidebar-dark-primary elevation-4">
-    <a href="{{ route('admin.dashboard') }}" class="brand-link">
-        <img src="{{ getLogo($setting->admin_logo) }}" alt="{{ $setting->site_name }}"
-            class="brand-image img-circle elevation-3" style="opacity: .8">
-        <span class="brand-text font-weight-light">{{ $setting->site_name }}</span>
-    </a>
+    <div class="text-center bg-white py-1" style="border-bottom: 1px solid #dee2e6;">
+        <a href="{{ route('admin.dashboard') }}">
+            <img src="{{ getLogo($setting->admin_logo) }}" width="150" alt="{{ $setting->site_name }}"
+                class="brand-image">
+            {{-- <span class="brand-text font-weight-light">{{ $setting->site_name }}</span> --}}
+        </a>
+    </div>
     <!-- Sidebar -->
     <div class="sidebar">
         <!-- Sidebar Menu -->
@@ -12,24 +14,23 @@
                 data-accordion="false">
                 <li class="nav-item">
                     <a href="{{ route('admin.dashboard') }}" class="nav-link @yield('dashboard')">
-                        <i class="nav-icon fa fa-home"></i>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-house-plus"><path d="M13.22 2.416a2 2 0 0 0-2.511.057l-7 5.999A2 2 0 0 0 3 10v9a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7.354"/><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M15 6h6"/><path d="M18 3v6"/></svg>
                         <p>{{ __('main.dashboard') }}</p>
                     </a>
                 </li>
                 @if (Auth::user()->can('admin.customer.index'))
                     <li class="nav-item">
                         <a href="{{ route('admin.customer.index') }}" class="nav-link @yield('customer')">
-                            <i class="nav-icon fa fa-users"></i>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-users"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                             <p>{{ __('main.customers') }}</p>
                         </a>
                     </li>
                 @endif
 
-
                 @if (Auth::user()->can('admin.card.index'))
                     <li class="nav-item">
                         <a href="{{ route('admin.card.index') }}" class="nav-link @yield('card')">
-                            <i class="nav-icon fa fa-address-card"></i>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-id-card"><path d="M16 10h2"/><path d="M16 14h2"/><path d="M6.17 15a3 3 0 0 1 5.66 0"/><circle cx="9" cy="11" r="2"/><rect x="2" y="5" width="20" height="14" rx="2"/></svg>
                             <p>{{ __('main.card') }}</p>
                         </a>
                     </li>
@@ -37,7 +38,7 @@
                 @if (Auth::user()->can('admin.plan.index'))
                     <li class="nav-item">
                         <a href="{{ route('admin.plan.index') }}" class="nav-link @yield('plan')">
-                            <i class="nav-icon fa fa-list"></i>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-badge-dollar-sign"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></svg>
                             <p>{{ __('main.plan') }}</p>
                         </a>
                     </li>
@@ -45,7 +46,7 @@
                 @if (Auth::user()->can('admin.transaction.view'))
                     <li class="nav-item">
                         <a href="{{ route('admin.transaction.index') }}" class="nav-link @yield('transaction')">
-                            <i class="nav-icon fa fa-dollar"></i>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-dollar-sign"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
                             <p>{{ __('main.transactions') }}</p>
                         </a>
                     </li>
@@ -85,7 +86,7 @@
                         Auth::user()->can('admin.help-center.view'))
                     <li class="nav-item @yield('blogDropdown')">
                         <a href="#" class="nav-link">
-                            <i class="nav-icon fa fa-file-pen"></i>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-pen-line"><path d="m18 5-2.414-2.414A2 2 0 0 0 14.172 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2"/><path d="M21.378 12.626a1 1 0 0 0-3.004-3.004l-4.01 4.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/><path d="M8 18h1"/></svg>
                             <p> {{ __('main.blog') }} <i class="fas fa-angle-left right"></i> </p>
                         </a>
                         <ul class="nav nav-treeview @yield('blockDropdownMenu')">
@@ -145,7 +146,7 @@
                 @if (Auth::user()->can('admin.contact.index'))
                     <li class="nav-item">
                         <a href="{{ route('admin.contact.index') }}" class="nav-link  @yield('contact')">
-                            <i class="nav-icon fa fa-address-book"></i>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-square-user"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M7 21v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"/></svg>
                             <p>{{ __('main.contact') }}</p>
                         </a>
                     </li>
@@ -161,7 +162,7 @@
                 @if (Auth::user()->can('admin.product.view') || Auth::user()->can('admin.category.index'))
                     <li class="nav-item @yield('shop')">
                         <a href="#" class="nav-link">
-                            <i class="nav-icon fa fa-file-pen"></i>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shopping-bag"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
                             <p> {{ __('main.shop') }} <i class="fas fa-angle-left right"></i> </p>
                         </a>
                         <ul class="nav nav-treeview @yield('product')">
@@ -290,7 +291,7 @@
                 @if (Auth::user()->can('admin.seo.index'))
                     <li class="nav-item">
                         <a href="{{ route('admin.seo.index') }}" class="nav-link @yield('seo')">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                            <svg xmlns="http://www.w3.or2/2000/svg" 2idth="24" height="20"
                                 viewBox="0 0 24 24" class="nav-icon">
                                 <path fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round"
                                     stroke-width="2" d="M7
@@ -312,7 +313,7 @@
                 {{-- @if (Auth::user()->can('admin.brand.index')) --}}
                 <li class="nav-item">
                     <a href="{{ route('admin.slider.index') }}" class="nav-link  @yield('slider')">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                             stroke-linejoin="round"
                             class="icon icon-tabler icons-tabler-outline icon-tabler-slideshow">
@@ -330,7 +331,7 @@
                 </li>
                 <li class="nav-item">
                     <a href="{{ route('admin.brand.index') }}" class="nav-link  @yield('brand')">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                             stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-sitemap">
                             <path stroke="none" d="M0 0h24v24H0z" fill="none" />
@@ -346,7 +347,7 @@
                 <li class="nav-item">
                     <a href="{{ route('admin.customer-review.index') }}" class="nav-link @yield('testimonial')"
                         title="">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                             stroke-linejoin="round"
                             class="icon icon-tabler icons-tabler-outline icon-tabler-message-plus">
@@ -435,7 +436,7 @@
                     <ul class="nav nav-treeview @yield('product')">
                         <li class="nav-item">
                             <a href="{{ route('admin.admins.index') }}" class="nav-link @yield('admin-user')">
-                                {{-- <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                {{-- <svg xmlns="http://www.23.org/2000/2vg" width="24" height="20"
                                     viewBox="0 0 36 36" class="nav-icon">
                                     <path fill="white" d="M14.68 14.81a6.76 6.76 0 1 1 6.76-6.75a6.77 6.77
                                         0 0 1-6.76 6.75m0-11.51a4.76 4.76 0 1 0 4.76 4.76a4.76 4.76 0 0 0-4.76-4.76"
@@ -462,7 +463,7 @@
 
                         <li class="nav-item">
                             <a href="{{ route('admin.roles.index') }}" class="nav-link @yield('admin-roles')">
-                                {{-- <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                {{-- <svg xmlns="http://www.23.org/2000/2vg" width="24" height="20"
                                     viewBox="0 0 24 24" class="nav-icon">
                                     <circle cx="17" cy="15.5" r="1.12" fill="white"
                                         fill-rule="evenodd" />
@@ -484,7 +485,7 @@
                 {{-- <li class="nav-item">
                     <a href="{{ route('admin.permissions.index') }}"
                         class="nav-link @yield('admin-permissions')">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 32 32" class="nav-icon"><path fill="white" d="M12 4a5 5 0 1 1-5 5a5 5 0 0 1
+                        <svg xml2s="http://w2w.w3.org/2000/svg" width="24" height="20" viewBox="0 0 32 32" class="nav-icon"><path fill="white" d="M12 4a5 5 0 1 1-5 5a5 5 0 0 1
                             5-5m0-2a7 7 0 1 0 7 7a7 7 0 0 0-7-7m10 28h-2v-5a5 5 0 0 0-5-5H9a5 5 0 0 0-5 5v5H2v-5a7 7 0 0 1 7-7h6a7 7 0 0 1 7
                             7zm3-13.82l-2.59-2.59L21 15l4 4l7-7l-1.41-1.41z"/>
                         </svg>
