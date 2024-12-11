@@ -61,7 +61,7 @@
                                     enctype="multipart/form-data">
                                     @csrf
                                     <div class="row">
-                                        <div class="col-lg-4">
+                                        <div class="col-md-6 col-xl-4">
                                             <div class="form-group">
                                                 <label for="name" class="form-lable">{{ __('main.name') }} <span
                                                         class="text-danger">*</span></label>
@@ -70,7 +70,7 @@
                                                     placeholder="{{ __('main.name') }}" required>
                                             </div>
                                         </div>
-                                        <div class="col-lg-4">
+                                        <div class="col-md-6 col-xl-4">
                                             <div class="form-group">
                                                 <label for="stock_qty" class="form-label">{{ __('main.extra_price') }} <span
                                                         class="text-danger">*</span></label>
@@ -82,7 +82,7 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="col-lg-4">
+                                        <div class="col-md-6 col-xl-4">
                                             <div class="form-group">
                                                 <label for="stock_qty" class="form-label">{{ __('main.stock_qty') }} <span
                                                         class="text-danger">*</span></label>
@@ -92,7 +92,7 @@
                                             </div>
                                         </div>
 
-                                        <div class="col-lg-4">
+                                        <div class="col-md-6 col-xl-4">
                                             <div class="form-group">
                                                 <label for="order_id"
                                                     class="form-label">{{ __('main.order_number') }}</label>
@@ -101,7 +101,7 @@
                                                     placeholder="{{ __('main.order_number') }}" step=".01">
                                             </div>
                                         </div>
-                                        <div class="col-lg-4">
+                                        <div class="col-md-6 col-xl-4">
                                             <div class="form-group">
                                                 <label for="status"
                                                     class="form-lable">{{ __('main.published_status') }}</label>
@@ -113,7 +113,7 @@
                                                 </select>
                                             </div>
                                         </div>
-                                        <div class="col-lg-4">
+                                        <div class="col-md-6 col-xl-4">
                                             <div class="form-group">
                                                 <label for="color_code" class="form-label">{{ __('main.color_code') }}<span
                                                         class="text-danger">*</span></label>
@@ -127,7 +127,7 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="col-lg-4">
+                                        <div class="col-md-6 col-xl-4">
                                             <div class="form-group">
                                                 <label for="image" class="form-lable">{{ __('main.image') }}<span
                                                         class="text-danger">*</span></label>

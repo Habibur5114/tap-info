@@ -38,7 +38,7 @@
                                     enctype="multipart/form-data">
                                     @csrf
                                     <div class="row">
-                                        <div class="col-lg-6">
+                                        <div class="col-md-6 col-xl-4">
                                             <div class="form-group">
                                                 <label for="name" class="form-lable">{{__('main.name')}} <span
                                                         class="text-danger">*</span></label>
@@ -48,14 +48,14 @@
                                             </div>
                                         </div>
 
-                                        <div class="col-lg-6">
+                                        <div class="col-md-6 col-xl-4">
                                             <div class="form-group">
                                                 <label for="icon" class="form-label">{{__('main.icon')}}</label>
                                                 <input type="text" name="icon" id="icon" value="{{$category->icon}}" class="form-control"
                                                         placeholder="{{__('main.icon')}}">
                                             </div>
                                         </div>
-                                        <div class="col-lg-4">
+                                        <div class="col-md-6 col-xl-4">
                                             <div class="form-group">
                                                 <label for="order_number" class="form-label">{{__('main.order_number')}}</label>
                                                 <input type="number" name="order_number" id="order_number"
@@ -64,7 +64,7 @@
                                             </div>
                                         </div>
 
-                                        <div class="col-lg-4">
+                                        <div class="col-md-6 col-xl-4">
                                             <div class="form-group">
                                                 <label for="status" class="form-lable">{{__('main.published_status')}}<span
                                                     class="text-danger">*</span></label>
@@ -74,7 +74,7 @@
                                                 </select>
                                             </div>
                                         </div>
-                                        <div class="col-lg-4">
+                                        <div class="col-md-6 col-xl-4">
                                             <div class="form-group">
                                                 <label for="is_show_brand" class="form-lable">{{__('main.is_show_brand')}}<span
                                                     class="text-danger">*</span></label>
@@ -92,7 +92,7 @@
                                                 <img src="{{asset($category->image)}}" class="img-fluid mt-3" width="100" height="100" alt="">
                                             </div>
                                         </div>
-                                        <div class="col-lg-4">
+                                        <div class="col-md-6 col-xl-4">
                                             <div class="form-group">
                                                 <button type="submit" class="btn btn-primary">{{__('main.update')}}</button>
                                             </div>
