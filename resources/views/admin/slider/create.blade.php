@@ -20,9 +20,10 @@
                     <div class="col-md-12">
                         <div class="card">
                             <div class="card-header">
-                                <h3 class="card-title" style="line-height: 36px;">{{ __('main.create_slider') }}</h3>
-                                <a href="{{ route('admin.slider.index') }}"
-                                    class="btn bg-primary float-right d-flex align-items-center justify-content-center">{{ __('main.back') }}</a>
+                                <div class="d-flex justify-content-between">
+                                    <h3 class="card-title float-none" style="line-height: 36px;">{{ __('main.create_slider') }}</h3>
+                                    <a href="{{ route('admin.slider.index') }}" class="btn bg-primary d-inline-block">{{ __('main.back') }}</a>
+                                </div>
                             </div>
                             <div class="row pt-3 pb-4">
                                 <div class="col-12">
