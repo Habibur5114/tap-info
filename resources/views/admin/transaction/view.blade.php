@@ -3,7 +3,7 @@
 
 @section('title') {{ $title ?? '' }} @endsection
 @push('style')
- <style>
+    <style>
         .row {
             display: -ms-flexbox;
             display: flex;
@@ -19,7 +19,7 @@
             max-width: 50%;
             display: inline-block;
             /* margin-left: 10px;
-            margin-right: 10px; */
+                        margin-right: 10px; */
         }
 
         .text-sm-right {
@@ -96,14 +96,15 @@
                         <div class="card">
                             <div class="card-header">
                                 <div class="d-flex align-content-center justify-content-between">
-                                    <h3 class="">{{__('main.invoice')}}</h3>
-                                    <a href="{{route('admin.transaction.invoice', $row->id)}}" class="btn btn-primary">{{__('main.download')}}</a>
+                                    <h3 class="">{{ __('main.invoice') }}</h3>
+                                    <a href="{{ route('admin.transaction.invoice', $row->id) }}"
+                                        class="btn btn-primary">{{ __('main.download') }}</a>
                                 </div>
                             </div>
                             <div class="card-body">
                                 <div class="row">
                                     <div class="col-sm-6">
-                                        <p class="h3">{{$setting->site_name}}</p>
+                                        <p class="h3">{{ $setting->site_name }}</p>
                                         <address>
                                             {{ $setting->address }} <br>
                                             {{ $setting->email }} <br>
@@ -112,47 +113,50 @@
                                         </address>
                                     </div>
                                     <div class="col-sm-6 text-sm-right" style="float: right">
-                                        <p class="h3">{{__('main.user_information')}}</p>
+                                        <p class="h3">{{ __('main.user_information') }}</p>
                                         <address>
                                             {{ $row->user->name ?? '' }} <br>
-                                            {{$row->user->phone ? '+49' .$row->user->phone. '<br>' : ''}}
+                                            {{ $row->user->phone ? '+49' . $row->user->phone . '<br>' : '' }}
                                             {{ $row->user->email }}
                                         </address>
-                                        {{__('main.purchase_date')}}: {{ $row->pay_date }} <br>
-                                        {{__('main.paid_by')}}: {{ Str::ucfirst($row->payment_method) }}
+                                        {{ __('main.purchase_date') }}: {{ $row->pay_date }} <br>
+                                        {{ __('main.paid_by') }}: {{ Str::ucfirst($row->payment_method) }}
                                     </div>
 
                                 </div>
                                 <table class="table table-transparent table-responsive" style="margin-top: 50px;">
                                     <thead>
                                         <tr>
-                                            <th class="text-center" style="width: 1%">{{__('main.plan_name')}}</th>
-                                            <th class="text-center" style="width: 1%">{{__('main.plan_validity')}}</th>
+                                            <th class="text-center" style="width: 1%">{{ __('main.plan_name') }}</th>
+                                            <th class="text-center" style="width: 1%">{{ __('main.plan_validity') }}</th>
                                             <th class="text-center" style="width: 1%">{{ __('main.card_limit') }}</th>
                                             <th class="text-center" style="width: 1%">{{ __('main.digital_wallet') }}</th>
                                             <th class="text-center" style="width: 1%">{{ __('main.self_branding') }}</th>
                                             <th class="text-center" style="width: 1%">{{ __('main.analytics') }}</th>
-                                            <th class="text-end" style="width: 1%">{{__('main.price')}}</th>
+                                            <th class="text-end" style="width: 1%">{{ __('main.price') }}</th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         <tr>
                                             <td class="text-center">
-                                                {{$row->plan->name}}
+                                                {{ $row->plan?->name }}
                                             </td>
                                             <td class="text-center">
-                                                {{$row->plan->day}}
+                                                {{ $row->plan?->day }}
                                             </td>
-                                            <td>{{ $row->plan->no_of_vcards }}</td>
-                                            <td>{{ $row->plan->digital_wallet == 1 ? __('main.yes') : __('main.no') }}</td>
-                                            <td>{{ $row->plan->self_branding == 1 ? __('main.yes') : __('main.no') }}</td>
-                                            <td>{{ $row->plan->analytics == 1 ? __('main.yes') : __('main.no') }}</td>
-                                            <td class="text-end">{{(getCurrencySymbol())}}{{$row->amount }}</td>
+                                            <td>{{ $row->plan?->no_of_vcards }}</td>
+                                            <td>{{ $row->plan?->digital_wallet == 1 ? __('main.yes') : __('main.no') }}
+                                            </td>
+                                            <td>{{ $row->plan?->self_branding == 1 ? __('main.yes') : __('main.no') }}</td>
+                                            <td>{{ $row->plan?->analytics == 1 ? __('main.yes') : __('main.no') }}</td>
+                                            <td class="text-end">{{ getCurrencySymbol() }}{{ $row->amount }}</td>
                                         </tr>
 
                                         <tr>
-                                            <td colspan="6" class="font-weight-bold text-uppercase text-end">{{__('main.total_amount')}}</td>
-                                            <td class="font-weight-bold text-end">{{getCurrencySymbol()}}{{$row->amount }}</td>
+                                            <td colspan="6" class="font-weight-bold text-uppercase text-end">
+                                                {{ __('main.total_amount') }}</td>
+                                            <td class="font-weight-bold text-end">
+                                                {{ getCurrencySymbol() }}{{ $row->amount }}</td>
                                         </tr>
                                     </tbody>
                                 </table>

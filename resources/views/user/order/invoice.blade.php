@@ -16,7 +16,7 @@
 @section('content')
     <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" />
     <style>
-        body {
+        .body {
             margin-top: 20px;
             color: #484b51;
         }
@@ -189,7 +189,7 @@
             }
         }
     </style>
-    <div class="content" id="printableArea">
+    <div class="content body" id="printableArea">
         <div class="container-fluid pt-3">
             <div class="row">
                 <div class="col-12">
@@ -271,7 +271,7 @@
                                     </div>
 
                                     <div class="invoice-details table-responsive mt-4">
-                                        <table class="table-invoice">
+                                        <table class="table-invoice table-bordered">
                                             <thead>
                                                 <tr>
                                                     <th>Product</th>

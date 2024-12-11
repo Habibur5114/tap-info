@@ -61,7 +61,7 @@ class ProductOrderController extends Controller
             return redirect()->back();
         }
         DB::commit();
-        Toastr::success(__('main.update_sucsess'), 'Success', ["positionClass" => "toast-top-center"]);
+        Toastr::success(__('main.status_update_sucsess'), 'Success', ["positionClass" => "toast-top-center"]);
         return redirect()->back();
     }
 }

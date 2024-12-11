@@ -123,21 +123,25 @@
                                                             <div class="modal-body">
                                                                 <div class="row">
                                                                     <div class="col-md-12">
-                                                                        <div class="form-group">
-                                                                            <label for="status" class="form-label">Payment
-                                                                                Status</label>
+                                                                        @if ($row->payment_status == '0')
+                                                                            <div class="form-group">
+                                                                                <label for="status"
+                                                                                    class="form-label">Payment
+                                                                                    Status</label>
 
-                                                                            <select name="payment_status"
-                                                                                class="form-control">
-                                                                                <option value="1"
-                                                                                    {{ $row->payment_status == '1' ? 'selected' : '' }}>
-                                                                                    {{ __('main.paid') }}</option>
-                                                                                <option value="0"
-                                                                                    {{ $row->payment_status == '0' ? 'selected' : '' }}>
-                                                                                    {{ __('main.due') }}</option>
-                                                                            </select>
+                                                                                <select name="payment_status"
+                                                                                    class="form-control">
+                                                                                    <option value="1"
+                                                                                        {{ $row->payment_status == '1' ? 'selected' : '' }}>
+                                                                                        {{ __('main.paid') }}</option>
+                                                                                    <option value="0"
+                                                                                        {{ $row->payment_status == '0' ? 'selected' : '' }}>
+                                                                                        {{ __('main.due') }}</option>
+                                                                                </select>
 
-                                                                        </div>
+                                                                            </div>
+                                                                        @endif
+
                                                                         <div class="form-group">
                                                                             <label for="status" class="form-label">Order
                                                                                 Status</label>
