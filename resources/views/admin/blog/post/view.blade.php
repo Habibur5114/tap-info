@@ -23,7 +23,7 @@
             <div class="container-fluid  mt-3">
                 <div class="row">
                     <div class="col-12">
-                        <div class="card">
+                        <div class="card p-0 border-0">
                             <div class="card-header">
                                 <div class="row align-items-center">
                                     <div class="col-6">
@@ -38,8 +38,8 @@
                                 </div>
                             </div>
 
-                            <div class="card">
-                                <div class="card-body">
+                            <div class="">
+                                <div class="card-body pb-0">
                                     <!-- Featured Image -->
                                     <div class="post-image text-center mb-4">
                                         <div class="col-md-6">

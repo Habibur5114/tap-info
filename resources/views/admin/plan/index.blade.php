@@ -60,21 +60,21 @@
                                                     {{ $row->name }}
                                                     ({{ $row->frequency == 1 ? 'Monthly' : 'Yearly' }})
                                                 </td>
-                                                <td>{{getCurrencySymbol()}} {{ $row->currency }}{{ number_format($row->price, 2) }}</td>
-                                                <td>{{ $row->no_of_vcards }}</td>
-                                                <td>{{ $row->day }} {{ __('main.days') }}</td>
-                                                <td>{{ $row->digital_wallet == 1 ? __('main.yes') : __('main.no') }}</td>
-                                                <td>{{ $row->self_branding == 1 ? __('main.yes') : __('main.no') }}</td>
-                                                <td>{{ $row->analytics == 1 ? __('main.yes') : __('main.no') }}</td>
+                                                <td><span class="pl-2">{{getCurrencySymbol()}} {{ $row->currency }}{{ number_format($row->price, 2) }}</span></td>
+                                                <td><span class="pl-2">{{ $row->no_of_vcards }}</span></td>
+                                                <td><span class="pl-2">{{ $row->day }} {{ __('main.days') }}</span></td>
+                                                <td><span class="pl-2">{{ $row->digital_wallet == 1 ? __('main.yes') : __('main.no') }}</span></td>
+                                                <td><span class="pl-2">{{ $row->self_branding == 1 ? __('main.yes') : __('main.no') }}</span></td>
+                                                <td><span class="pl-2">{{ $row->analytics == 1 ? __('main.yes') : __('main.no') }}</span></td>
                                                 <td>
                                                     @if ($row->status == 1)
-                                                        <span class="text-success">{{ __('main.active') }}</span>
+                                                        <span class="text-success pl-2">{{ __('main.active') }}</span>
                                                     @else
-                                                        <span class="text-danger">{{ __('main.deactive') }}</span>
+                                                        <span class="text-danger pl-2">{{ __('main.deactive') }}</span>
                                                     @endif
                                                 </td>
                                                 <td>
-                                                    <div class="dropdown">
+                                                    <div class="dropdown pl-2">
                                                         <button class="btn btn-xs btn-secondary dropdown-toggle btn-sm"
                                                             type="button" data-toggle="dropdown" aria-expanded="false">
                                                             {{ __('main.actions') }}

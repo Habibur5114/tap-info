@@ -95,7 +95,7 @@
                                 </div>
                                 <div class="form-group row">
                                     <div class="offset-sm-5 col-sm-7">
-                                        <button type="submit" class="btn btn-success"><i class="fas fa-sync"></i>
+                                        <button type="submit" class="btn btn-primary"><i class="fas fa-sync"></i>
                                             {{ __('update') }}</button>
                                     </div>
                                 </div>

@@ -206,7 +206,7 @@
                         <div class="form-group float-right">
                             <button type="button" class="btn btn-danger"
                                 data-dismiss="modal">{{ __('main.cancel') }}</button>
-                            <button type="submit" class="btn btn-success">{{ __('main.add_language') }}</button>
+                            <button type="submit" class="btn btn-primary">{{ __('main.add_language') }}</button>
                         </div>
                     </form>
                 </div>

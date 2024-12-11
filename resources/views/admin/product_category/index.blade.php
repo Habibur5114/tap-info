@@ -46,21 +46,21 @@
                                                 </td>
                                                 <td>
                                                     @if ($row->is_show_brand == '1')
-                                                         <span class="text-success">{{ __('main.yes') }}</span>
+                                                         <span class="text-success pl-2">{{ __('main.yes') }}</span>
                                                     @else
-                                                         <span class="text-danger">{{ __('main.no') }}</span>
+                                                         <span class="text-danger pl-2">{{ __('main.no') }}</span>
                                                     @endif
                                                 </td>
                                                 <td>{{ $row->order_number }}</td>
                                                 <td>
                                                     @if ($row->status == 1)
-                                                        <span class="text-success">{{ __('main.published') }}</span>
+                                                        <span class="text-success pl-2">{{ __('main.published') }}</span>
                                                     @else
-                                                        <span class="text-danger">{{ __('main.unpublished') }}</span>
+                                                        <span class="text-danger pl-2">{{ __('main.unpublished') }}</span>
                                                     @endif
                                                 </td>
                                                 <td>
-                                                    <div class="dropdown">
+                                                    <div class="dropdown pl-2">
                                                         <button class="btn btn-xs btn-secondary dropdown-toggle btn-sm"
                                                             type="button" data-toggle="dropdown" aria-expanded="false">
                                                             {{ __('main.actions') }}

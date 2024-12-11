@@ -45,17 +45,17 @@
                                                 <tr>
                                                     <td>{{ $key + 1 }}</td>
                                                     <td>{{ $row->name }}</td>
-                                                    <td>{{ $row->order_number }}</td>
+                                                    <td><span class="pl-2">{{ $row->order_number }}</span></td>
                                                     <td>
                                                         @if ($row->status == 1)
-                                                            <span class="text-success">{{__('main.published')}}</span>
+                                                            <span class="text-success pl-2">{{__('main.published')}}</span>
                                                         @else
-                                                            <span class="text-danger">{{__('main.unpublished')}}</span>
+                                                            <span class="text-danger pl-2">{{__('main.unpublished')}}</span>
                                                         @endif
 
                                                     </td>
                                                     <td>
-                                                        <div class="dropdown">
+                                                        <div class="dropdown pl-2">
                                                             <button class="btn btn-xs btn-secondary dropdown-toggle btn-sm"
                                                                 type="button" data-toggle="dropdown" aria-expanded="false">
                                                                 {{ __('main.actions') }}
@@ -121,7 +121,7 @@
                                 <option value="0">{{ __('main.unpublished') }}</option>
                             </select>
                         </div>
-                        <div class="form-group float-right">
+                        <div class="form-group float-right mb-0">
                             <button type="button" class="btn btn-danger"
                                 data-dismiss="modal">{{ __('main.cancel') }}</button>
                             <button type="submit" class="btn btn-success">{{ __('main.add_category') }}</button>

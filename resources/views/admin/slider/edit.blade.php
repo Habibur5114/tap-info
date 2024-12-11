@@ -23,7 +23,7 @@
                             <div class="card-header">
                                 <div class="d-flex justify-content-between">
                                     <h3 class="card-title float-none" style="line-height: 36px;">{{ __('main.slider_edit') }}</h3>
-                                    <a href="{{ route('admin.slider.index') }}" class="btn bg-primary d-inline-block">{{ __('main.back') }}</a>
+                                    <a href="{{ route('admin.slider.index') }}" class="btn btn-primary btn-sm d-inline-block">{{ __('main.back') }}</a>
                                 </div>
                             </div>
                             <div class="row pt-3 pb-4">

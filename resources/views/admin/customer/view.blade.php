@@ -138,7 +138,7 @@
                                                 <td>{{$card->analytics_count ?? 0}}</td>
                                                 <td>{{date('d F, Y',strtotime($card->created_at))}}</td>
                                                 <td>
-                                                    <span class="badge badge-{{$card->status == '1' ? 'success' : 'danger' }}">
+                                                    <span class="text-{{$card->status == '1' ? 'success' : 'danger' }} pl-2">
                                                         {{$card->status == '1' ? __('main.active') : __('main.inactive') }}
                                                     </span>
                                                 </td>
