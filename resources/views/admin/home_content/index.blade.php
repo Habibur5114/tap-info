@@ -21,7 +21,7 @@
             </div>
         </div>
         <div class="row">
-            <div class="col-4">
+            <div class="col-12 col-sm-6">
                 <div class="content">
                     <div class="container-fluid">
                         <div>
@@ -410,8 +410,7 @@
                     </div>
                 </div>
             </div>
-
-            <div class="col-8" style="overflow: hidden;">
+            <div class="col-12 col-sm-6" style="overflow: hidden; min-height: 100vh">
                 <iframe src="{{ route('home') }}" width="110%" height="100%" style="border: none; transform: scale(0.9); transform-origin: 0 0;"></iframe>
             </div>
         </div>
