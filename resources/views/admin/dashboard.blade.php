@@ -29,7 +29,7 @@
                                 <h3>{{ $plan ?? '' }}</h3>
                                 <p>{{ __('main.total_package') }}</p>
                             </div>
-                            <div class="icon">
+                            <div class="icon" style="color: #8a2be2">
                                 <i class="fa-solid fa-chart-simple"></i>
                             </div>
                             <a href="{{ route('admin.plan.index') }}" class="small-box-footer">More info <i
