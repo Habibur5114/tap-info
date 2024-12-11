@@ -351,8 +351,7 @@
                                                     </div>
 
                                                 </div>
-                                                <p class="text-secondary text-center mt-5">
-                                                    {{ __('main.thank_you_message') }}</p>
+                                                <p class="text-secondary text-center mt-5">{{ @$invoice_footer_text }}</p>
                                             </div>
                                         </div>
                                     </div>

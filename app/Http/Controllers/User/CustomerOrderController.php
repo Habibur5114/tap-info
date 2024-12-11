@@ -50,6 +50,7 @@ class CustomerOrderController extends Controller
         $data['address']       = $settings->address;
         $data['email']       = $settings->email;
         $data['phone']       = $settings->phone_no;
+        $data['invoice_footer_text']       = $settings->invoice_footer_text;
         $data['meta_keywords']  = $settings->seo_keywords;
 
         return view('user.order.invoice', $data);

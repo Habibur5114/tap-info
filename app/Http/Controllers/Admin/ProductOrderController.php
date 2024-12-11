@@ -43,6 +43,7 @@ class ProductOrderController extends Controller
         $data['address']       = $settings->address;
         $data['email']       = $settings->email;
         $data['phone']       = $settings->phone_no;
+        $data['invoice_footer_text']       = $settings->invoice_footer_text;
 
         return view('admin.order.invoice', $data);
     }

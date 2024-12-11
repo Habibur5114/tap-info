@@ -192,7 +192,7 @@
     <div class="content body" id="printableArea">
         <div class="container-fluid pt-3">
             <div class="row">
-                <div class="col-12">
+                <div class="col-12 bg-white py-2">
 
                     <div class="page-content container">
                         <div class="page-header text-blue-d2">
@@ -341,7 +341,7 @@
                                         </div>
 
                                     </div>
-                                    <p class="text-secondary text-center mt-5">{{ __('main.thank_you_message') }}</p>
+                                    <p class="text-secondary text-center mt-5">{{ $invoice_footer_text }}</p>
                                 </div>
                             </div>
                         </div>
