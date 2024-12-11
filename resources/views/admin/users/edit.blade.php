@@ -24,8 +24,8 @@
                                 </h5>
                             </div>
                             <div class="card-body">
-
-                                <form method="post" action="{{ route('admin.admins.update', $user->id) }}" enctype="multipart/form-data">
+                                <div class="col-12 col-sm-8 col-md-6 col-lg-8 col-xl-4 mx-auto">
+                                    <form method="post" action="{{ route('admin.admins.update', $user->id) }}" enctype="multipart/form-data">
                                     @csrf
                                     <input type="hidden" name="id" value="{{ $user->id }}" />
                                     <div class="row">
@@ -98,11 +98,11 @@
                                             @endif
                                         </div>
                                     </div>
-                                    <div>
-                                        <button type="submit" class="btn btn-primary">{{__('main.update')}}</button>
+                                    <div class="text-center text-md-left">
+                                        <button type="submit" class="btn btn-primary mb-3">{{__('main.update')}}</button>
                                     </div>
                                 </form>
-
+                                </div>
                             </div>
                         </div>
 
