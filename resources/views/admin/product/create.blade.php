@@ -72,7 +72,7 @@
                                     enctype="multipart/form-data">
                                     @csrf
                                     <div class="row">
-                                        <div class="col-lg-4">
+                                        <div class="col-md-6 col-xl-4">
                                             <div class="form-group">
                                                 <label for="name" class="form-lable">{{ __('main.name') }} <span
                                                         class="text-danger">*</span></label>
@@ -81,7 +81,7 @@
                                                     placeholder="{{ __('main.name') }}" required>
                                             </div>
                                         </div>
-                                        <div class="col-lg-4">
+                                        <div class="col-md-6 col-xl-4">
                                             <div class="form-group">
                                                 <label for="product_cat_id"
                                                     class="form-lable">{{ __('main.products_category') }}<span
@@ -96,7 +96,7 @@
                                                 </select>
                                             </div>
                                         </div>
-                                        {{-- <div class="col-lg-4">
+                                        {{-- <div class="col-md-6 col-xl-4">
                                             <div class="form-group">
                                                 <label for="code" class="form-lable">{{__('main.code')}} <span
                                                         class="text-danger">*</span></label>
@@ -105,7 +105,7 @@
                                                     placeholder="{{__('main.code')}}" required>
                                             </div>
                                         </div> --}}
-                                        <div class="col-lg-4">
+                                        <div class="col-md-6 col-xl-4">
                                             <div class="form-group">
                                                 <label for="price" class="form-label">{{ __('main.price') }} <span
                                                         class="text-danger">*</span></label>
@@ -122,7 +122,7 @@
                                             </div>
                                         </div>
 
-                                        <div class="col-lg-4">
+                                        <div class="col-md-6 col-xl-4">
                                             <div class="form-group">
                                                 <label for="order_id"
                                                     class="form-label">{{ __('main.order_number') }}</label>
@@ -132,7 +132,7 @@
                                             </div>
                                         </div>
 
-                                        <div class="col-lg-4">
+                                        <div class="col-md-6 col-xl-4">
                                             <div class="form-group">
                                                 <label for="status"
                                                     class="form-lable">{{ __('main.published_status') }}</label>
@@ -150,7 +150,7 @@
                                                 <textarea name="description" id="summernote" cols="30" rows="5" class="form-control summernote">{{ old('description') }}</textarea>
                                             </div>
                                         </div>
-                                        <div class="col-lg-4">
+                                        <div class="col-md-6 col-xl-4">
                                             <div class="form-group">
                                                 <button type="submit"
                                                     class="btn btn-primary">{{ __('main.save') }}</button>

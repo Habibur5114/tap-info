@@ -29,6 +29,8 @@
     background: #8a2be217 !important;
 }
 
+
+
 .card-title{
     float:inherit !important;
 }
@@ -55,7 +57,6 @@
 
 .nav-sidebar .nav-item>.nav-link {
     font-size: 17px;
-    color: #eee;
 }
 
 [class*=sidebar-dark] .brand-link {
@@ -538,10 +539,10 @@ body:not(.layout-fixed) .main-sidebar {
     /* top: 72px; */
 }
 
-.form-control {
-    min-height: 48px;
+.nav-link.active {
+    color: #8a2be2 !important;
+    background: #8a2be217 !important;
 }
-
 /* img {
     max-width: 100%;
     height: auto;

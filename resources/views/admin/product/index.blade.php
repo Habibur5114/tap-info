@@ -24,13 +24,12 @@
                                 </div>
                             </div>
                             <div class="card-body table-responsive p-0">
-                                <table id="dataTables" class="table table-hover jsgrid-table text-center">
+                                <table id="dataTables" class="table table-hover jsgrid-table">
                                     <thead>
                                         <tr>
                                             <th>{{ __('main.sl') }}</th>
                                             <th>{{ __('main.name') }}</th>
                                             <th>{{ __('main.category_name') }}</th>
-                                            {{-- <th>{{ __('main.code') }}</th> --}}
                                             <th>{{ __('main.price') }}</th>
                                             <th>{{ __('main.order_no') }}</th>
                                             <th>{{ __('main.varients') }}</th>

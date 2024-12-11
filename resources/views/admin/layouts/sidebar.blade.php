@@ -1,7 +1,7 @@
 <aside class="main-sidebar sidebar-dark-primary elevation-4">
     <div class="text-center bg-white py-1" style="border-bottom: 1px solid #dee2e6;">
         <a href="{{ route('admin.dashboard') }}">
-            <img src="{{ getLogo($setting->admin_logo) }}" width="150" alt="{{ $setting->site_name }}"
+            <img src="{{ getLogo($setting->admin_logo) }}" width="150" height="52"alt="{{ $setting->site_name }}"
                 class="brand-image">
             {{-- <span class="brand-text font-weight-light">{{ $setting->site_name }}</span> --}}
         </a>
@@ -311,22 +311,23 @@
 
                 {{-- @if (Auth::user()->can('admin.brand.index')) --}}
                 <li class="nav-item">
-                    <a href="{{ route('admin.slider.index') }}" class="nav-link  @yield('slider')">
+                    <a href="{{ route('admin.slider.index') }}" class="nav-link @yield('slider')">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="nav-icon lucide lucide-book-image"><path d="m20 13.7-2.1-2.1a2 2 0 0 0-2.8 0L9.7 17"/><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/><circle cx="10" cy="8" r="2"/></svg>
-                        {{ __('main.sliders') }}
+                        <p>{{ __('main.sliders') }}</p>
                     </a>
                 </li>
+
                 <li class="nav-item">
                     <a href="{{ route('admin.brand.index') }}" class="nav-link  @yield('brand')">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="nav-icon lucide lucide-handshake"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg>
-                        {{ __('main.partners') }}
+                        <p>{{ __('main.partners') }}</p>
                     </a>
                 </li>
                 <li class="nav-item">
                     <a href="{{ route('admin.customer-review.index') }}" class="nav-link @yield('testimonial')"
                         title="">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="nav-icon lucide lucide-star"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
-                        {{ __('main.customer_reviews') }}
+                        <p>{{ __('main.customer_reviews') }}</p>
                     </a>
                 </li>
                 {{-- @endif --}}

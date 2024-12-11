@@ -89,7 +89,7 @@
                                     enctype="multipart/form-data">
                                     @csrf
                                     <div class="row">
-                                        <div class="col-lg-6">
+                                        <div class="col-md-5 col-lg-4 col-xl-2">
                                             <div class="form-group">
                                                 <label for="featured" class="form-lable">Featured Post</label>
                                                 <div class="custom-control custom-switch">
@@ -100,43 +100,24 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="col-lg-6">
-                                            <div class="row">
-                                                <div class="col-6">`
-                                                    <div class="form-group">
-                                                        <label for="featured"
-                                                            class="form-lable">{{ __('main.is_help_center_post') }}</label>
-                                                        <div class="custom-control custom-switch">
-                                                            <input type="checkbox" name="is_help_center_post"
-                                                                id="is_help_center_post" class="custom-control-input"
-                                                                value="1"
-                                                                {{ $row->is_help_center_post == 1 ? 'checked' : '' }}>
-                                                            <label class="custom-control-label"
-                                                                for="is_help_center_post">Yes</label>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="col-6">
-                                                    <div class="form-group" id="help_centers_div">
-                                                        <label for="category"
-                                                            class="form-lable">{{ __('main.help_center') }} </label>
-                                                        <select name="help_center_id" id="help_center_id"
-                                                            class="form-control">
-                                                            <option value="" class="d-none">--
-                                                                {{ __('main.help_center') }} --</option>
-                                                            @foreach ($data['help_center'] as $hc)
-                                                                <option value="{{ $hc->id }}"
-                                                                    {{ $row->help_center_id == $hc->id ? 'selected' : '' }}>
-                                                                    {{ $hc->title }}</option>
-                                                            @endforeach
-                                                        </select>
-                                                    </div>
+                                        <div class="col-md-5 col-lg-4 col-xl-2">
+                                            <div class="form-group">
+                                                <label for="featured"
+                                                    class="form-lable">{{ __('main.is_help_center_post') }}</label>
+                                                <div class="custom-control custom-switch">
+                                                    <input type="checkbox" name="is_help_center_post"
+                                                        id="is_help_center_post" class="custom-control-input" value="1"
+                                                        {{ $row->is_help_center_post == 1 ? 'checked' : '' }}>
+                                                    <label class="custom-control-label"
+                                                        for="is_help_center_post">Yes</label>
                                                 </div>
                                             </div>
                                         </div>
+                                    </div>
+                                    <div class="row">
                                         <div class="col-lg-6">
                                             <div class="form-group">
-                                                <label for="image" class="form-lable">Featured Image</label>
+                                                <label for="image" class="form-lable">Image</label>
                                                 <input type="file" name="image" id="image" class="form-control">
                                                 @if ($row->image)
                                                     <img class="custom-img mt-2" src="{{ asset($row->image) }}"
@@ -146,12 +127,12 @@
                                         </div>
                                         <div class="col-lg-6">
                                             <div class="form-group">
-                                                <label for="title" class="form-lable">Post Title</label>
+                                                <label for="title" class="form-lable">Title</label>
                                                 <input type="text" name="title" id="title"
                                                     value="{{ $row->title }}" class="form-control">
                                             </div>
                                         </div>
-                                        <div class="col-lg-12">
+                                        <div class="col-lg-6">
                                             <div class="form-group">
                                                 <label for="title" class="form-lable">Tags <span
                                                         class="text-danger">*</span></label>
@@ -179,9 +160,26 @@
                                                 <label for="status" class="form-lable">Published Status</label>
                                                 <select name="status" id="status" class="form-control">
                                                     <option value="1" {{ $row->status == 1 ? 'selected' : '' }}>
-                                                        Published</option>
+                                                        Published
+                                                    </option>
                                                     <option value="0" {{ $row->status == 0 ? 'selected' : '' }}>
-                                                        Unpublished</option>
+                                                        Unpublished
+                                                    </option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group" id="help_centers_div">
+                                                <label for="category" class="form-lable">{{ __('main.help_center') }}
+                                                </label>
+                                                <select name="help_center_id" id="help_center_id" class="form-control">
+                                                    <option value="" class="d-none">--
+                                                        {{ __('main.help_center') }} --</option>
+                                                    @foreach ($data['help_center'] as $hc)
+                                                        <option value="{{ $hc->id }}"
+                                                            {{ $row->help_center_id == $hc->id ? 'selected' : '' }}>
+                                                            {{ $hc->title }}</option>
+                                                    @endforeach
                                                 </select>
                                             </div>
                                         </div>
@@ -214,8 +212,8 @@
                                         <div class="col-lg-6">
                                             <div class="form-group">
                                                 <label for="meta_keywords"
-                                                    class="form-lable">{{ __('main.meta_keywords') }} <span
-                                                        class="text-danger">*</span></label>
+                                                    class="form-lable">{{ __('main.meta_keywords') }}
+                                                    <span class="text-danger">*</span></label>
                                                 <input type="text" name="meta_keyword" id="meta_keyword"
                                                     placeholder="{{ __('main.meta_keywords') }}" class="form-control"
                                                     value="{{ $row->meta_keyword }}" required>
