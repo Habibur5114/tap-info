@@ -485,7 +485,7 @@ Route::middleware('setLanguage')->group(function () {
             Route::get('/view/{id}', [ProductOrderController::class, 'viewDetails'])->name('view');
             // Route::post('/store', [ProductOrderController::class, 'store'])->name('store');
             // Route::get('/edit/{id}', [ProductOrderController::class, 'edit'])->name('edit');
-            // Route::post('/update/{id}', [ProductOrderController::class, 'update'])->name('update');
+            Route::post('/update/{id}', [ProductOrderController::class, 'update'])->name('update');
             // Route::get('/delete/{id}', [ProductOrderController::class, 'delete'])->name('delete');
         });
 

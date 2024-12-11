@@ -620,5 +620,8 @@ return [
     'shipped' => 'Shipped',
     'delivered' => 'Delivered',
     'completed' => 'Completed',
+    'color' => 'Color',
+    'grand_total' => 'Grand Total',
+    'status_update_sucsess' => 'Status Update Sucsess',
     
 ];

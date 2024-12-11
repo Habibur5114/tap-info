@@ -7,6 +7,13 @@
 @section('orders', 'active')
 
 @push('style')
+@endpush
+
+@section('breadcrumb')
+    <li class="breadcrumb-item active">{{ __('main.Invoice') }}</li>
+@endsection
+
+@section('content')
     <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" />
     <style>
         body {
@@ -182,13 +189,6 @@
             }
         }
     </style>
-@endpush
-
-@section('breadcrumb')
-    <li class="breadcrumb-item active">{{ __('main.Invoice') }}</li>
-@endsection
-
-@section('content')
     <div class="content" id="printableArea">
         <div class="container-fluid pt-3">
             <div class="row">
@@ -308,35 +308,36 @@
                                                 {{ $orders->payment_method == 'cod' ? 'Cash on Delivery' : ucfirst($orders->payment_method) }}
                                             </p>
                                         </div>
-                                        <div class="mx-5">
-                                            <div style="width: auto; margin-left: auto;">
-                                                <div class="d-flex justify-content-between mb-2">
-                                                    <span><b>Total:</b></span>
-                                                    <span>{{ getCurrencySymbol() }}
-                                                        {{ number_format($orders->total_price, 2) }}</span>
-                                                </div>
-                                                <div class="d-flex justify-content-between mb-2">
-                                                    <span>VAT:</span>
-                                                    <span>{{ getCurrencySymbol() }}
-                                                        {{ number_format($orders->vat, 2) }}</span>
-                                                </div>
-                                                <div class="d-flex justify-content-between mb-2">
-                                                    <span>Payment Fee:</span>
-                                                    <span>{{ getCurrencySymbol() }}
-                                                        {{ number_format($orders->payment_fee, 2) }}</span>
-                                                </div>
-                                                <div class="d-flex justify-content-between mb-2">
-                                                    <span>Shipping Cost:</span>
-                                                    <span>{{ getCurrencySymbol() }}
-                                                        {{ number_format($shipping_fee, 2) }}</span>
-                                                </div>
-                                                <div class="d-flex justify-content-between border-top pt-2 mt-2 mb-5">
-                                                    <span><b>Grand Total:</b> </span>
-                                                    <span><b>{{ getCurrencySymbol() }}
-                                                            {{ number_format($orders->grand_total, 2) }}</b></span>
-                                                </div>
-                                            </div>
-
+                                        <div class="">
+                                            <table class="table table-borderless" style="width: auto; margin-left: auto;">
+                                                <tr class="p-1">
+                                                    <td class="p-1"><b>Total:</b></td>
+                                                    <td class="p-1">{{ getCurrencySymbol() }}
+                                                        {{ number_format($orders->total_price, 2) }}</td>
+                                                </tr>
+                                                <tr class="p-1">
+                                                    <td class="p-1">VAT:</td>
+                                                    <td class="p-1">{{ getCurrencySymbol() }}
+                                                        {{ number_format($orders->vat, 2) }}
+                                                    </td>
+                                                </tr>
+                                                <tr class="p-1">
+                                                    <td class="p-1">Payment Fee:</td>
+                                                    <td class="p-1">{{ getCurrencySymbol() }}
+                                                        {{ number_format($orders->payment_fee, 2) }}</td>
+                                                </tr>
+                                                <tr class="p-1">
+                                                    <td class="p-1">Shipping Cost:</td>
+                                                    <td class="p-1">{{ getCurrencySymbol() }}
+                                                        {{ number_format($shipping_fee, 2) }}
+                                                    </td>
+                                                </tr>
+                                                <tr class="p-1">
+                                                    <td class="p-1 pt-3"><b>Grand Total:</b></td>
+                                                    <td class="p-1 pt-3"><b>{{ getCurrencySymbol() }}
+                                                            {{ number_format($orders->grand_total, 2) }}</b></td>
+                                                </tr>
+                                            </table>
                                         </div>
 
                                     </div>
