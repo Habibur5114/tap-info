@@ -9,13 +9,13 @@
                 <div class="row">
                     <div class="col-lg-3 col-6">
 
-                        <div class="small-box bg-info">
+                        <div class="small-box">
                             <div class="inner">
                                 <h3>{{ $totalcards ?? 0 }}</h3>
                                 <p>{{ __('main.total_cards') }}</p>
                             </div>
                             <div class="icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shopping-cart"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#8a2be2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shopping-cart"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
                             </div>
                             <a href="{{ route('admin.card.index') }}" class="small-box-footer">More info
                                 <i class="fas fa-arrow-circle-right"></i></a>
@@ -24,12 +24,12 @@
 
                     <div class="col-lg-3 col-6">
 
-                        <div class="small-box bg-success">
+                        <div class="small-box">
                             <div class="inner">
                                 <h3>{{ $plan ?? '' }}</h3>
                                 <p>{{ __('main.total_package') }}</p>
                             </div>
-                            <div class="icon">
+                            <div class="icon" style="color: #8a2be2">
                                 <i class="fa-solid fa-chart-simple"></i>
                             </div>
                             <a href="{{ route('admin.plan.index') }}" class="small-box-footer">More info <i
@@ -39,13 +39,13 @@
 
                     <div class="col-lg-3 col-6">
 
-                        <div class="small-box bg-warning">
+                        <div class="small-box">
                             <div class="inner">
                                 <h3>{{ $users->count() }}</h3>
                                 <p>{{ __('main.total_users') }}</p>
                             </div>
                             <div class="icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#8a2be2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                             </div>
                             <a href="{{ route('admin.customer.index') }}" class="small-box-footer">More info <i
                                     class="fas fa-arrow-circle-right"></i></a>
@@ -53,58 +53,19 @@
                     </div>
                     <div class="col-lg-3 col-6">
 
-                        <div class="small-box bg-danger">
+                        <div class="small-box">
                             <div class="inner">
                                 <h3>{{ number_format($totalTransaction, 2) }}</h3>
                                 <p>{{ __('main.total_transaction') }}</p>
                             </div>
                             <div class="icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-dollar-sign"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#8a2be2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-dollar-sign"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
                             </div>
                             <a href="{{ route('admin.transaction.index') }}" class="small-box-footer">More info
                                 <i class="fas fa-arrow-circle-right"></i></a>
                         </div>
                     </div>
-                    {{-- <div class="col-12 col-sm-6 col-md-3">
-                        <div class="info-box">
-                            <div class="info-box-content">
-                                <span class="info-box-text">{{__('main.total_cards')}}</span>
-                                <span class="info-box-number">{{$data['totalcards']}}</span>
-                            </div>
-                            <a href="{{route('admin.card.index')}}" class="stretched-link"></a>
-                        </div>
-                    </div>
 
-                    <div class="col-12 col-sm-6 col-md-3">
-                        <div class="info-box">
-                            <div class="info-box-content">
-                                <span class="info-box-text">{{__('main.total_package')}}</span>
-                                <span class="info-box-number">{{($data['plan'])}}</span>
-                            </div>
-                            <a href="{{route('admin.plan.index')}}" class="stretched-link"></a>
-                        </div>
-                    </div>
-
-                    <div class="clearfix hidden-md-up"></div>
-                    <div class="col-12 col-sm-6 col-md-3">
-                        <div class="info-box">
-                            <div class="info-box-content">
-                                <span class="info-box-text">{{__('main.total_users')}}</span>
-                                <span class="info-box-number">{{$data['users']->count()}}</span>
-                            </div>
-                            <a href="{{route('admin.customer.index')}}" class="stretched-link"></a>
-                        </div>
-                    </div>
-
-                    <div class="col-12 col-sm-6 col-md-3">
-                        <div class="info-box">
-                            <div class="info-box-content">
-                                <span class="info-box-text">{{__('main.total_transaction')}}</span>
-                                <span class="info-box-number">€{{number_format($data['totalTransaction'], 2)}}</span>
-                            </div>
-                            <a href="{{route('admin.transaction.index')}}" class="stretched-link"></a>
-                        </div>
-                    </div> --}}
                 </div>
                 <div class="row">
                     <div class="col-xl-6">

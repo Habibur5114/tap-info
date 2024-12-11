@@ -78,6 +78,12 @@ class SettingsController extends Controller
     public function generalStore(Request $request)
     {
         // dd($request->all());
+        $request->validate([
+            'default_shipping_cost' => 'nullable|numeric|min:0|max:100000',
+            'default_payment_fee' => 'required|numeric|min:0|max:10',      
+            'default_vat' => 'required|numeric|min:0|max:10',             
+        ]);
+        
 
         DB::beginTransaction();
         try {
@@ -136,6 +142,7 @@ class SettingsController extends Controller
             $setting->map_link          = $request->map_link;
             $setting->instagram_url     = $request->instagram_url;
             $setting->copyright_text    = $request->copyright_text;
+            $setting->invoice_footer_text    = $request->invoice_footer_text;
             // $setting->main_motto        = $request->main_motto;
 
             // socail login creadential
@@ -150,7 +157,13 @@ class SettingsController extends Controller
             $setting->google_recaptcha3       = $request->google_recaptcha3;
             $setting->recaptcha_site_key      = $request->recaptcha_site_key;
             $setting->recaptcha_secret_key    = $request->recaptcha_secret_key;
+            
+            //Product Order
+            $setting->default_shipping_cost   = $request->default_shipping_cost;
+            $setting->default_payment_fee     = $request->default_payment_fee;
+            $setting->default_vat             = $request->default_vat;
 
+            
             if ($request->favicon) {
                 $favicon = $request->file('favicon');
                 // dd($favicon);

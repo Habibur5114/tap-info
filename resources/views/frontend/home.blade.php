@@ -95,7 +95,7 @@
                                 </div>
                             </div>
                             <div class="about_content">
-                                <div class="row">
+                                {{-- <div class="row">
                                     <div class="col-lg-5"></div>
                                     <div class="col-lg-7">
                                         <h3>{{ $blog->title ?? '' }}</h3>
@@ -103,7 +103,7 @@
                                         <a href="{{ route('frontend.blogs.details', ['cat_slug' => $blog->cat_slug, 'slug' => $blog->slug]) }}">{{ __('Learn more') }}
                                             → </a>
                                     </div>
-                                </div>
+                                </div> --}}
                             </div>
                         </div>
                     </div>
@@ -111,7 +111,6 @@
             </div>
         </div>
     @endif
-
 
     @if ($partners && count($partners) > 0)
         <div class="reviews-section pt-5 pb-5">

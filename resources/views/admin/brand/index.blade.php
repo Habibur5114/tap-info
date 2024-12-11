@@ -13,11 +13,10 @@
                     <div class="col-md-12">
                         <div class="card">
                             <div class="card-header">
-                                <h3 class="card-title" style="line-height: 36px;">{{ __('Partners List') }}</h3>
-                                <a href="{{ route('admin.brand.create') }}"
-                                    class="btn btn-primary btn-sm float-right d-flex align-items-center justify-content-center">
-                                    {{ __('main.add_partners') }}
-                                </a>
+                                <div class="d-flex justify-content-between">
+                                    <h3 class="card-title float-none" style="line-height: 36px;">{{ __('Partners List') }}</h3>
+                                    <a href="{{ route('admin.brand.create') }}" class="btn bg-primary d-inline-block">{{ __('main.add_partners') }}</a>
+                                </div>
                             </div>
                             <div class="card-body table-responsive p-0">
                                 <table id="dataTables" class="table table-hover jsgrid-table">

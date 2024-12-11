@@ -21,9 +21,10 @@
                     <div class="col-md-12">
                         <div class="card">
                             <div class="card-header">
-                                <h3 class="card-title" style="line-height: 36px;">{{ __('main.slider_edit') }}</h3>
-                                <a href="{{ route('admin.slider.index') }}"
-                                    class="btn bg-primary float-right d-flex align-items-center justify-content-center">{{ __('main.back') }}</a>
+                                <div class="d-flex justify-content-between">
+                                    <h3 class="card-title float-none" style="line-height: 36px;">{{ __('main.slider_edit') }}</h3>
+                                    <a href="{{ route('admin.slider.index') }}" class="btn bg-primary d-inline-block">{{ __('main.back') }}</a>
+                                </div>
                             </div>
                             <div class="row pt-3 pb-4">
                                 <div class="col-12">
@@ -35,8 +36,8 @@
                                                     <source src="{{asset($slider->video)}}" type="video/mp4">
                                                 </video>
                                             </div>
-                                            <div class="col-md-6 mb-2">
-                                                <img src="{{getBrandLogo($slider->thumbnail)}}" alt="" width="100">
+                                            <div class="col-md-6 mb-2 d-none d-md-block">
+                                                <img src="{{getBrandLogo($slider->thumbnail)}}" alt="" width="" class="img-fluid" style="max-height: 300px">
                                             </div>
                                             <!-- Logo -->
                                             <div class="col-md-6">
@@ -45,6 +46,9 @@
                                                     <input type="file" class="form-control" id="logo" name="video">
                                                     <label class="input-group-text" for="video">{{__('main.upload')}}</label>
                                                 </div>
+                                            </div>
+                                            <div class="col-md-6 mb-2 d-block d-md-none">
+                                                <img src="{{getBrandLogo($slider->thumbnail)}}" alt="" width="" class="img-fluid" style="max-height: 300px">
                                             </div>
                                             <div class="col-md-6">
                                                 <label for="thumbnail" class="form-label">{{__('main.thumbnail')}}</label>
