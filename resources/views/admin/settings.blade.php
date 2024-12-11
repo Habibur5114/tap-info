@@ -160,6 +160,14 @@
                                                                     placeholder="{{ __('main.copy_right_text') }}" style="height: 120px !important;" required>{{ $setting->copyright_text }}</textarea>
                                                             </div>
                                                         </div>
+                                                        <div class="col-12">
+                                                            <div class="mb-3">
+                                                                <label
+                                                                    class="form-label">{{ __('main.invoice_footer_text') }}</label>
+                                                                <textarea class="form-control required" name="invoice_footer_text" rows="3"
+                                                                    placeholder="{{ __('main.invoice_footer_text') }}" style="height: 120px !important;" required>{{ $setting->invoice_footer_text }}</textarea>
+                                                            </div>
+                                                        </div>
                                                         {{-- <div class="col-12">
                                                             <div class="mb-3">
                                                                 <label class="form-label">{{ __('Main Motto') }}</label>
@@ -439,7 +447,7 @@
                                         <div class="col-lg-6">
                                             <div class="card">
                                                 <div class="card-header">
-                                                    <h3 class="card-title">Strip Settings</h3>
+                                                    <h3 class="card-title">Stripe Settings</h3>
                                                 </div>
                                                 <div class="card-body">
 
@@ -657,6 +665,52 @@
                                                                     value="{{ $setting->recaptcha_secret_key }}"
                                                                     placeholder="{{ __('recaptcha_secret_key') }}...">
                                                             </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        {{-- order --}}
+                                        <div class="col-lg-6">
+                                            <div class="card">
+                                                <div class="card-header">
+                                                    <h3 class="card-title">Product Order Settings</h3>
+                                                </div>
+                                                <div class="card-body">
+
+                                                    <div class="row">
+                                                        <div class="col-lg-12">
+                                                            <div class="mb-3">
+                                                                <label
+                                                                    class="form-label required">{{ __('default_shipping_cost') }}</label>
+                                                                <input type="text" class="form-control"
+                                                                    name="default_shipping_cost"
+                                                                    value="{{ $setting->default_shipping_cost }}"
+                                                                    placeholder="{{ __('default_shipping_cost') }}...">
+                                                            </div>
+                                                            <div class="mb-3">
+                                                                <label
+                                                                    class="form-label required">{{ __('default_payment_fee') }}</label>
+                                                                <div class="input-group">
+                                                                    <input type="text" class="form-control"
+                                                                        name="default_payment_fee"
+                                                                        value="{{ $setting->default_payment_fee }}"
+                                                                        placeholder="{{ __('default_payment_fee') }}...">
+                                                                    <span class="input-group-text">%</span>
+                                                                </div>
+                                                            </div>
+                                                            <div class="mb-3">
+                                                                <label
+                                                                    class="form-label required">{{ __('default_vat') }}</label>
+                                                                <div class="input-group">
+                                                                    <input type="text" class="form-control"
+                                                                        name="default_vat"
+                                                                        value="{{ $setting->default_vat }}"
+                                                                        placeholder="{{ __('default_vat') }}...">
+                                                                    <span class="input-group-text">%</span>
+                                                                </div>
+                                                            </div>
+
                                                         </div>
                                                     </div>
                                                 </div>
