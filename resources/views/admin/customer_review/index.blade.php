@@ -61,15 +61,12 @@
                                                         @endif
                                                     </td>
                                                     <td>
-                                                        <div class="dropdown">
+                                                        <div class="dropdown pl-2">
                                                             <button class="btn btn-xs btn-secondary dropdown-toggle btn-sm btn-gradient"
                                                                 type="button" data-toggle="dropdown" aria-expanded="false">
                                                                 {{ __('main.actions') }}
                                                             </button>
                                                             <div class="dropdown-menu">
-
-
-
 
                                                             <a href="{{ route('admin.customer-review.view', $row->id) }}"
                                                                 class="view dropdown-item"><i class="fa fa-eye" ></i> {{ __('main.view') }}</a>
