@@ -41,19 +41,19 @@
                                                 </td>
                                                 <td>
                                                     <img src="{{ getBrandLogo($brand->logo) }}" alt="logo"
-                                                        width="80" height="80">
+                                                        width="80" height="30" style="object-fit: contain" >
 
                                                 </td>
-                                                <td>{{ $brand->order_id }}</td>
+                                                <td class="pl-3">{{ $brand->order_id }}</td>
                                                 <td>
                                                     @if ($brand->status == 1)
-                                                        <span class="text-success">Active</span>
+                                                        <span class="text-success pl-2">Active</span>
                                                     @else
-                                                        <span class="text-danger">Inactive</span>
+                                                        <span class="text-danger pl-2">Inactive</span>
                                                     @endif
                                                 </td>
                                                 <td>
-                                                    <div class="dropdown">
+                                                    <div class="dropdown pl-2">
                                                         <button class="btn btn-xs btn-secondary dropdown-toggle btn-sm"
                                                             type="button" data-toggle="dropdown" aria-expanded="false">
                                                             {{ __('main.actions') }}

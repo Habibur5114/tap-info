@@ -5,7 +5,7 @@
 
 @push('style')
 <style>
-    
+
 </style>
 @endpush
 
@@ -14,7 +14,7 @@
         <div class="content">
             <div class="container-fluid pt-3">
                 <div class="row">
-                    <div class="col-lg-8">
+                    <div class="col-lg-12">
                         <div class="card">
                             <div class="card-header">
                                 <h5 class="m-0">{{ __('Admin Edit') }}

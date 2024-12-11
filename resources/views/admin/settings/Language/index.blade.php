@@ -67,13 +67,13 @@
                         <div class="card">
                             <div class="card-header">
                                 <div class="row align-items-center">
-                                    <div class="col-6">
+                                    <div class="col-8 col-sm-10">
                                         <h3 class="card-title mr-2">{{ __('main.manage') }} {{ $data['title'] ?? '' }} </h3>
                                         (<span class="text-muted">
                                             {{ __('main.after_create_language_note') }}
                                         </span>)
                                     </div>
-                                    <div class="col-6">
+                                    <div class="col-4 col-sm-2">
                                         <div class="float-right">
                                             @if (Auth::user()->can('admin.blog-category.index'))
                                                 <a href="javascript:void(0)" data-toggle="modal"
@@ -102,20 +102,19 @@
                                         @if (isset($data['rows']) && count($data['rows']) > 0)
                                             @foreach ($data['rows'] as $key => $row)
                                                 <tr>
-                                                    <td>{{ $key + 1 }}</td>
-                                                    <td>{{ $row->name }}</td>
-                                                    <td>{{ $row->iso_code }}</td>
-                                                    <td>
-                                                        <img src="{{ asset($row->icon) }}" class="img-fluid" alt=""
-                                                            height="80" width="80">
+                                                    <td class=" py-0">{{ $key + 1 }}</td>
+                                                    <td class="px-3 py-0">{{ $row->name }}</td>
+                                                    <td class="px-3 py-0">{{ $row->iso_code }}</td>
+                                                    <td class="px-3 py-0">
+                                                        <img src="{{ asset($row->icon) }}" class="img-fluid" alt="" width="50">
                                                         {{-- <span class="flag-icon flag-icon-{{ $row->icon }} flag-icon-squared"></span> --}}
                                                     </td>
-                                                    <td>
+                                                    <td class="px-3 py-0">
                                                         {{ $row->direction }}
 
                                                     </td>
-                                                    <td>
-                                                        <div class="dropdown">
+                                                    <td class="px-3 py-0">
+                                                        <div class="dropdown ml-1">
                                                             <button class="btn btn-xs btn-secondary dropdown-toggle btn-sm"
                                                                 type="button" data-toggle="dropdown" aria-expanded="false">
                                                                 {{ __('main.actions') }}
@@ -170,7 +169,7 @@
                 <div class="modal-header">
                     <h5 class="modal-title" id="addLanguageModalLabel">{{ __('main.add_language') }}</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
+                        <img src="{{ asset('assets/images/icons/close.svg') }}" alt="Close">
                     </button>
                 </div>
                 <div class="modal-body">
@@ -223,7 +222,7 @@
                 <div class="modal-header">
                     <h5 class="modal-title" id="editLanguageModalLabel">Edit Language</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
+                        <img src="{{ asset('assets/images/icons/close.svg') }}" alt="Close">
                     </button>
                 </div>
                 <div class="modal-body">
@@ -246,7 +245,7 @@
                     <div class="modal-header">
                         <h5 class="modal-title" id="uploadLangFileLabel">{{ __('main.upload_lang_file') }}</h5>
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                            <span aria-hidden="true">&times;</span>
+                            <img src="{{ asset('assets/images/icons/close.svg') }}" alt="Close">
                         </button>
                     </div>
                     <div class="modal-body pt-5 pb-5">

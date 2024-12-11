@@ -49,28 +49,35 @@
                                                 <td>{{ $loop->iteration }}</td>
                                                 <td>{{ $slider->title }}</td>
                                                 <td>
-                                                    <video controls width="250">
+                                                    <video controls width="100%" height="100">
                                                         <source src="{{ asset($slider->video) }}" type="video/mp4">
                                                     </video>
+
+{{--                                                    <div class="embed-responsive embed-responsive-16by9">--}}
+{{--                                                        <video class="embed-responsive-item" controls>--}}
+{{--                                                            <source src="{{ asset($slider->video) }}" type="video/mp4">--}}
+{{--                                                            Your browser does not support the video tag.--}}
+{{--                                                        </video>--}}
+{{--                                                    </div>--}}
                                                     {{-- <div class="ratio ratio-21x9">
                                                         <iframe src="{{asset($slider->video)}}" title="" allowfullscreen></iframe>
                                                       </div> --}}
                                                 </td>
                                                 <td>
                                                     <img src="{{ getBrandLogo($slider->thumbnail) }}" alt="logo"
-                                                        width="80" height="80">
+                                                        width="80" height="100" style="object-fit: contain">
                                                 </td>
                                                 <td>{{ $slider->order_id }}</td>
                                                 <td>
                                                     @if ($slider->status == 1)
-                                                        <span class="text-success">{{__('main.active')}}</span>
+                                                        <span class="text-success pl-2">{{__('main.active')}}</span>
                                                     @else
-                                                        <span class="text-danger">{{__('main.inactive')}}</span>
+                                                        <span class="text-danger pl-2">{{__('main.inactive')}}</span>
                                                     @endif
                                                 </td>
-                                                <td class="text-center">
+                                                <td>
 
-                                                    <div class="dropdown">
+                                                    <div class="dropdown pl-2">
                                                         <button class="btn btn-xs btn-secondary dropdown-toggle btn-sm"
                                                             type="button" data-toggle="dropdown" aria-expanded="false">
                                                             {{ __('main.actions') }}
