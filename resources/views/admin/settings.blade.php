@@ -682,32 +682,50 @@
                                                         <div class="col-lg-12">
                                                             <div class="mb-3">
                                                                 <label
-                                                                    class="form-label required">{{ __('default_shipping_cost') }}</label>
+                                                                    class="form-label required">{{ __('main.default_shipping_cost') }}</label>
                                                                 <input type="text" class="form-control"
                                                                     name="default_shipping_cost"
                                                                     value="{{ $setting->default_shipping_cost }}"
-                                                                    placeholder="{{ __('default_shipping_cost') }}...">
+                                                                    placeholder="{{ __('main.default_shipping_cost') }}...">
                                                             </div>
                                                             <div class="mb-3">
                                                                 <label
-                                                                    class="form-label required">{{ __('default_payment_fee') }}</label>
+                                                                    class="form-label required">{{ __('main.default_payment_fee') }}</label>
                                                                 <div class="input-group">
                                                                     <input type="text" class="form-control"
                                                                         name="default_payment_fee"
                                                                         value="{{ $setting->default_payment_fee }}"
-                                                                        placeholder="{{ __('default_payment_fee') }}...">
+                                                                        placeholder="{{ __('main.default_payment_fee') }}...">
                                                                     <span class="input-group-text">%</span>
                                                                 </div>
                                                             </div>
                                                             <div class="mb-3">
                                                                 <label
-                                                                    class="form-label required">{{ __('default_vat') }}</label>
+                                                                    class="form-label required">{{ __('main.default_vat') }}</label>
                                                                 <div class="input-group">
                                                                     <input type="text" class="form-control"
                                                                         name="default_vat"
                                                                         value="{{ $setting->default_vat }}"
-                                                                        placeholder="{{ __('default_vat') }}...">
+                                                                        placeholder="{{ __('main.default_vat') }}...">
                                                                     <span class="input-group-text">%</span>
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="col-12">
+                                                                <div class="mb-3">
+                                                                    <label
+                                                                        class="form-label">{{ __('main.compatibility') }}</label>
+                                                                    <textarea class="form-control required" name="compatibility" rows="3"
+                                                                        placeholder="{{ __('main.compatibility') }}" style="height: 120px !important;" required>{{ $setting->compatibility }}</textarea>
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="col-12">
+                                                                <div class="mb-3">
+                                                                    <label
+                                                                        class="form-label">{{ __('main.shipping_and_return') }}</label>
+                                                                    <textarea class="form-control required" name="shipping_and_return" rows="3"
+                                                                        placeholder="{{ __('main.shipping_and_return') }}" style="height: 120px !important;" required>{{ $setting->shipping_and_return }}</textarea>
                                                                 </div>
                                                             </div>
 
