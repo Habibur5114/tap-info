@@ -146,11 +146,83 @@
                                                             <i class="fa-regular fa-file-lines p-1"></i>
                                                             {{ __('main.invoice') }}
                                                         </a>
+                                                        {{-- @if ($row->status == '20')
+                                                            <button id="reviewBtn-{{ $row->id }}" data-toggle="modal"
+                                                                data-target="#reviewModal-{{ $row->id }}"
+                                                                class="dropdown-item edit" data-id="{{ $row->id }}">
+                                                                <i class="fa-regular fa-pen-to-square"></i> Review
+                                                            </button>
+                                                        @endif --}}
+
 
                                                     </div>
                                                 </div>
                                             </td>
                                         </tr>
+
+                                        <!--Review Modal -->
+                                        {{-- <div class="modal fade" id="reviewModal-{{ $row->id }}" tabindex="-1"
+                                            role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                                            <div class="modal-dialog" role="document">
+                                                <div class="modal-content">
+                                                    <div class="modal-header">
+                                                        <h5 class="modal-title" id="exampleModalLabel">Update Order
+                                                            Status</h5>
+                                                        <button type="button" class="close" data-dismiss="modal"
+                                                            aria-label="Close">
+                                                            <span aria-hidden="true">&times;</span>
+                                                        </button>
+                                                    </div>
+                                                    <div class="container my-5">
+                                                        <h2 class="text-center">Customer Review Form</h2>
+                                                        <form>
+                                                            <!-- Personal Details -->
+                                                            <div class="mb-3">
+                                                                <label for="name" class="form-label">Name</label>
+                                                                <input type="text" class="form-control" id="name"
+                                                                    required>
+                                                            </div>
+                                                            <div class="mb-3">
+                                                                <label for="email" class="form-label">Email
+                                                                    (Optional)
+                                                                </label>
+                                                                <input type="email" class="form-control" id="email">
+                                                            </div>
+
+                                                            <!-- Review Details -->
+                                                            <div class="mb-3">
+                                                                <label for="rating" class="form-label">Rating</label>
+                                                                <div class="rating">
+                                                                    <input type="radio" name="rating"
+                                                                        id="star5"><label for="star5">★</label>
+                                                                    <input type="radio" name="rating"
+                                                                        id="star4"><label for="star4">★</label>
+                                                                    <input type="radio" name="rating"
+                                                                        id="star3"><label for="star3">★</label>
+                                                                    <input type="radio" name="rating"
+                                                                        id="star2"><label for="star2">★</label>
+                                                                    <input type="radio" name="rating"
+                                                                        id="star1"><label for="star1">★</label>
+                                                                </div>
+                                                            </div>
+                                                            <div class="mb-3">
+                                                                <label for="feedback" class="form-label">Your
+                                                                    Feedback</label>
+                                                                <textarea class="form-control" id="feedback" rows="4" required></textarea>
+                                                            </div>
+
+
+
+
+                                                            <div class="text-center">
+                                                                <button type="submit" class="btn btn-primary">Submit
+                                                                    Review</button>
+                                                            </div>
+                                                        </form>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div> --}}
                                     @endforeach
                                 </tbody>
                             </table>
@@ -178,14 +250,15 @@
             });
         });
     </script>
-    <script type="text/javascript">
-        $(document).on('click', '.view', function() {
-            let id = $(this).data('id');
-            $.get('contact/' + id + '/view', function(data) {
-                console.log(data);
-                $('#viewContactModal').modal('show');
-                $('#modal_body').html(data);
-            });
-        });
+    <script>
+        window.onload = function() {
+            // Check if the "Review" button exists for any order with status '20'
+            @foreach ($orders as $row)
+                @if ($row->status == '20')
+                    // Trigger the button click automatically if the status is '20'
+                    $('#reviewBtn-{{ $row->id }}').click();
+                @endif
+            @endforeach
+        }
     </script>
 @endpush
