@@ -37,7 +37,7 @@ span.input-group-text.px-3 {
                                             <span class="input-group-text px-3">
                                                 <a href="javascript:void(0)"
                                                     class="link-secondary fa fa-fw fa-eye field-icon toggle-password"
-                                                    toggle="#password-field">
+                                                    toggle="#password-field" style="color: #8a2be2;">
                                                 </a>
                                             </span>
                                         </div>
@@ -49,7 +49,7 @@ span.input-group-text.px-3 {
                                             <span class="input-group-text px-3">
                                                 <a href="javascript:void(0)"
                                                     class="link-secondary fa fa-fw fa-eye field-icon confirm-toggle-password"
-                                                    toggle="#confirm_password">
+                                                    toggle="#confirm_password" style="color: #8a2be2;">
                                                 </a>
                                             </span>
                                         </div>

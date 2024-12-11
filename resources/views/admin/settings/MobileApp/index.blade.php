@@ -61,7 +61,7 @@
                                     </div>
                                 </div>
                                 <div class="form-group text-center">
-                                    <button type="submit" class="btn btn-success" style="width: 10rem">
+                                    <button type="submit" class="btn btn-primary" style="width: 10rem">
                                         <i class="fas fa-plus"></i>
                                         {{ __('Update') }}
                                     </button>

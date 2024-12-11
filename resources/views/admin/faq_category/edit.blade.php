@@ -17,7 +17,7 @@
             <option value="0" {{ $category->status == 0 ? "selected" : "" }}>{{__('main.unpublished')}}</option>
         </select>
     </div>
-    <div class="form-group float-right">
+    <div class="form-group float-right mb-0">
         <button type="button" class="btn btn-danger" data-dismiss="modal">{{__('main.cancel')}}</button>
         <button type="submit" class="btn btn-success">{{__('main.update')}}</button>
     </div>

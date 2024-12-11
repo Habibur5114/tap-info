@@ -41,17 +41,17 @@
                                     <tbody>
                                         @foreach ($rows as $key => $row)
                                             <tr>
-                                                <td>{{ $loop->iteration }}</td>
-                                                <td>{{ $row->title }}</td>
+                                                <td><span class="pl-2">{{ $loop->iteration }}</span></td>
+                                                <td><span class="pl-2">{{ $row->title }}</span></td>
                                                 <td>
                                                     @if ($row->is_active == 1)
-                                                        <span class="text-success">{{__('main.published')}}</span>
+                                                        <span class="text-success pl-2">{{__('main.published')}}</span>
                                                     @else
-                                                        <span class="text-danger">{{__('main.unpublished')}}</span>
+                                                        <span class="text-danger pl-2">{{__('main.unpublished')}}</span>
                                                     @endif
                                                 </td>
                                                 <td class="text-center">
-                                                    <div class="dropdown">
+                                                    <div class="dropdown pl-2">
                                                         <button class="btn btn-xs btn-secondary dropdown-toggle btn-sm"
                                                             type="button" data-toggle="dropdown" aria-expanded="false">
                                                             {{ __('main.actions') }}

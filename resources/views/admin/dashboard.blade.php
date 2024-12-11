@@ -29,8 +29,8 @@
                                 <h3>{{ $plan ?? '' }}</h3>
                                 <p>{{ __('main.total_package') }}</p>
                             </div>
-                            <div class="icon" style="color: #8a2be2">
-                                <i class="fa-solid fa-chart-simple"></i>
+                            <div class="icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#8a2be2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chart-spline"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 16c.5-2 1.5-7 4-7 2 0 2 3 4 3 2.5 0 4.5-5 5-7"/></svg>
                             </div>
                             <a href="{{ route('admin.plan.index') }}" class="small-box-footer">More info <i
                                     class="fas fa-arrow-circle-right"></i></a>

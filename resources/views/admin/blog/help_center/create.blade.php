@@ -110,19 +110,19 @@
                                         </div>
                                     </div>
 
-                                    <div class="row">                                        
+                                    <div class="row">
                                         <div class="col-lg-4">
-                                            <div class="form-group">
+                                            <div class="form-group mb-0">
                                                 <button type="submit"
                                                     class="btn btn-primary">{{ __('main.save') }}</button>
                                             </div>
                                         </div>
                                     </div>
 
-                        
 
-                                        
-                                   
+
+
+
                                 </form>
                             </div>
 

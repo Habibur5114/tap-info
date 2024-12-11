@@ -114,7 +114,7 @@
                                                                 Status</h5>
                                                             <button type="button" class="close" data-dismiss="modal"
                                                                 aria-label="Close">
-                                                                <span aria-hidden="true">&times;</span>
+                                                                <img src="{{ asset('assets/images/icons/close.svg') }}" alt="Close">
                                                             </button>
                                                         </div>
                                                         <form action="{{ route('admin.product-order.update', $row->id) }}"
@@ -123,21 +123,25 @@
                                                             <div class="modal-body">
                                                                 <div class="row">
                                                                     <div class="col-md-12">
-                                                                        <div class="form-group">
-                                                                            <label for="status" class="form-label">Payment
-                                                                                Status</label>
+                                                                        @if ($row->payment_status == '0')
+                                                                            <div class="form-group">
+                                                                                <label for="status"
+                                                                                    class="form-label">Payment
+                                                                                    Status</label>
 
-                                                                            <select name="payment_status"
-                                                                                class="form-control">
-                                                                                <option value="1"
-                                                                                    {{ $row->payment_status == '1' ? 'selected' : '' }}>
-                                                                                    {{ __('main.paid') }}</option>
-                                                                                <option value="0"
-                                                                                    {{ $row->payment_status == '0' ? 'selected' : '' }}>
-                                                                                    {{ __('main.due') }}</option>
-                                                                            </select>
+                                                                                <select name="payment_status"
+                                                                                    class="form-control">
+                                                                                    <option value="1"
+                                                                                        {{ $row->payment_status == '1' ? 'selected' : '' }}>
+                                                                                        {{ __('main.paid') }}</option>
+                                                                                    <option value="0"
+                                                                                        {{ $row->payment_status == '0' ? 'selected' : '' }}>
+                                                                                        {{ __('main.due') }}</option>
+                                                                                </select>
 
-                                                                        </div>
+                                                                            </div>
+                                                                        @endif
+
                                                                         <div class="form-group">
                                                                             <label for="status" class="form-label">Order
                                                                                 Status</label>
@@ -165,7 +169,7 @@
                                                             </div>
                                                             <div class="modal-footer">
                                                                 <button type="button" class="btn btn-secondary"
-                                                                    data-dismiss="modal">Close</button>
+                                                                    data-dismiss="modal"></button>
                                                                 <button type="submit" class="btn btn-primary">Save
                                                                 </button>
                                                             </div>

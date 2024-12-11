@@ -46,17 +46,17 @@
                                                 <tr>
                                                     <td>{{ $key + 1 }}</td>
                                                     <td>{{ $row->name }}</td>
-                                                    <td>{{ $row->order_number }}</td>
+                                                    <td> <span class="pl-2">{{ $row->order_number }}</span></td>
                                                     <td>
                                                         @if ($row->status == 1)
-                                                            <span class="text-success">Published</span>
+                                                            <span class="text-success pl-2">Published</span>
                                                         @else
-                                                            <span class="text-danger">Unpublished</span>
+                                                            <span class="text-danger pl-2">Unpublished</span>
                                                         @endif
 
                                                     </td>
                                                     <td>
-                                                        <div class="dropdown">
+                                                        <div class="dropdown pl-2">
                                                             <button class="btn btn-xs btn-secondary dropdown-toggle btn-sm"
                                                                 type="button" data-toggle="dropdown" aria-expanded="false">
                                                                 {{ __('main.actions') }}
@@ -125,7 +125,7 @@
                         </div>
                         <div class="form-group float-right">
                             <button type="button" class="btn btn-danger" data-dismiss="modal">Cancel</button>
-                            <button type="submit" class="btn btn-success">Add</button>
+                            <button type="submit" class="btn btn-primary">Add</button>
                         </div>
                     </form>
                 </div>

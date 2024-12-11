@@ -40,14 +40,14 @@
                                     <div class="row d-flex align-items-center justify-content-between">
                                         <div class="col-xl-12">
                                             <div class="row" >
-                                                <div class="col-4">
+                                                <div class="col-12 col-sm-4">
                                                     <div class="form-group">
                                                         <label for="" class="form-label">{{ __('main.plan_name') }}<span class="text-danger">*</span></label>
                                                         <input type="text" name="name" id="" placeholder="{{ __('main.plan_name') }}" class="form-control" value="{{ $row->name }}" required>
                                                     </div>
                                                 </div>
 
-                                                <div class="col-4">
+                                                <div class="col-12 col-sm-4">
                                                     <div class="form-group">
                                                         <label for=""
                                                             class="form-label">{{ __('main.no_of_vcards') }} <span
@@ -58,7 +58,7 @@
                                                     </div>
                                                 </div>
 
-                                                <div class="col-4">
+                                                <div class="col-12 col-sm-4">
                                                     <div class="form-group">
                                                         <label for=""
                                                             class="form-label">{{ __('main.plan_price') }} <span
@@ -69,7 +69,7 @@
                                                     </div>
                                                 </div>
 
-                                                <div class="col-4">
+                                                <div class="col-12 col-sm-4">
                                                     <div class="form-group">
                                                         <label for="" class="form-label">{{ __('main.plan_type') }}
                                                             <span
@@ -87,7 +87,7 @@
                                                         </select>
                                                     </div>
                                                 </div>
-                                                <div class="col-4">
+                                                <div class="col-12 col-sm-4">
                                                     <div class="form-group">
                                                         <label for="" class="form-label">{{ __('main.days') }}
                                                             <span
@@ -97,7 +97,7 @@
                                                             class="form-control" value="{{ $row->day }}" required>
                                                     </div>
                                                 </div>
-                                                <div class="col-4">
+                                                <div class="col-12 col-sm-4">
                                                     <div class="form-group">
                                                         <label for=""
                                                             class="form-label">{{ __('main.digital_wallet') }}</label>
@@ -114,7 +114,7 @@
                                                         </select>
                                                     </div>
                                                 </div>
-                                                <div class="col-4">
+                                                <div class="col-12 col-sm-4">
                                                     <div class="form-group">
                                                         <label for=""
                                                             class="form-label">{{ __('main.self_branding') }}</label>
@@ -131,7 +131,7 @@
                                                         </select>
                                                     </div>
                                                 </div>
-                                                <div class="col-4">
+                                                <div class="col-12 col-sm-4">
                                                     <div class="form-group">
                                                         <label for=""
                                                             class="form-label">{{ __('main.analytics') }}</label>
@@ -148,7 +148,7 @@
                                                         </select>
                                                     </div>
                                                 </div>
-                                                <div class="col-4">
+                                                <div class="col-12 col-sm-4">
                                                     <div class="form-group">
                                                         <label for=""
                                                             class="form-label">{{ __('main.order_number') }}</label>
@@ -157,7 +157,7 @@
                                                             class="form-control" value="{{ $row->order_number }}">
                                                     </div>
                                                 </div>
-                                                <div class="col-4">
+                                                <div class="col-12 col-sm-4">
                                                     <div class="form-group">
                                                         <label for=""
                                                             class="form-label">{{ __('main.status') }}</label>
@@ -175,7 +175,7 @@
                                                     <div class="form-group" id="oldFeature">
                                                         <div class="row" id="plan_field">
                                                             @foreach ($features as $feature)
-                                                                <div class="col-4 externalField mb-3">
+                                                                <div class="col-12 col-sm-4 externalField mb-3">
                                                                     <label for="" class="form-label">{{ __('main.feature') }} </label>
                                                                     <div class="input-group">
                                                                         <input type="text" name="feature_name[]" id="feature_name"
@@ -196,7 +196,7 @@
                                                     </div>
                                                 </div>
 
-                                                {{-- <div class="col-4">
+                                                {{-- <div class="col-12 col-sm-4">
                                                     <div class="form-group" id="oldFeature">
                                                         @foreach ($features as $feature)
                                                             <div class="row d-flex externalField mb-3">
@@ -247,7 +247,7 @@
         $(document).ready(function() {
             $('body').on('click', '.addMoreFeature', function() {
                 var input = `
-               <div class="col-4 externalField">
+               <div class="col-12 col-sm-4 externalField">
                         <div class="form-group">
                             <label for="" class="form-label">{{__('main.feature')}}</label>
                             <div class="input-group">

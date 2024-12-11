@@ -15,7 +15,7 @@
                             <div class="card-header">
                                 <div class="d-flex justify-content-between">
                                     <h3 class="card-title float-none" style="line-height: 36px;">{{ __('Partners List') }}</h3>
-                                    <a href="{{ route('admin.brand.create') }}" class="btn bg-primary d-inline-block">{{ __('main.add_partners') }}</a>
+                                    <a href="{{ route('admin.brand.create') }}" class="btn btn-primary btn-sm d-inline-block">{{ __('main.add_partners') }}</a>
                                 </div>
                             </div>
                             <div class="card-body table-responsive p-0">

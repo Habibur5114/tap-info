@@ -89,7 +89,7 @@
                             </div>
                             <div class="card-body table-responsive p-0">
 
-                                <div class="invoice-wrapper">
+                                <div class="invoice-wrapper rounded-0">
                                     <!-- Invoice Header -->
                                     <div class="invoice-header">
                                         <div>
@@ -135,7 +135,7 @@
                                     </div>
 
                                     <!-- Invoice Details -->
-                                    <div class="invoice-details">
+                                    <div class="invoice-details table-responsive">
                                         <table class="table-invoice">
                                             <thead>
                                                 <tr>

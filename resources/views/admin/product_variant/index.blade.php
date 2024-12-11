@@ -49,19 +49,19 @@
                                                 <td>
                                                     {{ $row->name }}
                                                 </td>
-                                                <td>{{ $row->color_code }}</td>
-                                                <td>{{ $row->stock_qty }}</td>
-                                                <td>${{ number_format($row->extra_price, 2) }}</td>
-                                                <td>{{ $row->order_id }}</td>
+                                                <td><span class="pl-2">{{ $row->color_code }}</span></td>
+                                                <td><span class="pl-2">{{ $row->stock_qty }}</span></td>
+                                                <td><span class="pl-2">${{ number_format($row->extra_price, 2) }}</span></td>
+                                                <td><span class="pl-2">{{ $row->order_id }}</span></td>
                                                 <td>
                                                     @if ($row->status == 1)
-                                                        <span class="text-success">{{ __('main.published') }}</span>
+                                                        <span class="text-success pl-2">{{ __('main.published') }}</span>
                                                     @else
-                                                        <span class="text-danger">{{ __('main.unpublished') }}</span>
+                                                        <span class="text-danger pl-2">{{ __('main.unpublished') }}</span>
                                                     @endif
                                                 </td>
                                                 <td>
-                                                    <div class="dropdown">
+                                                    <div class="dropdown pl-2">
                                                         <button class="btn btn-xs btn-secondary dropdown-toggle btn-sm"
                                                             type="button" data-toggle="dropdown" aria-expanded="false">
                                                             {{ __('main.actions') }}

@@ -48,19 +48,19 @@
                                                 <td>{{ $loop->iteration }}</td>
                                                 <td>{{ $row->title }}</td>
                                                 <td>{!! Str::limit($row->body, 50, '...') !!}</td>
-                                                <td>{{($row->category->name)}}</td>
+                                                <td><span class="pl-2">{{($row->category->name)}}</span></td>
                                                 <td>
                                                     @if ($row->status == '1')
-                                                        <span class="text-success">Published</span>
+                                                        <span class="text-success pl-2">Published</span>
                                                     @else
-                                                        <span class="text-danger">Unpublished</span>
+                                                        <span class="text-danger pl-2">Unpublished</span>
                                                     @endif
                                                 </td>
                                                 <td>
-                                                    {{ $row->order_id }}
+                                                    <span class="pl-2">{{ $row->order_id }}</span>
                                                 </td>
                                                 <td>
-                                                    <div class="dropdown">
+                                                    <div class="dropdown pl-2">
                                                         <button class="btn btn-xs btn-secondary dropdown-toggle btn-sm"
                                                             type="button" data-toggle="dropdown" aria-expanded="false">
                                                             {{ __('main.actions') }}
