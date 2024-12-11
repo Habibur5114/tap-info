@@ -623,5 +623,6 @@ return [
     'color' => 'Color',
     'grand_total' => 'Grand Total',
     'status_update_sucsess' => 'Status Update Sucsess',
+    'invoice_footer_text' => 'Invoice Footer Text',
     
 ];
