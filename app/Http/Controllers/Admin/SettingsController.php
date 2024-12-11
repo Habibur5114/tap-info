@@ -79,10 +79,11 @@ class SettingsController extends Controller
     {
         // dd($request->all());
         $request->validate([
-            'default_shipping_cost'=> 'default_shipping_cost',
-            'default_payment_fee'=> 'default_payment_fee',
-            'default_shipping_cost'=> 'default_shipping_cost',
+            'default_shipping_cost' => 'nullable|numeric|min:0|max:100000',
+            'default_payment_fee' => 'required|numeric|min:0|max:10',      
+            'default_vat' => 'required|numeric|min:0|max:10',             
         ]);
+        
 
         DB::beginTransaction();
         try {
