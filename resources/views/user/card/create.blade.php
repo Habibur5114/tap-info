@@ -10,10 +10,13 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/css/intlTelInput.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
     <style>
-        body {
-            overflow: hidden;
+        @media screen and (min-width:992px) {
+            body {
+                overflow: hidden;
+            }
         }
-        .card_shape .form-check-input[type="radio"]:checked + .form-check-label {
+
+        .card_shape .form-check-input[type="radio"]:checked+.form-check-label {
             color: var(--selected-color, #7239d6);
             border-color: var(--selected-border-color, #7239d6);
         }
@@ -22,12 +25,60 @@
             color: var(--bg-primary);
 
         }
-        .iti--allow-dropdown input,.iti--allow-dropdown input[type=tel],.iti--allow-dropdown input[type=text],.iti--separate-dial-code input,.iti--separate-dial-code input[type=tel],.iti--separate-dial-code input[type=text] {
+
+        .iti--allow-dropdown input,
+        .iti--allow-dropdown input[type=tel],
+        .iti--allow-dropdown input[type=text],
+        .iti--separate-dial-code input,
+        .iti--separate-dial-code input[type=tel],
+        .iti--separate-dial-code input[type=text] {
             border-radius: 0px 5px 5px 0px;
         }
+
         .social_links ul li a i {
             background: var(--selected-color, #7239d6);
         }
+
+
+
+        @media screen and (max-width:991px) {
+            .card_template {
+                height: 890px;
+                max-width: 25rem;
+            }
+
+            .offcanvas_mobile {
+                position: fixed;
+                top: 60px;
+                left: -100%;
+                opacity: 0;
+                z-index: 5;
+                background: #eaeaea;
+                height: 100%;
+                transition: left 0.3s ease-out, opacity 0.3s ease-out;
+            }
+
+            .closeButton {
+                position: absolute;
+                right: 1px;
+                top: 18px;
+                background: #fff;
+                width: 26px;
+                height: 30px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                border-radius: 4px;
+                z-index: 99;
+                cursor: pointer;
+            }
+
+            .offcanvas_mobile.open {
+                left: 0;
+                opacity: 1;
+            }
+        }
+
     </style>
 @endpush
 @php
@@ -45,23 +96,50 @@
         <div class="container-fluid p-0">
             <div class="row no-gutters">
                 {{-- --------------------- Card Preview---------------------- --}}
-                <div class="col-lg-5 col-xl-3 d-none d-lg-block">
-                    <div id="classic_card_preview" class="card-preview {{ $selectedCardShape == '1' ? 'd-block' : '' }} {{$selectedCardShape == Null ? 'd-block' : 'd-none'}}" >
-                        @include('user.card.template.card.classic_card_preview')
+                <div class="col-lg-5 col-xl-3">
+                    <div class="bg-white px-3 py-3 d-block d-lg-none">
+                        <button class="btn btn-light cardPreview text-sm">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-log-out">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                                <polyline points="16 17 21 12 16 7" />
+                                <line x1="21" x2="9" y1="12" y2="12" />
+                            </svg>
+                            <span>Card Preview</span>
+                        </button>
                     </div>
-                    <div id="modern_card_preview" class="card-preview {{ $selectedCardShape == '2' ? 'd-block' : '' }}" style="display: none;">
-                        @include('user.card.template.card.modern_card_preview')
+                    <div class="offcanvas_mobile">
+                        <div class="closeButton d-inline-flex d-lg-none">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-arrow-left-to-line">
+                                <path d="M3 19V5" />
+                                <path d="m13 6-6 6 6 6" />
+                                <path d="M7 12h14" />
+                            </svg>
+                        </div>
+                        <div id="classic_card_preview"
+                        class="card-preview {{ $selectedCardShape == '1' ? 'd-block' : '' }} {{ $selectedCardShape == null ? 'd-block' : 'd-none' }}">
+                            @include('user.card.template.card.classic_card_preview')
+                        </div>
+                        <div id="modern_card_preview" class="card-preview {{ $selectedCardShape == '2' ? 'd-block' : '' }}"
+                            style="display: none;">
+                            @include('user.card.template.card.modern_card_preview')
+                        </div>
+                        <div id="sleek_card_preview" class="card-preview {{ $selectedCardShape == '3' ? 'd-block' : '' }}"
+                            style="display: none;">
+                            @include('user.card.template.card.sleek_card_preview')
+                        </div>
                     </div>
-                    <div id="sleek_card_preview" class="card-preview {{ $selectedCardShape == '3' ? 'd-block' : '' }}" style="display: none;">
-                        @include('user.card.template.card.sleek_card_preview')
-                    </div>
+
                     {{-- @include('user.card.template.card.classic_card_preview')
                     @include('user.card.template.card.modern_card_preview')
                     @include('user.card.template.card.sleek_card_preview') --}}
                 </div>
                 {{-- --------------------- Card Form---------------------- --}}
                 <div class="col-lg-7 col-xl-9">
-                    <form action="{{route('user.card.store')}}" method="post" enctype="multipart/form-data">
+                    <form action="{{ route('user.card.store') }}" method="post" enctype="multipart/form-data">
                         @csrf
                         <div class="position-relative">
                             <div class="card_tabs bg-white shadow-sm pt-3">
@@ -124,7 +202,8 @@
 
 
     {{-- Image upload modal --}}
-    <div class="modal fade" id="modal" tabindex="-1" role="dialog" aria-labelledby="staticBackdropLabel" data-backdrop="static" aria-hidden="true">
+    <div class="modal fade" id="modal" tabindex="-1" role="dialog" aria-labelledby="staticBackdropLabel"
+        data-backdrop="static" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-md" role="document">
             <div class="modal-content rounded-4">
                 <div class="modal-header">
@@ -158,49 +237,49 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/intlTelInput.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
     <script>
-         $('.datetime-picker').flatpickr({
+        $('.datetime-picker').flatpickr({
             enableTime: false,
             dateFormat: "Y-m-d",
-         });
+        });
 
-         $('.social-input.phone').each(function() {
-                if (!$(this).data('iti')) {
-                    // Initialize intl-tel-input on the phone input
-                    var iti = intlTelInput(this, {
-                        initialCountry: "auto",
-                        geoIpLookup: function(callback) {
-                            $.get("https://ipinfo.io?token=004e35e9856277", function() {}, "jsonp")
-                                .always(function(resp) {
-                                    var countryCode = (resp && resp.country) ? resp.country : "us";
-                                    callback(countryCode);
-                                });
-                        },
-                        utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/utils.js"
-                    });
-                    $(this).data('iti', iti);
-                    // Get the corresponding hidden input for the country code
-                    var countryCodeInput = $(this).closest('.form-group').find('.country-code');
-                    var initialCountryCode = iti.getSelectedCountryData().dialCode;
-                    countryCodeInput.val(`+${initialCountryCode}`);
-                    $(this).on("countrychange", function() {
-                        var selectedCountryCode = iti.getSelectedCountryData().dialCode;
-                        countryCodeInput.val(`+${selectedCountryCode}`);
-                    });
+        $('.social-input.phone').each(function() {
+            if (!$(this).data('iti')) {
+                // Initialize intl-tel-input on the phone input
+                var iti = intlTelInput(this, {
+                    initialCountry: "auto",
+                    geoIpLookup: function(callback) {
+                        $.get("https://ipinfo.io?token=004e35e9856277", function() {}, "jsonp")
+                            .always(function(resp) {
+                                var countryCode = (resp && resp.country) ? resp.country : "us";
+                                callback(countryCode);
+                            });
+                    },
+                    utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/utils.js"
+                });
+                $(this).data('iti', iti);
+                // Get the corresponding hidden input for the country code
+                var countryCodeInput = $(this).closest('.form-group').find('.country-code');
+                var initialCountryCode = iti.getSelectedCountryData().dialCode;
+                countryCodeInput.val(`+${initialCountryCode}`);
+                $(this).on("countrychange", function() {
+                    var selectedCountryCode = iti.getSelectedCountryData().dialCode;
+                    countryCodeInput.val(`+${selectedCountryCode}`);
+                });
 
-                    $(this).on("input", function() {
-                        var fullPhoneNumber = iti.getNumber();
-                        console.log("Full Phone Number: " + fullPhoneNumber);
+                $(this).on("input", function() {
+                    var fullPhoneNumber = iti.getNumber();
+                    console.log("Full Phone Number: " + fullPhoneNumber);
 
-                        // Get the current country dial code
-                        var dialCode = iti.getSelectedCountryData().dialCode;
-                        console.log("Country Dial Code: " + dialCode);
-                        var nationalNumber = fullPhoneNumber.replace("+" + dialCode, "").replace(/^0/, "");
-                        console.log("National Phone Number (without dial code): " + nationalNumber);
-                        $(this).val(nationalNumber);
+                    // Get the current country dial code
+                    var dialCode = iti.getSelectedCountryData().dialCode;
+                    console.log("Country Dial Code: " + dialCode);
+                    var nationalNumber = fullPhoneNumber.replace("+" + dialCode, "").replace(/^0/, "");
+                    console.log("National Phone Number (without dial code): " + nationalNumber);
+                    $(this).val(nationalNumber);
 
-                    });
-                }
-            });
+                });
+            }
+        });
     </script>
     <script>
         // tooltip
@@ -233,10 +312,10 @@
     </script>
     {{-- card name store --}}
     <script>
-        $(document).ready(function () {
+        $(document).ready(function() {
             const nameField = $('#name');
             // Trigger AJAX request when input value changes
-            nameField.on('input', function () {
+            nameField.on('input', function() {
                 const nameValue = $(this).val();
                 console.log(nameValue);
 
@@ -249,16 +328,15 @@
                         name: nameValue,
                         _token: $('meta[name="csrf-token"]').attr('content')
                     },
-                    success: function (response) {
+                    success: function(response) {
                         console.log('Name successfully stored in session:', response);
                     },
-                    error: function (xhr, status, error) {
+                    error: function(xhr, status, error) {
                         console.error('Error storing name in session:', error);
                     }
                 });
             });
         });
-
     </script>
 
     {{-- Card shape design Change  --}}
@@ -285,7 +363,8 @@
                     method: 'POST',
                     data: {
                         card_shape: selectedCard,
-                        _token: $('meta[name="csrf-token"]').attr('content') // Include CSRF token for security
+                        _token: $('meta[name="csrf-token"]').attr(
+                            'content') // Include CSRF token for security
                     },
                     success: function(response) {
                         // Handle success if needed
@@ -422,8 +501,10 @@
             // Handle cropping and updating the preview
             $('#crop').on('click', function() {
                 if (cropper) {
-                    var width = currentImagePreview.attr('id') === 'avatar' ? 160 : 500; // Width for profile image and cover photo
-                    var height = currentImagePreview.attr('id') === 'avatar' ? 160 : 375; // Height for profile image and cover photo
+                    var width = currentImagePreview.attr('id') === 'avatar' ? 160 :
+                    500; // Width for profile image and cover photo
+                    var height = currentImagePreview.attr('id') === 'avatar' ? 160 :
+                    375; // Height for profile image and cover photo
                     var canvas = cropper.getCroppedCanvas({
                         width: width,
                         height: height,
@@ -435,8 +516,8 @@
                     currentImagePreview.attr('src', croppedImageDataUrl);
                     console.log(currentImagePreview);
 
-                      // Update the cover photo and profile image in the HTML structure
-                      if (currentImagePreview.attr('id') === 'avatar') {
+                    // Update the cover photo and profile image in the HTML structure
+                    if (currentImagePreview.attr('id') === 'avatar') {
                         $('.profile_img_src').attr('src', croppedImageDataUrl);
                     } else if (currentImagePreview.attr('id') === 'avatar2') {
                         $('.cover_img_src').attr('src', croppedImageDataUrl);
@@ -451,7 +532,8 @@
                         method: 'POST',
                         data: {
                             image_data: croppedImageDataUrl,
-                            image_type: currentImagePreview.attr('id'), // Identify if it's profile or cover
+                            image_type: currentImagePreview.attr(
+                            'id'), // Identify if it's profile or cover
                             _token: $('meta[name="csrf-token"]').attr('content') // CSRF token
                         },
                         success: function(response) {
@@ -484,7 +566,6 @@
                 }
             });
         });
-
     </script>
 
     {{-- Shows On change value in Card preview --}}
@@ -606,14 +687,13 @@
 
                 // Send selected color to the server via AJAX
                 $.ajax({
-                    url: '{{route('user.card.card.info-update')}}', // Replace with your route URL
+                    url: '{{ route('user.card.card.info-update') }}', // Replace with your route URL
                     method: 'POST',
                     data: {
                         color: selectedColor,
                         _token: $('meta[name="csrf-token"]').attr('content') // Include CSRF token
                     },
-                    success: function(response) {
-                    },
+                    success: function(response) {},
                     error: function(xhr, status, error) {
                         console.error("Error storing color:", error);
                     }
@@ -710,13 +790,14 @@
                 $(document).on('input', '.social_input_' + fieldCounter, function() {
                     var inputValue = $(this).val();
                     // If the input value doesn't start with 'https://', prepend the baseLink
-                    if(type === 'username'){
+                    if (type === 'username') {
                         if (inputValue && !inputValue.startsWith('https://') && baseLink) {
                             $(this).val(baseLink + inputValue);
                         }
                     }
-                    if(type === 'link'){
-                        if (inputValue && !inputValue.startsWith('https://') && !inputValue.startsWith('http://')) {
+                    if (type === 'link') {
+                        if (inputValue && !inputValue.startsWith('https://') && !inputValue
+                            .startsWith('http://')) {
                             $(this).val('https://' + inputValue); // Prepend 'https://' if missing
                         }
                     }
@@ -781,7 +862,7 @@
 
                         // updateSessionWithPhoneData(fieldKey,selectedCountryCode);
                     });
-                     // Remove country code if it already exists in the phone number
+                    // Remove country code if it already exists in the phone number
                     $(this).on("input", function() {
                         var fullPhoneNumber = iti.getNumber();
                         console.log("Full Phone Number: " + fullPhoneNumber);
@@ -802,7 +883,7 @@
         function generateLabelField(labelType, options, fieldCounter) {
 
             if (typeof options === "string") {
-                options = JSON.parse(options);  // Convert string to array
+                options = JSON.parse(options); // Convert string to array
             }
             if (labelType.trim() == "dropdown" && Array.isArray(options) && options.length > 0) {
                 var dropdown = `<div class="form-group m-0"><select id="lable_${fieldCounter}" name="label_${fieldCounter}" class="form-control display_dropdown display_dropdown_${fieldCounter}" data-fieldcounter=${fieldCounter} />
@@ -822,9 +903,9 @@
 
         // Function to validate if field is empty
         function checkRequiredField(input) {
-            var validationMessage = "This field is required.";  // Default message
-            var inputType = $(input).attr('type');  // Get the type of the input
-            var value = input.value.trim();  // Get the value of the input
+            var validationMessage = "This field is required."; // Default message
+            var inputType = $(input).attr('type'); // Get the type of the input
+            var value = input.value.trim(); // Get the value of the input
 
             // Clear any previous error messages
             $(input).removeClass('is-invalid');
@@ -833,7 +914,7 @@
             // Check if the input is empty
             if (!value) {
                 $(input).addClass('is-invalid');
-                $(input).siblings('.invalid-feedback').text(validationMessage);  // Show required field message
+                $(input).siblings('.invalid-feedback').text(validationMessage); // Show required field message
                 return;
             }
 
@@ -849,7 +930,7 @@
                 $(input).siblings('.invalid-feedback').text('Text should be at least 3 characters long.');
             } else {
                 $(input).removeClass('is-invalid');
-                $(input).siblings('.invalid-feedback').text('');  // Clear any error messages
+                $(input).siblings('.invalid-feedback').text(''); // Clear any error messages
             }
             // if (!input.value.trim()) {
             //     $(input).addClass('is-invalid');
@@ -926,10 +1007,10 @@
         }
 
         // shows social icon and text in preview
-        $(document).on('input','.display_text', function(){
+        $(document).on('input', '.display_text', function() {
             var display_text = $(this).val();
             var fieldCounter = $(this).data('fieldcounter');
-            var outputClass = '.label_data_'+fieldCounter;
+            var outputClass = '.label_data_' + fieldCounter;
 
             $(outputClass).text(display_text);
         });
@@ -951,7 +1032,7 @@
         //display area with formatted input values
         $(document).on('input', `.social-input`, function() {
             const fieldCounter = $(this).attr('id').split('_').pop();
-            var outputClass = '.label_data_'+fieldCounter;
+            var outputClass = '.label_data_' + fieldCounter;
             // console.log(outputClass);
 
             var name = $(this).data('name');
@@ -989,7 +1070,7 @@
                     formData.append('file', fileInput);
 
                     $.ajax({
-                        url: '{{route('user.card.card.uploadFile')}}',
+                        url: '{{ route('user.card.card.uploadFile') }}',
                         type: 'POST',
                         data: formData,
                         processData: false,
@@ -1018,7 +1099,7 @@
                         }
                     });
                 }
-            }else if (type === 'phone') {
+            } else if (type === 'phone') {
                 // Assuming you're using an input mask for phone number and country code is stored separately
                 var countryCode = $(`.country-code.input_value_${fieldCounter}`).val();
                 inputValue = `${countryCode} ${inputValue}`;
@@ -1031,7 +1112,7 @@
             var url = $('#input_' + type + '_' + fieldCounter).val();
             // console.log(url);
 
-            var display_text = $('#lable_'+fieldCounter).val();
+            var display_text = $('#lable_' + fieldCounter).val();
             // var display_text_element = $('#lable_' + fieldCounter);
             // var display_text;
             // if (display_text_element.is('select')) {
@@ -1047,8 +1128,8 @@
                 name: name,
                 url: url,
                 display_text: display_text,
-                icon:icon,
-                countryCode:countryCode
+                icon: icon,
+                countryCode: countryCode
             };
             // Store updated sessionData in local storage
             localStorage.setItem('fields', JSON.stringify(fields));
@@ -1059,10 +1140,10 @@
                     fields: fields,
                     _token: $('meta[name="csrf-token"]').attr('content')
                 },
-                success: function (response) {
+                success: function(response) {
                     console.log("Data stored in session successfully:", response);
                 },
-                error: function (xhr, status, error) {
+                error: function(xhr, status, error) {
                     console.error("Error storing data in session:", error);
                 }
             });
@@ -1104,10 +1185,10 @@
                     fields: fields,
                     _token: $('meta[name="csrf-token"]').attr('content')
                 },
-                success: function (response) {
+                success: function(response) {
                     console.log("Data stored in session successfully:", response);
                 },
-                error: function (xhr, status, error) {
+                error: function(xhr, status, error) {
                     console.error("Error storing data in session:", error);
                 }
             });
@@ -1127,10 +1208,10 @@
                     fields: fields,
                     _token: $('meta[name="csrf-token"]').attr('content')
                 },
-                success: function (response) {
+                success: function(response) {
                     console.log("Data stored in session successfully:", response);
                 },
-                error: function (xhr, status, error) {
+                error: function(xhr, status, error) {
                     console.error("Error storing data in session:", error);
                 }
             });
@@ -1153,7 +1234,7 @@
             localStorage.setItem('fields', JSON.stringify(fields));
             console.log("Updated localStorage after removal:", fields);
             $.ajax({
-                url: '{{route('user.card.card.removeFieldFromSession')}}',
+                url: '{{ route('user.card.card.removeFieldFromSession') }}',
                 method: 'POST',
                 data: {
                     fieldCounter: fieldCounter,
@@ -1236,56 +1317,74 @@
         });
     </script>
 
-     <script>
-    //     $(document).ready(function() {
-    //         // When a social button is clicked
-    //         $('.btn-social, .btn-communication, .btn-conferencing, .btn-payment').on('click', function() {
-    //             // Get the data-social attribute of the clicked button
-    //             let socialPlatform = $(this).data('social');
-    //             // Get the text of the button
-    //             let socialName = $(this).find('span').text();
+    <script>
+        //     $(document).ready(function() {
+        //         // When a social button is clicked
+        //         $('.btn-social, .btn-communication, .btn-conferencing, .btn-payment').on('click', function() {
+        //             // Get the data-social attribute of the clicked button
+        //             let socialPlatform = $(this).data('social');
+        //             // Get the text of the button
+        //             let socialName = $(this).find('span').text();
 
-    //             // Display the social platform name in the input field
-    //             $('#social').val(socialName);
+        //             // Display the social platform name in the input field
+        //             $('#social').val(socialName);
 
-    //             // Optionally, log it to the console for debugging
-    //             console.log("Selected platform:", socialPlatform);
+        //             // Optionally, log it to the console for debugging
+        //             console.log("Selected platform:", socialPlatform);
 
-    //             // Additional action can be added here (e.g., AJAX request, UI update, etc.)
-    //         });
+        //             // Additional action can be added here (e.g., AJAX request, UI update, etc.)
+        //         });
 
-    //         // Search functionality to filter social media buttons
-    //         $('#social').on('keyup', function() {
-    //             // Get the search input value
-    //             let searchTerm = $(this).val().toLowerCase();
+        //         // Search functionality to filter social media buttons
+        //         $('#social').on('keyup', function() {
+        //             // Get the search input value
+        //             let searchTerm = $(this).val().toLowerCase();
 
-    //             // Flag to track if any match was found
-    //             let matchFound = false;
+        //             // Flag to track if any match was found
+        //             let matchFound = false;
 
-    //             // Loop through each .social_wrap and check buttons inside it
-    //             $('.social_wrap').each(function() {
-    //                 let sectionMatchFound = false;
-    //                 // Loop through each button inside the current social_wrap
-    //                 $(this).find('.btn-social, .btn-communication, .btn-conferencing, .btn-payment').each(function() {
-    //                     let socialText = $(this).find('span').text().toLowerCase();
+        //             // Loop through each .social_wrap and check buttons inside it
+        //             $('.social_wrap').each(function() {
+        //                 let sectionMatchFound = false;
+        //                 // Loop through each button inside the current social_wrap
+        //                 $(this).find('.btn-social, .btn-communication, .btn-conferencing, .btn-payment').each(function() {
+        //                     let socialText = $(this).find('span').text().toLowerCase();
 
-    //                     if (socialText.includes(searchTerm)) {
-    //                         $(this).closest('li').show();  // Show the list item if match found
-    //                         sectionMatchFound = true;  // Mark that a match was found in this section
-    //                     } else {
-    //                         $(this).closest('li').hide();  // Hide if no match
-    //                     }
-    //                 });
-    //                 // If no match was found in this social_wrap, hide the entire section
-    //                 if (sectionMatchFound) {
-    //                     $(this).show();  // Show the social_wrap if any match is found in it
-    //                 } else {
-    //                     $(this).hide();  // Hide the social_wrap if no matches are found inside
-    //                 }
-    //             });
-    //         });
-    //     });
+        //                     if (socialText.includes(searchTerm)) {
+        //                         $(this).closest('li').show();  // Show the list item if match found
+        //                         sectionMatchFound = true;  // Mark that a match was found in this section
+        //                     } else {
+        //                         $(this).closest('li').hide();  // Hide if no match
+        //                     }
+        //                 });
+        //                 // If no match was found in this social_wrap, hide the entire section
+        //                 if (sectionMatchFound) {
+        //                     $(this).show();  // Show the social_wrap if any match is found in it
+        //                 } else {
+        //                     $(this).hide();  // Hide the social_wrap if no matches are found inside
+        //                 }
+        //             });
+        //         });
+        //     });
+
+
+            // mobile device card preview
+            $('body').on('click', '.cardPreview', function() {
+                $('.offcanvas_mobile').addClass('open');
+                $('body').css({
+                    'overflow': 'hidden',
+                    'margin-right': '16px',
+                });
+            });
+
+            // Close the off-canvas menu
+            $('body').on('click', '.closeButton', function() {
+                $('.offcanvas_mobile').removeClass('open');
+                $('body').css({
+                    'overflow': '',
+                    'margin-right': '0',
+                });
+            });
+
     </script>
-
-
 @endpush

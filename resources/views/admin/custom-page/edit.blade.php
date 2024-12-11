@@ -127,7 +127,7 @@
                                         <div class="col-lg-6">
                                             <div class="form-group">
                                                 <label for="meta_title" class="form-lable">{{ __('main.meta_title') }}
-                                                    <span class="text-danger">*</span> <span class="ml-2 text-info">( {{ __('main.meta_title_hint') }} )</span>
+                                                    <span class="text-danger">*</span> <span class="ml-2 text-info">{{ __('main.meta_title_hint') }}</span>
                                                 </label>
                                                 <input type="text" name="meta_title" id="meta_title" placeholder="{{ __('main.meta_title') }}"
                                                     class="form-control" value="{{ $row->meta_title }}" required>
@@ -143,7 +143,7 @@
                                         <div class="col-12">
                                             <div class="form-group">
                                                 <label for="meta_description" class="form-lable">{{ __('main.meta_description') }}
-                                                    <span class="text-danger">*</span> <span class="ml-2 text-info">( {{ __('main.meta_description_hint') }} )</span>
+                                                    <span class="text-danger">*</span> <span class="ml-2 text-info">{{ __('main.meta_description_hint') }}</span>
                                                 </label>
                                                 <textarea name="meta_description" cols="30" rows="5" id="{{ __('main.meta_description') }}"
                                                     class="form-control" placeholder="Meta Description">{{$row->meta_description}}</textarea>
@@ -161,7 +161,7 @@
 
                                         <div class="col-lg-4">
                                             <div class="form-group">
-                                                <button type="submit" class="btn btn-success">{{__('main.update')}}</button>
+                                                <button type="submit" class="btn btn-primary">{{__('main.update')}}</button>
                                             </div>
                                         </div>
                                     </div>

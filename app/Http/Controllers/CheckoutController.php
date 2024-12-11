@@ -50,6 +50,8 @@ class CheckoutController extends Controller
         $data['og_image']       = $settings->site_logo;
         $data['meta_keywords']  = $settings->seo_keywords;
         $data['shipping_cost']  = $settings->default_shipping_cost;
+        $data['default_payment_fee']  = $settings->default_payment_fee; 
+        $data['default_vat']  = $settings->default_vat;
         $data['countries']  = Country::get();
         $data['cities']  = City::get();
 
@@ -84,7 +86,6 @@ class CheckoutController extends Controller
 
     public function processOrderMethods(Request $request)
     {
-        // dd($request->all());
         // Validate the input data
         $validatedData = $request->validate([
             'shipping_fname' => 'required|string|max:30',
@@ -390,11 +391,15 @@ class CheckoutController extends Controller
             $order->grand_total = $request->grand_total_price;
             $order->order_date = $request->order_date;
             $order->payment_method = $request->payment_method;
+            $order->payment_fee = $request->payment_fee;
+            $order->vat = $request->vat;
 
             if($request->payment_method === "cod"){
                $order->payment_status = 0 ;
+               $order->status = 0 ;
             }else{
                 $order->payment_status = 1 ;
+                $order->status = 5 ;
             }
 
             $order->type = $request->type;

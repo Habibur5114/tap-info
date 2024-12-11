@@ -23,7 +23,7 @@
     </style>
 @endpush
 <div class="card_template sleek_card_preview">
-    <div class="card_preview">
+    <div class="card_preview bg-white">
         <div class="position-relative">
             <div class="cover_photo sleek_cover_photo">
                 <img src="{{ $coverImage ? asset($coverImage) : asset('assets/images/about.jpg') }}" class="cover_img_src img-fluid w-100" alt="Cover">

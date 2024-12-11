@@ -61,13 +61,13 @@
                                                 </td>
                                                 <td>
                                                     @if ($row->status == 1)
-                                                        <span class="badge badge-success">{{ __('main.active') }}</span>
+                                                        <span class="text-success pl-2">{{ __('main.active') }}</span>
                                                     @else
-                                                        <span class="badge badge-danger">{{ __('main.inactive') }}</span>
+                                                        <span class="text-danger pl-2">{{ __('main.inactive') }}</span>
                                                     @endif
                                                 </td>
                                                 <td>
-                                                    <div class="dropdown">
+                                                    <div class="dropdown pl-2">
                                                         <button class="btn btn-xs btn-secondary dropdown-toggle btn-sm"
                                                             type="button" data-toggle="dropdown" aria-expanded="false">
                                                             {{ __('main.actions') }}

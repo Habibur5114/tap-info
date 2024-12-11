@@ -53,7 +53,7 @@
                                                     <div class="col-lg-12">
                                                         <video
                                                             src="{{ asset($home->home_video) ?? asset('assets/default.png') }}"
-                                                            width="400" height="200" controls autoplay muted loop
+                                                            width="100%" height="200" controls autoplay muted loop
                                                             controls></video>
                                                         <div class="mb-3">
                                                             <label class="form-label">{{ __('main.banner_vedio') }}</label>
@@ -159,9 +159,8 @@
                                             </div>
                                             <div class="card-body">
                                                 <div>
-                                                    <div class="col-lg-12 mt-5 mb-5">
-                                                        <img src="{{ asset($home->intro_video_thumb) ?? asset('assets/default.png') }}"
-                                                        height="50" width="350" />
+                                                    <div class="col-lg-12 mt-3 mb-3 mt-md-5 mb-md-5">
+                                                        <img class="img-fluid" src="{{ asset($home->intro_video_thumb) ?? asset('assets/default.png') }}" />
                                                     <div class="mt-3">
                                                         <label
                                                             class="form-label">{{ __('main.intro_vedio_thumb') }}</label>
@@ -170,10 +169,10 @@
                                                             accept=".png,.jpg,.jpeg,.gif,.svg,.webp" />
                                                     </div>
                                                     </div>
-                                                    <div class="col-lg-12 mt-5 mb-5">
+                                                    <div class="col-lg-12 mt-3 mb-3 mt-md-5 mb-md-5">
                                                         <video
                                                             src="{{ asset($home->intro_video) ?? asset('assets/default.png') }}"
-                                                            width="400" height="200" controls autoplay muted loop
+                                                            width="100%" height="200" controls autoplay muted loop
                                                             controls></video>
                                                         <div class="mt-3">
                                                             <label class="form-label">{{ __('main.intro_vedio') }}</label>
@@ -204,9 +203,8 @@
                                                                 placeholder="{{ __('main.promotional_vedio_title') }}..." required>
                                                         </div>
                                                     </div>
-                                                    <div class="col-lg-12 mt-5 mb-5">
-                                                        <img src="{{ asset($home->promotion_video_thumb) ?? asset('assets/default.png') }}"
-                                                            height="50" width="350" />
+                                                    <div class="col-lg-12 mt-3 mb-3 mt-md-5 mb-md-5">
+                                                        <img class="img-fluid" src="{{ asset($home->promotion_video_thumb) ?? asset('assets/default.png') }}" />
                                                         <div class="mt-3">
                                                             <label
                                                                 class="form-label">{{ __('main.promotional_vedio_thumb') }}</label>
@@ -216,10 +214,10 @@
                                                                 accept=".png,.jpg,.jpeg,.gif,.svg,.webp" />
                                                         </div>
                                                     </div>
-                                                    <div class="col-lg-12 mt-5 mb-5">
+                                                    <div class="col-lg-12 mt-3 mb-3 mt-md-5 mb-md-5">
                                                         <video
                                                             src="{{ asset($home->promotion_video) ?? asset('assets/default.png') }}"
-                                                            width="400" height="200" controls autoplay muted loop
+                                                            width="100%" height="200" controls autoplay muted loop
                                                             controls></video>
                                                         <div class="mt-3">
                                                             <label class="form-label">{{ __('main.promotional_vedio') }}</label>
@@ -252,9 +250,8 @@
                                                                 required>
                                                         </div>
                                                     </div>
-                                                    <div class="col-lg-12 mt-5 mb-5">
-                                                        <img src="{{ asset($home->cont1_image1) ?? asset('assets/default.png') }}"
-                                                            height="100" width="100" />
+                                                    <div class="col-lg-12 mt-3 mb-3 mt-md-5 mb-md-5">
+                                                        <img class="img-fluid" src="{{ asset($home->cont1_image1) ?? asset('assets/default.png') }}" />
                                                         <div class="mt-3">
                                                             <label
                                                                 class="form-label">{{ __('main.content1_image1') }}</label>
@@ -264,9 +261,8 @@
                                                                 accept=".png,.jpg,.jpeg,.gif,.svg,.webp" />
                                                         </div>
                                                     </div>
-                                                    <div class="col-lg-12 mt-5 mb-5">
-                                                        <img src="{{ asset($home->cont1_image2) ?? asset('assets/default.png') }}"
-                                                            height="100" width="100" />
+                                                    <div class="col-lg-12 mt-3 mb-3 mt-md-5 mb-md-5">
+                                                        <img class="img-fluid" src="{{ asset($home->cont1_image2) ?? asset('assets/default.png') }}" />
                                                         <div class="mt-3">
                                                             <label
                                                                 class="form-label">{{ __('main.content1_image2') }}</label>
@@ -289,9 +285,8 @@
                                                                 required>
                                                         </div>
                                                     </div>
-                                                    <div class="col-lg-12 mt-5 mb-5">
-                                                        <img src="{{ asset($home->cont2_image1) ?? asset('assets/default.png') }}"
-                                                            height="100" width="100" />
+                                                    <div class="col-lg-12 mt-3 mb-3 mt-md-5 mb-md-5">
+                                                        <img class="img-fluid" src="{{ asset($home->cont2_image1) ?? asset('assets/default.png') }}" />
                                                         <div class="mt-3">
                                                             <label
                                                                 class="form-label">{{ __('main.cont2_image1') }}</label>
@@ -301,9 +296,8 @@
                                                                 accept=".png,.jpg,.jpeg,.gif,.svg,.webp" />
                                                         </div>
                                                     </div>
-                                                    <div class="col-lg-12 mt-5 mb-5">
-                                                        <img src="{{ asset($home->cont2_image2) ?? asset('assets/default.png') }}"
-                                                            height="100" width="100" />
+                                                    <div class="col-lg-12 mt-3 mb-3 mt-md-5 mb-md-5">
+                                                        <img class="img-fluid" src="{{ asset($home->cont2_image2) ?? asset('assets/default.png') }}"/>
                                                         <div class="mt-3">
                                                             <label
                                                                 class="form-label">{{ __('main.cont2_image2') }}</label>
@@ -327,8 +321,7 @@
                                             <div class="card-body">
                                                 <div>
                                                     <div class="col-lg-12 mb-5">
-                                                        <img src="{{ asset($home->customer_review_image) ?? asset('assets/default.png') }}"
-                                                            height="100" width="100" />
+                                                        <img class="img-fluid" src="{{ asset($home->customer_review_image) ?? asset('assets/default.png') }}" />
                                                         <div class="mt-3">
                                                             <label
                                                                 class="form-label">{{ __('main.image') }}</label>
@@ -363,8 +356,7 @@
                                             <div class="card-body">
                                                 <div>
                                                     <div class="col-lg-12 mb-5">
-                                                        <img src="{{ asset($home->create_card_image) ?? asset('assets/default.png') }}"
-                                                            height="100" width="100" />
+                                                        <img class="img-fluid" src="{{ asset($home->create_card_image) ?? asset('assets/default.png') }}" />
                                                         <div class="mt-3">
                                                             <label
                                                                 class="form-label">{{ __('main.image') }}</label>

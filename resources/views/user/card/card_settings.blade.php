@@ -7,8 +7,10 @@
 
 @push('style')
     <style>
-        body {
-            overflow: hidden;
+        @media screen and (min-width:992px) {
+            body {
+                overflow: hidden;
+            }
         }
 
         .tooltip-inner {
@@ -38,6 +40,106 @@
             border-color: #9C27B0;
             background-color: #9C27B0;
         }
+
+        .card_shape .form-check-input[type="radio"]:checked+.form-check-label {
+            color: var(--selected-color, #7239d6);
+            border-color: var(--selected-border-color, #7239d6);
+        }
+
+        .card_shape .form-check-label {
+            color: var(--bg-primary);
+
+        }
+
+        .social_links ul li a i {
+            background: var(--selected-color, #7239d6);
+        }
+
+        .morder_card {
+            min-height: 200px;
+            background: #fff;
+            inset: 0px;
+            clip-path: polygon(0px 0px, 100% 0px, 100% calc(100% - 7rem), 0px 100%);
+        }
+
+        .card_preview .morder_card_logo {
+            float: right;
+            margin-top: -146px;
+            top: 0;
+            right: 13px;
+        }
+
+        .card_preview .morder_card_logo img {
+            width: 130px;
+            border-radius: 100px;
+            padding: 0;
+        }
+
+        .sleek_cover_photo {
+            inset: 0px;
+            clip-path: circle(100% at 50% 0%);
+            position: relative;
+        }
+
+        .sleek_profile_info {
+            background: #fff;
+            margin: 0px 33px;
+            text-align: center;
+            border-radius: 11px;
+            padding: 10px 15px;
+            margin-top: -64px;
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .card_preview .sleek_card_logo {
+            top: inherit;
+        }
+
+        @media screen and (max-width:991px) {
+            .card_template {
+                height: 890px;
+                max-width: 25rem;
+            }
+
+            .offcanvas_mobile {
+                position: fixed;
+                top: 60px;
+                left: -100%;
+                opacity: 0;
+                z-index: 5;
+                background: #eaeaea;
+                height: 100%;
+                transition: left 0.3s ease-out, opacity 0.3s ease-out;
+            }
+
+            .closeButton {
+                position: absolute;
+                right: 1px;
+                top: 18px;
+                background: #fff;
+                width: 26px;
+                height: 30px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                border-radius: 4px;
+                z-index: 99;
+                cursor: pointer;
+            }
+
+            .offcanvas_mobile.open {
+                left: 0;
+                opacity: 1;
+            }
+        }
+
+        @media screen and (max-width:575px){
+            .card_preview .morder_card_logo img {
+                max-width: 100px;
+            }
+        }
+
     </style>
 @endpush
 
@@ -49,7 +151,32 @@
                 {{-- --------------------- Card Preview---------------------- --}}
                 <div class="col-lg-5 col-xl-3">
                     <div class="card-preview">
-
+                        <div class="bg-white px-3 py-3 d-block d-lg-none">
+                            <button class="btn btn-light cardPreview text-sm">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" class="lucide lucide-log-out">
+                                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                                    <polyline points="16 17 21 12 16 7" />
+                                    <line x1="21" x2="9" y1="12" y2="12" />
+                                </svg>
+                                <span>Card Preview</span>
+                            </button>
+                        </div>
+                        <div class="offcanvas_mobile">
+                            <div class="closeButton d-inline-flex d-lg-none">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" class="lucide lucide-arrow-left-to-line">
+                                    <path d="M3 19V5" />
+                                    <path d="m13 6-6 6 6 6" />
+                                    <path d="M7 12h14" />
+                                </svg>
+                            </div>
+                            {{-- @include('user.card.card_settings.template1') --}}
+                            {{-- @include('user.card.card_settings.template2') --}}
+                            @include('user.card.card_settings.template3')
+                        </div>
                     </div>
                 </div>
                 {{-- --------------------- Card Form---------------------- --}}
@@ -70,7 +197,6 @@
                                                 aria-controls="nav-setting" aria-selected="false">
                                                 Settings
                                             </button>
-
                                         </div>
                                     </nav>
                                 </div>
@@ -102,9 +228,9 @@
                                             </button>
                                             <a href="#" class="btn btn-primary">
                                                 <svg class="mr-2" xmlns="http://www.w3.org/2000/svg" width="16"
-                                                    height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                                                    class="lucide lucide-pencil">
+                                                    height="16" viewBox="0 0 24 24" fill="none"
+                                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                                    stroke-linejoin="round" class="lucide lucide-pencil">
                                                     <path
                                                         d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" />
                                                     <path d="m15 5 4 4" />
@@ -553,13 +679,22 @@
                                                                 <div class="d-flex align-items-center mb-4">
                                                                     <div class="mr-5">
                                                                         <div class="selectedImage">
-                                                                            <img src="{{ asset('assets/default.png') }}" width="80" class="rounded" alt="default image">
+                                                                            <img src="{{ asset('assets/default.png') }}"
+                                                                                width="80" class="rounded"
+                                                                                alt="default image">
                                                                         </div>
                                                                     </div>
                                                                     <div class="">
                                                                         <button type="button"
                                                                             class="btn btn-light text-sm d-flex align-items-center">
-                                                                            <svg class="mr-2" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus">
+                                                                            <svg class="mr-2"
+                                                                                xmlns="http://www.w3.org/2000/svg"
+                                                                                width="16" height="16"
+                                                                                viewBox="0 0 24 24" fill="none"
+                                                                                stroke="currentColor" stroke-width="2"
+                                                                                stroke-linecap="round"
+                                                                                stroke-linejoin="round"
+                                                                                class="lucide lucide-plus">
                                                                                 <path d="M5 12h14" />
                                                                                 <path d="M12 5v14" />
                                                                             </svg>
@@ -568,7 +703,8 @@
                                                                     </div>
                                                                 </div>
 
-                                                                <div class="rounded bg-light p-2" style="max-width:198px;">
+                                                                <div class="rounded bg-light p-2"
+                                                                    style="max-width:198px;">
                                                                     {!! QrCode::size(180)->generate(route('card.preview', $card->url_alias)) !!}
                                                                 </div>
 
@@ -776,6 +912,24 @@
                 $(this).closest('.tracking_field').remove();
             });
 
+
+            // mobile device card preview
+            $('body').on('click', '.cardPreview', function() {
+                $('.offcanvas_mobile').addClass('open');
+                $('body').css({
+                    'overflow': 'hidden',
+                    'margin-right': '16px',
+                });
+            });
+
+            // Close the off-canvas menu
+            $('body').on('click', '.closeButton', function() {
+                $('.offcanvas_mobile').removeClass('open');
+                $('body').css({
+                    'overflow': '',
+                    'margin-right': '0',
+                });
+            });
 
 
 

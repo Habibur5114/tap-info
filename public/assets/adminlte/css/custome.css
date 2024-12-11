@@ -1,11 +1,62 @@
-.sidebar-dark-primary .nav-sidebar>.nav-item>.nav-link.active,
-.sidebar-light-primary .nav-sidebar>.nav-item>.nav-link.active {
-    background-color: #353f8a !important;
-    color: #fff;
+.sidebar-dark-primary .nav-sidebar>.nav-item>.nav-link.active, .sidebar-light-primary .nav-sidebar>.nav-item>.nav-link.active {
+    background-color: #8a2be2 !important;
+    color: #fff !important;
 }
-
+.sidebar {
+    background: #ffffff;
+    border-right: 1px solid #DDD;
+    background: linear-gradient(130deg, #f2e4ff, #ffffff);
+}
 .elevation-4 {
     box-shadow: none !important;
+}
+
+.content-wrapper {
+    background-color: #f5f7fa !important;
+}
+
+.nav-sidebar .nav-item>.nav-link {
+    color: #212121 !important;
+    font-size: 15px;
+    margin-bottom: 5px;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+
+.nav-sidebar .nav-treeview>.nav-item>.nav-link>.nav-icon {
+    font-size: 13px;
+}
+
+.nav-sidebar .nav-item>.nav-link:hover {
+    color: #8a2be2 !important;
+    background: #8a2be217 !important;
+}
+
+.nav.nav-treeview .nav-link.active {
+    color: #8a2be2 !important;
+}
+
+
+
+.card-title{
+    float:inherit !important;
+}
+
+.btn-primary {
+    background: #8a2be2;
+    border-color: #8a2be2;
+}
+
+.btn-primary:hover{
+    background: #701bbe !important;
+    border-color: #701bbe !important;
+}
+
+.nav-sidebar .nav-item>.nav-link .right {
+    font-size: 13px;
+    right: 9px;
+    top: 14px;
 }
 
 [class*=sidebar-dark-] {
@@ -13,8 +64,7 @@
 }
 
 .nav-sidebar .nav-item>.nav-link {
-    font-size: 17px;
-    color: #eee;
+    font-size: 16px;
 }
 
 [class*=sidebar-dark] .brand-link {
@@ -45,7 +95,15 @@ div#dataTables_filter input[type="search"] {
     border: 1px solid #CCC;
     height: 31px;
     border-radius: 50px;
-    padding: 4px 7px;
+    padding: 12px 12px;
+}
+
+select[name="dataTables_length"] {
+    padding: 4px 12px;
+    border: 1px solid #EEE;
+    border-radius: 2px;
+    outline: none !important;
+    box-shadow: none !important;
 }
 
 div#dataTables_info {
@@ -471,9 +529,8 @@ body:not(.layout-fixed) .main-sidebar {
 
 /* Image upload file design */
 .profile-pic {
-    width: 200px;
-    max-height: 200px;
-    display: inline-block;
+    width: 130px;
+    height: 130px;
 }
 
 .file-upload {
@@ -490,6 +547,10 @@ body:not(.layout-fixed) .main-sidebar {
     /* top: 72px; */
 }
 
+.nav-link.active {
+    color: #8a2be2 !important;
+    background: #8a2be217 !important;
+}
 /* img {
     max-width: 100%;
     height: auto;

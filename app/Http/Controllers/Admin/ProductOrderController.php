@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Models\Order;
 use App\Models\Setting;
 use Illuminate\Http\Request;
+use Brian2694\Toastr\Facades\Toastr;
+use DB;
 
 class ProductOrderController extends Controller
 {
@@ -43,5 +45,23 @@ class ProductOrderController extends Controller
         $data['phone']       = $settings->phone_no;
 
         return view('admin.order.invoice', $data);
+    }
+
+    public function  update(Request $request, $id)
+    {
+        DB::beginTransaction();
+        try {
+            $order = Order::find($id);
+            $order->status = $request->status;
+            $order->payment_status = $request->payment_status;
+            $order->save();
+        } catch (\Exception $e) {
+            DB::rollback();
+            Toastr::error(__('main.update_error'), 'Error', ["positionClass" => "toast-top-center"]);
+            return redirect()->back();
+        }
+        DB::commit();
+        Toastr::success(__('main.update_sucsess'), 'Success', ["positionClass" => "toast-top-center"]);
+        return redirect()->back();
     }
 }

@@ -10,8 +10,10 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/css/intlTelInput.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
     <style>
-        body {
-            overflow: hidden;
+        @media screen and (min-width:992px) {
+            body {
+                overflow: hidden;
+            }
         }
 
         .card_shape .form-check-input[type="radio"]:checked+.form-check-label {
@@ -43,6 +45,46 @@
             padding: 0;
             background: #f4f4f4;
         }
+        @media screen and (max-width:991px) {
+            .card_template {
+                height: 890px;
+                max-width: 25rem;
+            }
+
+            .offcanvas_mobile {
+                position: fixed;
+                top: 60px;
+                left: -100%;
+                opacity: 0;
+                z-index: 5;
+                background: #eaeaea;
+                height: 100%;
+                transition: left 0.3s ease-out, opacity 0.3s ease-out;
+            }
+
+            .closeButton {
+                position: absolute;
+                right: 1px;
+                top: 18px;
+                background: #fff;
+                width: 26px;
+                height: 30px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                border-radius: 4px;
+                z-index: 99;
+                cursor: pointer;
+            }
+
+            .offcanvas_mobile.open {
+                left: 0;
+                opacity: 1;
+            }
+        }
+
+
+
     </style>
 @endpush
 @php
@@ -60,25 +102,49 @@
         <div class="container-fluid p-0">
             <div class="row no-gutters">
                 {{-- --------------------- Card Preview---------------------- --}}
-                <div class="col-lg-5 col-xl-3 d-none d-lg-block">
-                    <div id="classic_card_preview"
+                <div class="col-lg-5 col-xl-3">
+                    <div class="bg-white px-3 py-3 d-block d-lg-none">
+                        <button class="btn btn-light cardPreview text-sm">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-log-out">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                                <polyline points="16 17 21 12 16 7" />
+                                <line x1="21" x2="9" y1="12" y2="12" />
+                            </svg>
+                            <span>Card Preview</span>
+                        </button>
+                    </div>
+                    <div class="offcanvas_mobile">
+                        <div class="closeButton d-inline-flex d-lg-none">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-arrow-left-to-line">
+                                <path d="M3 19V5" />
+                                <path d="m13 6-6 6 6 6" />
+                                <path d="M7 12h14" />
+                            </svg>
+                        </div>
+                        <div id="classic_card_preview"
                         class="card-preview {{ $selectedCardShape == '1' ? 'd-block' : '' }} {{ $selectedCardShape == null ? 'd-block' : 'd-none' }}">
-                        @include('user.card.template.card_edit.classic_card_preview')
+                            @include('user.card.template.card_edit.classic_card_preview')
+                        </div>
+                        <div id="modern_card_preview" class="card-preview {{ $selectedCardShape == '2' ? 'd-block' : '' }}"
+                            style="display: none;">
+                            @include('user.card.template.card_edit.modern_card_preview')
+                        </div>
+                        <div id="sleek_card_preview" class="card-preview {{ $selectedCardShape == '3' ? 'd-block' : '' }}"
+                            style="display: none;">
+                            @include('user.card.template.card_edit.sleek_card_preview')
+                        </div>
                     </div>
-                    <div id="modern_card_preview" class="card-preview {{ $selectedCardShape == '2' ? 'd-block' : '' }}"  style="display: none;">
-                        @include('user.card.template.card_edit.modern_card_preview')
-                    </div>
-                    <div id="sleek_card_preview" class="card-preview {{ $selectedCardShape == '3' ? 'd-block' : '' }}"
-                        style="display: none;">
-                        @include('user.card.template.card_edit.sleek_card_preview')
-                    </div>
-
                 </div>
                 {{-- --------------------- Card Form---------------------- --}}
                 <div class="col-lg-7 col-xl-9">
-                    <form action="{{ route('user.card.update', $card->url_alias) }}" method="post" enctype="multipart/form-data">
+                    <form action="{{ route('user.card.update', $card->url_alias) }}" method="post"
+                        enctype="multipart/form-data">
                         @csrf
-                        <input type="hidden" name="card_id" value="{{$card->id}}" id="card_id">
+                        <input type="hidden" name="card_id" value="{{ $card->id }}" id="card_id">
                         <div class="position-relative">
                             <div class="card_tabs bg-white shadow-sm pt-3">
                                 <nav>
@@ -440,9 +506,9 @@
             $('#crop').on('click', function() {
                 if (cropper) {
                     var width = currentImagePreview.attr('id') === 'avatar' ? 160 :
-                    500; // Width for profile image and cover photo
+                        500; // Width for profile image and cover photo
                     var height = currentImagePreview.attr('id') === 'avatar' ? 160 :
-                    375; // Height for profile image and cover photo
+                        375; // Height for profile image and cover photo
                     var canvas = cropper.getCroppedCanvas({
                         width: width,
                         height: height,
@@ -470,7 +536,7 @@
                         data: {
                             image_data: croppedImageDataUrl,
                             image_type: currentImagePreview.attr(
-                            'id'),
+                                'id'),
                             _token: $('meta[name="csrf-token"]').attr('content')
                         },
                         success: function(response) {
@@ -490,7 +556,7 @@
                 var $imgPreview = $formGroup.find('img');
                 var defaultImgSrc = "{{ asset('assets/images/icons/plus.svg') }}";
                 var imageType = $imgPreview.attr('id');
-                var card_id = {{$card->id}};
+                var card_id = {{ $card->id }};
 
                 if (!confirm('Are you sure you want to remove this image?')) {
                     return;
@@ -967,10 +1033,10 @@
                     id: id,
                     _token: $('meta[name="csrf-token"]').attr('content')
                 },
-                success: function (response) {
+                success: function(response) {
                     console.log("Field removed from database successfully:", response);
                 },
-                error: function (xhr, status, error) {
+                error: function(xhr, status, error) {
                     console.error("Error removing field from database:", error);
                 }
             });
@@ -1081,7 +1147,7 @@
                 }
             } else if (type === 'phone') {
                 inputValue = `${countryCode} ${inputValue}`;
-            }else if (type === 'pdf') {
+            } else if (type === 'pdf') {
                 const fileInput = this.files[0];
                 inputValue = inputValue.replace(/^C:\\fakepath\\/, '');
                 if (fileInput) {
@@ -1124,7 +1190,7 @@
 
 
             if (type !== 'pdf') {
-            saveFieldData();
+                saveFieldData();
             }
 
             function saveFieldData() {
@@ -1132,7 +1198,7 @@
                     url: '{{ route('user.card.addField') }}',
                     method: 'POST',
                     data: {
-                        cardId:cardId,
+                        cardId: cardId,
                         id: id,
                         socialFieldId: socialFieldId,
                         name: name,
@@ -1328,6 +1394,7 @@
                 }
             });
         }
+
         function removeFromLocalStorage(fieldCounter) {
             let fields = JSON.parse(localStorage.getItem('fields')) || {};
             delete fields[fieldCounter];
@@ -1355,13 +1422,15 @@
 
                 update: function(event, ui) {
                     // Get the updated order of elements by data-id
-                    var sortedIDs = $("#sortable").sortable("toArray", { attribute: "data-id" });
+                    var sortedIDs = $("#sortable").sortable("toArray", {
+                        attribute: "data-id"
+                    });
 
                     console.log("New Order of IDs: ", sortedIDs);
 
                     // Optional: Send the sorted IDs to the server via AJAX
                     $.ajax({
-                        url: '{{route('user.card.updateOrder')}}',
+                        url: '{{ route('user.card.updateOrder') }}',
                         method: 'POST',
                         data: {
                             order: sortedIDs,
@@ -1383,7 +1452,6 @@
 
 
         // storeLocalStorageToSession();
-
     </script>
 
     <script>
@@ -1412,5 +1480,26 @@
                 });
             });
         });
+
+
+            // mobile device card preview
+                $('body').on('click', '.cardPreview', function() {
+                $('.offcanvas_mobile').addClass('open');
+                $('body').css({
+                    'overflow': 'hidden',
+                    'margin-right': '16px',
+                });
+            });
+
+            // Close the off-canvas menu
+            $('body').on('click', '.closeButton', function() {
+                $('.offcanvas_mobile').removeClass('open');
+                $('body').css({
+                    'overflow': '',
+                    'margin-right': '0',
+                });
+            });
+
+
     </script>
 @endpush

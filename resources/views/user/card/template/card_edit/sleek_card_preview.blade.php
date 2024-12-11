@@ -23,12 +23,12 @@
     </style>
 @endpush
 <div class="card_template sleek_card_preview">
-    <div class="card_preview">
+    <div class="card_preview bg-white">
         <div class="position-relative">
             <div class="cover_photo sleek_cover_photo"
-                            @if (!$card->cover_image && !$coverImage)
-                                style="height: 315px; background: {{$card->card_color}}"
-                            @endif>
+                @if (!$card->cover_image && !$coverImage)
+                    style="height: 315px; background: {{$card->card_color}}"
+                @endif>
                 @if ($card->cover_image || $coverImage)
                     <img src="{{ $coverImage ? asset($coverImage) : asset($card->cover_image) }}" class="cover_img_src img-fluid w-100" alt="Cover">
                 @endif

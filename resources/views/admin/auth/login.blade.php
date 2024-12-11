@@ -34,11 +34,9 @@
     }
 
     .form-control {
-        height: 50px;
-        border: 1px solid #888;
-        font-size: 14px;
-        border-radius: 12px;
-        font-family: 'Raleway', sans-serif;
+        border: 1px solid #c5c5c5;
+        font-size: 15px;
+        border-radius: 5px;
         font-weight: 500;
         outline: none !important;
         box-shadow: none !important;
@@ -47,16 +45,9 @@
     .form-control::placeholder {
         color: #BBB;
     }
-
-    body {
-        background-size: cover;
-        background-position: center;
-        background-repeat: no-repeat;
-        background-attachment: fixed;
-    }
 </style>
 
-<body style="background:#353f8a">
+<body style="background:#ececec">
     <!--  SignIn  -->
     <div class="">
         <div class="container">
@@ -70,12 +61,13 @@
                                     <img src="{{ getLogo($setting->site_logo) }}" width="150" alt="logo">
                                 </a>
                             </div>
-                            
+
                             <div class="mb-3">
                                 <label for="email" class="form-label">{{ __('auth.login.admin_email') }}</label>
                                 <input type="email" name="email" id="email"
                                     class="form-control @error('email') is-invalid @enderror"
-                                    value="{{ old('email') }}" placeholder="{{__('auth.placeholder.enter_your_email')}}" required>
+                                    value="{{ old('email') }}"
+                                    placeholder="{{ __('auth.placeholder.enter_your_email') }}" required>
                                 @error('email')
                                     <span class="invalid-feedback" role="alert">
                                         <strong>{{ $message }}</strong>
@@ -86,7 +78,7 @@
                                 <label for="password" class="form-label">{{ __('auth.login.admin_password') }}</label>
                                 <input type="password" name="password" id="password"
                                     class="form-control @error('password') is-invalid @enderror"
-                                    placeholder="{{__('auth.placeholder.enter_your_password')}}" required>
+                                    placeholder="{{ __('auth.placeholder.enter_your_password') }}" required>
                                 @error('password')
                                     <span class="invalid-feedback" role="alert">
                                         <strong>{{ $message }}</strong>

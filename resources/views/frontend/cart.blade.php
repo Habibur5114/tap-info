@@ -36,9 +36,13 @@
 @endpush
 @php
     $lang = checkFrontLanguageSession() ?? geDefaultLanguage()->iso_code;
-    if ($carts->sum(fn($cart) => $cart['price'] * $cart['quantity']) == 0) {
+    $total_price = $carts->sum(fn($cart) => $cart['price'] * $cart['quantity']);
+    $vat_amount = ($total_price * $default_vat) / 100;
+    if ($total_price == 0) {
         $shipping_cost = 0;
     }
+    $grand_total = $total_price + $shipping_cost + $vat_amount;
+
 @endphp
 @section('content')
     <!-- ======================= breadcrumb start  ============================ -->
@@ -139,7 +143,16 @@
                                         </h5>
                                         <h5>{{ getCurrencySymbol() }}
                                             <sapn class="total-price">
-                                                {{ number_format($carts->sum(fn($cart) => $cart['price'] * $cart['quantity']), 2) }}
+                                                {{ number_format($total_price, 2) }}
+                                            </sapn>
+                                        </h5>
+                                    </div>
+
+                                    <div class="d-flex justify-content-between mb-4">
+                                        <h5 class="text-uppercase mb-3">Vat({{ $default_vat }}%)</h5>
+                                        <h5 class=" mb-3">{{ getCurrencySymbol() }}
+                                            <sapn class="vat-amount">
+                                                {{ number_format($vat_amount, 2) ?? 0.0 }}
                                             </sapn>
                                         </h5>
                                     </div>
@@ -166,8 +179,8 @@
                                     <div class="d-flex justify-content-between mb-5">
                                         <h5 class="text-uppercase">Total price</h5>
                                         <h5>{{ getCurrencySymbol() }}
-                                            <sapn class="sub-total-price">
-                                                {{ number_format($carts->sum(fn($cart) => $cart['price'] * $cart['quantity']) + $shipping_cost, 2) }}
+                                            <sapn class="grand-total-price">
+                                                {{ number_format($grand_total, 2) }}
                                             </sapn>
                                         </h5>
                                     </div>
@@ -233,9 +246,17 @@
                                 $('.total-price').text(
                                     `${parseFloat(response.total_price).toFixed(2)}`
                                 );
-                                $('.sub-total-price').text(
+
+                                // Update VAT amount
+                                $('.vat-amount').text(
+                                    `${parseFloat(response.vat_amount).toFixed(2)}`
+                                );
+
+                                // Update grand total 
+                                $('.grand-total-price').text(
                                     (parseFloat(response.total_price) +
-                                        parseFloat('{{ $shipping_cost }}'))
+                                        parseFloat('{{ $shipping_cost }}') +
+                                        parseFloat(response.vat_amount))
                                     .toFixed(2)
                                 );
 
@@ -267,9 +288,17 @@
                         $('.total-price').text(
                             `${parseFloat(response.total_price).toFixed(2)}`
                         );
-                        $('.sub-total-price').text(
+
+                        // Update VAT amount
+                        $('.vat-amount').text(
+                            `${parseFloat(response.vat_amount).toFixed(2)}`
+                        );
+
+                        // Update grand total
+                        $('.grand-total-price').text(
                             (parseFloat(response.total_price) + parseFloat(
-                                '{{ $shipping_cost }}')).toFixed(2)
+                                '{{ $shipping_cost }}') + parseFloat(response.vat_amount))
+                            .toFixed(2)
                         );
                         toastr.success(response.message);
                         // $('#cart-count').text(response.cart_count);

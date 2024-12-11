@@ -79,9 +79,10 @@
                                         <th style="width:10%;">
                                             {{ __('main.order_no') }}</th>
                                         <th style="width:5%;">{{ __('main.qty') }}</th>
-                                        <th style="width:10%;">{{ __('main.discount') }}</th>
+                                        {{-- <th style="width:10%;">{{ __('main.discount') }}</th> --}}
                                         <th style="width:10%;">{{ __('main.total_price') }}</th>
                                         <th style="width:15%;">{{ __('main.payment_method') }}</th>
+                                        <th style="width:10%;">{{ __('main.status') }}</th>
                                         <th style="width:10%;">{{ __('main.payment_status') }}</th>
                                         <th style="width:20%;">{{ __('main.order_date') }}</th>
                                         <th style="width:8%;">{{ __('main.action') }}</th>
@@ -93,11 +94,24 @@
                                             <td>{{ $key + 1 }}</td>
                                             <td>{{ $row->order_number ?? null }}</td>
                                             <td>{{ $row->quantity ?? null }}</td>
-                                            <td>{{ getCurrencySymbol() }}
-                                                {{ number_format($row->discount ?? null, 2) }}</td>
+                                            {{-- <td>{{ getCurrencySymbol() }}
+                                                {{ number_format($row->discount ?? null, 2) }}</td> --}}
                                             <td>{{ getCurrencySymbol() }}
                                                 {{ number_format($row->grand_total ?? null, 2) }}</td>
                                             <td>{{ $row->payment_method == 'cod' ? 'Cash on Delivery' : ucfirst($row->payment_method) }}
+                                            </td>
+                                            <td>
+                                                @if ($row->status == '0')
+                                                    <span class="text-danger">{{ __('main.pending') }}</span>
+                                                @elseif ($row->status == '5')
+                                                    <span class="text-warning">{{ __('main.confirmed') }}</span>
+                                                @elseif ($row->status == '10')
+                                                    <span class="text-info">{{ __('main.shipped') }}</span>
+                                                @elseif ($row->status == '20')
+                                                    <span class="text-purple">{{ __('main.delivered') }}</span>
+                                                @elseif ($row->status == '30')
+                                                    <span class="text-success">{{ __('main.completed') }}</span>
+                                                @endif
                                             </td>
                                             <td>
                                                 {!! $row->payment_status == '1'
