@@ -93,10 +93,10 @@
             <div class="modal-header">
                 <h5 class="modal-title" id="viewContactModalLabel">{{__('main.view_contact')}}</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
+                   <img src="{{ asset('assets/images/icons/close.svg') }}" alt="Close">
                 </button>
             </div>
-            <div class="modal-body">
+            <div class="modal-body p-0">
                 <div id="modal_body"></div>
 
             </div>

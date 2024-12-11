@@ -29,11 +29,11 @@
                                 <table id="dataTables" class="table table-hover jsgrid-table">
                                     <thead>
                                         <tr>
-                                            <th width="5%">SL</th>
-                                            <th width="25%">{{ __('main.image') }}</th>
-                                            <th width="25%">{{ __('main.category_name') }}</th>
-                                            <th width="15%">{{ __('main.published_status') }}</th>
-                                            <th width="15%">{{ __('main.action') }}</th>
+                                            <th>SL</th>
+                                            <th>{{ __('main.image') }}</th>
+                                            <th>{{ __('main.category_name') }}</th>
+                                            <th>{{ __('main.published_status') }}</th>
+                                            <th>{{ __('main.action') }}</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -42,14 +42,14 @@
                                                 <tr>
                                                     <td>{{ $key + 1 }}</td>
                                                     <td>
-                                                        <img src="{{ asset($row->image) }}" alt="" width="200">
+                                                        <img src="{{ asset($row->image) }}" class="rounded" alt="{{ $row->category->name }}" width="120">
                                                     </td>
                                                     <td>{{ $row->category->name }}</td>
                                                     <td>
                                                         @if ($row->status == 1)
-                                                            <span class="badge badge-success">Published</span>
+                                                            <span class="text-success">Published</span>
                                                         @else
-                                                            <span class="badge badge-danger">Unpublished</span>
+                                                            <span class="text-danger">Unpublished</span>
                                                         @endif
 
                                                     </td>

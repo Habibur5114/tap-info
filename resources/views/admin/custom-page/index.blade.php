@@ -45,9 +45,9 @@
                                                 <td>{{ $row->title }}</td>
                                                 <td>
                                                     @if ($row->is_active == 1)
-                                                        <span class="badge badge-success">{{__('main.published')}}</span>
+                                                        <span class="text-success">{{__('main.published')}}</span>
                                                     @else
-                                                        <span class="badge badge-danger">{{__('main.unpublished')}}</span>
+                                                        <span class="text-danger">{{__('main.unpublished')}}</span>
                                                     @endif
                                                 </td>
                                                 <td class="text-center">

@@ -68,7 +68,7 @@
                                     enctype="multipart/form-data">
                                     @csrf
                                     <div class="row">
-                                        <div class="col-lg-6">
+                                        <div class="col-md-5 col-lg-4 col-xl-2">
                                             <div class="form-group">
                                                 <label for="featured"
                                                     class="form-lable">{{ __('main.featured_post') }}</label>
@@ -79,7 +79,7 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="col-lg-6">
+                                        <div class="col-md-5 col-lg-4 col-xl-2">
                                             <div class="row">
                                                 <div class="col-6">
                                                     <div class="form-group">
@@ -96,6 +96,8 @@
                                                 </div>
                                             </div>
                                         </div>
+                                    </div>
+                                    <div class="row">
                                         <div class="col-lg-6">
                                             <div class="form-group">
                                                 <label for="image" class="form-lable">{{ __('main.image') }} <span
@@ -141,8 +143,7 @@
                                         </div>
                                         <div class="col-lg-6">
                                             <div class="form-group">
-                                                <label for="status"
-                                                    class="form-lable">{{ __('main.published_status') }}</label>
+                                                <label for="status" class="form-lable">{{ __('main.published_status') }}</label>
                                                 <select name="status" id="status" class="form-control">
                                                     <option value="1">{{ __('main.published') }}</option>
                                                     <option value="0">{{ __('main.unpublished') }}</option>
@@ -151,8 +152,7 @@
                                         </div>
                                         <div class="col-lg-6">
                                             <div class="form-group" id="help_centers_div">
-                                                <label for="category"
-                                                    class="form-lable">{{ __('main.help_center') }} </label>
+                                                <label for="category" class="form-lable">{{ __('main.help_center') }} </label>
                                                 <select name="help_center_id" id="help_center_id"
                                                     class="form-control">
                                                     <option value="" class="d-none">--
@@ -217,8 +217,9 @@
                                         </div>
                                         <div class="col-lg-4">
                                             <div class="form-group">
-                                                <button type="submit"
-                                                    class="btn btn-primary">{{ __('main.save') }}</button>
+                                                <button type="submit" class="btn btn-primary">
+                                                    {{ __('main.save') }}
+                                                </button>
                                             </div>
                                         </div>
                                     </div>
@@ -232,19 +233,16 @@
         </div>
     </div>
 
-
 @endsection
 @push('script')
     <script src="{{ asset('assets/js/tagify.js') }}"></script>
     <script src="{{ asset('assets/js/tagify.polyfills.min.js') }}"></script>
     <script>
         var input = document.querySelector('.tags');
-        // initialize Tagify on the above input node reference
         var tagify = new Tagify(input, {
             originalInputValueFormat: valuesArr => valuesArr.map(item => item.value).join(',')
         })
     </script>
-
     <script>
         $(document).on('change', '#is_help_center_post', function() {
             if ($(this).is(':checked')) {

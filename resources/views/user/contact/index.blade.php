@@ -301,7 +301,7 @@
                         </svg>
                     </button>
                 </div>
-                <div class="modal-body" id="modal_body">
+                <div class="modal-body p-0" id="modal_body">
                 </div>
             </div>
         </div>

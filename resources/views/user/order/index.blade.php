@@ -104,11 +104,11 @@
                                                 @if ($row->status == '0')
                                                     <span class="text-danger">{{ __('main.pending') }}</span>
                                                 @elseif ($row->status == '5')
-                                                    <span class="text-primary">{{ __('main.confirmed') }}</span>
+                                                    <span class="text-warning">{{ __('main.confirmed') }}</span>
                                                 @elseif ($row->status == '10')
                                                     <span class="text-info">{{ __('main.shipped') }}</span>
                                                 @elseif ($row->status == '20')
-                                                    <span class="text-success">{{ __('main.delivered') }}</span>
+                                                    <span class="text-purple">{{ __('main.delivered') }}</span>
                                                 @elseif ($row->status == '30')
                                                     <span class="text-success">{{ __('main.completed') }}</span>
                                                 @endif

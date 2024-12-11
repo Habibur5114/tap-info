@@ -3,33 +3,7 @@
 @section('faq', 'active')
 @section('title') {{ $data['title'] ?? 'Faq Edit' }} @endsection
 @push('style')
-{{-- <style>
-    .hr-text {
-        display: flex;
-        align-items: center;
-        margin: 2rem 0;
-        font-size: .825rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: .04em;
-        line-height: 1rem;
-        color: #6c7a91;
-        height: 1px;
-    }
-    .hr-text:before {
-        content: "";
-        margin-right: .5rem;
-    }
-    .hr-text:after, .hr-text:before {
-        flex: 1 1 auto;
-        height: 1px;
-        background-color: #dce1e7;
-    }
-    .hr-text:after {
-        content: "";
-        margin-left: .5rem;
-    }
-</style> --}}
+
 @endpush
 @php
     $row = $data['row'];
@@ -74,7 +48,7 @@
                                                         <textarea name="body" class="form-control" style="height: 150px !important;">{{ $row->body }}</textarea>
                                                     </div>
                                                 </div>
-                                                <div class="col-md-4">
+                                                <div class="col-md-6 col-lg-12 col-xl-4">
                                                     <div class="form-group">
                                                         <label for="category_id" class="form-lable">{{__('main.category')}}</label>
                                                         <select name="category_id" id="category_id"  class="form-control" required>
@@ -85,7 +59,7 @@
                                                         </select>
                                                     </div>
                                                 </div>
-                                                <div class="col-md-4">
+                                                <div class="col-md-6 col-lg-12 col-xl-4">
                                                     <div class="form-group">
                                                         <label for="status" class="form-lable">{{__('main.order_number')}}</label>
                                                         <select name="status" id="status" class="form-control">
@@ -94,17 +68,17 @@
                                                         </select>
                                                     </div>
                                                 </div>
-                                                <div class="col-md-4">
+                                                <div class="col-md-6 col-lg-12 col-xl-4">
                                                     <div class="form-group">
                                                         <label for="order_id" class="form-lable">{{__('main.order_number')}}</label>
                                                         <input type="text" name="order_id" id="order_id"
                                                             value="{{ $row->order_id }}" class="form-control">
                                                     </div>
                                                 </div>
-                                            </div>
-                                            <div class="">
-                                                <div class="form-group">
-                                                    <button type="submit" class="btn btn-primary">{{__('main.update')}}</button>
+                                                <div class="col-12">
+                                                    <div class="form-group">
+                                                        <button type="submit" class="btn btn-primary">{{__('main.update')}}</button>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
