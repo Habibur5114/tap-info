@@ -93,13 +93,43 @@
                         <div class="invoice-header">
                             <div>
                                 <h4>{{ __('main.order_details') }}</h4>
-                                <h6 class="text-muted mt-3">Order Number: {{ $orders->order_number }}</h6>
+                                <h6 class="text-muted mt-3">Invoice
+                                    #{{ $orders->order_number }}</h6>
                                 <p class="text-muted">Date: {{ date('M d, Y', strtotime($orders->created_at)) }}</p>
+                                <p class="text-muted">Status: @if ($orders->status == '0')
+                                        <span class="text-danger">{{ __('main.pending') }}</span>
+                                    @elseif ($orders->status == '5')
+                                        <span class="text-warning">{{ __('main.confirmed') }}</span>
+                                    @elseif ($orders->status == '10')
+                                        <span class="text-info">{{ __('main.shipped') }}</span>
+                                    @elseif ($orders->status == '20')
+                                        <span class="text-purple">{{ __('main.delivered') }}</span>
+                                    @elseif ($orders->status == '30')
+                                        <span class="text-success">{{ __('main.completed') }}</span>
+                                    @endif
+                                </p>
                             </div>
-                            {{-- <div>
-                                <p class="mb-0"><strong>Customer Name:</strong> {{ $orders->customer->name }}</p>
-                                <p class="mb-0"><strong>Email:</strong> {{ $orders->customer->email }}</p>
-                            </div> --}}
+                            <div class="text-grey-m2 ">
+                                {{-- <div class="mt-1 mb-2 text-secondary-m1 text-600 text-125">Invoice
+                                    #{{ $orders->order_number }}</div> --}}
+                                <div>
+                                    <span
+                                        class="text-600 text-110 text-blue align-middle">{{ $orders->shipping_fname }}
+                                        {{ $orders->shipping_lname }}</span>
+                                </div>
+                                <div class="text-grey-m2">
+                                    <div class="my-1">{{ $orders->shipping_address }}</div>
+                                    <div class="my-1">{{ $orders->shipping_phone }}</div>
+                                </div>
+                                {{-- <div class=""><span
+                                        class="text-600 text-90">Status:</span>
+                                    @if ($orders->payment_status == 0)
+                                        <b class="text-danger">DUE</b>
+                                    @else
+                                        <b class="text-success">PAID</b>
+                                    @endif
+                                </div> --}}
+                            </div>
                         </div>
 
                         <!-- Invoice Details -->
@@ -109,7 +139,7 @@
                                     <tr>
                                         <th>{{ __('main.image') }}</th>
                                         <th>{{ __('main.product') }}</th>
-                                        <th>{{ __('main.color_code') }}</th>
+                                        <th>{{ __('main.color') }}</th>
                                         <th>{{ __('main.qty') }}</th>
                                         <th>{{ __('main.unit_price') }}</th>
                                         <th>{{ __('main.amount') }}</th>
@@ -122,7 +152,7 @@
                                                     width="100px" alt="">
                                             </td>
                                             <td>{{ $item->product_name ?? 'N/A' }}</td>
-                                            <td>{{ $item->color->color_code ?? 'N/A' }}</td>
+                                            <td>{{ $item->color->name ?? 'N/A' }}</td>
                                             <td>{{ $item->quantity }}</td>
                                             <td>{{ getCurrencySymbol() }} {{ number_format($item->line_price, 2) }}</td>
                                             <td>{{ getCurrencySymbol() }} {{ number_format($item->total_price, 2) }}</td>
@@ -144,31 +174,30 @@
                             </div>
                             <div class="">
                                 <table class="table table-borderless" style="width: auto; margin-left: auto;">
-                                    <tr>
-                                        <td><b>Total:</b></td>
-                                        <td>{{ getCurrencySymbol() }}
+                                    <tr class="p-1">
+                                        <td class="p-1"><b>Total:</b></td>
+                                        <td class="p-1">{{ getCurrencySymbol() }}
                                             {{ number_format($orders->total_price, 2) }}</td>
                                     </tr>
-                                    <tr>
-                                        <td>{{ __('main.vat') }}:</td>
-                                        <td>{{ getCurrencySymbol() }} {{ number_format($orders->vat, 2) }}
+                                    <tr class="p-1">
+                                        <td class="p-1">{{ __('main.vat') }}:</td>
+                                        <td class="p-1">{{ getCurrencySymbol() }} {{ number_format($orders->vat, 2) }}
                                         </td>
                                     </tr>
-                                    <tr>
-                                        <td>{{ __('main.payment_fee') }}:</td>
-                                        <td>{{ getCurrencySymbol() }}
+                                    <tr class="p-1">
+                                        <td class="p-1">{{ __('main.payment_fee') }}:</td>
+                                        <td class="p-1">{{ getCurrencySymbol() }}
                                             {{ number_format($orders->payment_fee, 2) }}</td>
                                     </tr>
-                                    <tr>
-                                        <td>{{ __('main.shipping_cost') }}:</td>
-                                        <td>{{ getCurrencySymbol() }}
-                                            {{ number_format($shipping_fee, 2) }}</td>
-                                    </tr>
-                                    <tr>
-                                        <td><b>{{ __('main.grand_total_price') }}:</b></td>
-                                        <td><b>{{ getCurrencySymbol() }}
-                                                {{ number_format($orders->grand_total, 2) }}</b>
+                                    <tr class="p-1">
+                                        <td class="p-1">{{ __('main.shipping_cost') }}:</td>
+                                        <td class="p-1">{{ getCurrencySymbol() }} {{ number_format($shipping_fee, 2) }}
                                         </td>
+                                    </tr>
+                                    <tr class="p-1">
+                                        <td class="p-1 pt-3"><b>{{ __('main.grand_total') }}:</b></td>
+                                        <td class="p-1 pt-3"><b>{{ getCurrencySymbol() }}
+                                                {{ number_format($orders->grand_total, 2) }}</b></td>
                                     </tr>
                                 </table>
                             </div>
