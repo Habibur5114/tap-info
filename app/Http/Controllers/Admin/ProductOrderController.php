@@ -43,6 +43,7 @@ class ProductOrderController extends Controller
         $data['address']       = $settings->address;
         $data['email']       = $settings->email;
         $data['phone']       = $settings->phone_no;
+        $data['invoice_footer_text']       = $settings->invoice_footer_text;
 
         return view('admin.order.invoice', $data);
     }
@@ -61,7 +62,7 @@ class ProductOrderController extends Controller
             return redirect()->back();
         }
         DB::commit();
-        Toastr::success(__('main.update_sucsess'), 'Success', ["positionClass" => "toast-top-center"]);
+        Toastr::success(__('main.status_update_sucsess'), 'Success', ["positionClass" => "toast-top-center"]);
         return redirect()->back();
     }
 }
