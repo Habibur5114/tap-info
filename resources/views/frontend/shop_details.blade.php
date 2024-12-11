@@ -274,45 +274,13 @@
             <div class="tab-pane fade" id="pills-profile" role="tabpanel" aria-labelledby="pills-profile-tab"
                 tabindex="0">
                 <div class="shop_details_tap">
-                    <p class="mb-3">
-                        Lorem ipsum dolor sit amet consectetur adipisicing elit. In perspiciatis atque possimus
-                        tempore. Amet cum impedit, sequi soluta officia earum eos unde quo quos architecto expedita?
-                        Officia, itaque libero ipsam fugit incidunt ea mollitia fugiat magnam ad cumque, labore
-                        maxime quam? Ducimus ipsa corrupti reiciendis a molestiae non asperiores ipsam?
-                    </p>
-                    <p>
-                        Lorem ipsum dolor, sit amet consectetur adipisicing elit. Voluptatibus pariatur corporis
-                        harum deserunt in! Est dolor doloribus omnis voluptates accusamus praesentium odit veritatis
-                        voluptate impedit eos a, exercitationem repudiandae id minima tempore libero, eveniet eaque
-                        laboriosam iusto dicta quaerat error ad! Atque rerum similique voluptatibus provident vitae
-                        quisquam error eum deleniti maiores omnis unde praesentium quis dolore tempore, porro totam
-                        dolorem perferendis numquam optio, quae deserunt. Amet laboriosam aliquam odio optio numquam
-                        possimus officiis nulla consectetur exercitationem minima voluptate repellat, iusto ipsam
-                        asperiores veniam ipsa ea distinctio dolore modi atque deserunt quam voluptatum perferendis.
-                        Optio esse quidem ratione excepturi doloribus!
-                    </p>
+                    {!! $compatibility !!}
                 </div>
             </div>
             <div class="tab-pane fade" id="pills-contact" role="tabpanel" aria-labelledby="pills-contact-tab"
                 tabindex="0">
                 <div class="shop_details_tap">
-                    <p class="mb-3">
-                        Lorem ipsum dolor sit amet consectetur adipisicing elit. In perspiciatis atque possimus
-                        tempore. Amet cum impedit, sequi soluta officia earum eos unde quo quos architecto expedita?
-                        Officia, itaque libero ipsam fugit incidunt ea mollitia fugiat magnam ad cumque, labore
-                        maxime quam? Ducimus ipsa corrupti reiciendis a molestiae non asperiores ipsam?
-                    </p>
-                    <p>
-                        Lorem ipsum dolor, sit amet consectetur adipisicing elit. Voluptatibus pariatur corporis
-                        harum deserunt in! Est dolor doloribus omnis voluptates accusamus praesentium odit veritatis
-                        voluptate impedit eos a, exercitationem repudiandae id minima tempore libero, eveniet eaque
-                        laboriosam iusto dicta quaerat error ad! Atque rerum similique voluptatibus provident vitae
-                        quisquam error eum deleniti maiores omnis unde praesentium quis dolore tempore, porro totam
-                        dolorem perferendis numquam optio, quae deserunt. Amet laboriosam aliquam odio optio numquam
-                        possimus officiis nulla consectetur exercitationem minima voluptate repellat, iusto ipsam
-                        asperiores veniam ipsa ea distinctio dolore modi atque deserunt quam voluptatum perferendis.
-                        Optio esse quidem ratione excepturi doloribus!
-                    </p>
+                    {!! $shipping_and_return !!}
                 </div>
             </div>
         </div>

@@ -114,7 +114,8 @@
                                                                 Status</h5>
                                                             <button type="button" class="close" data-dismiss="modal"
                                                                 aria-label="Close">
-                                                                <img src="{{ asset('assets/images/icons/close.svg') }}" alt="Close">
+                                                                <img src="{{ asset('assets/images/icons/close.svg') }}"
+                                                                    alt="Close">
                                                             </button>
                                                         </div>
                                                         <form action="{{ route('admin.product-order.update', $row->id) }}"
@@ -146,9 +147,6 @@
                                                                             <label for="status" class="form-label">Order
                                                                                 Status</label>
                                                                             <select name="status" class="form-control">
-                                                                                <option value="0"
-                                                                                    {{ $row->status == '0' ? 'selected' : '' }}>
-                                                                                    {{ __('main.pending') }}</option>
                                                                                 <option value="5"
                                                                                     {{ $row->status == '5' ? 'selected' : '' }}>
                                                                                     {{ __('main.confirmed') }}</option>
@@ -169,7 +167,7 @@
                                                             </div>
                                                             <div class="modal-footer">
                                                                 <button type="button" class="btn btn-secondary"
-                                                                    data-dismiss="modal"></button>
+                                                                    data-dismiss="modal">Close</button>
                                                                 <button type="submit" class="btn btn-primary">Save
                                                                 </button>
                                                             </div>

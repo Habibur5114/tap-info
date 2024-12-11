@@ -3,11 +3,15 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Mail\OrderStatus;
 use App\Models\Order;
+use App\Models\User;
 use App\Models\Setting;
 use Illuminate\Http\Request;
 use Brian2694\Toastr\Facades\Toastr;
 use DB;
+use Illuminate\Support\Facades\Mail;
+
 
 class ProductOrderController extends Controller
 {
@@ -50,18 +54,33 @@ class ProductOrderController extends Controller
 
     public function  update(Request $request, $id)
     {
-        DB::beginTransaction();
-        try {
+
             $order = Order::find($id);
             $order->status = $request->status;
+            if($request->payment_status){
             $order->payment_status = $request->payment_status;
+            }
             $order->save();
-        } catch (\Exception $e) {
-            DB::rollback();
-            Toastr::error(__('main.update_error'), 'Error', ["positionClass" => "toast-top-center"]);
-            return redirect()->back();
-        }
-        DB::commit();
+
+            $user = User::find($order->user_id);
+
+            if($request->status == 5){
+                $status = 'Confirmed';
+            }elseif($request->status == 10){
+                $status = 'Shipped';
+            }elseif($request->status == 20){
+                $status = 'Delivered';
+            }
+
+            $mailData = [
+                'status' => $status,
+                'order_id' => $order->order_number,
+                
+            ];
+            
+            Mail::to($user->email)->send(new OrderStatus($mailData));
+
+        
         Toastr::success(__('main.status_update_sucsess'), 'Success', ["positionClass" => "toast-top-center"]);
         return redirect()->back();
     }
