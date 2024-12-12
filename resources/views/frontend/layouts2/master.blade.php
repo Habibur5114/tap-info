@@ -1,5 +1,8 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+@php
+    $settings = \App\Models\Setting::first();
+@endphp
 
 <head>
     <meta charset="UTF-8">
