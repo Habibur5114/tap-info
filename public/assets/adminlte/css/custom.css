@@ -800,13 +800,14 @@ hr.divider {
 }
 
 .user_downdown {
-    background: #f7f7f7;
+    background: #fff;
     padding: 10px 13px;
     border-radius: 0px;
     font-size: 13px;
     min-width: 18rem;
     cursor: pointer;
     display: inline-block;
+    border: 1px solid #f1f1f1;
 }
 
 
