@@ -31,7 +31,8 @@
                             <div
                                 class="dash_card position-relative overflow-hidden bg-white rounded shadow-sm d-flex align-items-center justify-content-between">
                                 <div>
-                                    <h3><a href="#" class="stretched-link">{{ $totalCard }}</a></h3>
+                                    <h3><a href="{{ route('user.card.index') }}"
+                                            class="stretched-link">{{ $totalCard }}</a></h3>
                                     <p>{{ __('main.cards') }}</p>
                                 </div>
                                 <div class="icon rounded-pill">
@@ -50,7 +51,8 @@
                             <div
                                 class="dash_card position-relative overflow-hidden bg-white rounded shadow-sm d-flex align-items-center justify-content-between">
                                 <div>
-                                    <h3><a href="#" class="stretched-link">{{ $totalCardViews ?? 0 }}</a></h3>
+                                    <h3><a href="{{ route('user.card.index') }}"
+                                            class="stretched-link">{{ $totalCardViews ?? 0 }}</a></h3>
                                     {{-- <p>{{ __('main.most_viewd_cards') }}</p> --}}
                                     <p>{{ __('main.cards_total_views') }}</p>
                                 </div>
@@ -70,7 +72,7 @@
                             <div
                                 class="dash_card position-relative overflow-hidden bg-white rounded shadow-sm d-flex align-items-center justify-content-between">
                                 <div>
-                                    <h3><a href="#" class="stretched-link">$
+                                    <h3><a href="{{ route('user.transaction.index') }}" class="stretched-link">$
                                             {{ number_format($totalTransaction, 2) }}</a> </h3>
                                     <p>{{ __('main.total_transaction') }}</p>
                                 </div>
@@ -89,7 +91,8 @@
                             <div
                                 class="dash_card position-relative overflow-hidden bg-white rounded shadow-sm d-flex align-items-center justify-content-between">
                                 <div>
-                                    <h3><a href="#" class="stretched-link">{{ $totalContact }}</a></h3>
+                                    <h3><a href="{{ route('user.contact.index') }}"
+                                            class="stretched-link">{{ $totalContact }}</a></h3>
                                     <p>{{ __('main.new_contacts') }}</p>
                                 </div>
                                 <div class="icon rounded-pill">
@@ -104,13 +107,25 @@
                                 </div>
                             </div>
                         </div>
+                        @php
+                            $currentDate = \Carbon\Carbon::now();
+                            $validDate = \Carbon\Carbon::parse(auth()->user()->current_pan_valid_date);
+                            $daysLeft = $currentDate->diffInDays($validDate, false); // Calculate days difference with allowance for negatives
+                        @endphp
 
                         <div class="col-lg-3 col-6 mb-3">
                             <div
                                 class="dash_card position-relative overflow-hidden bg-white rounded shadow-sm d-flex align-items-center justify-content-between">
                                 <div>
-                                    <h3><a href="#" class="stretched-link">{{ $totalContact }}</a></h3>
-                                    <p>{{ __('main.free_plan') }} (05 days left)</p>
+                                    <h3><a href="{{ route('user.allPlan') }}"
+                                            class="stretched-link">{{ auth()->user()->current_pan_name }}</a></h3>
+                                    <p>
+                                        @if ($daysLeft > 0)
+                                            {{ $daysLeft }} Days Left
+                                        @else
+                                            <span text-danger>Expired</span>
+                                        @endif
+                                    </p>
                                 </div>
                                 <div class="icon rounded-pill">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
