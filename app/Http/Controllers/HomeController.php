@@ -753,10 +753,11 @@ class HomeController extends Controller
 
     public function getPreview(Request $request, $cardurl)
     {
-        // dd($cardurl);
-
+        
         $card = Card::with('vcardSocials')->where('url_alias', $cardurl)->first();
-        dd($card);
+
+        // Increment total views
+        $card->increment('total_view');
 
 
         if (!isset($card) && !empty($card)) {

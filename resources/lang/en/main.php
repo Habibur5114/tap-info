@@ -629,5 +629,6 @@ return [
     'default_vat' => 'Default Vat',
     'compatibility' => 'Compatibility',
     'shipping_and_return' => 'Shipping & return',
+    'cards_total_views' => 'Cards Total Views',
     
 ];
