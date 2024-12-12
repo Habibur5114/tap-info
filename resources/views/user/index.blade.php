@@ -50,8 +50,9 @@
                             <div
                                 class="dash_card position-relative overflow-hidden bg-white rounded shadow-sm d-flex align-items-center justify-content-between">
                                 <div>
-                                    <h3><a href="#" class="stretched-link">10</a></h3>
-                                    <p>{{ __('main.most_viewd_cards') }}</p>
+                                    <h3><a href="#" class="stretched-link">{{ $totalCardViews ?? 0 }}</a></h3>
+                                    {{-- <p>{{ __('main.most_viewd_cards') }}</p> --}}
+                                    <p>{{ __('main.cards_total_views') }}</p>
                                 </div>
                                 <div class="icon rounded-pill">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
