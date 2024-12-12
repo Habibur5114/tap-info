@@ -715,7 +715,7 @@
                                                                 <div class="mb-3">
                                                                     <label
                                                                         class="form-label">{{ __('main.compatibility') }}</label>
-                                                                    <textarea class="form-control required" name="compatibility" rows="3"
+                                                                    <textarea class="form-control required summernote" id="summernote" name="compatibility" rows="3"
                                                                         placeholder="{{ __('main.compatibility') }}" style="height: 120px !important;" required>{{ $setting->compatibility }}</textarea>
                                                                 </div>
                                                             </div>
@@ -724,7 +724,7 @@
                                                                 <div class="mb-3">
                                                                     <label
                                                                         class="form-label">{{ __('main.shipping_and_return') }}</label>
-                                                                    <textarea class="form-control required" name="shipping_and_return" rows="3"
+                                                                    <textarea class="form-control required summernote" id="summernote" name="shipping_and_return" rows="3"
                                                                         placeholder="{{ __('main.shipping_and_return') }}" style="height: 120px !important;" required>{{ $setting->shipping_and_return }}</textarea>
                                                                 </div>
                                                             </div>
