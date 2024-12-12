@@ -65,16 +65,13 @@
                                             <img src="{{ asset('assets/images/subscription.png') }}" class="w-100"
                                             alt="">
                                         </div>
-                                        <p class="text-sm text-muted">
-                                            With HiHello Professional, you can personalize your experience
-                                            and strengthen your branding with web app customization, custom QR Code logos, and much more!
-                                        </p>
-                                        <button class="btn btn-outline-light border-1 px-4 py-2 text-dark m-1 mr-sm-3">
+                                        <p class="text-sm text-muted">Elevate Your Networking: Personalize, Brand, and Connect with <a href="{{ route('home') }}">{{ $setting->site_name }}</a> – Custom QR Codes, NFC Integration, and More! </p>
+                                        <a href="{{ route('frontend.about') }}" class="btn btn-outline-light border-1 px-4 py-2 text-dark m-1 mr-sm-3">
                                             {{ __('main.learn_more') }}
-                                        </button>
-                                        <button class="btn btn-primary px-4 py-2 m-1">
+                                        </a>
+                                        <a href="{{route('user.allPlan')}}" class="btn btn-primary px-4 py-2 m-1">
                                             {{ __('main.upgrade_to_professional') }}
-                                        </button>
+                                        </a>
                                     </div>
                                 </div>
                             </div>
