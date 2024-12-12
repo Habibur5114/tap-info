@@ -25,11 +25,11 @@ class UserDashboardController extends Controller
     {
         $title = __('main.dashboard');
         $totalCard = Card::where('user_id', auth()->user()->id)->count();
-        $mostViewdCardCount = Card::where('user_id', auth()->user()->id)->count();
+        $totalCardViews = Card::where('user_id', auth()->user()->id)->sum('total_view');
         $totalTransaction =  Transaction::where('user_id', auth()->user()->id)->sum('amount');
         $totalContact = UserContacts::where('user_id', auth()->user()->id)->count();
         // $cards = Card::where('user_id', auth()->user()->id)->get();
-        return view('user.index', compact('title', 'totalCard', 'totalTransaction', 'totalContact'));
+        return view('user.index', compact('title', 'totalCard', 'totalCardViews','totalTransaction', 'totalContact'));
     }
 
     public function profile()

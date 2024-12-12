@@ -229,10 +229,10 @@ Route::middleware('setLanguage')->group(function () {
                 Route::get('/', [CardController::class, 'analytics'])->name('index');
             });
 
-            // Route::post('/process-payment', [PaymentController::class, 'processPayment'])->name('process.payment');
-            // Route::get('/payment-paypalsuccess', [PaymentController::class, 'paypalSuccess'])->name('payment.paypalSuccess');
-            // Route::get('/payment-stripesuccess', [PaymentController::class, 'stripeSuccess'])->name('payment.stripeSuccess');
-            // Route::get('/payment-cancel', [PaymentController::class, 'paymentCancel'])->name('payment.cancel');
+            Route::post('/process-payment', [PaymentController::class, 'processPayment'])->name('process.payment');
+            Route::get('/payment-paypalsuccess', [PaymentController::class, 'paypalSuccess'])->name('payment.paypalSuccess');
+            Route::get('/payment-stripesuccess', [PaymentController::class, 'stripeSuccess'])->name('payment.stripeSuccess');
+            Route::get('/payment-cancel', [PaymentController::class, 'paymentCancel'])->name('payment.cancel');
         });
 
         Route::get('/product-order', [CustomerOrderController::class, 'index'])->name('order.index');
