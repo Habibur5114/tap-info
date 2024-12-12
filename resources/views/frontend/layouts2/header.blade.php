@@ -181,8 +181,7 @@
                             </li>
                         @endif
                     </ul>
-                    <ul
-                        class="navbar-nav navbar_left ms-2 me-2 me-lg-0 ms-lg-auto navbar_right text-end d-lg-flex align-items-lg-center">
+                    <ul class="navbar-nav navbar_left ms-2 me-2 me-lg-0 ms-lg-auto navbar_right text-end d-lg-flex align-items-lg-center">
                         <div class="dropdown d-none d-lg-block">
                             <button class="nav-link bg-transparent border-0 dropdown-toggle" type="button"
                                 data-bs-toggle="dropdown" aria-expanded="false">
@@ -225,7 +224,9 @@
                                 </ul>
                             </div>
                         </li> --}}
+                       
                         @if (request()->is('user/onboarding/*'))
+                        <li class="nav-link me-0 me-lg-2 me-xl-3">
                             <a href="{{ route('logout') }}"
                                 onclick="event.preventDefault(); document.getElementById('logout-form').submit();"
                                 class="btn btn-light login mb-3 mb-lg-0 me-0 me-lg-2 me-xl-3">
@@ -235,41 +236,39 @@
                             <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
                                 @csrf
                             </form>
+                        </li>
                         @else
-                            {{-- <li class="nav-item me-0 me-lg-2 me-xl-3 d-none d-lg-block">
-                                <a class="nav-link" href="{{route('frontend.contact-sales')}}">{{__('main.contact_sales')}}</a>
-                            </li> --}}
-                            <li class="nav-item pb-4 pb-lg-0">
-                                @guest
-                                    <a href="{{ route('login') }}"
-                                        class="btn btn-light login mb-3 mb-lg-0 me-0 me-lg-2 me-xl-3">
-                                        {{ __('main.Log in') }}
-                                    </a>
-                                @endguest
-                                <a href="{{ auth()->check() ? route('user.card.create') : route('register') }}"
-                                    class="btn btn-primary">
-                                    {{ __('main.Create_a_FREE_Card') }}
-                                </a>
-                                <style>
-                                    #cart-count {
-                                        position: absolute;
-                                        top: 10px;
-                                        right: -10px;
-                                        /* padding: 5px 10px; */
-                                        border-radius: 50%;
-                                        font-size: 12px;
-                                    }
-                                </style>
-                                <a href="{{ route('frontend.showCart') }}" class="btn btn-outline-info p-2">
-                                    <i class="fa-solid fa-cart-shopping"></i>
-                                    <span id="cart-count"
-                                        class="badge bg-danger notification {{ session('cart') && array_sum(array_column(session('cart'), 'quantity')) > 0 ? '' : 'd-none' }}">
-                                        {{ session('cart') ? array_sum(array_column(session('cart'), 'quantity')) : 0 }}
-                                    </span>
-                                </a>
+                         
+                        @guest
+                        <li class="nav-item pb-4 pb-lg-0"> <a href="{{ route('login') }}" class="btn btn-light login mb-3 mb-lg-0 me-0 me-lg-2 me-xl-3">{{ __('main.Log in') }} </a> </li>
+                        @endguest
+                        <li class="nav-item pb-4 pb-lg-0">
+                            @if(auth()->check())
+                            <a href="{{ route('user.dashboard') }}"
+                                class="btn btn-primary"> <i class="fa fa-user"></i> 
+                                {{ Auth::user()->name }}
+                            </i>
+                            </a>
+                          
+                            @else 
+                            <a href="{{ auth()->check() ? route('user.card.create') : route('register') }}"
+                                class="btn btn-primary">
+                                {{ __('main.Create_a_FREE_Card') }}
+                            </a>
+                            @endif
+                        </li>
+                            
+                        <li class="nav-item pb-4 pb-lg-0">
+                            <a href="{{ route('frontend.showCart') }}" class="btn btn-outline-info p-2">
+                                <i class="fa-solid fa-cart-shopping"></i>
+                                <span id="cart-count"
+                                    class="badge bg-danger notification {{ session('cart') && array_sum(array_column(session('cart'), 'quantity')) > 0 ? '' : 'd-none' }}">
+                                    {{ session('cart') ? array_sum(array_column(session('cart'), 'quantity')) : 0 }}
+                                </span>
+                            </a>
+                        </li>
 
 
-                            </li>
                         @endif
                     </ul>
                 </div>

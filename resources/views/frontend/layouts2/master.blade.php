@@ -22,7 +22,16 @@
         <meta property="og:description" content="{{ $settings->seo_meta_desc }}" />
         <meta property="og:image" content="{{ asset($settings->seo_image) }}" />
     @endif
-
+    <style>
+        #cart-count {
+            position: absolute;
+            top: 10px;
+            right: -10px;
+            /* padding: 5px 10px; */
+            border-radius: 50%;
+            font-size: 12px;
+        }
+    </style>
     <!-- favicon -->
     <link rel="icon" type="image/png" href="{{ asset($setting->favicon) }}" />
 
