@@ -83,11 +83,11 @@
             @endforeach
         @endif
     </script>
-    @if(session('clear_local_storage'))
-    <script>
-        localStorage.removeItem('fields'); // Clear specific item
-        console.log("localStorage 'fields' cleared by server request.");
-    </script>
+    @if (session('clear_local_storage'))
+        <script>
+            localStorage.removeItem('fields'); // Clear specific item
+            console.log("localStorage 'fields' cleared by server request.");
+        </script>
     @endif
 
 
