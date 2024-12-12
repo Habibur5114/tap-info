@@ -239,7 +239,7 @@
                                 <span class="input-group-text">
                                     <a href="javascript:void(0)"
                                         class="link-secondary fa fa-fw fa-eye field-icon toggle-password"
-                                        toggle="#password-field">
+                                        toggle="#password-field" style="color: #8a2be2">
                                     </a>
                                 </span>
                             </div>
@@ -247,7 +247,7 @@
                         <div class="form-group float-right">
                             <button type="button" class="btn btn-danger"
                                 data-dismiss="modal">{{ __('main.cancel') }}</button>
-                            <button type="submit" class="btn btn-success">{{ __('main.update') }}</button>
+                            <button type="submit" class="btn btn-primary">{{ __('main.update') }}</button>
                         </div>
                     </form>
                 </div>
