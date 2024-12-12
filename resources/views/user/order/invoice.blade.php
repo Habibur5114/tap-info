@@ -183,6 +183,12 @@
             margin-right: 10px;
         }
 
+        .table-bordered th,
+        .table-bordered td {
+            border: 1px solid #ddd !important;
+        }
+
+
         @media print {
             .btn-print {
                 display: none;
