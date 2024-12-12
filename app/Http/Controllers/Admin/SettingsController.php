@@ -156,6 +156,8 @@ class SettingsController extends Controller
             $setting->default_shipping_cost   = $request->default_shipping_cost;
             $setting->default_payment_fee     = $request->default_payment_fee;
             $setting->default_vat             = $request->default_vat;
+            $setting->compatibility             = $request->compatibility;
+            $setting->shipping_and_return             = $request->shipping_and_return;
 
             
             if ($request->favicon) {

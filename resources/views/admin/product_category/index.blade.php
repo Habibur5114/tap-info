@@ -21,12 +21,13 @@
                                     </div>
                                 </div>
                             </div>
-                             <div class="card-body table-responsive p-0">
+                            <div class="card-body table-responsive p-0">
                                 <table id="dataTables" class="table table-hover jsgrid-table">
                                     <thead>
                                         <tr>
                                             <th>SN</th>
                                             <th>{{ __('main.image') }}</th>
+                                            <th>{{ __('main.icon') }}</th>
                                             <th>{{ __('main.name') }}</th>
                                             <th>{{ __('main.is_show_brand') }}</th>
                                             <th>{{ __('main.order_number') }}</th>
@@ -39,16 +40,20 @@
                                             <tr>
                                                 <td>{{ $key + 1 }}</td>
                                                 <td>
-                                                    <img src="{{ asset($row->image) }}" class="img-fluid" alt="" width="50" height="50">
+                                                    <img src="{{ asset($row->image) }}" class="img-fluid" alt=""
+                                                        width="50" height="50">
+                                                </td>
+                                                <td>
+                                                    <i class="{{ $row->icon ?? null }}"></i>
                                                 </td>
                                                 <td>
                                                     {{ $row->name }}
                                                 </td>
                                                 <td>
                                                     @if ($row->is_show_brand == '1')
-                                                         <span class="text-success pl-2">{{ __('main.yes') }}</span>
+                                                        <span class="text-success pl-2">{{ __('main.yes') }}</span>
                                                     @else
-                                                         <span class="text-danger pl-2">{{ __('main.no') }}</span>
+                                                        <span class="text-danger pl-2">{{ __('main.no') }}</span>
                                                     @endif
                                                 </td>
                                                 <td>{{ $row->order_number }}</td>
@@ -66,12 +71,13 @@
                                                             {{ __('main.actions') }}
                                                         </button>
                                                         <div class="dropdown-menu">
-                                                            <a href="{{route('admin.product-category.edit', $row->id)}}"
+                                                            <a href="{{ route('admin.product-category.edit', $row->id) }}"
                                                                 class="dropdown-item">
                                                                 <i class="fa-regular fa-pen-to-square"></i>
                                                                 {{ __('main.edit') }}
                                                             </a>
-                                                            <a href="{{route('admin.product-category.delete', $row->id)}}" id="deleteData" class="dropdown-item">
+                                                            <a href="{{ route('admin.product-category.delete', $row->id) }}"
+                                                                id="deleteData" class="dropdown-item">
                                                                 <i class="fa-solid fa-trash-can"></i>
                                                                 {{ __('main.delete') }}
                                                             </a>

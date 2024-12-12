@@ -35,6 +35,8 @@ class ShopController extends Controller
         $data['og_description'] = $product->name;
         $data['og_image']       = $product->colorsActive[0]->image ?? '';
         $data['meta_keywords']  = $settings->seo_keywords;
+        $data['compatibility']  = $settings->compatibility;
+        $data['shipping_and_return']  = $settings->shipping_and_return;
 
         $data['product'] = $product;
         return view('frontend.shop_details', $data);

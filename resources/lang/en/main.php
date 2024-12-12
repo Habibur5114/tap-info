@@ -624,5 +624,10 @@ return [
     'grand_total' => 'Grand Total',
     'status_update_sucsess' => 'Status Update Sucsess',
     'invoice_footer_text' => 'Invoice Footer Text',
+    'default_shipping_cost' => 'Default Shipping Cost',
+    'default_payment_fee' => 'Default Payment Fee',
+    'default_vat' => 'Default Vat',
+    'compatibility' => 'Compatibility',
+    'shipping_and_return' => 'Shipping & return',
     
 ];
