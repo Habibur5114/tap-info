@@ -118,12 +118,13 @@
                                 class="dash_card position-relative overflow-hidden bg-white rounded shadow-sm d-flex align-items-center justify-content-between">
                                 <div>
                                     <h3><a href="{{ route('user.allPlan') }}"
-                                            class="stretched-link">{{ auth()->user()->current_pan_name }}</a></h3>
+                                            class="stretched-link">{{ auth()->user()->current_pan_name ?? 'Free Trial' }}</a>
+                                    </h3>
                                     <p>
                                         @if ($daysLeft > 0)
                                             {{ $daysLeft }} Days Left
                                         @else
-                                            <span text-danger>Expired</span>
+                                            <span class="text-danger">Plan Expired</span>
                                         @endif
                                     </p>
                                 </div>

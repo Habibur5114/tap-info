@@ -13,8 +13,11 @@
 @endsection
 @push('style')
     <style>
-.price_list li{font-size: 14px; margin-bottom: 8px; font-weight: 600;}
-
+        .price_list li {
+            font-size: 14px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
     </style>
 @endpush
 
@@ -80,22 +83,22 @@
                                     <li>Self Branding: {{ $item->self_branding == 1 ? 'Yes' : 'No' }}</li>
                                     <li>Analytics: {{ $item->analytics == 1 ? 'Yes' : 'No' }}</li>
                                     @foreach ($item->features as $feature)
-                                    <li>{{$feature->feature_name ?? ''}}</li>
-                                    
-                                @endforeach                                   
-                                   
+                                        <li>{{ $feature->feature_name ?? '' }}</li>
+                                    @endforeach
+
                                 </ul>
-                            
+
 
 
                             </div>
                             <div class="pricing-footer mt-auto text-center">
                                 @if ($item->price == 0)
-                                    <a href="#" class="bt btn-primary w-100 d-block">
+                                    <a href="{{ route('user.card.index') }}" class="bt btn-primary w-100 d-block">
                                         Create a free card
                                     </a>
                                 @else
-                                    <a href="#" class="bt btn-primary w-100 d-block">Signup</a>
+                                    <a href="{{ route('user.checkout', $item->id) }}"
+                                        class="bt btn-primary w-100 d-block">Signup</a>
                                 @endif
                             </div>
                         </div>
