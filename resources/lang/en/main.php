@@ -630,5 +630,6 @@ return [
     'compatibility' => 'Compatibility',
     'shipping_and_return' => 'Shipping & return',
     'cards_total_views' => 'Cards Total Views',
+    'home_page' => 'Home Page',
     
 ];

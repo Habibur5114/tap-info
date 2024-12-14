@@ -83,31 +83,7 @@
 @section('content')
     <div class="content">
         <div class="container-fluid pt-3">
-            <div class="row">
-                <div class="col-12">
-                    <div class="">
-                        <div class=" mb-3">
-                            <div class="d-flex align-items-center justify-content-between">
-                                <div>
-                                    <h3 class="card-title">{{ __('main.view_contact') }}</h3>
-                                </div>
-                                <div>
-                                    <a href="{{ route('user.contact.index') }}"
-                                        class="btn btn-light d-flex align-items-center">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                            stroke-linecap="round" stroke-linejoin="round"
-                                            class="lucide lucide-chevron-left">
-                                            <path d="m15 18-6-6 6-6" />
-                                        </svg>
-                                        <span>{{ __('main.back') }}</span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+
             <div class="row">
                 <div class="col-lg-4 col-xl-3">
                     <div class="card user_view_card py-3">
@@ -120,27 +96,32 @@
                                     <h3 class="contact-name">{{ $contact->first_name }} {{ $contact->last_name }}</h3>
                                     @if ($contact->email)
                                         <p>
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                                stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail">
-                                                <rect width="20" height="16" x="2" y="4" rx="2" />
-                                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                                            </svg>
-                                            <a class="text-primary" href="mailto:{{ $contact->email }}">{{ $contact->email }}</a>
+                                            <a class="text-primary" href="mailto:{{ $contact->email }}">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                                                    viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                                    class="lucide lucide-mail">
+                                                    <rect width="20" height="16" x="2" y="4" rx="2" />
+                                                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                                                </svg>
+                                                <a class="text-primary"
+                                                    href="mailto:{{ $contact->email }}">{{ $contact->email }}</a>
                                         </p>
                                     @endif
                                     @if ($contact->phone)
                                         <p>
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                                stroke-linecap="round" stroke-linejoin="round"
-                                                class="lucide lucide-phone-call">
-                                                <path
-                                                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-                                                <path d="M14.05 2a9 9 0 0 1 8 7.94" />
-                                                <path d="M14.05 6A5 5 0 0 1 18 10" />
-                                            </svg>
-                                            <a class="text-primary" href="tel:{{ '+' . $contact->dial_code . $contact->phone }}">{{ '+' . $contact->dial_code . $contact->phone }}</a>
+                                            <a class="text-primary"
+                                                href="tel:{{ '+' . $contact->dial_code . $contact->phone }}">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                                                    viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                                    class="lucide lucide-phone-call">
+                                                    <path
+                                                        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                                                    <path d="M14.05 2a9 9 0 0 1 8 7.94" />
+                                                    <path d="M14.05 6A5 5 0 0 1 18 10" />
+                                                </svg>
+                                                {{ '+' . $contact->dial_code . $contact->phone }}</a>
                                         </p>
                                     @endif
                                 </div>
@@ -242,9 +223,19 @@
                                 <div>
                                     <h4 class="card-title">{{ __('main.view_contact') }}</h4>
                                 </div>
-                                <div>
+                                <div class="row">
+                                    <a href="{{ route('user.contact.index') }}"
+                                        class="btn btn-light d-flex align-items-center mx-1">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-chevron-left">
+                                            <path d="m15 18-6-6 6-6" />
+                                        </svg>
+                                        <span>{{ __('main.back') }}</span>
+                                    </a>
                                     <a href="{{ route('user.contact.downloadVcf', $contact->id) }}"
-                                        class="btn btn-light p-1 px-2">
+                                        class="btn btn-light p-1 px-2 mx-1">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
                                             viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                             stroke-linecap="round" stroke-linejoin="round"
@@ -254,7 +245,8 @@
                                             <line x1="12" x2="12" y1="15" y2="3" />
                                         </svg>
                                     </a>
-                                    <button class="btn btn-light p-1 px-2 delete-btn text-danger" data-id="{{ $contact->id }}">
+                                    <button class="btn btn-light p-1 px-2 delete-btn text-danger"
+                                        data-id="{{ $contact->id }}">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
                                             viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                             stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trash-2">
@@ -351,7 +343,13 @@
                     <div class="d-flex align-items-center">
                         <div class="mr-4">
                             <div class="danger_icon rounded-pill">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-triangle-alert"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22"
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-triangle-alert">
+                                    <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+                                    <path d="M12 9v4" />
+                                    <path d="M12 17h.01" />
+                                </svg>
                             </div>
                         </div>
                         <div class="">

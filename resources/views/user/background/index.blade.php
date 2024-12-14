@@ -208,6 +208,8 @@
             object-fit: unset;
             height: 360px;
             width: 640px !important;
+            /* height: 80%;
+                                    width: 100% !important; */
         }
 
         .background-image-container {

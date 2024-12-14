@@ -57,7 +57,7 @@
                                                 </div>
                                             </div>
                                             <div class="">
-                                                <a href="#"
+                                                <a href="#" onclick="showComingSoon(event)"
                                                     class="btn btn-light rounded-pill text-sm px-3">Connect</a>
                                             </div>
                                         </div>
@@ -92,7 +92,7 @@
                                                 </div>
                                             </div>
                                             <div class="">
-                                                <a href="#"
+                                                <a href="#" onclick="showComingSoon(event)"
                                                     class="btn btn-light rounded-pill text-sm px-3">Connect</a>
                                             </div>
                                         </div>
@@ -118,7 +118,7 @@
                                                 </div>
                                             </div>
                                             <div class="">
-                                                <a href="#"
+                                                <a href="#" onclick="showComingSoon(event)"
                                                     class="btn btn-light rounded-pill text-sm px-3">Connect</a>
                                             </div>
                                         </div>
@@ -129,14 +129,16 @@
                         <div class="col-xl-6">
                             <div class="card unlock_card">
                                 <div class="card-body">
-                                    <img src="{{ asset('assets/images/integrations.png') }}" class="w-100 mb-3" alt="">
+                                    <img src="{{ asset('assets/images/integrations.png') }}" class="w-100 mb-3"
+                                        alt="">
                                     <h5>Unlock Integrations with Taponlink Professional</h5>
                                     <p>
                                         Sync your contacts seamlessly across all your CRM platforms. Whether you add a new
                                         contact to Taponlink or another CRM, we'll automatically update every contact list
                                         for you.
                                     </p>
-                                    <a href="#" class="btn btn-primary px-5 py-3 rounded-pill text-sm">Upgrade to
+                                    <a href="{{ route('user.allPlan') }}"
+                                        class="btn btn-primary px-5 py-3 rounded-pill text-sm">Upgrade to
                                         Professional</a>
                                 </div>
 
@@ -151,5 +153,15 @@
 @endsection
 
 @push('script')
-    <script></script>
+    <script>
+        function showComingSoon(event) {
+            event.preventDefault();
+            Swal.fire({
+                icon: 'info',
+                title: 'Coming Soon!',
+                text: 'This feature will be available shortly.',
+                confirmButtonText: 'Got it'
+            });
+        }
+    </script>
 @endpush
