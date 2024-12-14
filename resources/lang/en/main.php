@@ -563,7 +563,7 @@ return [
     'payment_error'   => 'We encountered an issue with processing your payment. Please try again later or contact support if the problem persists.',
     'payment_invalid_session' => 'Invalid session. Payment could not be verified.',
     'payment_cancel_message' => 'Your payment could not be processed. Please try again or contact support if the issue persists.',
-    'days remaining' => 'Days Remaining',
+    'days_remaining' => 'Days Remaining',
     'active_plan' => 'Active Plan',
     'general_settings' => 'General Settings',
     'integrations' => 'Integrations',
@@ -630,6 +630,6 @@ return [
     'compatibility' => 'Compatibility',
     'shipping_and_return' => 'Shipping & return',
     'cards_total_views' => 'Cards Total Views',
-    'home_page' => 'Home Page',
+    'go_to_home' => 'Go To Home',
     
 ];

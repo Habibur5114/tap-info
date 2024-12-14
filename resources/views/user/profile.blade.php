@@ -37,12 +37,13 @@
                             <h3 class="profile-username text-center">{{ $user->name }}</h3>
                             <ul class="list-group list-group-unbordered mb-3">
                                 <li class="list-group-item">
-                                    <b>{{ __('main.email') }}</b> <a href="mailto:{{ $user->email }}" class="float-right">{{ $user->email }}</a>
+                                    <b>{{ __('main.email') }}</b> <a href="mailto:{{ $user->email }}"
+                                        class="float-right">{{ $user->email }}</a>
                                 </li>
                                 @if (!empty($user->phone))
                                     <li class="list-group-item">
                                         <b>{{ __('main.phone') }}</b> <a
-                                        href="tel:{{ $user->phone }}" class="float-right">+49{{ $user->phone }}</a>
+                                            href="tel:{{ $user->phone }}" class="float-right">{{ $user->phone }}</a>
                                     </li>
                                 @endif
                             </ul>
@@ -52,7 +53,7 @@
                 <div class="col-lg-6 col-xl-4">
                     <div class="card">
                         <div class="card-header">
-                            <h4 class="card-title">{{ __('messages.user_dashboard.subscription') }}</h4>
+                            <h4 class="card-title">{{ __('main.subscription') }}</h4>
                         </div>
                         @php
                             $today = \Carbon\Carbon::today();
@@ -63,11 +64,10 @@
                         <div class="card-body">
                             <p>
                                 {{ $user->userPlan->name ?? '' }}
-                                ({{$day}} {{ __('messages.user_dashboard.days_left') }})
+                                ({{ $day }} {{ __('main.days_remaining') }})
                             </p>
-                            <a href="{{route('user.upgrade.plan')}}"
-                                class="btn btn-primary btn-sm">
-                                {{ __('messages.user_dashboard.upgrade_plan') }}
+                            <a href="{{ route('user.upgrade.plan') }}" class="btn btn-primary btn-sm">
+                                {{ __('main.upgrade_plan') }}
                             </a>
                         </div>
                     </div>

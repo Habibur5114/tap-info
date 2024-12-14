@@ -244,7 +244,6 @@
 
                                     </div>
 
-                                    {{-- <hr class="row brc-default-l1 mx-n1 mb-4" /> --}}
 
                                     <div class="row">
                                         <div class="col-sm-6">
