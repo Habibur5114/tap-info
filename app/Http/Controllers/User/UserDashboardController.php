@@ -47,7 +47,6 @@ class UserDashboardController extends Controller
 
     public function profileUpdate(Request $request)
     {
-
         $user_id = Auth::user()->id;
         $user = User::where('id', $user_id)->first();
 

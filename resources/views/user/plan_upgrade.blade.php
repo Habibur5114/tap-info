@@ -92,10 +92,10 @@
                                     </div>
                                 </div>
                                 <ul class="fa-ul pricing-list mt-4">
-                                    <li>{{ __('messages.user_dashboard.no_of_vcards') }} {{ $plan->no_of_vcards }}</li>
-                                    <li>{{ __('messages.user_dashboard.analytics') }}
+                                    <li>{{ __('main.no_of_vcards') }} {{ $plan->no_of_vcards }}</li>
+                                    <li>{{ __('main.analytics') }}
                                         {{ $plan->analytics == '1' ? '(Yes)' : '(No)' }}</li>
-                                    <li>{{ __('messages.user_dashboard.self_branding') }}
+                                    <li>{{ __('main.self_branding') }}
                                         {{ $plan->self_branding == '1' ? '(Yes)' : '(No)' }}</li>
                                     @foreach ($plan->features as $item)
                                         <li> {{ $localLanguage == 'en' ? $item->feature_name : $item->feature_name_de }}
@@ -106,7 +106,7 @@
                             <div class="card-footer">
                                 <div class="choose-plan text-center">
                                     <a href="{{ route('user.processTransaction', ['planId' => $plan->id]) }}"
-                                        class="btn btn-primary">{{ __('messages.user_dashboard.upgrade_plan') }}</a>
+                                        class="btn btn-primary">{{ __('main.upgrade_plan') }}</a>
                                 </div>
                             </div>
                         </div>

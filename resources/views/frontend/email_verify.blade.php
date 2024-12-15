@@ -1,11 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
+@php
+    $settings = \App\Models\Setting::first();
+@endphp
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Verify Mail Code</title>
-    <link rel="icon" type="image/png" href="{{ asset('assets/front/images/fav.png') }}">
+    <link rel="icon" type="image/png" href="{{ asset($setting->favicon) }}" />
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" />
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
@@ -120,12 +124,18 @@
                 @endif
             </div>
             <div class="d-flex justify-content-center mb-3">
-                <input type="text" maxlength="1" class="form-control verification-input" id="digit1" name="digit1" required>
-                <input type="text" maxlength="1" class="form-control verification-input" id="digit2" name="digit2" required>
-                <input type="text" maxlength="1" class="form-control verification-input" id="digit3" name="digit3" required>
-                <input type="text" maxlength="1" class="form-control verification-input" id="digit4" name="digit4" required>
-                <input type="text" maxlength="1" class="form-control verification-input" id="digit5" name="digit5" required>
-                <input type="text" maxlength="1" class="form-control verification-input" id="digit6" name="digit6" required>
+                <input type="text" maxlength="1" class="form-control verification-input" id="digit1"
+                    name="digit1" required>
+                <input type="text" maxlength="1" class="form-control verification-input" id="digit2"
+                    name="digit2" required>
+                <input type="text" maxlength="1" class="form-control verification-input" id="digit3"
+                    name="digit3" required>
+                <input type="text" maxlength="1" class="form-control verification-input" id="digit4"
+                    name="digit4" required>
+                <input type="text" maxlength="1" class="form-control verification-input" id="digit5"
+                    name="digit5" required>
+                <input type="text" maxlength="1" class="form-control verification-input" id="digit6"
+                    name="digit6" required>
             </div>
 
             <div class="text-center pt-3 mb-3">

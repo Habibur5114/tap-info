@@ -70,6 +70,14 @@
         .text-muted {
             color: #6c757d !important;
         }
+
+        .back-button-wrapper {
+            margin-bottom: 10px;
+            /* Adjust spacing below if needed */
+            position: relative;
+            top: -10px;
+            /* Adjust this value to move the button upward */
+        }
     </style>
     <div class="content-wrapper">
         <div class="content">
@@ -111,9 +119,19 @@
                                                 @endif
                                             </p>
                                         </div>
-                                        <div class="text-grey-m2 ">
-                                            {{-- <div class="mt-1 mb-2 text-secondary-m1 text-600 text-125">Invoice
-                                                #{{ $orders->order_number }}</div> --}}
+                                        <div class="text-grey-m2">
+                                            <div class="back-button-wrapper col-10">
+                                                <a href="{{ route('admin.product-order.index') }}"
+                                                    class="btn border d-flex align-items-center gap-2">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                                                        viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                                        class="lucide lucide-chevron-left">
+                                                        <path d="m15 18-6-6 6-6" />
+                                                    </svg>
+                                                    <span>{{ __('main.back') }}</span>
+                                                </a>
+                                            </div>
                                             <div>
                                                 <span
                                                     class="text-600 text-110 text-blue align-middle">{{ $orders->shipping_fname }}

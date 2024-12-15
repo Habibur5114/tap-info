@@ -47,7 +47,7 @@
     }
 </style>
 
-<body style="background:#ececec">
+<body style="background:rgb(114,17,214)">
     <!--  SignIn  -->
     <div class="">
         <div class="container">

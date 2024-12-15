@@ -63,9 +63,7 @@
     <div class="content">
         <div class="container-fluid pt-3">
             <div class="row">
-                <div class="col-12 mb-3">
-                    <h4 class="card-title">{{ __('main.orders') }}</h4>
-                </div>
+
                 <div class="col-12">
 
                     <div class="card">

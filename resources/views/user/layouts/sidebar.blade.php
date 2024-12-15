@@ -191,6 +191,13 @@
                             </p>
                         </a>
                     </li>
+                    <li class="nav-item mb-3"><a href="{{ url('/') }}" target="_blank" class="nav-link">
+                            <i class="fa-solid fa-earth-asia fa-lg"></i>
+                            <p>
+                                {{ __('main.go_to_home') }}
+                            </p>
+                        </a>
+                    </li>
                 </div>
 
 

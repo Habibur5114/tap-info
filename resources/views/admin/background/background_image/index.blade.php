@@ -18,7 +18,7 @@
                                     </div>
                                     <div class="col-6">
                                         <div class="float-right">
-                                            <a href="{{ route('admin.background-image.create') }}"
+                                            <a href="javascript:void(0)" data-toggle="modal" data-target="#createModal"
                                                 class="btn btn-primary btn-sm">{{ __('main.add_new') }}</a>
                                         </div>
                                     </div>
@@ -42,7 +42,8 @@
                                                 <tr>
                                                     <td>{{ $key + 1 }}</td>
                                                     <td>
-                                                        <img src="{{ asset($row->image) }}" class="rounded" alt="{{ $row->category->name }}" width="100">
+                                                        <img src="{{ asset($row->image) }}" class="rounded"
+                                                            alt="{{ $row->category->name }}" width="100">
                                                     </td>
                                                     <td><span class="pl-2">{{ $row->category->name }}</span></td>
                                                     <td>
@@ -60,7 +61,8 @@
                                                                 {{ __('main.actions') }}
                                                             </button>
                                                             <div class="dropdown-menu">
-                                                                <a href="{{ route('admin.background-image.edit', $row->id) }}"
+                                                                <a href="javascript:void(0)" data-toggle="modal"
+                                                                    data-target="#editModal-{{ $row->id }}"
                                                                     class="dropdown-item edit">
                                                                     <i class="fa-regular fa-pen-to-square"></i> Edit
                                                                 </a>
@@ -73,6 +75,90 @@
 
                                                     </td>
                                                 </tr>
+
+                                                {{-- edit modal --}}
+                                                <div class="modal fade" id="editModal-{{ $row->id }}" tabindex="-1"
+                                                    aria-labelledby="editModalLabel" aria-hidden="true">
+                                                    <div class="modal-dialog modal-dialog-centered modal-lg">
+                                                        <div class="modal-content">
+                                                            <div class="modal-header">
+                                                                <h5 class="modal-title" id="editModalLabel">
+                                                                    {{ __('main.edit_category') }}</h5>
+                                                                <button type="button" class="close" data-dismiss="modal"
+                                                                    aria-label="Close">
+                                                                    <span aria-hidden="true">&times;</span>
+                                                                </button>
+                                                            </div>
+                                                            <div class="modal-body">
+                                                                <form
+                                                                    action="{{ route('admin.background-image.update', $row->id) }}"
+                                                                    method="POST" enctype="multipart/form-data"
+                                                                    class="p-4">
+                                                                    @csrf
+                                                                    <div class="row">
+                                                                        <!-- Logo -->
+                                                                        <div class="col-8">
+                                                                            <img src="{{ asset($row->image) }}"
+                                                                                class="rounded mb-3" alt=""
+                                                                                width="100%">
+                                                                        </div>
+                                                                        <div class="col-12 mb-3">
+                                                                            <label for="image"
+                                                                                class="form-label">{{ __('main.background_image') }}<span
+                                                                                    class="text-danger">* (recommended size:
+                                                                                    1920x1080)</span></label>
+                                                                            <div class="input-group">
+                                                                                <input type="file" class="form-control"
+                                                                                    id="logo" name="image">
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-md-6 mb-3">
+                                                                            <label for="category_id"
+                                                                                class="form-label">{{ __('main.category_name') }}
+                                                                                <span class="text-danger">*</span></label>
+                                                                            <select class="form-select form-control"
+                                                                                id="category_id" name="category_id"
+                                                                                required>
+                                                                                <option value="">
+                                                                                    {{ __('main.select_category') }}
+                                                                                </option>
+                                                                                @foreach ($data['categories'] as $category)
+                                                                                    <option value="{{ $category->id }}"
+                                                                                        {{ $row->category_id == $category->id ? 'selected' : '' }}>
+                                                                                        {{ $category->name }}</option>
+                                                                                @endforeach
+                                                                            </select>
+                                                                        </div>
+
+                                                                        <div class="col-md-6 mb-3">
+                                                                            <label for="status"
+                                                                                class="form-label">{{ __('main.status') }}
+                                                                                <span
+                                                                                    class="text-danger">*</span></label>
+                                                                            <select class="form-select form-control"
+                                                                                id="status" name="status" required>
+                                                                                <option value="1"
+                                                                                    {{ $row->status == '1' ? 'selected' : '' }}>
+                                                                                    {{ __('main.published') }}</option>
+                                                                                <option value="0"
+                                                                                    {{ $row->status == '0' ? 'selected' : '' }}>
+                                                                                    {{ __('main.unpublished') }}</option>
+                                                                            </select>
+                                                                        </div>
+
+                                                                    </div>
+                                                                    <!-- Submit Button -->
+                                                                    <div class="d-grid">
+                                                                        <button type="submit"
+                                                                            class="btn btn-primary">{{ __('main.Submit') }}</button>
+                                                                    </div>
+                                                                </form>
+
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
                                             @endforeach
                                         @endif
                                     </tbody>
@@ -87,40 +173,51 @@
     </div>
 
     {{-- create modal --}}
-    <div class="modal fade" id="addCategoryModal" tabindex="-1" aria-labelledby="addCategoryModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
+    <div class="modal fade" id="createModal" tabindex="-1" aria-labelledby="createModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="addCategoryModalLabel">{{ __('main.add_category') }}</h5>
+                    <h5 class="modal-title" id="createModalLabel">{{ __('main.add_category') }}</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
                 </div>
                 <div class="modal-body">
-                    <form action="{{ route('admin.background-category.store') }}" method="post"
-                        enctype="multipart/form-data">
+                    <form action="{{ route('admin.background-image.store') }}" method="POST"
+                        enctype="multipart/form-data" class="p-4">
                         @csrf
-                        <div class="form-group">
-                            <label for="name" class="form-label">{{ __('main.category_name') }}</label>
-                            <input type="text" name="name" id="name" class="form-control"
-                                placeholder="Category name" required>
+                        <div class="row mb-3">
+                            <!-- Logo -->
+                            <div class="col-12 mb-3">
+                                <label for="image" class="form-label">{{ __('main.background_image') }}<span
+                                        class="text-danger">* (recommended size: 1920x1080)</span></label>
+                                <div class="input-group">
+                                    <input type="file" name="image" required class="form-control">
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="category_id" class="form-label">{{ __('main.category_name') }}
+                                    <span class="text-danger">*</span></label>
+                                <select class="form-select form-control" id="category_id" name="category_id" required>
+                                    <option value="">{{ __('main.select_category') }}</option>
+                                    @foreach ($data['categories'] as $category)
+                                        <option value="{{ $category->id }}">{{ $category->name }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="status" class="form-label">{{ __('main.status') }} <span
+                                        class="text-danger">*</span></label>
+                                <select class="form-select form-control" id="status" name="status" required>
+                                    <option value="1">{{ __('main.published') }}</option>
+                                    <option value="0">{{ __('main.unpublished') }}</option>
+                                </select>
+                            </div>
                         </div>
-                        <div class="form-group">
-                            <label for="order_number" class="form-label">{{ __('main.order_number') }}</label>
-                            <input type="number" name="order_number" id="order_number" class="form-control"
-                                placeholder="Order Number">
-                        </div>
-                        <div class="form-group">
-                            <label for="status" class="form-label">{{ __('main.published_status') }}</label>
-                            <select name="status" id="status" class="form-control">
-                                <option value="1">{{ __('main.published') }}</option>
-                                <option value="0">{{ __('main.unpublished') }}</option>
-                            </select>
-                        </div>
-                        <div class="form-group float-right">
-                            <button type="button" class="btn btn-danger"
-                                data-dismiss="modal">{{ __('main.cancel') }}</button>
-                            <button type="submit" class="btn btn-success">{{ __('main.add_category') }}</button>
+                        <!-- Submit Button -->
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary">{{ __('main.save') }}</button>
                         </div>
                     </form>
                 </div>
@@ -129,35 +226,7 @@
     </div>
 
 
-    {{-- edit modal --}}
-    <div class="modal fade" id="editCategoryModal" tabindex="-1" aria-labelledby="editCategoryModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="editCategoryModalLabel">{{ __('main.edit_category') }}</h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-                <div class="modal-body">
-                    <div id="modal_body"></div>
-
-                </div>
-            </div>
-        </div>
-    </div>
 
 @endsection
 @push('script')
-    <script type="text/javascript">
-        $(document).on('click', '.edit', function() {
-            let cat_id = $(this).data('id');
-            $.get('background-category/' + cat_id + '/edit', function(data) {
-                console.log(data);
-                $('#editCategoryModal').modal('show');
-                $('#modal_body').html(data);
-            });
-        });
-    </script>
 @endpush

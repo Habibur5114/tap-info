@@ -17,6 +17,7 @@ class BackgroundImageController extends Controller
     {
         $data['title'] = __('main.background_image');
         $data['backgroundimages'] = BackgroundImages::orderBy('id', 'desc')->get();
+        $data['categories'] = BackgroundCategory::where('status', '1')->get();
         return view('admin.background.background_image.index', compact('data'));
     }
     public function create()
@@ -28,10 +29,12 @@ class BackgroundImageController extends Controller
 
     public function store(Request $request)
     {
+
         $request->validate([
-            'category_id' => 'required|exists:categories,id',
+            'category_id' => 'required',
             'image' => 'required|image|mimes:jpeg,png,jpg,gif,webp',
         ]);
+
 
         DB::beginTransaction();
         try {
@@ -66,16 +69,30 @@ class BackgroundImageController extends Controller
 
     public function edit($id)
     {
-        $data['title'] = __('main.edit_image');
-        $data['backgroundImage'] = BackgroundImages::find($id);
-        $data['categories'] = BackgroundCategory::where('status', '1')->get();
-        return view('admin.background.background_image.edit', compact('data'));
+        $backgroundImage = BackgroundImages::find($id);
+    
+    
+        // Fetch the categories
+        $categories = BackgroundCategory::where('status', '1')->get();
+    
+        // Prepare the data
+        $data = [
+            'backgroundImage' => $backgroundImage,
+            'categories' => $categories,
+        ];
+    
+        // Return the view as a response
+        $html = view('admin.background.background_image.edit', compact('data'))->render();
+    
+        return response()->json($html);
     }
+    
+    
 
     public function update(Request $request, $id)
     {
         $request->validate([
-            'category_id' => 'required|exists:categories,id',
+            'category_id' => 'required',
         ]);
 
         DB::beginTransaction();
@@ -87,8 +104,8 @@ class BackgroundImageController extends Controller
 
             if ($request->hasFile('image')) {
                 // Delete the old image if exists
-                if (File::exists(public_path($backgroundImage->imag))) {
-                    File::delete(public_path($backgroundImage->imag));
+                if (File::exists(public_path($backgroundImage->image))) {
+                    File::delete(public_path($backgroundImage->image));
                 }
 
 
