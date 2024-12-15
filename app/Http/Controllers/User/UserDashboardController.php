@@ -5,6 +5,7 @@ namespace App\Http\Controllers\User;
 use App\Http\Controllers\Controller;
 use App\Mail\ExportContactsMail;
 use App\Models\Card;
+use App\Models\OrderDetail;
 use App\Models\Plan;
 use App\Models\Transaction;
 use App\Models\User;
@@ -232,6 +233,12 @@ class UserDashboardController extends Controller
     public function product()
     {
         $title = __('main.products');
-        return view('user.product', compact('title'));
+        // Fetch OrderDetails where the associated order has payment_status = 1
+        $products = OrderDetail::with(['products', 'color', 'order'])
+        ->whereHas('order', function ($query) {
+            $query->where('payment_status', 1)->where('user_id',auth()->user()->id);
+        })
+        ->get();
+        return view('user.product', compact('title','products'));
     }
 }

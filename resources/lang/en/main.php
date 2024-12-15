@@ -633,5 +633,7 @@ return [
     'go_to_home' => 'Go To Home',
     'contact_info' => 'Contact Info',
     'last_update' => 'Last Update',
+    'product_name' => 'Product Name',
+    'purchased_products' => 'Purchased Products',
     
 ];
