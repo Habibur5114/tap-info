@@ -100,32 +100,6 @@
 @endsection
 
 @push('script')
-    <style>
-        /* Increase Toastr Box Width */
-        .toast {
-            width: 500px !important;
-            /* Set the width to a larger size */
-            font-size: 18px;
-            /* Increase the font size */
-            padding: 25px;
-            /* Increase padding for more space inside */
-            border-radius: 10px;
-            /* Optional: Add rounded corners for a smooth look */
-        }
-
-        /* Success Message Specific Styling */
-        .toast-success {
-            background-color: #28a745 !important;
-            /* Success color */
-            color: white !important;
-        }
-
-        /* Toast Message Text Styling */
-        .toast-message {
-            line-height: 1.5;
-        }
-    </style>
-
     <script>
         $(document).ready(function() {
 
