@@ -631,5 +631,7 @@ return [
     'shipping_and_return' => 'Shipping & return',
     'cards_total_views' => 'Cards Total Views',
     'go_to_home' => 'Go To Home',
+    'contact_info' => 'Contact Info',
+    'last_update' => 'Last Update',
     
 ];

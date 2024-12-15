@@ -37,7 +37,7 @@
                                                 <td>{{ $loop->iteration }}</td>
                                                 <td>{{ $item->transaction_number }}</td>
                                                 <td><a
-                                                        href="{{ route('admin.customer.view', $item->user_id) }}">{{ $item->user->name }}</a>
+                                                        href="{{ route('admin.customer.view', $item->user_id) }}">{{ $item->user?->name }}</a>
                                                 </td>
                                                 <td>{{ $item->plan?->name }}</td>
                                                 <td>{{ $item->payment_method }}</td>

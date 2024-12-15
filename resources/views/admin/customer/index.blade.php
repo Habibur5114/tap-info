@@ -96,6 +96,7 @@
                                                 @php
                                                     $today = \Carbon\Carbon::today();
                                                     $validDate = \Carbon\Carbon::parse($row->current_pan_valid_date);
+                                                    $currentPlan = $row->current_pan_name;
                                                     $day = $today->diffInDays($validDate, false);
                                                     $day = $day < 0 ? 0 : $day;
                                                 @endphp
@@ -119,7 +120,7 @@
 
                                                     </td>
 
-                                                    <td><strong>TEST</strong>
+                                                    <td><strong>{{ $currentPlan }}</strong>
                                                         ({{ $day }} {{ __('Days Left') }})
                                                     </td>
                                                     <td>
