@@ -196,7 +196,12 @@ class UserDashboardController extends Controller
 
         ])));
 
-        return response()->json(['success' => true, 'message' => 'Contacts exported successfully!']);
+        return response()->json([
+            'success' => true,
+            'messageHeading' => "Contacts exported",  // Message heading
+            'message' => "Contacts exported successfully! You should have received an email at {$email}."
+        ]);
+        
     }
 
 

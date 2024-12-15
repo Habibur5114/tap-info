@@ -123,13 +123,7 @@ class RegisterController extends Controller
             }
         }
 
-        // $captcha = recaptchaVerifier(request());
-        // // dd($captcha);
 
-        // if($captcha!=1){
-        //     Toastr::error(trans('Invalid captcha'), 'Error', ["positionClass" => "toast-top-right"]);
-        //     return null;
-        // }
         $paln = Plan::where('is_default','1')->first();
         // dd($paln);
         if($paln == ''){
@@ -150,13 +144,7 @@ class RegisterController extends Controller
         $analytics = $paln->analytics;
         $current_pan_start_date =  now()->format('Y-m-d');
         $current_pan_valid_date = Carbon::now()->addDays((int)$day);
-        // dd($current_pan_id, $current_pan_name,$day,$card_limit, $digital_wallet, $self_branding, $analytics, $current_pan_start_date, $current_pan_valid_date);
 
-        try{
-            // Mail::to($data['email'])->send(new WellcomeMail($data));
-        }catch(Exception $e){
-
-        }
         // Mail::to($data['email'])->send(new WellcomeMail($data));
         $verificationCode = rand(100000, 999999); // Generates a random 6-digit code
 

@@ -51,6 +51,7 @@ class OnboardingController extends Controller
                 'card.phone_number' => $request->input('phone_number'),
                 'card.country_code' => $request->input('country_code'),
                 'card.dial_code'    => $request->input('dial_code'),
+                'card.address'    => $request->input('address'),
             ]);
         } catch (\Exception $e) {
             // Flash error message for Toastr
@@ -129,7 +130,7 @@ class OnboardingController extends Controller
             }
         } catch (\Exception $e) {
             // Flash error message for Toastr
-            dd($e);
+            // dd($e);
             Toastr::error(trans('Failed to store form data'));
             return redirect()->back();
         }
@@ -156,7 +157,7 @@ class OnboardingController extends Controller
         $form2 = Session::get('form2');
         $form3 = Session::get('form3');
         $user = Auth()->user();
-        // dd($form1, $form2, $form3);
+        // dd($form1, $form2, $form3,$user);
 
         try {
             $card               = new Card();
@@ -178,6 +179,15 @@ class OnboardingController extends Controller
             }
             $card->status       = 1;
             $card->save();
+
+            $user->name = $form1['first_name'];
+            $user->last_name = $form1['last_name'];
+            $user->phone = $form1['phone_number'];
+            $user->country_code = $form1['country_code'];
+            $user->dial_code = $form1['dial_code'];
+            $user->address = $form1['address'];
+            $user->image = $form3['photo'];
+            $user->save();
 
 
 
