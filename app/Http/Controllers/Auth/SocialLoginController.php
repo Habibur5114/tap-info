@@ -3,8 +3,10 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Models\Plan;
 use App\Models\Setting;
 use App\Models\User;
+use Carbon\Carbon;
 use Laravel\Socialite\Facades\Socialite;
 use Brian2694\Toastr\Facades\Toastr;
 use Illuminate\Support\Facades\Auth;
@@ -20,7 +22,6 @@ class SocialLoginController extends Controller
     public function redirectToProvider($provider)
     {
         $setting = Setting::first();
-        // dd($setting);
         $config = [
             'client_id' => $setting->google_client_id ?? '',
             'client_secret' => $setting->google_client_secret ?? '',
@@ -48,7 +49,6 @@ class SocialLoginController extends Controller
             $nameParts = explode(' ', $fullName, 2);
             $firstName = $nameParts[0];
             $lastName = isset($nameParts[1]) ? $nameParts[1] : '';
-            // dd($user, $firstName ,$lastName);
 
             $findUser = User::where('email', $user->getEmail())->first();
 
@@ -56,6 +56,21 @@ class SocialLoginController extends Controller
                 Auth::login($findUser);
                 return redirect()->route('user.dashboard');
             } else {
+                $paln = Plan::where('is_default','1')->first();
+                if($paln == ''){
+                    return false;
+                }
+        
+                $current_pan_id = $paln->id;
+                $current_pan_name = $paln->name;
+                $day = $paln->day;
+                $card_limit = $paln->no_of_vcards;
+                $digital_wallet = $paln->digital_wallet;
+                $self_branding = $paln->self_branding;
+                $analytics = $paln->analytics;
+                $current_pan_start_date =  now()->format('Y-m-d');
+                $current_pan_valid_date = Carbon::now()->addDays((int)$day);
+
                 $newUser = User::create([
                     'name' =>  $firstName,
                     'last_name' => $lastName,
@@ -63,7 +78,15 @@ class SocialLoginController extends Controller
                     'provider_id' => $user->getId(),
                     'provider' => $provider,
                     'email_verified_at' => now(),
-                    'password' => bcrypt('password') // You may set any random password as it's irrelevant for social logins
+                    'password' => bcrypt('password'),
+                    'current_pan_id'         => $current_pan_id,
+                    'current_pan_name'       => $current_pan_name,
+                    'current_pan_start_date' => $current_pan_start_date,
+                    'current_pan_valid_date' => $current_pan_valid_date,
+                    'card_limit'             => $card_limit,
+                    'digital_wallet'         => $digital_wallet,
+                    'self_branding'          => $self_branding,
+                    'analytics'              => $analytics, 
                 ]);
 
                 Auth::login($newUser);

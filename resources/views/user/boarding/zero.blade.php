@@ -53,6 +53,10 @@
                             <input type="hidden" name="dial_code" id="dial_code"
                                 value="{{ $card ? $card['dial_code'] : '' }}">
                         </div>
+                        <div class="form-group mb-4">
+                            <label for="last_name" class="form-label">{{ __('main.address') }}</label>
+                            <textarea name="address" rows="2" class="form-control" required>{{ auth()->user()->address ?? null }}</textarea>
+                        </div>
                         <div class="mt-5">
                             <button type="submit"
                                 class="btn continue-btn d-flex align-items-center justify-content-center w-100">
@@ -115,7 +119,7 @@
                     const fullPhoneNumber = input.value;
                     const dialCode = countryData.dialCode;
                     const nationalNumber = fullPhoneNumber.replace(dialCode, "").replace(/^0/,
-                    ""); // Remove leading zero if present
+                        ""); // Remove leading zero if present
                     input.value = nationalNumber; // Update the input value to only the national number
 
                     // Continue to submit the form
