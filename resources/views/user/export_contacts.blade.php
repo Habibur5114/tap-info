@@ -7,7 +7,6 @@
 @section('exportContacts', 'active')
 
 @push('style')
-
 @endpush
 
 @section('breadcrumb')
@@ -29,7 +28,8 @@
                         </div>
                         <div class="col-xl-9">
                             <div class="card-body">
-                                <div class="d-flex align-items-center justify-content-between border-light border-light-subtle border p-3 rounded">
+                                <div
+                                    class="d-flex align-items-center justify-content-between border-light border-light-subtle border p-3 rounded">
                                     <div class="mb-3 mb-md-0 d-flex align-items-center">
                                         <div class="bg-light p-3 rounded">
                                             <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25"
@@ -54,7 +54,12 @@
                                         <div>
                                             <button class="btn btn-light rounded-pill pl-4" id="exportBtn">
                                                 {{ __('main.export') }}
-                                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right"><path d="m9 18 6-6-6-6"/></svg>
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                                                    viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                                                    class="lucide lucide-chevron-right">
+                                                    <path d="m9 18 6-6-6-6" />
+                                                </svg>
                                             </button>
                                         </div>
                                     </div>
@@ -74,7 +79,7 @@
                 <div class="modal-header">
                     <h5 class="modal-title" id="exportModalLabel">{{ __('main.exportContacts') }}</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                         <img src="{{ asset('assets/images/icons/close.svg') }}" alt="close">
+                        <img src="{{ asset('assets/images/icons/close.svg') }}" alt="close">
                     </button>
 
                 </div>
@@ -95,8 +100,43 @@
 @endsection
 
 @push('script')
+    <style>
+        /* Increase Toastr Box Width */
+        .toast {
+            width: 500px !important;
+            /* Set the width to a larger size */
+            font-size: 18px;
+            /* Increase the font size */
+            padding: 25px;
+            /* Increase padding for more space inside */
+            border-radius: 10px;
+            /* Optional: Add rounded corners for a smooth look */
+        }
+
+        /* Success Message Specific Styling */
+        .toast-success {
+            background-color: #28a745 !important;
+            /* Success color */
+            color: white !important;
+        }
+
+        /* Toast Message Text Styling */
+        .toast-message {
+            line-height: 1.5;
+        }
+    </style>
+
     <script>
         $(document).ready(function() {
+
+            // Configure Toastr
+            toastr.options = {
+                "positionClass": "toast-bottom-center", // Set position to bottom-center
+                "closeButton": true,
+                // "progressBar": true,
+                "timeOut": "12000",
+            };
+
             $('#exportBtn').on('click', function() {
                 // Show the modal
                 $('#exportModal').modal('show');
@@ -105,9 +145,19 @@
             $('#exportForm').on('submit', function(e) {
                 e.preventDefault(); // Prevent the default form submission
 
+                let submitButton = $("#sendExportBtn");
+                let originalButtonText = submitButton.html(); // Store the original button text
+
+                // Show spinner and disable the button
+                submitButton.html(`
+                <span>
+                    <span class="spinner-border spinner-border-sm text-white" role="status" aria-hidden="true"></span>
+                    Exporting...
+                </span>
+            `).prop("disabled", true);
+
                 // Get the email from the input field (if you want to allow editing)
                 let email = $('#recipient-name').val();
-                console.log(email);
 
 
 
@@ -124,16 +174,24 @@
                     },
                     success: function(data) {
                         if (data.success) {
-                            alert(data.message); // Show success message
+
+                            // Toastr success message with heading and message
+                            toastr.success(data.message, data.messageHeading);
+
                             $('#exportModal').modal('hide'); // Hide the modal
                         } else {
-                            alert(data.message); // Show error message
+                            // Toastr error message
+                            toastr.error(data.message);
                         }
                     },
                     error: function(xhr, status, error) {
                         console.error('Error:', error);
-                        alert(
-                        'An error occurred while exporting contacts.'); // Show error message
+                        // Toastr general error message
+                        toastr.error('An error occurred while exporting contacts.');
+                    },
+                    complete: function() {
+                        // Restore button text and enable it
+                        submitButton.html(originalButtonText).prop("disabled", false);
                     }
                 });
             });
