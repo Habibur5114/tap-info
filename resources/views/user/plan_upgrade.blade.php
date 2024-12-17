@@ -40,7 +40,7 @@
         }
 
         .pricing-list li {
-            list-style: disc;
+            list-style: none;
             font-size: 16px;
             padding: 5px 0px;
             font-family: 'Roboto', sans-serif;
@@ -54,12 +54,13 @@
 @endsection
 @php
     $localLanguage = Session::get('languageName');
+    $currentPlanId = auth()->user()->current_pan_id;
 @endphp
 
 @section('content')
     <!-- ======================= Plan start  ============================ -->
     <div class="content">
-        <div class="container-fluid">
+        <div class="container-fluid pt-3">
             <div class="card">
                 <div class="card-header">
                     <div class="d-flex justify-content-between align-items-center">
@@ -74,40 +75,47 @@
             </div>
             <div class="row gy-4 gy-lg-0">
                 @foreach ($plans as $plan)
-                    <div class="col-lg-4">
+                    <div class="col-lg-4 my-2">
                         <div class="card h-100">
                             <div class="card-body">
-                                <div class="text-center">
-                                    <h4 class="mb-4">
-                                        @if ($localLanguage == 'en')
-                                            {{ $plan->name }}
-                                        @else
-                                            {{ $plan->name_de }}
-                                        @endif
-                                    </h4>
-                                    <div class="pricing-price">
-                                        <sup>{{ $plan->currency }}</sup>
-                                        {{ $plan->price }}
-                                        <span class="pricing-price-period">/ {{ $plan->day }} Days</span>
+                                <div class="pricing-header d-flex align-items-center justify-content-between mb-4">
+                                    <div class="pricing-name font-weight-bold h5">{{ $plan->name }}</div>
+                                    <div class="pricing-users text-muted small">
+                                        <i class="fas fa-users"></i> {{ $plan->no_of_vcards }} Cards
                                     </div>
                                 </div>
+
+                                <div class="pricing-price-wrapper text-center pb-3">
+                                    <span class="display-4 font-weight-bold text-primary">${{ $plan->price }}</span>
+                                    <sub class="text-muted">
+                                        / {{ $plan->frequency == '2' ? 'Yearly' : 'Monthly' }}
+                                    </sub>
+                                </div>
+
+                                <hr>
+
                                 <ul class="fa-ul pricing-list mt-4">
-                                    <li>{{ __('main.no_of_vcards') }} {{ $plan->no_of_vcards }}</li>
-                                    <li>{{ __('main.analytics') }}
-                                        {{ $plan->analytics == '1' ? '(Yes)' : '(No)' }}</li>
-                                    <li>{{ __('main.self_branding') }}
-                                        {{ $plan->self_branding == '1' ? '(Yes)' : '(No)' }}</li>
-                                    @foreach ($plan->features as $item)
-                                        <li> {{ $localLanguage == 'en' ? $item->feature_name : $item->feature_name_de }}
-                                        </li>
+                                    <li><i class="fas fa-wallet mr-2"></i>Digital Wallet: <span
+                                            class="">{{ $plan->digital_wallet == 1 ? 'Yes' : 'No' }}</span></li>
+                                    <li><i class="fas fa-id-card mr-2"></i>Self Branding: <span
+                                            class="">{{ $plan->self_branding == 1 ? 'Yes' : 'No' }}</span></li>
+                                    <li><i class="fas fa-chart-line mr-2"></i>Analytics: <span
+                                            class="">{{ $plan->analytics == 1 ? 'Yes' : 'No' }}</span></li>
+                                    @foreach ($plan->features as $feature)
+                                        <li><i class="fas fa-check-circle mr-2"></i>{{ $feature->feature_name ?? '' }}</li>
                                     @endforeach
                                 </ul>
                             </div>
                             <div class="card-footer">
-                                <div class="choose-plan text-center">
+                                <a href="{{ route('user.checkout', $plan->id) }}"
+                                    class="btn {{ $currentPlanId == $plan->id ? 'btn-success' : 'btn-outline-primary' }} w-100 {{ $currentPlanId == $plan->id ? 'disabled' : '' }}"
+                                    {{ $currentPlanId == $plan->id ? 'aria-disabled="true"' : '' }}>
+                                    {{ $currentPlanId == $plan->id ? __('main.active_plan') : __('main.subscribe_now') }}
+                                </a>
+                                {{-- <div class="choose-plan text-center">
                                     <a href="{{ route('user.processTransaction', ['planId' => $plan->id]) }}"
                                         class="btn btn-primary">{{ __('main.upgrade_plan') }}</a>
-                                </div>
+                                </div> --}}
                             </div>
                         </div>
                     </div>

@@ -27,10 +27,10 @@ class UserDashboardController extends Controller
         $title = __('main.dashboard');
         $totalCard = Card::where('user_id', auth()->user()->id)->count();
         $totalCardViews = Card::where('user_id', auth()->user()->id)->sum('total_view');
-        $totalTransaction =  Transaction::where('user_id', auth()->user()->id)->sum('amount');
+        $totalTransaction = Transaction::where('user_id', auth()->user()->id)->sum('amount');
         $totalContact = UserContacts::where('user_id', auth()->user()->id)->count();
         // $cards = Card::where('user_id', auth()->user()->id)->get();
-        return view('user.index', compact('title', 'totalCard', 'totalCardViews','totalTransaction', 'totalContact'));
+        return view('user.index', compact('title', 'totalCard', 'totalCardViews', 'totalTransaction', 'totalContact'));
     }
 
     public function profile()
@@ -52,10 +52,10 @@ class UserDashboardController extends Controller
         $user = User::where('id', $user_id)->first();
 
         $this->validate($request, [
-            'name'  => 'required',
-            'last_name'  => 'required',
-            'email'   => 'required|unique:users,email,' . $user->id . ',id',
-            'phone'  => 'required',
+            'name' => 'required',
+            'last_name' => 'required',
+            'email' => 'required|unique:users,email,' . $user->id . ',id',
+            'phone' => 'required',
             'address' => 'required',
         ]);
         // dd($request->all());
@@ -79,15 +79,15 @@ class UserDashboardController extends Controller
 
                 // Upload and save the new image
                 $image = $request->file('image');
-                $base_name  = preg_replace('/\..+$/', '', $image->getClientOriginalName());
-                $base_name  = explode(' ', $base_name);
-                $base_name  = implode('-', $base_name);
-                $base_name  = Str::lower($base_name);
+                $base_name = preg_replace('/\..+$/', '', $image->getClientOriginalName());
+                $base_name = explode(' ', $base_name);
+                $base_name = implode('-', $base_name);
+                $base_name = Str::lower($base_name);
                 $image_name = $base_name . "-" . uniqid() . "." . $image->getClientOriginalExtension();
-                $extension  = $image->getClientOriginalExtension();
-                $file_path  = 'uploads/UserInfo';
+                $extension = $image->getClientOriginalExtension();
+                $file_path = 'uploads/UserInfo';
                 $image->move(public_path($file_path), $image_name);
-                $user->image  = $file_path . '/' . $image_name;
+                $user->image = $file_path . '/' . $image_name;
             }
 
             $user->save();
@@ -103,13 +103,13 @@ class UserDashboardController extends Controller
     {
         $this->validate($request, [
 
-            'newpassword'          => 'required|min:6',
-            'confirm_password'  => 'required|same:newpassword',
+            'newpassword' => 'required|min:6',
+            'confirm_password' => 'required|same:newpassword',
         ]);
 
         try {
 
-            $user  = User::find(Auth::user()->id);
+            $user = User::find(Auth::user()->id);
             $user->password = Hash::make($request->input('newpassword'));
             $user->update();
         } catch (\Exception $e) {
@@ -131,7 +131,7 @@ class UserDashboardController extends Controller
     public function upgradePlan()
     {
         $title = __('messages.user_dashboard.upgrade_plan');
-        $plans = Plan::with('features')->where('is_default', '!=', 1)->orderBy('order_number', 'asc')->get();
+        $plans = Plan::with('features')->where('is_default', '!=', 1)->where('status', '1')->orderBy('order_number', 'asc')->get();
         // dd($plans->toArray());
         return view('user.plan_upgrade', compact('title', 'plans'));
     }
@@ -202,7 +202,7 @@ class UserDashboardController extends Controller
             'messageHeading' => "Contacts exported",  // Message heading
             'message' => "Contacts exported successfully! You should have received an email at {$email}."
         ]);
-        
+
     }
 
 
@@ -216,7 +216,7 @@ class UserDashboardController extends Controller
     {
         $data['title'] = __('main.allPlans');
         $data['user'] = Auth::user();
-        $data['plans'] = Plan::with('features')->where('is_default', '0')->where('status', '1')->orderBy('order_number','asc')->get();
+        $data['plans'] = Plan::with('features')->where('is_default', '0')->where('status', '1')->orderBy('order_number', 'asc')->get();
         return view('user.all_plan', $data);
     }
     public function checkout($planId)
@@ -235,10 +235,10 @@ class UserDashboardController extends Controller
         $title = __('main.products');
         // Fetch OrderDetails where the associated order has payment_status = 1
         $products = OrderDetail::with(['products', 'color', 'order'])
-        ->whereHas('order', function ($query) {
-            $query->where('payment_status', 1)->where('user_id',auth()->user()->id);
-        })
-        ->get();
-        return view('user.product', compact('title','products'));
+            ->whereHas('order', function ($query) {
+                $query->where('payment_status', 1)->where('user_id', auth()->user()->id);
+            })
+            ->get();
+        return view('user.product', compact('title', 'products'));
     }
 }
