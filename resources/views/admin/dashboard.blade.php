@@ -15,7 +15,14 @@
                                 <p>{{ __('main.total_cards') }}</p>
                             </div>
                             <div class="icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#8a2be2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shopping-cart"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24"
+                                    fill="none" stroke="#8a2be2" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" class="lucide lucide-shopping-cart">
+                                    <circle cx="8" cy="21" r="1" />
+                                    <circle cx="19" cy="21" r="1" />
+                                    <path
+                                        d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
+                                </svg>
                             </div>
                             <a href="{{ route('admin.card.index') }}" class="small-box-footer">More info
                                 <i class="fas fa-arrow-circle-right"></i></a>
@@ -30,7 +37,12 @@
                                 <p>{{ __('main.total_package') }}</p>
                             </div>
                             <div class="icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#8a2be2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chart-spline"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 16c.5-2 1.5-7 4-7 2 0 2 3 4 3 2.5 0 4.5-5 5-7"/></svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24"
+                                    fill="none" stroke="#8a2be2" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" class="lucide lucide-chart-spline">
+                                    <path d="M3 3v16a2 2 0 0 0 2 2h16" />
+                                    <path d="M7 16c.5-2 1.5-7 4-7 2 0 2 3 4 3 2.5 0 4.5-5 5-7" />
+                                </svg>
                             </div>
                             <a href="{{ route('admin.plan.index') }}" class="small-box-footer">More info <i
                                     class="fas fa-arrow-circle-right"></i></a>
@@ -45,7 +57,12 @@
                                 <p>{{ __('main.total_users') }}</p>
                             </div>
                             <div class="icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#8a2be2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24"
+                                    fill="none" stroke="#8a2be2" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" class="lucide lucide-user">
+                                    <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                                    <circle cx="12" cy="7" r="4" />
+                                </svg>
                             </div>
                             <a href="{{ route('admin.customer.index') }}" class="small-box-footer">More info <i
                                     class="fas fa-arrow-circle-right"></i></a>
@@ -59,7 +76,12 @@
                                 <p>{{ __('main.total_transaction') }}</p>
                             </div>
                             <div class="icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#8a2be2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-dollar-sign"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24"
+                                    fill="none" stroke="#8a2be2" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" class="lucide lucide-dollar-sign">
+                                    <line x1="12" x2="12" y1="2" y2="22" />
+                                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                                </svg>
                             </div>
                             <a href="{{ route('admin.transaction.index') }}" class="small-box-footer">More info
                                 <i class="fas fa-arrow-circle-right"></i></a>
@@ -92,10 +114,11 @@
                                             style="height: 300px; display: block; width: 900px;" width="900"
                                             class="chartjs-render-monitor"></canvas>
                                     </div>
-                                    <div class="chart tab-pane" id="sales-chart" style="position: relative; height: 300px;">
+                                    <div class="chart tab-pane" id="sales-chart"
+                                        style="position: relative; height: 300px;">
                                         <canvas id="sales-chart-canvas" height="0"
-                                            style="height: 0px; display: block; width: 0px;" class="chartjs-render-monitor"
-                                            width="0"></canvas>
+                                            style="height: 0px; display: block; width: 0px;"
+                                            class="chartjs-render-monitor" width="0"></canvas>
                                     </div>
                                 </div>
                             </div>
@@ -149,7 +172,8 @@
                                             <h4 class="card-title">{{ __('main.users') }}</h4>
                                         </div>
                                         <div class="">
-                                            <a href="{{ route('admin.card.index') }}" class="btn btn-sm btn-primary">{{ __('main.view_all') }}</a>
+                                            <a href="{{ route('admin.customer.index') }}"
+                                                class="btn btn-sm btn-primary">{{ __('main.view_all') }}</a>
                                         </div>
                                     </div>
                                 </div>
@@ -311,7 +335,7 @@
                                                         <a href="#" class="text-info"
                                                             target="_blank">{{ $row->url_alias }}</a>
                                                     </td>
-                                                    <td>{{ $row->analytics_count ?? '0' }}</td>
+                                                    <td>{{ $row->total_view }}</td>
                                                     <td>
                                                         {{ date('d M Y', strtotime($row->created_at)) }}<br>
                                                         <small>{{ date('H:i:s', strtotime($row->created_at)) }}</small>

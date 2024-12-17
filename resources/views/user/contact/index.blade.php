@@ -79,7 +79,7 @@
                                     </div>
                                     <div class="">
                                         <a href="javascript:void(0)">
-                                            {{ __('main.create_card') }}
+                                            {{ __('main.create_contact') }}
                                         </a>
                                     </div>
                                 </div>
