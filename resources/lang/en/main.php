@@ -636,5 +636,8 @@ return [
     'product_name' => 'Product Name',
     'purchased_products' => 'Purchased Products',
     'add' => 'Add',
+    'ticket_no' => 'Ticket No',
+    'subject' => 'Subject',
+    'priority' => 'Priority',
 
 ];

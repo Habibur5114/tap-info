@@ -19,7 +19,8 @@ class SupportController extends Controller
     public function index()
     {
         $title = __('main.Support');
-        return view('user.support_contact', compact('title'));
+        $supports = SupportTicket::where('user_id', auth()->user()->id)->latest()->get();
+        return view('user.support_contact', compact('title', 'supports'));
     }
 
     public function store(Request $request)
