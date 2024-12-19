@@ -3,7 +3,16 @@
 namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
+use App\Models\SupportTicket;
+use App\Models\SupportTicketDetail;
+use App\Models\SupportTicketFile;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Brian2694\Toastr\Facades\Toastr;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\File;
 
 class SupportController extends Controller
 {
@@ -12,4 +21,55 @@ class SupportController extends Controller
         $title = __('main.Support');
         return view('user.support_contact', compact('title'));
     }
+
+    public function store(Request $request)
+    {
+        try {
+            $support_ticket = new SupportTicket();
+            $support_ticket->user_id = Auth()->user()->id;
+            $support_ticket->created_by = Auth()->user()->id;
+            $support_ticket->ticket_number = SupportTicket::generateNumber(1000); // Generate order number
+            $support_ticket->subject = $request->subject;
+            $support_ticket->date = Carbon::now()->today();
+            $support_ticket->status = 0;
+            $support_ticket->priority = $request->priority;
+            $support_ticket->save();
+
+            $support_ticket_details = new SupportTicketDetail();
+            $support_ticket_details->ticket_id = $support_ticket->id;
+            $support_ticket_details->user_id = Auth()->user()->id;
+            $support_ticket_details->created_by = Auth()->user()->id;
+            $support_ticket_details->message = $request->message;
+            $support_ticket_details->save();
+
+            if ($request->hasFile('files')) {
+                $files = $request->file('files');
+                foreach ($files as $file) {
+                    $support_ticket_file = new SupportTicketFile();
+                    $support_ticket_file->support_ticket_detail_id = $support_ticket_details->id;
+                    $support_ticket_file->created_by = Auth()->user()->id;
+
+                    // Upload and save the new files
+                    $fileName = time() . '-' . $file->getClientOriginalName();
+                    $extension = $file->getClientOriginalExtension();
+                    $file_path = 'uploads/ticket_files';
+                    $file->move(public_path($file_path), $fileName);
+                    $filePath = $file_path . '/' . $fileName;
+
+                    $support_ticket_file->file_path = $filePath;
+                    $support_ticket_file->file_ext = $extension;
+
+                    $support_ticket_file->save();
+                }
+            }
+        } catch (\Throwable $th) {
+            dd($th); // In production, you'd want to log this error.
+            Toastr::error(trans('Failed to store Support Ticket'));
+            return redirect()->back();
+        }
+
+        Toastr::success(trans('Support Ticket Saved Successfully'));
+        return redirect()->route('user.support.index');
+    }
+
 }

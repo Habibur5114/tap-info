@@ -45,7 +45,7 @@ Route::get('auth/validate-code', [LoginController::class, 'authValidate'])->name
 Route::post('/change-language', [HomeController::class, 'changeLanguage'])->name('change.language');
 Route::post('/change-card-language', [HomeController::class, 'changeCardLanguage'])->name('change.card.language');
 
-Route::get('check-user-planValidity', function(){
+Route::get('check-user-planValidity', function () {
     Artisan::call('users:validity-check');
     return 'User Status changed';
 });
@@ -72,7 +72,7 @@ Route::middleware('setLanguage')->group(function () {
     Route::post('/cart/delete', [CartController::class, 'delete'])->name('cart.delete');
 
     Route::get('checkout', [CheckoutController::class, 'checkout'])->name('frontend.checkout')->middleware('auth');
-    Route::get('/get-city-by-country',[ CheckoutController::class,'getCityByCountry' ])->name('get-city-by-country');
+    Route::get('/get-city-by-country', [CheckoutController::class, 'getCityByCountry'])->name('get-city-by-country');
 
     Route::post('order-store', [CheckoutController::class, 'processOrderMethods'])->name('frontend.storeOrder')->middleware('auth');
 
@@ -186,6 +186,7 @@ Route::middleware('setLanguage')->group(function () {
 
             Route::group(['as' => 'support.', 'prefix' => 'support'], function () {
                 Route::get('/', [SupportController::class, 'index'])->name('index');
+                Route::post('/support-store', [SupportController::class, 'store'])->name('store');
                 Route::get('{id}/view', [SupportController::class, 'view'])->name('view');
 
             });
@@ -209,7 +210,7 @@ Route::middleware('setLanguage')->group(function () {
                 // Route::get('{id}/delete', [ContactController::class, 'getDelete'])->name('delete');
             });
 
-            Route::group(['as' => 'background.', 'prefix' => 'background'], function(){
+            Route::group(['as' => 'background.', 'prefix' => 'background'], function () {
                 Route::get('/', [BackgroundController::class, 'index'])->name('index');
             });
 
