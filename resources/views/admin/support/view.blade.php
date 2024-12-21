@@ -460,9 +460,10 @@
                                                                             {!! $item->message !!}
                                                                         </div>
                                                                         @foreach ($item->supportFiles as $file)
-                                                                            <div class="col-6">
+                                                                            <div class="col-md-6">
                                                                                 <div class="direct-chat-text">
-                                                                                    <div class="row justify-content-center">
+                                                                                    <div
+                                                                                        class="row justify-content-center">
                                                                                         @if ($file->file_ext == 'pdf')
                                                                                             <a
                                                                                                 href="{{ asset($file->file_path) }}">
@@ -521,48 +522,51 @@
                                                                             {!! $item->message !!}
                                                                         </div>
 
-                                                                        @foreach ($item->supportFiles as $file)
-                                                                            <div class="col-6">
-                                                                                <div class="direct-chat-text">
-                                                                                    <div class="row justify-content-center">
-                                                                                        @if ($file->file_ext == 'pdf')
-                                                                                            <a
-                                                                                                href="{{ asset($file->file_path) }}">
-                                                                                                <img class="img"
-                                                                                                    style="max-height:200px"
-                                                                                                    src="https://img.icons8.com/color/48/000000/pdf.png"
-                                                                                                    alt="PDF File">
-                                                                                            </a>
-                                                                                        @elseif($file->file_ext == 'docx' || $file->file_ext == 'doc')
-                                                                                            <a
-                                                                                                href="{{ asset($file->file_path) }}">
-                                                                                                <img class="img"
-                                                                                                    style="max-height:200px"
-                                                                                                    src="https://img.icons8.com/color/48/000000/ms-word.png"
-                                                                                                    alt="Word File">
-                                                                                            </a>
-                                                                                        @elseif($file->file_ext == 'jpg' || $file->file_ext == 'jpeg' || $file->file_ext == 'png' || $file->file_ext == 'webp')
-                                                                                            <a
-                                                                                                href="{{ asset($file->file_path) }}">
-                                                                                                <img class="img"
-                                                                                                    width="100%"
-                                                                                                    src="{{ asset($file->file_path) }}"
-                                                                                                    alt="Image File"></a>
-                                                                                        @else
-                                                                                            <a
-                                                                                                href="{{ asset(@$file->file_path) }}">
-                                                                                                <img class="img"
-                                                                                                    style="max-height:200px"
-                                                                                                    src="https://img.icons8.com/ios/48/000000/file.png"
-                                                                                                    alt="File">
-                                                                                            </a>
-                                                                                        @endif
+                                                                        <div class="row justify-content-end">
+                                                                            @foreach ($item->supportFiles as $file)
+                                                                                <div class="col-md-6">
+                                                                                    <div class="direct-chat-text">
+                                                                                        <div
+                                                                                            class="row justify-content-center">
+                                                                                            @if ($file->file_ext == 'pdf')
+                                                                                                <a
+                                                                                                    href="{{ asset($file->file_path) }}">
+                                                                                                    <img class="img"
+                                                                                                        style="max-height:200px"
+                                                                                                        src="https://img.icons8.com/color/48/000000/pdf.png"
+                                                                                                        alt="PDF File">
+                                                                                                </a>
+                                                                                            @elseif($file->file_ext == 'docx' || $file->file_ext == 'doc')
+                                                                                                <a
+                                                                                                    href="{{ asset($file->file_path) }}">
+                                                                                                    <img class="img"
+                                                                                                        style="max-height:200px"
+                                                                                                        src="https://img.icons8.com/color/48/000000/ms-word.png"
+                                                                                                        alt="Word File">
+                                                                                                </a>
+                                                                                            @elseif($file->file_ext == 'jpg' || $file->file_ext == 'jpeg' || $file->file_ext == 'png' || $file->file_ext == 'webp')
+                                                                                                <a
+                                                                                                    href="{{ asset($file->file_path) }}">
+                                                                                                    <img class="img"
+                                                                                                        width="100%"
+                                                                                                        src="{{ asset($file->file_path) }}"
+                                                                                                        alt="Image File"></a>
+                                                                                            @else
+                                                                                                <a
+                                                                                                    href="{{ asset(@$file->file_path) }}">
+                                                                                                    <img class="img"
+                                                                                                        style="max-height:200px"
+                                                                                                        src="https://img.icons8.com/ios/48/000000/file.png"
+                                                                                                        alt="File">
+                                                                                                </a>
+                                                                                            @endif
 
 
+                                                                                        </div>
                                                                                     </div>
                                                                                 </div>
-                                                                            </div>
-                                                                        @endforeach
+                                                                            @endforeach
+                                                                        </div>
 
                                                                     </div>
                                                                 @endif
