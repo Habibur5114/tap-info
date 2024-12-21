@@ -13,4 +13,14 @@ class SupportTicketDetail extends Model
     {
         return $this->hasMany(SupportTicketFile::class, "support_ticket_detail_id", "id");
     }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function admin()
+    {
+        return $this->belongsTo(Admin::class);
+    }
 }

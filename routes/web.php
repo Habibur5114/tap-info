@@ -50,6 +50,7 @@ Route::get('check-user-planValidity', function () {
     return 'User Status changed';
 });
 
+
 Route::middleware('setLanguage')->group(function () {
     Route::get('/', [HomeController::class, 'index'])->name('home');
     Route::get('/home2', [HomeController::class, 'home2'])->name('home2');
@@ -122,6 +123,8 @@ Route::middleware('setLanguage')->group(function () {
     Route::post('resend-verify-code', [HomeController::class, 'resendVerifyCode'])->name('resend.mailverify-code');
     Route::post('verify-code', [HomeController::class, 'verifyCode'])->name('verify.code');
 
+
+
     // Auth::routes();
     Auth::routes(['verify' => true]);
     Route::group(['as' => 'user.', 'prefix' => 'user', 'middleware' => ['auth']], function () {
@@ -188,6 +191,8 @@ Route::middleware('setLanguage')->group(function () {
                 Route::get('/', [SupportController::class, 'index'])->name('index');
                 Route::post('/support-store', [SupportController::class, 'store'])->name('store');
                 Route::get('{id}/view', [SupportController::class, 'view'])->name('view');
+                Route::post('/support-message-store', [SupportController::class, 'messageStore'])->name('messageStore');
+
 
             });
             Route::group(['as' => 'email_signatures.', 'prefix' => 'email-signatures'], function () {

@@ -11,6 +11,7 @@ use Brian2694\Toastr\Facades\Toastr;
 use DB;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Auth;
 
 
 class AdminSupportController extends Controller
@@ -25,7 +26,7 @@ class AdminSupportController extends Controller
     public function view($id)
     {
         $data['title'] = __('main.support_details');
-        $data['row'] = SupportTicket::with('supportDetails.supportFiles', 'user')->findOrFail($id);
+        $data['support'] = SupportTicket::with('supportDetails.supportFiles', 'user', 'supportDetails.admin')->findOrFail($id);
         // dd($data['row']);
         return view('admin.support.view', $data);
     }
@@ -59,5 +60,54 @@ class AdminSupportController extends Controller
             return redirect()->route('admin.support.index');
         }
 
+    }
+
+    public function messageStore(Request $request)
+    {
+        $validated = $request->validate([
+            'files.*' => 'nullable|mimes:pdf,doc,docx,jpg,jpeg,png,webp|max:10240', // max size 10MB
+            'message' => 'required_without:files|nullable', // Required if no files are uploaded
+        ]);
+        try {
+
+            $support_ticket_details = new SupportTicketDetail();
+            $support_ticket_details->ticket_id = $request->ticket_id;
+            $support_ticket_details->admin_id = $request->admin_id;
+            $support_ticket_details->created_by = $request->admin_id;
+            $support_ticket_details->message = $request->message;
+            $support_ticket_details->save();
+
+            if ($request->hasFile('files')) {
+                $files = $request->file('files');
+                foreach ($files as $file) {
+                    $support_ticket_file = new SupportTicketFile();
+                    $support_ticket_file->support_ticket_detail_id = $support_ticket_details->id;
+                    $support_ticket_file->created_by = $request->admin_id;
+
+                    // Upload and save the new files
+                    $original_file_name = $file->getClientOriginalName();
+                    $formatted_file_name = ucwords(str_replace('-', ' ', $original_file_name));
+
+                    $fileName = time() . '-' . $file->getClientOriginalName();
+                    $extension = $file->getClientOriginalExtension();
+                    $file_path = 'uploads/ticket_files';
+                    $file->move(public_path($file_path), $fileName);
+                    $filePath = $file_path . '/' . $fileName;
+
+                    $support_ticket_file->file_name = $formatted_file_name;
+                    $support_ticket_file->file_path = $filePath;
+                    $support_ticket_file->file_ext = $extension;
+
+                    $support_ticket_file->save();
+                }
+            }
+        } catch (\Throwable $th) {
+            dd($th); // In production, you'd want to log this error.
+            Toastr::error(trans('Failed to send message'));
+            return redirect()->back();
+        }
+
+        Toastr::success(trans('Message Sent'));
+        return redirect()->back();
     }
 }

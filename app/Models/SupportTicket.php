@@ -20,7 +20,7 @@ class SupportTicket extends Model
 
     public function supportDetails()
     {
-        return $this->hasOne(SupportTicketDetail::class, 'ticket_id', 'id');
+        return $this->hasMany(SupportTicketDetail::class, 'ticket_id', 'id');
     }
 
     public function user()
