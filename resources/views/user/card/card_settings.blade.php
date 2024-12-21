@@ -134,12 +134,11 @@
             }
         }
 
-        @media screen and (max-width:575px){
+        @media screen and (max-width:575px) {
             .card_preview .morder_card_logo img {
                 max-width: 100px;
             }
         }
-
     </style>
 @endpush
 

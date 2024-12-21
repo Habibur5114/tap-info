@@ -51,12 +51,16 @@ class SupportController extends Controller
                     $support_ticket_file->created_by = Auth()->user()->id;
 
                     // Upload and save the new files
+                    $original_file_name = $file->getClientOriginalName();
+                    $formatted_file_name = ucwords(str_replace('-', ' ', $original_file_name));
+
                     $fileName = time() . '-' . $file->getClientOriginalName();
                     $extension = $file->getClientOriginalExtension();
                     $file_path = 'uploads/ticket_files';
                     $file->move(public_path($file_path), $fileName);
                     $filePath = $file_path . '/' . $fileName;
 
+                    $support_ticket_file->file_name = $formatted_file_name;
                     $support_ticket_file->file_path = $filePath;
                     $support_ticket_file->file_ext = $extension;
 

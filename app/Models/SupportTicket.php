@@ -16,4 +16,15 @@ class SupportTicket extends Model
         $last = self::latest('id')->first();
         return $last ? $last->ticket_number + 1 : $start;
     }
+
+
+    public function supportDetails()
+    {
+        return $this->hasOne(SupportTicketDetail::class, 'ticket_id', 'id');
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }

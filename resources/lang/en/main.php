@@ -639,5 +639,8 @@ return [
     'ticket_no' => 'Ticket No',
     'subject' => 'Subject',
     'priority' => 'Priority',
+    'support_details' => 'Support Details',
+    'files' => 'Files',
+    'no_file_available' => 'No File Available',
 
 ];
