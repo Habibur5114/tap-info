@@ -101,7 +101,8 @@
                     </a>
                 </li>
                 <li>
-                    <a href="{{route('user.transaction.index')}}" class="nav-link d-flex align-items-center @yield('transactions')">
+                    <a href="{{ route('user.transaction.index') }}"
+                        class="nav-link d-flex align-items-center @yield('transactions')">
                         <div class="icon mr-2">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
                                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"
@@ -173,8 +174,8 @@
             <div class="modal-body px-4 pb-4">
 
                 <div class="profile_share text-center">
-                    <h4>John Doe</h4>
-                    <p>Laravel Developer .Banani, Dhaka</p>
+                    <h4>{{ auth()->user()->name . ' ' . auth()->user()->last_name }}</h4>
+                    <p>{{ auth()->user()->address }}</p>
                     <div class="qr_code mb-4">
                         <img src="{{ asset('assets/images/qrcode.svg') }}" class="img-fluid border rounded"
                             width="200" alt="John Doe">

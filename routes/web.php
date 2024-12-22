@@ -45,10 +45,11 @@ Route::get('auth/validate-code', [LoginController::class, 'authValidate'])->name
 Route::post('/change-language', [HomeController::class, 'changeLanguage'])->name('change.language');
 Route::post('/change-card-language', [HomeController::class, 'changeCardLanguage'])->name('change.card.language');
 
-Route::get('check-user-planValidity', function(){
+Route::get('check-user-planValidity', function () {
     Artisan::call('users:validity-check');
     return 'User Status changed';
 });
+
 
 Route::middleware('setLanguage')->group(function () {
     Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -72,7 +73,7 @@ Route::middleware('setLanguage')->group(function () {
     Route::post('/cart/delete', [CartController::class, 'delete'])->name('cart.delete');
 
     Route::get('checkout', [CheckoutController::class, 'checkout'])->name('frontend.checkout')->middleware('auth');
-    Route::get('/get-city-by-country',[ CheckoutController::class,'getCityByCountry' ])->name('get-city-by-country');
+    Route::get('/get-city-by-country', [CheckoutController::class, 'getCityByCountry'])->name('get-city-by-country');
 
     Route::post('order-store', [CheckoutController::class, 'processOrderMethods'])->name('frontend.storeOrder')->middleware('auth');
 
@@ -121,6 +122,8 @@ Route::middleware('setLanguage')->group(function () {
     Route::post('user-register', [HomeController::class, 'userRegister'])->name('user-register');
     Route::post('resend-verify-code', [HomeController::class, 'resendVerifyCode'])->name('resend.mailverify-code');
     Route::post('verify-code', [HomeController::class, 'verifyCode'])->name('verify.code');
+
+
 
     // Auth::routes();
     Auth::routes(['verify' => true]);
@@ -186,7 +189,10 @@ Route::middleware('setLanguage')->group(function () {
 
             Route::group(['as' => 'support.', 'prefix' => 'support'], function () {
                 Route::get('/', [SupportController::class, 'index'])->name('index');
+                Route::post('/support-store', [SupportController::class, 'store'])->name('store');
                 Route::get('{id}/view', [SupportController::class, 'view'])->name('view');
+                Route::post('/support-message-store', [SupportController::class, 'messageStore'])->name('messageStore');
+
 
             });
             Route::group(['as' => 'email_signatures.', 'prefix' => 'email-signatures'], function () {
@@ -209,7 +215,7 @@ Route::middleware('setLanguage')->group(function () {
                 // Route::get('{id}/delete', [ContactController::class, 'getDelete'])->name('delete');
             });
 
-            Route::group(['as' => 'background.', 'prefix' => 'background'], function(){
+            Route::group(['as' => 'background.', 'prefix' => 'background'], function () {
                 Route::get('/', [BackgroundController::class, 'index'])->name('index');
             });
 

@@ -1,6 +1,7 @@
 <?php
 
 
+use App\Http\Controllers\Admin\AdminSupportController;
 use App\Http\Controllers\Admin\HelpCenterController;
 use App\Http\Controllers\Admin\ProductOrderController;
 use App\Models\BlogCategory;
@@ -71,7 +72,7 @@ Route::middleware('setLanguage')->group(function () {
         Route::get('/view', [NewsLetterController::class, 'index'])->name('newsletter.list');
 
 
-        Route::get('/partner',[BrandController::class,'view'])->name('brand.index');
+        Route::get('/partner', [BrandController::class, 'view'])->name('brand.index');
         Route::get('/partner/create', [BrandController::class, 'create'])->name('brand.create');
         Route::post('/partner/store', [BrandController::class, 'store'])->name('brand.store');
         Route::get('/edit/{id}', [BrandController::class, 'edit'])->name('brand.edit');
@@ -95,8 +96,8 @@ Route::middleware('setLanguage')->group(function () {
         Route::get('settings', ['as' => 'settings', 'uses' => 'SettingsController@settings']);
 
         //Slider
-        Route::group(['prefix' => 'slider', 'as' => 'slider.'], function() {
-            Route::get('/',[SliderController::class,'index'])->name('index');
+        Route::group(['prefix' => 'slider', 'as' => 'slider.'], function () {
+            Route::get('/', [SliderController::class, 'index'])->name('index');
             Route::get('/add', [SliderController::class, 'create'])->name('create');
             Route::post('/add', [SliderController::class, 'store'])->name('store');
             Route::get('/edit/{id}', [SliderController::class, 'edit'])->name('edit');
@@ -354,7 +355,7 @@ Route::middleware('setLanguage')->group(function () {
             Route::get('{id}/delete', [ContactController::class, 'delete'])->name('delete');
         });
         // background Category
-        Route::group(['prefix' => 'background-category', 'as' => 'background-category.'], function(){
+        Route::group(['prefix' => 'background-category', 'as' => 'background-category.'], function () {
             Route::get('/', [BackgroundCategoryController::class, 'index'])->name('index');
             Route::post('/store', [BackgroundCategoryController::class, 'store'])->name('store');
             Route::get('/{id}/edit', [BackgroundCategoryController::class, 'edit'])->name('edit');
@@ -362,7 +363,7 @@ Route::middleware('setLanguage')->group(function () {
             Route::get('/{id}/delete', [BackgroundCategoryController::class, 'delete'])->name('delete');
         });
         //background image
-        Route::group(['prefix' => 'background-image', 'as' => 'background-image.'], function(){
+        Route::group(['prefix' => 'background-image', 'as' => 'background-image.'], function () {
             Route::get('/', [BackgroundImageController::class, 'index'])->name('index');
             Route::get('/create', [BackgroundImageController::class, 'create'])->name('create');
             Route::post('/store', [BackgroundImageController::class, 'store'])->name('store');
@@ -451,8 +452,17 @@ Route::middleware('setLanguage')->group(function () {
             Route::get('/delete/{id}', [PlanController::class, 'delete'])->name('delete');
         });
 
+        // Support
+        Route::group(['prefix' => 'support', 'as' => 'support.'], function () {
+            Route::get('/', [AdminSupportController::class, 'index'])->name('index');
+            Route::get('/view/{id}', [AdminSupportController::class, 'view'])->name('view');
+            Route::post('/support-message-store', [AdminSupportController::class, 'messageStore'])->name('messageStore');
+            Route::post('/support/update-status', [AdminSupportController::class, 'updateStatus'])->name('updateStatus');
+            Route::get('/delete/{id}', [AdminSupportController::class, 'delete'])->name('delete');
+        });
+
         // Products
-        Route::group(['prefix' => 'product', 'as' => 'product.'], function(){
+        Route::group(['prefix' => 'product', 'as' => 'product.'], function () {
             Route::get('/', [ProductController::class, 'index'])->name('index');
             Route::get('/create', [ProductController::class, 'create'])->name('create');
             Route::post('/store', [ProductController::class, 'store'])->name('store');
@@ -471,7 +481,7 @@ Route::middleware('setLanguage')->group(function () {
 
         });
         //product variant
-        Route::group(['prefix' => 'product-variant', 'as' => 'product-variant.'], function(){
+        Route::group(['prefix' => 'product-variant', 'as' => 'product-variant.'], function () {
             Route::get('/{id?}', [ProductVariantController::class, 'index'])->name('index');
             Route::get('/create/{id?}', [ProductVariantController::class, 'create'])->name('create');
             Route::post('/store', [ProductVariantController::class, 'store'])->name('store');
@@ -480,7 +490,7 @@ Route::middleware('setLanguage')->group(function () {
             Route::get('/delete/{id}', [ProductVariantController::class, 'delete'])->name('delete');
         });
         //product Order
-        Route::group(['prefix' => 'product-order', 'as' => 'product-order.'], function(){
+        Route::group(['prefix' => 'product-order', 'as' => 'product-order.'], function () {
             Route::get('/', [ProductOrderController::class, 'index'])->name('index');
             Route::get('/view/{id}', [ProductOrderController::class, 'viewDetails'])->name('view');
             // Route::post('/store', [ProductOrderController::class, 'store'])->name('store');

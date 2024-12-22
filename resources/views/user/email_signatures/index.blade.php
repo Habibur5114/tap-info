@@ -1371,7 +1371,7 @@
 
                                                     <div class="tab-pane fade" id="pills-applemailiphone" role="tabpanel"
                                                         aria-labelledby="pills-applemailiphone-tab">
-                                                                <!-- Section: Timeline -->
+                                                        <!-- Section: Timeline -->
                                                         <div class="pt-3">
                                                             <ul class="signture_timeline m-0">
                                                                 <li class="signture_timeline-item mb-5">

@@ -229,13 +229,44 @@
                                     <p class="text-muted text-sm">
                                         {{ __('main.delete_note') }}
                                     </p>
-                                    <form action="{{ route('user.destroy') }}" method="GET"
-                                        onsubmit="return confirm('{{ __('main.confirm_delete_message') }}');">
-                                        @csrf
-                                        <button class="btn btn-danger delete_btn px-4">
-                                            {{ __('main.delete') }}
-                                        </button>
-                                    </form>
+
+                                    <button class="btn btn-danger delete_btn px-4" data-toggle="modal"
+                                        data-target="#deleteModal">
+                                        {{ __('main.delete') }}
+                                    </button>
+
+                                    <!-- Modal -->
+                                    <div class="modal fade" id="deleteModal" tabindex="-1" role="dialog"
+                                        aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+                                        <div class="modal-dialog modal-dialog-centered" role="document">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title" id="exampleModalLongTitle">Delete Account
+                                                    </h5>
+                                                    <button type="button" class="close" data-dismiss="modal"
+                                                        aria-label="Close">
+                                                        <span aria-hidden="true">&times;</span>
+                                                    </button>
+                                                </div>
+                                                <form action="{{ route('user.destroy') }}" method="GET">
+                                                    @csrf
+                                                    <div class="modal-body">
+                                                        <div class="card bg-light">
+                                                            <p class="p-4"> <i class="fa-solid fa-circle-info"></i>
+                                                                {{ __('main.confirm_delete_message') }}</p>
+                                                        </div>
+                                                    </div>
+                                                    <div class="modal-footer">
+                                                        <button type="submit" class="btn btn-primary">Proceed
+                                                            <button type="button" class="btn btn-secondary"
+                                                                data-dismiss="modal">Close</button>
+
+                                                    </div>
+                                                </form>
+
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
