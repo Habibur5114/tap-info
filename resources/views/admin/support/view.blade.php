@@ -392,67 +392,32 @@
                             </div>
                             <div class="card-body">
                                 <div class="container">
-                                    <div class="row">
-                                        <table class="table table-condensed">
-                                            <thead>
-                                                <tr>
-                                                    <th>Ticket Number</th>
-                                                    <th>Subject</th>
-                                                    <th>Status</th>
-                                                    <th>Priority</th>
-                                                    <th>Date</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                <tr class="position-relative overflow-hidden">
-                                                    <td>{{ $support->ticket_number ?? null }}</td>
-                                                    <td>{{ $support->subject ?? null }}</td>
-                                                    <td>
-                                                        <select id="status"
-                                                            class="form-select change-status border-0 border-bottom fw-semibold 
-                                                            {{ $support->status == '0' ? 'text-primary' : '' }}
-                                                            {{ $support->status == '1' ? 'text-warning' : '' }}
-                                                            {{ $support->status == '2' ? 'text-danger' : '' }}
-                                                            {{ $support->status == '3' ? 'text-dark' : '' }}"
-                                                            data-id="{{ $support->id }}"
-                                                            style="border-radius: 0; font-size: 0.875rem;">
-                                                            <option value="0" class="text-primary"
-                                                                {{ $support->status == '0' ? 'selected' : '' }}>
-                                                                {{ __('main.pending') }}
-                                                            </option>
-                                                            <option value="1" class="text-warning"
-                                                                {{ $support->status == '1' ? 'selected' : '' }}>
-                                                                {{ __('main.open') }}
-                                                            </option>
-                                                            <option value="2" class="text-danger"
-                                                                {{ $support->status == '2' ? 'selected' : '' }}>
-                                                                {{ __('main.reject') }}
-                                                            </option>
-                                                            <option value="3" class="text-dark"
-                                                                {{ $support->status == '3' ? 'selected' : '' }}>
-                                                                {{ __('main.close') }}
-                                                            </option>
-                                                        </select>
+                                    <p class="mt-2"><b>Date:</b>
+                                        <span>{{ date('M d, Y h:i A', strtotime($support->created_at)) }}</span>
 
-                                                    </td>
-
-
-                                                    <td>
-                                                        @if ($support->priority == 'Low')
-                                                            <span class="text-primary">{{ $support->priority }}</span>
-                                                        @elseif ($support->priority == 'Medium')
-                                                            <span class="text-warning">{{ $support->priority }}</span>
-                                                        @elseif ($support->priority == 'High')
-                                                            <span class="text-danger">{{ $support->priority }}</span>
-                                                        @endif
-                                                    </td>
-                                                    <td><span>{{ date('M d, Y', strtotime($support->date)) }}</span></td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </div>
+                                    <p><b>Status:</b>
+                                        @if ($support->status == '0')
+                                            <span class="text-primary">{{ __('main.pending') }}</span>
+                                        @elseif ($support->status == '1')
+                                            <span class="text-warning">{{ __('main.open') }}</span>
+                                        @elseif ($support->status == '2')
+                                            <span class="text-danger">{{ __('main.rejected') }}</span>
+                                        @elseif ($support->status == '3')
+                                            <span class="text-dark">{{ __('main.close') }}</span>
+                                        @endif
+                                    </p>
+                                    <p><b>Priority:</b>
+                                        @if ($support->priority == 'Low')
+                                            <span class="text-primary">{{ $support->priority }}</span>
+                                        @elseif ($support->priority == 'Medium')
+                                            <span class="text-warning">{{ $support->priority }}</span>
+                                        @elseif ($support->priority == 'High')
+                                            <span class="text-danger">{{ $support->priority }}</span>
+                                        @endif
+                                    </p>
+                                    <p class="my-2"><b>Subject:</b> {{ $support->subject ?? null }}</p>
                                 </div>
-                                <div class="page-content page-container" id="page-content">
+                                <div class="page-content page-container mt-2" id="page-content">
                                     <div class="px-0 px-md-5">
                                         <div class="row justify-content-center">
                                             <div class="card col-md-9">
@@ -611,9 +576,11 @@
                                                         <form action="{{ route('admin.support.messageStore') }}"
                                                             method="post" enctype="multipart/form-data">
                                                             @csrf
-                                                            <div class="input-group">
+                                                            <div class="input-group"
+                                                                style="border: 1px solid #ccc; border-radius: 5px;">
                                                                 <!-- Attachment Icon -->
-                                                                <div class="input-group-prepend">
+                                                                <div class="input-group-prepend"
+                                                                    style="border-right: 1px solid #ccc;">
                                                                     <button type="button" class="btn btn-light"
                                                                         onclick="document.getElementById('fileInput').click()">
                                                                         <i class="fa fa-paperclip"></i>
@@ -635,7 +602,8 @@
                                                                 <!-- Send Button -->
                                                                 <div class="input-group-append">
                                                                     <button type="submit"
-                                                                        class="btn btn-warning btn-flat">
+                                                                        class="btn btn-warning btn-flat"
+                                                                        style="border-radius: 1px;">
                                                                         <i class="fa fa-paper-plane"></i> Send
                                                                     </button>
                                                                 </div>

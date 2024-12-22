@@ -12,9 +12,9 @@
             min-width: 100%
         }
 
-        body {
-            background-color: #f9f9fa
-        }
+        /* body {
+                                        background-color: #f9f9fa
+                                    } */
 
         .flex {
             -webkit-box-flex: 1;
@@ -117,14 +117,14 @@
         }
 
         .btn {
-            border-radius: 3px;
+            /* border-radius: 3px; */
             -webkit-box-shadow: none;
             box-shadow: none;
-            border: 1px solid transparent;
+            /* border: 1px solid transparent; */
         }
 
         .btn-box-tool {
-            padding: 5px;
+            /* padding: 5px; */
             font-size: 12px;
             background: transparent;
             color: #97a0b3;
@@ -393,50 +393,38 @@
                 <div class="col-12">
                     <div class="card">
                         <div class="card-header">
-                            <h4 class="card-title">{{ __('main.support_ticket') }}</h4>
+                            <h4 class="card-title">{{ __('main.support_ticket') }} #{{ $support->ticket_number ?? null }}
+                            </h4>
                         </div>
                         <div class="card-body">
                             <div class="container">
-                                <div class="table-responsive">
-                                    <table class="table table-condensed">
-                                        <thead>
-                                            <tr>
-                                                <th>Ticket Number</th>
-                                                <th>Subject</th>
-                                                <th>Status</th>
-                                                <th>Priority</th>
-                                                <th>Date</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            <tr class="position-relative overflow-hidden">
-                                                <td>{{ $support->ticket_number ?? null }}</td>
-                                                <td>{{ $support->subject ?? null }}</td>
-                                                <td>
-                                                    @if ($support->status == '0')
-                                                        <span class="text-primary">{{ __('main.pending') }}</span>
-                                                    @elseif ($support->status == '1')
-                                                        <span class="text-warning">{{ __('main.open') }}</span>
-                                                    @elseif ($support->status == '2')
-                                                        <span class="text-danger">{{ __('main.rejected') }}</span>
-                                                    @elseif ($support->status == '3')
-                                                        <span class="text-dark">{{ __('main.close') }}</span>
-                                                    @endif
-                                                </td>
-                                                <td>
-                                                    @if ($support->priority == 'Low')
-                                                        <span class="text-primary">{{ $support->priority }}</span>
-                                                    @elseif ($support->priority == 'Medium')
-                                                        <span class="text-warning">{{ $support->priority }}</span>
-                                                    @elseif ($support->priority == 'High')
-                                                        <span class="text-danger">{{ $support->priority }}</span>
-                                                    @endif
-                                                </td>
-                                                <td><span>{{ date('M d, Y', strtotime($support->date)) }}</span></td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
-                                </div>
+
+                                <p><b>Date:</b> <span>{{ date('M d, Y h:i A', strtotime($support->created_at)) }}</span>
+
+                                <p><b>Status:</b>
+                                    @if ($support->status == '0')
+                                        <span class="text-primary">{{ __('main.pending') }}</span>
+                                    @elseif ($support->status == '1')
+                                        <span class="text-warning">{{ __('main.open') }}</span>
+                                    @elseif ($support->status == '2')
+                                        <span class="text-danger">{{ __('main.rejected') }}</span>
+                                    @elseif ($support->status == '3')
+                                        <span class="text-dark">{{ __('main.close') }}</span>
+                                    @endif
+                                </p>
+                                <p><b>Priority:</b>
+                                    @if ($support->priority == 'Low')
+                                        <span class="text-primary">{{ $support->priority }}</span>
+                                    @elseif ($support->priority == 'Medium')
+                                        <span class="text-warning">{{ $support->priority }}</span>
+                                    @elseif ($support->priority == 'High')
+                                        <span class="text-danger">{{ $support->priority }}</span>
+                                    @endif
+                                </p>
+                                <p><b>Subject:</b> {{ $support->subject ?? null }}</p>
+
+
+
                             </div>
                             <div class="page-content page-container" id="page-content">
                                 <div class="p-0 p-md-5">
@@ -608,9 +596,11 @@
                                                     <form action="{{ route('user.support.messageStore') }}" method="post"
                                                         enctype="multipart/form-data">
                                                         @csrf
-                                                        <div class="input-group">
+                                                        <div class="input-group"
+                                                            style="border: 1px solid #ccc; border-radius: 5px;">
                                                             <!-- Attachment Icon -->
-                                                            <div class="input-group-prepend">
+                                                            <div class="input-group-prepend"
+                                                                style="border-right: 1px solid #ccc;">
                                                                 <button type="button" class="btn btn-light"
                                                                     onclick="document.getElementById('fileInput').click()">
                                                                     <i class="fa fa-paperclip"></i>
@@ -622,17 +612,23 @@
 
                                                             <!-- Message Input -->
                                                             <input type="text" name="message"
-                                                                placeholder="Type Message ..." class="form-control">
+                                                                placeholder="Type Message ..." class="form-control"
+                                                                style="border-left: 1px solid #ccc; border-right: 1px solid #ccc;">
 
                                                             <input type="hidden" name="ticket_id"
                                                                 value="{{ $support->id }}">
+
                                                             <!-- Send Button -->
-                                                            <div class="input-group-append">
-                                                                <button type="submit" class="btn btn-warning btn-flat">
+                                                            <div class="input-group-append"
+                                                                style="border-left: 1px solid #f0ad4e;">
+                                                                <button
+                                                                    type="submit" class=""
+                                                                    style="border-top-left-radius: 0; border-bottom-left-radius: 0; border: 1px solid #f0ad4e; background-color: #f0ad4e; color: white; padding: 10px 20px;">
                                                                     <i class="fa fa-paper-plane"></i> Send
                                                                 </button>
                                                             </div>
                                                         </div>
+
 
                                                         <!-- Image Previews -->
                                                         <div id="imagePreviewContainer"
