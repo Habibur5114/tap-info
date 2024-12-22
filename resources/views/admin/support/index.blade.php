@@ -47,9 +47,9 @@
                                                     @elseif ($row->status == '1')
                                                         <span class="text-warning">{{ __('main.open') }}</span>
                                                     @elseif ($row->status == '2')
-                                                        <span class="text-info">{{ __('main.reject') }}</span>
+                                                        <span class="text-danger">{{ __('main.reject') }}</span>
                                                     @elseif ($row->status == '3')
-                                                        <span class="text-danger">{{ __('main.close') }}</span>
+                                                        <span class="text-dark">{{ __('main.close') }}</span>
                                                     @endif
                                                 </td>
                                                 <td>

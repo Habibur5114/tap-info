@@ -109,9 +109,9 @@ class SupportController extends Controller
 
         try {
 
-            $support_ticket = SupportTicket::find($request->ticket_id);
-            $support_ticket->status = 1;
-            $support_ticket->save();
+            // $support_ticket = SupportTicket::find($request->ticket_id);
+            // $support_ticket->status = 0;
+            // $support_ticket->save();
 
             $support_ticket_details = new SupportTicketDetail();
             $support_ticket_details->ticket_id = $request->ticket_id;

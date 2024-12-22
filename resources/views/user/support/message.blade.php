@@ -368,6 +368,10 @@
         .custom-right {
             text-align: right;
         }
+
+        .direct-chat-messages {
+            scroll-behavior: smooth;
+        }
     </style>
 @endpush
 
@@ -421,11 +425,11 @@
                                                 </td>
                                                 <td>
                                                     @if ($support->priority == 'Low')
-                                                        <span class="badge bg-primary">{{ $support->priority }}</span>
+                                                        <span class="text-primary">{{ $support->priority }}</span>
                                                     @elseif ($support->priority == 'Medium')
-                                                        <span class="badge bg-warning">{{ $support->priority }}</span>
+                                                        <span class="text-warning">{{ $support->priority }}</span>
                                                     @elseif ($support->priority == 'High')
-                                                        <span class="badge bg-danger">{{ $support->priority }}</span>
+                                                        <span class="text-danger">{{ $support->priority }}</span>
                                                     @endif
                                                 </td>
                                                 <td><span>{{ date('M d, Y', strtotime($support->date)) }}</span></td>
@@ -475,7 +479,7 @@
                                                                     </div>
 
                                                                     <img class="direct-chat-img"
-                                                                        src="{{ asset($item->user->image) }}"
+                                                                        src="{{ getProfile($item->user->image) }}"
                                                                         alt="User">
 
                                                                     @if ($item->message)
@@ -535,7 +539,7 @@
                                                                     </div>
 
                                                                     <img class="direct-chat-img"
-                                                                        src="{{ asset($item->admin->image) }}"
+                                                                        src="{{ getProfile($item->admin->image) }}"
                                                                         alt="Admin">
                                                                     @if ($item->message)
                                                                         <div class="direct-chat-text">
@@ -543,9 +547,10 @@
                                                                         </div>
                                                                     @endif
                                                                     <div class="row justify-content-end">
-                                                                        <div class="col-md-6">
-                                                                        </div>
+
                                                                         @foreach ($item->supportFiles as $file)
+                                                                            <div class="col-md-6">
+                                                                            </div>
                                                                             <div class="col-md-6">
                                                                                 <div class="direct-chat-text">
                                                                                     <div class="row justify-content-center">
@@ -717,5 +722,17 @@
                 });
             }
         }
+    </script>
+    {{-- Scroll to bottom --}}
+    <script>
+        function scrollToBottom() {
+            const messageContainer = document.querySelector('.direct-chat-messages');
+            if (messageContainer) {
+                messageContainer.scrollTop = messageContainer.scrollHeight;
+            }
+        }
+
+        // Call this function after a new message is added (e.g., after form submission)
+        scrollToBottom();
     </script>
 @endpush

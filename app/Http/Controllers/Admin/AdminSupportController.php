@@ -35,31 +35,37 @@ class AdminSupportController extends Controller
     {
         try {
             // Find the support ticket by ID or fail if not found
-            $ticket = SupportTicket::findOrFail($id);
+            $ticket = SupportTicket::with('supportDetails.supportFiles', 'user')->findOrFail($id);
 
             // Check if there are associated support details and support files
             if ($ticket->supportDetails) {
-                // Delete associated files first
-                foreach ($ticket->supportDetails->supportFiles as $file) {
-                    $filePath = public_path($file->file_path);
-                    if (File::exists($filePath)) {
-                        File::delete($filePath); // Delete the file
+                foreach ($ticket->supportDetails as $supportDetail) {
+                    // Check if there are associated files for each supportDetail
+                    if ($supportDetail->supportFiles) {
+                        // Delete associated files first
+                        foreach ($supportDetail->supportFiles as $file) {
+                            $filePath = public_path($file->file_path);
+                            if (File::exists($filePath)) {
+                                File::delete($filePath); // Delete the file
+                            }
+                            $file->delete(); // Delete the file record from the database
+                        }
                     }
-                    $file->delete(); // Delete the file record from the database
+                    // Delete the support detail (ticket detail)
+                    $supportDetail->delete();
                 }
-                // Delete the support details (ticket detail)
-                $ticket->supportDetails->delete();
             }
 
             // Delete the main support ticket
             $ticket->delete();
+            Toastr::error(__('Deleted Successfully'), 'Success', ["positionClass" => "toast-top-end"]);
             return redirect()->route('admin.support.index');
 
         } catch (\Exception $e) {
+            // dd($e);
             Toastr::error(__('main.delete_error'), 'Error', ["positionClass" => "toast-top-center"]);
             return redirect()->route('admin.support.index');
         }
-
     }
 
     public function messageStore(Request $request)
@@ -81,12 +87,6 @@ class AdminSupportController extends Controller
             $support_ticket_details->message = $request->message;
             $support_ticket_details->save();
 
-            // $support_ticket_details = new SupportTicketDetail();
-            // $support_ticket_details->ticket_id = $request->ticket_id;
-            // $support_ticket_details->admin_id = $request->admin_id;
-            // $support_ticket_details->created_by = $request->admin_id;
-            // $support_ticket_details->message = $request->message;
-            // $support_ticket_details->save();
 
             if ($request->hasFile('files')) {
                 $files = $request->file('files');

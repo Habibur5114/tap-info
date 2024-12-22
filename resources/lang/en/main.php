@@ -647,5 +647,6 @@ return [
     'reject' => 'Reject',
     'rejected' => 'Rejected',
     'close' => 'Close',
+    'see_all_tickets' => 'See All Tickets',
 
 ];

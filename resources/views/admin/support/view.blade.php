@@ -366,6 +366,10 @@
         .custom-right {
             text-align: right;
         }
+
+        .direct-chat-messages {
+            scroll-behavior: smooth;
+        }
     </style>
 @endpush
 @section('content')
@@ -435,11 +439,11 @@
 
                                                     <td>
                                                         @if ($support->priority == 'Low')
-                                                            <span class="badge bg-primary">{{ $support->priority }}</span>
+                                                            <span class="text-primary">{{ $support->priority }}</span>
                                                         @elseif ($support->priority == 'Medium')
-                                                            <span class="badge bg-warning">{{ $support->priority }}</span>
+                                                            <span class="text-warning">{{ $support->priority }}</span>
                                                         @elseif ($support->priority == 'High')
-                                                            <span class="badge bg-danger">{{ $support->priority }}</span>
+                                                            <span class="text-danger">{{ $support->priority }}</span>
                                                         @endif
                                                     </td>
                                                     <td><span>{{ date('M d, Y', strtotime($support->date)) }}</span></td>
@@ -476,7 +480,7 @@
                                                                         </div>
 
                                                                         <img class="direct-chat-img"
-                                                                            src="{{ asset($item->user->image) }}"
+                                                                            src="{{ getProfile($item->user->image) }}"
                                                                             alt="User">
 
                                                                         @if ($item->message)
@@ -539,7 +543,7 @@
                                                                         </div>
 
                                                                         <img class="direct-chat-img"
-                                                                            src="{{ asset($item->admin->image) }}"
+                                                                            src="{{ getProfile($item->admin->image) }}"
                                                                             alt="Admin">
                                                                         @if ($item->message)
                                                                             <div class="direct-chat-text">
@@ -547,9 +551,10 @@
                                                                             </div>
                                                                         @endif
                                                                         <div class="row justify-content-end">
-                                                                            <div class="col-md-6">
-                                                                            </div>
+
                                                                             @foreach ($item->supportFiles as $file)
+                                                                                <div class="col-md-6">
+                                                                                </div>
                                                                                 <div class="col-md-6">
                                                                                     <div class="direct-chat-text">
 
@@ -714,7 +719,13 @@
             }
         }
     </script>
+    <input type="file" id="fileInput" multiple onchange="previewImages(event)">
+    <div id="imagePreviewContainer"></div>
+
     <script>
+        // Track selected files
+        let selectedFiles = [];
+
         function previewImages(event) {
             const files = event.target.files;
             const previewContainer = document.getElementById('imagePreviewContainer');
@@ -722,8 +733,11 @@
             // Clear existing previews
             previewContainer.innerHTML = '';
 
+            // Update selected files array
+            selectedFiles = Array.from(files);
+
             if (files.length > 0) {
-                Array.from(files).forEach((file) => {
+                Array.from(files).forEach((file, index) => {
                     if (file.type.startsWith('image/')) {
                         const reader = new FileReader();
 
@@ -759,7 +773,15 @@
 
                             // Attach remove functionality
                             removeBtn.onclick = function() {
+                                // Remove file from selectedFiles array
+                                selectedFiles.splice(selectedFiles.indexOf(file), 1);
+
+                                // Remove the preview wrapper from the DOM
                                 wrapper.remove();
+
+                                // Update the input value (clear input and reset files array)
+                                const input = document.getElementById('fileInput');
+                                input.files = createFileList(selectedFiles); // Update the input files list
                             };
 
                             // Append image and button to the wrapper
@@ -775,5 +797,25 @@
                 });
             }
         }
+
+        // Helper function to create a FileList from an array of files
+        function createFileList(filesArray) {
+            const dataTransfer = new DataTransfer();
+            filesArray.forEach(file => dataTransfer.items.add(file));
+            return dataTransfer.files;
+        }
+    </script>
+
+    {{-- Scroll to bottom --}}
+    <script>
+        function scrollToBottom() {
+            const messageContainer = document.querySelector('.direct-chat-messages');
+            if (messageContainer) {
+                messageContainer.scrollTop = messageContainer.scrollHeight;
+            }
+        }
+
+        // Call this function after a new message is added (e.g., after form submission)
+        scrollToBottom();
     </script>
 @endpush
