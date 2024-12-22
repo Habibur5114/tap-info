@@ -70,12 +70,23 @@ class AdminSupportController extends Controller
         ]);
         try {
 
+            $support_ticket = SupportTicket::find($request->ticket_id);
+            $support_ticket->status = 1;
+            $support_ticket->save();
+
             $support_ticket_details = new SupportTicketDetail();
-            $support_ticket_details->ticket_id = $request->ticket_id;
+            $support_ticket_details->ticket_id = $support_ticket->id;
             $support_ticket_details->admin_id = $request->admin_id;
             $support_ticket_details->created_by = $request->admin_id;
             $support_ticket_details->message = $request->message;
             $support_ticket_details->save();
+
+            // $support_ticket_details = new SupportTicketDetail();
+            // $support_ticket_details->ticket_id = $request->ticket_id;
+            // $support_ticket_details->admin_id = $request->admin_id;
+            // $support_ticket_details->created_by = $request->admin_id;
+            // $support_ticket_details->message = $request->message;
+            // $support_ticket_details->save();
 
             if ($request->hasFile('files')) {
                 $files = $request->file('files');
@@ -110,4 +121,18 @@ class AdminSupportController extends Controller
         Toastr::success(trans('Message Sent'));
         return redirect()->back();
     }
+
+    public function updateStatus(Request $request)
+    {
+        $support = SupportTicket::findOrFail($request->id);
+        $support->status = $request->status;
+        $support->save();
+
+        return response()->json([
+            'success' => true,
+            'status' => $support->status,
+            'message' => 'Status updated successfully!',
+        ]);
+    }
+
 }

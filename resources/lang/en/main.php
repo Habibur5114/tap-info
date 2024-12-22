@@ -643,5 +643,9 @@ return [
     'files' => 'Files',
     'no_file_available' => 'No File Available',
     'support_ticket' => 'Support Ticket',
+    'open' => 'Open',
+    'reject' => 'Reject',
+    'rejected' => 'Rejected',
+    'close' => 'Close',
 
 ];

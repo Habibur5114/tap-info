@@ -92,6 +92,15 @@ class SupportController extends Controller
 
     public function messageStore(Request $request)
     {
+        // Find the support ticket
+        $support_ticket = SupportTicket::find($request->ticket_id);
+
+        // Check if the ticket status is 3 or 4
+        if (in_array($support_ticket->status, [2, 3])) {
+            Toastr::error(trans('This support ticket is closed, cannot accept messages.'));
+            return redirect()->back();
+        }
+
         // dd($request->all());
         $validated = $request->validate([
             'files.*' => 'nullable|mimes:pdf,doc,docx,jpg,jpeg,png,webp|max:10240', // max size 10MB
@@ -99,6 +108,10 @@ class SupportController extends Controller
         ]);
 
         try {
+
+            $support_ticket = SupportTicket::find($request->ticket_id);
+            $support_ticket->status = 1;
+            $support_ticket->save();
 
             $support_ticket_details = new SupportTicketDetail();
             $support_ticket_details->ticket_id = $request->ticket_id;
@@ -138,7 +151,7 @@ class SupportController extends Controller
         }
 
         Toastr::success(trans('Support Ticket Saved Successfully'));
-        return redirect()->route('user.support.index');
+        return redirect()->back();
     }
 
 }

@@ -362,6 +362,10 @@
             background-color: #f0ad4e;
             border-color: #eea236;
         }
+
+        .custom-right {
+            text-align: right;
+        }
     </style>
 @endpush
 @section('content')
@@ -400,16 +404,35 @@
                                                     <td>{{ $support->ticket_number ?? null }}</td>
                                                     <td>{{ $support->subject ?? null }}</td>
                                                     <td>
-                                                        @if ($support->status == '0')
-                                                            <span class="badge bg-primary">{{ __('main.pending') }}</span>
-                                                        @elseif ($support->status == '1')
-                                                            <span class="badge bg-warning">{{ __('main.open') }}</span>
-                                                        @elseif ($support->status == '2')
-                                                            <span class="badge bg-info">{{ __('main.reject') }}</span>
-                                                        @elseif ($support->status == '3')
-                                                            <span class="badge bg-danger">{{ __('main.close') }}</span>
-                                                        @endif
+                                                        <select id="status"
+                                                            class="form-select change-status border-0 border-bottom fw-semibold 
+                                                            {{ $support->status == '0' ? 'text-primary' : '' }}
+                                                            {{ $support->status == '1' ? 'text-warning' : '' }}
+                                                            {{ $support->status == '2' ? 'text-danger' : '' }}
+                                                            {{ $support->status == '3' ? 'text-dark' : '' }}"
+                                                            data-id="{{ $support->id }}"
+                                                            style="border-radius: 0; font-size: 0.875rem;">
+                                                            <option value="0" class="text-primary"
+                                                                {{ $support->status == '0' ? 'selected' : '' }}>
+                                                                {{ __('main.pending') }}
+                                                            </option>
+                                                            <option value="1" class="text-warning"
+                                                                {{ $support->status == '1' ? 'selected' : '' }}>
+                                                                {{ __('main.open') }}
+                                                            </option>
+                                                            <option value="2" class="text-danger"
+                                                                {{ $support->status == '2' ? 'selected' : '' }}>
+                                                                {{ __('main.reject') }}
+                                                            </option>
+                                                            <option value="3" class="text-dark"
+                                                                {{ $support->status == '3' ? 'selected' : '' }}>
+                                                                {{ __('main.close') }}
+                                                            </option>
+                                                        </select>
+
                                                     </td>
+
+
                                                     <td>
                                                         @if ($support->priority == 'Low')
                                                             <span class="badge bg-primary">{{ $support->priority }}</span>
@@ -426,9 +449,9 @@
                                     </div>
                                 </div>
                                 <div class="page-content page-container" id="page-content">
-                                    <div class="padding">
+                                    <div class="px-0 px-md-5">
                                         <div class="row justify-content-center">
-                                            <div class="card col-8">
+                                            <div class="card col-md-9">
 
                                                 <div class="box box-warning direct-chat direct-chat-warning">
                                                     <div class="box-header with-border">
@@ -453,17 +476,18 @@
                                                                         </div>
 
                                                                         <img class="direct-chat-img"
-                                                                            src="{{ asset(@$item->user->image) }}"
+                                                                            src="{{ asset($item->user->image) }}"
                                                                             alt="User">
 
-                                                                        <div class="direct-chat-text">
-                                                                            {!! $item->message !!}
-                                                                        </div>
+                                                                        @if ($item->message)
+                                                                            <div class="direct-chat-text">
+                                                                                {!! $item->message !!}
+                                                                            </div>
+                                                                        @endif
                                                                         @foreach ($item->supportFiles as $file)
                                                                             <div class="col-md-6">
                                                                                 <div class="direct-chat-text">
-                                                                                    <div
-                                                                                        class="row justify-content-center">
+                                                                                    <div class="row justify-content-center">
                                                                                         @if ($file->file_ext == 'pdf')
                                                                                             <a
                                                                                                 href="{{ asset($file->file_path) }}">
@@ -507,62 +531,62 @@
                                                                     </div>
                                                                 @else
                                                                     <div class="direct-chat-msg right">
-                                                                        <div class="direct-chat-info clearfix">
+                                                                        <div class="direct-chat-info custom-right clearfix">
+                                                                            <span
+                                                                                class="direct-chat-timestamp pull-left mx-2">{{ $support->created_at->format('d M, h:i A') }}</span>
                                                                             <span
                                                                                 class="direct-chat-name pull-right">{{ $support->admin->name ?? 'Admin' }}</span>
-                                                                            <span
-                                                                                class="direct-chat-timestamp pull-left">{{ $support->created_at->format('d M, h:i A') }}</span>
                                                                         </div>
 
                                                                         <img class="direct-chat-img"
                                                                             src="{{ asset($item->admin->image) }}"
                                                                             alt="Admin">
-
-                                                                        <div class="direct-chat-text">
-                                                                            {!! $item->message !!}
-                                                                        </div>
-
+                                                                        @if ($item->message)
+                                                                            <div class="direct-chat-text">
+                                                                                {!! $item->message !!}
+                                                                            </div>
+                                                                        @endif
                                                                         <div class="row justify-content-end">
+                                                                            <div class="col-md-6">
+                                                                            </div>
                                                                             @foreach ($item->supportFiles as $file)
                                                                                 <div class="col-md-6">
                                                                                     <div class="direct-chat-text">
-                                                                                        <div
-                                                                                            class="row justify-content-center">
-                                                                                            @if ($file->file_ext == 'pdf')
-                                                                                                <a
-                                                                                                    href="{{ asset($file->file_path) }}">
-                                                                                                    <img class="img"
-                                                                                                        style="max-height:200px"
-                                                                                                        src="https://img.icons8.com/color/48/000000/pdf.png"
-                                                                                                        alt="PDF File">
-                                                                                                </a>
-                                                                                            @elseif($file->file_ext == 'docx' || $file->file_ext == 'doc')
-                                                                                                <a
-                                                                                                    href="{{ asset($file->file_path) }}">
-                                                                                                    <img class="img"
-                                                                                                        style="max-height:200px"
-                                                                                                        src="https://img.icons8.com/color/48/000000/ms-word.png"
-                                                                                                        alt="Word File">
-                                                                                                </a>
-                                                                                            @elseif($file->file_ext == 'jpg' || $file->file_ext == 'jpeg' || $file->file_ext == 'png' || $file->file_ext == 'webp')
-                                                                                                <a
-                                                                                                    href="{{ asset($file->file_path) }}">
-                                                                                                    <img class="img"
-                                                                                                        width="100%"
-                                                                                                        src="{{ asset($file->file_path) }}"
-                                                                                                        alt="Image File"></a>
-                                                                                            @else
-                                                                                                <a
-                                                                                                    href="{{ asset(@$file->file_path) }}">
-                                                                                                    <img class="img"
-                                                                                                        style="max-height:200px"
-                                                                                                        src="https://img.icons8.com/ios/48/000000/file.png"
-                                                                                                        alt="File">
-                                                                                                </a>
-                                                                                            @endif
+
+                                                                                        @if ($file->file_ext == 'pdf')
+                                                                                            <a
+                                                                                                href="{{ asset($file->file_path) }}">
+                                                                                                <img class="img"
+                                                                                                    style="max-height:200px"
+                                                                                                    src="https://img.icons8.com/color/48/000000/pdf.png"
+                                                                                                    alt="PDF File">
+                                                                                            </a>
+                                                                                        @elseif($file->file_ext == 'docx' || $file->file_ext == 'doc')
+                                                                                            <a
+                                                                                                href="{{ asset($file->file_path) }}">
+                                                                                                <img class="img"
+                                                                                                    style="max-height:200px"
+                                                                                                    src="https://img.icons8.com/color/48/000000/ms-word.png"
+                                                                                                    alt="Word File">
+                                                                                            </a>
+                                                                                        @elseif($file->file_ext == 'jpg' || $file->file_ext == 'jpeg' || $file->file_ext == 'png' || $file->file_ext == 'webp')
+                                                                                            <a
+                                                                                                href="{{ asset($file->file_path) }}">
+                                                                                                <img class="img"
+                                                                                                    width="100%"
+                                                                                                    src="{{ asset($file->file_path) }}"
+                                                                                                    alt="Image File"></a>
+                                                                                        @else
+                                                                                            <a
+                                                                                                href="{{ asset($file->file_path) }}">
+                                                                                                <img class="img"
+                                                                                                    style="max-height:200px"
+                                                                                                    src="https://img.icons8.com/ios/48/000000/file.png"
+                                                                                                    alt="File">
+                                                                                            </a>
+                                                                                        @endif
 
 
-                                                                                        </div>
                                                                                     </div>
                                                                                 </div>
                                                                             @endforeach
@@ -642,6 +666,54 @@
     </div>
 @endsection
 @push('script')
+    <script>
+        $(document).on('change', '.change-status', function() {
+            let supportId = $(this).data('id');
+            let status = $(this).val();
+
+            $.ajax({
+                url: '{{ route('admin.support.updateStatus') }}',
+                type: 'POST',
+                data: {
+                    _token: '{{ csrf_token() }}',
+                    id: supportId,
+                    status: status,
+                },
+                success: function(response) {
+                    if (response.success) {
+                        toastr.success(response.message, 'success');
+                        $('#status').removeClass(
+                            'text-primary text-warning text-danger text-dark'
+                        ); // Remove previous color classes
+                        $('#status').addClass(getStatusClass(status));
+
+                    } else {
+                        toastr.error('Failed to update status.', 'Error');
+
+                    }
+                },
+                error: function() {
+                    toastr.error('An error occurred while updating the status.', 'Error');
+                }
+            });
+        });
+
+        // Function to get the class based on the status
+        function getStatusClass(status) {
+            switch (status) {
+                case '0':
+                    return 'text-primary';
+                case '1':
+                    return 'text-warning';
+                case '2':
+                    return 'text-danger';
+                case '3':
+                    return 'text-dark';
+                default:
+                    return '';
+            }
+        }
+    </script>
     <script>
         function previewImages(event) {
             const files = event.target.files;

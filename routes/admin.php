@@ -457,6 +457,7 @@ Route::middleware('setLanguage')->group(function () {
             Route::get('/', [AdminSupportController::class, 'index'])->name('index');
             Route::get('/view/{id}', [AdminSupportController::class, 'view'])->name('view');
             Route::post('/support-message-store', [AdminSupportController::class, 'messageStore'])->name('messageStore');
+            Route::post('/support/update-status', [AdminSupportController::class, 'updateStatus'])->name('updateStatus');
             Route::get('/delete/{id}', [AdminSupportController::class, 'delete'])->name('delete');
         });
 
