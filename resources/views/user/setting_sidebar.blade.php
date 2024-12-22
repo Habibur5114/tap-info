@@ -177,8 +177,12 @@
                     <h4>{{ auth()->user()->name . ' ' . auth()->user()->last_name }}</h4>
                     <p>{{ auth()->user()->address }}</p>
                     <div class="qr_code mb-4">
-                        <img src="{{ asset('assets/images/qrcode.svg') }}" class="img-fluid border rounded"
-                            width="200" alt="John Doe">
+                        {{-- <img src="{{ asset('assets/images/qrcode.svg') }}" class="img-fluid border rounded"
+                            width="200" alt="John Doe"> --}}
+                        <img id="qr"
+                            src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data={{ config('app.url') }}"
+                            height="100px" width="100px">
+
                     </div>
                     <div class="">
                         <ul>
