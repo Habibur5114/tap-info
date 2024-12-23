@@ -396,15 +396,30 @@
                                         <span>{{ date('M d, Y h:i A', strtotime($support->created_at)) }}</span>
 
                                     <p><b>Status:</b>
-                                        @if ($support->status == '0')
-                                            <span class="text-primary">{{ __('main.pending') }}</span>
-                                        @elseif ($support->status == '1')
-                                            <span class="text-warning">{{ __('main.open') }}</span>
-                                        @elseif ($support->status == '2')
-                                            <span class="text-danger">{{ __('main.rejected') }}</span>
-                                        @elseif ($support->status == '3')
-                                            <span class="text-dark">{{ __('main.close') }}</span>
-                                        @endif
+                                        <select id="status"
+                                            class="form-select change-status border-0 border-bottom fw-semibold 
+                                            {{ $support->status == '0' ? 'text-primary' : '' }}
+                                            {{ $support->status == '1' ? 'text-warning' : '' }}
+                                            {{ $support->status == '2' ? 'text-danger' : '' }}
+                                            {{ $support->status == '3' ? 'text-dark' : '' }}"
+                                            data-id="{{ $support->id }}" style="border-radius: 0; font-size: 0.875rem;">
+                                            <option value="0" class="text-primary"
+                                                {{ $support->status == '0' ? 'selected' : '' }}>
+                                                {{ __('main.pending') }}
+                                            </option>
+                                            <option value="1" class="text-warning"
+                                                {{ $support->status == '1' ? 'selected' : '' }}>
+                                                {{ __('main.open') }}
+                                            </option>
+                                            <option value="2" class="text-danger"
+                                                {{ $support->status == '2' ? 'selected' : '' }}>
+                                                {{ __('main.reject') }}
+                                            </option>
+                                            <option value="3" class="text-dark"
+                                                {{ $support->status == '3' ? 'selected' : '' }}>
+                                                {{ __('main.close') }}
+                                            </option>
+                                        </select>
                                     </p>
                                     <p><b>Priority:</b>
                                         @if ($support->priority == 'Low')
