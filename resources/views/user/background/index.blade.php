@@ -209,7 +209,7 @@
             height: 360px;
             width: 640px !important;
             /* height: 80%;
-                                                                                            width: 100% !important; */
+                                                                                                width: 100% !important; */
         }
 
         .background-image-container {
@@ -351,7 +351,8 @@
                                 @foreach ($cards as $key => $card)
                                     <div class="form-check p-0">
                                         <input class="form-check-input d-none" type="radio" name="card[]"
-                                            id="mini_card_{{ $key }}" checked>
+                                            id="mini_card_{{ $key }}"
+                                            @if ($loop->first) checked @endif>
                                         <label class="form-check-label" for="mini_card_{{ $key }}">
                                             <div class="mini-card {{ $card->profile_image == null ? 'personal' : '' }}">
                                                 <div class="media {{ $card->template_id == '2' ? 'card_shape2' : '' }}">
