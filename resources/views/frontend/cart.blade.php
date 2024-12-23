@@ -50,154 +50,129 @@
     <li class="breadcrumb-item">{{ __('main.shop') }}</li>
 @endsection
 <!-- ======================= breadcrumb end  ============================ -->
-<section class="h-100 h-custom" style="background-color: #d2c9ff;">
-    <div class="container py-5 h-100">
-        <div class="row d-flex justify-content-center align-items-center h-100">
-            <div class="col-12">
-                <div class="card card-registration card-registration-2" style="border-radius: 15px;">
-                    <div class="card-body p-0">
-                        <div class="row g-0">
-                            <div class="col-lg-8">
-                                <div class="p-5">
-                                    <div class="d-flex justify-content-between align-items-center mb-5">
-                                        <h1 class="fw-bold mb-0">Shopping Cart</h1>
-                                        @php
-                                            $cart = session('cart');
-                                            $totalQuantity =
-                                                $cart && is_array($cart)
-                                                    ? array_sum(array_column($cart, 'quantity'))
-                                                    : 0;
-                                        @endphp
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="pe-lg-4">
+                    <div class="mb-2">
+                        <h5 class="fw-bold mb-0">Shopping Cart</h5>
+                        @php
+                            $cart = session('cart');
+                            $totalQuantity = $cart && is_array($cart) ? array_sum(array_column($cart, 'quantity')) : 0;
+                        @endphp
 
-                                        <h6 class="mb-0 text-muted">
-                                            <span class="cart-items">{{ $totalQuantity }}</span>
-                                            item{{ $totalQuantity > 1 ? 's' : '' }}
-                                        </h6>
-                                    </div>
-                                    @forelse ($carts as $cart)
-                                        <div class="row mb-4 d-flex justify-content-between align-items-center">
-                                            <hr class="my-4">
-                                            <div class="col-md-2 col-lg-2 col-xl-2">
-                                                <img
-                                                    src="{{ asset($cart['color']['image'] ?? null) }}"
-                                                    class="img-fluid rounded-3" alt="Cotton T-shirt">
-                                            </div>
-                                            <div class="col-md-3 col-lg-3 col-xl-3">
-                                                <h6 class="text-muted">Color: {{ $cart['color']['name'] ?? null }}</h6>
-                                                <h6 class="mb-0">{{ $cart['product']['name'] ?? null }}</h6>
-                                            </div>
-                                            <div class="col-md-3 col-lg-3 col-xl-2 d-flex">
-                                                <button data-mdb-button-init
-                                                    class="btn btn-link px-2 decrement-quantity"
-                                                    data-cart-id="{{ $cart['cart_id'] }}">
-                                                    <i class="fas fa-minus"></i>
-                                                </button>
-
-                                                <input type="number"
-                                                    class="form-control form-control-sm quantity-input"
-                                                    value="{{ $cart['quantity'] }}"
-                                                    data-cart-id="{{ $cart['cart_id'] }}" min="1" />
-
-                                                <button data-mdb-button-init
-                                                    class="btn btn-link px-2 increment-quantity"
-                                                    data-cart-id="{{ $cart['cart_id'] }}">
-                                                    <i class="fas fa-plus"></i>
-                                                </button>
-                                            </div>
-
-
-                                            <div class="col-md-3 col-lg-2 col-xl-2 offset-lg-1">
-                                                <h6 class="mb-0">{{ getCurrencySymbol() }}
-                                                    {{ number_format($cart['price'] ?? @$cart['product']->price, 2) }}
-                                                </h6>
-                                            </div>
-                                            <div class="col-md-1 col-lg-1 col-xl-1 text-end">
-                                                <button class="btn btn-link text-muted delete-item"
-                                                    data-cart-id="{{ $cart['cart_id'] }}">
-                                                    <i class="fas fa-times"></i>
-                                                </button>
-                                            </div>
-
-                                            <hr class="my-4">
-                                        </div>
-
-                                    @empty
-                                        <p class="text-center">Your Cart is empty</p>
-                                    @endforelse
-                                    <div class="pt-5">
-                                        <h6 class="mb-0"><a href="{{ route('frontend.shop') }}" class="text-body"><i
-                                                    class="fas fa-long-arrow-alt-left me-2"></i>Back to shop</a></h6>
-                                    </div>
-                                </div>
+                        {{-- <h6 class="mb-0 text-muted">
+                            <span class="cart-items">{{ $totalQuantity }}</span>
+                            item{{ $totalQuantity > 1 ? 's' : '' }}
+                        </h6> --}}
+                    </div>
+                    @forelse ($carts as $cart)
+                        <div class="row mb-4 d-flex justify-content-between align-items-center">
+                            <hr class="my-4">
+                            <div class="col-md-2 col-lg-2 col-xl-2">
+                                <img src="{{ asset($cart['color']['image'] ?? null) }}" class="img-fluid rounded-3"
+                                    alt="Cotton T-shirt">
                             </div>
-                            <div class="col-lg-4 bg-body-tertiary">
-                                <div class="p-5">
-                                    <h3 class="fw-bold mb-5 mt-2 pt-1">Summary</h3>
-                                    <hr class="my-4">
-
-                                    <div class="d-flex justify-content-between mb-4">
-                                        <h5 class="text-uppercase">
-                                            item{{ $totalQuantity > 1 ? 's' : '' }}
-                                            <span
-                                                class="cart-items">{{ session('cart') ? array_sum(array_column(session('cart'), 'quantity')) : 0 }}</span>
-                                        </h5>
-                                        <h5>{{ getCurrencySymbol() }}
-                                            <sapn class="total-price">
-                                                {{ number_format($total_price, 2) }}
-                                            </sapn>
-                                        </h5>
-                                    </div>
-
-                                    <div class="d-flex justify-content-between mb-4">
-                                        <h5 class="text-uppercase mb-3">Vat({{ $default_vat }}%)</h5>
-                                        <h5 class=" mb-3">{{ getCurrencySymbol() }}
-                                            <sapn class="vat-amount">
-                                                {{ number_format($vat_amount, 2) ?? 0.0 }}
-                                            </sapn>
-                                        </h5>
-                                    </div>
-
-                                    <div class="d-flex justify-content-between mb-4">
-                                        <h5 class="text-uppercase mb-3">Shipping Fee</h5>
-                                        <h5 class=" mb-3">{{ getCurrencySymbol() }}
-                                            {{ number_format($shipping_cost, 2) ?? 0.0 }}</h5>
-                                    </div>
-
-
-                                    {{-- <h5 class="text-uppercase mb-3">Give code</h5>
-
-                                    <div class="mb-5">
-                                        <div data-mdb-input-init class="form-outline">
-                                            <input type="text" id="form3Examplea2"
-                                                class="form-control form-control-lg" />
-                                            <label class="form-label" for="form3Examplea2">Enter your code</label>
-                                        </div>
-                                    </div> --}}
-
-                                    <hr class="my-4">
-
-                                    <div class="d-flex justify-content-between mb-5">
-                                        <h5 class="text-uppercase">Total price</h5>
-                                        <h5>{{ getCurrencySymbol() }}
-                                            <sapn class="grand-total-price">
-                                                {{ number_format($grand_total, 2) }}
-                                            </sapn>
-                                        </h5>
-                                    </div>
-
-                                    <a href="{{ route('frontend.checkout') }}" data-mdb-button-init
-                                        data-mdb-ripple-init
-                                        class="btn btn-dark btn-block btn-lg {{ $cart ? '' : 'disabled' }}"
-                                        data-mdb-ripple-color="dark"
-                                        {{ $cart ? '' : 'aria-disabled=true tabindex=-1' }}>
-                                        Checkout
-                                    </a>
-
-
-                                </div>
+                            <div class="col-md-3 col-lg-3 col-xl-3">
+                                <h6 class="text-muted">Color: {{ $cart['color']['name'] ?? null }}</h6>
+                                <h6 class="mb-0">{{ $cart['product']['name'] ?? null }}</h6>
                             </div>
+                            <div class="col-md-3 col-lg-3 col-xl-2 d-flex">
+                                <button data-mdb-button-init class="btn btn-link px-2 decrement-quantity"
+                                    data-cart-id="{{ $cart['cart_id'] }}">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+
+                                <input type="number" class="form-control form-control-sm quantity-input"
+                                    value="{{ $cart['quantity'] }}" data-cart-id="{{ $cart['cart_id'] }}"
+                                    min="1" />
+
+                                <button data-mdb-button-init class="btn btn-link px-2 increment-quantity"
+                                    data-cart-id="{{ $cart['cart_id'] }}">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+
+
+                            <div class="col-md-3 col-lg-2 col-xl-2 offset-lg-1">
+                                <h6 class="mb-0">{{ getCurrencySymbol() }}
+                                    {{ number_format($cart['price'] ?? @$cart['product']->price, 2) }}
+                                </h6>
+                            </div>
+                            <div class="col-md-1 col-lg-1 col-xl-1 text-end">
+                                <button class="btn btn-link text-muted delete-item"
+                                    data-cart-id="{{ $cart['cart_id'] }}">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+
+                            <hr class="my-4">
+                        </div>
+
+                    @empty
+                        <p class="text-center">Your Cart is empty</p>
+                    @endforelse
+                    <div class="pt-5">
+                        <h6 class="mb-0">
+                            <a href="{{ route('frontend.shop') }}" class="btn btn-primary">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-left"><path d="m15 18-6-6 6-6"/></svg>
+                                Back to shop
+                            </a>
+                        </h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="p-4 bg-body-tertiary rounded">
+                    <h5 class="fw-bold mb-3">Summary</h5>
+                    <hr class="mb-0">
+                    <div class="py-4">
+                        <div class="d-flex justify-content-between">
+                            <p class="text-uppercase">
+                                item{{ $totalQuantity > 1 ? 's' : '' }}
+                                <span
+                                    class="cart-items">{{ session('cart') ? array_sum(array_column(session('cart'), 'quantity')) : 0 }}</span>
+                            </p>
+                            <p>{{ getCurrencySymbol() }}
+                                <sapn class="total-price">
+                                    {{ number_format($total_price, 2) }}
+                                </sapn>
+                            </p>
+                        </div>
+
+                        <div class="d-flex justify-content-between mb-2">
+                            <p class="text-uppercase mb-3">Vat({{ $default_vat }}%)</p>
+                            <p class="mb-3">{{ getCurrencySymbol() }}
+                                <sapn class="vat-amount">
+                                    {{ number_format($vat_amount, 2) ?? 0.0 }}
+                                </sapn>
+                            </p>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <p class="text-uppercase mb-0">Shipping Fee</p>
+                            <p class="m-0">{{ getCurrencySymbol() }}
+                                {{ number_format($shipping_cost, 2) ?? 0.0 }}</p>
                         </div>
                     </div>
+                    <hr class="mt-0">
+                    <div class="d-flex justify-content-between mb-5">
+                        <h6 class="text-uppercase"><strong>Total price</strong></h6>
+                        <h6>{{ getCurrencySymbol() }}
+                            <sapn class="grand-total-price">
+                                {{ number_format($grand_total, 2) }}
+                            </sapn>
+                        </h6>
+                    </div>
+
+                    <a href="{{ route('frontend.checkout') }}" data-mdb-button-init data-mdb-ripple-init
+                        class="btn btn-primary w-100 {{ $cart ? '' : 'disabled' }}" data-mdb-ripple-color="dark"
+                        {{ $cart ? '' : 'aria-disabled=true tabindex=-1' }}>
+                        Checkout
+                    </a>
+
+
                 </div>
             </div>
         </div>
