@@ -78,7 +78,6 @@
                 opacity: 1;
             }
         }
-
     </style>
 @endpush
 @php
@@ -120,7 +119,7 @@
                             </svg>
                         </div>
                         <div id="classic_card_preview"
-                        class="card-preview {{ $selectedCardShape == '1' ? 'd-block' : '' }} {{ $selectedCardShape == null ? 'd-block' : 'd-none' }}">
+                            class="card-preview {{ $selectedCardShape == '1' ? 'd-block' : '' }} {{ $selectedCardShape == null ? 'd-block' : 'd-none' }}">
                             @include('user.card.template.card.classic_card_preview')
                         </div>
                         <div id="modern_card_preview" class="card-preview {{ $selectedCardShape == '2' ? 'd-block' : '' }}"
@@ -502,9 +501,9 @@
             $('#crop').on('click', function() {
                 if (cropper) {
                     var width = currentImagePreview.attr('id') === 'avatar' ? 160 :
-                    500; // Width for profile image and cover photo
+                        500; // Width for profile image and cover photo
                     var height = currentImagePreview.attr('id') === 'avatar' ? 160 :
-                    375; // Height for profile image and cover photo
+                        375; // Height for profile image and cover photo
                     var canvas = cropper.getCroppedCanvas({
                         width: width,
                         height: height,
@@ -533,7 +532,7 @@
                         data: {
                             image_data: croppedImageDataUrl,
                             image_type: currentImagePreview.attr(
-                            'id'), // Identify if it's profile or cover
+                                'id'), // Identify if it's profile or cover
                             _token: $('meta[name="csrf-token"]').attr('content') // CSRF token
                         },
                         success: function(response) {
@@ -1368,23 +1367,22 @@
         //     });
 
 
-            // mobile device card preview
-            $('body').on('click', '.cardPreview', function() {
-                $('.offcanvas_mobile').addClass('open');
-                $('body').css({
-                    'overflow': 'hidden',
-                    'margin-right': '16px',
-                });
+        // mobile device card preview
+        $('body').on('click', '.cardPreview', function() {
+            $('.offcanvas_mobile').addClass('open');
+            $('body').css({
+                'overflow': 'hidden',
+                'margin-right': '16px',
             });
+        });
 
-            // Close the off-canvas menu
-            $('body').on('click', '.closeButton', function() {
-                $('.offcanvas_mobile').removeClass('open');
-                $('body').css({
-                    'overflow': '',
-                    'margin-right': '0',
-                });
+        // Close the off-canvas menu
+        $('body').on('click', '.closeButton', function() {
+            $('.offcanvas_mobile').removeClass('open');
+            $('body').css({
+                'overflow': '',
+                'margin-right': '0',
             });
-
+        });
     </script>
 @endpush

@@ -177,17 +177,21 @@
                     <h4>{{ auth()->user()->name . ' ' . auth()->user()->last_name }}</h4>
                     <p>{{ auth()->user()->address }}</p>
                     <div class="qr_code mb-4">
-                        {{-- <img src="{{ asset('assets/images/qrcode.svg') }}" class="img-fluid border rounded"
-                            width="200" alt="John Doe"> --}}
+                        @php
+                            $card = \App\Models\Card::with('vcardSocials')
+                                ->where('user_id', auth()->user()->id)
+                                ->first();
+                        @endphp
                         <img id="qr"
-                            src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data={{ config('app.url') }}"
-                            height="100px" width="100px">
+                            src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data={{ config('app.url') }}/{{ $card->url_alias }}"
+                            height="150px" width="150px">
+                        {{-- {!! QrCode::size(180)->generate(route('card.preview', $card->url_alias)) !!} --}}
 
                     </div>
                     <div class="">
                         <ul>
                             <li>
-                                <a href="javascript:void(0)" class="smsShare  d-flex  align-items-center">
+                                <a href="javascript:void(0)" class="smsShareCustom  d-flex  align-items-center">
                                     <div class="mr-2">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
                                             viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -200,7 +204,7 @@
                                 </a>
                             </li>
                             <li>
-                                <a href="javascript:void(0)" class="emailShare d-flex  align-items-center">
+                                <a href="javascript:void(0)" class="d-flex align-items-center emailShareCustom">
                                     <div class="mr-2">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
                                             viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -214,7 +218,25 @@
                                 </a>
                             </li>
                             <li>
-                                <a href="#" class="d-flex  align-items-center">
+                                <div id="qrCodeContainer"></div>
+                                <a id="downloadQrCode" href="#" download="qr-code.png"
+                                    class="d-flex align-items-center mt-3">
+                                    <div class="mr-2">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-download">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                            <polyline points="7 10 12 15 17 10" />
+                                            <line x1="12" x2="12" y1="15" y2="3" />
+                                        </svg>
+                                    </div>
+                                    <span>Download QR Code</span>
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="javascript:void(0)" class="d-flex align-items-center copyLink">
                                     <div class="mr-2">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
                                             viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -230,24 +252,10 @@
                                             <rect x="7" y="7" width="5" height="5" rx="1" />
                                         </svg>
                                     </div>
-                                    <span>Download QR Code</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="#" class="d-flex  align-items-center">
-                                    <div class="mr-2">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
-                                            viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
-                                            class="lucide lucide-download">
-                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                                            <polyline points="7 10 12 15 17 10" />
-                                            <line x1="12" x2="12" y1="15" y2="3" />
-                                        </svg>
-                                    </div>
                                     <span>Share Link</span>
                                 </a>
                             </li>
+
                         </ul>
                     </div>
                 </div>
@@ -314,3 +322,65 @@
         </div>
     </div>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+
+<script>
+    document.querySelector('.copyLink').addEventListener('click', function() {
+        const link = "{{ config('app.url') }}/{{ $card->url_alias }}"; // Replace with dynamic data
+        navigator.clipboard.writeText(link).then(() => {
+            Swal.fire({
+                icon: 'success',
+                title: 'Link Copied!',
+                text: 'The link has been successfully copied to your clipboard.',
+                showConfirmButton: false,
+                timer: 1500
+            });
+        }).catch(err => {
+            Swal.fire({
+                icon: 'error',
+                title: 'Failed!',
+                text: 'Could not copy the link. Please try again.',
+                confirmButtonText: 'Ok'
+            });
+            console.error('Failed to copy link: ', err);
+        });
+    });
+    document.querySelector('.emailShareCustom').addEventListener('click', function() {
+        var url = '{{ config('app.url') }}/{{ $card->url_alias }}';
+        var subject = 'Check out this link';
+        var body = 'Visit Link: ' + url;
+
+        // Create a mailto link with prefilled subject and body
+        var mailtoLink = 'mailto:?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+
+        // Redirect to the mailto link to open the user's default email client
+        window.location.href = mailtoLink;
+    });
+
+    document.querySelector('.smsShareCustom').addEventListener('click', function() {
+        var phoneNumber = prompt('Enter the phone number to share your contact info:');
+        if (phoneNumber) {
+            var smsLink =
+                `sms:${phoneNumber}?body=Check out my profile: {{ config('app.url') }}/{{ $card->url_alias }}`;
+            window.location.href = smsLink; // Open SMS app with the pre-filled message
+        }
+    });
+
+
+    var qrcode = new QRCode(document.getElementById("qrCodeContainer"), {
+        text: "{{ config('app.url') }}/{{ $card->url_alias }}", // URL or data for the QR code
+        width: 128,
+        height: 128,
+        colorDark: "#000000",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+    });
+
+    document.querySelector('#downloadQrCode').addEventListener('click', function() {
+        var qrCodeImage = document.querySelector('#qr'); // Target the QR code image element
+        var link = document.createElement('a');
+        link.href = qrCodeImage.src;
+        link.download = 'qr-code.png';
+        link.click();
+    });
+</script>
