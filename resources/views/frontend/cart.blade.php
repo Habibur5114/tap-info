@@ -252,7 +252,7 @@
                                     `${parseFloat(response.vat_amount).toFixed(2)}`
                                 );
 
-                                // Update grand total 
+                                // Update grand total
                                 $('.grand-total-price').text(
                                     (parseFloat(response.total_price) +
                                         parseFloat('{{ $shipping_cost }}') +
@@ -315,13 +315,13 @@
         }
 
         function updateCartCount(cartCount) {
-            $('#cart-count').text(cartCount);
+            $('.cart-count').text(cartCount);
 
             // Show or hide the cart count based on the quantity
             if (cartCount > 0) {
-                $('#cart-count').removeClass('d-none');
+                $('.cart-count').removeClass('d-none');
             } else {
-                $('#cart-count').addClass('d-none');
+                $('.cart-count').addClass('d-none');
             }
 
             // Update cart item display in other places (like cart items in the sidebar)

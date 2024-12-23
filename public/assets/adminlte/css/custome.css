@@ -33,6 +33,10 @@
     background: linear-gradient(45deg, #f2e4ff, transparent);
 }
 
+.small-box h3{
+    font-weight: 500;
+}
+
 
 .small-box>.small-box-footer {
     background-color: rgb(236 215 255) !important;
