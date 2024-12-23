@@ -1702,6 +1702,10 @@ button.accordion-button.collapsed {
 }
 
 
+.cart-count.bg-primary {
+    background: #7239d6 !important;
+}
+
 .add_to_cart .btn {
     font-size: 18px;
 }
