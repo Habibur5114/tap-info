@@ -209,7 +209,7 @@
             height: 360px;
             width: 640px !important;
             /* height: 80%;
-                                                                                    width: 100% !important; */
+                                                                                            width: 100% !important; */
         }
 
         .background-image-container {
@@ -626,7 +626,7 @@
 
                 // Generate a new QR code
                 QRCode.toCanvas(canvas, data, {
-                    width: 120,
+                    width: 100,
                     margin: 2
                 }, function(error) {
                     if (error) console.error(error);
