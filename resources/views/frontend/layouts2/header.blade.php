@@ -8,16 +8,25 @@
         ->orderBy('order_id', 'asc')
         ->get();
 @endphp
-<div class="header_section bg-white sticky-top">
+<div class="header_section bg-white sticky-top py-2 py-xl-0">
     <div class="container">
         <nav class="navbar navbar-expand-lg p-0">
             <div class="container-fluid p-0">
                 <a class="navbar-brand p-0" href="{{ route('home') }}">
                     <img src="{{ asset($setting->site_logo) }}" alt="{{ $setting->site_name }}">
                 </a>
-                <div class="d-block d-lg-none">
-                    <div class="d-flex align-items-center navbar_right">
-                        <div class="dropdown me-3">
+                <div class="d-block d-lg-none navbar_right">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="me-1 me-sm-3">
+                            <a href="{{ route('frontend.showCart') }}" class="text-primary position-relative ps-3 pe-2 py-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shopping-bag"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                                <span
+                                    class="cart-count position-absolute top-0 start-100 translate-middle text-dark notification {{ session('cart') && array_sum(array_column(session('cart'), 'quantity')) > 0 ? '' : 'd-none' }}">
+                                    {{ session('cart') ? array_sum(array_column(session('cart'), 'quantity')) : 0 }}
+                                </span>
+                            </a>
+                        </div>
+                        <div class="dropdown me-1 me-lg-3">
                             <button class="nav-link py-3 bg-transparent border-0 dropdown-toggle" type="button"
                                 data-bs-toggle="dropdown" aria-expanded="false">
                                 <img class="flag" src="{{ asset($selectedLanguage->icon) }}"
@@ -43,6 +52,7 @@
                             aria-label="Toggle navigation">
                             <span class="navbar-toggler-icon"></span>
                         </button>
+
                     </div>
                 </div>
 
@@ -227,48 +237,48 @@
                         </li> --}}
 
                         @if (request()->is('user/onboarding/*'))
-                            <li class="nav-link me-0 me-lg-2 me-xl-3">
-                                <a href="{{ route('logout') }}"
-                                    onclick="event.preventDefault(); document.getElementById('logout-form').submit();"
-                                    class="btn btn-light login mb-3 mb-lg-0 me-0 me-lg-2 me-xl-3">
-                                    {{ __('main.logout') }}
-                                </a>
+                        <li class="nav-link me-0 me-lg-2 me-xl-3">
+                            <a href="{{ route('logout') }}"
+                                onclick="event.preventDefault(); document.getElementById('logout-form').submit();"
+                                class="btn btn-light login me-0 me-lg-2 me-xl-3">
+                                {{ __('main.logout') }}
+                            </a>
 
-                                <form id="logout-form" action="{{ route('logout') }}" method="POST"
-                                    class="d-none">
-                                    @csrf
-                                </form>
-                            </li>
-                        @else
-                            @guest
-                                <li class="nav-item pb-4 pb-lg-0"> <a href="{{ route('login') }}"
-                                        class="btn btn-light login mb-3 mb-lg-0 me-0 me-lg-2 me-xl-3">{{ __('main.Log in') }}
-                                    </a> </li>
-                            @endguest
-                            <li class="nav-item pb-4 pb-lg-0">
-                                @if (auth()->check())
-                                    <a href="{{ route('user.dashboard') }}" class="btn btn-primary"> <i
-                                            class="fa fa-user"></i>
-                                        {{ Auth::user()->name }}
-                                        </i>
-                                    </a>
-                                @else
-                                    <a href="{{ auth()->check() ? route('user.card.create') : route('register') }}"
-                                        class="btn btn-primary">
-                                        {{ __('main.Create_a_FREE_Card') }}
-                                    </a>
-                                @endif
-                            </li>
-
-                            <li class="nav-item pb-4 mx-1 pb-lg-0">
-                                <a href="{{ route('frontend.showCart') }}" class="btn btn-outline-info p-2">
-                                    <i class="fa-solid fa-cart-shopping"></i>
-                                    <span id="cart-count"
-                                        class="badge bg-danger notification {{ session('cart') && array_sum(array_column(session('cart'), 'quantity')) > 0 ? '' : 'd-none' }}">
-                                        {{ session('cart') ? array_sum(array_column(session('cart'), 'quantity')) : 0 }}
-                                    </span>
+                            <form id="logout-form" action="{{ route('logout') }}" method="POST"
+                                class="d-none">
+                                @csrf
+                            </form>
+                        </li>
+                    @else
+                        @guest
+                            <li class="nav-item pb-4 pb-lg-0"> <a href="{{ route('login') }}"
+                                    class="btn btn-light login me-0 me-lg-2 me-xl-3">{{ __('main.Log in') }}
+                                </a> </li>
+                        @endguest
+                        <li class="nav-item pb-2 pb-lg-0">
+                            @if (auth()->check())
+                                <a href="{{ route('user.dashboard') }}" class="btn btn-primary"> <i
+                                        class="fa fa-user"></i>
+                                    {{ Auth::user()->name }}
+                                    </i>
                                 </a>
-                            </li>
+                            @else
+                                <a href="{{ auth()->check() ? route('user.card.create') : route('register') }}"
+                                    class="btn btn-primary">
+                                    {{ __('main.Create_a_FREE_Card') }}
+                                </a>
+                            @endif
+                        </li>
+
+                        <li class="nav-item pb-4 mx-1 pb-lg-0 d-none d-lg-inline-block">
+                            <a href="{{ route('frontend.showCart') }}" class="text-primary position-relative ps-3 pe-2 py-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shopping-bag"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                                <span
+                                    class="cart-count position-absolute top-0 start-100 translate-middle text-dark notification {{ session('cart') && array_sum(array_column(session('cart'), 'quantity')) > 0 ? '' : 'd-none' }}">
+                                    {{ session('cart') ? array_sum(array_column(session('cart'), 'quantity')) : 0 }}
+                                </span>
+                            </a>
+                        </li>
 
 
                         @endif

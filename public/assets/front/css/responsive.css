@@ -463,6 +463,21 @@
     }
 
     .navbar-brand img {
-        height: 42px;
+        height: 50px;
+    }
+
+}
+
+@media screen and (max-width:380px) {
+    .navbar-brand img {
+        height: 60px;
+    }
+    .navbar-brand {
+        display: block;
+        width: 100%;
+        text-align: center;
+    }
+    .navbar_right{
+        width:100%;
     }
 }
