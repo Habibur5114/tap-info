@@ -209,7 +209,7 @@
             height: 360px;
             width: 640px !important;
             /* height: 80%;
-                                    width: 100% !important; */
+                                                                                    width: 100% !important; */
         }
 
         .background-image-container {
@@ -393,6 +393,7 @@
                                                 <input type="hidden" name="address" value="{{ $card->location }}">
                                                 <input type="hidden" name="company" value="{{ $card->company }}">
                                                 <input type="hidden" name="job_title" value="{{ $card->job_title }}">
+                                                <input type="hidden" name="url_alias" value="{{ $card->url_alias }}">
                                             </div>
                                         </label>
                                     </div>
@@ -417,7 +418,10 @@
                                                 <div class="department"></div>
                                             </div>
                                             <div class="qrcode_img text-right">
-                                                <img src="{{ asset('assets/qrcode.png') }}" alt="qrcode">
+                                                {{-- <img src="{{ asset('assets/qrcode.png') }}" alt="qrcode"> --}}
+                                                <div>
+                                                    <canvas id="qrcode"></canvas>
+                                                </div>
                                             </div>
                                         </div>
 
@@ -513,6 +517,7 @@
     <script src="{{ asset('assets/js/dropify.min.js') }}"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
 
     <!-- Initialize Swiper -->
     <script>
@@ -598,12 +603,50 @@
                 var address = card.find('input[name="address"]').val();
                 var company = card.find('input[name="company"]').val();
                 var jobTitle = card.find('input[name="job_title"]').val();
+                var urlAlias = card.find('input[name="url_alias"]').val();
 
                 // Update the card_info section with the retrieved values
                 $('.card_info .name').text(name);
                 $('.card_info .accreditations').text(address);
                 $('.card_info .title').text(company);
                 $('.card_info .department').text(jobTitle);
+
+                updateQRCode(urlAlias);
+
+            }
+
+
+            function updateQRCode(urlAlias) {
+                const canvas = document.getElementById('qrcode');
+                const data = `{{ config('app.url') }}/${urlAlias}`; // Your QR Code data
+
+                // Clear the existing QR code
+                const context = canvas.getContext('2d');
+                context.clearRect(0, 0, canvas.width, canvas.height);
+
+                // Generate a new QR code
+                QRCode.toCanvas(canvas, data, {
+                    width: 120,
+                    margin: 2
+                }, function(error) {
+                    if (error) console.error(error);
+
+                    const logo = new Image();
+                    logo.src = '/uploads/logo/tap.jpg';
+                    logo.onload = function() {
+                        const qrWidth = canvas.width;
+                        const qrHeight = canvas.height;
+
+                        const logoSize = qrWidth / 5; // Make logo 1/5th of QR size
+
+                        // Calculate the position for the logo (centered)
+                        const logoX = (qrWidth - logoSize) / 2;
+                        const logoY = (qrHeight - logoSize) / 2;
+
+                        // Draw the logo over the QR code
+                        context.drawImage(logo, logoX, logoY, logoSize, logoSize);
+                    };
+                });
             }
 
             // Set default values from the first mini-card
