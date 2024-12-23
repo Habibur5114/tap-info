@@ -495,7 +495,7 @@
                                 </div> --}}
                                 <div class="form-check p-0">
                                     <input class="form-check-input d-none" type="radio" name="card[]"
-                                        id="mini_card_{{ $key }}" checked>
+                                        id="mini_card_{{ $key }}" @if ($loop->first) checked @endif>
                                     <label class="form-check-label" for="mini_card_{{ $key }}">
                                         <div class="mini-card {{ $card->profile_image == null ? 'personal' : '' }}">
                                             <div class="media {{ $card->template_id == '2' ? 'card_shape2' : '' }}">
@@ -540,6 +540,7 @@
                                             <input type="hidden" name="email" value="{{ $card->email }}">
                                             <input type="hidden" name="country_code" value="{{ $card->country_code }}">
                                             <input type="hidden" name="phone" value="{{ $card->phone }}">
+                                            <input type="hidden" name="url_alias" value="{{ $card->url_alias }}">
                                         </div>
                                     </label>
                                 </div>
@@ -596,8 +597,10 @@
                                     </div>
                                     <div class="sqaure_qr pl-0 pl-sm-3">
                                         <div>
-                                            <div class="sqaure_qr_preview"
-                                                style="background-image: url('{{ asset('assets/front/images/qr_code.webp') }}')">
+                                            <div class="sqaure_qr_preview">
+                                                <div>
+                                                    <canvas id="qrcode"></canvas>
+                                                </div>
 
                                             </div>
                                         </div>
@@ -1764,6 +1767,7 @@
 
 @push('script')
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
 
     <!-- Initialize Swiper -->
     <script>
@@ -1798,6 +1802,7 @@
                 var countryCode = card.find('input[name="country_code"]').val();
                 var phone = card.find('input[name="phone"]').val();
                 var imageUrl = card.find('.mini_card_image').attr('src');
+                var urlAlias = card.find('input[name="url_alias"]').val();
 
 
                 // Update the card_info section with the retrieved values
@@ -1842,6 +1847,42 @@
                     $('.phone').addClass('d-none');
                 }
 
+                updateQRCode(urlAlias);
+
+
+            }
+
+            function updateQRCode(urlAlias) {
+                const canvas = document.getElementById('qrcode');
+                const data = `{{ config('app.url') }}/${urlAlias}`; // Your QR Code data
+
+                // Clear the existing QR code
+                const context = canvas.getContext('2d');
+                context.clearRect(0, 0, canvas.width, canvas.height);
+
+                // Generate a new QR code
+                QRCode.toCanvas(canvas, data, {
+                    width: 165,
+                    margin: 2
+                }, function(error) {
+                    if (error) console.error(error);
+
+                    const logo = new Image();
+                    logo.src = '/uploads/logo/tap.jpg';
+                    logo.onload = function() {
+                        const qrWidth = canvas.width;
+                        const qrHeight = canvas.height;
+
+                        const logoSize = qrWidth / 5; // Make logo 1/5th of QR size
+
+                        // Calculate the position for the logo (centered)
+                        const logoX = (qrWidth - logoSize) / 2;
+                        const logoY = (qrHeight - logoSize) / 2;
+
+                        // Draw the logo over the QR code
+                        context.drawImage(logo, logoX, logoY, logoSize, logoSize);
+                    };
+                });
             }
 
             // Set default values from the first mini-card if available

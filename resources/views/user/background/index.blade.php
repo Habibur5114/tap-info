@@ -209,7 +209,7 @@
             height: 360px;
             width: 640px !important;
             /* height: 80%;
-                                                                                                width: 100% !important; */
+                                                                                                    width: 100% !important; */
         }
 
         .background-image-container {
@@ -419,7 +419,6 @@
                                                 <div class="department"></div>
                                             </div>
                                             <div class="qrcode_img text-right">
-                                                {{-- <img src="{{ asset('assets/qrcode.png') }}" alt="qrcode"> --}}
                                                 <div>
                                                     <canvas id="qrcode"></canvas>
                                                 </div>
