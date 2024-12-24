@@ -61,18 +61,20 @@
                             $cart = session('cart');
                             $totalQuantity = $cart && is_array($cart) ? array_sum(array_column($cart, 'quantity')) : 0;
                         @endphp
-
-                        {{-- <h6 class="mb-0 text-muted">
-                            <span class="cart-items">{{ $totalQuantity }}</span>
-                            item{{ $totalQuantity > 1 ? 's' : '' }}
-                        </h6> --}}
                     </div>
+
+
                     @forelse ($carts as $cart)
+
+
+
                         <div class="row mb-4 d-flex justify-content-between align-items-center">
+
+
+
                             <hr class="my-4">
                             <div class="col-md-2 col-lg-2 col-xl-2">
-                                <img src="{{ asset($cart['color']['image'] ?? null) }}" class="img-fluid rounded-3"
-                                    alt="Cotton T-shirt">
+                                <img src="{{ asset($cart['color']['image'] ?? null) }}" class="img-fluid rounded-3" alt="Cotton T-shirt">
                             </div>
                             <div class="col-md-3 col-lg-3 col-xl-3">
                                 <h6 class="text-muted">Color: {{ $cart['color']['name'] ?? null }}</h6>
@@ -83,18 +85,14 @@
                                     data-cart-id="{{ $cart['cart_id'] }}">
                                     <i class="fas fa-minus"></i>
                                 </button>
-
                                 <input type="number" class="form-control form-control-sm quantity-input"
                                     value="{{ $cart['quantity'] }}" data-cart-id="{{ $cart['cart_id'] }}"
                                     min="1" />
-
                                 <button data-mdb-button-init class="btn btn-link px-2 increment-quantity"
                                     data-cart-id="{{ $cart['cart_id'] }}">
                                     <i class="fas fa-plus"></i>
                                 </button>
                             </div>
-
-
                             <div class="col-md-3 col-lg-2 col-xl-2 offset-lg-1">
                                 <h6 class="mb-0">{{ getCurrencySymbol() }}
                                     {{ number_format($cart['price'] ?? @$cart['product']->price, 2) }}
@@ -106,10 +104,8 @@
                                     <i class="fas fa-times"></i>
                                 </button>
                             </div>
-
                             <hr class="my-4">
                         </div>
-
                     @empty
                         <p class="text-center">Your Cart is empty</p>
                     @endforelse
@@ -124,7 +120,7 @@
                 </div>
             </div>
             <div class="col-lg-4">
-                <div class="p-4 bg-body-tertiary rounded">
+                <div class="p-4 bg-body-tertiary rounded sticky-top" style="top:6rem;">
                     <h5 class="fw-bold mb-3">Summary</h5>
                     <hr class="mb-0">
                     <div class="py-4">
