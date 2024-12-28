@@ -583,7 +583,7 @@
                             <div class="tab-pane fade show active" id="pills-square" role="tabpanel"
                                 aria-labelledby="pills-square-tab">
                                 <div class="d-sm-flex justify-content-center" id="previewSqaureArea">
-                                    <div class="sqaure_preview mb-3 mb-sm-0">
+                                    <div class="sqaure_preview mb-3 mb-sm-0" >
                                         <div class="sqaure_preview_image" style="background-image: url('')">
                                             {{-- <img src="{{ asset('assets/front/images/poster.jpg') }}" class="img-fluid"
                                                 alt=""> --}}
@@ -744,6 +744,7 @@
                                                                                     HTML
                                                                                 </div>
                                                                                 <button type="button"
+                                                                                    onclick="copySignature()"
                                                                                     class="btn btn-primary text-uppercase">
                                                                                     Generate Signature And Copy
                                                                                 </button>
@@ -1763,11 +1764,48 @@
         </div>
     </div>
 
+
+
 @endsection
 
 @push('script')
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    {{-- copy Signature to clipboard --}}
+    <script>
+        function copySignature() {
+            const previewArea = document.getElementById('previewSqaureArea');
+
+            html2canvas(previewArea).then((canvas) => {
+                // Convert the canvas to an image
+                canvas.toBlob((blob) => {
+                    const item = new ClipboardItem({
+                        'image/png': blob
+                    });
+                    navigator.clipboard.write([item]).then(() => {
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Copied!',
+                            text: 'Preview has been copied to the clipboard!',
+                            showConfirmButton: true,
+                            // timer: 2000
+                        });
+                    }).catch((err) => {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Oops!',
+                            text: 'Something went wrong while copying.',
+                        });
+                        console.error('Error copying to clipboard:', err);
+                    });
+                });
+            }).catch((err) => {
+                console.error('Error generating preview:', err);
+            });
+        }
+    </script>
 
     <!-- Initialize Swiper -->
     <script>
