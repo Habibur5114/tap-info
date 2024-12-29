@@ -387,7 +387,7 @@
                                                     @endif
                                                 </div>
                                                 <div class="">
-                                                    <h1>Work</h1>
+                                                    <h1>{{ $card->card_name ?? '' }}</h1>
                                                 </div>
                                                 <input type="hidden" name="name"
                                                     value="{{ $card->first_name }} {{ $card->last_name }}">

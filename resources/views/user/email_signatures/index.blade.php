@@ -530,7 +530,7 @@
                                                 @endif
                                             </div>
                                             <div class="">
-                                                <h1>Work</h1>
+                                                <h1>{{ $card->card_name ?? '' }}</h1>
                                             </div>
                                             <input type="hidden" name="name"
                                                 value="{{ $card->first_name }} {{ $card->last_name }}">
@@ -583,7 +583,7 @@
                             <div class="tab-pane fade show active" id="pills-square" role="tabpanel"
                                 aria-labelledby="pills-square-tab">
                                 <div class="d-sm-flex justify-content-center" id="previewSqaureArea">
-                                    <div class="sqaure_preview mb-3 mb-sm-0" >
+                                    <div class="sqaure_preview mb-3 mb-sm-0">
                                         <div class="sqaure_preview_image" style="background-image: url('')">
                                             {{-- <img src="{{ asset('assets/front/images/poster.jpg') }}" class="img-fluid"
                                                 alt=""> --}}
@@ -610,987 +610,7 @@
                                     <p class="created_style text-muted">Created with <a
                                             href="{{ route('home') }}">{{ $setting->site_name }}</a></p>
                                 </div>
-                                {{-- ------------------------Generate Signature Section ------------------------------------ --}}
-                                <div class="">
-                                    <div class="d-flex justify-content-center pb-4 mt-5 w-100">
-                                        <div class="row">
-                                            <div class="col-md-3">
-                                                <ul class="nav nav-pills nav-fill email_nav_pills signature_nav mb-3 d-block"
-                                                    id="pills-tab" role="tablist">
-                                                    <li class="nav-item email_nav_item">
-                                                        <a class="nav-link py-2 active" id="pills-google-tab"
-                                                            data-toggle="pill" href="#pills-google" role="tab"
-                                                            aria-controls="pills-google" aria-selected="true">
-                                                            <div class="d-flex align-items-center">
-                                                                <div class="signature_icon">
-                                                                    <i class="fa-brands fa-google mr-3"></i>
-                                                                </div>
-                                                                <div>
-                                                                    <p class="main-text m-0">GMAIL</p>
-                                                                    <p class="small-text m-0">Web</p>
-                                                                </div>
-                                                            </div>
-                                                        </a>
-                                                    </li>
-                                                    <li class="nav-item outlookweb-nav-item">
-                                                        <a class="nav-link py-2 email_nav_item" id="pills-outlookweb-tab"
-                                                            data-toggle="pill" href="#pills-outlookweb" role="tab"
-                                                            aria-controls="pills-outlookweb" aria-selected="false">
-                                                            <div class="d-flex align-items-center">
-                                                                <div class="signature_icon">
-                                                                    <i class="fa-brands fa-microsoft mr-3"></i>
-                                                                </div>
-                                                                <div>
-                                                                    <p class="main-text m-0">OUTLOOK</p>
-                                                                    <p class="small-text m-0">Web</p>
-                                                                </div>
-                                                            </div>
-                                                        </a>
-                                                    </li>
-                                                    <li class="nav-item email_nav_item">
-                                                        <a class="nav-link py-2" id="pills-outlookwindows-tab"
-                                                            data-toggle="pill" href="#pills-outlookwindows"
-                                                            role="tab" aria-controls="pills-outlookwindows"
-                                                            aria-selected="false">
-                                                            <div class="d-flex align-items-center">
-                                                                <div class="signature_icon">
-                                                                    <i class="fa-brands fa-microsoft mr-3"></i>
-                                                                </div>
-                                                                <div>
-                                                                    <p class="main-text m-0">OUTLOOK</p>
-                                                                    <p class="small-text m-0">Windows</p>
-                                                                </div>
-                                                            </div>
-                                                        </a>
-                                                    </li>
-                                                    <li class="nav-item email_nav_item">
-                                                        <a class="nav-link py-2" id="pills-outlookmac-tab"
-                                                            data-toggle="pill" href="#pills-outlookmac" role="tab"
-                                                            aria-controls="pills-outlookmac" aria-selected="false">
-                                                            <div class="d-flex align-items-center">
-                                                                <div class="signature_icon">
-                                                                    <i class="fa-brands fa-microsoft mr-3"></i>
-                                                                </div>
-                                                                <div>
-                                                                    <p class="main-text m-0">OUTLOOK</p>
-                                                                    <p class="small-text m-0">Mac</p>
-                                                                </div>
-                                                            </div>
-                                                        </a>
-                                                    </li>
-                                                    <li class="nav-item email_nav_item">
-                                                        <a class="nav-link py-2" id="pills-applemailmac-tab"
-                                                            data-toggle="pill" href="#pills-applemailmac" role="tab"
-                                                            aria-controls="pills-applemailmac" aria-selected="false">
-                                                            <div class="d-flex align-items-center">
-                                                                <div class="signature_icon">
-                                                                    <i class="fa-brands fa-apple mr-3"></i>
-                                                                </div>
-                                                                <div>
-                                                                    <p class="main-text m-0">APPLE MAIL</p>
-                                                                    <p class="small-text m-0">Mac</p>
-                                                                </div>
-                                                            </div>
-                                                        </a>
-                                                    </li>
-                                                    <li class="nav-item email_nav_item">
-                                                        <a class="nav-link py-2" id="pills-applemailiphone-tab"
-                                                            data-toggle="pill" href="#pills-applemailiphone"
-                                                            role="tab" aria-controls="pills-applemailiphone"
-                                                            aria-selected="false">
-                                                            <div class="d-flex align-items-center">
-                                                                <div class="signature_icon">
-                                                                    <i class="fa-brands fa-apple mr-3"></i>
-                                                                </div>
-                                                                <div>
-                                                                    <p class="main-text m-0">APPLE MAIL</p>
-                                                                    <p class="small-text m-0">iPhone/iPad</p>
-                                                                </div>
-                                                            </div>
-                                                        </a>
-                                                    </li>
-                                                    <li class="nav-item email_nav_item">
-                                                        <a class="nav-link py-2" id="pills-others-tab" data-toggle="pill"
-                                                            href="#pills-others" role="tab"
-                                                            aria-controls="pills-others" aria-selected="false">
-                                                            <div class="d-flex align-items-center">
-                                                                <div class="signature_icon">
-                                                                    <i class="fa-solid fa-envelope mr-3"></i>
-                                                                </div>
-                                                                <div>
-                                                                    <p class="main-text m-0">OTHER</p>
-                                                                </div>
-                                                            </div>
-                                                        </a>
-                                                    </li>
-                                                </ul>
 
-                                            </div>
-                                            <div class="col-md-9">
-                                                <div class="tab-content pl-xl-4" id="pills-tabContent">
-
-                                                    <div class="tab-pane fade show active" id="pills-google"
-                                                        role="tabpanel" aria-labelledby="pills-home-tab">
-                                                        <!-- Section: Timeline -->
-                                                        <div class="pt-3">
-                                                            <ul class="signture_timeline m-0">
-                                                                <li class="signture_timeline-item mb-5">
-                                                                    <div class="">
-                                                                        <div class="d-flex">
-                                                                            <div class="num mr-4">01</div>
-                                                                            <div class="timeline_content text-left">
-                                                                                <div class="info mb-2">
-                                                                                    Generate and copy your signature's
-                                                                                    HTML
-                                                                                </div>
-                                                                                <button type="button"
-                                                                                    onclick="copySignature()"
-                                                                                    class="btn btn-primary text-uppercase">
-                                                                                    Generate Signature And Copy
-                                                                                </button>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                                <li class="signture_timeline-item mb-5">
-                                                                    <div class="">
-                                                                        <div class="d-flex">
-                                                                            <div class="num mr-4">02</div>
-                                                                            <div class="timeline_content text-left">
-                                                                                <div class="info mb-2">
-                                                                                    Click the settings gear and click
-                                                                                    "See all settings"
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                                <li class="signture_timeline-item mb-5">
-                                                                    <div class="">
-                                                                        <div class="d-flex">
-                                                                            <div class="num mr-4">03</div>
-                                                                            <div class="timeline_content text-left">
-                                                                                <div class="info mb-2">
-                                                                                    In the "General" tab, scroll down
-                                                                                    until you see "Signature"
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                                <li class="signture_timeline-item mb-5">
-                                                                    <div class="">
-                                                                        <div class="d-flex">
-                                                                            <div class="num mr-4">04</div>
-                                                                            <div class="timeline_content text-left">
-                                                                                <div class="info mb-2">
-                                                                                    Click the + button
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                                <li class="signture_timeline-item mb-5">
-                                                                    <div class="">
-                                                                        <div class="d-flex">
-                                                                            <div class="num mr-4">05</div>
-                                                                            <div class="timeline_content text-left">
-                                                                                <div class="info mb-2">
-                                                                                    Give your signature a name
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                                <li class="signture_timeline-item mb-5">
-                                                                    <div class="">
-                                                                        <div class="d-flex">
-                                                                            <div class="num mr-4">06</div>
-                                                                            <div class="timeline_content text-left">
-                                                                                <div class="info mb-2">
-                                                                                    Paste your signature
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                                <li class="signture_timeline-item">
-                                                                    <div class="">
-                                                                        <div class="d-flex">
-                                                                            <div class="num mr-4">07</div>
-                                                                            <div class="timeline_content text-left">
-                                                                                <div class="info">
-                                                                                    Click "Save Changes"
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                            </ul>
-                                                        </div>
-                                                        <!-- Section: Timeline -->
-
-                                                        <div class="text-left mt-5">
-                                                            <p class="mb-2">For more detailed instructions:</p>
-                                                            <a href="#"
-                                                                class="text-primary">https://support.hihello.com/hc/en-us/articles/13636904357275-How-to-Add-an-Email-Signature-to-Gmail</a>
-                                                        </div>
-
-                                                    </div>
-
-                                                    <div class="tab-pane fade" id="pills-outlookweb" role="tabpanel"
-                                                        aria-labelledby="pills-outlookweb-tab">
-                                                        <!-- Section: Timeline -->
-                                                        <div class="pt-3">
-                                                            <ul class="signture_timeline m-0">
-                                                                <li class="signture_timeline-item mb-5">
-                                                                    <div class="">
-                                                                        <div class="d-flex">
-                                                                            <div class="num mr-4">01</div>
-                                                                            <div class="timeline_content text-left">
-                                                                                <div class="info mb-2">
-                                                                                    Generate and copy your signature's
-                                                                                    HTML
-                                                                                </div>
-                                                                                <button type="button"
-                                                                                    class="btn btn-primary text-uppercase">
-                                                                                    Generate Signature And Copy
-                                                                                </button>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                                <li class="signture_timeline-item mb-5">
-                                                                    <div class="">
-                                                                        <div class="d-flex">
-                                                                            <div class="num mr-4">02</div>
-                                                                            <div class="timeline_content text-left">
-                                                                                <div class="info mb-2">
-                                                                                    Click the settings gear and click
-                                                                                    "See all settings"
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                                <li class="signture_timeline-item mb-5">
-                                                                    <div class="">
-                                                                        <div class="d-flex">
-                                                                            <div class="num mr-4">03</div>
-                                                                            <div class="timeline_content text-left">
-                                                                                <div class="info mb-2">
-                                                                                    In the "General" tab, scroll down
-                                                                                    until you see "Signature"
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                                <li class="signture_timeline-item mb-5">
-                                                                    <div class="">
-                                                                        <div class="d-flex">
-                                                                            <div class="num mr-4">04</div>
-                                                                            <div class="timeline_content text-left">
-                                                                                <div class="info mb-2">
-                                                                                    Click the + button
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                                <li class="signture_timeline-item mb-5">
-                                                                    <div class="">
-                                                                        <div class="d-flex">
-                                                                            <div class="num mr-4">05</div>
-                                                                            <div class="timeline_content text-left">
-                                                                                <div class="info mb-2">
-                                                                                    Give your signature a name
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                                <li class="signture_timeline-item mb-5">
-                                                                    <div class="">
-                                                                        <div class="d-flex">
-                                                                            <div class="num mr-4">06</div>
-                                                                            <div class="timeline_content text-left">
-                                                                                <div class="info mb-2">
-                                                                                    Paste your signature
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                                <li class="signture_timeline-item">
-                                                                    <div class="">
-                                                                        <div class="d-flex">
-                                                                            <div class="num mr-4">07</div>
-                                                                            <div class="timeline_content text-left">
-                                                                                <div class="info">
-                                                                                    Click "Save Changes"
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                            </ul>
-                                                        </div>
-                                                        <!-- Section: Timeline -->
-
-                                                        <div class="text-left mt-5">
-                                                            <p class="mb-2">For more detailed instructions:</p>
-                                                            <a href="#"
-                                                                class="text-primary">https://support.hihello.com/hc/en-us/articles/13636904357275-How-to-Add-an-Email-Signature-to-Gmail</a>
-                                                        </div>
-                                                    </div>
-
-                                                    <div class="tab-pane fade" id="pills-outlookwindows" role="tabpanel"
-                                                        aria-labelledby="pills-outlookwindows-tab">
-                                                        <!-- Section: Timeline -->
-                                                        <div class="pt-3">
-                                                            <ul class="signture_timeline m-0">
-                                                                <li class="signture_timeline-item mb-5">
-                                                                    <div class="">
-                                                                        <div class="d-flex">
-                                                                            <div class="num mr-4">01</div>
-                                                                            <div class="timeline_content text-left">
-                                                                                <div class="info mb-2">
-                                                                                    Generate and copy your signature's
-                                                                                    HTML
-                                                                                </div>
-                                                                                <button type="button"
-                                                                                    class="btn btn-primary text-uppercase">
-                                                                                    Generate Signature And Copy
-                                                                                </button>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                                <li class="signture_timeline-item mb-5">
-                                                                    <div class="">
-                                                                        <div class="d-flex">
-                                                                            <div class="num mr-4">02</div>
-                                                                            <div class="timeline_content text-left">
-                                                                                <div class="info mb-2">
-                                                                                    Click the settings gear and click
-                                                                                    "See all settings"
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                                <li class="signture_timeline-item mb-5">
-                                                                    <div class="">
-                                                                        <div class="d-flex">
-                                                                            <div class="num mr-4">03</div>
-                                                                            <div class="timeline_content text-left">
-                                                                                <div class="info mb-2">
-                                                                                    In the "General" tab, scroll down
-                                                                                    until you see "Signature"
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                                <li class="signture_timeline-item mb-5">
-                                                                    <div class="">
-                                                                        <div class="d-flex">
-                                                                            <div class="num mr-4">04</div>
-                                                                            <div class="timeline_content text-left">
-                                                                                <div class="info mb-2">
-                                                                                    Click the + button
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                                <li class="signture_timeline-item mb-5">
-                                                                    <div class="">
-                                                                        <div class="d-flex">
-                                                                            <div class="num mr-4">05</div>
-                                                                            <div class="timeline_content text-left">
-                                                                                <div class="info mb-2">
-                                                                                    Give your signature a name
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                                <li class="signture_timeline-item mb-5">
-                                                                    <div class="">
-                                                                        <div class="d-flex">
-                                                                            <div class="num mr-4">06</div>
-                                                                            <div class="timeline_content text-left">
-                                                                                <div class="info mb-2">
-                                                                                    Paste your signature
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                                <li class="signture_timeline-item">
-                                                                    <div class="">
-                                                                        <div class="d-flex">
-                                                                            <div class="num mr-4">07</div>
-                                                                            <div class="timeline_content text-left">
-                                                                                <div class="info">
-                                                                                    Click "Save Changes"
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                            </ul>
-                                                        </div>
-                                                        <!-- Section: Timeline -->
-
-                                                        <div class="text-left mt-5">
-                                                            <p class="mb-2">For more detailed instructions:</p>
-                                                            <a href="#"
-                                                                class="text-primary">https://support.hihello.com/hc/en-us/articles/13636904357275-How-to-Add-an-Email-Signature-to-Gmail</a>
-                                                        </div>
-                                                    </div>
-
-                                                    <div class="tab-pane fade" id="pills-outlookmac" role="tabpanel"
-                                                        aria-labelledby="pills-outlookmac-tab">
-                                                        <!-- Section: Timeline -->
-                                                        <div class="pt-3">
-                                                            <ul class="signture_timeline m-0">
-                                                                <li class="signture_timeline-item mb-5">
-                                                                    <div class="">
-                                                                        <div class="d-flex">
-                                                                            <div class="num mr-4">01</div>
-                                                                            <div class="timeline_content text-left">
-                                                                                <div class="info mb-2">
-                                                                                    Generate and copy your signature's
-                                                                                    HTML
-                                                                                </div>
-                                                                                <button type="button"
-                                                                                    class="btn btn-primary text-uppercase">
-                                                                                    Generate Signature And Copy
-                                                                                </button>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                                <li class="signture_timeline-item mb-5">
-                                                                    <div class="">
-                                                                        <div class="d-flex">
-                                                                            <div class="num mr-4">02</div>
-                                                                            <div class="timeline_content text-left">
-                                                                                <div class="info mb-2">
-                                                                                    Click the settings gear and click
-                                                                                    "See all settings"
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                                <li class="signture_timeline-item mb-5">
-                                                                    <div class="">
-                                                                        <div class="d-flex">
-                                                                            <div class="num mr-4">03</div>
-                                                                            <div class="timeline_content text-left">
-                                                                                <div class="info mb-2">
-                                                                                    In the "General" tab, scroll down
-                                                                                    until you see "Signature"
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                                <li class="signture_timeline-item mb-5">
-                                                                    <div class="">
-                                                                        <div class="d-flex">
-                                                                            <div class="num mr-4">04</div>
-                                                                            <div class="timeline_content text-left">
-                                                                                <div class="info mb-2">
-                                                                                    Click the + button
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                                <li class="signture_timeline-item mb-5">
-                                                                    <div class="">
-                                                                        <div class="d-flex">
-                                                                            <div class="num mr-4">05</div>
-                                                                            <div class="timeline_content text-left">
-                                                                                <div class="info mb-2">
-                                                                                    Give your signature a name
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                                <li class="signture_timeline-item mb-5">
-                                                                    <div class="">
-                                                                        <div class="d-flex">
-                                                                            <div class="num mr-4">06</div>
-                                                                            <div class="timeline_content text-left">
-                                                                                <div class="info mb-2">
-                                                                                    Paste your signature
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                                <li class="signture_timeline-item">
-                                                                    <div class="">
-                                                                        <div class="d-flex">
-                                                                            <div class="num mr-4">07</div>
-                                                                            <div class="timeline_content text-left">
-                                                                                <div class="info">
-                                                                                    Click "Save Changes"
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                            </ul>
-                                                        </div>
-                                                        <!-- Section: Timeline -->
-
-                                                        <div class="text-left mt-5">
-                                                            <p class="mb-2">For more detailed instructions:</p>
-                                                            <a href="#"
-                                                                class="text-primary">https://support.hihello.com/hc/en-us/articles/13636904357275-How-to-Add-an-Email-Signature-to-Gmail</a>
-                                                        </div>
-                                                    </div>
-
-                                                    <div class="tab-pane fade" id="pills-outlookwindows" role="tabpanel"
-                                                        aria-labelledby="pills-outlookwindows-tab">
-                                                        <!-- Section: Timeline -->
-                                                        <div class="pt-3">
-                                                            <ul class="signture_timeline m-0">
-                                                                <li class="signture_timeline-item mb-5">
-                                                                    <div class="">
-                                                                        <div class="d-flex">
-                                                                            <div class="num mr-4">01</div>
-                                                                            <div class="timeline_content text-left">
-                                                                                <div class="info mb-2">
-                                                                                    Generate and copy your signature's
-                                                                                    HTML
-                                                                                </div>
-                                                                                <button type="button"
-                                                                                    class="btn btn-primary text-uppercase">
-                                                                                    Generate Signature And Copy
-                                                                                </button>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                                <li class="signture_timeline-item mb-5">
-                                                                    <div class="">
-                                                                        <div class="d-flex">
-                                                                            <div class="num mr-4">02</div>
-                                                                            <div class="timeline_content text-left">
-                                                                                <div class="info mb-2">
-                                                                                    Click the settings gear and click
-                                                                                    "See all settings"
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                                <li class="signture_timeline-item mb-5">
-                                                                    <div class="">
-                                                                        <div class="d-flex">
-                                                                            <div class="num mr-4">03</div>
-                                                                            <div class="timeline_content text-left">
-                                                                                <div class="info mb-2">
-                                                                                    In the "General" tab, scroll down
-                                                                                    until you see "Signature"
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                                <li class="signture_timeline-item mb-5">
-                                                                    <div class="">
-                                                                        <div class="d-flex">
-                                                                            <div class="num mr-4">04</div>
-                                                                            <div class="timeline_content text-left">
-                                                                                <div class="info mb-2">
-                                                                                    Click the + button
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                                <li class="signture_timeline-item mb-5">
-                                                                    <div class="">
-                                                                        <div class="d-flex">
-                                                                            <div class="num mr-4">05</div>
-                                                                            <div class="timeline_content text-left">
-                                                                                <div class="info mb-2">
-                                                                                    Give your signature a name
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                                <li class="signture_timeline-item mb-5">
-                                                                    <div class="">
-                                                                        <div class="d-flex">
-                                                                            <div class="num mr-4">06</div>
-                                                                            <div class="timeline_content text-left">
-                                                                                <div class="info mb-2">
-                                                                                    Paste your signature
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                                <li class="signture_timeline-item">
-                                                                    <div class="">
-                                                                        <div class="d-flex">
-                                                                            <div class="num mr-4">07</div>
-                                                                            <div class="timeline_content text-left">
-                                                                                <div class="info">
-                                                                                    Click "Save Changes"
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                            </ul>
-                                                        </div>
-                                                        <!-- Section: Timeline -->
-
-                                                        <div class="text-left mt-5">
-                                                            <p class="mb-2">For more detailed instructions:</p>
-                                                            <a href="#"
-                                                                class="text-primary">https://support.hihello.com/hc/en-us/articles/13636904357275-How-to-Add-an-Email-Signature-to-Gmail</a>
-                                                        </div>
-                                                    </div>
-
-                                                    <div class="tab-pane fade" id="pills-applemailmac" role="tabpanel"
-                                                        aria-labelledby="pills-applemailmac-tab">
-                                                        <!-- Section: Timeline -->
-                                                        <div class="pt-3">
-                                                            <ul class="signture_timeline m-0">
-                                                                <li class="signture_timeline-item mb-5">
-                                                                    <div class="">
-                                                                        <div class="d-flex">
-                                                                            <div class="num mr-4">01</div>
-                                                                            <div class="timeline_content text-left">
-                                                                                <div class="info mb-2">
-                                                                                    Generate and copy your signature's
-                                                                                    HTML
-                                                                                </div>
-                                                                                <button type="button"
-                                                                                    class="btn btn-primary text-uppercase">
-                                                                                    Generate Signature And Copy
-                                                                                </button>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                                <li class="signture_timeline-item mb-5">
-                                                                    <div class="">
-                                                                        <div class="d-flex">
-                                                                            <div class="num mr-4">02</div>
-                                                                            <div class="timeline_content text-left">
-                                                                                <div class="info mb-2">
-                                                                                    Click the settings gear and click
-                                                                                    "See all settings"
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                                <li class="signture_timeline-item mb-5">
-                                                                    <div class="">
-                                                                        <div class="d-flex">
-                                                                            <div class="num mr-4">03</div>
-                                                                            <div class="timeline_content text-left">
-                                                                                <div class="info mb-2">
-                                                                                    In the "General" tab, scroll down
-                                                                                    until you see "Signature"
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                                <li class="signture_timeline-item mb-5">
-                                                                    <div class="">
-                                                                        <div class="d-flex">
-                                                                            <div class="num mr-4">04</div>
-                                                                            <div class="timeline_content text-left">
-                                                                                <div class="info mb-2">
-                                                                                    Click the + button
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                                <li class="signture_timeline-item mb-5">
-                                                                    <div class="">
-                                                                        <div class="d-flex">
-                                                                            <div class="num mr-4">05</div>
-                                                                            <div class="timeline_content text-left">
-                                                                                <div class="info mb-2">
-                                                                                    Give your signature a name
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                                <li class="signture_timeline-item mb-5">
-                                                                    <div class="">
-                                                                        <div class="d-flex">
-                                                                            <div class="num mr-4">06</div>
-                                                                            <div class="timeline_content text-left">
-                                                                                <div class="info mb-2">
-                                                                                    Paste your signature
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                                <li class="signture_timeline-item">
-                                                                    <div class="">
-                                                                        <div class="d-flex">
-                                                                            <div class="num mr-4">07</div>
-                                                                            <div class="timeline_content text-left">
-                                                                                <div class="info">
-                                                                                    Click "Save Changes"
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                            </ul>
-                                                        </div>
-                                                        <!-- Section: Timeline -->
-
-                                                        <div class="text-left mt-5">
-                                                            <p class="mb-2">For more detailed instructions:</p>
-                                                            <a href="#"
-                                                                class="text-primary">https://support.hihello.com/hc/en-us/articles/13636904357275-How-to-Add-an-Email-Signature-to-Gmail</a>
-                                                        </div>
-                                                    </div>
-
-                                                    <div class="tab-pane fade" id="pills-applemailiphone" role="tabpanel"
-                                                        aria-labelledby="pills-applemailiphone-tab">
-                                                        <!-- Section: Timeline -->
-                                                        <div class="pt-3">
-                                                            <ul class="signture_timeline m-0">
-                                                                <li class="signture_timeline-item mb-5">
-                                                                    <div class="">
-                                                                        <div class="d-flex">
-                                                                            <div class="num mr-4">01</div>
-                                                                            <div class="timeline_content text-left">
-                                                                                <div class="info mb-2">
-                                                                                    Generate and copy your signature's
-                                                                                    HTML
-                                                                                </div>
-                                                                                <button type="button"
-                                                                                    class="btn btn-primary text-uppercase">
-                                                                                    Generate Signature And Copy
-                                                                                </button>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                                <li class="signture_timeline-item mb-5">
-                                                                    <div class="">
-                                                                        <div class="d-flex">
-                                                                            <div class="num mr-4">02</div>
-                                                                            <div class="timeline_content text-left">
-                                                                                <div class="info mb-2">
-                                                                                    Click the settings gear and click
-                                                                                    "See all settings"
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                                <li class="signture_timeline-item mb-5">
-                                                                    <div class="">
-                                                                        <div class="d-flex">
-                                                                            <div class="num mr-4">03</div>
-                                                                            <div class="timeline_content text-left">
-                                                                                <div class="info mb-2">
-                                                                                    In the "General" tab, scroll down
-                                                                                    until you see "Signature"
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                                <li class="signture_timeline-item mb-5">
-                                                                    <div class="">
-                                                                        <div class="d-flex">
-                                                                            <div class="num mr-4">04</div>
-                                                                            <div class="timeline_content text-left">
-                                                                                <div class="info mb-2">
-                                                                                    Click the + button
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                                <li class="signture_timeline-item mb-5">
-                                                                    <div class="">
-                                                                        <div class="d-flex">
-                                                                            <div class="num mr-4">05</div>
-                                                                            <div class="timeline_content text-left">
-                                                                                <div class="info mb-2">
-                                                                                    Give your signature a name
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                                <li class="signture_timeline-item mb-5">
-                                                                    <div class="">
-                                                                        <div class="d-flex">
-                                                                            <div class="num mr-4">06</div>
-                                                                            <div class="timeline_content text-left">
-                                                                                <div class="info mb-2">
-                                                                                    Paste your signature
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                                <li class="signture_timeline-item">
-                                                                    <div class="">
-                                                                        <div class="d-flex">
-                                                                            <div class="num mr-4">07</div>
-                                                                            <div class="timeline_content text-left">
-                                                                                <div class="info">
-                                                                                    Click "Save Changes"
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                            </ul>
-                                                        </div>
-                                                        <!-- Section: Timeline -->
-
-                                                        <div class="text-left mt-5">
-                                                            <p class="mb-2">For more detailed instructions:</p>
-                                                            <a href="#"
-                                                                class="text-primary">https://support.hihello.com/hc/en-us/articles/13636904357275-How-to-Add-an-Email-Signature-to-Gmail</a>
-                                                        </div>
-                                                    </div>
-
-                                                    <div class="tab-pane fade" id="pills-others" role="tabpanel"
-                                                        aria-labelledby="pills-others-tab">
-                                                        <!-- Section: Timeline -->
-                                                        <div class="pt-3">
-                                                            <ul class="signture_timeline m-0">
-                                                                <li class="signture_timeline-item mb-5">
-                                                                    <div class="">
-                                                                        <div class="d-flex">
-                                                                            <div class="num mr-4">01</div>
-                                                                            <div class="timeline_content text-left">
-                                                                                <div class="info mb-2">
-                                                                                    Generate and copy your signature's
-                                                                                    HTML
-                                                                                </div>
-                                                                                <button type="button"
-                                                                                    class="btn btn-primary text-uppercase">
-                                                                                    Generate Signature And Copy
-                                                                                </button>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                                <li class="signture_timeline-item mb-5">
-                                                                    <div class="">
-                                                                        <div class="d-flex">
-                                                                            <div class="num mr-4">02</div>
-                                                                            <div class="timeline_content text-left">
-                                                                                <div class="info mb-2">
-                                                                                    Click the settings gear and click
-                                                                                    "See all settings"
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                                <li class="signture_timeline-item mb-5">
-                                                                    <div class="">
-                                                                        <div class="d-flex">
-                                                                            <div class="num mr-4">03</div>
-                                                                            <div class="timeline_content text-left">
-                                                                                <div class="info mb-2">
-                                                                                    In the "General" tab, scroll down
-                                                                                    until you see "Signature"
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                                <li class="signture_timeline-item mb-5">
-                                                                    <div class="">
-                                                                        <div class="d-flex">
-                                                                            <div class="num mr-4">04</div>
-                                                                            <div class="timeline_content text-left">
-                                                                                <div class="info mb-2">
-                                                                                    Click the + button
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                                <li class="signture_timeline-item mb-5">
-                                                                    <div class="">
-                                                                        <div class="d-flex">
-                                                                            <div class="num mr-4">05</div>
-                                                                            <div class="timeline_content text-left">
-                                                                                <div class="info mb-2">
-                                                                                    Give your signature a name
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                                <li class="signture_timeline-item mb-5">
-                                                                    <div class="">
-                                                                        <div class="d-flex">
-                                                                            <div class="num mr-4">06</div>
-                                                                            <div class="timeline_content text-left">
-                                                                                <div class="info mb-2">
-                                                                                    Paste your signature
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                                <li class="signture_timeline-item">
-                                                                    <div class="">
-                                                                        <div class="d-flex">
-                                                                            <div class="num mr-4">07</div>
-                                                                            <div class="timeline_content text-left">
-                                                                                <div class="info">
-                                                                                    Click "Save Changes"
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                            </ul>
-                                                        </div>
-                                                        <!-- Section: Timeline -->
-
-                                                        <div class="text-left mt-5">
-                                                            <p class="mb-2">For more detailed instructions:</p>
-                                                            <a href="#"
-                                                                class="text-primary">https://support.hihello.com/hc/en-us/articles/13636904357275-How-to-Add-an-Email-Signature-to-Gmail</a>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
                             </div>
                             {{-- -----------------------------------  Qr code Tab    ----------------------------------- --}}
                             <div class="tab-pane fade" id="pills-qrcode" role="tabpanel"
@@ -1758,6 +778,953 @@
                             </div>
                         </div>
 
+                        {{-- ------------------------Generate Signature Section ------------------------------------ --}}
+                        <div class="">
+                            <div class="d-flex justify-content-center pb-4 mt-5 w-100">
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <ul class="nav nav-pills nav-fill email_nav_pills signature_nav mb-3 d-block"
+                                            id="pills-tab" role="tablist">
+                                            <li class="nav-item email_nav_item">
+                                                <a class="nav-link py-2 active" id="pills-google-tab" data-toggle="pill"
+                                                    href="#pills-google" role="tab" aria-controls="pills-google"
+                                                    aria-selected="true">
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="signature_icon">
+                                                            <i class="fa-brands fa-google mr-3"></i>
+                                                        </div>
+                                                        <div>
+                                                            <p class="main-text m-0">GMAIL</p>
+                                                            <p class="small-text m-0">Web</p>
+                                                        </div>
+                                                    </div>
+                                                </a>
+                                            </li>
+                                            <li class="nav-item outlookweb-nav-item">
+                                                <a class="nav-link py-2 email_nav_item" id="pills-outlookweb-tab"
+                                                    data-toggle="pill" href="#pills-outlookweb" role="tab"
+                                                    aria-controls="pills-outlookweb" aria-selected="false">
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="signature_icon">
+                                                            <i class="fa-brands fa-microsoft mr-3"></i>
+                                                        </div>
+                                                        <div>
+                                                            <p class="main-text m-0">OUTLOOK</p>
+                                                            <p class="small-text m-0">Web</p>
+                                                        </div>
+                                                    </div>
+                                                </a>
+                                            </li>
+                                            <li class="nav-item email_nav_item">
+                                                <a class="nav-link py-2" id="pills-outlookwindows-tab" data-toggle="pill"
+                                                    href="#pills-outlookwindows" role="tab"
+                                                    aria-controls="pills-outlookwindows" aria-selected="false">
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="signature_icon">
+                                                            <i class="fa-brands fa-microsoft mr-3"></i>
+                                                        </div>
+                                                        <div>
+                                                            <p class="main-text m-0">OUTLOOK</p>
+                                                            <p class="small-text m-0">Windows</p>
+                                                        </div>
+                                                    </div>
+                                                </a>
+                                            </li>
+                                            <li class="nav-item email_nav_item">
+                                                <a class="nav-link py-2" id="pills-outlookmac-tab" data-toggle="pill"
+                                                    href="#pills-outlookmac" role="tab"
+                                                    aria-controls="pills-outlookmac" aria-selected="false">
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="signature_icon">
+                                                            <i class="fa-brands fa-microsoft mr-3"></i>
+                                                        </div>
+                                                        <div>
+                                                            <p class="main-text m-0">OUTLOOK</p>
+                                                            <p class="small-text m-0">Mac</p>
+                                                        </div>
+                                                    </div>
+                                                </a>
+                                            </li>
+                                            <li class="nav-item email_nav_item">
+                                                <a class="nav-link py-2" id="pills-applemailmac-tab" data-toggle="pill"
+                                                    href="#pills-applemailmac" role="tab"
+                                                    aria-controls="pills-applemailmac" aria-selected="false">
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="signature_icon">
+                                                            <i class="fa-brands fa-apple mr-3"></i>
+                                                        </div>
+                                                        <div>
+                                                            <p class="main-text m-0">APPLE MAIL</p>
+                                                            <p class="small-text m-0">Mac</p>
+                                                        </div>
+                                                    </div>
+                                                </a>
+                                            </li>
+                                            <li class="nav-item email_nav_item">
+                                                <a class="nav-link py-2" id="pills-applemailiphone-tab"
+                                                    data-toggle="pill" href="#pills-applemailiphone" role="tab"
+                                                    aria-controls="pills-applemailiphone" aria-selected="false">
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="signature_icon">
+                                                            <i class="fa-brands fa-apple mr-3"></i>
+                                                        </div>
+                                                        <div>
+                                                            <p class="main-text m-0">APPLE MAIL</p>
+                                                            <p class="small-text m-0">iPhone/iPad</p>
+                                                        </div>
+                                                    </div>
+                                                </a>
+                                            </li>
+                                            <li class="nav-item email_nav_item">
+                                                <a class="nav-link py-2" id="pills-others-tab" data-toggle="pill"
+                                                    href="#pills-others" role="tab" aria-controls="pills-others"
+                                                    aria-selected="false">
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="signature_icon">
+                                                            <i class="fa-solid fa-envelope mr-3"></i>
+                                                        </div>
+                                                        <div>
+                                                            <p class="main-text m-0">OTHER</p>
+                                                        </div>
+                                                    </div>
+                                                </a>
+                                            </li>
+                                        </ul>
+
+                                    </div>
+                                    <div class="col-md-9">
+                                        <div class="tab-content pl-xl-4" id="pills-tabContent">
+
+                                            <div class="tab-pane fade show active" id="pills-google" role="tabpanel"
+                                                aria-labelledby="pills-home-tab">
+                                                <!-- Section: Timeline -->
+                                                <div class="pt-3">
+                                                    <ul class="signture_timeline m-0">
+                                                        <li class="signture_timeline-item mb-5">
+                                                            <div class="">
+                                                                <div class="d-flex">
+                                                                    <div class="num mr-4">01</div>
+                                                                    <div class="timeline_content text-left">
+                                                                        <div class="info mb-2">
+                                                                            Generate and copy your signature's
+                                                                            HTML
+                                                                        </div>
+                                                                        <button type="button" onclick="copySignature()"
+                                                                            class="btn btn-primary text-uppercase">
+                                                                            Generate Signature And Copy
+                                                                        </button>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                        <li class="signture_timeline-item mb-5">
+                                                            <div class="">
+                                                                <div class="d-flex">
+                                                                    <div class="num mr-4">02</div>
+                                                                    <div class="timeline_content text-left">
+                                                                        <div class="info mb-2">
+                                                                            Click the settings gear and click
+                                                                            "See all settings"
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                        <li class="signture_timeline-item mb-5">
+                                                            <div class="">
+                                                                <div class="d-flex">
+                                                                    <div class="num mr-4">03</div>
+                                                                    <div class="timeline_content text-left">
+                                                                        <div class="info mb-2">
+                                                                            In the "General" tab, scroll down
+                                                                            until you see "Signature"
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                        <li class="signture_timeline-item mb-5">
+                                                            <div class="">
+                                                                <div class="d-flex">
+                                                                    <div class="num mr-4">04</div>
+                                                                    <div class="timeline_content text-left">
+                                                                        <div class="info mb-2">
+                                                                            Click the + button
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                        <li class="signture_timeline-item mb-5">
+                                                            <div class="">
+                                                                <div class="d-flex">
+                                                                    <div class="num mr-4">05</div>
+                                                                    <div class="timeline_content text-left">
+                                                                        <div class="info mb-2">
+                                                                            Give your signature a name
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                        <li class="signture_timeline-item mb-5">
+                                                            <div class="">
+                                                                <div class="d-flex">
+                                                                    <div class="num mr-4">06</div>
+                                                                    <div class="timeline_content text-left">
+                                                                        <div class="info mb-2">
+                                                                            Paste your signature
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                        <li class="signture_timeline-item">
+                                                            <div class="">
+                                                                <div class="d-flex">
+                                                                    <div class="num mr-4">07</div>
+                                                                    <div class="timeline_content text-left">
+                                                                        <div class="info">
+                                                                            Click "Save Changes"
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                                <!-- Section: Timeline -->
+
+                                                
+
+                                            </div>
+
+                                            <div class="tab-pane fade" id="pills-outlookweb" role="tabpanel"
+                                                aria-labelledby="pills-outlookweb-tab">
+                                                <!-- Section: Timeline -->
+                                                <div class="pt-3">
+                                                    <ul class="signture_timeline m-0">
+                                                        <li class="signture_timeline-item mb-5">
+                                                            <div class="">
+                                                                <div class="d-flex">
+                                                                    <div class="num mr-4">01</div>
+                                                                    <div class="timeline_content text-left">
+                                                                        <div class="info mb-2">
+                                                                            Generate and copy your signature's
+                                                                            HTML
+                                                                        </div>
+                                                                        <button type="button" onclick="copySignature()"
+                                                                            class="btn btn-primary text-uppercase">
+                                                                            Generate Signature And Copy
+                                                                        </button>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                        <li class="signture_timeline-item mb-5">
+                                                            <div class="">
+                                                                <div class="d-flex">
+                                                                    <div class="num mr-4">02</div>
+                                                                    <div class="timeline_content text-left">
+                                                                        <div class="info mb-2">
+                                                                            Click the settings gear and click
+                                                                            "See all settings"
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                        <li class="signture_timeline-item mb-5">
+                                                            <div class="">
+                                                                <div class="d-flex">
+                                                                    <div class="num mr-4">03</div>
+                                                                    <div class="timeline_content text-left">
+                                                                        <div class="info mb-2">
+                                                                            In the "General" tab, scroll down
+                                                                            until you see "Signature"
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                        <li class="signture_timeline-item mb-5">
+                                                            <div class="">
+                                                                <div class="d-flex">
+                                                                    <div class="num mr-4">04</div>
+                                                                    <div class="timeline_content text-left">
+                                                                        <div class="info mb-2">
+                                                                            Click the + button
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                        <li class="signture_timeline-item mb-5">
+                                                            <div class="">
+                                                                <div class="d-flex">
+                                                                    <div class="num mr-4">05</div>
+                                                                    <div class="timeline_content text-left">
+                                                                        <div class="info mb-2">
+                                                                            Give your signature a name
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                        <li class="signture_timeline-item mb-5">
+                                                            <div class="">
+                                                                <div class="d-flex">
+                                                                    <div class="num mr-4">06</div>
+                                                                    <div class="timeline_content text-left">
+                                                                        <div class="info mb-2">
+                                                                            Paste your signature
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                        <li class="signture_timeline-item">
+                                                            <div class="">
+                                                                <div class="d-flex">
+                                                                    <div class="num mr-4">07</div>
+                                                                    <div class="timeline_content text-left">
+                                                                        <div class="info">
+                                                                            Click "Save Changes"
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                                <!-- Section: Timeline -->
+
+                                                
+                                            </div>
+
+                                            <div class="tab-pane fade" id="pills-outlookwindows" role="tabpanel"
+                                                aria-labelledby="pills-outlookwindows-tab">
+                                                <!-- Section: Timeline -->
+                                                <div class="pt-3">
+                                                    <ul class="signture_timeline m-0">
+                                                        <li class="signture_timeline-item mb-5">
+                                                            <div class="">
+                                                                <div class="d-flex">
+                                                                    <div class="num mr-4">01</div>
+                                                                    <div class="timeline_content text-left">
+                                                                        <div class="info mb-2">
+                                                                            Generate and copy your signature's
+                                                                            HTML
+                                                                        </div>
+                                                                        <button type="button" onclick="copySignature()"
+                                                                            class="btn btn-primary text-uppercase">
+                                                                            Generate Signature And Copy
+                                                                        </button>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                        <li class="signture_timeline-item mb-5">
+                                                            <div class="">
+                                                                <div class="d-flex">
+                                                                    <div class="num mr-4">02</div>
+                                                                    <div class="timeline_content text-left">
+                                                                        <div class="info mb-2">
+                                                                            Click the settings gear and click
+                                                                            "See all settings"
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                        <li class="signture_timeline-item mb-5">
+                                                            <div class="">
+                                                                <div class="d-flex">
+                                                                    <div class="num mr-4">03</div>
+                                                                    <div class="timeline_content text-left">
+                                                                        <div class="info mb-2">
+                                                                            In the "General" tab, scroll down
+                                                                            until you see "Signature"
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                        <li class="signture_timeline-item mb-5">
+                                                            <div class="">
+                                                                <div class="d-flex">
+                                                                    <div class="num mr-4">04</div>
+                                                                    <div class="timeline_content text-left">
+                                                                        <div class="info mb-2">
+                                                                            Click the + button
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                        <li class="signture_timeline-item mb-5">
+                                                            <div class="">
+                                                                <div class="d-flex">
+                                                                    <div class="num mr-4">05</div>
+                                                                    <div class="timeline_content text-left">
+                                                                        <div class="info mb-2">
+                                                                            Give your signature a name
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                        <li class="signture_timeline-item mb-5">
+                                                            <div class="">
+                                                                <div class="d-flex">
+                                                                    <div class="num mr-4">06</div>
+                                                                    <div class="timeline_content text-left">
+                                                                        <div class="info mb-2">
+                                                                            Paste your signature
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                        <li class="signture_timeline-item">
+                                                            <div class="">
+                                                                <div class="d-flex">
+                                                                    <div class="num mr-4">07</div>
+                                                                    <div class="timeline_content text-left">
+                                                                        <div class="info">
+                                                                            Click "Save Changes"
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                                <!-- Section: Timeline -->
+
+                                                
+                                            </div>
+
+                                            <div class="tab-pane fade" id="pills-outlookmac" role="tabpanel"
+                                                aria-labelledby="pills-outlookmac-tab">
+                                                <!-- Section: Timeline -->
+                                                <div class="pt-3">
+                                                    <ul class="signture_timeline m-0">
+                                                        <li class="signture_timeline-item mb-5">
+                                                            <div class="">
+                                                                <div class="d-flex">
+                                                                    <div class="num mr-4">01</div>
+                                                                    <div class="timeline_content text-left">
+                                                                        <div class="info mb-2">
+                                                                            Generate and copy your signature's
+                                                                            HTML
+                                                                        </div>
+                                                                        <button type="button" onclick="copySignature()"
+                                                                            class="btn btn-primary text-uppercase">
+                                                                            Generate Signature And Copy
+                                                                        </button>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                        <li class="signture_timeline-item mb-5">
+                                                            <div class="">
+                                                                <div class="d-flex">
+                                                                    <div class="num mr-4">02</div>
+                                                                    <div class="timeline_content text-left">
+                                                                        <div class="info mb-2">
+                                                                            Click the settings gear and click
+                                                                            "See all settings"
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                        <li class="signture_timeline-item mb-5">
+                                                            <div class="">
+                                                                <div class="d-flex">
+                                                                    <div class="num mr-4">03</div>
+                                                                    <div class="timeline_content text-left">
+                                                                        <div class="info mb-2">
+                                                                            In the "General" tab, scroll down
+                                                                            until you see "Signature"
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                        <li class="signture_timeline-item mb-5">
+                                                            <div class="">
+                                                                <div class="d-flex">
+                                                                    <div class="num mr-4">04</div>
+                                                                    <div class="timeline_content text-left">
+                                                                        <div class="info mb-2">
+                                                                            Click the + button
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                        <li class="signture_timeline-item mb-5">
+                                                            <div class="">
+                                                                <div class="d-flex">
+                                                                    <div class="num mr-4">05</div>
+                                                                    <div class="timeline_content text-left">
+                                                                        <div class="info mb-2">
+                                                                            Give your signature a name
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                        <li class="signture_timeline-item mb-5">
+                                                            <div class="">
+                                                                <div class="d-flex">
+                                                                    <div class="num mr-4">06</div>
+                                                                    <div class="timeline_content text-left">
+                                                                        <div class="info mb-2">
+                                                                            Paste your signature
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                        <li class="signture_timeline-item">
+                                                            <div class="">
+                                                                <div class="d-flex">
+                                                                    <div class="num mr-4">07</div>
+                                                                    <div class="timeline_content text-left">
+                                                                        <div class="info">
+                                                                            Click "Save Changes"
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                                <!-- Section: Timeline -->
+
+                                                
+                                            </div>
+
+                                            <div class="tab-pane fade" id="pills-outlookwindows" role="tabpanel"
+                                                aria-labelledby="pills-outlookwindows-tab">
+                                                <!-- Section: Timeline -->
+                                                <div class="pt-3">
+                                                    <ul class="signture_timeline m-0">
+                                                        <li class="signture_timeline-item mb-5">
+                                                            <div class="">
+                                                                <div class="d-flex">
+                                                                    <div class="num mr-4">01</div>
+                                                                    <div class="timeline_content text-left">
+                                                                        <div class="info mb-2">
+                                                                            Generate and copy your signature's
+                                                                            HTML
+                                                                        </div>
+                                                                        <button type="button" onclick="copySignature()"
+                                                                            class="btn btn-primary text-uppercase">
+                                                                            Generate Signature And Copy
+                                                                        </button>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                        <li class="signture_timeline-item mb-5">
+                                                            <div class="">
+                                                                <div class="d-flex">
+                                                                    <div class="num mr-4">02</div>
+                                                                    <div class="timeline_content text-left">
+                                                                        <div class="info mb-2">
+                                                                            Click the settings gear and click
+                                                                            "See all settings"
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                        <li class="signture_timeline-item mb-5">
+                                                            <div class="">
+                                                                <div class="d-flex">
+                                                                    <div class="num mr-4">03</div>
+                                                                    <div class="timeline_content text-left">
+                                                                        <div class="info mb-2">
+                                                                            In the "General" tab, scroll down
+                                                                            until you see "Signature"
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                        <li class="signture_timeline-item mb-5">
+                                                            <div class="">
+                                                                <div class="d-flex">
+                                                                    <div class="num mr-4">04</div>
+                                                                    <div class="timeline_content text-left">
+                                                                        <div class="info mb-2">
+                                                                            Click the + button
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                        <li class="signture_timeline-item mb-5">
+                                                            <div class="">
+                                                                <div class="d-flex">
+                                                                    <div class="num mr-4">05</div>
+                                                                    <div class="timeline_content text-left">
+                                                                        <div class="info mb-2">
+                                                                            Give your signature a name
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                        <li class="signture_timeline-item mb-5">
+                                                            <div class="">
+                                                                <div class="d-flex">
+                                                                    <div class="num mr-4">06</div>
+                                                                    <div class="timeline_content text-left">
+                                                                        <div class="info mb-2">
+                                                                            Paste your signature
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                        <li class="signture_timeline-item">
+                                                            <div class="">
+                                                                <div class="d-flex">
+                                                                    <div class="num mr-4">07</div>
+                                                                    <div class="timeline_content text-left">
+                                                                        <div class="info">
+                                                                            Click "Save Changes"
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                                <!-- Section: Timeline -->
+
+                                                
+                                            </div>
+
+                                            <div class="tab-pane fade" id="pills-applemailmac" role="tabpanel"
+                                                aria-labelledby="pills-applemailmac-tab">
+                                                <!-- Section: Timeline -->
+                                                <div class="pt-3">
+                                                    <ul class="signture_timeline m-0">
+                                                        <li class="signture_timeline-item mb-5">
+                                                            <div class="">
+                                                                <div class="d-flex">
+                                                                    <div class="num mr-4">01</div>
+                                                                    <div class="timeline_content text-left">
+                                                                        <div class="info mb-2">
+                                                                            Generate and copy your signature's
+                                                                            HTML
+                                                                        </div>
+                                                                        <button type="button" onclick="copySignature()"
+                                                                            class="btn btn-primary text-uppercase">
+                                                                            Generate Signature And Copy
+                                                                        </button>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                        <li class="signture_timeline-item mb-5">
+                                                            <div class="">
+                                                                <div class="d-flex">
+                                                                    <div class="num mr-4">02</div>
+                                                                    <div class="timeline_content text-left">
+                                                                        <div class="info mb-2">
+                                                                            Click the settings gear and click
+                                                                            "See all settings"
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                        <li class="signture_timeline-item mb-5">
+                                                            <div class="">
+                                                                <div class="d-flex">
+                                                                    <div class="num mr-4">03</div>
+                                                                    <div class="timeline_content text-left">
+                                                                        <div class="info mb-2">
+                                                                            In the "General" tab, scroll down
+                                                                            until you see "Signature"
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                        <li class="signture_timeline-item mb-5">
+                                                            <div class="">
+                                                                <div class="d-flex">
+                                                                    <div class="num mr-4">04</div>
+                                                                    <div class="timeline_content text-left">
+                                                                        <div class="info mb-2">
+                                                                            Click the + button
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                        <li class="signture_timeline-item mb-5">
+                                                            <div class="">
+                                                                <div class="d-flex">
+                                                                    <div class="num mr-4">05</div>
+                                                                    <div class="timeline_content text-left">
+                                                                        <div class="info mb-2">
+                                                                            Give your signature a name
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                        <li class="signture_timeline-item mb-5">
+                                                            <div class="">
+                                                                <div class="d-flex">
+                                                                    <div class="num mr-4">06</div>
+                                                                    <div class="timeline_content text-left">
+                                                                        <div class="info mb-2">
+                                                                            Paste your signature
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                        <li class="signture_timeline-item">
+                                                            <div class="">
+                                                                <div class="d-flex">
+                                                                    <div class="num mr-4">07</div>
+                                                                    <div class="timeline_content text-left">
+                                                                        <div class="info">
+                                                                            Click "Save Changes"
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                                <!-- Section: Timeline -->
+
+                                                
+                                            </div>
+
+                                            <div class="tab-pane fade" id="pills-applemailiphone" role="tabpanel"
+                                                aria-labelledby="pills-applemailiphone-tab">
+                                                <!-- Section: Timeline -->
+                                                <div class="pt-3">
+                                                    <ul class="signture_timeline m-0">
+                                                        <li class="signture_timeline-item mb-5">
+                                                            <div class="">
+                                                                <div class="d-flex">
+                                                                    <div class="num mr-4">01</div>
+                                                                    <div class="timeline_content text-left">
+                                                                        <div class="info mb-2">
+                                                                            Generate and copy your signature's
+                                                                            HTML
+                                                                        </div>
+                                                                        <button type="button" onclick="copySignature()"
+                                                                            class="btn btn-primary text-uppercase">
+                                                                            Generate Signature And Copy
+                                                                        </button>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                        <li class="signture_timeline-item mb-5">
+                                                            <div class="">
+                                                                <div class="d-flex">
+                                                                    <div class="num mr-4">02</div>
+                                                                    <div class="timeline_content text-left">
+                                                                        <div class="info mb-2">
+                                                                            Click the settings gear and click
+                                                                            "See all settings"
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                        <li class="signture_timeline-item mb-5">
+                                                            <div class="">
+                                                                <div class="d-flex">
+                                                                    <div class="num mr-4">03</div>
+                                                                    <div class="timeline_content text-left">
+                                                                        <div class="info mb-2">
+                                                                            In the "General" tab, scroll down
+                                                                            until you see "Signature"
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                        <li class="signture_timeline-item mb-5">
+                                                            <div class="">
+                                                                <div class="d-flex">
+                                                                    <div class="num mr-4">04</div>
+                                                                    <div class="timeline_content text-left">
+                                                                        <div class="info mb-2">
+                                                                            Click the + button
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                        <li class="signture_timeline-item mb-5">
+                                                            <div class="">
+                                                                <div class="d-flex">
+                                                                    <div class="num mr-4">05</div>
+                                                                    <div class="timeline_content text-left">
+                                                                        <div class="info mb-2">
+                                                                            Give your signature a name
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                        <li class="signture_timeline-item mb-5">
+                                                            <div class="">
+                                                                <div class="d-flex">
+                                                                    <div class="num mr-4">06</div>
+                                                                    <div class="timeline_content text-left">
+                                                                        <div class="info mb-2">
+                                                                            Paste your signature
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                        <li class="signture_timeline-item">
+                                                            <div class="">
+                                                                <div class="d-flex">
+                                                                    <div class="num mr-4">07</div>
+                                                                    <div class="timeline_content text-left">
+                                                                        <div class="info">
+                                                                            Click "Save Changes"
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                                <!-- Section: Timeline -->
+
+                                                
+                                            </div>
+
+                                            <div class="tab-pane fade" id="pills-others" role="tabpanel"
+                                                aria-labelledby="pills-others-tab">
+                                                <!-- Section: Timeline -->
+                                                <div class="pt-3">
+                                                    <ul class="signture_timeline m-0">
+                                                        <li class="signture_timeline-item mb-5">
+                                                            <div class="">
+                                                                <div class="d-flex">
+                                                                    <div class="num mr-4">01</div>
+                                                                    <div class="timeline_content text-left">
+                                                                        <div class="info mb-2">
+                                                                            Generate and copy your signature's
+                                                                            HTML
+                                                                        </div>
+                                                                        <button type="button" onclick="copySignature()"
+                                                                            class="btn btn-primary text-uppercase">
+                                                                            Generate Signature And Copy
+                                                                        </button>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                        <li class="signture_timeline-item mb-5">
+                                                            <div class="">
+                                                                <div class="d-flex">
+                                                                    <div class="num mr-4">02</div>
+                                                                    <div class="timeline_content text-left">
+                                                                        <div class="info mb-2">
+                                                                            Click the settings gear and click
+                                                                            "See all settings"
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                        <li class="signture_timeline-item mb-5">
+                                                            <div class="">
+                                                                <div class="d-flex">
+                                                                    <div class="num mr-4">03</div>
+                                                                    <div class="timeline_content text-left">
+                                                                        <div class="info mb-2">
+                                                                            In the "General" tab, scroll down
+                                                                            until you see "Signature"
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                        <li class="signture_timeline-item mb-5">
+                                                            <div class="">
+                                                                <div class="d-flex">
+                                                                    <div class="num mr-4">04</div>
+                                                                    <div class="timeline_content text-left">
+                                                                        <div class="info mb-2">
+                                                                            Click the + button
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                        <li class="signture_timeline-item mb-5">
+                                                            <div class="">
+                                                                <div class="d-flex">
+                                                                    <div class="num mr-4">05</div>
+                                                                    <div class="timeline_content text-left">
+                                                                        <div class="info mb-2">
+                                                                            Give your signature a name
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                        <li class="signture_timeline-item mb-5">
+                                                            <div class="">
+                                                                <div class="d-flex">
+                                                                    <div class="num mr-4">06</div>
+                                                                    <div class="timeline_content text-left">
+                                                                        <div class="info mb-2">
+                                                                            Paste your signature
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                        <li class="signture_timeline-item">
+                                                            <div class="">
+                                                                <div class="d-flex">
+                                                                    <div class="num mr-4">07</div>
+                                                                    <div class="timeline_content text-left">
+                                                                        <div class="info">
+                                                                            Click "Save Changes"
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                                <!-- Section: Timeline -->
+
+                                                
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
                     </div>
                 </div>
             </div>
@@ -1776,36 +1743,49 @@
     {{-- copy Signature to clipboard --}}
     <script>
         function copySignature() {
-            const previewArea = document.getElementById('previewSqaureArea');
-
-            html2canvas(previewArea).then((canvas) => {
-                // Convert the canvas to an image
+            // Get the currently active tab
+            const activeTab = document.querySelector('.tab-pane.active');
+    
+            if (!activeTab) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'No Active Tab!',
+                    text: 'Please select a tab to copy.',
+                });
+                return;
+            }
+    
+            // Use html2canvas to generate a canvas from the active tab
+            html2canvas(activeTab).then((canvas) => {
                 canvas.toBlob((blob) => {
-                    const item = new ClipboardItem({
-                        'image/png': blob
-                    });
+                    const item = new ClipboardItem({ 'image/png': blob });
                     navigator.clipboard.write([item]).then(() => {
                         Swal.fire({
                             icon: 'success',
                             title: 'Copied!',
-                            text: 'Preview has been copied to the clipboard!',
+                            text: 'The active tab content has been copied to the clipboard!',
                             showConfirmButton: true,
-                            // timer: 2000
                         });
                     }).catch((err) => {
                         Swal.fire({
                             icon: 'error',
                             title: 'Oops!',
-                            text: 'Something went wrong while copying.',
+                            text: 'Something went wrong while copying the content.',
                         });
                         console.error('Error copying to clipboard:', err);
                     });
                 });
             }).catch((err) => {
-                console.error('Error generating preview:', err);
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error!',
+                    text: 'Failed to generate content for copying.',
+                });
+                console.error('Error generating content:', err);
             });
         }
     </script>
+    
 
     <!-- Initialize Swiper -->
     <script>
