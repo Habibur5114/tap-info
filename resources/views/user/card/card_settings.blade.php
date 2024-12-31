@@ -172,9 +172,13 @@
                                     <path d="M7 12h14" />
                                 </svg>
                             </div>
-                            {{-- @include('user.card.card_settings.template1') --}}
-                            {{-- @include('user.card.card_settings.template2') --}}
-                            @include('user.card.card_settings.template3')
+                            @if ($card->template_id == '1')
+                                @include('user.card.card_settings.template1')
+                            @elseif ($card->template_id == '2')
+                                @include('user.card.card_settings.template2')
+                            @else
+                                @include('user.card.card_settings.template3')
+                            @endif
                         </div>
                     </div>
                 </div>
@@ -225,7 +229,7 @@
                                                 <img src="{{ asset('assets/images/icons/email-signature.svg') }}"
                                                     alt="Email Signature">
                                             </button>
-                                            <a href="#" class="btn btn-primary">
+                                            <a href="{{route('user.card.edit', $card->url_alias)}}" class="btn btn-primary">
                                                 <svg class="mr-2" xmlns="http://www.w3.org/2000/svg" width="16"
                                                     height="16" viewBox="0 0 24 24" fill="none"
                                                     stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -303,7 +307,8 @@
                         </div>
                         <div class="card_create_form bg-white shadow-sm" style="padding-right: 0 !important;">
                             <div class="card_tabs">
-                                <form action="#" method="post">
+                                <form action="{{route('user.card.cardSettings.update', $card->url_alias)}}" method="post">
+                                    @csrf
                                     <div class="tab-content" id="nav-tabContent">
 
                                         {{-- share --}}
@@ -445,12 +450,12 @@
 
                                                             <div class="card_email_form" style="display: none">
                                                                 <h5 class="title mb-3">Email your card</h5>
-                                                                <form action="#" method="post">
+                                                                {{-- <form action="#" method="post"> --}}
                                                                     <div class="row">
                                                                         <div class="col-md-6">
                                                                             <div class="form-group">
                                                                                 <input type="text" name="email_name"
-                                                                                    id="name" required
+                                                                                    id="name"
                                                                                     class="form-control"
                                                                                     placeholder="Name">
                                                                             </div>
@@ -458,7 +463,7 @@
                                                                         <div class="col-md-6">
                                                                             <div class="form-group">
                                                                                 <input type="email" name="email"
-                                                                                    id="email" required
+                                                                                    id="email"
                                                                                     class="form-control"
                                                                                     placeholder="Email">
                                                                             </div>
@@ -507,7 +512,7 @@
                                                                         </div>
                                                                     </div>
 
-                                                                </form>
+                                                                {{-- </form> --}}
                                                             </div>
                                                         </div>
                                                     </div>
@@ -657,14 +662,14 @@
                                                             </p>
                                                         </div>
                                                         <div class="col-md-4 col-lg-12 col-xl-5">
-                                                            <input type="text" name="card_name" id="card_name"
+                                                            <input type="text" name="card_name"  value="{{$card->card_name}}" id="card_name"
                                                                 class="form-control">
                                                         </div>
                                                     </div>
                                                     <hr class="divider mt-4">
                                                 </div>
                                                 {{-- Qr code Logo --}}
-                                                <div class="py-3">
+                                                {{-- <div class="py-3">
                                                     <div class="row">
                                                         <div
                                                             class="col-md-7 col-lg-12 col-xl-5 mb-3 mb-md-0 mb-lg-3 mb-xl-0">
@@ -711,9 +716,9 @@
                                                         </div>
                                                     </div>
                                                     <hr class="divider mt-4">
-                                                </div>
+                                                </div> --}}
                                                 {{-- tracking code --}}
-                                                <div class="py-3">
+                                                {{-- <div class="py-3">
                                                     <div class="row">
                                                         <div
                                                             class="col-md-7 col-lg-12 col-xl-5 mb-3 mb-md-0 mb-lg-3 mb-xl-0">
@@ -742,7 +747,7 @@
                                                         </div>
                                                     </div>
                                                     <hr class="divider mt-4">
-                                                </div>
+                                                </div> --}}
                                                 {{-- Personalized Link --}}
                                                 <div class="py-3">
                                                     <div class="row d-flex align-items-center">
@@ -764,11 +769,11 @@
                                                         <div class="col-md-4 col-lg-12 col-xl-5">
                                                             <div class="">
                                                                 <input type="text" name="personalized_link"
-                                                                    class="form-control mb-2" id="personalized_link">
+                                                                    class="form-control mb-2" value="{{$card->url_alias }}" id="personalized_link">
                                                                 <p class="text-muted text-sm m-0">
-                                                                    https://taponlink.com/hi/XXXXXX-XXXX-XXXX-XXXX-XXXXXXXX
+                                                                    https://taponlink.com/XXXXXX-XXXX-XXXX-XXXX-XXXXXXXX
                                                                 </p>
-                                                                <div class="personalized_check custom-control custom-switch shadow-none"
+                                                                {{-- <div class="personalized_check custom-control custom-switch shadow-none"
                                                                     style="display: none">
                                                                     <input type="checkbox" name="randomize"
                                                                         class="custom-control-input shadow-none"
@@ -776,7 +781,7 @@
                                                                     <label class="custom-control-label" for="randomize">
                                                                         Randomize link to prevent guessing
                                                                     </label>
-                                                                </div>
+                                                                </div> --}}
                                                             </div>
                                                         </div>
                                                     </div>
@@ -796,7 +801,7 @@
                                                             <div class="custom-control custom-switch shadow-none">
                                                                 <input type="checkbox" name="pause_card"
                                                                     class="custom-control-input shadow-none"
-                                                                    value="1" id="pause_card">
+                                                                    value="1" {{$card->status == 0 ? 'checked' : ''}} id="pause_card">
                                                                 <label class="custom-control-label"
                                                                     for="pause_card"></label>
                                                             </div>
@@ -843,7 +848,7 @@
                                         aria-labelledby="nav-setting-tab">
                                         <div
                                             class="card_fixed_btn bg-white py-3 pr-5 justify-content-end d-flex z-3 position-relative">
-                                            <button type="button" class="btn btn-light mr-4">Cancel</button>
+                                            {{-- <button type="button" class="btn btn-light mr-4">Cancel</button> --}}
                                             <button type="submit" class="btn btn-primary">Save</button>
                                         </div>
                                     </div>

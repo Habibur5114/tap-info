@@ -241,6 +241,19 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/intlTelInput.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
     <script>
+        function copyToClipboard(text) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            // Optional: Toast notification or alert
+            alert('Copied');
+        }
+    </script>
+    <script>
         $('.datetime-picker').flatpickr({
             enableTime: false,
             dateFormat: "Y-m-d",

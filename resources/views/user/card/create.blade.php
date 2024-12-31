@@ -236,12 +236,25 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/intlTelInput.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
     <script>
+        function copyToClipboard(text) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            // Optional: Toast notification or alert
+            alert('Copied');
+        }
+    </script>
+    <script>
         $('.datetime-picker').flatpickr({
             enableTime: false,
             dateFormat: "Y-m-d",
         });
 
-        $('.social-input.phone').each(function() {
+        $('.social-input .phone').each(function() {
             if (!$(this).data('iti')) {
                 // Initialize intl-tel-input on the phone input
                 var iti = intlTelInput(this, {
@@ -316,8 +329,6 @@
             // Trigger AJAX request when input value changes
             nameField.on('input', function() {
                 const nameValue = $(this).val();
-                console.log(nameValue);
-
 
                 // Perform AJAX request to store the name in the session
                 $.ajax({
@@ -832,7 +843,7 @@
         // Function to initialize intl-tel-input for all phone fields
         function initializePhoneFields() {
             // Loop through all inputs with class 'phone' and initialize intl-tel-input
-            $('.social-input.phone').each(function() {
+            $('.social-input .phone').each(function() {
                 if (!$(this).data('iti')) {
                     // Initialize intl-tel-input on the phone input
                     var iti = intlTelInput(this, {
@@ -968,8 +979,6 @@
             var socialField = $(button).closest('.add_social_field');
 
             var fieldCounter = socialField.data('fieldcounter');
-            console.log(fieldCounter);
-
             // Remove the social field from the form
             socialField.remove();
 
