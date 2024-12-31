@@ -47,7 +47,8 @@
                 </div>
                 <div class="goes_by_info">
                     <div>
-                        <div id="preview_goes_by" class="preview__goes__by" style="display: none;">
+                        <div id="preview_goes_by" class="preview__goes__by {{ isset($cardInfo['preferred_name']) || isset($cardInfo['pronouns']) ? 'd-inline' : '' }}"
+                            style="{{ isset($cardInfo['preferred_name']) || isset($cardInfo['pronouns']) ? '' : 'display: none;' }}">
                             <svg class="svg_cls" viewBox="0 0 14 14" height="0.875rem" weight="0.875rem"
                                 fill="rgb(154, 154, 154)" stroke="#E2E8F0">
                                 <path
@@ -77,18 +78,34 @@
                     $item = DB::table('fields_inputs')->where('id', $id)->first();
                 @endphp
                     <li id="social_link_{{$fieldCounter}}" data-fieldcounter={{$fieldCounter}} data-id={{$field['id']}}>
-                        <a href="#" class="d-flex align-items-center">
+                        <a href="@if($item->type == 'link')
+                                    {{ $field['url'] }}
+                                @elseif($item->type == 'email')
+                                    mailto:{{ $field['url'] }}
+                                @elseif($item->type == 'number')
+                                    tel:{{ $field['url'] }}
+                                @elseif($item->type == 'username')
+                                    {{ $field['url'] }}
+                                @else
+                                    #
+                                @endif"
+                                @if($item->type == 'note' || $item->type == 'date')
+                                    onclick="copyToClipboard('{{ addslashes($field['url']) }}'); return false;"
+                                @endif
+                                @if (in_array($item->type, ['link', 'email', 'number', 'username'])) target="_blank" @endif
+                                class="d-flex align-items-center">
                             <div>
                                 <i class="{{$item->icon}}"></i>
                             </div>
                             <div>
                                 @if ($item->type == 'phone')
-                                <span class='label_data_{{$fieldCounter}}'>{{ $field['countryCode'] }}{{$field['url']}}</span>
-                                @elseif($item->type == 'username' || $item->type == 'pdf')
-                                <span class='label_data_{{$fieldCounter}}'>{{ $field['display_text'] }}</span>
+                                    <span class='label_data_{{$fieldCounter}}'>{{ $field['countryCode'] }}{{$field['url']}}</span>
+                                @elseif($item->type == 'username' || $item->type == 'pdf' || $item->type == 'link')
+                                    <span class='label_data_{{$fieldCounter}}'>{{ $field['display_text'] }}</span>
                                 @else
-                                <span class='label_data_{{$fieldCounter}}'>{{$field['url']}}</span>
+                                    <span class='label_data_{{$fieldCounter}}'>{{$field['url']}}</span>
                                 @endif
+
                                 @if ($item->label_type == 'dropdown' && $field['display_text'])
                                 <p class='lable_dropdown_{{$fieldCounter}} m-0' style='font-size: 15px; font-weight:300'>{{$field['display_text']}}</p>
                                 @endif

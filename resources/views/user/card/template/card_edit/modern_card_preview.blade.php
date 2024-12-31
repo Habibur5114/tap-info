@@ -114,7 +114,12 @@
                     // dump($item);
                 @endphp
                     <li id="social_link_{{$fieldCounter}}" data-fieldcounter={{$fieldCounter}} data-id={{$field->social_field_id}}>
-                        <a href="{{$link}}" class="d-flex align-items-center">
+                        <a href="{{$link}}"
+                            @if($item->type == 'note' || $item->type == 'date')
+                                onclick="copyToClipboard('{{ addslashes($field['url']) }}'); return false;"
+                            @endif
+                            @if (in_array($item->type, ['link', 'email', 'number', 'username'])) target="_blank" @endif
+                            class="d-flex align-items-center">
                             <div>
                                 <i class="{{$item->icon}}"></i>
                             </div>

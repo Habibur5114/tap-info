@@ -648,5 +648,7 @@ return [
     'rejected' => 'Rejected',
     'close' => 'Close',
     'see_all_tickets' => 'See All Tickets',
+    'card_update_successfully' => 'Card Update Successfully',
+    'personalized_link.unique' => 'The personalized link is already in use. Please choose a different one.',
 
 ];

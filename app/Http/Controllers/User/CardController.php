@@ -20,6 +20,7 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Mail;
 use Intervention\Image\Facades\Image;
 use Illuminate\Support\Facades\Session;
+use Illuminate\Validation\Rule;
 
 
 class CardController extends Controller
@@ -454,6 +455,42 @@ class CardController extends Controller
         $title = __('main.card_settings');
         $card = Card::where('url_alias', $slug)->first();
         return view('user.card.card_settings', compact('title', 'card'));
+    }
+
+    public function cardSettingsUpdate(Request $request, $slug)
+    {
+        $card = Card::where('url_alias', $slug)->first();
+
+        if (!$card) {
+            return redirect()->back()->with('error', 'Card not found.');
+        }
+
+        // Validate the request
+        $request->validate([
+            'card_name' => 'nullable|string|max:255',
+            'personalized_link' => [
+            'required',
+            'string',
+            'max:255',
+            Rule::unique('vcards', 'url_alias')->ignore($card->id),
+            ],
+        ]);
+
+
+        try {
+            $card->card_name = $request->input('card_name');
+            $card->url_alias = $request->input('personalized_link');
+            $card->status    = $request->has('pause_card') ? 0 : 1;
+            $card->save();
+
+            Toastr::success(__('main.card_update_successfully'), __('Success'), ["positionClass" => "toast-top-right"]);
+            return redirect()->back();
+
+        } catch (\Throwable $th) {
+            //throw $th;
+            Toastr::error(__('main.card_update_error'), __('Error'), ["positionClass" => "toast-top-right"]);
+            return redirect()->back();
+        }
     }
 
 

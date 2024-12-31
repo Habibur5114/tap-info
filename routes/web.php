@@ -173,7 +173,7 @@ Route::middleware('setLanguage')->group(function () {
                 Route::post('/remove-socialfield', [CardController::class, 'removeFieldFromSession'])->name('card.removeFieldFromSession');
                 Route::post('store', [CardController::class, 'store'])->name('store');
                 // Route::get('{id}/view', [CardController::class, 'view'])->name('view');
-                Route::get('{id}/edit', [CardController::class, 'edit'])->name('edit');
+                Route::get('/edit/{id}', [CardController::class, 'edit'])->name('edit');
                 Route::post('/addField', [CardController::class, 'addField'])->name('addField');
                 Route::post('/image/delete', [CardController::class, 'deleteImage'])->name('image.delete');
                 Route::post('/remove-field', [CardController::class, 'removeField'])->name('removeField');
@@ -184,6 +184,7 @@ Route::middleware('setLanguage')->group(function () {
                 Route::post('upload/cover', [CardController::class, 'uploadCover'])->name('upload.cover');
                 Route::get('preview/template', [CardController::class, 'previewTemplate'])->name('preview.template');
                 Route::get('/{slug}', [CardController::class, 'cardSettings'])->name('cardSettings');
+                Route::post('/settings/update/{slug}', [CardController::class, 'cardSettingsUpdate'])->name('cardSettings.update');
 
             });
 
