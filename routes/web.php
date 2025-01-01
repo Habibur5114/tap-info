@@ -185,6 +185,9 @@ Route::middleware('setLanguage')->group(function () {
                 Route::get('preview/template', [CardController::class, 'previewTemplate'])->name('preview.template');
                 Route::get('/{slug}', [CardController::class, 'cardSettings'])->name('cardSettings');
                 Route::post('/settings/update/{slug}', [CardController::class, 'cardSettingsUpdate'])->name('cardSettings.update');
+                Route::get('/cards/{id}/delete', [CardController::class, 'destroy'])->name('destroy');
+                Route::post('/cards/{id}/duplicate', [CardController::class, 'duplicate'])->name('card.duplicate');
+
 
             });
 

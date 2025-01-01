@@ -139,6 +139,13 @@
                 max-width: 100px;
             }
         }
+        .swal-button {
+            padding: 8px 20px !important;
+        }
+        .disabled-link {
+    pointer-events: none; /* Disable clicking */
+    opacity: 0.6; /* Make the link appear disabled */
+}
     </style>
 @endpush
 
@@ -211,8 +218,9 @@
                                                 data-placement="bottom" data-html="true" title="Download">
                                                 <img src="{{ asset('assets/images/icons/download.svg') }}" alt="Download">
                                             </button>
-                                            <button type="button" class="btn btn-outline-light" data-toggle="tooltip"
-                                                data-placement="bottom" data-html="true" title="Duplicate">
+                                            <button type="button" id="duplicate-card-btn" class="btn btn-outline-light" data-toggle="tooltip"
+                                                data-placement="bottom" data-html="true" title="Duplicate"
+                                                data-url="{{ route('user.card.card.duplicate', $card->id) }}">
                                                 <img src="{{ asset('assets/images/icons/duplicate.svg') }}" alt="Duplicate">
                                             </button>
                                             <button type="button" class="btn btn-outline-light" data-toggle="tooltip"
@@ -229,7 +237,15 @@
                                                 <img src="{{ asset('assets/images/icons/email-signature.svg') }}"
                                                     alt="Email Signature">
                                             </button>
-                                            <a href="{{route('user.card.edit', $card->url_alias)}}" class="btn btn-primary">
+
+                                            <a href="{{route('user.card.edit', $card->url_alias)}}" class="btn btn-primary about-section
+                                                 @if($card->status == 0)
+                                                    disabled-link
+                                                @endif"
+                                                @if($card->status == 0)
+                                                    data-bs-toggle="tooltip"
+                                                    title="This card is disabled and cannot be edited"
+                                                @endif>
                                                 <svg class="mr-2" xmlns="http://www.w3.org/2000/svg" width="16"
                                                     height="16" viewBox="0 0 24 24" fill="none"
                                                     stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -263,7 +279,7 @@
                                                         alt="Download">
                                                     <span>Download</span>
                                                 </button>
-                                                <button type="button" class="dropdown-item">
+                                                <button type="button" id="duplicate-card-btn" class="dropdown-item" data-url="{{ route('user.card.card.duplicate', $card->id) }}">
                                                     <img class="mr-2"
                                                         src="{{ asset('assets/images/icons/duplicate.svg') }}"
                                                         alt="Duplicate">
@@ -307,8 +323,8 @@
                         </div>
                         <div class="card_create_form bg-white shadow-sm" style="padding-right: 0 !important;">
                             <div class="card_tabs">
-                                <form action="{{route('user.card.cardSettings.update', $card->url_alias)}}" method="post">
-                                    @csrf
+                                {{-- <form action="{{route('user.card.cardSettings.update', $card->url_alias)}}" method="post">
+                                    @csrf --}}
                                     <div class="tab-content" id="nav-tabContent">
 
                                         {{-- share --}}
@@ -423,7 +439,9 @@
                                                             <div class="card_share text-center">
                                                                 <h5 class="title mb-3">Share your card</h5>
                                                                 <button type="button" class="btn btn-light"
-                                                                    style="max-width:200px;">
+                                                                    id="copy-link-btn"
+                                                                    data-url="{{ route('card.preview', $card->url_alias) }}"
+                                                                    style="max-width:200px;"  @if ($card->status == 0) disabled title="This card is inactive and cannot be shared." @endif>
                                                                     <svg viewBox="0 0 24 24" width="15"
                                                                         focusable="false" class="chakra-icon css-onkibi"
                                                                         aria-hidden="true">
@@ -652,6 +670,8 @@
                                                     <p class="mb-0 text-sm text-muted">Edit the details of this card.</p>
                                                     <hr class="divider mt-4">
                                                 </div>
+                                            <form action="{{route('user.card.cardSettings.update', $card->url_alias)}}" method="post" id="card_name_settings form">
+                                                @csrf
                                                 <div class="py-3">
                                                     <div class="row d-flex align-items-center">
                                                         <div
@@ -809,6 +829,7 @@
                                                     </div>
                                                     <hr class="divider mt-4">
                                                 </div>
+                                            </form>
                                                 {{-- delete card --}}
                                                 <div class="py-3">
                                                     <div class="row d-flex align-items-center">
@@ -820,7 +841,8 @@
                                                             </p>
                                                         </div>
                                                         <div class="col-md-4 col-lg-12 col-xl-5">
-                                                            <a href="#" class="btn btn-danger px-4">
+                                                            <a href="#" class="btn btn-danger px-4 delete-card-btn" data-card-id="{{ $card->id }}"
+                                                                data-url="{{ route('user.card.destroy', $card->id) }}">
                                                                 <svg xmlns="http://www.w3.org/2000/svg" width="18"
                                                                     height="18" viewBox="0 0 24 24" fill="none"
                                                                     stroke="currentColor" stroke-width="2"
@@ -849,10 +871,10 @@
                                         <div
                                             class="card_fixed_btn bg-white py-3 pr-5 justify-content-end d-flex z-3 position-relative">
                                             {{-- <button type="button" class="btn btn-light mr-4">Cancel</button> --}}
-                                            <button type="submit" class="btn btn-primary">Save</button>
+                                            <button type="submit" id="saveButton" class="btn btn-primary">Save</button>
                                         </div>
                                     </div>
-                                </form>
+                                {{-- </form> --}}
                             </div>
                         </div>
                     </div>
@@ -863,7 +885,114 @@
 @endsection
 
 @push('script')
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"
+        integrity="sha512-AA1Bzp5Q0K1KanKKmvN/4d3IRKVlv9PYgwFPvm32nPO6QS8yH1HO7LbgB1pgiOxPtfeg5zEn2ba64MUcqJx6CA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
     <script>
+        $(document).on('click', '#saveButton', function () {
+            $('#card_name_settings\\ form').submit();
+        });
+    </script>
+    <script>
+        $(document).on('click', '.delete-card-btn', function (e) {
+            e.preventDefault();
+
+            const url = $(this).data('url');
+
+            swal({
+                title: "Are you sure?",
+                text: "Once deleted, this action cannot be undone!",
+                icon: "warning",
+                buttons: true,
+                dangerMode: true,
+            }).then((willDelete) => {
+                if (willDelete) {
+                    $.ajax({
+                        url: url,
+                        type: 'GET',
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
+                        },
+                        success: function (response) {
+                            swal("Deleted!", response.message, "success").then(() => {
+                                window.location.href = '/user/card';
+                            });
+                        },
+                        error: function () {
+                            swal("Error!", "An unexpected error occurred.", "error");
+                        }
+                    });
+                }
+            });
+        });
+
+        $(document).on('click', '#duplicate-card-btn', function (e) {
+            e.preventDefault();
+
+            const url = $(this).data('url');
+            console.log(url);
+
+            swal({
+                title: "Are you sure?",
+                text: "Do you want to duplicate this card?",
+                icon: "warning",
+                buttons: true,
+                dangerMode: true,
+            }).then((willDuplicate) => {
+                if (willDuplicate) {
+                    $.ajax({
+                        url: url,
+                        type: 'POST',
+                        data: {
+                            _token: $('meta[name="csrf-token"]').attr('content'),
+                        },
+                        success: function (response) {
+                            if (response.message === 'Card duplicated successfully') {
+                                swal("Duplicated!", "The card has been duplicated successfully.", "success").then(() => {
+                                    location.reload();
+                                });
+                            } else {
+                                swal("Error!", "An error occurred while duplicating the card.", "error");
+                            }
+                        },
+                        error: function () {
+                            swal("Error!", "An unexpected error occurred.", "error");
+                        }
+                    });
+                }
+            });
+        });
+
+
+
+    </script>
+
+
+    <script>
+        function copyToClipboard(text) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            // Optional: Toast notification or alert
+            alert('Copied');
+        }
+        $(document).ready(function () {
+            $('#copy-link-btn').on('click', function () {
+                var url = $(this).data('url');
+
+                navigator.clipboard.writeText(url).then(function () {
+                    swal("Success!", "The card preview link has been copied to your clipboard.", "success");
+                }).catch(function (error) {
+                    swal("Error!", "Failed to copy the link. Please try again.", "error");
+                });
+            });
+        });
+
         $(function() {
             $('[data-toggle="tooltip"]').tooltip()
         })

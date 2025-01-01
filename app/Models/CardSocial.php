@@ -11,5 +11,7 @@ class CardSocial extends Model
 
     protected $table = "vcard_socials";
 
-    
+    protected $fillable = ['id', 'card_id'];
+
+
 }

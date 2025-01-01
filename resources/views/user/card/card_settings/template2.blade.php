@@ -2,7 +2,7 @@
     <div class="card_preview">
         <div class="position-relative bg-white">
             <div class="morder_card cover_photo"
-                @if (!$card->cover_image && !$coverImage)
+                @if (!$card->cover_image)
                     style="height: 300px; background: {{$card->card_color}}"
                 @endif>
                 @if ($card->cover_image)

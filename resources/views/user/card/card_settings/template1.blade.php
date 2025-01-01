@@ -2,10 +2,12 @@
     <div class="card_preview">
         <div class="position-relative">
             <div class="cover_photo"
-                    @if (!$card->cover_image && !$coverImage)
-                        style="height: 300px; background: {{$card->card_color}}"
+                    @if (empty($card->cover_image))
+                         style="height: 300px;  background: {{$card->card_color}}"
                     @endif>
-                <img src="{{ $card->cover_image ? asset($card->cover_image) : asset('assets/images/about.jpg') }}" class="cover_img_src img-fluid w-100" alt="Cover">
+                    @if (isset($card->cover_image))
+                        <img src="{{ asset($card->cover_image) }}" class="cover_img_src img-fluid w-100" alt="Cover">
+                    @endif
                 <div class="shape">
                     <div class="position-relative">
                         <svg preserveAspectRatio="xMinYMax meet" viewBox="0 0 246 57" xmlns="http://www.w3.org/2000/svg"

@@ -707,6 +707,71 @@ class CardController extends Controller
         ]);
     }
 
+    public function destroy($id)
+    {
+
+        try {
+            $card = Card::find($id);
+
+            if (!$card) {
+                return response()->json(['message' => 'Card not found'], 404);
+            }
+            if (File::exists($card->profile_image)) {
+                File::delete($card->profile_image);
+            }
+            if (File::exists($card->cover_image)) {
+                File::delete($card->cover_image);
+            }
+
+            $card->vcardSocials()->delete();
+
+            $card->delete();
+
+            return response()->json(['message' => 'Card deleted successfully'], 200);
+
+        } catch (\Throwable $e) {
+            return response()->json(['message' => 'An unexpected error occurred'], 500);
+        }
+    }
+
+
+    public function duplicate($id)
+    {
+        DB::beginTransaction();
+
+        try {
+            $card = Card::find($id);
+
+            if (!$card) {
+                return response()->json(['message' => 'Card not found'], 404);
+            }
+            $duplicateCard            = $card->replicate();
+            $duplicateCard->card_name = $card->card_name . ' Copy';
+            $duplicateCard->url_alias = uniqid();
+            $duplicateCard->save();
+
+            // $card->load('vcardSocials');
+            $card->vcardSocials->each(function($social) use ($duplicateCard) {
+                $socialfield                  = new CardSocial();
+                $socialfield->vcard_id        = $duplicateCard->id;
+                $socialfield->user_id         = $social->user_id;
+                $socialfield->social_field_id = $social->social_field_id;
+                $socialfield->name            = $social->name;
+                $socialfield->url             = $social->url;
+                $socialfield->order_id        = CardSocial::max('order_id') + 1;
+                $socialfield->display_text    = $social->display_text;
+                $socialfield->save();
+            });
+            DB::commit();
+            return response()->json(['message' => 'Card duplicated successfully', 'duplicate_card' => $duplicateCard]);
+
+        } catch (\Exception $e) {
+            dd($e);
+            DB::rollBack();
+            return response()->json(['message' => 'An error occurred while duplicating the card. Please try again later.'], 500);
+        }
+    }
+
     public function contact_submit(Request $request)
     {
 
