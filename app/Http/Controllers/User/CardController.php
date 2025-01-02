@@ -11,6 +11,7 @@ use App\Models\Inquiry;
 use App\Models\SocialIcon;
 use App\Mail\VcardContact;
 use App\Models\CardSocial;
+use App\Models\CardTransfers;
 use App\Models\FieldSection;
 use App\Models\FieldsSection;
 use App\Models\User;
@@ -786,7 +787,28 @@ class CardController extends Controller
             $userName = $user->name.' '.$user->last_name;
             $recipientUser = User::where('email', $email)->first();
             $userHasAccount = $recipientUser ? true : false;
-            $url = $userHasAccount ? route('user.card.index') : route('register');
+            $url = route('user.card.preview', [
+                'vcard' => $card->url_alias,
+                'token' => encrypt($card->id . '|' . $card->user_id),
+            ]);
+            // $url = $userHasAccount ? route('user.card.index') : route('register');
+
+            // Check if the email already exists for the same card
+            $existingTransfer = CardTransfers::where('transfer_email', $email)
+                                            ->where('card_id', $card->id)
+                                            ->where('status', '0')
+                                            ->first();
+
+            if ($existingTransfer) {
+            Toastr::error(__('main.card_already_transferred'), trans('Error'), ["positionClass" => "toast-top-right"]);
+            return redirect()->back();
+            }
+
+            $transfer                 = new CardTransfers();
+            $transfer->card_id        = $card->id;
+            $transfer->card_owner_id  = auth()->user()->id;
+            $transfer->transfer_email = $email;
+            $transfer->save();
 
 
             // if ($card->template_id == '1') {
@@ -812,6 +834,25 @@ class CardController extends Controller
         }
 
     }
+
+
+    public function getPreview(Request $request, $vcardId)
+    {
+        $token = $request->get('token');
+        $card = Card::with('vcardSocials')->where('url_alias', $vcardId)->first();
+
+        if (!isset($card) && !empty($card)) {
+            abort(404);
+        }
+        if (!Auth::check()) {
+            session(['claim_url' => url()->full()]);
+
+            return redirect()->route('login');
+        }
+
+        return view('user.card.preview.template' . $card->template_id, compact('card'));
+    }
+
 
     public function contact_submit(Request $request)
     {

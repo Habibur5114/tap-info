@@ -356,7 +356,7 @@
                                                                     <div class="number">{{$card->total_view}}</div>
                                                                 </div>
                                                             </div>
-                                                            <div class="col-sm-6 col-md-4 col-lg-6 col-xl-4 mb-3">
+                                                            {{-- <div class="col-sm-6 col-md-4 col-lg-6 col-xl-4 mb-3">
                                                                 <div
                                                                     class="analytics_card border card h-100 shadow-none border-light p-3 rounded">
                                                                     <div
@@ -396,7 +396,7 @@
                                                                     </div>
                                                                     <div class="number">0</div>
                                                                 </div>
-                                                            </div>
+                                                            </div> --}}
                                                         </div>
                                                     </div>
                                                     <div class="col-xl-4 mb-3">
@@ -914,7 +914,7 @@
                         </div>
                     </div>
                     <div>
-                        <small>{{__('main.enter_an_email_or_phone_number_to_transfer_this_card')}}</small>
+                        <small>{{__('main.enter_an_email_to_transfer_this_card')}}</small>
                     </div>
                     <hr>
 

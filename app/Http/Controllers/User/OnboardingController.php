@@ -180,14 +180,14 @@ class OnboardingController extends Controller
             $card->status       = 1;
             $card->save();
 
-            $user->name = $form1['first_name'];
-            $user->last_name = $form1['last_name'];
-            $user->phone = $form1['phone_number'];
-            $user->country_code = $form1['country_code'];
-            $user->dial_code = $form1['dial_code'];
-            $user->address = $form1['address'];
-            $user->image = $form3['photo'];
-            $user->save();
+            // $user->name = $form1['first_name'];
+            // $user->last_name = $form1['last_name'];
+            // $user->phone = $form1['phone_number'];
+            // $user->country_code = $form1['country_code'];
+            // $user->dial_code = $form1['dial_code'];
+            // $user->address = $form1['address'];
+            // $user->image = $form3['photo'];
+            // $user->save();
 
 
 
@@ -216,7 +216,7 @@ class OnboardingController extends Controller
             Session::forget('form3');
         } catch (\Throwable $th) {
             //throw $th;
-            // dd($th);
+            dd($th);
             Toastr::error(trans('Something Wrong Please try again'));
             return redirect()->back();
         }
