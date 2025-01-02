@@ -187,6 +187,7 @@ Route::middleware('setLanguage')->group(function () {
                 Route::post('/settings/update/{slug}', [CardController::class, 'cardSettingsUpdate'])->name('cardSettings.update');
                 Route::get('/cards/{id}/delete', [CardController::class, 'destroy'])->name('destroy');
                 Route::post('/cards/{id}/duplicate', [CardController::class, 'duplicate'])->name('card.duplicate');
+                Route::post('/cards/{id}/transfer', [CardController::class, 'transfer'])->name('transfer');
 
 
             });

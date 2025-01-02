@@ -650,5 +650,10 @@ return [
     'see_all_tickets' => 'See All Tickets',
     'card_update_successfully' => 'Card Update Successfully',
     'personalized_link.unique' => 'The personalized link is already in use. Please choose a different one.',
+    'transfer_note_modal' => 'Once you transfer this card, you will no longer be the owner and you will no longer be able to view or edit this card.',
+    'enter_an_email_or_phone_number_to_transfer_this_card' => 'Enter an email or phone number to transfer this card.',
+    'transfer' => 'Transfer',
+    'card_transfer_success' => 'Card Transfer Successfully',
+    'card_transfer_failed' => 'Card Transfer Failed',
 
 ];

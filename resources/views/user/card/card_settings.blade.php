@@ -215,7 +215,7 @@
                                         {{-- desktop --}}
                                         <div class="d-none d-xl-inline-flex" style="column-gap: 8px;">
                                             <button type="button" class="btn btn-outline-light" data-toggle="tooltip"
-                                                data-placement="bottom" data-html="true" title="Download">
+                                                data-placement="bottom" data-html="true" title="Download" id="downloadQrCodeButton">
                                                 <img src="{{ asset('assets/images/icons/download.svg') }}" alt="Download">
                                             </button>
                                             <button type="button" id="duplicate-card-btn" class="btn btn-outline-light" data-toggle="tooltip"
@@ -223,10 +223,11 @@
                                                 data-url="{{ route('user.card.card.duplicate', $card->id) }}">
                                                 <img src="{{ asset('assets/images/icons/duplicate.svg') }}" alt="Duplicate">
                                             </button>
-                                            <button type="button" class="btn btn-outline-light" data-toggle="tooltip"
-                                                data-placement="bottom" data-html="true" title="Transfer">
+                                            <button type="button" class="btn btn-outline-light"
+                                                data-toggle="modal" data-target="#cardTransferModal"  title="Transfer">
                                                 <img src="{{ asset('assets/images/icons/transfer.svg') }}" alt="Transfer">
                                             </button>
+
                                             <button type="button" class="btn btn-outline-light" data-toggle="tooltip"
                                                 data-placement="bottom" data-html="true" title="Virtual Background">
                                                 <img src="{{ asset('assets/images/icons/virtual.svg') }}"
@@ -352,7 +353,7 @@
                                                                             </button>
                                                                         </div>
                                                                     </div>
-                                                                    <div class="number">0</div>
+                                                                    <div class="number">{{$card->total_view}}</div>
                                                                 </div>
                                                             </div>
                                                             <div class="col-sm-6 col-md-4 col-lg-6 col-xl-4 mb-3">
@@ -425,10 +426,10 @@
                                                     <div class="col-md-6 col-lg-12 col-xl-6">
                                                         <div class="qr_code text-center">
                                                             <div
-                                                                class="qr_code_preview mb-2 position-relative overflow-hidden">
-                                                                <a href="#" class="stretched-link">
-                                                                    {!! QrCode::size(180)->generate(route('card.preview', $card->url_alias)) !!}
-                                                                </a>
+                                                                class="qr_code_preview mb-2 position-relative overflow-hidden" id="qrCodeContainer">
+                                                                {!! QrCode::size(180)->generate(route('card.preview', $card->url_alias)) !!}
+                                                                {{-- <a href="#" class="stretched-link">
+                                                                </a> --}}
                                                             </div>
                                                             <p class="m-0">Scan or click to preview</p>
                                                         </div>
@@ -451,7 +452,7 @@
                                                                     </svg>
                                                                     Copy Link
                                                                 </button>
-                                                                <div class="mt-4 mb-2">
+                                                                {{-- <div class="mt-4 mb-2">
                                                                     <span class="divider">Or share by</span>
                                                                 </div>
                                                                 <button type="button" class="btn btn-light emailShare">
@@ -463,7 +464,7 @@
                                                                             fill="currentColor"></path>
                                                                     </svg>
                                                                     Email
-                                                                </button>
+                                                                </button> --}}
                                                             </div>
 
                                                             <div class="card_email_form" style="display: none">
@@ -882,6 +883,57 @@
             </div>
         </div>
     </div>
+
+
+
+    <!-- Modal -->
+    <div class="modal fade" id="cardTransferModal" tabindex="-1" role="dialog" aria-labelledby="cardTransferModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="cardTransferModalLabel">Card Transfer</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                <form action="{{route('user.card.transfer', $card->id)}}" method="post">
+                    @csrf
+                    <div class="alert alert-light d-flex align-items-center" role="alert">
+                        <div class="">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-info">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M12 16v-4"/><path d="M12 8h.01"/>
+                            </svg>
+                        </div>
+                        <div class="mx-3">
+                            <small>
+                                {{__('main.transfer_note_modal')}}
+                            </small>
+                        </div>
+                    </div>
+                    <div>
+                        <small>{{__('main.enter_an_email_or_phone_number_to_transfer_this_card')}}</small>
+                    </div>
+                    <hr>
+
+                        <div class="form-group">
+                            <label for="emailInput">{{__('main.email')}}</label>
+                            <input type="email" class="form-control" name="email" value="{{old('email')}}" id="emailInput" placeholder="{{__('main.enter_email_address')}}">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">{{__('main.close')}}</button>
+                        <button type="submit" class="btn btn-primary">{{__('main.transfer')}}</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+
 @endsection
 
 @push('script')
@@ -992,6 +1044,36 @@
                 });
             });
         });
+        // QR code download
+        $("#downloadQrCodeButton").on("click", function() {
+            var qrCodeSvg = $("#qrCodeContainer svg");  // Get the SVG element generated by QrCode::generate()
+
+            if (qrCodeSvg.length) {
+                // Convert the SVG to PNG using canvas
+                var svgData = new XMLSerializer().serializeToString(qrCodeSvg[0]);
+                var canvas = document.createElement("canvas");
+                var ctx = canvas.getContext("2d");
+
+                var img = new Image();
+                img.onload = function() {
+                    canvas.width = img.width;
+                    canvas.height = img.height;
+                    ctx.drawImage(img, 0, 0);
+                    var pngUrl = canvas.toDataURL("image/png");
+
+                    // Create a link element to trigger the download
+                    var link = document.createElement('a');
+                    link.href = pngUrl;
+                    link.download = 'qr_code.png';  // Set the name of the downloaded file
+                    link.click();  // Simulate a click to trigger the download
+                };
+                img.src = 'data:image/svg+xml;base64,' + btoa(svgData);  // Convert the SVG string to a base64 data URL
+            } else {
+                alert("QR code not found.");
+            }
+        });
+
+
 
         $(function() {
             $('[data-toggle="tooltip"]').tooltip()

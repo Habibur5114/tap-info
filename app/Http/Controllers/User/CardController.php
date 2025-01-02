@@ -5,6 +5,7 @@ namespace App\Http\Controllers\User;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use App\Mail\TransferCardMail;
 use App\Models\Card;
 use App\Models\Inquiry;
 use App\Models\SocialIcon;
@@ -12,6 +13,7 @@ use App\Mail\VcardContact;
 use App\Models\CardSocial;
 use App\Models\FieldSection;
 use App\Models\FieldsSection;
+use App\Models\User;
 use Brian2694\Toastr\Facades\Toastr;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
@@ -21,7 +23,8 @@ use Illuminate\Support\Facades\Mail;
 use Intervention\Image\Facades\Image;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Validation\Rule;
-
+use Barryvdh\DomPDF\Facade;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class CardController extends Controller
 {
@@ -770,6 +773,44 @@ class CardController extends Controller
             DB::rollBack();
             return response()->json(['message' => 'An error occurred while duplicating the card. Please try again later.'], 500);
         }
+    }
+
+    public function transfer(Request $request, $id)
+    {
+
+        // set_time_limit(300);
+        try {
+            $card = Card::find($id);
+            $email = $request->input('email');
+            $user = auth()->user();
+            $userName = $user->name.' '.$user->last_name;
+            $recipientUser = User::where('email', $email)->first();
+            $userHasAccount = $recipientUser ? true : false;
+            $url = $userHasAccount ? route('user.card.index') : route('register');
+
+
+            // if ($card->template_id == '1') {
+            //     $pdf = Pdf::loadView('user.card.card_settings.template1', compact('card'));
+            // }elseif ($card->template_id == '2') {
+            //     $pdf = Pdf::loadView('user.card.card_settings.template2', compact('card'));
+            // }else{
+            //     $pdf = Pdf::loadView('user.card.card_settings.template3', compact('card'));
+            // }
+            // // Save PDF to storage
+            // $pdfContent = $pdf->output();
+
+            Mail::to($email)->send(new TransferCardMail($userName, $url));
+            Toastr::success(__('main.card_transfer_success'), trans('Success'), ["positionClass" => "toast-top-right"]);
+            return redirect()->route('user.card.index');
+
+        } catch (\Throwable $th) {
+            //throw $th;
+            dd($th);
+
+            Toastr::error(__('main.card_transfer_failed'),trans('Success'), ["positionClass" => "toast-top-right"]);
+            return redirect()->route('user.card.index');
+        }
+
     }
 
     public function contact_submit(Request $request)
