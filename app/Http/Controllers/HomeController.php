@@ -102,7 +102,7 @@ class HomeController extends Controller
         $data['meta_keywords'] = $seo->meta_keywords;
         $data['row'] = $seo;
 
-
+// dd(session()->all());
         return view('frontend.home', $data);
     }
 
@@ -852,10 +852,20 @@ class HomeController extends Controller
                 $data->email_verified_at = now();
                 $data->save();
 
-                $redirectTo = session('redirect_after_registration', route('user.onboarding.boarding'));
-                session()->forget('redirect_after_registration');
+                if (session('claim_url')) {
+                    $redirectTo = session('claim_url');
+                    // dd($redirectTo);
+                } else {
+
+                    $redirectTo = session('redirect_after_registration', route('user.onboarding.boarding'));
+                }
+                // $redirectTo = session('redirect_after_registration', route('user.onboarding.boarding'));
+
+                // session()->forget('redirect_after_registration');
                 Toastr::success(trans('Email verified successfully!'), 'Success', ["positionClass" => "toast-top-right"]);
-                return redirect($redirectTo);
+
+                // return redirect($redirectTo);
+                return redirect()->away($redirectTo);
 
                 // Toastr::success(trans('Email verified successfully!'), 'Success', ["positionClass" => "toast-top-right"]);
                 // return redirect()->route('user.onboarding.boarding');

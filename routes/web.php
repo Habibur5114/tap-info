@@ -189,7 +189,7 @@ Route::middleware('setLanguage')->group(function () {
                 Route::post('/cards/{id}/duplicate', [CardController::class, 'duplicate'])->name('card.duplicate');
                 Route::post('/cards/{id}/transfer', [CardController::class, 'transfer'])->name('transfer');
 
-                Route::get('/vcard/claim/{vcard}', [CardController::class, 'getPreview'])->name('preview');
+                Route::get('/vcard/claim/{vcard}', [CardController::class, 'getPreview'])->withoutMiddleware('card_check')->name('preview');
 
 
 

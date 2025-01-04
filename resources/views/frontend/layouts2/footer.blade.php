@@ -3,13 +3,13 @@
     <div class="container">
         <div class="row d-flex justify-content-center">
             <div class="col-xl-10">
-                @if (Auth::user() && count(Auth::user()->card) == 0)
+                {{-- @if (Auth::user() && count(Auth::user()->card) == 0)
                     <div class="copyright text-center pt-1">
                         <p class="m-0">Copyright © 2021-{{ date('Y') }} {{ $setting->site_name }}. All rights
                             reserved</p>
                         <p class="m-0">{{ $setting->copyright_text }}</p>
                     </div>
-                @else
+                @else --}}
                     <div class="row gy-4 gy-lg-0 row-cols-2 row-cols-md-3 row-cols-lg-5">
                         <div class="col">
                             <div class="footer_widget mb-4">
@@ -139,7 +139,7 @@
                             reserved</p>
                         <p class="m-0">{{ $setting->copyright_text }}</p>
                     </div>
-                @endif
+                {{-- @endif --}}
 
             </div>
         </div>

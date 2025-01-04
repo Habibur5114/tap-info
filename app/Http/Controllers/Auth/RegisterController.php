@@ -52,10 +52,14 @@ class RegisterController extends Controller
 
     public function showRegistrationForm(Request $request)
     {
+        $clamUrl = session('url.intended');
         $previousRoute = session('previous_route_name');
+
         // If the user came from 'show-cart', store that in session for post-registration redirect
         if ($previousRoute === 'frontend.showCart') {
             session(['redirect_after_registration' => route('frontend.checkout')]);
+        }else{
+            session(['claim_url' => $clamUrl]);
         }
 
         return view('auth.register');

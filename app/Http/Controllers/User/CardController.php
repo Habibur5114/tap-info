@@ -488,7 +488,7 @@ class CardController extends Controller
             $card->save();
 
             Toastr::success(__('main.card_update_successfully'), __('Success'), ["positionClass" => "toast-top-right"]);
-            return redirect()->back();
+            return redirect()->route('user.card.index');
 
         } catch (\Throwable $th) {
             //throw $th;
