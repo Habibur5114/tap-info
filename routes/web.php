@@ -142,7 +142,7 @@ Route::middleware('setLanguage')->group(function () {
 
         });
 
-        Route::middleware(['card_check', 'forget.card.session'])->group(function () {
+        Route::middleware(['forget.card.session'])->group(function () {
             Route::get('/', [UserDashboardController::class, 'index'])->name('dashboard');
             Route::get('/profile', [UserDashboardController::class, 'profile'])->name('profile');
             Route::get('/setting', [UserDashboardController::class, 'setting'])->name('setting');
@@ -164,7 +164,7 @@ Route::middleware('setLanguage')->group(function () {
             Route::get('success-transaction', [PayPalController::class, 'successTransaction'])->name('successTransaction');
             Route::get('cancel-transaction', [PayPalController::class, 'cancelTransaction'])->name('cancelTransaction');
 
-            Route::group(['as' => 'card.', 'prefix' => 'card'], function () {
+            Route::group(['as' => 'card.', 'prefix' => 'card',  'middleware' => ['card_check']], function () {
                 Route::get('/', [CardController::class, 'index'])->name('index');
                 Route::get('theme', [CardController::class, 'theme'])->name('theme');
                 Route::get('create', [CardController::class, 'create'])->name('create');
