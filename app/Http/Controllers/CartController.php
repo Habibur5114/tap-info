@@ -7,13 +7,14 @@ use Brian2694\Toastr\Facades\Toastr;
 use App\Models\Products;
 use App\Models\Setting;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
 
 class CartController extends Controller
 {
     public function addToCart(Request $request)
     {
         $cart = session()->get('cart', []);
-    
+
         // Check if the color_id exists in the cart
         foreach ($cart as $item) {
             if ($item['color_id'] == $request->color_id) {
@@ -24,15 +25,15 @@ class CartController extends Controller
                 }
             }
         }
-    
+
         $productId = $request->product_id;
         $colorId = $request->color_id;
-        $quantity = $request->qty; 
-        $price = $request->price; 
-        
+        $quantity = $request->qty;
+        $price = $request->price;
+
         // Increment cart ID
         $cartId = session()->get('cart_id', 0) + 1;
-    
+
         // Prepare product data
         $productData = [
             'cart_id' => $cartId,
@@ -41,12 +42,12 @@ class CartController extends Controller
             'quantity' => $quantity,
             'price' => $price,
         ];
-    
+
         // Store product data in session
         $cart[] = $productData;
         session()->put('cart', $cart);
         session()->put('cart_id', $cartId);
-    
+
         $cartCount = array_sum(array_column($cart, 'quantity'));
 
         return response()->json([
@@ -54,19 +55,21 @@ class CartController extends Controller
             'cart_count' => $cartCount
         ]);
     }
-    
+
 
     public function showCart()
     {
+        session(['previous_route_name' => Route::currentRouteName()]);
+        
         $settings = Setting::first();
         $data['title']          = __('main.checkout');
         $data['og_title']       = 'Checkout | TaponLink';
         $data['og_description'] = $settings->seo_meta_description;
         $data['og_image']       = $settings->site_logo;
-        $data['meta_keywords']  = $settings->seo_keywords; 
-        $data['shipping_cost']  = $settings->default_shipping_cost; 
-        $data['default_payment_fee']  = $settings->default_payment_fee; 
-        $data['default_vat']  = $settings->default_vat; 
+        $data['meta_keywords']  = $settings->seo_keywords;
+        $data['shipping_cost']  = $settings->default_shipping_cost;
+        $data['default_payment_fee']  = $settings->default_payment_fee;
+        $data['default_vat']  = $settings->default_vat;
 
         $cart = session()->get('cart', []);
 
@@ -81,8 +84,8 @@ class CartController extends Controller
                 $item['color'] = $color ? $color->toArray() : null; // Ensure it's in array format
             }
         }
-        
-    
+
+
         $data['carts'] = collect($cart);
         return view('frontend.cart', $data);
     }
@@ -122,19 +125,19 @@ class CartController extends Controller
     public function delete(Request $request)
     {
         $cart = session()->get('cart', []);
-    
+
         // Remove the item with the given product_id
         $cart = array_filter($cart, function ($item) use ($request) {
             return $item['cart_id'] != $request->cart_id;
         });
-    
+
         session()->put('cart', $cart);
-    
+
         // Recalculate total price
         $totalPrice = array_reduce($cart, function ($carry, $item) {
             return $carry + ($item['price'] * $item['quantity']);
         }, 0);
-    
+
         $cartCount = array_sum(array_column($cart, 'quantity'));
 
         $defaultVat = Setting::first()->default_vat;
@@ -148,7 +151,7 @@ class CartController extends Controller
             'vat_amount' => $vatAmount,
         ]);
     }
-    
-    
+
+
 
 }

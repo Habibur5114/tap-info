@@ -852,8 +852,13 @@ class HomeController extends Controller
                 $data->email_verified_at = now();
                 $data->save();
 
+                $redirectTo = session('redirect_after_registration', route('user.onboarding.boarding'));
+                session()->forget('redirect_after_registration');
                 Toastr::success(trans('Email verified successfully!'), 'Success', ["positionClass" => "toast-top-right"]);
-                return redirect()->route('user.onboarding.boarding');
+                return redirect($redirectTo);
+
+                // Toastr::success(trans('Email verified successfully!'), 'Success', ["positionClass" => "toast-top-right"]);
+                // return redirect()->route('user.onboarding.boarding');
             } else {
                 session()->flash('error', trans('The verification code is invalid.'));
                 return redirect()->back();

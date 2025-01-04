@@ -24,6 +24,14 @@ class CheckUserHasCard
             return $next($request);
         }
 
+        // $previousRoute = session('previous_route_name');
+
+        // if ($previousRoute === 'frontend.showCart') {
+        //     dd('1');
+        //     session()->forget('previous_route_name');
+        //     return redirect()->route('frontend.checkout');
+        // }
+
         // Redirect to onboarding if no cards found
         return redirect()->route('user.onboarding.boarding');
     }
