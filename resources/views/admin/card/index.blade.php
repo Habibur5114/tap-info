@@ -60,14 +60,12 @@
                                                 </td>
                                                 <td>
                                                     @if ($row?->email)
-                                                        <p class="mb-0"><strong>Email : </strong> <a
-                                                                href="mailto:{{ $row?->email }}">{{ $row?->email }}</a>
+                                                        <p class="mb-0"><a href="mailto:{{ $row?->email }}">{{ $row?->email }}</a>
                                                         </p>
                                                     @endif
 
                                                     @if ($row?->phone)
-                                                        <p class="mb-0"><strong>Phone : </strong> <a
-                                                                href="tel:{{ $row?->phone }}">{{ $row?->phone }}</a>
+                                                        <p class="mb-0"><a href="tel:{{ $row?->dial_code }}{{ $row?->phone }}">{{ $row?->dial_code }}{{ $row?->phone }}</a>
                                                         </p>
                                                     @endif
 
