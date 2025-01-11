@@ -83,19 +83,19 @@
                                     @endif
                                     @if ($user->current_pan_id)
                                         <tr>
-                                            <td><strong>{{ __('messages.customer.current_plan') }}:</strong></td>
-                                            <td>{{ $localLanguage == 'en' ? $user->userPlan->name : $user->userPlan->name_de }}</td>
+                                            <td><strong>{{ __('main.current_plan') }}:</strong></td>
+                                            <td>{{ $user->userPlan->name }}</td>
                                         </tr>
                                     @endif
                                     @if ($user->current_pan_valid_date)
                                         <tr>
-                                            <td><strong>{{ __('messages.customer.plan_validty') }}:</strong></td>
+                                            <td><strong>{{ __('main.plan_validity') }}:</strong></td>
                                             <td>{{ $day }} Days</td>
                                         </tr>
                                     @endif
                                     @if (isset($user->card) && count($user->card) > 0)
                                         <tr>
-                                            <td><strong>{{ __('messages.customer.total_card') }}:</strong></td>
+                                            <td><strong>{{ __('main.total_cards') }}:</strong></td>
                                             <td>{{ count($user->card) }}</td>
                                         </tr>
                                     @endif

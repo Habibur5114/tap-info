@@ -665,5 +665,9 @@ return [
 'card_transfer_failed' => 'কার্ড ট্রান্সফার ব্যর্থ হয়েছে',
 'card_already_transferred' => 'এই কার্ডটি ইতিমধ্যেই এই ইমেইলে ট্রান্সফার করা হয়েছে',
 'profile_image' => 'প্রোফাইল ইমেজ',
+'verified' => 'ভেরিফাইড',
+'not_verified' => 'ভেরিফাইড নয়',
+'all' => 'সব',
+'free' => 'ফ্রি',
 
 ];

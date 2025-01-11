@@ -20,8 +20,7 @@
                                         <div class="float-right">
                                             @if (Auth::user()->can('admin.blog-category.create'))
                                                 <a href="javascript:void(0)" data-toggle="modal"
-                                                    data-target="#addCategoryModal" class="btn btn-primary btn-sm">Add
-                                                    New</a>
+                                                    data-target="#addCategoryModal" class="btn btn-primary btn-sm">{{ __('main.add_new') }}</a>
                                             @endif
 
                                         </div>
@@ -33,11 +32,11 @@
                                 <table id="dataTables" class="table table-hover jsgrid-table">
                                     <thead>
                                         <tr>
-                                            <th width="5%">SL</th>
-                                            <th width="15%">Category Name</th>
-                                            <th width="15%">Order Number</th>
-                                            <th width="15%">Published Status</th>
-                                            <th width="5%">Action</th>
+                                            <th width="5%">{{__('main.sl')}}</th>
+                                            <th width="15%">{{__('main.category_name')}}</th>
+                                            <th width="15%">{{__('main.order_number')}}</th>
+                                            <th width="15%">{{__('main.status')}}</th>
+                                            <th width="5%">{{__('main.action')}}</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -49,9 +48,9 @@
                                                     <td> <span class="pl-2">{{ $row->order_number }}</span></td>
                                                     <td>
                                                         @if ($row->status == 1)
-                                                            <span class="text-success pl-2">Published</span>
+                                                            <span class="text-success pl-2">{{ __('main.published') }}</span>
                                                         @else
-                                                            <span class="text-danger pl-2">Unpublished</span>
+                                                            <span class="text-danger pl-2">{{ __('main.unpublished') }}</span>
                                                         @endif
 
                                                     </td>
@@ -65,14 +64,14 @@
                                                                 @if (Auth::user()->can('admin.blog-category.edit'))
                                                                     <a href="javascript:void(0)" class="dropdown-item edit"
                                                                         data-id="{{ $row->id }}">
-                                                                        <i class="fa-regular fa-pen-to-square"></i> Edit
+                                                                        <i class="fa-regular fa-pen-to-square"></i> {{ __('main.edit') }}
                                                                     </a>
                                                                 @endif
 
                                                                 @if (Auth::user()->can('admin.blog-category.delete'))
                                                                     <a href="{{ route('admin.blog-category.delete', $row->id) }}"
                                                                         id="deleteData" class="dropdown-item">
-                                                                        <i class="fa-solid fa-trash-can"></i> Delete
+                                                                        <i class="fa-solid fa-trash-can"></i>{{ __('main.delete') }} 
                                                                     </a>
                                                                 @endif
 
@@ -98,7 +97,7 @@
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="addCategoryModalLabel">Add Category</h5>
+                    <h5 class="modal-title" id="addCategoryModalLabel">{{ __('main.add_category') }}</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <img src="{{ asset('assets/images/icons/close.svg') }}" alt="Close">
                     </button>
@@ -107,25 +106,25 @@
                     <form action="{{ route('admin.blog-category.store') }}" method="post" enctype="multipart/form-data">
                         @csrf
                         <div class="form-group">
-                            <label for="name" class="form-label">Category Name</label>
+                            <label for="name" class="form-label">{{ __('main.category_name') }}</label>
                             <input type="text" name="name" id="name" class="form-control"
                                 placeholder="Category name" required>
                         </div>
                         <div class="form-group">
-                            <label for="order_number" class="form-label">Order Number</label>
+                            <label for="order_number" class="form-label">{{ __('main.order_number') }}</label>
                             <input type="number" name="order_number" id="order_number" class="form-control"
-                                placeholder="Order Number">
+                                placeholder="{{ __('main.order_number') }}">
                         </div>
                         <div class="form-group">
-                            <label for="status" class="form-label">Published Status</label>
+                            <label for="status" class="form-label">{{ __('main.status') }}</label>
                             <select name="status" id="status" class="form-control">
-                                <option value="1">Published</option>
-                                <option value="0">Unpublished</option>
+                                <option value="1">{{ __('main.published') }}</option>
+                                <option value="0">{{ __('main.unpublished') }}</option>
                             </select>
                         </div>
                         <div class="form-group float-right">
-                            <button type="button" class="btn btn-danger" data-dismiss="modal">Cancel</button>
-                            <button type="submit" class="btn btn-primary">Add</button>
+                            <button type="button" class="btn btn-danger" data-dismiss="modal">{{ __('main.cancel') }}</button>
+                            <button type="submit" class="btn btn-primary">{{ __('main.add') }}</button>
                         </div>
                     </form>
                 </div>
@@ -139,7 +138,7 @@
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="editCategoryModalLabel">Edit Category</h5>
+                    <h5 class="modal-title" id="editCategoryModalLabel">{{ __('main.edit_category') }}</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <img src="{{ asset('assets/images/icons/close.svg') }}" alt="Close">
                     </button>

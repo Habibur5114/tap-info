@@ -37,27 +37,26 @@
                                                     id="filter_form">
                                                     <select class="form-select form-control pt-0 pb-0" name="search"
                                                         id="search" style="height: 36px !important;">
-                                                        <option value="" class="d-none">Select</option>
+                                                        <option value="" class="d-none">{{ __('main.select') }}</option>
                                                         <option value="all"
-                                                            {{ Request::get('search') == 'all' ? 'selected' : '' }}>All
+                                                            {{ Request::get('search') == 'all' ? 'selected' : '' }}>{{ __('main.all') }}
                                                         </option>
                                                         <option value="2"
-                                                            {{ Request::get('search') == '2' ? 'selected' : '' }}>Paid
+                                                            {{ Request::get('search') == '2' ? 'selected' : '' }}>{{ __('main.paid') }}
                                                         </option>
                                                         <option value="3"
-                                                            {{ Request::get('search') == '3' ? 'selected' : '' }}>Free
+                                                            {{ Request::get('search') == '3' ? 'selected' : '' }}>{{ __('main.free') }}
                                                         </option>
                                                         <option value="4"
-                                                            {{ Request::get('search') == '4' ? 'selected' : '' }}>Not
-                                                            Verified</option>
+                                                            {{ Request::get('search') == '4' ? 'selected' : '' }}>{{ __('main.not_verified') }}</option>
                                                         <option value="5"
-                                                            {{ Request::get('search') == '5' ? 'selected' : '' }}>Verified
+                                                            {{ Request::get('search') == '5' ? 'selected' : '' }}>{{ __('main.verified') }}
                                                         </option>
                                                         <option value="6"
-                                                            {{ Request::get('search') == '6' ? 'selected' : '' }}>Publish
+                                                            {{ Request::get('search') == '6' ? 'selected' : '' }}>{{ __('main.published') }}
                                                         </option>
                                                         <option value="7"
-                                                            {{ Request::get('search') == '7' ? 'selected' : '' }}>Unpublish
+                                                            {{ Request::get('search') == '7' ? 'selected' : '' }}>{{ __('main.unpublished') }}
                                                         </option>
                                                     </select>
 
@@ -133,9 +132,9 @@
                                                     </td>
                                                     <td>
                                                         @if ($row->status == 1)
-                                                            <span class="text-success">{{ __('Published') }}</span>
+                                                            <span class="text-success">{{ __('main.published') }}</span>
                                                         @else
-                                                            <span class="text-danger">{{ __('Unpublished') }}</span>
+                                                            <span class="text-danger">{{ __('main.unpublished') }}</span>
                                                         @endif
                                                     </td>
                                                     <td>{{ $row->created_at }}</td>
@@ -161,7 +160,7 @@
                                                                         data-id="{{ $row->id }}"
                                                                         title="Password Edit">
                                                                         <i class="fa-solid fa-key"></i>
-                                                                        {{ __('Change Password') }}
+                                                                        {{ __('main.change_password') }}
                                                                     </a>
                                                                 @endif
                                                                 @if (Auth::user()->can('admin.customer.view'))
@@ -178,7 +177,7 @@
                                                                         data-bs-target="#subscription_modal"
                                                                         data-id="{{ $row->id }}">
                                                                         <i class="fa-solid fa-cubes"></i>
-                                                                        Subscription
+                                                                        {{ __('main.subscription') }}
                                                                     </a>
                                                                 </li>
 
