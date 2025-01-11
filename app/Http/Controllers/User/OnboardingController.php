@@ -180,6 +180,13 @@ class OnboardingController extends Controller
             $card->status       = 1;
             $card->save();
 
+            $user = User::find($user->id);
+            $user->dial_code = $form1['dial_code'];
+            $user->phone = $form1['phone_number'];
+            $user->address = $form2['location'];
+            $user->last_name = $form1['last_name'];
+            $user->save();
+
             // $user->name = $form1['first_name'];
             // $user->last_name = $form1['last_name'];
             // $user->phone = $form1['phone_number'];
