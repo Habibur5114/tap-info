@@ -657,5 +657,10 @@ return [
     'card_transfer_failed' => 'Card Transfer Failed',
     'card_already_transferred' => 'This card is already Transferred in this email',
     'profile_image' => 'Profile Image',
+    'verified' => 'Verified',
+    'not_verified' => 'Not Verified',
+    'all' => 'All',
+    'free' => 'Free',
+    'plan_validity' => 'Plan Validity',
 
 ];

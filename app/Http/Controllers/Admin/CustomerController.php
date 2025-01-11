@@ -225,7 +225,7 @@ class CustomerController extends Controller
             return redirect()->route('admin.customer.index');
         }
         DB::commit();
-        Toastr::success(__('main.customer_upate'), 'Success', ["positionClass" => "toast-top-center"]);
+        Toastr::success(__('main.customer_update'), 'Success', ["positionClass" => "toast-top-center"]);
         return redirect()->route('admin.customer.index');
     }
 
