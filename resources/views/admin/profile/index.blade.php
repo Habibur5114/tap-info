@@ -20,20 +20,20 @@
                         </div>
                         <ul class="list-group list-group-unbordered mb-3 mt-3">
                             <li class="list-group-item border-top-0">
-                                <b>Name</b> <a class="float-right">{{$user->name}}</a>
+                                <b>{{__('main.name')}}</b> <a class="float-right">{{$user->name}}</a>
                             </li>
                             <li class="list-group-item">
-                                <b>Email</b> <a class="float-right">{{$user->email}}</a>
+                                <b>{{__('main.email')}}</b> <a class="float-right">{{$user->email}}</a>
                             </li>
                             <li class="list-group-item">
-                                <b>Role</b> <a class="float-right">
+                                <b>{{__('main.role')}}</b> <a class="float-right">
                                     @foreach ($roles as $role)
                                         {{ $user->hasRole($role->name) ? ucfirst($role->name) : '' }}
                                     @endforeach</a>
                             </li>
                             @if(!empty($user->phone))
                             <li class="list-group-item">
-                                <b>Phone</b> <a class="float-right">+{{$user->phone}}</a>
+                                <b>{{__('main.phone')}}</b> <a class="float-right">+{{$user->phone}}</a>
                             </li>
                             @endif
                         </ul>

@@ -51,7 +51,7 @@
                         @elseif ($language->iso_code == 'de')
                             <img class="flag" src="{{asset('assets/images/flags/german.png')}}" alt="German">
                         @endif --}}
-                        <img class="flag" src="{{asset($language->icon)}}" alt="">
+                        <img class="flag" src="{{asset($language->icon)}}" alt="No Image">
                        <span style="cursor: pointer;">{{ $language->name }}</span>
                     </li>
                     @endforeach

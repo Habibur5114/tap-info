@@ -656,5 +656,6 @@ return [
     'card_transfer_success' => 'Card Transfer Successfully',
     'card_transfer_failed' => 'Card Transfer Failed',
     'card_already_transferred' => 'This card is already Transferred in this email',
+    'profile_image' => 'Profile Image',
 
 ];
