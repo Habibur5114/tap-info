@@ -76,7 +76,7 @@
                             <div class="mb-3">
                                 <label for="" class="form-label">Address <span
                                         class="text-danger">*</span></label>
-                                <textarea class="form-control" rows="1" name="shipping_address" placeholder="Address" required>{{ auth()->user()->address ?? null }}</textarea>
+                                <textarea class="form-control" rows="3" name="shipping_address" placeholder="Address" required>{{ auth()->user()->address ?? null }}</textarea>
                             </div>
                             <div class="mb-3">
                                 <div class="row">
@@ -202,7 +202,7 @@
                                 <div class="row mb-4 d-flex justify-content-between align-items-center">
                                     <div class="col-3">
                                         <img src="{{ asset($cart['color']['image'] ?? null) }}"
-                                            class="img-fluid rounded-3" width="50px" alt="Product Image">
+                                            class="img-fluid rounded-3" width="100px" alt="Product Image">
                                     </div>
                                     <div class="col-5">
                                         <div class="d-flex justify-content-between">

@@ -404,7 +404,7 @@
                                                             class="analytics_card border card h-100 shadow-none border-light p-3 rounded">
                                                             <div class="grid_h">
                                                                 <div class="name">View all analytics</div>
-                                                                <a href="#"
+                                                                <a href="{{ route('user.dashboard') }}"
                                                                     class="view_all_analytics d-flex align-items-center">
                                                                     <span>Go to Dashbaord</span>
                                                                     <svg class="ml-2" viewBox="0 0 24 24"

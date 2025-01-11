@@ -123,6 +123,8 @@ class UserDashboardController extends Controller
     public function destroy()
     {
         $user = User::findOrFail(Auth::user()->id);
+        //need to delete all te customer related data 
+        
         $user->delete();
         Toastr::success(__('main.user_delete_success'), trans('Success'), ["positionClass" => "toast-top-right"]);
         return redirect()->route('home');

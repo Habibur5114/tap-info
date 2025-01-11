@@ -50,7 +50,7 @@
                                                 @if ($user->current_pan_id)
                                                     <h5 class="">{{ $user->userPlan->name }}</h5>
                                                     <p class="text-muted m-0 text-sm">{{ $remmening }}
-                                                        {{ __('main.days remaining') }}</p>
+                                                        {{ __('main.days_remaining') }}</p>
                                                 @endif
                                                 {{-- <h5 class="card-title">Taponlink Free</h5>
                                                 <p class="text-muted m-0 text-sm">No Billing.</p> --}}

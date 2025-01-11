@@ -139,7 +139,7 @@
                                         <div class="form-group">
                                             <label for="" class="form-label">{{ __('main.address') }} <span
                                                     class="text-danger">*</span></label>
-                                            <textarea name="address" class="form-control" required>{{ $user->address ?? old('address') }}</textarea>
+                                            <textarea name="address" class="form-control" required>{!! ($user->address ?? old('address')) !!}</textarea>
                                         </div>
                                         {{-- <img class="profile-user-img img-fluid img-circle"
                                         src="{{getProfile($user->image)}}" alt="{{$user->name}}">
