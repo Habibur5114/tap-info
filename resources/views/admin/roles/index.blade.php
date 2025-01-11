@@ -14,22 +14,20 @@
                     <div class="col-lg-12">
                         <div class="card">
                             <div class="card-header">
-                                <h5 class="m-0">{{ __('Admin roles list') }}
+                                <h5 class="m-0">{{__('main.admin_roles_list') }}
                                     <span class="float-right">
-                                        <a href="{{ route('admin.admins.index') }}" class="btn btn-sm btn-primary">All
-                                            Admins</a>
-                                        <a href="{{ route('admin.roles.create') }}" class="btn btn-sm btn-primary">+ Create
-                                            Role</a>
+                                        <a href="{{ route('admin.admins.index') }}" class="btn btn-sm btn-primary">{{ __('main.all_admins') }}</a>
+                                        <a href="{{ route('admin.roles.create') }}" class="btn btn-sm btn-primary">+ {{ __('main.create_role') }}</a>
                                     </span>
                                 </h5>
                             </div>
                             <div class="card-body">
                                 <table class="table table-bordered">
                                     <tr>
-                                        <th width="1%">No</th>
-                                        <th>Name</th>
-                                        <th>Permission</th>
-                                        <th width="10%" colspan="3" class="text-center">Action</th>
+                                        <th width="1%">{{ __('main.sl') }}</th>
+                                        <th>{{ __('main.name') }}</th>
+                                        <th>{{ __('main.permission') }}</th>
+                                        <th width="10%" colspan="3" class="text-center">{{ __('main.action') }}</th>
                                     </tr>
                                     @foreach ($roles as $key => $role)
                                         <tr>
@@ -47,7 +45,7 @@
                                                 {{-- <a class="btn btn-info btn-xs"
                                                     href="{{ route('admin.roles.show', $role->id) }}">Show</a> --}}
                                                 <a class="btn btn-primary btn-xs"
-                                                    href="{{ route('admin.roles.edit', $role->id) }}">Edit</a>
+                                                    href="{{ route('admin.roles.edit', $role->id) }}">{{ __('main.edit') }}</a>
 
                                                 {{-- <form action="{{ route('admin.roles.destroy', $role->id) }}" method="POST"
                                                     class="d-inline">

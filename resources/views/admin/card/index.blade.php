@@ -33,7 +33,7 @@
                                 <table id="dataTables" class="table table-bordered table-striped">
                                     <thead>
                                         <tr>
-                                            <th>SN</th>
+                                            <th>{{ __('main.sl') }}</th>
                                             <th>{{ __('main.image') }}</th>
                                             <th>{{ __('main.card_name') }}</th>
                                             <th>{{ __('main.user') }}</th>

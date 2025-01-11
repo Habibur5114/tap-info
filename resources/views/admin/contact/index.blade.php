@@ -23,7 +23,7 @@
                                 <table id="dataTables" class="table table-hover jsgrid-table">
                                     <thead>
                                         <tr>
-                                            <th width="5%">SN</th>
+                                            <th width="5%">{{ __('main.sl') }}</th>
                                             <th width="10%">{{__('main.name')}}</th>
                                             <th width="10%">{{__('main.email')}}</th>
                                             {{-- <th width="10%">Phone</th> --}}

@@ -30,7 +30,7 @@ class HelpCenterController extends Controller
 
       
 
-        $data['title']  = 'Help Center';
+        $data['title']  = __('main.help_center');
         $data['rows']   =  HelpCenter::orderBy('order_id', 'asc')->get();
 
         return view('admin.blog.help_center.index', compact('data'));

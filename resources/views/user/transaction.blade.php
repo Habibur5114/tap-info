@@ -31,7 +31,7 @@
                             <table id="dataTables" class="table table-bordered border-0">
                                 <thead>
                                     <tr>
-                                        <th>SN</th>
+                                        <th>{{ __('main.sl') }}</th>
                                         <th>{{ __('main.plan_name') }}</th>
                                         <th>{{ __('main.transaction_nubmer') }}</th>
                                         <th>{{ __('main.price') }}</th>

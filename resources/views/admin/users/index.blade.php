@@ -20,8 +20,7 @@
                             <div class="card-header">
                                 <h5 class="m-0">{{ __($title) }}
                                     <span class="float-right">
-                                        <a href="{{ route('admin.admins.create') }}" class="btn btn-sm btn-primary">+ Create
-                                            Admin</a>
+                                        <a href="{{ route('admin.admins.create') }}" class="btn btn-sm btn-primary">+ {{__('main.create_admin')}}</a>
                                     </span>
                                 </h5>
                             </div>
@@ -29,22 +28,22 @@
                                 <table id="dataTables" class="table table-hover jsgrid-table">
                                     <thead>
                                         <tr>
-                                            <th width="5%">Sl</th>
-                                            <th>Name</th>
-                                            <th>Email</th>
-                                            <th>Role</th>
-                                            <th>Status</th>
-                                            <th width="15%">Action</th>
+                                            <th width="5%">{{ __('main.sl') }}</th>
+                                            <th>{{ __('main.name') }}</th>
+                                            <th>{{ __('main.email') }}</th>
+                                            <th>{{ __('main.role') }}</th>
+                                            <th>{{ __('main.status') }}</th>
+                                            <th width="15%">{{ __('main.action') }}</th>
                                         </tr>
                                     </thead>
                                     <tfoot>
                                         <tr>
-                                            <th width="5%">Sl</th>
-                                            <th>Name</th>
-                                            <th>Email</th>
-                                            <th>Role</th>
-                                            <th>Status</th>
-                                            <th width="15%">Action</th>
+                                            <th width="5%">{{ __('main.sl') }}</th>
+                                            <th>{{ __('main.name') }}</th>
+                                            <th>{{ __('main.email') }}</th>
+                                            <th>{{ __('main.role') }}</th>
+                                            <th>{{ __('main.status') }}</th>
+                                            <th width="15%">{{ __('main.action') }}</th>
                                         </tr>
                                     </tfoot>
                                     <tbody>
@@ -75,11 +74,11 @@
                                                         <div class="dropdown-menu">
                                                             <a href="{{ route('admin.admins.password.edit', $row->id) }}"
                                                                 class="dropdown-item">
-                                                                <i class="fa-solid fa-key"></i> Password
+                                                                <i class="fa-solid fa-key"></i> {{ __('main.password') }}
                                                             </a>
                                                             <a href="{{ route('admin.admins.edit', $row->id) }}"
                                                                 class="dropdown-item">
-                                                                <i class="fas fa-edit"></i> Edit
+                                                                <i class="fas fa-edit"></i> {{ __('main.edit') }}
                                                             </a>
                                                         </div>
                                                     </div>

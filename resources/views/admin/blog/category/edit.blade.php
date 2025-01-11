@@ -13,8 +13,8 @@
     <div class="form-group">
         <label for="status" class="form-label">{{ __('main.status') }}</label>
         <select name="status" id="status" class="form-control">
-            <option value="1" {{ $blog_category->status == 1? "selected" : "" }}>Published</option>
-            <option value="0" {{ $blog_category->status == 0? "selected" : "" }}>Unpublished</option>
+            <option value="1" {{ $blog_category->status == 1? "selected" : "" }}>{{ __('main.published') }}</option>
+            <option value="0" {{ $blog_category->status == 0? "selected" : "" }}>{{ __('main.unpublished') }}</option>
         </select>
     </div>
     <div class="form-group float-right">

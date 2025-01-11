@@ -165,7 +165,7 @@
                                 style="min-width:1000px;">
                                 <thead>
                                     <tr>
-                                        <th>SN</th>
+                                        <th>{{ __('main.sl') }}</th>
                                         <th>{{ __('main.card_name') }}</th>
                                         <th>{{ __('main.image') }}</th>
                                         <th>{{ __('main.link') }}</th>

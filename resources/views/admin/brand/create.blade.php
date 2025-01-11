@@ -22,7 +22,7 @@
                             <div class="card-header">
                                 <div class="d-flex justify-content-between">
                                     <h3 class="card-title float-none" style="line-height: 36px;">{{ __('main.create_partners') }}</h3>
-                                    <a href="{{ route('admin.brand.index') }}" class="btn bg-primary d-inline-block">{{ __('back') }}</a>
+                                    <a href="{{ route('admin.brand.index') }}" class="btn bg-primary d-inline-block">{{ __('main.back') }}</a>
                                 </div>
                             </div>
                             <div class="row pb-4">

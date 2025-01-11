@@ -33,7 +33,7 @@
                                 <table id="dataTables" class="table table-hover jsgrid-table">
                                     <thead>
                                         <tr>
-                                            <th>SL</th>
+                                            <th>{{ __('main.sl') }}</th>
                                             <th>{{__('main.question')}}</th>
                                             <th>{{__('main.answer')}}</th>
                                             <th>{{__('main.category')}}</th>
@@ -51,9 +51,9 @@
                                                 <td><span class="pl-2">{{($row->category->name)}}</span></td>
                                                 <td>
                                                     @if ($row->status == '1')
-                                                        <span class="text-success pl-2">Published</span>
+                                                        <span class="text-success pl-2">{{ __('main.published') }}</span>
                                                     @else
-                                                        <span class="text-danger pl-2">Unpublished</span>
+                                                        <span class="text-danger pl-2">{{ __('main.unpublished') }}</span>
                                                     @endif
                                                 </td>
                                                 <td>
@@ -69,21 +69,21 @@
                                                             @if (Auth::user()->can('admin.faq.view'))
                                                                 <a href="{{ route('admin.faq.view', $row->id) }}"
                                                                     class="dropdown-item">
-                                                                    <i class="fa-solid fa-eye"></i> View
+                                                                    <i class="fa-solid fa-eye"></i> {{ __('main.view') }}
                                                                 </a>
                                                             @endif
 
                                                             @if (Auth::user()->can('admin.faq.edit'))
                                                                 <a href="{{ route('admin.faq.edit', $row->id) }}"
                                                                     class="dropdown-item">
-                                                                    <i class="fa-regular fa-pen-to-square"></i> Edit
+                                                                    <i class="fa-regular fa-pen-to-square"></i> {{ __('main.edit') }}
                                                                 </a>
                                                             @endif
 
                                                             @if (Auth::user()->can('admin.faq.delete'))
                                                                 <a href="{{ route('admin.faq.delete', $row->id) }}"
                                                                     id="deleteData" class="dropdown-item">
-                                                                    <i class="fa-solid fa-trash-can"></i> Delete
+                                                                    <i class="fa-solid fa-trash-can"></i> {{ __('main.delete') }}
                                                                 </a>
                                                             @endif
                                                         </div>

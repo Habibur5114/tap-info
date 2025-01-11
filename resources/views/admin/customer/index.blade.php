@@ -77,7 +77,7 @@
                                 <table id="dataTables" class="table table-hover jsgrid-table">
                                     <thead>
                                         <tr>
-                                            <th>SL</th>
+                                            <th>{{ __('main.sl') }}</th>
                                             <th>{{ __('main.image') }}</th>
                                             <th>{{ __('main.contact') }}</th>
                                             {{-- <th>{{ __('main.email') }}</th>

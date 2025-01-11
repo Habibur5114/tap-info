@@ -26,7 +26,7 @@
                                 <table id="dataTables" class="table table-hover jsgrid-table">
                                     <thead>
                                         <tr>
-                                            <th>SN</th>
+                                            <th>{{ __('main.sl') }}</th>
                                             <th>{{ __('main.plan_name') }}</th>
                                             <th>{{ __('main.price') }}</th>
                                             <th>{{ __('main.no_of_vcards') }}</th>
@@ -40,7 +40,7 @@
                                     </thead>
                                     <tfoot>
                                         <tr>
-                                            <th>SN</th>
+                                            <th>{{ __('main.sl') }}</th>
                                             <th>{{ __('main.name') }}</th>
                                             <th>{{ __('main.price') }}</th>
                                             <th>{{ __('main.no_of_vcards') }}</th>

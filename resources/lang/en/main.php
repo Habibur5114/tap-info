@@ -665,5 +665,12 @@ return [
     'all' => 'All',
     'free' => 'Free',
     'plan_validity' => 'Plan Validity',
+    'partners_list' => 'Partners List',
+    'create_admin' => 'Create Admin',
+    'password' => 'Password',
+    'admin_roles_list' => 'Admin Roles List',
+    'permission' => 'Permission',
+    'all_admins' => 'All Admins',
+    'create_role' => 'Create Role',
 
 ];

@@ -139,7 +139,7 @@
                             <table id="dataTables" class="table table-bordered border-0">
                                 <thead>
                                     <tr>
-                                        {{-- <th>SN</th> --}}
+                                        {{-- <th>{{ __('main.sl') }}</th> --}}
                                         <th style="width:35%;">{{ __('main.name') }}</th>
                                         {{-- <th>{{ __('main.email') }}</th> --}}
                                         {{-- <th>{{ __('main.phone') }}</th> --}}
