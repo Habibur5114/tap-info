@@ -659,5 +659,6 @@ return [
     'Unlock Integrations with Taponlink Professional'=>'Unlock Integrations with Taponlink Professional',
     'Unlock the full potential of Taponlink with our premium plans! Enjoy advanced features like custom QR codes, NFC integration, enhanced analytics, and professional branding. Take your networking to the next level—upgrade now and leave a lasting impression!'=>'Unlock the full potential of Taponlink with our premium plans! Enjoy advanced features like custom QR codes, NFC integration, enhanced analytics, and professional branding. Take your networking to the next level—upgrade now and leave a lasting impression!',
     'Upgrade to Professional'=>'Upgrade to Professional',
+    'profile_image' => 'Profile Image',
 
 ];

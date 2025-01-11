@@ -664,5 +664,6 @@ return [
 'card_transfer_success' => 'কার্ড সফলভাবে ট্রান্সফার হয়েছে',
 'card_transfer_failed' => 'কার্ড ট্রান্সফার ব্যর্থ হয়েছে',
 'card_already_transferred' => 'এই কার্ডটি ইতিমধ্যেই এই ইমেইলে ট্রান্সফার করা হয়েছে',
+'profile_image' => 'প্রোফাইল ইমেজ',
 
 ];

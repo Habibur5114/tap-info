@@ -11,24 +11,24 @@
                 <div class="col-lg-6">
                     <div class="card">
                         <div class="card-header">
-                            <h4 class="card-title">Profile Update</h4>
+                            <h4 class="card-title">{{__('main.profile_update')}}</h4>
                         </div>
                         <div class="card-body">
                             <form action="{{route('admin.profile.update')}}" method="post" enctype="multipart/form-data">
                                 @csrf
                                 <div class="form-group">
-                                    <label for="" class="form-label">Profile Image <span class="text-danger">(prefer image size(120x120))</span></label>
+                                    <label for="" class="form-label">{{__('main.profile_image')}} <span class="text-danger">(prefer image size(120x120))</span></label>
                                     <input type="file" name="image" class="form-control">
                                 </div>
                                 <div class="form-group">
-                                    <label for="" class="form-label">Name <span class="text-danger">*</span></label>
+                                    <label for="" class="form-label">{{__('main.name')}} <span class="text-danger">*</span></label>
                                     <input type="text" name="name" value="{{$user->name ?? old('name')}}" class="form-control" required>
                                 </div>
                                 <div class="form-group">
-                                    <label for="" class="form-label">Email <span class="text-danger">*</span></label>
+                                    <label for="" class="form-label">{{__('main.email')}} <span class="text-danger">*</span></label>
                                     <input type="email" name="email" value="{{$user->email ?? old('email')}}" class="form-control" required>
                                 </div>
-                                <button type="submit" class="btn btn-success">Submit</button>
+                                <button type="submit" class="btn btn-success">{{__('main.submit')}}</button>
                             </form>
                         </div>
                     </div>
@@ -36,13 +36,13 @@
                 <div class="col-lg-6">
                     <div class="card">
                         <div class="card-header">
-                            <h4 class="card-title">Change Password</h4>
+                            <h4 class="card-title">{{__('main.change_password')}}</h4>
                         </div>
                         <div class="card-body">
                             <form action="{{route('admin.password.update')}}" method="post">
                                 @csrf
                                 <div class="form-group">
-                                    <label for="" class="form-label">New Password <span class="text-danger">*</span></label>
+                                    <label for="" class="form-label">{{__('main.new_password')}} <span class="text-danger">*</span></label>
                                     <div class="input-group input-group-flat">
                                         <input type="password" name="password" id="password-field" value="" class="form-control" required>
                                         <span class="input-group-text px-3">
@@ -54,7 +54,7 @@
                                     </div>
                                 </div>
                                 <div class="form-group">
-                                    <label for="" class="form-label">Confirm New Password <span class="text-danger">*</span></label>
+                                    <label for="" class="form-label">{{__('main.confirm_password')}} <span class="text-danger">*</span></label>
                                     <div class="input-group input-group-flat">
                                         <input type="password" name="confirm_password" id="confirm_password" value="" class="form-control" required>
                                         <span class="input-group-text px-3">
@@ -65,7 +65,7 @@
                                         </span>
                                     </div>
                                 </div>
-                                 <button type="submit" class="btn btn-success">Change Password</button>
+                                 <button type="submit" class="btn btn-success">{{__('main.change_password')}}</button>
                             </form>
                         </div>
                     </div>
