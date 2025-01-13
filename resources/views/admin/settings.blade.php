@@ -269,10 +269,10 @@
                                                                                     name="login_with_google">
                                                                                     <option value="1"
                                                                                         {{ $setting->login_with_google == '1' ? 'selected' : '' }}>
-                                                                                        {{ __('On') }}</option>
+                                                                                        {{ __('main.on') }}</option>
                                                                                     <option value="0"
                                                                                         {{ $setting->login_with_google == '0' ? 'selected' : '' }}>
-                                                                                        {{ __('Off') }}</option>
+                                                                                        {{ __('main.off') }}</option>
                                                                                 </select>
                                                                             </div>
                                                                         </div>
@@ -313,7 +313,7 @@
                                                         <div class="col-lg-6">
                                                             <div class="card">
                                                                 <div class="card-header">
-                                                                    <h3 class="card-title">Facebook Settings</h3>
+                                                                    <h3 class="card-title">{{ __('main.facebook_settings') }}</h3>
                                                                 </div>
                                                                 <div class="card-body">
 
@@ -329,21 +329,21 @@
                                                                                     name="login_with_facebook">
                                                                                     <option value="1"
                                                                                         {{ $setting->login_with_facebook == '1' ? 'selected' : '' }}>
-                                                                                        {{ __('On') }}</option>
+                                                                                        {{ __('main.on') }}</option>
                                                                                     <option value="0"
                                                                                         {{ $setting->login_with_facebook == '0' ? 'selected' : '' }}>
-                                                                                        {{ __('Off') }}</option>
+                                                                                        {{ __('main.off') }}</option>
                                                                                 </select>
                                                                             </div>
                                                                         </div>
                                                                         <div class="col-lg-12">
                                                                             <div class="mb-3">
                                                                                 <label
-                                                                                    class="form-label required">{{ __('Client ID') }}</label>
+                                                                                    class="form-label required">{{ __('main.client_id') }}</label>
                                                                                 <input type="text" class="form-control"
                                                                                     name="facebook_client_id"
                                                                                     value="{{ $setting->facebook_client_id }}"
-                                                                                    placeholder="{{ __('Client Key') }}...">
+                                                                                    placeholder="{{ __('main.client_key') }}...">
                                                                             </div>
                                                                         </div>
                                                                         <div class="col-lg-12">
@@ -395,10 +395,10 @@
                                                                     id="select-tags-advanced" name="paypal_status">
                                                                     <option value="on"
                                                                         {{ $config[12]->config_value == 'on' ? 'selected' : '' }}>
-                                                                        {{ __('ON') }}</option>
+                                                                        {{ __('main.on') }}</option>
                                                                     <option value="off"
                                                                         {{ $config[12]->config_value == 'off' ? 'selected' : '' }}>
-                                                                        {{ __('OFF') }}</option>
+                                                                        {{ __('main.off') }}</option>
                                                                 </select>
                                                             </div>
                                                         </div>
@@ -412,21 +412,21 @@
                                                                     id="select-tags-advanced" name="paypal_mode">
                                                                     <option value="sandbox"
                                                                         {{ $config[3]->config_value == 'sandbox' ? 'selected' : '' }}>
-                                                                        {{ __('Sandbox') }}</option>
+                                                                        {{ __('main.sandbox') }}</option>
                                                                     <option value="live"
                                                                         {{ $config[3]->config_value == 'live' ? 'selected' : '' }}>
-                                                                        {{ __('Live') }}</option>
+                                                                        {{ __('main.live') }}</option>
                                                                 </select>
                                                             </div>
                                                         </div>
                                                         <div class="col-lg-12">
                                                             <div class="mb-3">
                                                                 <label
-                                                                    class="form-label">{{ __('Client Key') }}</label>
+                                                                    class="form-label">{{ __('main.client_key') }}</label>
                                                                 <input type="text" class="form-control"
                                                                     name="paypal_client_key"
                                                                     value="{{ $config[4]->config_value }}"
-                                                                    placeholder="{{ __('Client Key') }}...">
+                                                                    placeholder="{{ __('main.client_key') }}...">
                                                             </div>
                                                         </div>
                                                         <div class="col-lg-12">
@@ -461,10 +461,10 @@
                                                                     id="select-tags-advanced" name="stripe_status">
                                                                     <option value="on"
                                                                         {{ $config[13]->config_value == 'on' ? 'selected' : '' }}>
-                                                                        {{ __('ON') }}</option>
+                                                                        {{ __('main.on') }}</option>
                                                                     <option value="off"
                                                                         {{ $config[13]->config_value == 'off' ? 'selected' : '' }}>
-                                                                        {{ __('OFF') }}</option>
+                                                                        {{ __('main.off') }}</option>
                                                                 </select>
                                                             </div>
                                                         </div>
@@ -477,10 +477,10 @@
                                                                     id="select-tags-advanced" name="paypal_mode">
                                                                     <option value="sandbox"
                                                                         {{ $config[3]->config_value == 'sandbox' ? 'selected' : '' }}>
-                                                                        {{ __('Sandbox') }}</option>
+                                                                        {{ __('main.sandbox') }}</option>
                                                                     <option value="live"
                                                                         {{ $config[3]->config_value == 'live' ? 'selected' : '' }}>
-                                                                        {{ __('Live') }}</option>
+                                                                        {{ __('main.live') }}</option>
                                                                 </select>
                                                             </div>
                                                         </div>
@@ -638,10 +638,10 @@
                                                                     id="select-tags-advanced" name="google_recaptcha3">
                                                                     <option value="1"
                                                                         {{ $setting->google_recaptcha3 == '1' ? 'selected' : '' }}>
-                                                                        {{ __('ON') }}</option>
+                                                                        {{ __('main.on') }}</option>
                                                                     <option value="0"
                                                                         {{ $setting->google_recaptcha3 == '0' ? 'selected' : '' }}>
-                                                                        {{ __('OFF') }}</option>
+                                                                        {{ __('main.off') }}</option>
                                                                 </select>
                                                             </div>
                                                         </div>
@@ -872,7 +872,7 @@
                                                 </div>
                                             </div>
                                         </div> --}}
-                                        {{-- Facebook Settings --}}
+                                        {{-- {{ __('main.facebook_settings') }} --}}
                                         {{-- <div class="col-lg-6">
                                             <div class="card">
                                                 <div class="card-header">

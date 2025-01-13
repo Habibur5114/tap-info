@@ -57,7 +57,7 @@
                                     <div class="col-6">
                                         <div class="float-right">
                                             <a href="{{ route('admin.blog-post.index') }}"
-                                                class="btn btn-primary btn-sm">Back</a>
+                                                class="btn btn-primary btn-sm">{{ __('main.back') }}</a>
                                         </div>
                                     </div>
                                 </div>

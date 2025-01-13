@@ -686,5 +686,14 @@ return [
     'recaptcha_settings' => 'Recaptcha Settings',
     'recaptcha_enable' => 'Recaptcha Enable',
     'product_order_settings' => 'Product Order Settings',
+    'facebook_settings' => 'Facebook Settings',
+    'on' => 'On',
+    'off' => 'OFF',
+    'sandbox' => 'Sandbox',
+    'live' => 'Live',
+    'client_key' => 'Client Key',
+    'support_email' => 'Support Email',
+    'map_link' => 'Map Link',
+    'recaptcha_secret_key' => 'Recaptcha Secret Key',
 
 ];
