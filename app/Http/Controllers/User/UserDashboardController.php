@@ -17,6 +17,7 @@ use ZipArchive;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 
 class UserDashboardController extends Controller
@@ -122,12 +123,62 @@ class UserDashboardController extends Controller
 
     public function destroy()
     {
-        $user = User::findOrFail(Auth::user()->id);
-        //need to delete all te customer related data 
-        
-        $user->delete();
-        Toastr::success(__('main.user_delete_success'), trans('Success'), ["positionClass" => "toast-top-right"]);
-        return redirect()->route('home');
+
+        \DB::beginTransaction();
+        try {
+            $user = User::with('card', 'transactions', 'orders', 'orders.orderDetails')->findOrFail(Auth::user()->id);
+            $cards = $user->card;
+            $transactions = $user->transactions;
+            $orders = $user->orders;
+            // $ordersDetails = $orders->orderDetails;
+            $transactions = $user->transactions;
+            // dd($user);
+
+            if ($cards->isNotEmpty()) {
+                foreach ($cards as $card) {
+                    if (File::exists($card->profile_image)) {
+                        File::delete($card->profile_image);
+                    }
+                    if (File::exists($card->cover_image)) {
+                        File::delete($card->cover_image);
+                    }
+                    $card->delete();
+                }
+            }
+
+            if ($transactions->isNotEmpty()) {
+                foreach ($transactions as $transaction) {
+                    $transaction->delete();
+                }
+            }
+
+            if ($orders->isNotEmpty()) {
+                foreach ($orders as $order) {
+                    // foreach ($ordersDetails as $orderDetails) {
+                    $order->orderDetails()->delete();
+                    // }
+                    $order->delete();
+                }
+            }
+
+
+            if (File::exists($user->image)) {
+                File::delete($user->image);
+            }
+            $user->delete();
+            \DB::commit();
+
+            $user->delete();
+            Toastr::success(__('main.user_delete_success'), trans('Success'), ["positionClass" => "toast-top-right"]);
+            return redirect()->route('home');
+
+        } catch (\Exception $e) {
+            \DB::rollback();
+            dd($e);
+            Toastr::error(__('messages.toastr.user_delete_error'), 'Error', ["positionClass" => "toast-top-center"]);
+            return redirect()->route('admin.customer.index');
+        }
+
     }
 
     public function upgradePlan()

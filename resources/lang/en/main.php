@@ -695,5 +695,11 @@ return [
     'support_email' => 'Support Email',
     'map_link' => 'Map Link',
     'recaptcha_secret_key' => 'Recaptcha Secret Key',
+    'sync_your_contacts_with_your_google_account' => 'Sync your contacts with your Google account',
+    'sync_your_contacts_with_your_exchange_account' => 'Sync your contacts with your Exchange account',
+    'sync_your_contacts_with_your_zapier_account' => 'Sync your contacts with your Zapier account',
+    'export_all_of_your_contacts_to_a_file_type_of_your_choice' => 'Export all of your contacts to a file type of your choice.',
+    'proceed' => 'Proceed',
+    
 
 ];

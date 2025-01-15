@@ -223,7 +223,7 @@ class OnboardingController extends Controller
             Session::forget('form3');
         } catch (\Throwable $th) {
             //throw $th;
-            dd($th);
+            // dd($th);
             Toastr::error(trans('Something Wrong Please try again'));
             return redirect()->back();
         }

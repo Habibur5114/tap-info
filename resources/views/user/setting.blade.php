@@ -241,7 +241,7 @@
                                         <div class="modal-dialog modal-dialog-centered" role="document">
                                             <div class="modal-content">
                                                 <div class="modal-header">
-                                                    <h5 class="modal-title" id="exampleModalLongTitle">Delete Account
+                                                    <h5 class="modal-title" id="exampleModalLongTitle">{{__('main.delete_account')}}
                                                     </h5>
                                                     <button type="button" class="close" data-dismiss="modal"
                                                         aria-label="Close">
@@ -257,7 +257,7 @@
                                                         </div>
                                                     </div>
                                                     <div class="modal-footer">
-                                                        <button type="submit" class="btn btn-primary">Proceed
+                                                        <button type="submit" class="btn btn-primary">{{__('main.proceed')}}
                                                             <button type="button" class="btn btn-secondary"
                                                                 data-dismiss="modal">Close</button>
 

@@ -55,7 +55,7 @@
                         </div>
                         <div class="form-group mb-4">
                             <label for="last_name" class="form-label">{{ __('main.address') }}</label>
-                            <textarea name="address" rows="2" class="form-control" required>{{ auth()->user()->address ?? null }}</textarea>
+                            <textarea name="address" rows="2" class="form-control" required>{{ $card ? $card['address'] : (Auth::check() && Auth::user()->address ? Auth::user()->address : '') }}</textarea>
                         </div>
                         <div class="mt-5">
                             <button type="submit"

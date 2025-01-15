@@ -29,7 +29,7 @@ class ProductPurchaseMail extends Mailable
      */
     public function build()
     {
-        return $this->subject("Confirmation: Plan Purchase Successfully" ." ".config('app.name'))
+        return $this->subject("Confirmation: Order Placed Successfully" ." ".config('app.name'))
         ->markdown('mail.product-purchased')->from(getSetting()->email)
         ->with('mailData', $this->data);;
     }
