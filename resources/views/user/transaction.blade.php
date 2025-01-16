@@ -46,8 +46,8 @@
                                             <tr>
                                                 <td>{{ $loop->iteration }}</td>
                                                 <td>{{ $item->plan->name }}</td>
-                                                <td>{{ number_format($item->transaction_number,2) }}</td>
-                                                <td>{{ getCurrencySymbol() }} {{ $item->amount }}</td>
+                                                <td>{{ $item->transaction_number }}</td>
+                                                <td>{{ getCurrencySymbol() }} {{ number_format($item->amount,2) }}</td>
                                                 <td>{{ date('d F, Y', strtotime($item->pay_date)) }}</td>
                                             
                                                 <td>
