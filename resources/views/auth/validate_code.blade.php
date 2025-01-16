@@ -18,7 +18,7 @@
     <meta property="og:description" content="Welcome to venmeo" />
     <meta property="og:image" content="" />
     <!-- favicon -->
-    <link rel="icon" type="image/png" href="{{ asset('assets/front/images/fav.png') }}">
+    <link rel="icon" type="image/png" href="{{ asset('assets/front/images/fav.png') }}?v=1">
     <!-- css -->
     @include('frontend.layouts2.style')
     <style>

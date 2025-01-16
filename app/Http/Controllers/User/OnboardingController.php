@@ -185,6 +185,7 @@ class OnboardingController extends Controller
             $user->phone = $form1['phone_number'];
             $user->address = $form2['location'];
             $user->last_name = $form1['last_name'];
+            if (isset($form3['photo'])) { $user->image = $form3['photo'];}
             $user->save();
 
             // $user->name = $form1['first_name'];

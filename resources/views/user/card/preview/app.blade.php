@@ -28,7 +28,7 @@
 
     {{-- style  --}}
     <!-- favicon -->
-    <link rel="icon" href="{{ asset('assets/images/fav.png') }}">
+    <link rel="icon" href="{{ asset('assets/images/fav.png') }}?v=1">
     <!-- google fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap" rel="stylesheet">
 
