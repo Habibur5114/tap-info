@@ -46,11 +46,10 @@
                                             <tr>
                                                 <td>{{ $loop->iteration }}</td>
                                                 <td>{{ $item->plan->name }}</td>
-                                                <td>{{ $item->transaction_number }}</td>
+                                                <td>{{ number_format($item->transaction_number,2) }}</td>
                                                 <td>{{ getCurrencySymbol() }} {{ $item->amount }}</td>
                                                 <td>{{ date('d F, Y', strtotime($item->pay_date)) }}</td>
-                                                {{-- <td>1007</td> --}}
-                                                {{-- <td>Enterprise</td> --}}
+                                            
                                                 <td>
                                                     @if ($item->status == '1')
                                                         <span class="text-success">{{ __('main.paid') }}</span>

@@ -17,6 +17,7 @@ use App\Http\Controllers\Auth\SocialLoginController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\PayPalController;
 use App\Http\Controllers\User\BackgroundController;
+use App\Http\Controllers\User\SubscriptionController;
 use App\Http\Controllers\User\CardController;
 use App\Http\Controllers\User\OnboardingController;
 use App\Http\Controllers\User\ContactController;

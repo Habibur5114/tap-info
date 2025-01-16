@@ -16,6 +16,7 @@
     font-weight: normal;
     display: flex;
     align-items: center;
+    cursor: pointer;
 }
 
 .payment-methods .form-check-input {
