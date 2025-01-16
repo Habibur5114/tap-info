@@ -12,7 +12,7 @@
     <meta name="robots" content="noindex, nofollow">
     <meta name="Developed By" content="dhakasoftwares.com">
     <meta name="Developer" content="dhakasoftwares.com">
-    <meta property="og:site_name" content="{{ $settings->site_name ?? '' }}">
+    <meta property="og:site_name" content="{{ $setting->site_name ?? '' }}">
     <meta property="og:url" content="">
     <meta property="og:type" content="WEBSITE">
     <meta name="csrf-token" id="csrf-token" content="{{ csrf_token() }}">
@@ -21,9 +21,9 @@
     @if (View::hasSection('meta'))
         @yield('meta')
     @else
-        <meta property="og:title" content="{{ $settings->site_name ?? config('app.name') }} - @yield('title')" />
-        <meta property="og:description" content="{{ $settings->seo_meta_desc }}" />
-        <meta property="og:image" content="{{ asset($settings->seo_image) }}" />
+        <meta property="og:title" content="{{ $setting->site_name ?? config('app.name') }} - @yield('title')" />
+        <meta property="og:description" content="{{ $setting->seo_meta_desc }}" />
+        <meta property="og:image" content="{{ asset($setting->seo_image) }}" />
     @endif
     <style>
         #cart-count {

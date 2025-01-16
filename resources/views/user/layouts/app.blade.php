@@ -11,15 +11,15 @@
     <meta name="Developer" content="Taponlink.com" />
     <meta property="og:image:width" content="700" />
     <meta property="og:image:height" content="400" />
-    <meta property="og:site_name" content="{{ $settings->site_name ?? 'Taponlink' }}" />
+    <meta property="og:site_name" content="{{ $setting->site_name ?? 'Taponlink' }}" />
     <meta property="og:url" content="{{ url()->current() }}" />
     <meta property="og:type" content="website" />
     <meta name="csrf-token" id="csrf-token" content="{{ csrf_token() }}">
     @if (View::hasSection('meta'))
         @yield('meta')
     @else
-        <meta property="og:title" content="{{ $settings->site_name ?? config('app.name') }} - @yield('title')" />
-        <meta property="og:description" content="{{ $settings->seo_meta_description }}" />
+        <meta property="og:title" content="{{ $setting->site_name ?? config('app.name') }} - @yield('title')" />
+        <meta property="og:description" content="{{ $setting->seo_meta_description }}" />
         <meta property="og:image" content="{{ asset($setting->seo_image) }}" />
     @endif
 

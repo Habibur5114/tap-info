@@ -5,7 +5,7 @@ $settings = DB::table('settings')->first();
 {{-- Header --}}
 @slot('header')
 @component('mail::header', ['url' => url('/')])
-<img src="{{ asset($settings->site_logo) }}" alt="{{config('app.name')}}">
+<img src="{{ asset($setting->site_logo) }}" alt="{{config('app.name')}}">
 @endcomponent
 @endslot
 

@@ -22,7 +22,7 @@
         @yield('meta')
     @else
         <meta property="og:title" content="{{ $setting->site_name ?? config('app.name') }} - @yield('title')" />
-        <meta property="og:description" content="{{ $settings->seo_meta_description }}" />
+        <meta property="og:description" content="{{ $setting->seo_meta_description }}" />
         <meta property="og:image" content="{{ asset($setting->seo_image) }}" />
     @endif
 
