@@ -257,8 +257,7 @@
                         @endguest
                         <li class="nav-item pb-2 pb-lg-0">
                             @if (auth()->check())
-                                <a href="{{ route('user.dashboard') }}" class="btn btn-primary"> <i
-                                        class="fa fa-user"></i>
+                                <a href="{{ route('user.dashboard') }}" class="btn btn-primary"><i class="fa fa-user"></i>&nbsp;
                                     {{ Auth::user()->name }}
                                     </i>
                                 </a>
