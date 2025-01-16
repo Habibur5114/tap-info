@@ -66,7 +66,7 @@
                         <span>{{ __('main.account') }}</span>
                     </a>
                 </li>
-                <li>
+                {{-- <li>
                     <a href="#" class="nav-link d-flex align-items-center" data-toggle="modal"
                         data-target="#profileShareModal">
                         <div class="icon mr-2">
@@ -82,7 +82,7 @@
                         </div>
                         <span>{{ __('main.sharing') }}</span>
                     </a>
-                </li>
+                </li> --}}
                 <li>
                     <a href="{{ route('user.subscription') }}"
                         class="nav-link d-flex align-items-center @yield('subscription')">
@@ -185,8 +185,6 @@
                         <img id="qr"
                             src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data={{ config('app.url') }}/{{ $card->url_alias }}"
                             height="150px" width="150px">
-                        {{-- {!! QrCode::size(180)->generate(route('card.preview', $card->url_alias)) !!} --}}
-
                     </div>
                     <div class="">
                         <ul>

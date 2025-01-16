@@ -166,7 +166,7 @@
                                     <polyline points="16 17 21 12 16 7" />
                                     <line x1="21" x2="9" y1="12" y2="12" />
                                 </svg>
-                                <span>Card Preview</span>
+                                <span>{{ __('main.card_preview') }}</span>
                             </button>
                         </div>
                         <div class="offcanvas_mobile">
@@ -355,6 +355,44 @@
                                                                     </div>
                                                                     <div class="number">{{$card->total_view}}</div>
                                                                 </div>
+                                                            </div>
+                                                            <div class="col-sm-6 col-md-4 col-lg-6 col-xl-4 mb-3">
+                                                                <div
+                                                                    class="analytics_card border card h-100 shadow-none border-light p-3 rounded">
+                                                                    <div class="grid_h">
+                                                                        <div class="name">{{ __('main.share_via_sms') }}</div>
+                                                                        <a href="javascript:void(0)"
+                                                                            class="view_all_analytics d-flex align-items-center smsShareCustom">
+                                                                            <span>{{ __('main.send_sms') }}</span>
+                                                                            <svg class="ml-2" viewBox="0 0 24 24"
+                                                                                width="16" height="16" focusable="false"
+                                                                                class="chakra-icon css-1j5r502">
+                                                                                <path fill="currentColor"
+                                                                                    d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z">
+                                                                                </path>
+                                                                            </svg>
+                                                                        </a>
+                                                                    </div>
+
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-sm-6 col-md-4 col-lg-6 col-xl-4 mb-3">
+                                                                <div
+                                                                    class="analytics_card border card h-100 shadow-none border-light p-3 rounded">
+                                                                    <div class="grid_h">
+                                                                        <div class="name">{{ __('main.share_via_email') }}</div>
+                                                                        <a href="javascript:void(0)"
+                                                                            class="view_all_analytics d-flex align-items-center emailShareCustom">
+                                                                            <span>{{ __('main.send_email') }}</span>
+                                                                            <svg class="ml-2" viewBox="0 0 24 24"
+                                                                                width="16" height="16" focusable="false"
+                                                                                class="chakra-icon css-1j5r502">
+                                                                                <path fill="currentColor"
+                                                                                    d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z">
+                                                                                </path>
+                                                                            </svg>
+                                                                        </a>  
+                                                                </div>                                                             </div>
                                                             </div>
                                                             {{-- <div class="col-sm-6 col-md-4 col-lg-6 col-xl-4 mb-3">
                                                                 <div
@@ -1148,6 +1186,32 @@
 
 
 
+        });
+    </script>
+
+    <script>
+        $(document).ready(function() {
+            document.querySelector('.emailShareCustom').addEventListener('click', function() {
+                var url = '{{ config('app.url') }}/{{ $card->url_alias }}';
+                var subject = 'Check out this link';
+                var body = 'Visit Link: ' + url;
+        
+                // Create a mailto link with prefilled subject and body
+                var mailtoLink = 'mailto:?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        
+                // Redirect to the mailto link to open the user's default email client
+                window.location.href = mailtoLink;
+            });
+        
+            document.querySelector('.smsShareCustom').addEventListener('click', function() {
+                var phoneNumber = prompt('Enter the phone number to share your contact info:');
+                if (phoneNumber) {
+                    var smsLink =
+                        `sms:${phoneNumber}?body=Check out my profile: {{ config('app.url') }}/{{ $card->url_alias }}`;
+                    window.location.href = smsLink; // Open SMS app with the pre-filled message
+                }
+            });
+        
         });
     </script>
 @endpush

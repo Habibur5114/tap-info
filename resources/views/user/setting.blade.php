@@ -259,7 +259,7 @@
                                                     <div class="modal-footer">
                                                         <button type="submit" class="btn btn-primary">{{__('main.proceed')}}
                                                             <button type="button" class="btn btn-secondary"
-                                                                data-dismiss="modal">Close</button>
+                                                                data-dismiss="modal">{{__('main.close')}}</button>
 
                                                     </div>
                                                 </form>
