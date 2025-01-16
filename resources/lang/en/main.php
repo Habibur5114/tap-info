@@ -413,7 +413,7 @@ return [
     'back_img_create' => 'Background Image Added Successfully!',
     'back_img_update' => 'Background Image Updated Successfully!',
     'back_img_delete' => 'Background Image Deleted Successfully!',
-    'confirm_delete_message' => 'Are you sure you want to delete this user?',
+    'confirm_delete_message' => 'Are you sure you want to delete your account permanently? This action cannot be undone, and all your data, including your digital business cards, will be permanently removed. If you’re facing any issues, please contact our support team for assistance.',
     'user_delete_success' => 'Your Account has been deleted successfully.',
     'submit' => 'Submit',
     'banner_vedio' => 'Banner Vedio',

@@ -15,11 +15,9 @@
     <meta property="og:url" content="">
     <meta property="og:type" content="article">
     <meta property="og:title" content="{{ $settings->site_name ?? config('app.name') }} - @yield('title')" />
-    <meta property="og:description" content="Welcome to venmeo" />
-    <meta property="og:image" content="" />
-    <!-- favicon -->
-    <link rel="icon" type="image/png" href="{{ asset('assets/front/images/fav.png') }}?v=1">
-    <!-- css -->
+    <meta property="og:description" content="{{ $settings->seo_meta_description }}" />
+    <meta property="og:image" content="{{ asset($setting->seo_image) }}" />
+    <link rel="icon" type="image/png" href="{{ asset($setting->favicon) }}">
     @include('frontend.layouts2.style')
     <style>
         .code-inputs {
