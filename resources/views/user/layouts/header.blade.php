@@ -3,7 +3,7 @@
     <!-- Left navbar links -->
     <ul class="navbar-nav">
         <div>
-            <a class="toggle_bar" data-widget="pushmenu" href="#" role="button" id="toggleIcon">
+            <a class="toggle_bar"  id="pushmenu-button" href="#" role="button" id="toggleIcon">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
                     class="lucide lucide-chevron-left">

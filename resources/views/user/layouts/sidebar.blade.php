@@ -1,8 +1,8 @@
 <aside class="main-sidebar sidebar-dark-primary elevation-4">
     <!-- Brand Logo -->
 
-    <a href="{{ route('user.dashboard') }}" class="brand-link py-0 text-center">
-        <img src="{{ getLogo($setting->site_logo) }}" alt="{{ $setting->site_name }}" class="img-fluid"
+    <a href="{{ route('user.dashboard') }}" id="pushmenu-button" class="brand-link py-0 text-center">
+        <img src="{{ getLogo($setting->site_logo) }}" alt="{{ $setting->site_name }}" class=""
             style="height: 60px;">
     </a>
 
