@@ -130,7 +130,7 @@ return [
     'new_password' => 'New Password',
     'confirm_password' => 'Confirm New Password',
     'delete_account' => 'Delete Account',
-    'delete_note' => 'Note that deleting your account will also delete any organizations in which you are the only member',
+    'delete_note' => 'Are you sure you want to delete your account permanently? This action cannot be undone, and all your data, including your digital business cards, will be permanently removed. If you’re facing any issues, please contact our support team for assistance.',
     'connected_accounts' => 'Connected Accounts',
     'connected_account_title' => 'Connect your Wave account with a third-party service to use it for login',
     'connect' => 'Connect',
