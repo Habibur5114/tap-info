@@ -730,6 +730,14 @@ return [
         'print' => 'Print',
         'no_data_available' => 'No data available',
     ],
+    'share_via_sms' => 'Share via SMS',
+    'share_via_email' => 'Share via Email',
+    'send_sms' => 'Send SMS',
+    'send_email' => 'Send Email',
+    'card_preview' => 'Card Preview',
+    'more_info' => 'More info',
+    'sales' => 'Sales',
+    'card_creations' => 'Card Creations',
     
 
 ];
