@@ -51,7 +51,7 @@
 
 </head>
 
-<body class="hold-transition sidebar-mini">
+<body class="hold-transition sidebar-mini ">
     <div class="wrapper">
         {{-- header section  --}}
         @include('user.layouts.header')
@@ -126,6 +126,23 @@
 
     {{-- custom js area  --}}
     @stack('script')
+    <script src="https://cdn.jsdelivr.net/npm/js-cookie@3.0.5/dist/js.cookie.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const pushMenuButton = document.querySelector("#pushmenu-button");
+            const body = document.body;
+    
+            if (Cookies.get('sidebar-collapse') === 'true') {
+                body.classList.add('sidebar-collapse');
+            }
+            pushMenuButton.addEventListener("click", function (event) {
+                event.preventDefault();
+                body.classList.toggle("sidebar-collapse"); 
+                const isCollapsed = body.classList.contains('sidebar-collapse');
+                Cookies.set('sidebar-collapse', isCollapsed, { expires: 7, path: '/' }); // Cookie expires in 7 days
+            });
+        });
+    </script>
 
 
 
