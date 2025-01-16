@@ -55,14 +55,16 @@
                                     <!-- Stripe Payment Option -->
                                     <input class="form-check-input" type="radio" name="paymentMethod" id="stripeRadio" value="stripe" checked>
                                     <label class="form-check-label" for="stripeRadio">
-                                        <i class="fab fa-stripe-s mx-2"></i>  {{__('main.pay_with_stripe')}}
+                                        <img src="{{asset('assets/stripe.png')}}" alt="Stripe"
+                                                width="30" class="me-2 mx-1 rounded-circle">  {{__('main.pay_with_stripe')}}
                                     </label>
                                 </div>
                                 <div class="form-check">
                                     <!-- PayPal Payment Option -->
                                     <input class="form-check-input" type="radio" name="paymentMethod" id="paypalRadio" value="paypal">
                                     <label class="form-check-label" for="paypalRadio">
-                                        <i class="fab fa-paypal mx-2"></i>  {{__('main.pay_with_paypal')}}
+                                        <img src="{{asset('assets/paypal.png')}}" alt="Stripe"
+                                                width="30" class="me-2 mx-1 rounded-circle">  {{__('main.pay_with_paypal')}}
                                     </label>
                                 </div>
                             </div>

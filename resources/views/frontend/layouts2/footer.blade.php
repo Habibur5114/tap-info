@@ -135,8 +135,8 @@
                     </div>
 
                     <div class="copyright text-center border-top border-dark pt-4 mt-4">
-                        <p class="m-0">Copyright © 2021-{{ date('Y') }} {{ $setting->site_name }}. All rights
-                            reserved</p>
+                        {{-- <p class="m-0">Copyright © 2021-{{ date('Y') }} {{ $setting->site_name }}. All rights
+                            reserved</p> --}}
                         <p class="m-0">{{ $setting->copyright_text }}</p>
                     </div>
                 {{-- @endif --}}

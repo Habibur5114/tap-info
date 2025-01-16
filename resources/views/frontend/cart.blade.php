@@ -56,7 +56,7 @@
             <div class="col-lg-8">
                 <div class="pe-lg-4">
                     <div class="mb-2">
-                        <h5 class="fw-bold mb-0">Shopping Cart</h5>
+                        <h5 class="fw-bold mb-0">{{__('main.shopping_cart')}}</h5>
                         @php
                             $cart = session('cart');
                             $totalQuantity = $cart && is_array($cart) ? array_sum(array_column($cart, 'quantity')) : 0;
@@ -107,13 +107,13 @@
                             <hr class="my-4">
                         </div>
                     @empty
-                        <p class="text-center">Your Cart is empty</p>
+                        <p class="text-center">{{__('main.your_cart_is_empty')}}</p>
                     @endforelse
                     <div class="pt-5">
                         <h6 class="mb-0">
                             <a href="{{ route('frontend.shop') }}" class="btn btn-primary">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-left"><path d="m15 18-6-6 6-6"/></svg>
-                                Back to shop
+                                {{__('main.back_to_shop')}}
                             </a>
                         </h6>
                     </div>
@@ -121,7 +121,7 @@
             </div>
             <div class="col-lg-4">
                 <div class="p-4 bg-body-tertiary rounded sticky-top" style="top:6rem;">
-                    <h5 class="fw-bold mb-3">Summary</h5>
+                    <h5 class="fw-bold mb-3">{{__('main.order_summary')}}</h5>
                     <hr class="mb-0">
                     <div class="py-4">
                         <div class="d-flex justify-content-between">
@@ -138,7 +138,7 @@
                         </div>
 
                         <div class="d-flex justify-content-between mb-2">
-                            <p class="text-uppercase mb-3">Vat({{ $default_vat }}%)</p>
+                            <p class="text-uppercase mb-3">{{__('main.vat')}}({{ $default_vat }}%)</p>
                             <p class="mb-3">{{ getCurrencySymbol() }}
                                 <sapn class="vat-amount">
                                     {{ number_format($vat_amount, 2) ?? 0.0 }}
@@ -147,14 +147,14 @@
                         </div>
 
                         <div class="d-flex justify-content-between">
-                            <p class="text-uppercase mb-0">Shipping Fee</p>
+                            <p class="text-uppercase mb-0">{{__('main.shipping_cost')}}</p>
                             <p class="m-0">{{ getCurrencySymbol() }}
                                 {{ number_format($shipping_cost, 2) ?? 0.0 }}</p>
                         </div>
                     </div>
                     <hr class="mt-0">
                     <div class="d-flex justify-content-between mb-5">
-                        <h6 class="text-uppercase"><strong>Total price</strong></h6>
+                        <h6 class="text-uppercase"><strong>{{__('main.total_price')}}</strong></h6>
                         <h6>{{ getCurrencySymbol() }}
                             <sapn class="grand-total-price">
                                 {{ number_format($grand_total, 2) }}
@@ -165,7 +165,7 @@
                     <a href="{{ route('frontend.checkout') }}" data-mdb-button-init data-mdb-ripple-init
                         class="btn btn-primary w-100 {{ $cart ? '' : 'disabled' }}" data-mdb-ripple-color="dark"
                         {{ $cart ? '' : 'aria-disabled=true tabindex=-1' }}>
-                        Checkout
+                        {{__('main.checkout')}}
                     </a>
 
 
@@ -186,14 +186,14 @@
 
             // SweetAlert confirmation dialog
             Swal.fire({
-                title: 'Are you sure?',
-                text: 'Do you want to remove this item from the cart?',
+                title: '{{ __("main.are_you_sure") }}',
+                text: '{{ __("MAIN.do_you_want_to_remove_this_item_from_the_cart") }}',
                 icon: 'warning',
                 showCancelButton: true,
                 confirmButtonColor: '#d33',
                 cancelButtonColor: '#3085d6',
-                confirmButtonText: 'Yes, remove it!',
-                cancelButtonText: 'No, cancel!'
+                confirmButtonText: '{{ __("main.remove") }}',
+                cancelButtonText: '{{ __("main.cancel") }}'
             }).then((result) => {
                 if (result.isConfirmed) {
                     $.ajax({
