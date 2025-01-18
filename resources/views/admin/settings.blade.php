@@ -536,7 +536,7 @@
                                                                         class="help-block text-danger">{{ $message }}</span>
                                                                 @enderror
                                                             </div>
-                                                        </div>
+                                                        </div> --}}
                                                         <div class="col-lg-6">
                                                             <div class="mb-3">
                                                                 <label class="form-label required"
@@ -556,36 +556,13 @@
                                                                         class="help-block text-danger">{{ $message }}</span>
                                                                 @enderror
                                                             </div>
-                                                        </div> --}}
+                                                        </div>
                                                         <div class="col-lg-6">
                                                             <div class="mb-3">
                                                                 <label class="form-label">{{ __('main.email') }}</label>
                                                                 <input type="email" name="email" class="form-control"
                                                                     value="{{ $setting->email }}">
                                                                 @error('email')
-                                                                    <span
-                                                                        class="help-block text-danger">{{ $message }}</span>
-                                                                @enderror
-                                                            </div>
-                                                        </div>
-                                                        <div class="col-lg-6">
-                                                            <div class="mb-3">
-                                                                <label class="form-label">{{ __('main.phone') }}</label>
-                                                                <input type="phone_no" name="phone_no"
-                                                                    class="form-control"
-                                                                    value="{{ $setting->phone_no }}">
-                                                                @error('phone_no')
-                                                                    <span
-                                                                        class="help-block text-danger">{{ $message }}</span>
-                                                                @enderror
-                                                            </div>
-                                                        </div>
-                                                        <div class="col-lg-6">
-                                                            <div class="mb-3">
-                                                                <label
-                                                                    class="form-label">{{ __('Main.office_address') }}</label>
-                                                                <textarea class="form-control" name="office_address" cols="1" rows="2">{{ $setting->address }}</textarea>
-                                                                @error('office_address')
                                                                     <span
                                                                         class="help-block text-danger">{{ $message }}</span>
                                                                 @enderror
@@ -604,6 +581,30 @@
                                                                 @enderror
                                                             </div>
                                                         </div>
+                                                        <div class="col-lg-6">
+                                                            <div class="mb-3">
+                                                                <label class="form-label">{{ __('main.phone') }}</label>
+                                                                <input type="phone_no" name="phone_no"
+                                                                    class="form-control"
+                                                                    value="{{ $setting->phone_no }}">
+                                                                @error('phone_no')
+                                                                    <span
+                                                                        class="help-block text-danger">{{ $message }}</span>
+                                                                @enderror
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-12">
+                                                            <div class="mb-3">
+                                                                <label
+                                                                    class="form-label">{{ __('Main.office_address') }}</label>
+                                                                <textarea class="form-control" name="office_address" cols="1" rows="2">{{ $setting->address }}</textarea>
+                                                                @error('office_address')
+                                                                    <span
+                                                                        class="help-block text-danger">{{ $message }}</span>
+                                                                @enderror
+                                                            </div>
+                                                        </div>
+                                                        
                                                         <div class="col-lg-12">
                                                             <div class="mb-3">
                                                                 <label class="form-label">{{ __('main.map_link') }} <span
@@ -715,8 +716,8 @@
                                                                 <div class="mb-3">
                                                                     <label
                                                                         class="form-label">{{ __('main.compatibility') }}</label>
-                                                                    <textarea class="form-control required summernote" id="summernote" name="compatibility" rows="3"
-                                                                        placeholder="{{ __('main.compatibility') }}" style="height: 120px !important;" required>{{ $setting->compatibility }}</textarea>
+                                                                    <textarea class="form-control summernote" id="summernote" name="compatibility" rows="3"
+                                                                        placeholder="{{ __('main.compatibility') }}" style="height: 120px !important;">{{ $setting->compatibility }}</textarea>
                                                                 </div>
                                                             </div>
 
@@ -724,8 +725,8 @@
                                                                 <div class="mb-3">
                                                                     <label
                                                                         class="form-label">{{ __('main.shipping_and_return') }}</label>
-                                                                    <textarea class="form-control required summernote" id="summernote" name="shipping_and_return" rows="3"
-                                                                        placeholder="{{ __('main.shipping_and_return') }}" style="height: 120px !important;" required>{{ $setting->shipping_and_return }}</textarea>
+                                                                    <textarea class="form-control summernote" id="summernote" name="shipping_and_return" rows="3"
+                                                                        placeholder="{{ __('main.shipping_and_return') }}" style="height: 120px !important;">{{ $setting->shipping_and_return }}</textarea>
                                                                 </div>
                                                             </div>
 

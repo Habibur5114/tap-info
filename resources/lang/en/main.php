@@ -672,7 +672,7 @@ return [
     'permission' => 'Permission',
     'all_admins' => 'All Admins',
     'create_role' => 'Create Role',
-    'social_login' => 'Socail Login',
+    'social_login' => 'Social Login',
     'google_settings' => 'Google Settings',
     'google_login_enable' => 'Google login Enable',
     'client_id' => 'Client ID',
@@ -738,6 +738,7 @@ return [
     'more_info' => 'More info',
     'sales' => 'Sales',
     'card_creations' => 'Card Creations',
+    'create_customer' => 'Create Customer',
     
 
 ];

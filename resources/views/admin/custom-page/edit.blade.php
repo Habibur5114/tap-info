@@ -62,7 +62,7 @@
                                             <div class="form-group">
                                                 <label for="title" class="form-lable">{{__('main.page_name')}} <span class="text-danger">*</span></label>
                                                 <input type="text" name="title" id="title" class="form-control"
-                                                    required value="{{ $row->title }}" placeholder="{{__('main.page_name')}}">
+                                                    required value="{{ old('title',$row->title) }}" placeholder="{{__('main.page_name')}}">
                                             </div>
                                         </div>
                                         <div class="col-lg-4">
@@ -76,9 +76,9 @@
                                             <div class="form-group">
                                                 <label for="status" class="form-lable">{{__('main.published_status')}}</label>
                                                 <select name="status" id="status" class="form-control">
-                                                    <option value="1" {{ $row->is_active == 1 ? 'selected' : '' }}>
+                                                    <option value="1" {{ old('status',$row->is_active) == 1 ? 'selected' : '' }}>
                                                         {{__('main.published')}}</option>
-                                                    <option value="0" {{ $row->is_active == 0 ? 'selected' : '' }}>
+                                                    <option value="0" {{ old('status',$row->is_active) == 0 ? 'selected' : '' }}>
                                                         {{__('main.unpublished')}}</option>
                                                 </select>
                                             </div>
@@ -119,7 +119,7 @@
                                             <div class="col-12">
                                                 <div class="form-group">
                                                     <label for="status" class="form-lable">{{__('main.description')}} <span class="text-danger">*</span></label>
-                                                    <textarea name="body" cols="30" rows="5" class="form-control summernote" required>{!! $row->body !!}</textarea>
+                                                    <textarea name="body" cols="30" rows="5" class="form-control summernote" required>{!! old('body',$row->body) !!}</textarea>
                                                 </div>
                                             </div>
                                         {{-- @endif --}}
@@ -130,14 +130,14 @@
                                                     <span class="text-danger">*</span> <span class="ml-2 text-info">{{ __('main.meta_title_hint') }}</span>
                                                 </label>
                                                 <input type="text" name="meta_title" id="meta_title" placeholder="{{ __('main.meta_title') }}"
-                                                    class="form-control" value="{{ $row->meta_title }}" required>
+                                                    class="form-control" value="{{ old('meta_title',$row->meta_title) }}" required>
                                             </div>
                                         </div>
                                         <div class="col-lg-6">
                                             <div class="form-group">
                                                 <label for="meta_keywords" class="form-lable">{{ __('main.meta_keywords') }} <span class="text-danger">*</span></label>
                                                 <input type="text" name="meta_keywords" id="meta_keywords" placeholder="{{ __('main.meta_keywords') }}"
-                                                    class="form-control" value="{{ $row->meta_keywords }}" required>
+                                                    class="form-control" value="{{ old('meta_keywords',$row->meta_keywords) }}" required>
                                             </div>
                                         </div>
                                         <div class="col-12">
@@ -146,13 +146,13 @@
                                                     <span class="text-danger">*</span> <span class="ml-2 text-info">{{ __('main.meta_description_hint') }}</span>
                                                 </label>
                                                 <textarea name="meta_description" cols="30" rows="5" id="{{ __('main.meta_description') }}"
-                                                    class="form-control" placeholder="Meta Description">{{$row->meta_description}}</textarea>
+                                                    class="form-control" placeholder="Meta Description">{{old('meta_description',$row->meta_description)}}</textarea>
                                             </div>
                                         </div>
 
                                         <div class="col-12 mb-3">
                                             @if(!empty($row->meta_image))
-                                            <img src="{{ asset($row->meta_image) }}" width="150" height="150" alt="First Image" class="my-2 mx-3">
+                                            <img src="{{ asset($row->meta_image) }}" width="auto" height="150" alt="First Image" class="my-2 mx-3">
                                             <br>
                                             @endif
                                             <label for="content1" class="form-lable">{{ __('main.image') }} <span class="text-info">(Preferred Size 600x600 px )</span></label>

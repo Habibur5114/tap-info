@@ -77,7 +77,7 @@ class CustomerController extends Controller
         if (is_null($this->user) || !$this->user->can('admin.customer.create')) {
             abort(403, 'Sorry !! You are Unauthorized.');
         }
-        $data['title'] = __('main.user');
+        $data['title'] = __('main.create_customer');
         $data['roles'] = Role::orderBy('name', 'asc')->get();
         return view('admin.customer.create', compact('data'));
     }

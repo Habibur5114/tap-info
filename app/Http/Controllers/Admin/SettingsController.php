@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use Carbon\Carbon;
 use DateTimeZone;
 use App\Mail\TestMail;
 use App\Models\Setting;
@@ -36,7 +37,7 @@ class SettingsController extends Controller
     {
         $data['title']  = 'main.general_settings';
         $timezonelist   = DateTimeZone::listIdentifiers(DateTimeZone::ALL);
-        $currencies     = Currency::get();
+        $currencies     = Currency::orderBy('name','asc')->get();
         $settings       = Setting::first();
         $config         = DB::table('config')->get();
 
@@ -77,7 +78,6 @@ class SettingsController extends Controller
     // Update Setting
     public function generalStore(Request $request)
     {
-        
 
         DB::beginTransaction();
         try {

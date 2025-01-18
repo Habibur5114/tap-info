@@ -147,7 +147,7 @@
                                 <div class="card-header">
                                     <div class="d-flex align-items-center justify-content-between">
                                         <div class="">
-                                            <h4 class="card-title">{{ __('main.users') }}</h4>
+                                            <h4 class="card-title">{{ __('main.customers') }}</h4>
                                         </div>
                                         <div class="">
                                             <a href="{{ route('admin.customer.index') }}"

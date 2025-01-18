@@ -290,6 +290,9 @@ if (!function_exists('getSocialIcon')) {
 if (!function_exists('getCurrencySymbol')) {
     function getCurrencySymbol($key=null)
     {
+        $config_currency = DB::table('config')->where('id',2)->first()->config_value ?? null;
+        $key = DB::table('currencies')->where('iso_code',$config_currency)->first()->id ?? null;
+
         if($key){
             return Currency::where('id', $key)->first()->symbol;
         }else{
