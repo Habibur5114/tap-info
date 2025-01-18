@@ -47,13 +47,12 @@
                             </div>
                         </div>
 
-                        <div class="col-lg-3 col-6 mb-3">
+                        {{-- <div class="col-lg-3 col-6 mb-3">
                             <div
                                 class="dash_card position-relative overflow-hidden bg-white rounded shadow-sm d-flex align-items-center justify-content-between">
                                 <div>
                                     <h3><a href="{{ route('user.card.index') }}"
                                             class="stretched-link">{{ $totalCardViews ?? 0 }}</a></h3>
-                                    {{-- <p>{{ __('main.most_viewd_cards') }}</p> --}}
                                     <p>{{ __('main.cards_total_views') }}</p>
                                 </div>
                                 <div class="icon rounded-pill">
@@ -66,7 +65,7 @@
                                     </svg>
                                 </div>
                             </div>
-                        </div>
+                        </div> --}}
 
                         <div class="col-lg-3 col-6 mb-3">
                             <div
