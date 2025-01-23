@@ -96,7 +96,7 @@
                                                             <button data-toggle="modal"
                                                                 data-target="#editModal-{{ $row->id }}"
                                                                 class="dropdown-item edit" data-id="{{ $row->id }}">
-                                                                <i class="fa-regular fa-pen-to-square"></i> Change Status
+                                                                <i class="fa-regular fa-pen-to-square"></i> {{ __('main.change_status') }}
                                                             </button>
                                                         </div>
                                                     </div>

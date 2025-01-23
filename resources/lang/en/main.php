@@ -739,6 +739,8 @@ return [
     'sales' => 'Sales',
     'card_creations' => 'Card Creations',
     'create_customer' => 'Create Customer',
+    'print' => 'Print',
+    'change_status' => 'Change Status',
     
 
 ];

@@ -221,7 +221,7 @@
                                                 <a class="btn bg-white btn-light mx-1px text-95 btn-print" href="#"
                                                     data-title="Print" onclick="window.print()">
                                                     <i class="mr-1 fa fa-print text-primary-m1 text-120 w-2"></i>
-                                                    Print
+                                                    {{ __('main.print') }}
                                                 </a>
                                                 {{-- <a class="btn bg-white btn-light mx-1px text-95 btn-print" href="#"
                                                     data-title="Print" onclick="printDiv('printableArea')">

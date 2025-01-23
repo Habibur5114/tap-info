@@ -139,13 +139,17 @@
                 max-width: 100px;
             }
         }
+
         .swal-button {
             padding: 8px 20px !important;
         }
+
         .disabled-link {
-    pointer-events: none; /* Disable clicking */
-    opacity: 0.6; /* Make the link appear disabled */
-}
+            pointer-events: none;
+            /* Disable clicking */
+            opacity: 0.6;
+            /* Make the link appear disabled */
+        }
     </style>
 @endpush
 
@@ -215,16 +219,18 @@
                                         {{-- desktop --}}
                                         <div class="d-none d-xl-inline-flex" style="column-gap: 8px;">
                                             <button type="button" class="btn btn-outline-light" data-toggle="tooltip"
-                                                data-placement="bottom" data-html="true" title="Download" id="downloadQrCodeButton">
+                                                data-placement="bottom" data-html="true" title="Download"
+                                                id="downloadQrCodeButton">
                                                 <img src="{{ asset('assets/images/icons/download.svg') }}" alt="Download">
                                             </button>
-                                            <button type="button" id="duplicate-card-btn" class="btn btn-outline-light" data-toggle="tooltip"
-                                                data-placement="bottom" data-html="true" title="Duplicate"
+                                            <button type="button" id="duplicate-card-btn" class="btn btn-outline-light"
+                                                data-toggle="tooltip" data-placement="bottom" data-html="true"
+                                                title="Duplicate"
                                                 data-url="{{ route('user.card.card.duplicate', $card->id) }}">
                                                 <img src="{{ asset('assets/images/icons/duplicate.svg') }}" alt="Duplicate">
                                             </button>
-                                            <button type="button" class="btn btn-outline-light"
-                                                data-toggle="modal" data-target="#cardTransferModal"  title="Transfer">
+                                            <button type="button" class="btn btn-outline-light" data-toggle="modal"
+                                                data-target="#cardTransferModal" title="Transfer">
                                                 <img src="{{ asset('assets/images/icons/transfer.svg') }}" alt="Transfer">
                                             </button>
 
@@ -239,14 +245,11 @@
                                                     alt="Email Signature">
                                             </button>
 
-                                            <a href="{{route('user.card.edit', $card->url_alias)}}" class="btn btn-primary about-section
-                                                 @if($card->status == 0)
-                                                    disabled-link
-                                                @endif"
-                                                @if($card->status == 0)
-                                                    data-bs-toggle="tooltip"
-                                                    title="This card is disabled and cannot be edited"
-                                                @endif>
+                                            <a href="{{ route('user.card.edit', $card->url_alias) }}"
+                                                class="btn btn-primary about-section
+                                                 @if ($card->status == 0) disabled-link @endif"
+                                                @if ($card->status == 0) data-bs-toggle="tooltip"
+                                                    title="This card is disabled and cannot be edited" @endif>
                                                 <svg class="mr-2" xmlns="http://www.w3.org/2000/svg" width="16"
                                                     height="16" viewBox="0 0 24 24" fill="none"
                                                     stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -280,7 +283,8 @@
                                                         alt="Download">
                                                     <span>Download</span>
                                                 </button>
-                                                <button type="button" id="duplicate-card-btn" class="dropdown-item" data-url="{{ route('user.card.card.duplicate', $card->id) }}">
+                                                <button type="button" id="duplicate-card-btn" class="dropdown-item"
+                                                    data-url="{{ route('user.card.card.duplicate', $card->id) }}">
                                                     <img class="mr-2"
                                                         src="{{ asset('assets/images/icons/duplicate.svg') }}"
                                                         alt="Duplicate">
@@ -326,75 +330,80 @@
                             <div class="card_tabs">
                                 {{-- <form action="{{route('user.card.cardSettings.update', $card->url_alias)}}" method="post">
                                     @csrf --}}
-                                    <div class="tab-content" id="nav-tabContent">
+                                <div class="tab-content" id="nav-tabContent">
 
-                                        {{-- share --}}
-                                        <div class="tab-pane fade show active p-4" id="nav-share-info" role="tabpanel"
-                                            aria-labelledby="nav-share-info-tab">
+                                    {{-- share --}}
+                                    <div class="tab-pane fade show active p-4" id="nav-share-info" role="tabpanel"
+                                        aria-labelledby="nav-share-info-tab">
 
-                                            <div class="card_analytics mb-4">
-                                                <div class="row">
-                                                    <div class="col-xl-8">
-                                                        <div class="row">
-                                                            <div class="col-sm-6 col-md-4 col-lg-6 col-xl-4 mb-3">
+                                        <div class="card_analytics mb-4">
+                                            <div class="row">
+                                                <div class="col-xl-8">
+                                                    <div class="row">
+                                                        <div class="col-sm-6 col-md-4 col-lg-6 col-xl-4 mb-3">
+                                                            <div
+                                                                class="analytics_card border card h-100 shadow-none border-light p-3 rounded">
                                                                 <div
-                                                                    class="analytics_card border card h-100 shadow-none border-light p-3 rounded">
-                                                                    <div
-                                                                        class="d-flex align-items-center justify-content-between mb-2">
-                                                                        <div class="name text-uppercase">Total Views</div>
-                                                                        <div class="info_tooltip">
-                                                                            <button type="button"
-                                                                                class="border-0 bg-transparent"
-                                                                                data-toggle="tooltip"
-                                                                                data-placement="bottom" data-html="true"
-                                                                                title="<strong>0 Total Views</strong><br>The total number of views received by the cards currently displayed.">
-                                                                                <img src="{{ asset('assets/images/icons/info.svg') }}"
-                                                                                    alt="Info">
-                                                                            </button>
-                                                                        </div>
+                                                                    class="d-flex align-items-center justify-content-between mb-2">
+                                                                    <div class="name text-uppercase">Total Views</div>
+                                                                    <div class="info_tooltip">
+                                                                        <button type="button"
+                                                                            class="border-0 bg-transparent"
+                                                                            data-toggle="tooltip" data-placement="bottom"
+                                                                            data-html="true"
+                                                                            title="<strong>0 Total Views</strong><br>The total number of views received by the cards currently displayed.">
+                                                                            <img src="{{ asset('assets/images/icons/info.svg') }}"
+                                                                                alt="Info">
+                                                                        </button>
                                                                     </div>
-                                                                    <div class="number">{{$card->total_view}}</div>
+                                                                </div>
+                                                                <div class="number">{{ $card->total_view }}</div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-sm-6 col-md-4 col-lg-6 col-xl-4 mb-3">
+                                                            <div
+                                                                class="analytics_card border card h-100 shadow-none border-light p-3 rounded">
+                                                                <div class="grid_h">
+                                                                    <div class="name">{{ __('main.share_via_sms') }}
+                                                                    </div>
+                                                                    <a href="javascript:void(0)"
+                                                                        class="view_all_analytics d-flex align-items-center smsShareCustom">
+                                                                        <span>{{ __('main.send_sms') }}</span>
+                                                                        <svg class="ml-2" viewBox="0 0 24 24"
+                                                                            width="16" height="16"
+                                                                            focusable="false"
+                                                                            class="chakra-icon css-1j5r502">
+                                                                            <path fill="currentColor"
+                                                                                d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z">
+                                                                            </path>
+                                                                        </svg>
+                                                                    </a>
+                                                                </div>
+
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-sm-6 col-md-4 col-lg-6 col-xl-4 mb-3">
+                                                            <div
+                                                                class="analytics_card border card h-100 shadow-none border-light p-3 rounded">
+                                                                <div class="grid_h">
+                                                                    <div class="name">{{ __('main.share_via_email') }}
+                                                                    </div>
+                                                                    <a href="javascript:void(0)"
+                                                                        class="view_all_analytics d-flex align-items-center emailShareCustom">
+                                                                        <span>{{ __('main.send_email') }}</span>
+                                                                        <svg class="ml-2" viewBox="0 0 24 24"
+                                                                            width="16" height="16"
+                                                                            focusable="false"
+                                                                            class="chakra-icon css-1j5r502">
+                                                                            <path fill="currentColor"
+                                                                                d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z">
+                                                                            </path>
+                                                                        </svg>
+                                                                    </a>
                                                                 </div>
                                                             </div>
-                                                            <div class="col-sm-6 col-md-4 col-lg-6 col-xl-4 mb-3">
-                                                                <div
-                                                                    class="analytics_card border card h-100 shadow-none border-light p-3 rounded">
-                                                                    <div class="grid_h">
-                                                                        <div class="name">{{ __('main.share_via_sms') }}</div>
-                                                                        <a href="javascript:void(0)"
-                                                                            class="view_all_analytics d-flex align-items-center smsShareCustom">
-                                                                            <span>{{ __('main.send_sms') }}</span>
-                                                                            <svg class="ml-2" viewBox="0 0 24 24"
-                                                                                width="16" height="16" focusable="false"
-                                                                                class="chakra-icon css-1j5r502">
-                                                                                <path fill="currentColor"
-                                                                                    d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z">
-                                                                                </path>
-                                                                            </svg>
-                                                                        </a>
-                                                                    </div>
-
-                                                                </div>
-                                                            </div>
-                                                            <div class="col-sm-6 col-md-4 col-lg-6 col-xl-4 mb-3">
-                                                                <div
-                                                                    class="analytics_card border card h-100 shadow-none border-light p-3 rounded">
-                                                                    <div class="grid_h">
-                                                                        <div class="name">{{ __('main.share_via_email') }}</div>
-                                                                        <a href="javascript:void(0)"
-                                                                            class="view_all_analytics d-flex align-items-center emailShareCustom">
-                                                                            <span>{{ __('main.send_email') }}</span>
-                                                                            <svg class="ml-2" viewBox="0 0 24 24"
-                                                                                width="16" height="16" focusable="false"
-                                                                                class="chakra-icon css-1j5r502">
-                                                                                <path fill="currentColor"
-                                                                                    d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z">
-                                                                                </path>
-                                                                            </svg>
-                                                                        </a>  
-                                                                </div>                                                             </div>
-                                                            </div>
-                                                            {{-- <div class="col-sm-6 col-md-4 col-lg-6 col-xl-4 mb-3">
+                                                        </div>
+                                                        {{-- <div class="col-sm-6 col-md-4 col-lg-6 col-xl-4 mb-3">
                                                                 <div
                                                                     class="analytics_card border card h-100 shadow-none border-light p-3 rounded">
                                                                     <div
@@ -435,62 +444,62 @@
                                                                     <div class="number">0</div>
                                                                 </div>
                                                             </div> --}}
-                                                        </div>
                                                     </div>
-                                                    <div class="col-xl-4 mb-3">
-                                                        <div
-                                                            class="analytics_card border card h-100 shadow-none border-light p-3 rounded">
-                                                            <div class="grid_h">
-                                                                <div class="name">View all analytics</div>
-                                                                <a href="{{ route('user.dashboard') }}"
-                                                                    class="view_all_analytics d-flex align-items-center">
-                                                                    <span>Go to Dashbaord</span>
-                                                                    <svg class="ml-2" viewBox="0 0 24 24"
-                                                                        width="16" height="16" focusable="false"
-                                                                        class="chakra-icon css-1j5r502">
-                                                                        <path fill="currentColor"
-                                                                            d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z">
-                                                                        </path>
-                                                                    </svg>
-                                                                </a>
-                                                            </div>
+                                                </div>
+                                                <div class="col-xl-4 mb-3">
+                                                    <div
+                                                        class="analytics_card border card h-100 shadow-none border-light p-3 rounded">
+                                                        <div class="grid_h">
+                                                            <div class="name">View all analytics</div>
+                                                            <a href="{{ route('user.dashboard') }}"
+                                                                class="view_all_analytics d-flex align-items-center">
+                                                                <span>Go to Dashbaord</span>
+                                                                <svg class="ml-2" viewBox="0 0 24 24" width="16"
+                                                                    height="16" focusable="false"
+                                                                    class="chakra-icon css-1j5r502">
+                                                                    <path fill="currentColor"
+                                                                        d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z">
+                                                                    </path>
+                                                                </svg>
+                                                            </a>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
+                                        </div>
 
-                                            <div class="card_share_wrap mb-4">
-                                                <div class="row d-flex align-items-center">
-                                                    <div class="col-md-6 col-lg-12 col-xl-6">
-                                                        <div class="qr_code text-center">
-                                                            <div
-                                                                class="qr_code_preview mb-2 position-relative overflow-hidden" id="qrCodeContainer">
-                                                                {!! QrCode::size(180)->generate(route('card.preview', $card->url_alias)) !!}
-                                                                {{-- <a href="#" class="stretched-link">
+                                        <div class="card_share_wrap mb-4">
+                                            <div class="row d-flex align-items-center">
+                                                <div class="col-md-6 col-lg-12 col-xl-6">
+                                                    <div class="qr_code text-center">
+                                                        <div class="qr_code_preview mb-2 position-relative overflow-hidden"
+                                                            id="qrCodeContainer">
+                                                            {!! QrCode::size(180)->generate(route('card.preview', $card->url_alias)) !!}
+                                                            {{-- <a href="#" class="stretched-link">
                                                                 </a> --}}
-                                                            </div>
-                                                            <p class="m-0">Scan or click to preview</p>
                                                         </div>
+                                                        <p class="m-0">Scan or click to preview</p>
                                                     </div>
-                                                    <div class="col-md-6 col-lg-12 col-xl-6">
+                                                </div>
+                                                <div class="col-md-6 col-lg-12 col-xl-6">
 
-                                                        <div class=" p-3 p-lg-5">
-                                                            <div class="card_share text-center">
-                                                                <h5 class="title mb-3">Share your card</h5>
-                                                                <button type="button" class="btn btn-light"
-                                                                    id="copy-link-btn"
-                                                                    data-url="{{ route('card.preview', $card->url_alias) }}"
-                                                                    style="max-width:200px;"  @if ($card->status == 0) disabled title="This card is inactive and cannot be shared." @endif>
-                                                                    <svg viewBox="0 0 24 24" width="15"
-                                                                        focusable="false" class="chakra-icon css-onkibi"
-                                                                        aria-hidden="true">
-                                                                        <path fill="currentColor"
-                                                                            d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z">
-                                                                        </path>
-                                                                    </svg>
-                                                                    Copy Link
-                                                                </button>
-                                                                {{-- <div class="mt-4 mb-2">
+                                                    <div class=" p-3 p-lg-5">
+                                                        <div class="card_share text-center">
+                                                            <h5 class="title mb-3">Share your card</h5>
+                                                            <button type="button" class="btn btn-light"
+                                                                id="copy-link-btn"
+                                                                data-url="{{ route('card.preview', $card->url_alias) }}"
+                                                                style="max-width:200px;"
+                                                                @if ($card->status == 0) disabled title="This card is inactive and cannot be shared." @endif>
+                                                                <svg viewBox="0 0 24 24" width="15" focusable="false"
+                                                                    class="chakra-icon css-onkibi" aria-hidden="true">
+                                                                    <path fill="currentColor"
+                                                                        d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z">
+                                                                    </path>
+                                                                </svg>
+                                                                Copy Link
+                                                            </button>
+                                                            {{-- <div class="mt-4 mb-2">
                                                                     <span class="divider">Or share by</span>
                                                                 </div>
                                                                 <button type="button" class="btn btn-light emailShare">
@@ -503,213 +512,204 @@
                                                                     </svg>
                                                                     Email
                                                                 </button> --}}
-                                                            </div>
-
-                                                            <div class="card_email_form" style="display: none">
-                                                                <h5 class="title mb-3">Email your card</h5>
-                                                                {{-- <form action="#" method="post"> --}}
-                                                                    <div class="row">
-                                                                        <div class="col-md-6">
-                                                                            <div class="form-group">
-                                                                                <input type="text" name="email_name"
-                                                                                    id="name"
-                                                                                    class="form-control"
-                                                                                    placeholder="Name">
-                                                                            </div>
-                                                                        </div>
-                                                                        <div class="col-md-6">
-                                                                            <div class="form-group">
-                                                                                <input type="email" name="email"
-                                                                                    id="email"
-                                                                                    class="form-control"
-                                                                                    placeholder="Email">
-                                                                            </div>
-                                                                        </div>
-                                                                        <div class="col-12">
-                                                                            <div class="form-group">
-                                                                                <textarea name="message" class="form-control" id="message" cols="30" rows="3"
-                                                                                    placeholder="Message (optional)"></textarea>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-
-                                                                    <div
-                                                                        class="d-flex align-items-center justify-content-between">
-                                                                        <div class="">
-                                                                            <button type="button"
-                                                                                class="btn btn-light back-btn">
-                                                                                <svg xmlns="http://www.w3.org/2000/svg"
-                                                                                    width="15" height="15"
-                                                                                    viewBox="0 0 24 24" fill="none"
-                                                                                    stroke="currentColor" stroke-width="2"
-                                                                                    stroke-linecap="round"
-                                                                                    stroke-linejoin="round"
-                                                                                    class="lucide lucide-chevron-left">
-                                                                                    <path d="m15 18-6-6 6-6" />
-                                                                                </svg>
-                                                                                Go back
-                                                                            </button>
-                                                                        </div>
-                                                                        <div class="">
-                                                                            <button type="submit"
-                                                                                class="btn btn-primary">
-                                                                                Send
-                                                                                <svg xmlns="http://www.w3.org/2000/svg"
-                                                                                    width="15" height="15"
-                                                                                    viewBox="0 0 24 24" fill="none"
-                                                                                    stroke="currentColor" stroke-width="2"
-                                                                                    stroke-linecap="round"
-                                                                                    stroke-linejoin="round"
-                                                                                    class="lucide lucide-send">
-                                                                                    <path
-                                                                                        d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" />
-                                                                                    <path d="m21.854 2.147-10.94 10.939" />
-                                                                                </svg>
-                                                                            </button>
-                                                                        </div>
-                                                                    </div>
-
-                                                                {{-- </form> --}}
-                                                            </div>
                                                         </div>
-                                                    </div>
-                                                </div>
-                                            </div>
 
+                                                        <div class="card_email_form" style="display: none">
+                                                            <h5 class="title mb-3">Email your card</h5>
+                                                            {{-- <form action="#" method="post"> --}}
+                                                            <div class="row">
+                                                                <div class="col-md-6">
+                                                                    <div class="form-group">
+                                                                        <input type="text" name="email_name"
+                                                                            id="name" class="form-control"
+                                                                            placeholder="Name">
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-md-6">
+                                                                    <div class="form-group">
+                                                                        <input type="email" name="email"
+                                                                            id="email" class="form-control"
+                                                                            placeholder="Email">
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-12">
+                                                                    <div class="form-group">
+                                                                        <textarea name="message" class="form-control" id="message" cols="30" rows="3"
+                                                                            placeholder="Message (optional)"></textarea>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
 
-                                            <div class="row">
-                                                <div class="col-md-6 col-lg-12 col-xl-6">
-                                                    <div
-                                                        class="analytics_card border card m-0 h-100 shadow-none border-light rounded">
-                                                        <div class="row d-flex align-items-center">
-                                                            <div class="col-sm-8">
-                                                                <div class="p-3">
-                                                                    <div class="grid_h">
-                                                                        <div class="name">
-                                                                            <span>Your QR Code
-                                                                            </span>
-                                                                            <p>
-                                                                                Have someone scan your QR Code from their
-                                                                                phone!
-                                                                                This works best with the Taponlink mobile
-                                                                                app!
-                                                                            </p>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="">
-                                                                        <a href="#" class="app_btn mr-2">
-                                                                            <svg viewBox="0 0 24 24" width="12"
-                                                                                focusable="false"
-                                                                                class="chakra-icon css-onkibi"
-                                                                                aria-hidden="true">
-                                                                                <g fill="none" stroke="currentColor"
-                                                                                    stroke-linecap="round"
-                                                                                    stroke-width="2">
-                                                                                    <path
-                                                                                        d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6">
-                                                                                    </path>
-                                                                                    <path d="M15 3h6v6"></path>
-                                                                                    <path d="M10 14L21 3"></path>
-                                                                                </g>
-                                                                            </svg>
-                                                                            App Store
-                                                                        </a>
-                                                                        <a href="#" class="app_btn">
-                                                                            <svg viewBox="0 0 24 24" width="12"
-                                                                                focusable="false"
-                                                                                class="chakra-icon css-onkibi"
-                                                                                aria-hidden="true">
-                                                                                <g fill="none" stroke="currentColor"
-                                                                                    stroke-linecap="round"
-                                                                                    stroke-width="2">
-                                                                                    <path
-                                                                                        d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6">
-                                                                                    </path>
-                                                                                    <path d="M15 3h6v6"></path>
-                                                                                    <path d="M10 14L21 3"></path>
-                                                                                </g>
-                                                                            </svg>
-                                                                            Play Store
-                                                                        </a>
-                                                                    </div>
+                                                            <div class="d-flex align-items-center justify-content-between">
+                                                                <div class="">
+                                                                    <button type="button" class="btn btn-light back-btn">
+                                                                        <svg xmlns="http://www.w3.org/2000/svg"
+                                                                            width="15" height="15"
+                                                                            viewBox="0 0 24 24" fill="none"
+                                                                            stroke="currentColor" stroke-width="2"
+                                                                            stroke-linecap="round" stroke-linejoin="round"
+                                                                            class="lucide lucide-chevron-left">
+                                                                            <path d="m15 18-6-6 6-6" />
+                                                                        </svg>
+                                                                        Go back
+                                                                    </button>
+                                                                </div>
+                                                                <div class="">
+                                                                    <button type="submit" class="btn btn-primary">
+                                                                        Send
+                                                                        <svg xmlns="http://www.w3.org/2000/svg"
+                                                                            width="15" height="15"
+                                                                            viewBox="0 0 24 24" fill="none"
+                                                                            stroke="currentColor" stroke-width="2"
+                                                                            stroke-linecap="round" stroke-linejoin="round"
+                                                                            class="lucide lucide-send">
+                                                                            <path
+                                                                                d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" />
+                                                                            <path d="m21.854 2.147-10.94 10.939" />
+                                                                        </svg>
+                                                                    </button>
                                                                 </div>
                                                             </div>
-                                                            <div class="col-sm-4">
-                                                                <div class="text-center">
-                                                                    <img src="{{ asset('assets/app-promo.png') }}"
-                                                                        class="img-fluid" alt="app-promo">
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="col-md-6 col-lg-12 col-xl-6">
-                                                    <div
-                                                        class="analytics_card border card m-0 h-100 shadow-none border-light rounded">
-                                                        <div class="row d-flex align-items-center">
-                                                            <div class="col-sm-8">
-                                                                <div class="p-3">
-                                                                    <div class="grid_h">
-                                                                        <div class="name">
-                                                                            <span>Your Brand Toolkit</span>
-                                                                            <p>
-                                                                                There are so many ways to leverage your
-                                                                                card.
-                                                                                Create an Email Signature or a Virtual
-                                                                                Background!
-                                                                            </p>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="">
-                                                                        <a href="#" class="app_btn mr-2">
-                                                                            <svg viewBox="0 0 20 20" width="12"
-                                                                                focusable="false"
-                                                                                class="chakra-icon css-onkibi"
-                                                                                aria-hidden="true">
-                                                                                <path
-                                                                                    d="M16.0708 4H3.56342C2.70354 4 2.00782 4.70354 2.00782 5.56342L2 14.944C2 15.8038 2.70354 16.5074 3.56342 16.5074H16.0708C16.9307 16.5074 17.6342 15.8038 17.6342 14.944V5.56342C17.6342 4.70354 16.9307 4 16.0708 4ZM15.7581 7.32227L10.2314 10.7774C9.98127 10.9338 9.65295 10.9338 9.4028 10.7774L3.87611 7.32227C3.68068 7.1972 3.56342 6.98614 3.56342 6.75944C3.56342 6.23569 4.13407 5.92301 4.57965 6.19661L9.81711 9.47198L15.0546 6.19661C15.5001 5.92301 16.0708 6.23569 16.0708 6.75944C16.0708 6.98614 15.9535 7.1972 15.7581 7.32227Z"
-                                                                                    fill="currentColor"></path>
-                                                                            </svg>
-                                                                            Email Signatures
-                                                                        </a>
-                                                                        <a href="#" class="app_btn">
-                                                                            <svg viewBox="0 0 20 20" width="12"
-                                                                                focusable="false"
-                                                                                class="chakra-icon css-onkibi"
-                                                                                aria-hidden="true">
-                                                                                <path clip-rule="evenodd"
-                                                                                    d="M1.66675 3.33342C1.66675 2.41294 2.41294 1.66675 3.33341 1.66675H16.6667C17.5872 1.66675 18.3334 2.41294 18.3334 3.33341V16.6667C18.3334 17.5872 17.5872 18.3334 16.6667 18.3334H3.33342C2.41294 18.3334 1.66675 17.5872 1.66675 16.6667V3.33342ZM4.16675 13.3334V15.8334H8.75008L11.6667 12.5001L8.59473 9.08673C8.24361 8.69659 7.62359 8.7243 7.30866 9.1442L4.16675 13.3334ZM10.4167 15.8334H15.8334V13.7501L14.7801 12.4334C14.4588 12.0318 13.854 12.0142 13.5099 12.3965L10.4167 15.8334Z"
-                                                                                    fill="currentColor"
-                                                                                    fill-rule="evenodd">
-                                                                                </path>
-                                                                            </svg>
-                                                                            Virtual Backgrounds
-                                                                        </a>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                            <div class="col-sm-4">
-                                                                <div class="text-center">
-                                                                    <img src="{{ asset('assets/brand-promo.png') }}"
-                                                                        class="img-fluid" alt="brand-promo">
-                                                                </div>
-                                                            </div>
+
+                                                            {{-- </form> --}}
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
 
-                                        {{-- setting --}}
-                                        <div class="tab-pane fade" id="nav-setting" role="tabpanel"
-                                            aria-labelledby="nav-setting-tab">
-                                            <div class="p-4">
-                                                <div class="pb-3">
-                                                    <h5 class="heading mb-2">Design</h5>
-                                                    <p class="mb-0 text-sm text-muted">Edit the details of this card.</p>
-                                                    <hr class="divider mt-4">
+
+                                        <div class="row">
+                                            <div class="col-md-6 col-lg-12 col-xl-6">
+                                                <div
+                                                    class="analytics_card border card m-0 h-100 shadow-none border-light rounded">
+                                                    <div class="row d-flex align-items-center">
+                                                        <div class="col-sm-8">
+                                                            <div class="p-3">
+                                                                <div class="grid_h">
+                                                                    <div class="name">
+                                                                        <span>Your QR Code
+                                                                        </span>
+                                                                        <p>
+                                                                            Have someone scan your QR Code from their
+                                                                            phone!
+                                                                            This works best with the Taponlink mobile
+                                                                            app!
+                                                                        </p>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="">
+                                                                    <a href="#" class="app_btn mr-2">
+                                                                        <svg viewBox="0 0 24 24" width="12"
+                                                                            focusable="false"
+                                                                            class="chakra-icon css-onkibi"
+                                                                            aria-hidden="true">
+                                                                            <g fill="none" stroke="currentColor"
+                                                                                stroke-linecap="round" stroke-width="2">
+                                                                                <path
+                                                                                    d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6">
+                                                                                </path>
+                                                                                <path d="M15 3h6v6"></path>
+                                                                                <path d="M10 14L21 3"></path>
+                                                                            </g>
+                                                                        </svg>
+                                                                        App Store
+                                                                    </a>
+                                                                    <a href="#" class="app_btn">
+                                                                        <svg viewBox="0 0 24 24" width="12"
+                                                                            focusable="false"
+                                                                            class="chakra-icon css-onkibi"
+                                                                            aria-hidden="true">
+                                                                            <g fill="none" stroke="currentColor"
+                                                                                stroke-linecap="round" stroke-width="2">
+                                                                                <path
+                                                                                    d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6">
+                                                                                </path>
+                                                                                <path d="M15 3h6v6"></path>
+                                                                                <path d="M10 14L21 3"></path>
+                                                                            </g>
+                                                                        </svg>
+                                                                        Play Store
+                                                                    </a>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-sm-4">
+                                                            <div class="text-center">
+                                                                <img src="{{ asset('assets/app-promo.png') }}"
+                                                                    class="img-fluid" alt="app-promo">
+                                                            </div>
+                                                        </div>
+                                                    </div>
                                                 </div>
-                                            <form action="{{route('user.card.cardSettings.update', $card->url_alias)}}" method="post" id="card_name_settings form">
+                                            </div>
+                                            <div class="col-md-6 col-lg-12 col-xl-6">
+                                                <div
+                                                    class="analytics_card border card m-0 h-100 shadow-none border-light rounded">
+                                                    <div class="row d-flex align-items-center">
+                                                        <div class="col-sm-8">
+                                                            <div class="p-3">
+                                                                <div class="grid_h">
+                                                                    <div class="name">
+                                                                        <span>Your Brand Toolkit</span>
+                                                                        <p>
+                                                                            There are so many ways to leverage your
+                                                                            card.
+                                                                            Create an Email Signature or a Virtual
+                                                                            Background!
+                                                                        </p>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="">
+                                                                    <a href="#" class="app_btn mr-2">
+                                                                        <svg viewBox="0 0 20 20" width="12"
+                                                                            focusable="false"
+                                                                            class="chakra-icon css-onkibi"
+                                                                            aria-hidden="true">
+                                                                            <path
+                                                                                d="M16.0708 4H3.56342C2.70354 4 2.00782 4.70354 2.00782 5.56342L2 14.944C2 15.8038 2.70354 16.5074 3.56342 16.5074H16.0708C16.9307 16.5074 17.6342 15.8038 17.6342 14.944V5.56342C17.6342 4.70354 16.9307 4 16.0708 4ZM15.7581 7.32227L10.2314 10.7774C9.98127 10.9338 9.65295 10.9338 9.4028 10.7774L3.87611 7.32227C3.68068 7.1972 3.56342 6.98614 3.56342 6.75944C3.56342 6.23569 4.13407 5.92301 4.57965 6.19661L9.81711 9.47198L15.0546 6.19661C15.5001 5.92301 16.0708 6.23569 16.0708 6.75944C16.0708 6.98614 15.9535 7.1972 15.7581 7.32227Z"
+                                                                                fill="currentColor"></path>
+                                                                        </svg>
+                                                                        Email Signatures
+                                                                    </a>
+                                                                    <a href="#" class="app_btn">
+                                                                        <svg viewBox="0 0 20 20" width="12"
+                                                                            focusable="false"
+                                                                            class="chakra-icon css-onkibi"
+                                                                            aria-hidden="true">
+                                                                            <path clip-rule="evenodd"
+                                                                                d="M1.66675 3.33342C1.66675 2.41294 2.41294 1.66675 3.33341 1.66675H16.6667C17.5872 1.66675 18.3334 2.41294 18.3334 3.33341V16.6667C18.3334 17.5872 17.5872 18.3334 16.6667 18.3334H3.33342C2.41294 18.3334 1.66675 17.5872 1.66675 16.6667V3.33342ZM4.16675 13.3334V15.8334H8.75008L11.6667 12.5001L8.59473 9.08673C8.24361 8.69659 7.62359 8.7243 7.30866 9.1442L4.16675 13.3334ZM10.4167 15.8334H15.8334V13.7501L14.7801 12.4334C14.4588 12.0318 13.854 12.0142 13.5099 12.3965L10.4167 15.8334Z"
+                                                                                fill="currentColor" fill-rule="evenodd">
+                                                                            </path>
+                                                                        </svg>
+                                                                        Virtual Backgrounds
+                                                                    </a>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-sm-4">
+                                                            <div class="text-center">
+                                                                <img src="{{ asset('assets/brand-promo.png') }}"
+                                                                    class="img-fluid" alt="brand-promo">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {{-- setting --}}
+                                    <div class="tab-pane fade" id="nav-setting" role="tabpanel"
+                                        aria-labelledby="nav-setting-tab">
+                                        <div class="p-4">
+                                            <div class="pb-3">
+                                                <h5 class="heading mb-2">Design</h5>
+                                                <p class="mb-0 text-sm text-muted">Edit the details of this card.</p>
+                                                <hr class="divider mt-4">
+                                            </div>
+                                            <form action="{{ route('user.card.cardSettings.update', $card->url_alias) }}"
+                                                method="post" id="card_name_settings form">
                                                 @csrf
                                                 <div class="py-3">
                                                     <div class="row d-flex align-items-center">
@@ -721,7 +721,8 @@
                                                             </p>
                                                         </div>
                                                         <div class="col-md-4 col-lg-12 col-xl-5">
-                                                            <input type="text" name="card_name"  value="{{$card->card_name}}" id="card_name"
+                                                            <input type="text" name="card_name"
+                                                                value="{{ $card->card_name }}" id="card_name"
                                                                 class="form-control">
                                                         </div>
                                                     </div>
@@ -828,7 +829,9 @@
                                                         <div class="col-md-4 col-lg-12 col-xl-5">
                                                             <div class="">
                                                                 <input type="text" name="personalized_link"
-                                                                    class="form-control mb-2" value="{{$card->url_alias }}" id="personalized_link">
+                                                                    class="form-control mb-2"
+                                                                    value="{{ $card->url_alias }}"
+                                                                    id="personalized_link">
                                                                 <p class="text-muted text-sm m-0">
                                                                     https://taponlink.com/XXXXXX-XXXX-XXXX-XXXX-XXXXXXXX
                                                                 </p>
@@ -860,7 +863,9 @@
                                                             <div class="custom-control custom-switch shadow-none">
                                                                 <input type="checkbox" name="pause_card"
                                                                     class="custom-control-input shadow-none"
-                                                                    value="1" {{$card->status == 0 ? 'checked' : ''}} id="pause_card">
+                                                                    value="1"
+                                                                    {{ $card->status == 0 ? 'checked' : '' }}
+                                                                    id="pause_card">
                                                                 <label class="custom-control-label"
                                                                     for="pause_card"></label>
                                                             </div>
@@ -869,50 +874,50 @@
                                                     <hr class="divider mt-4">
                                                 </div>
                                             </form>
-                                                {{-- delete card --}}
-                                                <div class="py-3">
-                                                    <div class="row d-flex align-items-center">
-                                                        <div
-                                                            class="col-md-7 col-lg-12 col-xl-5 mb-3 mb-md-0 mb-lg-3 mb-xl-0">
-                                                            <h5 class="heading mb-2">Delete</h5>
-                                                            <p class="mb-0 text-sm text-muted">Delete this card
-                                                                permanently.
-                                                            </p>
-                                                        </div>
-                                                        <div class="col-md-4 col-lg-12 col-xl-5">
-                                                            <a href="#" class="btn btn-danger px-4 delete-card-btn" data-card-id="{{ $card->id }}"
-                                                                data-url="{{ route('user.card.destroy', $card->id) }}">
-                                                                <svg xmlns="http://www.w3.org/2000/svg" width="18"
-                                                                    height="18" viewBox="0 0 24 24" fill="none"
-                                                                    stroke="currentColor" stroke-width="2"
-                                                                    stroke-linecap="round" stroke-linejoin="round"
-                                                                    class="lucide lucide-trash-2">
-                                                                    <path d="M3 6h18" />
-                                                                    <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
-                                                                    <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
-                                                                    <line x1="10" x2="10" y1="11"
-                                                                        y2="17" />
-                                                                    <line x1="14" x2="14" y1="11"
-                                                                        y2="17" />
-                                                                </svg>
-                                                                Delete
-                                                            </a>
-                                                        </div>
+                                            {{-- delete card --}}
+                                            <div class="py-3">
+                                                <div class="row d-flex align-items-center">
+                                                    <div class="col-md-7 col-lg-12 col-xl-5 mb-3 mb-md-0 mb-lg-3 mb-xl-0">
+                                                        <h5 class="heading mb-2">Delete</h5>
+                                                        <p class="mb-0 text-sm text-muted">Delete this card
+                                                            permanently.
+                                                        </p>
                                                     </div>
-                                                    <hr class="divider mt-4">
+                                                    <div class="col-md-4 col-lg-12 col-xl-5">
+                                                        <a href="#" class="btn btn-danger px-4 delete-card-btn"
+                                                            data-card-id="{{ $card->id }}"
+                                                            data-url="{{ route('user.card.destroy', $card->id) }}">
+                                                            <svg xmlns="http://www.w3.org/2000/svg" width="18"
+                                                                height="18" viewBox="0 0 24 24" fill="none"
+                                                                stroke="currentColor" stroke-width="2"
+                                                                stroke-linecap="round" stroke-linejoin="round"
+                                                                class="lucide lucide-trash-2">
+                                                                <path d="M3 6h18" />
+                                                                <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+                                                                <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+                                                                <line x1="10" x2="10" y1="11"
+                                                                    y2="17" />
+                                                                <line x1="14" x2="14" y1="11"
+                                                                    y2="17" />
+                                                            </svg>
+                                                            Delete
+                                                        </a>
+                                                    </div>
                                                 </div>
+                                                <hr class="divider mt-4">
                                             </div>
                                         </div>
                                     </div>
-                                    {{-- save button --}}
-                                    <div class="tab-pane fade show active" id="nav-setting" role="tabpanel"
-                                        aria-labelledby="nav-setting-tab">
-                                        <div
-                                            class="card_fixed_btn bg-white py-3 pr-5 justify-content-end d-flex z-3 position-relative">
-                                            {{-- <button type="button" class="btn btn-light mr-4">Cancel</button> --}}
-                                            <button type="submit" id="saveButton" class="btn btn-primary">Save</button>
-                                        </div>
+                                </div>
+                                {{-- save button --}}
+                                <div class="tab-pane fade show active" id="nav-setting" role="tabpanel"
+                                    aria-labelledby="nav-setting-tab">
+                                    <div
+                                        class="card_fixed_btn bg-white py-3 pr-5 justify-content-end d-flex z-3 position-relative">
+                                        {{-- <button type="button" class="btn btn-light mr-4">Cancel</button> --}}
+                                        <button type="submit" id="saveButton" class="btn btn-primary">Save</button>
                                     </div>
+                                </div>
                                 {{-- </form> --}}
                             </div>
                         </div>
@@ -925,7 +930,8 @@
 
 
     <!-- Modal -->
-    <div class="modal fade" id="cardTransferModal" tabindex="-1" role="dialog" aria-labelledby="cardTransferModalLabel" aria-hidden="true">
+    <div class="modal fade" id="cardTransferModal" tabindex="-1" role="dialog"
+        aria-labelledby="cardTransferModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document">
             <div class="modal-content">
                 <div class="modal-header">
@@ -935,36 +941,40 @@
                     </button>
                 </div>
                 <div class="modal-body">
-                <form action="{{route('user.card.transfer', $card->id)}}" method="post">
-                    @csrf
-                    <div class="alert alert-light d-flex align-items-center" role="alert">
-                        <div class="">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-info">
-                                <circle cx="12" cy="12" r="10"/>
-                                <path d="M12 16v-4"/><path d="M12 8h.01"/>
-                            </svg>
+                    <form action="{{ route('user.card.transfer', $card->id) }}" method="post">
+                        @csrf
+                        <div class="alert alert-light d-flex align-items-center" role="alert">
+                            <div class="">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-info">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <path d="M12 16v-4" />
+                                    <path d="M12 8h.01" />
+                                </svg>
+                            </div>
+                            <div class="mx-3">
+                                <small>
+                                    {{ __('main.transfer_note_modal') }}
+                                </small>
+                            </div>
                         </div>
-                        <div class="mx-3">
-                            <small>
-                                {{__('main.transfer_note_modal')}}
-                            </small>
+                        <div>
+                            <small>{{ __('main.enter_an_email_to_transfer_this_card') }}</small>
                         </div>
-                    </div>
-                    <div>
-                        <small>{{__('main.enter_an_email_to_transfer_this_card')}}</small>
-                    </div>
-                    <hr>
+                        <hr>
 
                         <div class="form-group">
-                            <label for="emailInput">{{__('main.email')}}</label>
-                            <input type="email" class="form-control" name="email" value="{{old('email')}}" id="emailInput" placeholder="{{__('main.enter_email_address')}}">
+                            <label for="emailInput">{{ __('main.email') }}</label>
+                            <input type="email" class="form-control" name="email" value="{{ old('email') }}"
+                                id="emailInput" placeholder="{{ __('main.enter_email_address') }}">
                         </div>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-dismiss="modal">{{__('main.close')}}</button>
-                        <button type="submit" class="btn btn-primary">{{__('main.transfer')}}</button>
-                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary"
+                        data-dismiss="modal">{{ __('main.close') }}</button>
+                    <button type="submit" class="btn btn-primary">{{ __('main.transfer') }}</button>
+                </div>
                 </form>
             </div>
         </div>
@@ -980,12 +990,12 @@
         crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
     <script>
-        $(document).on('click', '#saveButton', function () {
+        $(document).on('click', '#saveButton', function() {
             $('#card_name_settings\\ form').submit();
         });
     </script>
     <script>
-        $(document).on('click', '.delete-card-btn', function (e) {
+        $(document).on('click', '.delete-card-btn', function(e) {
             e.preventDefault();
 
             const url = $(this).data('url');
@@ -1004,12 +1014,12 @@
                         headers: {
                             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
                         },
-                        success: function (response) {
+                        success: function(response) {
                             swal("Deleted!", response.message, "success").then(() => {
                                 window.location.href = '/user/card';
                             });
                         },
-                        error: function () {
+                        error: function() {
                             swal("Error!", "An unexpected error occurred.", "error");
                         }
                     });
@@ -1017,7 +1027,7 @@
             });
         });
 
-        $(document).on('click', '#duplicate-card-btn', function (e) {
+        $(document).on('click', '#duplicate-card-btn', function(e) {
             e.preventDefault();
 
             const url = $(this).data('url');
@@ -1037,25 +1047,25 @@
                         data: {
                             _token: $('meta[name="csrf-token"]').attr('content'),
                         },
-                        success: function (response) {
+                        success: function(response) {
                             if (response.message === 'Card duplicated successfully') {
-                                swal("Duplicated!", "The card has been duplicated successfully.", "success").then(() => {
-                                    location.reload();
-                                });
+                                swal("Duplicated!",
+                                        "The card has been duplicated successfully.", "success")
+                                    .then(() => {
+                                        location.reload();
+                                    });
                             } else {
-                                swal("Error!", "An error occurred while duplicating the card.", "error");
+                                swal("Error!", "An error occurred while duplicating the card.",
+                                    "error");
                             }
                         },
-                        error: function () {
+                        error: function() {
                             swal("Error!", "An unexpected error occurred.", "error");
                         }
                     });
                 }
             });
         });
-
-
-
     </script>
 
 
@@ -1071,20 +1081,21 @@
             // Optional: Toast notification or alert
             alert('Copied');
         }
-        $(document).ready(function () {
-            $('#copy-link-btn').on('click', function () {
+        $(document).ready(function() {
+            $('#copy-link-btn').on('click', function() {
                 var url = $(this).data('url');
 
-                navigator.clipboard.writeText(url).then(function () {
-                    swal("Success!", "The card preview link has been copied to your clipboard.", "success");
-                }).catch(function (error) {
+                navigator.clipboard.writeText(url).then(function() {
+                    swal("Success!", "The card preview link has been copied to your clipboard.",
+                        "success");
+                }).catch(function(error) {
                     swal("Error!", "Failed to copy the link. Please try again.", "error");
                 });
             });
         });
         // QR code download
         $("#downloadQrCodeButton").on("click", function() {
-            var qrCodeSvg = $("#qrCodeContainer svg");  // Get the SVG element generated by QrCode::generate()
+            var qrCodeSvg = $("#qrCodeContainer svg"); // Get the SVG element generated by QrCode::generate()
 
             if (qrCodeSvg.length) {
                 // Convert the SVG to PNG using canvas
@@ -1094,22 +1105,46 @@
 
                 var img = new Image();
                 img.onload = function() {
-                    canvas.width = img.width;
-                    canvas.height = img.height;
-                    ctx.drawImage(img, 0, 0);
+                    const padding = 20; // Add padding for the outline
+                    const outlineWidth = 5; // Outline width
+
+                    // Set canvas dimensions with padding
+                    canvas.width = img.width + padding * 2;
+                    canvas.height = img.height + padding * 2;
+
+                    // Draw white background
+                    ctx.fillStyle = "white";
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                    // Draw the outline
+                    ctx.strokeStyle = "black"; // Outline color
+                    ctx.lineWidth = outlineWidth;
+                    ctx.strokeRect(
+                        padding - outlineWidth / 2,
+                        padding - outlineWidth / 2,
+                        img.width + outlineWidth,
+                        img.height + outlineWidth
+                    );
+
+                    // Draw the QR code
+                    ctx.drawImage(img, padding, padding);
+
+                    // Convert canvas to PNG URL
                     var pngUrl = canvas.toDataURL("image/png");
 
                     // Create a link element to trigger the download
-                    var link = document.createElement('a');
+                    var link = document.createElement("a");
                     link.href = pngUrl;
-                    link.download = 'qr_code.png';  // Set the name of the downloaded file
-                    link.click();  // Simulate a click to trigger the download
+                    link.download = "qr_code.png"; // Set the name of the downloaded file
+                    link.click(); // Simulate a click to trigger the download
                 };
-                img.src = 'data:image/svg+xml;base64,' + btoa(svgData);  // Convert the SVG string to a base64 data URL
+                img.src = "data:image/svg+xml;base64," + btoa(
+                svgData); // Convert the SVG string to a base64 data URL
             } else {
                 alert("QR code not found.");
             }
         });
+
 
 
 
@@ -1195,14 +1230,15 @@
                 var url = '{{ config('app.url') }}/{{ $card->url_alias }}';
                 var subject = 'Check out this link';
                 var body = 'Visit Link: ' + url;
-        
+
                 // Create a mailto link with prefilled subject and body
-                var mailtoLink = 'mailto:?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-        
+                var mailtoLink = 'mailto:?subject=' + encodeURIComponent(subject) + '&body=' +
+                    encodeURIComponent(body);
+
                 // Redirect to the mailto link to open the user's default email client
                 window.location.href = mailtoLink;
             });
-        
+
             document.querySelector('.smsShareCustom').addEventListener('click', function() {
                 var phoneNumber = prompt('Enter the phone number to share your contact info:');
                 if (phoneNumber) {
@@ -1211,7 +1247,7 @@
                     window.location.href = smsLink; // Open SMS app with the pre-filled message
                 }
             });
-        
+
         });
     </script>
 @endpush
