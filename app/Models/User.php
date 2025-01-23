@@ -100,4 +100,12 @@ class User extends Authenticatable
     {
         return $this->hasMany(Order::class);
     }
+    public function supportTicket()
+    {
+        return $this->hasMany(SupportTicket::class);
+    }
+    public function supportDetails()
+    {
+        return $this->hasMany(SupportTicketDetail::class, 'user_id', 'id');
+    }
 }

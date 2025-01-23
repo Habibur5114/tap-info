@@ -123,10 +123,9 @@ class UserDashboardController extends Controller
 
     public function destroy()
     {
-
         \DB::beginTransaction();
         try {
-            $user = User::with('card', 'transactions', 'orders', 'orders.orderDetails')->findOrFail(Auth::user()->id);
+            $user = User::with('card', 'transactions', 'orders', 'orders.orderDetails', 'supportTicket', 'supportDetails.supportFiles')->findOrFail(Auth::user()->id);
             $cards = $user->card;
             $transactions = $user->transactions;
             $orders = $user->orders;
@@ -154,10 +153,32 @@ class UserDashboardController extends Controller
 
             if ($orders->isNotEmpty()) {
                 foreach ($orders as $order) {
-                    // foreach ($ordersDetails as $orderDetails) {
                     $order->orderDetails()->delete();
-                    // }
                     $order->delete();
+                }
+            }
+
+            // Delete Support Tickets, Details, and Files
+            $supportTickets = $user->supportTicket;
+            if ($supportTickets->isNotEmpty()) {
+                foreach ($supportTickets as $supportTicket) {
+                    $supportTicket->delete();
+                }
+            }
+
+            $supportDetails = $user->supportDetails;
+            if ($supportDetails->isNotEmpty()) {
+                foreach ($supportDetails as $detail) {
+                    $files = $detail->supportFiles;
+                    if ($files->isNotEmpty()) {
+                        foreach ($files as $file) {
+                            if (File::exists($file->path)) {
+                                File::delete($file->path); // Assuming `path` stores the file location
+                            }
+                            $file->delete();
+                        }
+                    }
+                    $detail->delete();
                 }
             }
 

@@ -50,7 +50,7 @@
                             </a>
                             <button type="submit"
                                 class="btn continue-btn d-flex align-items-center justify-content-center">
-                                <span>{{ __('main.continue') }}</span>
+                                <span id="continueButton">{{ __('main.continue') }}</span>
                                 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
                                     fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                     stroke-linejoin="round" class="lucide lucide-chevron-right">
@@ -75,6 +75,21 @@
             } else {
                 input.attr("type", "password");
             }
+        });
+    </script>
+    <script>
+        $(document).ready(function() {
+            const $continueButton = $("#continueButton");
+
+            $continueButton.on("click", function() {
+                // Update the button content with a spinner
+                $continueButton.html(`
+                <span aria-live="polite">
+                    <span class="spinner-border spinner-border-sm text-white" role="status" aria-hidden="true"></span>
+                    Loading...
+                </span>
+            `);
+            });
         });
     </script>
 @endpush

@@ -183,7 +183,7 @@
                                 ->first();
                         @endphp
                         <img id="qr"
-                            src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data={{ config('app.url') }}/{{ $card->url_alias }}"
+                            src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data={{ config('app.url') }}/{{ $card->url_alias ?? null }}"
                             height="150px" width="150px">
                     </div>
                     <div class="">
@@ -324,7 +324,7 @@
 
 <script>
     document.querySelector('.copyLink').addEventListener('click', function() {
-        const link = "{{ config('app.url') }}/{{ $card->url_alias }}"; // Replace with dynamic data
+        const link = "{{ config('app.url') }}/{{ @$card->url_alias }}"; // Replace with dynamic data
         navigator.clipboard.writeText(link).then(() => {
             Swal.fire({
                 icon: 'success',
@@ -343,30 +343,10 @@
             console.error('Failed to copy link: ', err);
         });
     });
-    document.querySelector('.emailShareCustom').addEventListener('click', function() {
-        var url = '{{ config('app.url') }}/{{ $card->url_alias }}';
-        var subject = 'Check out this link';
-        var body = 'Visit Link: ' + url;
-
-        // Create a mailto link with prefilled subject and body
-        var mailtoLink = 'mailto:?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-
-        // Redirect to the mailto link to open the user's default email client
-        window.location.href = mailtoLink;
-    });
-
-    document.querySelector('.smsShareCustom').addEventListener('click', function() {
-        var phoneNumber = prompt('Enter the phone number to share your contact info:');
-        if (phoneNumber) {
-            var smsLink =
-                `sms:${phoneNumber}?body=Check out my profile: {{ config('app.url') }}/{{ $card->url_alias }}`;
-            window.location.href = smsLink; // Open SMS app with the pre-filled message
-        }
-    });
 
 
     var qrcode = new QRCode(document.getElementById("qrCodeContainer"), {
-        text: "{{ config('app.url') }}/{{ $card->url_alias }}", // URL or data for the QR code
+        text: "{{ config('app.url') }}/{{ @$card->url_alias }}", // URL or data for the QR code
         width: 128,
         height: 128,
         colorDark: "#000000",
