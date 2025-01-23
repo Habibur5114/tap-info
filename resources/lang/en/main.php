@@ -741,6 +741,7 @@ return [
     'create_customer' => 'Create Customer',
     'print' => 'Print',
     'change_status' => 'Change Status',
+    'custom_page_subtitle' => 'Your trust is our priority. We strive to provide the highest standards of security and transparency for all our users.',
     
 
 ];
