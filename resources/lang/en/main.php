@@ -742,6 +742,13 @@ return [
     'print' => 'Print',
     'change_status' => 'Change Status',
     'custom_page_subtitle' => 'Your trust is our priority. We strive to provide the highest standards of security and transparency for all our users.',
+    'Your Color'=>'Your Color',
+    'Choose your brand color. This only affects your web app theme.'=>'Choose your brand color. This only affects your web app theme.',
+    'QR Code Logo'=>'QR Code Logo',
+    'Change the logo inside the QR code of your cards.'=>'Change the logo inside the QR code of your cards.',
+    'Elevate Your Networking: Personalize, Brand, and Connect with'=>'Elevate Your Networking: Personalize, Brand, and Connect with',
+    'Custom QR Codes, NFC Integration, and More!'=>'Custom QR Codes, NFC Integration, and More!',
+   
     
 
 ];

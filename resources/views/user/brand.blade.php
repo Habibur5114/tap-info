@@ -90,13 +90,12 @@
                                     <h5 class="card-title">{{ __('main.brand') }}</h5>
                                 </div>
                                 <div class="card-body">
-                                    <div
-                                        class="d-flex pb-3 mb-3 border-bottom border-light border-light-subtle align-items-center justify-content-between">
+                                    <div class="d-flex pb-3 mb-3 border-bottom border-light border-light-subtle align-items-center justify-content-between">
                                         <div class="d-flex align-items-center">
                                             <div class="">
-                                                <h5 class="icon_title">Your Color</h5>
-                                                <p class="icon_subtitle text-muted m-0">Choose your brand color. This only
-                                                    affects your web app theme.</p>
+                                                <h5 class="icon_title">{{ __('Your Color') }}</h5>
+                                                <p class="icon_subtitle text-muted m-0">{{ __('Choose your brand color. This only
+                                                    affects your web app theme.') }}</p>
                                             </div>
                                         </div>
                                         <div>
@@ -117,9 +116,9 @@
                                         class="d-flex pb-3 mb-3 border-bottom border-light border-light-subtle align-items-center justify-content-between">
                                         <div class="d-flex align-items-center">
                                             <div class="">
-                                                <h5 class="icon_title">QR Code Logo</h5>
-                                                <p class="icon_subtitle text-muted m-0">Change the logo inside the QR code
-                                                    of your cards.</p>
+                                                <h5 class="icon_title">{{ __('QR Code Logo') }}</h5>
+                                                <p class="icon_subtitle text-muted m-0">{{ __('Change the logo inside the QR code
+                                                    of your cards.') }}</p>
                                             </div>
                                         </div>
                                         <div class="d-flex align-items-center justify-content-center">
@@ -166,9 +165,9 @@
                                             <img src="{{ asset('assets/images/subscription.png') }}" class="w-100"
                                                 alt="">
                                         </div>
-                                        <p class="text-sm text-muted">Elevate Your Networking: Personalize, Brand, and
-                                            Connect with <a href="{{ route('home') }}">{{ $setting->site_name }}</a> –
-                                            Custom QR Codes, NFC Integration, and More! </p>
+                                        <p class="text-sm text-muted">{{ __('Elevate Your Networking: Personalize, Brand, and
+                                            Connect with') }} <a href="{{ route('home') }}">{{ $setting->site_name }}</a> –
+                                            {{ __('Custom QR Codes, NFC Integration, and More!') }} </p>
                                         <a href="{{ route('frontend.about') }}"
                                             class="btn btn-outline-light border-1 px-4 py-2 text-dark m-1 mr-sm-3">
                                             {{ __('main.learn_more') }}
@@ -181,27 +180,7 @@
                             </div>
 
                         </div>
-                        {{--
-                        <div class="col-lg-5">
-                            <div class="pt-5">
-                                <img src="{{ asset('assets/images/subscription.png') }}" class="w-100" alt="">
-                            </div>
-                            <div class="mt-4">
-                                <h3 class="card_integration">{{ __('main.unlock_your_personal_branding') }}</h3>
-                                <p class="sub_title">With Taponlink Professional, you can personalize your experience and
-                                    strengthen your
-                                    branding with web app customization, custom QR Code logos, and much more!</p>
-                                <button class="btn btn-outline-light border-1 text-dark">
-                                    {{ __('main.learn_more') }} <i class="fa-solid fa-chevron-right"></i>
-                                </button>
-                            </div>
-                            <div class="pt-4">
-                                <button class="btn btn-primary">
-                                    {{ __('main.upgrade_to_professional') }}
-                                </button>
-                            </div>
-                        </div>
-                        --}}
+                       
                     </div>
                 </div>
             </div>
