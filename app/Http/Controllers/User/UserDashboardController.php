@@ -301,9 +301,38 @@ class UserDashboardController extends Controller
     }
     public function brand()
     {
-        $title = __('main.brand');
-        return view('user.brand', compact('title'));
+     
+        $data['title'] = __('main.brand');
+        $data['user'] = Auth::user();
+        return view('user.brand', $data);
     }
+    public function brandupdate(Request $request){
+
+        $user = Auth::user();
+        $user->brand_color = $request->brand_color;
+
+        if ($request->has('qr_logo')) {
+            $file = $request->file('qr_logo');
+             // Upload and save the new files
+            //  $original_file_name = $file->getClientOriginalName();
+            //  $formatted_file_name = ucwords(str_replace('-', ' ', $original_file_name));
+
+             $fileName = time() . '.' . $file->getClientOriginalExtension();
+            //  $extension = $file->getClientOriginalExtension();
+             $file_path = 'uploads/UserInfo';
+             $file->move(public_path($file_path), $fileName);
+             $filePath = $file_path . '/' . $fileName;
+
+             $user->qr_logo = $filePath;
+
+
+        }
+        $user->update();
+        Toastr::success(__('main.user_delete_success'), trans('Success'), ["positionClass" => "toast-top-right"]);
+        return redirect()->back();
+       
+    }
+
     public function product()
     {
         $title = __('main.products');

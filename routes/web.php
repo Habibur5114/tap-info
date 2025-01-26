@@ -155,6 +155,7 @@ Route::middleware('setLanguage')->group(function () {
             Route::get('/setting/plans', [UserDashboardController::class, 'allPlan'])->name('allPlan');
             Route::get('/setting/checkout/{plan_id}', [UserDashboardController::class, 'checkout'])->name('checkout');
             Route::get('/setting/branding', [UserDashboardController::class, 'brand'])->name('brand');
+            Route::post('/setting/brandupdate', [UserDashboardController::class, 'brandupdate'])->name('brandupdate');
             Route::get('/setting/products', [UserDashboardController::class, 'product'])->name('product');
             Route::post('/profile/update', [UserDashboardController::class, 'profileUpdate'])->name('profile.update');
             Route::post('/password/update', [UserDashboardController::class, 'passwordUpdate'])->name('password.update');
