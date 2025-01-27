@@ -121,7 +121,7 @@
                                     </h3>
                                     <p>
                                         @if ($daysLeft > 0)
-                                            {{ $daysLeft }} Days Left
+                                            {{ $daysLeft }} {{__('main.days_Left')}}
                                         @else
                                             <span class="text-danger">Plan Expired</span>
                                         @endif

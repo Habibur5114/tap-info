@@ -748,6 +748,9 @@ return [
     'Change the logo inside the QR code of your cards.'=>'Change the logo inside the QR code of your cards.',
     'Elevate Your Networking: Personalize, Brand, and Connect with'=>'Elevate Your Networking: Personalize, Brand, and Connect with',
     'Custom QR Codes, NFC Integration, and More!'=>'Custom QR Codes, NFC Integration, and More!',
+    'days_Left'=>'Days Left',
+    'welcome_cards_page'=>'Welcome to your cards page!',
+    'new_card'=>'New Card',
    
     
 
