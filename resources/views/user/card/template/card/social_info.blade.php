@@ -4,7 +4,7 @@
             <div class="additional_fields">
                 <div class="mb-3">
                     <div class="title">
-                        Additional Fields
+                        {{__('main.additional_fields')}}
                         <span class="tooltip_custom" data-toggle="tooltip"
                             data-placement="top" title=""
                             data-original-title="You can edit and sort these field">
@@ -221,10 +221,10 @@
         <div class="col-md-6 col-lg-12 col-xl-6">
             <div class="social_lists">
                 <div class="mb-3">
-                    <h4 class="heading">social</h4>
+                    <h4 class="heading">{{__('main.social')}}</h4>
                     <div class="input-group">
                         <input type="text" name="social" id="social-search"
-                            class="form-control" placeholder="Search">
+                            class="form-control" placeholder="{{__('main.search')}}">
                     </div>
                 </div>
                 @foreach($sections as $section)

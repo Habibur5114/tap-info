@@ -54,11 +54,11 @@
                                                 </td>
                                                 <td>
                                                     @if ($row->priority == 'Low')
-                                                        <span class="text-primary">{{ $row->priority }}</span>
+                                                        <span class="text-primary">{{__('main.low')}}</span>
                                                     @elseif ($row->priority == 'Medium')
-                                                        <span class="text-warning">{{ $row->priority }}</span>
+                                                        <span class="text-warning">{{__('main.medium')}}</span>
                                                     @elseif ($row->priority == 'High')
-                                                        <span class="text-danger">{{ $row->priority }}</span>
+                                                        <span class="text-danger">{{__('main.high')}}</span>
                                                     @endif
                                                 </td>
 

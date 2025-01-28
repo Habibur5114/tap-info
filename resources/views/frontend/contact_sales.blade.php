@@ -33,9 +33,9 @@
             <div class="row gy-4 gy-xl-0 d-flex justify-content-center">
                 <div class="col-xl-9 position-relative">
                     <div class="heading_sec pb-5 text-center">
-                        <h3>Get in touch with our sales team</h3>
-                        <p> Have a general question about our product, plans, or something else? </p>
-                        <span>‍Contact support</span>
+                        <h3>{{__('main.Get in touch with our sales team')}}</h3>
+                        <p> {{__('main.Have a general question about our product, plans, or something else')}} </p>
+                        <span>{{__('main.‍contact_support')}}</span>
                     </div>
                     <div class="contact_form">
                         <form action="{{route('frontend.sales-contact')}}" method="post">

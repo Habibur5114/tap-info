@@ -100,7 +100,7 @@
                                 <path d="M3 21h18" />
                             </svg>
                             <p>
-                                {{ __('main.Email Signatures') }}
+                                {{ __('main.email_signatures') }}
                             </p>
                         </a>
                     </li>

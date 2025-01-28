@@ -554,27 +554,27 @@
                                 <li class="nav-item email_nav_item" role="presentation">
                                     <button class="nav-link active" id="pills-home-tab" data-toggle="pill"
                                         data-target="#pills-square" type="button" role="tab"
-                                        aria-controls="pills-square" aria-selected="true">Square</button>
+                                        aria-controls="pills-square" aria-selected="true">{{__('main.square')}}</button>
                                 </li>
                                 <li class="nav-item email_nav_item" role="presentation">
                                     <button class="nav-link" id="pills-profile-tab" data-toggle="pill"
                                         data-target="#pills-qrcode" type="button" role="tab"
-                                        aria-controls="pills-qrcode" aria-selected="false">QR Code</button>
+                                        aria-controls="pills-qrcode" aria-selected="false">{{__('main.QR Code')}}</button>
                                 </li>
                                 <li class="nav-item email_nav_item" role="presentation">
                                     <button class="nav-link" id="pills-contact-tab" data-toggle="pill"
                                         data-target="#pills-image" type="button" role="tab" aria-controls="pills-image"
-                                        aria-selected="false">Image + Logo</button>
+                                        aria-selected="false">{{__('main.image')}} + {{__('main.logo')}}</button>
                                 </li>
                                 <li class="nav-item email_nav_item" role="presentation">
                                     <button class="nav-link" id="pills-contact-tab" data-toggle="pill"
                                         data-target="#pills-logo" type="button" role="tab"
-                                        aria-controls="pills-logo" aria-selected="false">Logo</button>
+                                        aria-controls="pills-logo" aria-selected="false">{{__('main.logo')}}</button>
                                 </li>
                                 <li class="nav-item email_nav_item" role="presentation">
                                     <button class="nav-link" id="pills-contact-tab" data-toggle="pill"
                                         data-target="#pills-text" type="button" role="tab"
-                                        aria-controls="pills-text" aria-selected="false">Text</button>
+                                        aria-controls="pills-text" aria-selected="false">{{__('main.text')}}</button>
                                 </li>
                             </ul>
                         </div>
@@ -906,12 +906,11 @@
                                                                     <div class="num mr-4">01</div>
                                                                     <div class="timeline_content text-left">
                                                                         <div class="info mb-2">
-                                                                            Generate and copy your signature's
-                                                                            HTML
+                                                                            {{__('main.generate_copy_signature_html')}}
                                                                         </div>
                                                                         <button type="button" onclick="copySignature()"
                                                                             class="btn btn-primary text-uppercase">
-                                                                            Generate Signature And Copy
+                                                                            {{__('main.Generate Signature And Copy')}}
                                                                         </button>
                                                                     </div>
                                                                 </div>
@@ -923,8 +922,7 @@
                                                                     <div class="num mr-4">02</div>
                                                                     <div class="timeline_content text-left">
                                                                         <div class="info mb-2">
-                                                                            Click the settings gear and click
-                                                                            "See all settings"
+                                                                            {{__('main.click_the_settings_gear_and')}}
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -936,8 +934,7 @@
                                                                     <div class="num mr-4">03</div>
                                                                     <div class="timeline_content text-left">
                                                                         <div class="info mb-2">
-                                                                            In the "General" tab, scroll down
-                                                                            until you see "Signature"
+                                                                            {{__('main.In the "General" tab, scroll down until you see "Signature"')}}
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -949,7 +946,7 @@
                                                                     <div class="num mr-4">04</div>
                                                                     <div class="timeline_content text-left">
                                                                         <div class="info mb-2">
-                                                                            Click the + button
+                                                                            {{__('main.Click the + button')}}
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -961,7 +958,7 @@
                                                                     <div class="num mr-4">05</div>
                                                                     <div class="timeline_content text-left">
                                                                         <div class="info mb-2">
-                                                                            Give your signature a name
+                                                                            {{__('main.Give your signature a name')}}
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -973,7 +970,7 @@
                                                                     <div class="num mr-4">06</div>
                                                                     <div class="timeline_content text-left">
                                                                         <div class="info mb-2">
-                                                                            Paste your signature
+                                                                            {{__('main.Paste your signature')}}
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -985,7 +982,7 @@
                                                                     <div class="num mr-4">07</div>
                                                                     <div class="timeline_content text-left">
                                                                         <div class="info">
-                                                                            Click "Save Changes"
+                                                                            {{__('main.Click "Save Changes"')}}
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -1010,12 +1007,11 @@
                                                                     <div class="num mr-4">01</div>
                                                                     <div class="timeline_content text-left">
                                                                         <div class="info mb-2">
-                                                                            Generate and copy your signature's
-                                                                            HTML
+                                                                            {{__('main.generate_copy_signature_html')}}
                                                                         </div>
                                                                         <button type="button" onclick="copySignature()"
                                                                             class="btn btn-primary text-uppercase">
-                                                                            Generate Signature And Copy
+                                                                            {{__('main.Generate Signature And Copy')}}
                                                                         </button>
                                                                     </div>
                                                                 </div>
@@ -1027,8 +1023,7 @@
                                                                     <div class="num mr-4">02</div>
                                                                     <div class="timeline_content text-left">
                                                                         <div class="info mb-2">
-                                                                            Click the settings gear and click
-                                                                            "See all settings"
+                                                                            {{__('main.click_the_settings_gear_and')}}
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -1040,8 +1035,7 @@
                                                                     <div class="num mr-4">03</div>
                                                                     <div class="timeline_content text-left">
                                                                         <div class="info mb-2">
-                                                                            In the "General" tab, scroll down
-                                                                            until you see "Signature"
+                                                                            {{__('main.In the "General" tab, scroll down until you see "Signature"')}}
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -1053,7 +1047,7 @@
                                                                     <div class="num mr-4">04</div>
                                                                     <div class="timeline_content text-left">
                                                                         <div class="info mb-2">
-                                                                            Click the + button
+                                                                            {{__('main.Click the + button')}}
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -1065,7 +1059,7 @@
                                                                     <div class="num mr-4">05</div>
                                                                     <div class="timeline_content text-left">
                                                                         <div class="info mb-2">
-                                                                            Give your signature a name
+                                                                            {{__('main.Give your signature a name')}}
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -1077,7 +1071,7 @@
                                                                     <div class="num mr-4">06</div>
                                                                     <div class="timeline_content text-left">
                                                                         <div class="info mb-2">
-                                                                            Paste your signature
+                                                                            {{__('main.Paste your signature')}}
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -1089,7 +1083,7 @@
                                                                     <div class="num mr-4">07</div>
                                                                     <div class="timeline_content text-left">
                                                                         <div class="info">
-                                                                            Click "Save Changes"
+                                                                            {{__('main.Click "Save Changes"')}}
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -1113,12 +1107,11 @@
                                                                     <div class="num mr-4">01</div>
                                                                     <div class="timeline_content text-left">
                                                                         <div class="info mb-2">
-                                                                            Generate and copy your signature's
-                                                                            HTML
+                                                                            {{__('main.generate_copy_signature_html')}}
                                                                         </div>
                                                                         <button type="button" onclick="copySignature()"
                                                                             class="btn btn-primary text-uppercase">
-                                                                            Generate Signature And Copy
+                                                                            {{__('main.Generate Signature And Copy')}}
                                                                         </button>
                                                                     </div>
                                                                 </div>
@@ -1130,8 +1123,7 @@
                                                                     <div class="num mr-4">02</div>
                                                                     <div class="timeline_content text-left">
                                                                         <div class="info mb-2">
-                                                                            Click the settings gear and click
-                                                                            "See all settings"
+                                                                            {{__('main.click_the_settings_gear_and')}}
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -1143,8 +1135,7 @@
                                                                     <div class="num mr-4">03</div>
                                                                     <div class="timeline_content text-left">
                                                                         <div class="info mb-2">
-                                                                            In the "General" tab, scroll down
-                                                                            until you see "Signature"
+                                                                            {{__('main.In the "General" tab, scroll down until you see "Signature"')}}
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -1156,7 +1147,7 @@
                                                                     <div class="num mr-4">04</div>
                                                                     <div class="timeline_content text-left">
                                                                         <div class="info mb-2">
-                                                                            Click the + button
+                                                                            {{__('main.Click the + button')}}
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -1168,7 +1159,7 @@
                                                                     <div class="num mr-4">05</div>
                                                                     <div class="timeline_content text-left">
                                                                         <div class="info mb-2">
-                                                                            Give your signature a name
+                                                                            {{__('main.Give your signature a name')}}
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -1180,7 +1171,7 @@
                                                                     <div class="num mr-4">06</div>
                                                                     <div class="timeline_content text-left">
                                                                         <div class="info mb-2">
-                                                                            Paste your signature
+                                                                            {{__('main.Paste your signature')}}
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -1192,7 +1183,7 @@
                                                                     <div class="num mr-4">07</div>
                                                                     <div class="timeline_content text-left">
                                                                         <div class="info">
-                                                                            Click "Save Changes"
+                                                                            {{__('main.Click "Save Changes"')}}
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -1216,12 +1207,11 @@
                                                                     <div class="num mr-4">01</div>
                                                                     <div class="timeline_content text-left">
                                                                         <div class="info mb-2">
-                                                                            Generate and copy your signature's
-                                                                            HTML
+                                                                            {{__('main.generate_copy_signature_html')}}
                                                                         </div>
                                                                         <button type="button" onclick="copySignature()"
                                                                             class="btn btn-primary text-uppercase">
-                                                                            Generate Signature And Copy
+                                                                            {{__('main.Generate Signature And Copy')}}
                                                                         </button>
                                                                     </div>
                                                                 </div>
@@ -1233,8 +1223,7 @@
                                                                     <div class="num mr-4">02</div>
                                                                     <div class="timeline_content text-left">
                                                                         <div class="info mb-2">
-                                                                            Click the settings gear and click
-                                                                            "See all settings"
+                                                                            {{__('main.click_the_settings_gear_and')}}
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -1246,8 +1235,7 @@
                                                                     <div class="num mr-4">03</div>
                                                                     <div class="timeline_content text-left">
                                                                         <div class="info mb-2">
-                                                                            In the "General" tab, scroll down
-                                                                            until you see "Signature"
+                                                                            {{__('main.In the "General" tab, scroll down until you see "Signature"')}}
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -1259,7 +1247,7 @@
                                                                     <div class="num mr-4">04</div>
                                                                     <div class="timeline_content text-left">
                                                                         <div class="info mb-2">
-                                                                            Click the + button
+                                                                            {{__('main.Click the + button')}}
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -1271,7 +1259,7 @@
                                                                     <div class="num mr-4">05</div>
                                                                     <div class="timeline_content text-left">
                                                                         <div class="info mb-2">
-                                                                            Give your signature a name
+                                                                            {{__('main.Give your signature a name')}}
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -1283,7 +1271,7 @@
                                                                     <div class="num mr-4">06</div>
                                                                     <div class="timeline_content text-left">
                                                                         <div class="info mb-2">
-                                                                            Paste your signature
+                                                                            {{__('main.Paste your signature')}}
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -1295,7 +1283,7 @@
                                                                     <div class="num mr-4">07</div>
                                                                     <div class="timeline_content text-left">
                                                                         <div class="info">
-                                                                            Click "Save Changes"
+                                                                            {{__('main.Click "Save Changes"')}}
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -1319,12 +1307,11 @@
                                                                     <div class="num mr-4">01</div>
                                                                     <div class="timeline_content text-left">
                                                                         <div class="info mb-2">
-                                                                            Generate and copy your signature's
-                                                                            HTML
+                                                                            {{__('main.generate_copy_signature_html')}}
                                                                         </div>
                                                                         <button type="button" onclick="copySignature()"
                                                                             class="btn btn-primary text-uppercase">
-                                                                            Generate Signature And Copy
+                                                                            {{__('main.Generate Signature And Copy')}}
                                                                         </button>
                                                                     </div>
                                                                 </div>
@@ -1336,8 +1323,7 @@
                                                                     <div class="num mr-4">02</div>
                                                                     <div class="timeline_content text-left">
                                                                         <div class="info mb-2">
-                                                                            Click the settings gear and click
-                                                                            "See all settings"
+                                                                            {{__('main.click_the_settings_gear_and')}}
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -1349,8 +1335,7 @@
                                                                     <div class="num mr-4">03</div>
                                                                     <div class="timeline_content text-left">
                                                                         <div class="info mb-2">
-                                                                            In the "General" tab, scroll down
-                                                                            until you see "Signature"
+                                                                            {{__('main.In the "General" tab, scroll down until you see "Signature"')}}
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -1362,7 +1347,7 @@
                                                                     <div class="num mr-4">04</div>
                                                                     <div class="timeline_content text-left">
                                                                         <div class="info mb-2">
-                                                                            Click the + button
+                                                                            {{__('main.Click the + button')}}
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -1374,7 +1359,7 @@
                                                                     <div class="num mr-4">05</div>
                                                                     <div class="timeline_content text-left">
                                                                         <div class="info mb-2">
-                                                                            Give your signature a name
+                                                                            {{__('main.Give your signature a name')}}
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -1386,7 +1371,7 @@
                                                                     <div class="num mr-4">06</div>
                                                                     <div class="timeline_content text-left">
                                                                         <div class="info mb-2">
-                                                                            Paste your signature
+                                                                            {{__('main.Paste your signature')}}
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -1398,7 +1383,7 @@
                                                                     <div class="num mr-4">07</div>
                                                                     <div class="timeline_content text-left">
                                                                         <div class="info">
-                                                                            Click "Save Changes"
+                                                                            {{__('main.Click "Save Changes"')}}
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -1422,12 +1407,11 @@
                                                                     <div class="num mr-4">01</div>
                                                                     <div class="timeline_content text-left">
                                                                         <div class="info mb-2">
-                                                                            Generate and copy your signature's
-                                                                            HTML
+                                                                            {{__('main.generate_copy_signature_html')}}
                                                                         </div>
                                                                         <button type="button" onclick="copySignature()"
                                                                             class="btn btn-primary text-uppercase">
-                                                                            Generate Signature And Copy
+                                                                            {{__('main.Generate Signature And Copy')}}
                                                                         </button>
                                                                     </div>
                                                                 </div>
@@ -1439,8 +1423,7 @@
                                                                     <div class="num mr-4">02</div>
                                                                     <div class="timeline_content text-left">
                                                                         <div class="info mb-2">
-                                                                            Click the settings gear and click
-                                                                            "See all settings"
+                                                                            {{__('main.click_the_settings_gear_and')}}
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -1452,8 +1435,7 @@
                                                                     <div class="num mr-4">03</div>
                                                                     <div class="timeline_content text-left">
                                                                         <div class="info mb-2">
-                                                                            In the "General" tab, scroll down
-                                                                            until you see "Signature"
+                                                                            {{__('main.In the "General" tab, scroll down until you see "Signature"')}}
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -1465,7 +1447,7 @@
                                                                     <div class="num mr-4">04</div>
                                                                     <div class="timeline_content text-left">
                                                                         <div class="info mb-2">
-                                                                            Click the + button
+                                                                            {{__('main.Click the + button')}}
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -1477,7 +1459,7 @@
                                                                     <div class="num mr-4">05</div>
                                                                     <div class="timeline_content text-left">
                                                                         <div class="info mb-2">
-                                                                            Give your signature a name
+                                                                            {{__('main.Give your signature a name')}}
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -1489,7 +1471,7 @@
                                                                     <div class="num mr-4">06</div>
                                                                     <div class="timeline_content text-left">
                                                                         <div class="info mb-2">
-                                                                            Paste your signature
+                                                                            {{__('main.Paste your signature')}}
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -1501,7 +1483,7 @@
                                                                     <div class="num mr-4">07</div>
                                                                     <div class="timeline_content text-left">
                                                                         <div class="info">
-                                                                            Click "Save Changes"
+                                                                            {{__('main.Click "Save Changes"')}}
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -1525,12 +1507,11 @@
                                                                     <div class="num mr-4">01</div>
                                                                     <div class="timeline_content text-left">
                                                                         <div class="info mb-2">
-                                                                            Generate and copy your signature's
-                                                                            HTML
+                                                                            {{__('main.generate_copy_signature_html')}}
                                                                         </div>
                                                                         <button type="button" onclick="copySignature()"
                                                                             class="btn btn-primary text-uppercase">
-                                                                            Generate Signature And Copy
+                                                                            {{__('main.Generate Signature And Copy')}}
                                                                         </button>
                                                                     </div>
                                                                 </div>
@@ -1542,8 +1523,7 @@
                                                                     <div class="num mr-4">02</div>
                                                                     <div class="timeline_content text-left">
                                                                         <div class="info mb-2">
-                                                                            Click the settings gear and click
-                                                                            "See all settings"
+                                                                            {{__('main.click_the_settings_gear_and')}}
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -1555,8 +1535,7 @@
                                                                     <div class="num mr-4">03</div>
                                                                     <div class="timeline_content text-left">
                                                                         <div class="info mb-2">
-                                                                            In the "General" tab, scroll down
-                                                                            until you see "Signature"
+                                                                            {{__('main.In the "General" tab, scroll down until you see "Signature"')}}
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -1568,7 +1547,7 @@
                                                                     <div class="num mr-4">04</div>
                                                                     <div class="timeline_content text-left">
                                                                         <div class="info mb-2">
-                                                                            Click the + button
+                                                                            {{__('main.Click the + button')}}
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -1580,7 +1559,7 @@
                                                                     <div class="num mr-4">05</div>
                                                                     <div class="timeline_content text-left">
                                                                         <div class="info mb-2">
-                                                                            Give your signature a name
+                                                                            {{__('main.Give your signature a name')}}
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -1592,7 +1571,7 @@
                                                                     <div class="num mr-4">06</div>
                                                                     <div class="timeline_content text-left">
                                                                         <div class="info mb-2">
-                                                                            Paste your signature
+                                                                            {{__('main.Paste your signature')}}
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -1604,7 +1583,7 @@
                                                                     <div class="num mr-4">07</div>
                                                                     <div class="timeline_content text-left">
                                                                         <div class="info">
-                                                                            Click "Save Changes"
+                                                                            {{__('main.Click "Save Changes"')}}
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -1628,12 +1607,11 @@
                                                                     <div class="num mr-4">01</div>
                                                                     <div class="timeline_content text-left">
                                                                         <div class="info mb-2">
-                                                                            Generate and copy your signature's
-                                                                            HTML
+                                                                            {{__('main.generate_copy_signature_html')}}
                                                                         </div>
                                                                         <button type="button" onclick="copySignature()"
                                                                             class="btn btn-primary text-uppercase">
-                                                                            Generate Signature And Copy
+                                                                            {{__('main.Generate Signature And Copy')}}
                                                                         </button>
                                                                     </div>
                                                                 </div>
@@ -1645,8 +1623,7 @@
                                                                     <div class="num mr-4">02</div>
                                                                     <div class="timeline_content text-left">
                                                                         <div class="info mb-2">
-                                                                            Click the settings gear and click
-                                                                            "See all settings"
+                                                                            {{__('main.click_the_settings_gear_and')}}
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -1658,8 +1635,7 @@
                                                                     <div class="num mr-4">03</div>
                                                                     <div class="timeline_content text-left">
                                                                         <div class="info mb-2">
-                                                                            In the "General" tab, scroll down
-                                                                            until you see "Signature"
+                                                                            {{__('main.In the "General" tab, scroll down until you see "Signature"')}}
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -1671,7 +1647,7 @@
                                                                     <div class="num mr-4">04</div>
                                                                     <div class="timeline_content text-left">
                                                                         <div class="info mb-2">
-                                                                            Click the + button
+                                                                            {{__('main.Click the + button')}}
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -1683,7 +1659,7 @@
                                                                     <div class="num mr-4">05</div>
                                                                     <div class="timeline_content text-left">
                                                                         <div class="info mb-2">
-                                                                            Give your signature a name
+                                                                            {{__('main.Give your signature a name')}}
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -1695,7 +1671,7 @@
                                                                     <div class="num mr-4">06</div>
                                                                     <div class="timeline_content text-left">
                                                                         <div class="info mb-2">
-                                                                            Paste your signature
+                                                                            {{__('main.Paste your signature')}}
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -1707,7 +1683,7 @@
                                                                     <div class="num mr-4">07</div>
                                                                     <div class="timeline_content text-left">
                                                                         <div class="info">
-                                                                            Click "Save Changes"
+                                                                            {{__('main.Click "Save Changes"')}}
                                                                         </div>
                                                                     </div>
                                                                 </div>

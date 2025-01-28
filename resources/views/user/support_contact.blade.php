@@ -93,23 +93,23 @@
                                                 <div class="row">
 
                                                     <div class="col-md-6 mb-2">
-                                                        <label for="subject" class="form-label">Subject <span
+                                                        <label for="subject" class="form-label">{{__('main.subject')}} <span
                                                                 class="text-danger">*</span></label>
                                                         <input type="text" class="form-control" name="subject"
-                                                            placeholder="Subject" required>
+                                                            placeholder="{{__('main.subject')}}" required>
                                                     </div>
                                                     <div class="col-md-6 mb-2">
-                                                        <label for="priority" class="form-label">Priority <span
+                                                        <label for="priority" class="form-label">{{__('main.priority')}} <span
                                                                 class="text-danger">*</span></label>
                                                         <select name="priority" class="form-control">
-                                                            <option value="Low">Low</option>
-                                                            <option value="Medium">Medium</option>
-                                                            <option value="High">High</option>
+                                                            <option value="Low">{{__('main.low')}}</option>
+                                                            <option value="Medium">{{__('main.medium')}}</option>
+                                                            <option value="High">{{__('main.high')}}</option>
                                                         </select>
                                                     </div>
 
                                                     <div class="col-md-12 mb-2">
-                                                        <label for="subject" class="form-label">Message <span
+                                                        <label for="subject" class="form-label">{{__('main.message')}} <span
                                                                 class="text-danger">*</span></label>
                                                         <textarea name="message" id="" class="form-control" cols="5" rows="5" name="message"
                                                             placeholder="{{ __('main.describe_your_issue_concern_or_suggestion_here_to_get_in_touch_with_our_support_team') }}"
@@ -118,7 +118,7 @@
                                                     </div>
 
                                                     <div class="col-md-6 mb-2">
-                                                        <label for="fileInputLabel" class="form-label">Upload File</label>
+                                                        <label for="fileInputLabel" class="form-label">{{__('main.upload_file')}}</label>
                                                         <input type="file" class="form-control" name="files[]"
                                                             id="fileInput" accept="image/*, .pdf, .doc, .docx" multiple>
                                                         <ul id="fileList" class="mt-2 pl-0"></ul>
@@ -179,13 +179,13 @@
                                                                 <td>
                                                                     @if ($row->priority == 'Low')
                                                                         <span
-                                                                            class="text-primary">{{ $row->priority }}</span>
+                                                                            class="text-primary">{{__('main.low')}}</span>
                                                                     @elseif ($row->priority == 'Medium')
                                                                         <span
-                                                                            class="text-warning">{{ $row->priority }}</span>
+                                                                            class="text-warning">{{__('main.medium')}}</span>
                                                                     @elseif ($row->priority == 'High')
                                                                         <span
-                                                                            class="text-danger">{{ $row->priority }}</span>
+                                                                            class="text-danger">{{__('main.high')}}</span>
                                                                     @endif
                                                                 </td>
 
@@ -222,7 +222,6 @@
         </div>
 
         <style>
-            /* Styling the file list as cards */
             #fileList .file-card {
                 display: flex;
                 align-items: center;

@@ -392,10 +392,10 @@
                             </div>
                             <div class="card-body">
                                 <div class="container">
-                                    <p class="mt-2"><b>Date:</b>
+                                    <p class="mt-2"><b>{{__('main.date')}}:</b>
                                         <span>{{ date('M d, Y h:i A', strtotime($support->created_at)) }}</span>
 
-                                    <p><b>Status:</b>
+                                    <p><b>{{__('main.status')}}:</b>
                                         <select id="status"
                                             class="form-select change-status border-0 border-bottom fw-semibold 
                                             {{ $support->status == '0' ? 'text-primary' : '' }}
@@ -421,16 +421,16 @@
                                             </option>
                                         </select>
                                     </p>
-                                    <p><b>Priority:</b>
+                                    <p><b>{{__('main.priority')}}:</b>
                                         @if ($support->priority == 'Low')
-                                            <span class="text-primary">{{ $support->priority }}</span>
+                                            <span class="text-primary">{{__('main.low')}}</span>
                                         @elseif ($support->priority == 'Medium')
-                                            <span class="text-warning">{{ $support->priority }}</span>
+                                            <span class="text-warning">{{__('main.medium')}}</span>
                                         @elseif ($support->priority == 'High')
-                                            <span class="text-danger">{{ $support->priority }}</span>
+                                            <span class="text-danger">{{__('main.high')}}</span>
                                         @endif
                                     </p>
-                                    <p class="my-2"><b>Subject:</b> {{ $support->subject ?? null }}</p>
+                                    <p class="my-2"><b>{{__('main.subject')}}:</b> {{ $support->subject ?? null }}</p>
                                 </div>
                                 <div class="page-content page-container mt-2" id="page-content">
                                     <div class="px-0 px-md-5">
@@ -439,7 +439,7 @@
 
                                                 <div class="box box-warning direct-chat direct-chat-warning">
                                                     <div class="box-header with-border">
-                                                        <h3 class="box-title">Chat Messages</h3>
+                                                        <h3 class="box-title">{{__('main.chat_messages')}}</h3>
 
                                                     </div>
 
@@ -619,7 +619,7 @@
                                                                     <button type="submit"
                                                                         class="btn btn-warning btn-flat"
                                                                         style="border-radius: 1px;">
-                                                                        <i class="fa fa-paper-plane"></i> Send
+                                                                        <i class="fa fa-paper-plane"></i> {{__('main.send')}}
                                                                     </button>
                                                                 </div>
                                                             </div>

@@ -10,7 +10,7 @@ class EmailSignaturesController extends Controller
 {
     public function index()
     {
-        $title = __('main.backgrounds');
+        $title = __('main.email_signatures');
         $cards = Card::where('user_id' , auth()->user()->id)->orderBy('id', 'desc')->get();
         return view('user.email_signatures.index',  compact('title', 'cards'));
     }
