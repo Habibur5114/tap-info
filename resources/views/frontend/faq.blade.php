@@ -43,14 +43,14 @@
                     <div class="accordion accordion-flush mb-5" id="accordionFlushExample">
                         @foreach ($faq_category->faqs as $key => $row)
                             <div class="accordion-item">
-                                <h2 class="accordion-header" id="heading_{{ $key }}">
+                                <h2 class="accordion-header" id="heading_{{ $row->id }}">
                                     <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                                        data-bs-target="#flush-collapse_{{ $key }}" aria-expanded="false"
-                                        aria-controls="flush-collapse_{{ $key }}">
+                                        data-bs-target="#flush-collapse_{{ $row->id }}" aria-expanded="false"
+                                        aria-controls="flush-collapse_{{ $row->id }}">
                                         {{ $row->title }}
                                     </button>
                                 </h2>
-                                <div id="flush-collapse_{{ $key }}" class="accordion-collapse collapse"
+                                <div id="flush-collapse_{{ $row->id }}" class="accordion-collapse collapse"
                                     data-bs-parent="#accordionFlushExample">
                                     <div class="accordion-body pt-0 ps-0 pe-0">
                                         {{ $row->body }}
