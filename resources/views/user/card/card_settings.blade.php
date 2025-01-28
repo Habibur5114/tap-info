@@ -306,7 +306,7 @@
                                                     <img class="mr-2"
                                                         src="{{ asset('assets/images/icons/email-signature.svg') }}"
                                                         alt="Email Signature">
-                                                    <span>Email Signature</span>
+                                                    <span>{{__('main.email_signature')}}</span>
                                                 </button>
                                                 <a href="#" class="dropdown-item">
                                                     <svg class="mr-2" xmlns="http://www.w3.org/2000/svg" width="16"
@@ -591,10 +591,7 @@
                                                                         <span>{{__('main.Your QR Code')}}
                                                                         </span>
                                                                         <p>
-                                                                            Have someone scan your QR Code from their
-                                                                            phone!
-                                                                            This works best with the Taponlink mobile
-                                                                            app!
+                                                                            {{__('main.scan_qr_msg')}}
                                                                         </p>
                                                                     </div>
                                                                 </div>
@@ -653,10 +650,7 @@
                                                                     <div class="name">
                                                                         <span>{{__('main.your_brand_toolkit')}}</span>
                                                                         <p>
-                                                                            There are so many ways to leverage your
-                                                                            card.
-                                                                            Create an Email Signature or a Virtual
-                                                                            Background!
+                                                                            {{__('main.toolkit_msg')}}
                                                                         </p>
                                                                     </div>
                                                                 </div>

@@ -60,9 +60,9 @@
                                 <div class="d-flex align-items-center justify-content-center">
                                     <div class="mr-3">
                                         <select name="" id="" class="form-control">
-                                            <option value="daily">Daily</option>
-                                            <option value="weekly">Weekly</option>
-                                            <option value="monthly">Monthly</option>
+                                            <option value="daily">{{__('main.daily')}}</option>
+                                            <option value="weekly">{{__('main.weekly')}}</option>
+                                            <option value="monthly">{{__('main.monthly')}}</option>
                                         </select>
                                     </div>
                                     <div class="">
@@ -83,11 +83,11 @@
                                         <path d="M7 12h10" />
                                         <path d="M10 18h4" />
                                     </svg>
-                                    Filters
+                                    {{__('main.filters')}}
                                 </button>
                                 <div class="dropdown-menu analytics_filter dropdown-menu-right">
                                     <div class="mb-3 overflow-hidden">
-                                        <h5 class="card-title text-muted">Card</h5>
+                                        <h5 class="card-title text-muted">{{__('main.card')}}</h5>
                                     </div>
                                     <form action="#" method="post">
                                         <div class="form-check">
@@ -113,7 +113,7 @@
                                         </div>
 
                                         <div class="mt-4">
-                                            <button type="submit" class="btn btn-primary w-100 text-md ">Apply</button>
+                                            <button type="submit" class="btn btn-primary w-100 text-md ">{{__('main.apply')}}</button>
                                         </div>
                                     </form>
                                 </div>
@@ -128,7 +128,7 @@
                     <div class="d-sm-flex align-items-center justify-content-between">
                         <div class="mb-3 mb-sm-0">
                             <h4 class="card-title w-100">
-                                Analytics Overview
+                                {{__('main.analytics_overview')}}
                             </h4>
                             <p class="m-0">
                                 <small>
@@ -156,7 +156,7 @@
                                         <path d="m6 11 6 6 6-6" />
                                         <path d="M19 21H5" />
                                     </svg>
-                                    Export
+                                    {{__('main.export')}}
                                 </button>
                                 <div class="filter_analytics text-center">
                                     <button type="button" class="btn btn-light" data-toggle="dropdown"
@@ -168,7 +168,7 @@
                                             <path d="M3 3v16a2 2 0 0 0 2 2h16" />
                                             <path d="m19 9-5 5-4-4-3 3" />
                                         </svg>
-                                        Lins
+                                        {{__('main.lins')}}
                                         <i class="fa fa-angle-down"></i>
                                     </button>
                                     <div class="dropdown-menu dropdown-menu-right">
@@ -180,7 +180,7 @@
                                                 <path d="M3 3v16a2 2 0 0 0 2 2h16" />
                                                 <path d="m19 9-5 5-4-4-3 3" />
                                             </svg>
-                                            Lins
+                                            {{__('main.lins')}}
                                         </a>
                                         <a class="dropdown-item" href="#">
                                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
@@ -192,7 +192,7 @@
                                                 <path d="M13 17V5" />
                                                 <path d="M8 17v-3" />
                                             </svg>
-                                            Bars
+                                            {{__('main.bars')}}
                                         </a>
                                     </div>
                                 </div>
@@ -202,13 +202,13 @@
                 </div>
                 <div class="card-body">
                     <div class="w-100 d-block mb-3">
-                        <h4 class="card-title text-uppercase text-muted text-md">TOTAL VALUES</h4>
+                        <h4 class="card-title text-uppercase text-muted text-md">{{__('main.total_values')}}</h4>
                     </div> <br>
                     <div class="analytics_views">
                         <div class="analytics_cards">
                             <div class="card shadow-none border rounded p-3">
                                 <div class="d-flex align-items-center justify-content-between">
-                                    <div class="text-muted text-sm text-uppercase">Total Views</div>
+                                    <div class="text-muted text-sm text-uppercase">{{__('main.total_views')}}</div>
                                     <div data-toggle="tooltip" data-placement="left" title="The total number of views received by the cards currently displayed">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15"
                                             viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -223,7 +223,7 @@
                             </div>
                             <div class="card shadow-none border rounded p-3">
                                 <div class="d-flex align-items-center justify-content-between">
-                                    <div class="text-muted text-sm text-uppercase">TOTAL SAVES</div>
+                                    <div class="text-muted text-sm text-uppercase">{{__('main.total_saves')}}</div>
                                     <div data-toggle="tooltip" data-placement="left" title="The total number of saves received by the cards currently displayed">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15"
                                             viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -238,7 +238,7 @@
                             </div>
                             <div class="card shadow-none border rounded p-3">
                                 <div class="d-flex align-items-center justify-content-between">
-                                    <div class="text-muted text-sm text-uppercase">TOTAL CONTACTS</div>
+                                    <div class="text-muted text-sm text-uppercase">{{__('main.total_contacts')}}</div>
                                     <div data-toggle="tooltip" data-placement="left" title="The total number of contact added by the cards currently displayed">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15"
                                             viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"

@@ -823,6 +823,18 @@ return [
     'create_a_free_card'=>'Create a free card',
     'digital_wallet'=>'Digital Wallet',
     'copy_link'=>'Copy Link',
+    'toolkit_msg'=>'There are so many ways to leverage your card.Create an Email Signature or a Virtual Background!',
+    'scan_qr_msg'=>'Have someone scan your QR Code from their phone! This works best with the Taponlink mobile app!',
+    'daily'=>'Daily',
+    'weekly'=>'Weekly',
+    'filters'=>'Filters',
+    'apply'=>'Apply',
+    'analytics_overview'=>'Analytics Overview',
+    'lins'=>'Lins',
+    'bars'=>'Bars',
+    'total_values'=>'TOTAL VALUES',
+    'total_saves'=>'Total Saves',
+    'total_contacts'=>'Total Contacts',
    
     
 
