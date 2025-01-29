@@ -95,9 +95,8 @@
                                     <div class="d-flex pb-3 mb-3 border-bottom border-light border-light-subtle align-items-center justify-content-between">
                                         <div class="d-flex align-items-center">
                                             <div class="">
-                                                <h5 class="icon_title">{{ __('Your Color') }}</h5>
-                                                <p class="icon_subtitle text-muted m-0">{{ __('Choose your brand color. This only
-                                                    affects your web app theme.') }}</p>
+                                                <h5 class="icon_title">{{ __('main.your_color') }}</h5>
+                                                <p class="icon_subtitle text-muted m-0">{{ __('main.choose_your_brand_color_msg') }}</p>
                                             </div>
                                         </div>
                                         <div>
@@ -119,9 +118,8 @@
                                        
                                         <div class="d-flex align-items-center">
                                             <div class="">
-                                                <h5 class="icon_title">{{ __('QR Code Logo') }}</h5>
-                                                <p class="icon_subtitle text-muted m-0">{{ __('Change the logo inside the QR code
-                                                    of your cards.') }}</p>
+                                                <h5 class="icon_title">{{ __('main.qr_code_logo') }}</h5>
+                                                <p class="icon_subtitle text-muted m-0">{{ __('main.change_the_logo_inside_the_qr') }}</p>
                                             </div>
                                         </div>
                                         <div class="d-flex align-items-center justify-content-center">
@@ -162,7 +160,7 @@
                                     </div>
 
                                     <div>
-                                        <button type="submit" class="btn btn-primary border-1 px-4 py-2">{{ __('Save') }}</button>
+                                        <button type="submit" class="btn btn-primary border-1 px-4 py-2">{{ __('main.save') }}</button>
                                     </div>
                                
                                 </div>

@@ -78,7 +78,7 @@
                                     </div>
 
                                     <div class="pricing-price-wrapper text-center pb-3">
-                                        <span class="display-4 font-weight-bold text-primary">${{ $item->price }}</span>
+                                        <span class="display-4 font-weight-bold text-primary">{{getCurrencySymbol()}} {{ $item->price }}</span>
                                         <sub class="text-muted">
                                             / {{ $item->frequency == '2' ? 'Yearly' : 'Monthly' }}
                                         </sub>
@@ -99,9 +99,10 @@
 
                                     <div class="pricing-footer mt-auto text-center">
                                         <a href="{{ route('user.checkout', $item->id) }}"
-                                            class="btn {{ $currentPlanId == $item->id ? 'btn-success' : 'btn-outline-primary' }} w-100 {{ $currentPlanId == $item->id ? 'disabled' : '' }}"
-                                            {{ $currentPlanId == $item->id ? 'aria-disabled="true"' : '' }}>
-                                             {{ $currentPlanId == $item->id ? __('main.active_plan') : __('main.subscribe_now') }}
+                                            class="btn {{ $currentPlanId == $item->id && \Carbon\Carbon::parse($user->current_pan_valid_date)->isFuture() ? 'btn-success' : 'btn-outline-primary' }} w-100 {{ $currentPlanId == $item->id && \Carbon\Carbon::parse($user->current_pan_valid_date)->isFuture()  ? 'disabled' : '' }}"
+                                            {!! $currentPlanId == $item->id && \Carbon\Carbon::parse($user->current_pan_valid_date)->isFuture() ? 'aria-disabled="true"' : '' !!}
+                                            >
+                                             {{ $currentPlanId == $item->id && \Carbon\Carbon::parse($user->current_pan_valid_date)->isFuture() ? __('main.active_plan') : __('main.subscribe_now') }}
                                          </a>
                                         {{-- <a href="{{route('user.checkout', $item->id)}}" class="btn btn-outline-primary w-100">
                                             {{__('main.subscribe_now')}}

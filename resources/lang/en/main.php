@@ -835,6 +835,12 @@ return [
     'total_values'=>'TOTAL VALUES',
     'total_saves'=>'Total Saves',
     'total_contacts'=>'Total Contacts',
+    'your_color'=>'Your Color',
+    'qr_code_logo'=>'QR Code Logo',
+    'choose_your_brand_color_msg'=>'Choose your brand color. This only affects your web app theme.',
+    'change_the_logo_inside_the_qr'=>'Change the logo inside the QR code of your cards.',
+
+
    
     
 
