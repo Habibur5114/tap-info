@@ -184,7 +184,7 @@ class OnboardingController extends Controller
 
             $user = User::find($user->id);
             //check users table exist data 
-            $up = DB::table('users')->where('phone_number',$form1['phone_number'])->first();
+            $up = DB::table('users')->where('phone',$form1['phone_number'])->first();
             if(empty($up)){
                 $user->dial_code = $form1['dial_code'];
                 $user->phone = $form1['phone_number'];
