@@ -39,9 +39,10 @@ class OnboardingController extends Controller
         $request->validate([
             'first_name' => 'required|string|max:255',
             'last_name' => 'required|string|max:255',
-            'phone_number' => 'required|string|max:20|unique:vcards,phone',
+            'phone_number' => 'required|string|max:20',
+            // 'phone_number' => 'required|string|max:20|unique:vcards,phone',
         ], [
-            'phone_number.unique' => 'The phone number has already been taken. Please use a different phone number.',
+            // 'phone_number.unique' => 'The phone number has already been taken. Please use a different phone number.',
         ]);
         try {
             // Store form data in the session
