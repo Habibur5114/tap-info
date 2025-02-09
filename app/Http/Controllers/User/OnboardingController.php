@@ -182,8 +182,14 @@ class OnboardingController extends Controller
             $card->save();
 
             $user = User::find($user->id);
-            $user->dial_code = $form1['dial_code'];
-            $user->phone = $form1['phone_number'];
+            //check users table exist data 
+            $up = DB::table('users')->where('phone_number',$form1['phone_number'])->first();
+            if(empty($up)){
+                $user->dial_code = $form1['dial_code'];
+                $user->phone = $form1['phone_number'];
+            }
+            
+
             $user->address = $form2['location'];
             $user->last_name = $form1['last_name'];
             if (isset($form3['photo'])) { $user->image = $form3['photo'];}
