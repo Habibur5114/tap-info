@@ -37,7 +37,7 @@
                         <div class="mb-3">
                             <label class="form-label">{{__('auth.registration.email_address')}} <span class="text-danger">*</span></label>
                             <input type="email" name="email" autofocus class="form-control" placeholder="{{__('auth.registration.your_mail')}}"
-                                autocomplete="off" required>
+                                autocomplete="off" required value="{{ old('email') }}" >
                         </div>
                         <div class="mb-3">
                             <label class="form-label d-block w-100">
