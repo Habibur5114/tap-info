@@ -160,7 +160,7 @@ class OnboardingController extends Controller
         $form3 = Session::get('form3');
         $user = Auth()->user();
         // dd($form1, $form2, $form3,$user);
-
+        DB::beginTransaction();
         try {
             $card               = new Card();
             $card->user_id      = $user->id;
@@ -196,46 +196,18 @@ class OnboardingController extends Controller
             if (isset($form3['photo'])) { $user->image = $form3['photo'];}
             $user->save();
 
-            // $user->name = $form1['first_name'];
-            // $user->last_name = $form1['last_name'];
-            // $user->phone = $form1['phone_number'];
-            // $user->country_code = $form1['country_code'];
-            // $user->dial_code = $form1['dial_code'];
-            // $user->address = $form1['address'];
-            // $user->image = $form3['photo'];
-            // $user->save();
-
-
-
-            // work
-            // $workCard = new Card();
-            // $workCard->user_id      = $user->id;
-            // $workCard->card_name    = 'Work';
-            // $workCard->url_alias    = uniqid();
-            // $workCard->first_name   = $form1['first_name'];
-            // $workCard->last_name    = $form1['last_name'];
-            // $workCard->phone        = $form1['phone_number'];
-            // $workCard->country_code = $form1['dial_code'];
-            // $workCard->job_title    = $form2['job_title'];
-            // $workCard->company      = $form2['company'];
-            // $workCard->location     = $form2['location'];
-            // $workCard->template_id  = '1';
-            // $workCard->status       = 1;
-            // if (isset($form3['photo'])) {
-            //     $workCard->profile_image = $form3['photo'];
-            // }
-            // $workCard->save();
-
-
+           
             Session::forget('card');
             Session::forget('form2');
             Session::forget('form3');
         } catch (\Throwable $th) {
             //throw $th;
-            dd($th);
+            // dd($th);
+            DB::rollback();
             Toastr::error(trans('Something Wrong Please try again'));
             return redirect()->back();
         }
+        DB::commit();
         Toastr::success(trans('Card Created Successfully'));
         return redirect()->route('user.card.index');
     }

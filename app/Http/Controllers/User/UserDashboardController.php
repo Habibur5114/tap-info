@@ -196,7 +196,7 @@ class UserDashboardController extends Controller
         } catch (\Exception $e) {
             \DB::rollback();
             dd($e);
-            Toastr::error(__('messages.toastr.user_delete_error'), 'Error', ["positionClass" => "toast-top-center"]);
+            Toastr::error(__('main.user_delete_error'), 'Error', ["positionClass" => "toast-top-center"]);
             return redirect()->route('admin.customer.index');
         }
 
@@ -204,8 +204,8 @@ class UserDashboardController extends Controller
 
     public function upgradePlan()
     {
-        $title = __('messages.user_dashboard.upgrade_plan');
-        $plans = Plan::with('features')->where('is_default', '!=', 1)->where('status', '1')->orderBy('order_number', 'asc')->get();
+        $title = __('main.upgrade_plan');
+        $plans = Plan::with('features')->where('status', '1')->orderBy('order_number', 'asc')->get();
         // dd($plans->toArray());
         return view('user.plan_upgrade', compact('title', 'plans'));
     }
