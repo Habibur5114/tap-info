@@ -44,9 +44,9 @@
                                {{__('auth.registration.new_password')}} <span class="text-danger">*</span>
                             </label>
                             <div class="input-group input-group-flat">
-                                <input type="password" name="password" id="password-field" class="form-control"
+                                <input type="password" name="password" id="password-field" class="form-control rounded-end-0"
                                     placeholder="{{__('auth.registration.your_password')}}" autocomplete="off" required>
-                                <span class="input-group-text p-0">
+                                <span class="input-group-text p-0 d-flex align-items-center justify-content-center px-4">
                                     <a href="javascript:void(0)"
                                         class="link-secondary fa fa-fw fa-eye field-icon toggle-password"
                                         toggle="#password-field">
@@ -62,7 +62,7 @@
                                 <input type="password" name="password_confirmation" id="confirm_password"
                                     class="form-control" placeholder="{{__('auth.registration.confirm_your_password')}}" autocomplete="off"
                                     required>
-                                <span class="input-group-text p-0">
+                                <span class="input-group-text p-0 d-flex align-items-center justify-content-center px-4">
                                     <a href="javascript:void(0)"
                                         class="link-secondary fa fa-fw fa-eye field-icon confirm-toggle-password"
                                         toggle="#confirm_password">

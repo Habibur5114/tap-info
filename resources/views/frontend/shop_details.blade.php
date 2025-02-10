@@ -70,6 +70,14 @@
             /* Position the next button on the right */
         }
     </style> --}}
+
+
+    <link rel="stylesheet" href="{{ asset('assets/front/css/fotorama.css') }}">
+    <style>
+        .fotorama__wrap--slide .fotorama__stage__frame img {
+    border-radius: 6px !important;
+}
+    </style>
 @endpush
 @php
     $lang = checkFrontLanguageSession() ?? geDefaultLanguage()->iso_code;
@@ -88,17 +96,19 @@
         <div class="row gy-4 gy-lg-0">
             <div class="col-lg-6">
                 <div class="shop_gallery">
-                    <div class="swiper swiperGallery">
+                    <div class="fotorama overflow-hidden" data-nav="thumbs">
+                        @foreach ($product->colors as $color)
+                            <img src="{{ asset($color->image) }}" class="rounded" alt="Image" data-thumb="{{ asset($color->image) }}">
+                        @endforeach
+                    </div>
+                    {{-- <div class="swiper swiperGallery">
                         <div class="swiper-wrapper">
                             @foreach ($product->colors as $color)
                                 <div class="swiper-slide single_product">
                                     <img src="{{ asset($color->image) }}" alt="Image">
                                 </div>
                             @endforeach
-
                         </div>
-                        {{-- <div class="swiper-button-next"></div> --}}
-                        {{-- <div class="swiper-button-prev"></div> --}}
                     </div>
                     <div thumbsSlider="" id="swiperThumbs" class=" swiper swiperThumbs">
                         <div class="swiper-wrapper">
@@ -107,7 +117,6 @@
                                     <img src="{{ asset($color->image) }}" alt="Image">
                                 </div>
                             @endforeach
-
                         </div>
                         <div class="swiper-next">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
@@ -123,9 +132,12 @@
                                 <path d="m15 18-6-6 6-6" />
                             </svg>
                         </div>
-                    </div>
+                    </div> --}}
                 </div>
+
             </div>
+
+
             <div class="col-lg-6">
                 <form id="addToCartForm" action="{{ route('frontend.addToCart') }}" method="post">
                     @csrf
@@ -140,7 +152,7 @@
                             <span>Based on 50,000+ reviews</span>
                         </div>
                         <div class="price mb-3">{{ getCurrencySymbol() }} <span
-                                id="product-price">{{ $product->price }}</span></div>
+                                id="product-price">{{ number_format($product->colorsActive->first()->extra_price ?? $product->price, 2) }}</span></div>
                         <input type="hidden" name="product_id" value="{{ $product->id }}">
                         <input type="hidden" name="color_id" value="{{ $product->colors?->first()->id }}">
                         <input type="hidden" name="price" id="product-price" value="{{ $product->price }}">
@@ -173,8 +185,8 @@
                                 <div class="d-flex align-items-center justify-content-between">
                                     <div class="qty_btn qty_minus">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22"
-                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                            stroke-linecap="round" stroke-linejoin="round"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
                                             class="lucide lucide-minus">
                                             <path d="M5 12h14" />
                                         </svg>
@@ -254,8 +266,7 @@
                             stroke-linejoin="round" class="lucide lucide-truck">
                             <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />
                             <path d="M15 18H9" />
-                            <path
-                                d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" />
+                            <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" />
                             <circle cx="17" cy="18" r="2" />
                             <circle cx="7" cy="18" r="2" />
                         </svg>
@@ -339,6 +350,12 @@
 
 @endsection
 @push('script')
+<script src="{{ asset('assets/front/js/fotorama.js') }}"></script>
+<script>
+    $(document).ready(function() {
+        $('.fotorama').fotorama();
+    });
+</script>
 <script>
     $(document).ready(function() {
         // Update the main image when a color is selected

@@ -50,7 +50,7 @@ class CheckoutController extends Controller
         $data['og_image']       = $settings->site_logo;
         $data['meta_keywords']  = $settings->seo_keywords;
         $data['shipping_cost']  = $settings->default_shipping_cost;
-        $data['default_payment_fee']  = $settings->default_payment_fee; 
+        $data['default_payment_fee']  = $settings->default_payment_fee;
         $data['default_vat']  = $settings->default_vat;
         $data['countries']  = Country::get();
         $data['cities']  = City::get();
@@ -76,7 +76,7 @@ class CheckoutController extends Controller
     }
 
     public $cities;
-    
+
     public function getCityByCountry(Request $request)
     {
         $countryId = $request->input('id');
@@ -147,7 +147,7 @@ class CheckoutController extends Controller
                         "currency_code" => "USD",
                         "value" => $amount,
                     ],
-                    "description" => $name, 
+                    "description" => $name,
                     "reference_id" => json_encode([
                         'user_id' => $request->user_id,
                     ]),
@@ -192,7 +192,7 @@ class CheckoutController extends Controller
 
             $referenceIdData = json_decode($response['purchase_units'][0]['reference_id'], true);
             $user_id = $referenceIdData['user_id'] ?? null;
-            
+
 
             $trx_id = uniqid();
             $details = json_encode([
@@ -234,7 +234,7 @@ class CheckoutController extends Controller
             $orderInfos = session()->get('orderInfos', []);
             $requestObject = new Request($orderInfos);
 
-            $this->createOrderAndDetails($requestObject); 
+            $this->createOrderAndDetails($requestObject);
 
             Toastr::success(__('main.payment_success'));
             return redirect()->route('user.order.index');
@@ -439,7 +439,7 @@ class CheckoutController extends Controller
                 ],
                 'orderData' => $request->all(),
             ];
-            
+
             Mail::to($user->email)->send(new ProductPurchaseMail($mailData));
             Mail::to($adminEmail)->send(new ProductPurchaseMail($mailData));
 

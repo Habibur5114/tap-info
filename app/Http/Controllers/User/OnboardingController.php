@@ -183,25 +183,24 @@ class OnboardingController extends Controller
             $card->save();
 
             $user = User::find($user->id);
-            //check users table exist data 
+            //check users table exist data
             $up = DB::table('users')->where('phone',$form1['phone_number'])->first();
             if(empty($up)){
                 $user->dial_code = $form1['dial_code'];
                 $user->phone = $form1['phone_number'];
             }
-            
+
 
             $user->address = $form2['location'];
             $user->last_name = $form1['last_name'];
             if (isset($form3['photo'])) { $user->image = $form3['photo'];}
             $user->save();
 
-           
+
             Session::forget('card');
             Session::forget('form2');
             Session::forget('form3');
         } catch (\Throwable $th) {
-            //throw $th;
             // dd($th);
             DB::rollback();
             Toastr::error(trans('Something Wrong Please try again'));

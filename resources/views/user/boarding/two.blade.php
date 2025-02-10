@@ -94,7 +94,7 @@
                                 </svg>
                                 <span>{{ __('main.back') }}</span>
                             </a>
-                            <button type="submit" 
+                            <button type="submit"
                                 class="btn continue-btn d-flex align-items-center justify-content-center">
                                 <span id="continueButton">{{ __('main.continue') }}</span>
                                 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"

@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 
 class CheckUserHasCard
 {
+
     /**
      * Handle an incoming request.
      *

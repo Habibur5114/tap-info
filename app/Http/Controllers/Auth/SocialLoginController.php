@@ -44,6 +44,14 @@ class SocialLoginController extends Controller
     public function handleGoogleCallback($provider)
     {
         try {
+            $setting = Setting::first();
+            $config = [
+                'client_id' => $setting->google_client_id ?? '',
+                'client_secret' => $setting->google_client_secret ?? '',
+                'redirect' => $setting->google_callback_url ?? ''
+            ];
+            config(['services.google' => $config]);
+
             $user = Socialite::driver($provider)->stateless()->user();
             $fullName = $user->getName();
             $nameParts = explode(' ', $fullName, 2);
@@ -94,6 +102,7 @@ class SocialLoginController extends Controller
                 return redirect()->route('user.dashboard');
             }
         } catch (\Exception $e) {
+            dd($e);
             return redirect('login')->with('error', 'Something went wrong!');
         }
     }

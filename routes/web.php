@@ -128,7 +128,7 @@ Route::middleware('setLanguage')->group(function () {
 
     // Auth::routes();
     Auth::routes(['verify' => true]);
-    Route::group(['as' => 'user.', 'prefix' => 'user', 'middleware' => ['auth']], function () {
+    Route::group(['as' => 'user.', 'prefix' => 'user', 'middleware' => ['auth', 'verified']], function () {
 
         Route::group(['as' => 'onboarding.', 'prefix' => 'onboarding'], function () {
             Route::get('/0', [OnboardingController::class, 'Boarding'])->name('boarding');
@@ -258,6 +258,7 @@ Route::middleware('setLanguage')->group(function () {
     });
 
 });
+
 Route::get('/admin', function () {
     return redirect('/admin/login');
 });

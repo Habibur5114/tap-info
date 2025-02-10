@@ -633,7 +633,7 @@
                                     <p>{{ __('main.language') }}</p>
                                 </a>
                             </li>
-                            @if (Auth::user()->can('admin.settings.Smtp.mail'))
+                            {{-- @if (Auth::user()->can('admin.settings.Smtp.mail')) --}}
                                 <li class="nav-item">
                                     <a href="{{ route('admin.settings.Smtp.mail') }}"
                                         class="nav-link @yield('smtp')">
@@ -641,7 +641,7 @@
                                         <p>{{ __('main.test_mail') }}</p>
                                     </a>
                                 </li>
-                            @endif
+                            {{-- @endif --}}
                             {{-- <li class="nav-item">
                             <a href="{{ route('admin.settings.Currency.index') }}" class="nav-link @yield('currency')">
                                 <i class="fas fa-dollar-sign nav-icon"></i>
