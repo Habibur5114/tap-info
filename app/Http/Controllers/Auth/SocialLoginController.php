@@ -60,7 +60,7 @@ class SocialLoginController extends Controller
                 if($paln == ''){
                     return false;
                 }
-        
+
                 $current_pan_id = $paln->id;
                 $current_pan_name = $paln->name;
                 $day = $paln->day;
@@ -86,7 +86,7 @@ class SocialLoginController extends Controller
                     'card_limit'             => $card_limit,
                     'digital_wallet'         => $digital_wallet,
                     'self_branding'          => $self_branding,
-                    'analytics'              => $analytics, 
+                    'analytics'              => $analytics,
                 ]);
 
                 Auth::login($newUser);
