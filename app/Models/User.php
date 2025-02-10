@@ -9,7 +9,7 @@ use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 
-class User extends Authenticatable implements MustVerifyEmail
+class User extends Authenticatable 
 {
 
     use HasApiTokens, HasFactory, Notifiable, HasRoles;
@@ -90,5 +90,22 @@ class User extends Authenticatable implements MustVerifyEmail
     public function card()
     {
         return $this->hasMany(Card::class, 'user_id');
+    }
+
+    public function transactions()
+    {
+        return $this->hasMany(Transaction::class);
+    }
+    public function orders()
+    {
+        return $this->hasMany(Order::class);
+    }
+    public function supportTicket()
+    {
+        return $this->hasMany(SupportTicket::class);
+    }
+    public function supportDetails()
+    {
+        return $this->hasMany(SupportTicketDetail::class, 'user_id', 'id');
     }
 }

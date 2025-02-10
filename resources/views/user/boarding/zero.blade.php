@@ -28,7 +28,7 @@
                     <div class="account">{{ __('main.tell_us_more_about_you') }}</div>
                 </div>
                 <div class="mb-4">
-                    <form action="{{ route('user.onboarding.boarding.store-0') }}" method="post">
+                    <form action="{{ route('user.onboarding.boarding.store-0') }}" id="onboarding" method="post">
                         @csrf
                         <div class="form-group mb-4">
                             <label for="first_name" class="form-label">{{ __('main.first_name') }}</label>
@@ -55,12 +55,12 @@
                         </div>
                         <div class="form-group mb-4">
                             <label for="last_name" class="form-label">{{ __('main.address') }}</label>
-                            <textarea name="address" rows="2" class="form-control" required>{{ auth()->user()->address ?? null }}</textarea>
+                            <textarea name="address" rows="2" class="form-control" required>{{ $card ? $card['address'] : (Auth::check() && Auth::user()->address ? Auth::user()->address : '') }}</textarea>
                         </div>
                         <div class="mt-5">
                             <button type="submit"
                                 class="btn continue-btn d-flex align-items-center justify-content-center w-100">
-                                <span>{{ __('main.continue') }}</span>
+                                <span id="continueButton">{{ __('main.continue') }}</span>
                                 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
                                     fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                     stroke-linejoin="round" class="lucide lucide-chevron-right">
@@ -153,5 +153,21 @@
         //         });
         //     }
         // });
+    </script>
+    <script>
+        $(document).ready(function() {
+            const $form = $("#onboarding"); // Replace with your form's ID
+            const $submitButton = $("#continueButton");
+
+            $form.on("submit", function() {
+                $submitButton.html(`
+                <span aria-live="polite">
+                    <span class="spinner-border spinner-border-sm text-white" role="status" aria-hidden="false"></span>
+                    Loading...
+                </span>
+            `);
+                $submitButton.prop("disabled", true);
+            });
+        });
     </script>
 @endpush

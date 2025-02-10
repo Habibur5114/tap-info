@@ -27,12 +27,12 @@
                             <div class="card-header">
                                 <div class="row align-items-center">
                                     <div class="col-6">
-                                        <h3 class="card-title"> View Post</h3>
+                                        <h3 class="card-title"> {{ __('main.blog_view') }}</h3>
                                     </div>
                                     <div class="col-6">
                                         <div class="float-right">
                                             <a href="{{ route('admin.blog-post.index') }}"
-                                                class="btn btn-primary btn-sm">Back</a>
+                                                class="btn btn-primary btn-sm">{{ __('main.back') }}</a>
                                         </div>
                                     </div>
                                 </div>
@@ -96,7 +96,7 @@
 
                                     <!-- Date -->
                                     <div class="post-date mb-3">
-                                        <strong>Date: </strong>
+                                        <strong>{{ __('main.date') }}: </strong>
                                         {{ date('d M Y', strtotime($row->created_at)) }}
                                     </div>
 

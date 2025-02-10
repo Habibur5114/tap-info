@@ -47,6 +47,15 @@ class LoginController extends Controller
         return Auth::guard('user');
     }
 
+    protected function authenticated(Request $request, $user)
+    {
+        $redirectTo = session('claim_url', route('user.dashboard'));
+        // Forget the session to prevent future redirects
+        session()->forget('claim_url');
+        // Redirect the user
+        return redirect($redirectTo);
+    }
+
     public function login(Request $request)
     {
         $settings = Setting::first();

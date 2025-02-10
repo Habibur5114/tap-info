@@ -55,37 +55,37 @@
                         <form action="{{ route('frontend.storeOrder') }}" method="post">
                             @csrf
                             <div class="mb-3">
-                                <h3>Shipping Information</h3>
+                                <h3>{{__('main.shipping_information')}}</h3>
                                 <div class="row">
                                     <div class="col-12 col-md-6">
-                                        <label for="" class="form-label">First Name <span
+                                        <label for="" class="form-label">{{__('main.first_name')}} <span
                                                 class="text-danger">*</span></label>
                                         <input type="text" class="form-control" name="shipping_fname"
-                                            value="{{ auth()->user()->name ?? null }}" placeholder="First Name"
+                                            value="{{ auth()->user()->name ?? null }}" placeholder="{{__('main.first_name')}}"
                                             required>
                                     </div>
                                     <div class="col-12 col-md-6 mt-3 mt-md-0">
-                                        <label for="" class="form-label">Last Name <span
+                                        <label for="" class="form-label">{{__('main.last_name')}} <span
                                                 class="text-danger">*</span></label>
                                         <input type="text" class="form-control" name="shipping_lname"
-                                            value="{{ auth()->user()->last_name ?? null }}" placeholder="Last Name"
+                                            value="{{ auth()->user()->last_name ?? null }}" placeholder="{{__('main.last_name')}}"
                                             required>
                                     </div>
                                 </div>
                             </div>
                             <div class="mb-3">
-                                <label for="" class="form-label">Address <span
+                                <label for="" class="form-label">{{__('main.address')}} <span
                                         class="text-danger">*</span></label>
-                                <textarea class="form-control" rows="1" name="shipping_address" placeholder="Address" required>{{ auth()->user()->address ?? null }}</textarea>
+                                <textarea class="form-control" rows="3" name="shipping_address" placeholder="{{__('main.address')}}" required>{{ auth()->user()->address ?? null }}</textarea>
                             </div>
                             <div class="mb-3">
                                 <div class="row">
                                     <div class="col-12 col-md-6">
-                                        <label for="" class="form-label">Country <span
+                                        <label for="" class="form-label">{{__('main.country')}} <span
                                                 class="text-danger">*</span></label>
                                         <select class="form-select py-2" name="shipping_country"
                                             onchange="setCity(this)" required>
-                                            <option selected disabled>Select Country</option>
+                                            <option selected disabled>{{__('main.select_country')}}</option>
                                             @foreach ($countries as $item)
                                                 <option data-id="{{ $item->id }}" value="{{ $item->name }}">
                                                     {{ $item->name }}</option>
@@ -93,9 +93,9 @@
                                         </select>
                                     </div>
                                     <div class="col-12 col-md-6 mt-3 mt-md-0">
-                                        <label for="" class="form-label">City</label>
+                                        <label for="" class="form-label">{{__('main.city')}}</label>
                                         <select class="form-select py-2" name="shipping_city" id="cityId">
-                                            <option selected disabled>Select City</option>
+                                            <option selected disabled>{{__('main.select_city')}}</option>
                                             {{-- @foreach ($cities as $item)
                                                 <option value="{{ $item->id }}">{{ $item->name }}</option>
                                             @endforeach --}}
@@ -106,22 +106,22 @@
                             <div class="mb-3">
                                 <div class="row">
                                     <div class="col-12 col-md-6">
-                                        <label for="" class="form-label">Postal Code <span
+                                        <label for="" class="form-label">{{__('main.postal_code')}} <span
                                                 class="text-danger">*</span></label>
                                         <input type="text" class="form-control" name="shipping_postcode"
-                                            placeholder="Postal Code" required>
+                                            placeholder="{{__('main.postal_code')}}" required>
                                     </div>
                                     <div class="col-12 col-md-6 mt-3 mt-md-0" required>
-                                        <label for="" class="form-label">Phone <span
+                                        <label for="" class="form-label">{{__('main.phone')}} <span
                                                 class="text-danger">*</span></label>
                                         <input type="text" name="shipping_phone" class="form-control"
                                             value="{{ auth()->user()->phone ?? null }}" maxlength="15"
-                                            placeholder="Phone">
+                                            placeholder="{{__('main.phone')}}">
                                     </div>
                                 </div>
                             </div>
                             <div class="mb-3">
-                                <label class="form-label">Select Payment Method<span
+                                <label class="form-label">{{__('main.select_payment_method')}}<span
                                         class="text-danger">*</span></label>
                                 <div class="d-flex flex-wrap">
                                     <div class="form-check d-flex align-items-center m-2" style="cursor: pointer;">
@@ -129,9 +129,9 @@
                                             id="paypal" name="payment_method" value="paypal" checked>
                                         <label class="form-check-label d-flex align-items-center"
                                             style="cursor: pointer;" for="paypal">
-                                            <img src="https://www.paypalobjects.com/webstatic/icon/pp258.png"
-                                                alt="PayPal" width="30" class="me-2 rounded-circle">
-                                            PayPal
+                                            <img src="{{asset('assets/paypal.png')}}"
+                                                alt="{{__('main.paypal')}}" width="30" class="me-2 rounded-circle">
+                                            {{__('main.paypal')}}
                                         </label>
                                     </div>
                                     <div class="form-check d-flex align-items-center m-2" style="cursor: pointer;">
@@ -139,9 +139,9 @@
                                             name="payment_method" value="stripe" style="cursor: pointer;">
                                         <label class="form-check-label d-flex align-items-center" for="stripe"
                                             style="cursor: pointer;">
-                                            <img src="https://stripe.com/img/v3/home/twitter.png" alt="Stripe"
+                                            <img src="{{asset('assets/stripe.png')}}" alt="{{__('main.stripe')}}"
                                                 width="30" class="me-2 rounded-circle">
-                                            Stripe
+                                            {{__('main.stripe')}}
                                         </label>
                                     </div>
                                     <div class="form-check d-flex align-items-center m-2" style="cursor: pointer;">
@@ -149,7 +149,7 @@
                                             name="payment_method" value="cod" style="cursor: pointer;">
                                         <label class="form-check-label d-flex align-items-center" for="cod"
                                             style="cursor: pointer;">
-                                            Cash on Delivery
+                                            {{__('main.cash_on_delivery')}}
                                         </label>
                                     </div>
                                 </div>
@@ -182,7 +182,7 @@
                                     value="{{ $cart['price'] * $cart['quantity'] }}">
                             @endforeach
                             <button
-                                type="submit" class="btn btn-lg btn-primary mt-4 w-100">Submit</button>
+                                type="submit" class="btn btn-lg btn-primary mt-4 w-100">{{__('main.submit')}}</button>
                         </form>
 
                     </div>
@@ -193,7 +193,7 @@
                     <div class="col-12 col-md-9">
                         <div class="p-4">
                             <div class="d-flex justify-content-between">
-                                <h3 class=" my-4">Order Summary</h3>
+                                <h3 class=" my-4">{{__('main.order_summary')}}</h3>
 
                                 <h6 class="mt-4"><a href="{{ route('frontend.shop') }}" class="text-body"><i
                                             class="fas fa-long-arrow-alt-left me-2"></i>Back to shop</a></h6>
@@ -202,7 +202,7 @@
                                 <div class="row mb-4 d-flex justify-content-between align-items-center">
                                     <div class="col-3">
                                         <img src="{{ asset($cart['color']['image'] ?? null) }}"
-                                            class="img-fluid rounded-3" width="50px" alt="Product Image">
+                                            class="img-fluid rounded-3" width="100px" alt="Product Image">
                                     </div>
                                     <div class="col-5">
                                         <div class="d-flex justify-content-between">
@@ -219,12 +219,13 @@
                                     </div>
                                 </div>
                             @empty
-                                <p class="text-center">Your Cart is empty</p>
+                                <p class="text-center">{{__('main.your_cart_is_empty')}}</p>
                             @endforelse
                             <hr class="my-4 border-top border-dark">
                             <div class="d-flex justify-content-between">
                                 <h6 class="text-uppercase">
-                                    item{{ $totalQuantity > 1 ? 's' : '' }}
+                                    {{-- item{{ $totalQuantity > 1 ? 's' : '' }} --}}
+                                    {{__('main.items')}}
                                     <span class="cart-items">{{ $totalQuantity }}</span>
                                 </h6>
                                 <h6>{{ getCurrencySymbol() }} <span
@@ -232,22 +233,22 @@
                                 </h6>
                             </div>
                             <div class="d-flex justify-content-between">
-                                <h6 class="text-uppercase">Vat({{ $default_vat }}%)</h6>
+                                <h6 class="text-uppercase">{{__('main.vat')}}({{ $default_vat }}%)</h6>
                                 <h6>{{ getCurrencySymbol() }} {{ number_format($vat_amount, 2) ?? 0.0 }}</h6>
                             </div>
                             <div class="d-flex justify-content-between">
-                                <h6 class="text-uppercase">Payment Fee(<span
+                                <h6 class="text-uppercase">{{__('main.payment_fee')}}(<span
                                         class="payment-fee-percentage">{{ $default_payment_fee }}%</span>)</h6>
                                 <h6 class="payment-fee">{{ getCurrencySymbol() }}
                                     {{ number_format($payment_fee, 2) ?? 0.0 }}</h6>
                             </div>
                             <div class="d-flex justify-content-between mb-4">
-                                <h6 class="text-uppercase mb-3">Shipping Cost</h6>
+                                <h6 class="text-uppercase mb-3">{{__('main.shipping_cost')}}</h6>
                                 <h6>{{ getCurrencySymbol() }} {{ number_format($shipping_cost, 2) ?? 0.0 }}</h6>
                             </div>
                             <hr class="my-4 border-top border-dark">
                             <div class="d-flex justify-content-between">
-                                <h5 class="text-uppercase">Total price</h5>
+                                <h5 class="text-uppercase">{{__('main.total_price')}}</h5>
                                 <h5 class="grand-total">{{ getCurrencySymbol() }}
                                     {{ number_format($grand_total, 2) }}
                                 </h5>
@@ -276,7 +277,7 @@
             dataType: "JSON", // Corrected typo in 'dataType'
             success: function(response) {
                 var option =
-                    '<option value="" disabled selected>Select City</option>';
+                    '<option value="" disabled selected>{{__('main.select_city')}}</option>';
                 $.each(response, function(key, value) {
                     option += '<option value="' + value.name + '">' + value.name + '</option>';
                 });

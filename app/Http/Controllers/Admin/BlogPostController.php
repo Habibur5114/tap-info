@@ -32,7 +32,7 @@ class BlogPostController extends Controller
     {
 
 
-        $data['title']  = 'Blog Post';
+        $data['title']  = __('main.blog_post');
         $data['rows']   =  Blog::with('category')->orderBy('order_id', 'asc')->get();
 
         return view('admin.blog.post.index', compact('data'));

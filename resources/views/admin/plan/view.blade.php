@@ -80,9 +80,9 @@
                                                 <th>{{ __('main.status') }}</th>
                                                 <td>
                                                     @if ($row->status == 1)
-                                                        <span class="text-success">{{__('main.published')}}</span>
+                                                        <span class="text-success">{{__('main.active')}}</span>
                                                     @else
-                                                        <span class="text-danger">{{__('main.unpublished')}}</span>
+                                                        <span class="text-danger">{{__('main.inactive')}}</span>
                                                     @endif
                                                 </td>
                                             </tr>

@@ -8,7 +8,7 @@
         <div class="container-fluid">
 
             <div class="text-center pt-5">
-                <h4 class="mb-0 fs-4 fw-bold text-muted">Welcome to your cards page!</h4>
+                <h4 class="mb-0 fs-4 fw-bold text-muted">{{__('main.welcome_cards_page')}}</h4>
             </div>
 
             <div class="grid_card pt-5">
@@ -98,7 +98,7 @@
                             <path d="M5 12h14" />
                             <path d="M12 5v14" />
                         </svg>
-                        New Card
+                        {{__('main.new_card')}}
                     </a>
                 </div>
             </div>

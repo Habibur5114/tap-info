@@ -53,12 +53,12 @@
                                                             Pro
                                                         </sup>
                                                     </h4>
-                                                    <p>Sync your contacts with your Google account</p>
+                                                    <p>{{__('main.sync_your_contacts_with_your_google_account')}}</p>
                                                 </div>
                                             </div>
                                             <div class="">
                                                 <a href="#" onclick="showComingSoon(event)"
-                                                    class="btn btn-light rounded-pill text-sm px-3">Connect</a>
+                                                    class="btn btn-light rounded-pill text-sm px-3">{{__('main.connect')}}</a>
                                             </div>
                                         </div>
                                     </div>
@@ -88,12 +88,12 @@
                                                             Pro
                                                         </sup>
                                                     </h4>
-                                                    <p>Sync your contacts with your Exchange account</p>
+                                                    <p>{{__('main.sync_your_contacts_with_your_exchange_account')}}</p>
                                                 </div>
                                             </div>
                                             <div class="">
                                                 <a href="#" onclick="showComingSoon(event)"
-                                                    class="btn btn-light rounded-pill text-sm px-3">Connect</a>
+                                                    class="btn btn-light rounded-pill text-sm px-3">{{__('main.connect')}}</a>
                                             </div>
                                         </div>
                                     </div>
@@ -114,12 +114,12 @@
                                                             Pro
                                                         </sup>
                                                     </h4>
-                                                    <p>Sync your contacts with your Zapier account</p>
+                                                    <p>{{__('main.sync_your_contacts_with_your_zapier_account')}}</p>
                                                 </div>
                                             </div>
                                             <div class="">
                                                 <a href="#" onclick="showComingSoon(event)"
-                                                    class="btn btn-light rounded-pill text-sm px-3">Connect</a>
+                                                    class="btn btn-light rounded-pill text-sm px-3">{{__('main.connect')}}</a>
                                             </div>
                                         </div>
                                     </div>
@@ -131,15 +131,10 @@
                                 <div class="card-body">
                                     <img src="{{ asset('assets/images/integrations.png') }}" class="w-100 mb-3"
                                         alt="">
-                                    <h5>Unlock Integrations with Taponlink Professional</h5>
-                                    <p>
-                                        Sync your contacts seamlessly across all your CRM platforms. Whether you add a new
-                                        contact to Taponlink or another CRM, we'll automatically update every contact list
-                                        for you.
-                                    </p>
+                                    <h5>{{ __('main.Unlock Integrations with Taponlink Professional') }}</h5>
+                                    <p>{{ __('main.Unlock the full potential of Taponlink with our premium plans! Enjoy advanced features like custom QR codes, NFC integration, enhanced analytics, and professional branding. Take your networking to the next level—upgrade now and leave a lasting impression!') }}</p>
                                     <a href="{{ route('user.allPlan') }}"
-                                        class="btn btn-primary px-5 py-3 rounded-pill text-sm">Upgrade to
-                                        Professional</a>
+                                        class="btn btn-primary px-5 py-3 rounded-pill text-sm">{{ __('main.upgrade_to_professional') }}</a>
                                 </div>
 
                             </div>

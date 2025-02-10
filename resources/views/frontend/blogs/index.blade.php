@@ -1,6 +1,6 @@
 @extends('frontend.layouts.app')
 @section('title')
-{{ $settings->site_name ?? 'Page header' }}
+{{ $setting->site_name ?? 'Page header' }}
 @endsection
 
 @section('meta')

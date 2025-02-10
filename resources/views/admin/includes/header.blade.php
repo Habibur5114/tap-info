@@ -5,7 +5,7 @@
         </button>
         <h1 class="navbar-brand navbar-brand-autodark d-none-navbar-horizontal pe-0 pe-md-3">
             <a href="{{ route('home') }}">
-                <img src="{{ asset($settings->site_logo) }}" width="110" height="32" alt="{{ $settings->site_name }}"
+                <img src="{{ asset($setting->site_logo) }}" width="110" height="32" alt="{{ $setting->site_name }}"
                     class="navbar-brand-image">
             </a>
         </h1>

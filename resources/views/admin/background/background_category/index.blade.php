@@ -29,8 +29,8 @@
                                 <table id="dataTables" class="table table-hover jsgrid-table">
                                     <thead>
                                         <tr>
-                                            <th width="5%">SL</th>
-                                            <th width="25%">{{ __('category_name') }}</th>
+                                            <th width="5%">{{ __('main.sl') }}</th>
+                                            <th width="25%">{{ __('main.category_name') }}</th>
                                             <th width="15%">{{ __('main.order_number') }}</th>
                                             <th width="15%">{{ __('main.published_status') }}</th>
                                             <th width="15%">{{ __('main.action') }}</th>
@@ -45,9 +45,9 @@
                                                     <td><span class="pl-2">{{ $row->order_number }}</span></td>
                                                     <td>
                                                         @if ($row->status == 1)
-                                                            <span class="text-success pl-2">Published</span>
+                                                            <span class="text-success pl-2">{{ __('main.published') }}</span>
                                                         @else
-                                                            <span class="text-danger pl-2">Unpublished</span>
+                                                            <span class="text-danger pl-2">{{ __('main.unpublished') }}</span>
                                                         @endif
 
                                                     </td>
@@ -60,11 +60,11 @@
                                                             <div class="dropdown-menu">
                                                                 <a href="javascript:void(0)" class="dropdown-item edit"
                                                                     data-id="{{ $row->id }}">
-                                                                    <i class="fa-regular fa-pen-to-square"></i> Edit
+                                                                    <i class="fa-regular fa-pen-to-square"></i> {{ __('main.edit') }}
                                                                 </a>
                                                                 <a href="{{ route('admin.background-category.delete', $row->id) }}"
                                                                     id="deleteData" class="dropdown-item">
-                                                                    <i class="fa-solid fa-trash-can"></i> Delete
+                                                                    <i class="fa-solid fa-trash-can"></i> {{ __('main.delete') }}
                                                                 </a>
                                                             </div>
                                                         </div>

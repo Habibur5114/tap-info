@@ -34,7 +34,7 @@
                                  <table id="dataTables" class="table table-striped">
                                     <thead>
                                         <tr>
-                                            <th>SL</th>
+                                            <th>{{ __('main.sl') }}</th>
                                             <th>{{ __('main.platform') }}</th>
                                             <th>{{ __('main.message') }}</th>
                                             <th>{{ __('main.order_number') }}</th>

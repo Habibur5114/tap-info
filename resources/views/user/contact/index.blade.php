@@ -127,7 +127,7 @@
                                     </div>
                                     <div class="">
                                         <a href="{{ route('user.contact.export') }}" class="stretched-link">
-                                            {{ __('Export CSV') }}
+                                            {{ __('main.export_csv') }}
                                         </a>
                                     </div>
                                 </div>
@@ -139,15 +139,15 @@
                             <table id="dataTables" class="table table-bordered border-0">
                                 <thead>
                                     <tr>
-                                        {{-- <th>SN</th> --}}
+                                        {{-- <th>{{ __('main.sl') }}</th> --}}
                                         <th style="width:35%;">{{ __('main.name') }}</th>
                                         {{-- <th>{{ __('main.email') }}</th> --}}
                                         {{-- <th>{{ __('main.phone') }}</th> --}}
                                         {{-- <th>{{ __('main.job_title') }}</th> --}}
                                         {{-- <th>{{ __('main.company_name') }}</th> --}}
                                         {{-- <th>{{ __('main.message') }}</th> --}}
-                                        <th style="width:35%;">Date Added</th>
-                                        <th style="width:8%;">Actions</th>
+                                        <th style="width:35%;">{{__('main.date_added')}}</th>
+                                        <th style="width:8%;">{{__('main.actions')}}</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -424,7 +424,7 @@
                             </div>
                         </div>
                         <h3 class="text-lg fw-bold">{{ __('main.scan_business_card') }}</h3>
-                        <p class="text-muted text-sm">Create a contact from a business card image.</p>
+                        <p class="text-muted text-sm">{{__('main.create_a_contact_from_a_business_card_image')}}.</p>
                     </div>
                     <form class="px-4" id="scanBusinessCardForm"
                         action="{{ route('user.contact.business-card.scan') }}" method="POST"

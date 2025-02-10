@@ -1,30 +1,26 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-
 <head>
     <title>@yield('title')</title>
-
-    {{-- meta info --}}
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="author" content="Md. Shakib Hossain Rijon, Md. Rabin Mia, Sajjel Hossain">
+    <meta name="author" content="Taponlink.com">
     <meta property="fb:app_id" content="{{ '100087492087217' }}" />
     <meta name="robots" content="noindex, nofollow">
-    <meta name="Developed By" content="Arobilo Limited" />
-    <meta name="Developer" content="Md. Shakib Hossain Rijon, Sajjel Hossain" />
+    <meta name="Developer" content="Taponlink.com" />
     <meta property="og:image:width" content="700" />
     <meta property="og:image:height" content="400" />
-    <meta property="og:site_name" content="{{ $settings->site_name ?? 'Taponlink' }}" />
+    <meta property="og:site_name" content="{{ $setting->site_name ?? 'Taponlink' }}" />
     <meta property="og:url" content="{{ url()->current() }}" />
     <meta property="og:type" content="website" />
     <meta name="csrf-token" id="csrf-token" content="{{ csrf_token() }}">
     @if (View::hasSection('meta'))
         @yield('meta')
     @else
-        <meta property="og:title" content="{{ $settings->site_name ?? config('app.name') }} - @yield('title')" />
-        <meta property="og:description" content="Welcome to Taponlink" />
-        <meta property="og:image" content="" />
+        <meta property="og:title" content="{{ $setting->site_name ?? config('app.name') }} - @yield('title')" />
+        <meta property="og:description" content="{{ $setting->seo_meta_description }}" />
+        <meta property="og:image" content="{{ asset($setting->seo_image) }}" />
     @endif
 
     {{-- style  --}}
@@ -51,7 +47,7 @@
 
 </head>
 
-<body class="hold-transition sidebar-mini">
+<body class="hold-transition sidebar-mini ">
     <div class="wrapper">
         {{-- header section  --}}
         @include('user.layouts.header')
@@ -126,6 +122,23 @@
 
     {{-- custom js area  --}}
     @stack('script')
+    <script src="https://cdn.jsdelivr.net/npm/js-cookie@3.0.5/dist/js.cookie.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const pushMenuButton = document.querySelector("#pushmenu-button");
+            const body = document.body;
+    
+            if (Cookies.get('sidebar-collapse') === 'true') {
+                body.classList.add('sidebar-collapse');
+            }
+            pushMenuButton.addEventListener("click", function (event) {
+                event.preventDefault();
+                body.classList.toggle("sidebar-collapse"); 
+                const isCollapsed = body.classList.contains('sidebar-collapse');
+                Cookies.set('sidebar-collapse', isCollapsed, { expires: 7, path: '/' }); // Cookie expires in 7 days
+            });
+        });
+    </script>
 
 
 

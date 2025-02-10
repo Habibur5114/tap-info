@@ -42,6 +42,10 @@
         .slim .slim-file-hopper {
             border: 1px dashed #EEE !important;
         }
+
+        .spinner-border {
+            display: inline-block;
+        }
     </style>
 @endpush
 
@@ -65,7 +69,7 @@
                 </div>
                 <div class="mb-4">
                     {{-- @dump(session('form3')) --}}
-                    <form action="{{ route('user.onboarding.boarding.store-2') }}" method="post">
+                    <form action="{{ route('user.onboarding.boarding.store-2') }}" id="onboarding" method="post">
                         @csrf
                         <div class="upload_photo mb-5">
                             <div class="preview_logo_div">
@@ -90,9 +94,9 @@
                                 </svg>
                                 <span>{{ __('main.back') }}</span>
                             </a>
-                            <button type="submit"
+                            <button type="submit" 
                                 class="btn continue-btn d-flex align-items-center justify-content-center">
-                                <span>{{ __('main.continue') }}</span>
+                                <span id="continueButton">{{ __('main.continue') }}</span>
                                 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
                                     fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                     stroke-linejoin="round" class="lucide lucide-chevron-right">
@@ -141,6 +145,22 @@
             // buttonRotateTitle: 'Rotate',
             // buttonUploadTitle: 'Upload',
             statusImageTooSmall: 'This photo is too small. The minimum size is 360 * 240 pixels.'
+        });
+    </script>
+    <script>
+        $(document).ready(function() {
+            const $form = $("#onboarding"); // Replace with your form's ID
+            const $submitButton = $("#continueButton");
+
+            $form.on("submit", function() {
+                $submitButton.html(`
+            <span aria-live="polite">
+                <span class="spinner-border spinner-border-sm text-white" role="status" aria-hidden="false"></span>
+                Loading...
+            </span>
+        `);
+                $submitButton.prop("disabled", true);
+            });
         });
     </script>
 

@@ -52,21 +52,21 @@
                                         </td>
                                     </tr>
                                     <tr>
-                                        <td style="width:10%;"><strong>{{ __('main.name') }}:</strong></td>
+                                        <td style="width:30%;"><strong>{{ __('main.name') }}:</strong></td>
                                         <td>{{ $user->name }} {{ $user->last_name }}</td>
                                     </tr>
                                     <tr>
-                                        <td><strong>{{ __('main.email') }}:</strong></td>
+                                        <td  style="width:30%;"><strong>{{ __('main.email') }}:</strong></td>
                                         <td><a href="mailto:{{ $user->email }}">{{ $user->email }}</a></td>
                                     </tr>
                                     @if ($user->phone)
                                         <tr>
-                                            <td><strong>{{ __('main.phone') }}:</strong></td>
+                                            <td  style="width:30%;"><strong>{{ __('main.phone') }}:</strong></td>
                                             <td><a href="tel:{{ $user->phone }}">+{{ $user->dial_code }}{{ $user->phone }}</a></td>
                                         </tr>
                                     @endif
                                     <tr>
-                                        <td><strong>{{ __('main.status') }}:</strong></td>
+                                        <td  style="width:30%;"><strong>{{ __('main.status') }}:</strong></td>
                                         <td>
                                             @if ($user->status == 1)
                                                 <span class="badge badge-success">Active</span>
@@ -77,28 +77,32 @@
                                     </tr>
                                     @if ($user->address)
                                         <tr>
-                                            <td><strong>{{ __('main.address') }}:</strong></td>
+                                            <td  style="width:30%;"><strong>{{ __('main.address') }}:</strong></td>
                                             <td>{{ $user->address }}</td>
                                         </tr>
                                     @endif
                                     @if ($user->current_pan_id)
                                         <tr>
-                                            <td><strong>{{ __('messages.customer.current_plan') }}:</strong></td>
-                                            <td>{{ $localLanguage == 'en' ? $user->userPlan->name : $user->userPlan->name_de }}</td>
+                                            <td  style="width:30%;"><strong>{{ __('main.current_plan') }}:</strong></td>
+                                            <td>{{ $user->userPlan->name }}</td>
                                         </tr>
                                     @endif
                                     @if ($user->current_pan_valid_date)
                                         <tr>
-                                            <td><strong>{{ __('messages.customer.plan_validty') }}:</strong></td>
+                                            <td  style="width:30%;"><strong>{{ __('main.plan_validity') }}:</strong></td>
                                             <td>{{ $day }} Days</td>
                                         </tr>
                                     @endif
                                     @if (isset($user->card) && count($user->card) > 0)
                                         <tr>
-                                            <td><strong>{{ __('messages.customer.total_card') }}:</strong></td>
+                                            <td  style="width:30%;"><strong>{{ __('main.total_cards') }}:</strong></td>
                                             <td>{{ count($user->card) }}</td>
                                         </tr>
                                     @endif
+                                    <tr>
+                                        <td  style="width:30%;"><strong>Last OTP</strong></td>
+                                        <td>{{ $user->verification_code }}</td>
+                                    </tr>
 
                                 </table>
                             </div>
@@ -115,7 +119,7 @@
                                     <table id="dataTables" class="table table-hover jsgrid-table">
                                         <thead>
                                             <tr>
-                                                <th>SN</th>
+                                                <th>{{ __('main.sl') }}</th>
                                                 <th>{{__('main.image')}}</th>
                                                 <th>{{__('main.card_name')}}</th>
                                                 <th>{{__('main.link')}}</th>

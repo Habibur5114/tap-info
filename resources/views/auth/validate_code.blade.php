@@ -8,18 +8,16 @@
     <meta name="robots" content="index,follow">
     <meta name="Developed By" content="Arobil Limited">
     <meta name="Developer" content="Arobil Limited">
-    <meta property="og:site_name" content="{{ $settings->site_name ?? 'hihello' }}">
+    <meta property="og:site_name" content="{{ $setting->site_name ?? 'hihello' }}">
     <meta property="og:url" content="">
     <meta property="og:type" content="WEBSITE">
     <meta name="csrf-token" id="csrf-token" content="{{ csrf_token() }}">
     <meta property="og:url" content="">
     <meta property="og:type" content="article">
-    <meta property="og:title" content="{{ $settings->site_name ?? config('app.name') }} - @yield('title')" />
-    <meta property="og:description" content="Welcome to venmeo" />
-    <meta property="og:image" content="" />
-    <!-- favicon -->
-    <link rel="icon" type="image/png" href="{{ asset('assets/front/images/fav.png') }}">
-    <!-- css -->
+    <meta property="og:title" content="{{ $setting->site_name ?? config('app.name') }} - @yield('title')" />
+    <meta property="og:description" content="{{ $setting->seo_meta_description }}" />
+    <meta property="og:image" content="{{ asset($setting->seo_image) }}" />
+    <link rel="icon" type="image/png" href="{{ asset($setting->favicon) }}">
     @include('frontend.layouts2.style')
     <style>
         .code-inputs {

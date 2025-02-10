@@ -105,7 +105,7 @@
                                 <polyline points="16 17 21 12 16 7" />
                                 <line x1="21" x2="9" y1="12" y2="12" />
                             </svg>
-                            <span>Card Preview</span>
+                            <span>{{__('main.card_preview')}}</span>
                         </button>
                     </div>
                     <div class="offcanvas_mobile">
@@ -147,17 +147,17 @@
                                         <button class="nav-link active" id="nav-display-info-tab" data-toggle="tab"
                                             data-target="#nav-display-info" type="button" role="tab"
                                             aria-controls="nav-display-info" aria-selected="true">
-                                            Display and Information
+                                            {{__('main.display_and_information')}}
                                         </button>
                                         <button class="nav-link" id="nav-social-tab" data-toggle="tab"
                                             data-target="#nav-social" type="button" role="tab"
                                             aria-controls="nav-social" aria-selected="false">
-                                            Social
+                                            {{__('main.social')}}
                                         </button>
                                         <button class="nav-link" id="nav-advance-tab" data-toggle="tab"
                                             data-target="#nav-advance" type="button" role="tab"
                                             aria-controls="nav-advance" aria-selected="false">
-                                            Advance
+                                            {{__('main.advance')}}
                                         </button>
                                     </div>
                                 </nav>
@@ -188,8 +188,8 @@
                             </div>
                             {{-- save button --}}
                             <div class="card_fixed_btn bg-white py-3 pr-5 justify-content-end d-flex z-3 position-relative">
-                                <button type="button" class="btn btn-light mr-4">Cancel</button>
-                                <button type="submit" class="btn btn-primary">Save</button>
+                                <button type="button" class="btn btn-light mr-4">{{__('main.cancel')}}</button>
+                                <button type="submit" class="btn btn-primary">{{__('main.save')}}</button>
                             </div>
                         </div>
                     </form>
@@ -206,7 +206,7 @@
         <div class="modal-dialog modal-dialog-centered modal-md" role="document">
             <div class="modal-content rounded-4">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="modalLabel">Add Profile Picture</h5>
+                    <h5 class="modal-title" id="modalLabel">{{__('main.add_profile_picture')}}</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -221,8 +221,8 @@
                         <img id="image" class="rounded" src="https://avatars0.githubusercontent.com/u/3456749">
                     </div>
                     <div class="text-center">
-                        <button type="button" class="btn btn-light mr-3" data-dismiss="modal">Cancel</button>
-                        <button type="button" class="btn btn-primary px-4" id="crop">Add</button>
+                        <button type="button" class="btn btn-light mr-3" data-dismiss="modal">{{__('main.cancel')}}</button>
+                        <button type="button" class="btn btn-primary px-4" id="crop">{{__('main.add')}}</button>
                     </div>
                 </div>
             </div>
@@ -236,12 +236,25 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/intlTelInput.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
     <script>
+        function copyToClipboard(text) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            // Optional: Toast notification or alert
+            alert('Copied');
+        }
+    </script>
+    <script>
         $('.datetime-picker').flatpickr({
             enableTime: false,
             dateFormat: "Y-m-d",
         });
 
-        $('.social-input.phone').each(function() {
+        $('.social-input .phone').each(function() {
             if (!$(this).data('iti')) {
                 // Initialize intl-tel-input on the phone input
                 var iti = intlTelInput(this, {
@@ -316,8 +329,6 @@
             // Trigger AJAX request when input value changes
             nameField.on('input', function() {
                 const nameValue = $(this).val();
-                console.log(nameValue);
-
 
                 // Perform AJAX request to store the name in the session
                 $.ajax({
@@ -832,7 +843,7 @@
         // Function to initialize intl-tel-input for all phone fields
         function initializePhoneFields() {
             // Loop through all inputs with class 'phone' and initialize intl-tel-input
-            $('.social-input.phone').each(function() {
+            $('.social-input .phone').each(function() {
                 if (!$(this).data('iti')) {
                     // Initialize intl-tel-input on the phone input
                     var iti = intlTelInput(this, {
@@ -968,8 +979,6 @@
             var socialField = $(button).closest('.add_social_field');
 
             var fieldCounter = socialField.data('fieldcounter');
-            console.log(fieldCounter);
-
             // Remove the social field from the form
             socialField.remove();
 

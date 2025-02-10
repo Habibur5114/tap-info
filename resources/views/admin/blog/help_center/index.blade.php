@@ -14,13 +14,13 @@
                             <div class="card-header">
                                 <div class="row align-items-center">
                                     <div class="col-6">
-                                        <h3 class="card-title">Manage {{ $data['title'] ?? '' }} </h3>
+                                        <h3 class="card-title">{{ $data['title'] ?? '' }} </h3>
                                     </div>
                                     <div class="col-6">
                                         <div class="float-right">
                                             @if (Auth::user()->can('admin.help-center.create'))
                                                 <a href="{{ route('admin.help-center.create') }}"
-                                                    class="btn btn-primary btn-sm">Add New </a>
+                                                    class="btn btn-primary btn-sm">{{ __('main.add_new') }} </a>
                                             @endif
                                         </div>
                                     </div>
@@ -31,13 +31,13 @@
                                 <table id="dataTables" class="table table-hover jsgrid-table">
                                     <thead>
                                         <tr>
-                                            <th width="5%">SL</th>
-                                            <th width="15%">Logo</th>
-                                            <th width="25%">Title</th>
-                                            <th width="10%">Short Description</th>
-                                            <th width="10%">Order</th>
-                                            <th width="10%">Status</th>
-                                            <th width="10%">Action</th>
+                                            <th width="5%">{{ __('main.sl') }}</th>
+                                            <th width="15%">{{ __('main.logo') }}</th>
+                                            <th width="25%">{{ __('main.title') }}</th>
+                                            <th width="10%">{{ __('main.short_description') }}</th>
+                                            <th width="10%">{{ __('main.order_number') }}</th>
+                                            <th width="10%">{{ __('main.status') }}</th>
+                                            <th width="10%">{{ __('main.action') }}</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -53,9 +53,9 @@
                                                     <td> <span class="pl-2">{{ $row->order_id }}</span></td>
                                                     <td>
                                                         @if ($row->status == 1)
-                                                            <span class="text-success pl-2">Active</span>
+                                                            <span class="text-success pl-2">{{ __('main.published') }}</span>
                                                         @else
-                                                            <span class="text-danger pl-2">Inactive</span>
+                                                            <span class="text-danger pl-2">{{ __('main.unpublished') }}</span>
                                                         @endif
                                                     </td>
                                                     <td>
@@ -69,14 +69,14 @@
                                                                 @if (Auth::user()->can('admin.help-center.edit'))
                                                                     <a href="{{ route('admin.help-center.edit', $row->id) }}"
                                                                         class="dropdown-item">
-                                                                        <i class="fa-regular fa-pen-to-square"></i> Edit
+                                                                        <i class="fa-regular fa-pen-to-square"></i> {{ __('main.edit') }}
                                                                     </a>
                                                                 @endif
 
                                                                 @if (Auth::user()->can('admin.help-center.delete'))
                                                                     <a href="{{ route('admin.help-center.delete', $row->id) }}"
                                                                         id="deleteData" class="dropdown-item">
-                                                                        <i class="fa-solid fa-trash-can"></i> Delete
+                                                                        <i class="fa-solid fa-trash-can"></i> {{ __('main.delete') }}
                                                                     </a>
                                                                 @endif
 

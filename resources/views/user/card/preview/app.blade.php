@@ -22,13 +22,13 @@
         @yield('meta')
     @else
         <meta property="og:title" content="{{ $setting->site_name ?? config('app.name') }} - @yield('title')" />
-        <meta property="og:description" content="Welcome to Taponlink" />
-        <meta property="og:image" content="" />
+        <meta property="og:description" content="{{ $setting->seo_meta_description }}" />
+        <meta property="og:image" content="{{ asset($setting->seo_image) }}" />
     @endif
 
     {{-- style  --}}
     <!-- favicon -->
-    <link rel="icon" href="{{ asset('assets/images/fav.png') }}">
+    <link rel="icon" href="{{ asset($setting->favicon) }}">
     <!-- google fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap" rel="stylesheet">
 

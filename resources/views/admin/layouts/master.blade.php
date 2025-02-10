@@ -49,7 +49,7 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 
-<body class="hold-transition sidebar-mini">
+<body class="hold-transition sidebar-mini ">
     <div class="wrapper">
         {{-- header area --}}
         @include('admin.layouts.header')
@@ -78,9 +78,74 @@
         @endif
     </script>
 
-    <script>
+    {{-- <script>
         $('#dataTables').DataTable();
+    </script> --}}
+    <script>
+        var dataTables_info = "{{ __('main.datatables.showing') }} _START_ {{ __('main.datatables.to') }} _END_ {{ __('main.datatables.of') }} _TOTAL_ {{ __('main.datatables.entries') }}";
+        var dataTables_infoEmpty = "{{ __('main.datatables.showing') }} 0 {{ __('main.datatables.to') }} 0 {{ __('main.datatables.of') }} 0 {{ __('main.datatables.entries') }}";
+        var dataTables_length = "{{ __('main.datatables.show') }} _MENU_ {{ __('main.datatables.entries') }}";
+        var paginate_button_previous = "{{ __('main.datatables.previous') }}";
+        var paginate_button_next = "{{ __('main.datatables.next') }}";
+        var dataTables_filter = "{{ __('main.datatables.search') }}:";
+        var dataTables_copy_btn = "{{ __('main.datatables.copy') }}";
+        var dataTables_print_btn = "{{ __('main.datatables.print') }}";
+        var dataTables_empty = "{{ __('main.datatables.no_data_available') }}";
+    
+        $(function () {
+            $("#dataTables").DataTable({
+                "responsive": true,
+                "lengthChange": true,
+                "autoWidth": false,
+                "language": {
+                    "info": dataTables_info,
+                    "infoEmpty": dataTables_infoEmpty,
+                    "lengthMenu": dataTables_length,
+                    "paginate": {
+                        "previous": paginate_button_previous,
+                        "next": paginate_button_next
+                    },
+                    "search": dataTables_filter,
+                    "emptyTable": dataTables_empty
+                },
+                "buttons": [
+                    {
+                        extend: 'copy',
+                        text: dataTables_copy_btn,
+                        exportOptions: {
+                            columns: ':not(:last-child)'
+                        }
+                    },
+                    {
+                        extend: 'csv',
+                        exportOptions: {
+                            columns: ':not(:last-child)'
+                        }
+                    },
+                    {
+                        extend: 'excel',
+                        exportOptions: {
+                            columns: ':not(:last-child)'
+                        }
+                    },
+                    {
+                        extend: 'pdf',
+                        exportOptions: {
+                            columns: ':not(:last-child)'
+                        }
+                    },
+                    {
+                        extend: 'print',
+                        text: dataTables_print_btn,
+                        exportOptions: {
+                            columns: ':not(:last-child)'
+                        }
+                    }
+                ]
+            }).buttons().container().appendTo('#dataTables_wrapper .col-md-6:eq(0)');
+        });
     </script>
+    
 
     {{-- delete sweetalert2 --}}
     <script>
@@ -114,7 +179,23 @@
 
     {{-- custom js area --}}
     @stack('script')
-
+    <script src="https://cdn.jsdelivr.net/npm/js-cookie@3.0.5/dist/js.cookie.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const pushMenuButton = document.querySelector("#pushmenu-button");
+            const body = document.body;
+    
+            if (Cookies.get('sidebar-collapse') === 'true') {
+                body.classList.add('sidebar-collapse');
+            }
+            pushMenuButton.addEventListener("click", function (event) {
+                event.preventDefault();
+                body.classList.toggle("sidebar-collapse"); 
+                const isCollapsed = body.classList.contains('sidebar-collapse');
+                Cookies.set('sidebar-collapse', isCollapsed, { expires: 7, path: '/' }); // Cookie expires in 7 days
+            });
+        });
+    </script>
 </body>
 
 </html>

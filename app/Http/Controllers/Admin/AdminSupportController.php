@@ -83,6 +83,7 @@ class AdminSupportController extends Controller
             $support_ticket_details = new SupportTicketDetail();
             $support_ticket_details->ticket_id = $support_ticket->id;
             $support_ticket_details->admin_id = $request->admin_id;
+            $support_ticket_details->user_id = $support_ticket->user_id;
             $support_ticket_details->created_by = $request->admin_id;
             $support_ticket_details->message = $request->message;
             $support_ticket_details->save();

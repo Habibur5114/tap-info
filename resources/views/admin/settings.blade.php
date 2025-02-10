@@ -246,14 +246,14 @@
                                         <div class="col-lg-12">
                                             <div class="card">
                                                 <div class="card-header">
-                                                    <h3 class="card-title">Socail Login</h3>
+                                                    <h3 class="card-title">{{ __('main.social_login') }}</h3>
                                                 </div>
                                                 <div class="card-body">
                                                     <div class="row">
                                                         <div class="col-lg-6">
                                                             <div class="card">
                                                                 <div class="card-header">
-                                                                    <h3 class="card-title">Google Settings</h3>
+                                                                    <h3 class="card-title">{{ __('main.google_settings') }}</h3>
                                                                 </div>
                                                                 <div class="card-body">
 
@@ -261,7 +261,7 @@
                                                                         <div class="col-lg-12">
                                                                             <div class="mb-3">
                                                                                 <label
-                                                                                    class="form-label required">{{ __('Google login Enable') }}</label>
+                                                                                    class="form-label required">{{ __('main.google_login_enable') }}</label>
                                                                                 <select type="text"
                                                                                     class="form-select form-control"
                                                                                     placeholder="Enable Google login"
@@ -269,41 +269,41 @@
                                                                                     name="login_with_google">
                                                                                     <option value="1"
                                                                                         {{ $setting->login_with_google == '1' ? 'selected' : '' }}>
-                                                                                        {{ __('On') }}</option>
+                                                                                        {{ __('main.on') }}</option>
                                                                                     <option value="0"
                                                                                         {{ $setting->login_with_google == '0' ? 'selected' : '' }}>
-                                                                                        {{ __('Off') }}</option>
+                                                                                        {{ __('main.off') }}</option>
                                                                                 </select>
                                                                             </div>
                                                                         </div>
                                                                         <div class="col-lg-12">
                                                                             <div class="mb-3">
                                                                                 <label
-                                                                                    class="form-label">{{ __('Client ID') }}</label>
+                                                                                    class="form-label">{{ __('main.client_id') }}</label>
                                                                                 <input type="text" class="form-control"
                                                                                     name="google_client_id"
                                                                                     value="{{ $setting->google_client_id }}"
-                                                                                    placeholder="{{ __('Client ID') }}...">
+                                                                                    placeholder="{{ __('main.client_id') }}...">
                                                                             </div>
                                                                         </div>
                                                                         <div class="col-lg-12">
                                                                             <div class="mb-3">
                                                                                 <label
-                                                                                    class="form-label">{{ __('Secret') }}</label>
+                                                                                    class="form-label">{{ __('main.secret') }}</label>
                                                                                 <input type="text" class="form-control"
                                                                                     name="google_client_secret"
                                                                                     value="{{ $setting->google_client_secret }}"
-                                                                                    placeholder="{{ __('Secret') }}...">
+                                                                                    placeholder="{{ __('main.secret') }}...">
                                                                             </div>
                                                                         </div>
                                                                         <div class="col-lg-12">
                                                                             <div class="mb-3">
                                                                                 <label
-                                                                                    class="form-label">{{ __('Redirect Link') }}</label>
+                                                                                    class="form-label">{{ __('main.redirect_link') }}</label>
                                                                                 <input type="text" class="form-control"
                                                                                     name="google_callback_url"
                                                                                     value="{{ $setting->google_callback_url }}"
-                                                                                    placeholder="{{ __('Redirect Link') }}...">
+                                                                                    placeholder="{{ __('main.redirect_link') }}...">
                                                                             </div>
                                                                         </div>
                                                                     </div>
@@ -313,7 +313,7 @@
                                                         <div class="col-lg-6">
                                                             <div class="card">
                                                                 <div class="card-header">
-                                                                    <h3 class="card-title">Facebook Settings</h3>
+                                                                    <h3 class="card-title">{{ __('main.facebook_settings') }}</h3>
                                                                 </div>
                                                                 <div class="card-body">
 
@@ -329,41 +329,41 @@
                                                                                     name="login_with_facebook">
                                                                                     <option value="1"
                                                                                         {{ $setting->login_with_facebook == '1' ? 'selected' : '' }}>
-                                                                                        {{ __('On') }}</option>
+                                                                                        {{ __('main.on') }}</option>
                                                                                     <option value="0"
                                                                                         {{ $setting->login_with_facebook == '0' ? 'selected' : '' }}>
-                                                                                        {{ __('Off') }}</option>
+                                                                                        {{ __('main.off') }}</option>
                                                                                 </select>
                                                                             </div>
                                                                         </div>
                                                                         <div class="col-lg-12">
                                                                             <div class="mb-3">
                                                                                 <label
-                                                                                    class="form-label required">{{ __('Client ID') }}</label>
+                                                                                    class="form-label required">{{ __('main.client_id') }}</label>
                                                                                 <input type="text" class="form-control"
                                                                                     name="facebook_client_id"
                                                                                     value="{{ $setting->facebook_client_id }}"
-                                                                                    placeholder="{{ __('Client Key') }}...">
+                                                                                    placeholder="{{ __('main.client_key') }}...">
                                                                             </div>
                                                                         </div>
                                                                         <div class="col-lg-12">
                                                                             <div class="mb-3">
                                                                                 <label
-                                                                                    class="form-label">{{ __('Secret') }}</label>
+                                                                                    class="form-label">{{ __('main.secret') }}</label>
                                                                                 <input type="text" class="form-control"
                                                                                     name="facebook_client_secret"
                                                                                     value="{{ $setting->facebook_client_secret }}"
-                                                                                    placeholder="{{ __('Secret') }}...">
+                                                                                    placeholder="{{ __('main.secret') }}...">
                                                                             </div>
                                                                         </div>
                                                                         <div class="col-lg-12">
                                                                             <div class="mb-3">
                                                                                 <label
-                                                                                    class="form-label">{{ __('Redirect Link') }}</label>
+                                                                                    class="form-label">{{ __('main.redirect_link') }}</label>
                                                                                 <input type="text" class="form-control"
                                                                                     name="facebook_callback_url"
                                                                                     value="{{ $setting->facebook_callback_url }}"
-                                                                                    placeholder="{{ __('Redirect Link') }}...">
+                                                                                    placeholder="{{ __('main.redirect_link') }}...">
                                                                             </div>
                                                                         </div>
                                                                     </div>
@@ -381,7 +381,7 @@
                                         <div class="col-lg-6">
                                             <div class="card">
                                                 <div class="card-header">
-                                                    <h3 class="card-title">Paypal Settings</h3>
+                                                    <h3 class="card-title">{{__('main.paypal_settings')}}</h3>
                                                 </div>
                                                 <div class="card-body">
 
@@ -389,16 +389,16 @@
                                                         <div class="col-lg-12">
                                                             <div class="mb-3">
                                                                 <label
-                                                                    class="form-label required">{{ __('Status') }}</label>
+                                                                    class="form-label required">{{ __('main.status') }}</label>
                                                                 <select type="text" class="form-select form-control"
                                                                     placeholder="{{ __('Select a paypal status') }}"
                                                                     id="select-tags-advanced" name="paypal_status">
                                                                     <option value="on"
                                                                         {{ $config[12]->config_value == 'on' ? 'selected' : '' }}>
-                                                                        {{ __('ON') }}</option>
+                                                                        {{ __('main.on') }}</option>
                                                                     <option value="off"
                                                                         {{ $config[12]->config_value == 'off' ? 'selected' : '' }}>
-                                                                        {{ __('OFF') }}</option>
+                                                                        {{ __('main.off') }}</option>
                                                                 </select>
                                                             </div>
                                                         </div>
@@ -406,36 +406,36 @@
                                                         <div class="col-lg-12">
                                                             <div class="mb-3">
                                                                 <label
-                                                                    class="form-label required">{{ __('Mode') }}</label>
+                                                                    class="form-label required">{{ __('main.mode') }}</label>
                                                                 <select type="text" class="form-select form-control"
                                                                     placeholder="Select a payment mode"
                                                                     id="select-tags-advanced" name="paypal_mode">
                                                                     <option value="sandbox"
                                                                         {{ $config[3]->config_value == 'sandbox' ? 'selected' : '' }}>
-                                                                        {{ __('Sandbox') }}</option>
+                                                                        {{ __('main.sandbox') }}</option>
                                                                     <option value="live"
                                                                         {{ $config[3]->config_value == 'live' ? 'selected' : '' }}>
-                                                                        {{ __('Live') }}</option>
+                                                                        {{ __('main.live') }}</option>
                                                                 </select>
                                                             </div>
                                                         </div>
                                                         <div class="col-lg-12">
                                                             <div class="mb-3">
                                                                 <label
-                                                                    class="form-label">{{ __('Client Key') }}</label>
+                                                                    class="form-label">{{ __('main.client_key') }}</label>
                                                                 <input type="text" class="form-control"
                                                                     name="paypal_client_key"
                                                                     value="{{ $config[4]->config_value }}"
-                                                                    placeholder="{{ __('Client Key') }}...">
+                                                                    placeholder="{{ __('main.client_key') }}...">
                                                             </div>
                                                         </div>
                                                         <div class="col-lg-12">
                                                             <div class="mb-3">
-                                                                <label class="form-label">{{ __('Secret') }}</label>
+                                                                <label class="form-label">{{ __('main.secret') }}</label>
                                                                 <input type="text" class="form-control"
                                                                     name="paypal_secret"
                                                                     value="{{ $config[5]->config_value }}"
-                                                                    placeholder="{{ __('Secret') }}...">
+                                                                    placeholder="{{ __('main.secret') }}...">
                                                             </div>
                                                         </div>
                                                     </div>
@@ -447,7 +447,7 @@
                                         <div class="col-lg-6">
                                             <div class="card">
                                                 <div class="card-header">
-                                                    <h3 class="card-title">Stripe Settings</h3>
+                                                    <h3 class="card-title">{{__('main.stripe_settings')}}</h3>
                                                 </div>
                                                 <div class="card-body">
 
@@ -455,32 +455,32 @@
                                                         <div class="col-lg-12">
                                                             <div class="mb-3">
                                                                 <label
-                                                                    class="form-label required">{{ __('Status') }}</label>
+                                                                    class="form-label required">{{ __('main.status') }}</label>
                                                                 <select type="text" class="form-select form-control"
                                                                     placeholder="{{ __('Select a striple status') }}"
                                                                     id="select-tags-advanced" name="stripe_status">
                                                                     <option value="on"
                                                                         {{ $config[13]->config_value == 'on' ? 'selected' : '' }}>
-                                                                        {{ __('ON') }}</option>
+                                                                        {{ __('main.on') }}</option>
                                                                     <option value="off"
                                                                         {{ $config[13]->config_value == 'off' ? 'selected' : '' }}>
-                                                                        {{ __('OFF') }}</option>
+                                                                        {{ __('main.off') }}</option>
                                                                 </select>
                                                             </div>
                                                         </div>
                                                         <div class="col-lg-12">
                                                             <div class="mb-3">
                                                                 <label
-                                                                    class="form-label required">{{ __('Mode') }}</label>
+                                                                    class="form-label required">{{ __('main.mode') }}</label>
                                                                 <select type="text" class="form-select form-control"
                                                                     placeholder="Select a payment mode"
                                                                     id="select-tags-advanced" name="paypal_mode">
                                                                     <option value="sandbox"
                                                                         {{ $config[3]->config_value == 'sandbox' ? 'selected' : '' }}>
-                                                                        {{ __('Sandbox') }}</option>
+                                                                        {{ __('main.sandbox') }}</option>
                                                                     <option value="live"
                                                                         {{ $config[3]->config_value == 'live' ? 'selected' : '' }}>
-                                                                        {{ __('Live') }}</option>
+                                                                        {{ __('main.live') }}</option>
                                                                 </select>
                                                             </div>
                                                         </div>
@@ -488,21 +488,21 @@
                                                         <div class="col-lg-12">
                                                             <div class="mb-3">
                                                                 <label
-                                                                    class="form-label required">{{ __('Publishable Key') }}</label>
+                                                                    class="form-label required">{{__('main.publishable_key')}}</label>
                                                                 <input type="text" class="form-control"
                                                                     name="stripe_publishable_key"
                                                                     value="{{ $config[9]->config_value }}"
-                                                                    placeholder="{{ __('Publishable Key') }}...">
+                                                                    placeholder="{{__('main.publishable_key')}}...">
                                                             </div>
                                                         </div>
                                                         <div class="col-lg-12">
                                                             <div class="mb-3">
                                                                 <label
-                                                                    class="form-label required">{{ __('Secret') }}</label>
+                                                                    class="form-label required">{{ __('main.secret') }}</label>
                                                                 <input type="text" class="form-control"
                                                                     name="stripe_secret"
                                                                     value="{{ $config[10]->config_value }}"
-                                                                    placeholder="{{ __('Secret') }}...">
+                                                                    placeholder="{{ __('main.secret') }}...">
                                                             </div>
                                                         </div>
                                                     </div>
@@ -514,7 +514,7 @@
                                         <div class="col-lg-6">
                                             <div class="card">
                                                 <div class="card-header">
-                                                    <h3 class="card-title">General Settings</h3>
+                                                    <h3 class="card-title">{{__('main.general_settings')}}</h3>
                                                 </div>
                                                 <div class="card-body">
 
@@ -536,7 +536,7 @@
                                                                         class="help-block text-danger">{{ $message }}</span>
                                                                 @enderror
                                                             </div>
-                                                        </div>
+                                                        </div> --}}
                                                         <div class="col-lg-6">
                                                             <div class="mb-3">
                                                                 <label class="form-label required"
@@ -556,10 +556,10 @@
                                                                         class="help-block text-danger">{{ $message }}</span>
                                                                 @enderror
                                                             </div>
-                                                        </div> --}}
+                                                        </div>
                                                         <div class="col-lg-6">
                                                             <div class="mb-3">
-                                                                <label class="form-label">{{ __('Email') }}</label>
+                                                                <label class="form-label">{{ __('main.email') }}</label>
                                                                 <input type="email" name="email" class="form-control"
                                                                     value="{{ $setting->email }}">
                                                                 @error('email')
@@ -570,31 +570,8 @@
                                                         </div>
                                                         <div class="col-lg-6">
                                                             <div class="mb-3">
-                                                                <label class="form-label">{{ __('Phone No') }}</label>
-                                                                <input type="phone_no" name="phone_no"
-                                                                    class="form-control"
-                                                                    value="{{ $setting->phone_no }}">
-                                                                @error('phone_no')
-                                                                    <span
-                                                                        class="help-block text-danger">{{ $message }}</span>
-                                                                @enderror
-                                                            </div>
-                                                        </div>
-                                                        <div class="col-lg-6">
-                                                            <div class="mb-3">
                                                                 <label
-                                                                    class="form-label">{{ __('Office Address') }}</label>
-                                                                <textarea class="form-control" name="office_address" cols="1" rows="2">{{ $setting->address }}</textarea>
-                                                                @error('office_address')
-                                                                    <span
-                                                                        class="help-block text-danger">{{ $message }}</span>
-                                                                @enderror
-                                                            </div>
-                                                        </div>
-                                                        <div class="col-lg-6">
-                                                            <div class="mb-3">
-                                                                <label
-                                                                    class="form-label">{{ __('Support Email') }}</label>
+                                                                    class="form-label">{{ __('Main.support_email') }}</label>
                                                                 <input type="support_email" name="support_email"
                                                                     class="form-control"
                                                                     value="{{ $setting->support_email }}">
@@ -604,9 +581,33 @@
                                                                 @enderror
                                                             </div>
                                                         </div>
+                                                        <div class="col-lg-6">
+                                                            <div class="mb-3">
+                                                                <label class="form-label">{{ __('main.phone') }}</label>
+                                                                <input type="phone_no" name="phone_no"
+                                                                    class="form-control"
+                                                                    value="{{ $setting->phone_no }}">
+                                                                @error('phone_no')
+                                                                    <span
+                                                                        class="help-block text-danger">{{ $message }}</span>
+                                                                @enderror
+                                                            </div>
+                                                        </div>
                                                         <div class="col-lg-12">
                                                             <div class="mb-3">
-                                                                <label class="form-label">{{ __('Map Link') }} <span
+                                                                <label
+                                                                    class="form-label">{{ __('Main.office_address') }}</label>
+                                                                <textarea class="form-control" name="office_address" cols="1" rows="2">{{ $setting->address }}</textarea>
+                                                                @error('office_address')
+                                                                    <span
+                                                                        class="help-block text-danger">{{ $message }}</span>
+                                                                @enderror
+                                                            </div>
+                                                        </div>
+                                                        
+                                                        <div class="col-lg-12">
+                                                            <div class="mb-3">
+                                                                <label class="form-label">{{ __('main.map_link') }} <span
                                                                         class="text-info">(Embed Link)</span></label>
                                                                 <input type="map_link" name="map_link"
                                                                     class="form-control"
@@ -625,7 +626,7 @@
                                         <div class="col-lg-6">
                                             <div class="card">
                                                 <div class="card-header">
-                                                    <h3 class="card-title">Recaptcha Settings</h3>
+                                                    <h3 class="card-title">{{__('main.recaptcha_settings')}}</h3>
                                                 </div>
                                                 <div class="card-body">
 
@@ -638,10 +639,10 @@
                                                                     id="select-tags-advanced" name="google_recaptcha3">
                                                                     <option value="1"
                                                                         {{ $setting->google_recaptcha3 == '1' ? 'selected' : '' }}>
-                                                                        {{ __('ON') }}</option>
+                                                                        {{ __('main.on') }}</option>
                                                                     <option value="0"
                                                                         {{ $setting->google_recaptcha3 == '0' ? 'selected' : '' }}>
-                                                                        {{ __('OFF') }}</option>
+                                                                        {{ __('main.off') }}</option>
                                                                 </select>
                                                             </div>
                                                         </div>
@@ -659,11 +660,11 @@
                                                         <div class="col-lg-12">
                                                             <div class="mb-3">
                                                                 <label
-                                                                    class="form-label required">{{ __('recaptcha_secret_key') }}</label>
+                                                                    class="form-label required">{{ __('main.recaptcha_secret_key') }}</label>
                                                                 <input type="text" class="form-control"
                                                                     name="recaptcha_secret_key"
                                                                     value="{{ $setting->recaptcha_secret_key }}"
-                                                                    placeholder="{{ __('recaptcha_secret_key') }}...">
+                                                                    placeholder="{{ __('main.recaptcha_secret_key') }}...">
                                                             </div>
                                                         </div>
                                                     </div>
@@ -674,7 +675,7 @@
                                         <div class="col-lg-6">
                                             <div class="card">
                                                 <div class="card-header">
-                                                    <h3 class="card-title">Product Order Settings</h3>
+                                                    <h3 class="card-title">{{ __('main.product_order_settings') }}</h3>
                                                 </div>
                                                 <div class="card-body">
 
@@ -715,8 +716,8 @@
                                                                 <div class="mb-3">
                                                                     <label
                                                                         class="form-label">{{ __('main.compatibility') }}</label>
-                                                                    <textarea class="form-control required summernote" id="summernote" name="compatibility" rows="3"
-                                                                        placeholder="{{ __('main.compatibility') }}" style="height: 120px !important;" required>{{ $setting->compatibility }}</textarea>
+                                                                    <textarea class="form-control summernote" id="summernote" name="compatibility" rows="3"
+                                                                        placeholder="{{ __('main.compatibility') }}" style="height: 120px !important;">{{ $setting->compatibility }}</textarea>
                                                                 </div>
                                                             </div>
 
@@ -724,8 +725,8 @@
                                                                 <div class="mb-3">
                                                                     <label
                                                                         class="form-label">{{ __('main.shipping_and_return') }}</label>
-                                                                    <textarea class="form-control required summernote" id="summernote" name="shipping_and_return" rows="3"
-                                                                        placeholder="{{ __('main.shipping_and_return') }}" style="height: 120px !important;" required>{{ $setting->shipping_and_return }}</textarea>
+                                                                    <textarea class="form-control summernote" id="summernote" name="shipping_and_return" rows="3"
+                                                                        placeholder="{{ __('main.shipping_and_return') }}" style="height: 120px !important;">{{ $setting->shipping_and_return }}</textarea>
                                                                 </div>
                                                             </div>
 
@@ -872,7 +873,7 @@
                                                 </div>
                                             </div>
                                         </div> --}}
-                                        {{-- Facebook Settings --}}
+                                        {{-- {{ __('main.facebook_settings') }} --}}
                                         {{-- <div class="col-lg-6">
                                             <div class="card">
                                                 <div class="card-header">
@@ -920,7 +921,7 @@
                                     <div class="row">
                                         <div class="col-md-12 text-center mt-3 mb-3">
                                             <button type="submit" class="btn btn-success"
-                                                id="updateButton">Update</button>
+                                                id="updateButton">{{ __('main.update') }}</button>
                                         </div>
                                     </div>
                                 </div>

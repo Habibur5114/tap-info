@@ -17,6 +17,7 @@ use ZipArchive;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 
 class UserDashboardController extends Controller
@@ -122,16 +123,89 @@ class UserDashboardController extends Controller
 
     public function destroy()
     {
-        $user = User::findOrFail(Auth::user()->id);
-        $user->delete();
-        Toastr::success(__('main.user_delete_success'), trans('Success'), ["positionClass" => "toast-top-right"]);
-        return redirect()->route('home');
+        \DB::beginTransaction();
+        try {
+            $user = User::with('card', 'transactions', 'orders', 'orders.orderDetails', 'supportTicket', 'supportDetails.supportFiles')->findOrFail(Auth::user()->id);
+            $cards = $user->card;
+            $transactions = $user->transactions;
+            $orders = $user->orders;
+            // $ordersDetails = $orders->orderDetails;
+            $transactions = $user->transactions;
+            // dd($user);
+
+            if ($cards->isNotEmpty()) {
+                foreach ($cards as $card) {
+                    if (File::exists($card->profile_image)) {
+                        File::delete($card->profile_image);
+                    }
+                    if (File::exists($card->cover_image)) {
+                        File::delete($card->cover_image);
+                    }
+                    $card->delete();
+                }
+            }
+
+            if ($transactions->isNotEmpty()) {
+                foreach ($transactions as $transaction) {
+                    $transaction->delete();
+                }
+            }
+
+            if ($orders->isNotEmpty()) {
+                foreach ($orders as $order) {
+                    $order->orderDetails()->delete();
+                    $order->delete();
+                }
+            }
+
+            // Delete Support Tickets, Details, and Files
+            $supportTickets = $user->supportTicket;
+            if ($supportTickets->isNotEmpty()) {
+                foreach ($supportTickets as $supportTicket) {
+                    $supportTicket->delete();
+                }
+            }
+
+            $supportDetails = $user->supportDetails;
+            if ($supportDetails->isNotEmpty()) {
+                foreach ($supportDetails as $detail) {
+                    $files = $detail->supportFiles;
+                    if ($files->isNotEmpty()) {
+                        foreach ($files as $file) {
+                            if (File::exists($file->path)) {
+                                File::delete($file->path); // Assuming `path` stores the file location
+                            }
+                            $file->delete();
+                        }
+                    }
+                    $detail->delete();
+                }
+            }
+
+
+            if (File::exists($user->image)) {
+                File::delete($user->image);
+            }
+            $user->delete();
+            \DB::commit();
+
+            $user->delete();
+            Toastr::success(__('main.user_delete_success'), trans('Success'), ["positionClass" => "toast-top-right"]);
+            return redirect()->route('home');
+
+        } catch (\Exception $e) {
+            \DB::rollback();
+            dd($e);
+            Toastr::error(__('main.user_delete_error'), 'Error', ["positionClass" => "toast-top-center"]);
+            return redirect()->route('admin.customer.index');
+        }
+
     }
 
     public function upgradePlan()
     {
-        $title = __('messages.user_dashboard.upgrade_plan');
-        $plans = Plan::with('features')->where('is_default', '!=', 1)->where('status', '1')->orderBy('order_number', 'asc')->get();
+        $title = __('main.upgrade_plan');
+        $plans = Plan::with('features')->where('status', '1')->orderBy('order_number', 'asc')->get();
         // dd($plans->toArray());
         return view('user.plan_upgrade', compact('title', 'plans'));
     }
@@ -227,9 +301,38 @@ class UserDashboardController extends Controller
     }
     public function brand()
     {
-        $title = __('main.brand');
-        return view('user.brand', compact('title'));
+     
+        $data['title'] = __('main.brand');
+        $data['user'] = Auth::user();
+        return view('user.brand', $data);
     }
+    public function brandupdate(Request $request){
+
+        $user = Auth::user();
+        $user->brand_color = $request->brand_color;
+
+        if ($request->has('qr_logo')) {
+            $file = $request->file('qr_logo');
+             // Upload and save the new files
+            //  $original_file_name = $file->getClientOriginalName();
+            //  $formatted_file_name = ucwords(str_replace('-', ' ', $original_file_name));
+
+             $fileName = time() . '.' . $file->getClientOriginalExtension();
+            //  $extension = $file->getClientOriginalExtension();
+             $file_path = 'uploads/UserInfo';
+             $file->move(public_path($file_path), $fileName);
+             $filePath = $file_path . '/' . $fileName;
+
+             $user->qr_logo = $filePath;
+
+
+        }
+        $user->update();
+        Toastr::success(__('main.user_delete_success'), trans('Success'), ["positionClass" => "toast-top-right"]);
+        return redirect()->back();
+       
+    }
+
     public function product()
     {
         $title = __('main.products');

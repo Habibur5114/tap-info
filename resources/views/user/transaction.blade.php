@@ -31,7 +31,7 @@
                             <table id="dataTables" class="table table-bordered border-0">
                                 <thead>
                                     <tr>
-                                        <th>SN</th>
+                                        <th>{{ __('main.sl') }}</th>
                                         <th>{{ __('main.plan_name') }}</th>
                                         <th>{{ __('main.transaction_nubmer') }}</th>
                                         <th>{{ __('main.price') }}</th>
@@ -47,10 +47,9 @@
                                                 <td>{{ $loop->iteration }}</td>
                                                 <td>{{ $item->plan->name }}</td>
                                                 <td>{{ $item->transaction_number }}</td>
-                                                <td>{{ getCurrencySymbol() }} {{ $item->amount }}</td>
+                                                <td>{{ getCurrencySymbol() }} {{ number_format($item->amount,2) }}</td>
                                                 <td>{{ date('d F, Y', strtotime($item->pay_date)) }}</td>
-                                                {{-- <td>1007</td> --}}
-                                                {{-- <td>Enterprise</td> --}}
+                                            
                                                 <td>
                                                     @if ($item->status == '1')
                                                         <span class="text-success">{{ __('main.paid') }}</span>

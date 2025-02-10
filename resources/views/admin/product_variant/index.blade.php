@@ -27,7 +27,7 @@
                                 <table id="dataTables" class="table table-hover jsgrid-table">
                                     <thead>
                                         <tr>
-                                            <th>SN</th>
+                                            <th>{{ __('main.sl') }}</th>
                                             <th>{{ __('main.image') }}</th>
                                             <th>{{ __('main.name') }}</th>
                                             <th>{{ __('main.color_code') }}</th>

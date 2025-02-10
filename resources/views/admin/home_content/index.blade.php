@@ -43,7 +43,7 @@
                                         <div class="card">
                                             <div class="card-header">
                                                 <div class="d-flex justify-content-between align-items-center">
-                                                    <h3 class="card-title">Banner Section</h3>
+                                                    <h3 class="card-title">{{ __('main.banner_section') }}</h3>
                                                     <button type="submit" class="btn btn-primary"
                                                     id="updateButton">{{ __('main.update') }}</button>
                                                 </div>

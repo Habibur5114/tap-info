@@ -11,7 +11,7 @@
     {{-- name field --}}
     <div class="form-group mb-2 pb-2">
         <label for="name" class="form-label w-100">
-            Name
+            {{__('main.name')}}
             <span class="tooltip_custom" data-toggle="tooltip" data-placement="top"
                 title="This field does not appear on the card.">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
@@ -33,7 +33,7 @@
 
     {{-- Design  --}}
     <div class="pt-3 pb-3">
-        <h5 class="heading">Design</h5>
+        <h5 class="heading">{{__('main.design')}}</h5>
         <div class="card_shape d-inline pb-3">
             @foreach ($cardShapes as $key => $shape)
             <div class="form-check d-inline p-0 m-0">
@@ -202,7 +202,7 @@
     <hr class="divider">
     {{-- profile and cover photo --}}
     <div class="pt-3">
-        <h5 class="heading">Add images</h5>
+        <h5 class="heading">{{__('main.add_images')}}</h5>
         <div class="input_file">
             <div class="form-group position-relative">
                 <div class="close_img" style="display: none">
@@ -220,7 +220,7 @@
                     <div class="">
                         <img src="{{ session('card.profile_image') ? asset(session('card.profile_image')) : asset('assets/images/icons/plus.svg') }}"
                                 alt="Profile Picture" id="avatar">
-                        <span>Profile Picture</span>
+                        <span>{{__('main.profile_picture')}}</span>
                     </div>
                 </label>
                 <input type="file" name="profile_image" class="form-control" id="input" style="display: none;" accept="image/*">
@@ -241,7 +241,7 @@
                     <div class="">
                         <img src="{{ session('card.cover_photo') ? asset(session('card.cover_photo')) : asset('assets/images/icons/plus.svg') }}" alt="cover photo" id="avatar2">
                     </div>
-                    <span>Cover Photo</span>
+                    <span>{{__('main.cover_photo')}}</span>
                 </label>
                 <input type="file" name="cover_photo" class="form-control" id="cover_photo" style="display: none;" accept="image/*">
             </div>
@@ -251,7 +251,7 @@
     {{-- color --}}
     <div class="color pt-3 mb-3">
         <div class="form-group">
-            <h5 class="heading">Color</h5>
+            <h5 class="heading">{{__('main.color')}}</h5>
             <div class="d-sm-flex align-items-center align-items-center">
                 <div class="mb-2 mb-sm-0 mr-0 mr-sm-2">
                     <div class="color_lists d-inline align-items-center">
@@ -325,7 +325,7 @@
                 <div class="row pt-3">
                     <div class="col-sm-6 col-xl-3">
                         <label for="" class="form-label">
-                            Primary Color
+                            {{__('main.primary_color')}}
                             <span class="tooltip_custom" data-toggle="tooltip" data-placement="top"
                                 title="Card design, field icons, hashtags, @mentions">
                                 <img src="{{ asset('assets/images/icons/info.svg') }}" alt="info">
@@ -342,7 +342,7 @@
                     <div class="col-sm-6 col-xl-3">
                         <div class="form-group">
                             <label for="" class="form-label">
-                                Primary Accent
+                                {{__('main.primary_accent')}}
                                 <span class="tooltip_custom" data-toggle="tooltip" data-placement="top"
                                     title="Symbols inside icons">
                                     <img src="{{ asset('assets/images/icons/info.svg') }}" alt="info">
@@ -361,7 +361,7 @@
                 <div class="row">
                     <div class="col-sm-6 col-xl-3">
                         <label for="" class="form-label">
-                            Secondary Color
+                            {{__('main.secondary_color')}}
                             <span class="tooltip_custom" data-toggle="tooltip" data-placement="top"
                                 title="Button Backgrounds">
                                 <img src="{{ asset('assets/images/icons/info.svg') }}" alt="info">
@@ -378,7 +378,7 @@
                     <div class="col-sm-6 col-xl-3">
                         <div class="form-group">
                             <label for="" class="form-label">
-                                Secondary Accent
+                                {{__('main.secondary_accent')}}
                                 <span class="tooltip_custom" data-toggle="tooltip" data-placement="top"
                                     title="Button Text">
                                     <img src="{{ asset('assets/images/icons/info.svg') }}" alt="info">
@@ -400,59 +400,59 @@
     <hr class="divider">
     {{-- Personal  --}}
     <div class="pt-3">
-        <h5 class="heading">Personal</h5>
+        <h5 class="heading">{{__('main.personal')}}</h5>
         <div class="row">
             <div class="col-sm-6 col-lg-12 col-xl-6">
                 <div class="form-group">
-                    <label for="prefix" class="form-label">Prefix</label>
+                    <label for="prefix" class="form-label">{{__('main.prefix')}}</label>
                     <input type="text" class="form-control" id="prefix" name="prefix" value="{{ session('card_info.prefix', old('prefix')) }}">
                 </div>
             </div>
             <div class="col-sm-6 col-lg-12 col-xl-6">
                 <div class="form-group">
-                    <label for="firstname" class="form-label">First Name</label>
+                    <label for="firstname" class="form-label">{{__('main.first_name')}}</label>
                     <input type="text" class="form-control" id="firstname" name="firstname" value="{{ session('card_info.first_name', old('first_name')) }}">
                 </div>
             </div>
             <div class="col-sm-6 col-lg-12 col-xl-6">
                 <div class="form-group">
-                    <label for="middlename" class="form-label">Middle Name</label>
+                    <label for="middlename" class="form-label">{{__('main.middle_name')}}</label>
                     <input type="text" class="form-control" id="middlename" name="middlename" value="{{ session('card_info.middle_name', old('middle_name')) }}">
                 </div>
             </div>
             <div class="col-sm-6 col-lg-12 col-xl-6">
                 <div class="form-group">
-                    <label for="lastname" class="form-label">Last Name</label>
+                    <label for="lastname" class="form-label">{{__('main.last_name')}}</label>
                     <input type="text" class="form-control" id="lastname" name="lastname" value="{{ session('card_info.last_name', old('last_name')) }}">
                 </div>
             </div>
             <div class="col-sm-6 col-lg-12 col-xl-6">
                 <div class="form-group">
-                    <label for="suffix" class="form-label">Suffix</label>
+                    <label for="suffix" class="form-label">{{__('main.suffix')}}</label>
                     <input type="text" class="form-control" id="suffix" name="suffix"  value="{{ session('card_info.suffix', old('suffix')) }}">
                 </div>
             </div>
             <div class="col-sm-6 col-lg-12 col-xl-6">
                 <div class="form-group">
-                    <label for="accreditations" class="form-label">Accreditations</label>
+                    <label for="accreditations" class="form-label">{{__('main.accreditations')}}</label>
                     <input type="text" class="form-control" id="accreditations" name="accreditations" value="{{ session('card_info.accreditations', old('accreditations')) }}">
                 </div>
             </div>
             <div class="col-sm-6 col-lg-12 col-xl-6">
                 <div class="form-group">
-                    <label for="preferredname" class="form-label">Preferred Name</label>
+                    <label for="preferredname" class="form-label">{{__('main.preferred_name')}}</label>
                     <input type="text" class="form-control" id="preferredname" name="preferredname" value="{{ session('card_info.preferred_name', old('preferred_name')) }}">
                 </div>
             </div>
             <div class="col-sm-6 col-lg-12 col-xl-6">
                 <div class="form-group">
-                    <label for="maidenName" class="form-label">Maiden Name</label>
+                    <label for="maidenName" class="form-label">{{__('main.maiden_name')}}</label>
                     <input type="text" class="form-control" id="maidenName" name="maidenName" value="{{ session('card_info.maiden_name', old('maiden_name')) }}">
                 </div>
             </div>
             <div class="col-sm-6 col-lg-12 col-xl-6">
                 <div class="form-group">
-                    <label for="pronouns" class="form-label">Pronouns</label>
+                    <label for="pronouns" class="form-label">{{__('main.pronouns')}}</label>
                     <input type="text" class="form-control" id="pronouns" name="pronouns" value="{{ session('card_info.pronouns', old('pronouns')) }}">
                 </div>
             </div>
@@ -461,29 +461,29 @@
     <hr class="divider">
     {{-- Affiliation --}}
     <div class="pt-3">
-        <h5 class="heading">Affiliation</h5>
+        <h5 class="heading">{{__('main.affiliation')}}</h5>
         <div class="row">
             <div class="col-sm-6 col-lg-12 col-xl-6">
                 <div class="form-group">
-                    <label for="company" class="form-label">Company</label>
+                    <label for="company" class="form-label">{{__('main.company')}}</label>
                     <input type="text" class="form-control" id="company" name="company" value="{{ session('card_info.company', old('company')) }}">
                 </div>
             </div>
             <div class="col-sm-6 col-lg-12 col-xl-6">
                 <div class="form-group">
-                    <label for="department" class="form-label">Department</label>
+                    <label for="department" class="form-label">{{__('main.department')}}</label>
                     <input type="text" class="form-control" id="department" name="department" value="{{ session('card_info.department', old('department')) }}">
                 </div>
             </div>
             <div class="col-sm-6 col-lg-12 col-xl-6">
                 <div class="form-group">
-                    <label for="title" class="form-label">Title</label>
+                    <label for="title" class="form-label">{{__('main.title')}}</label>
                     <textarea name="title" id="title" cols="30" rows="3" class="form-control">{{ session('card_info.title', old('title')) }}</textarea>
                 </div>
             </div>
             <div class="col-sm-6 col-lg-12 col-xl-6">
                 <div class="form-group">
-                    <label for="headline" class="form-label">Headline</label>
+                    <label for="headline" class="form-label">{{__('main.headline')}}</label>
                     <textarea name="headline" id="headline" cols="30" rows="3" class="form-control">{{ session('card_info.headline', old('headline')) }}</textarea>
                 </div>
             </div>

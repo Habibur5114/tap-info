@@ -5,13 +5,16 @@ namespace App\Http\Controllers\User;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use App\Mail\TransferCardMail;
 use App\Models\Card;
 use App\Models\Inquiry;
 use App\Models\SocialIcon;
 use App\Mail\VcardContact;
 use App\Models\CardSocial;
+use App\Models\CardTransfers;
 use App\Models\FieldSection;
 use App\Models\FieldsSection;
+use App\Models\User;
 use Brian2694\Toastr\Facades\Toastr;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
@@ -20,7 +23,9 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Mail;
 use Intervention\Image\Facades\Image;
 use Illuminate\Support\Facades\Session;
-
+use Illuminate\Validation\Rule;
+use Barryvdh\DomPDF\Facade;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class CardController extends Controller
 {
@@ -456,6 +461,42 @@ class CardController extends Controller
         return view('user.card.card_settings', compact('title', 'card'));
     }
 
+    public function cardSettingsUpdate(Request $request, $slug)
+    {
+        $card = Card::where('url_alias', $slug)->first();
+
+        if (!$card) {
+            return redirect()->back()->with('error', 'Card not found.');
+        }
+
+        // Validate the request
+        $request->validate([
+            'card_name' => 'nullable|string|max:255',
+            'personalized_link' => [
+            'required',
+            'string',
+            'max:255',
+            Rule::unique('vcards', 'url_alias')->ignore($card->id),
+            ],
+        ]);
+
+
+        try {
+            $card->card_name = $request->input('card_name');
+            $card->url_alias = $request->input('personalized_link');
+            $card->status    = $request->has('pause_card') ? 0 : 1;
+            $card->save();
+
+            Toastr::success(__('main.card_update_successfully'), __('Success'), ["positionClass" => "toast-top-right"]);
+            return redirect()->route('user.card.index');
+
+        } catch (\Throwable $th) {
+            //throw $th;
+            Toastr::error(__('main.card_update_error'), __('Error'), ["positionClass" => "toast-top-right"]);
+            return redirect()->back();
+        }
+    }
+
 
 
     public function update($url)
@@ -669,6 +710,149 @@ class CardController extends Controller
             'input' => $path2,
         ]);
     }
+
+    public function destroy($id)
+    {
+
+        try {
+            $card = Card::find($id);
+
+            if (!$card) {
+                return response()->json(['message' => 'Card not found'], 404);
+            }
+            if (File::exists($card->profile_image)) {
+                File::delete($card->profile_image);
+            }
+            if (File::exists($card->cover_image)) {
+                File::delete($card->cover_image);
+            }
+
+            $card->vcardSocials()->delete();
+
+            $card->delete();
+
+            return response()->json(['message' => 'Card deleted successfully'], 200);
+
+        } catch (\Throwable $e) {
+            return response()->json(['message' => 'An unexpected error occurred'], 500);
+        }
+    }
+
+
+    public function duplicate($id)
+    {
+        DB::beginTransaction();
+
+        try {
+            $card = Card::find($id);
+
+            if (!$card) {
+                return response()->json(['message' => 'Card not found'], 404);
+            }
+            $duplicateCard            = $card->replicate();
+            $duplicateCard->card_name = $card->card_name . ' Copy';
+            $duplicateCard->url_alias = uniqid();
+            $duplicateCard->save();
+
+            // $card->load('vcardSocials');
+            $card->vcardSocials->each(function($social) use ($duplicateCard) {
+                $socialfield                  = new CardSocial();
+                $socialfield->vcard_id        = $duplicateCard->id;
+                $socialfield->user_id         = $social->user_id;
+                $socialfield->social_field_id = $social->social_field_id;
+                $socialfield->name            = $social->name;
+                $socialfield->url             = $social->url;
+                $socialfield->order_id        = CardSocial::max('order_id') + 1;
+                $socialfield->display_text    = $social->display_text;
+                $socialfield->save();
+            });
+            DB::commit();
+            return response()->json(['message' => 'Card duplicated successfully', 'duplicate_card' => $duplicateCard]);
+
+        } catch (\Exception $e) {
+            dd($e);
+            DB::rollBack();
+            return response()->json(['message' => 'An error occurred while duplicating the card. Please try again later.'], 500);
+        }
+    }
+
+    public function transfer(Request $request, $id)
+    {
+
+        // set_time_limit(300);
+        try {
+            $card = Card::find($id);
+            $email = $request->input('email');
+            $user = auth()->user();
+            $userName = $user->name.' '.$user->last_name;
+            $recipientUser = User::where('email', $email)->first();
+            $userHasAccount = $recipientUser ? true : false;
+            $url = route('user.card.preview', [
+                'vcard' => $card->url_alias,
+                'token' => encrypt($card->id . '|' . $card->user_id),
+            ]);
+            // $url = $userHasAccount ? route('user.card.index') : route('register');
+
+            // Check if the email already exists for the same card
+            $existingTransfer = CardTransfers::where('transfer_email', $email)
+                                            ->where('card_id', $card->id)
+                                            ->where('status', '0')
+                                            ->first();
+
+            if ($existingTransfer) {
+            Toastr::error(__('main.card_already_transferred'), trans('Error'), ["positionClass" => "toast-top-right"]);
+            return redirect()->back();
+            }
+
+            $transfer                 = new CardTransfers();
+            $transfer->card_id        = $card->id;
+            $transfer->card_owner_id  = auth()->user()->id;
+            $transfer->transfer_email = $email;
+            $transfer->save();
+
+
+            // if ($card->template_id == '1') {
+            //     $pdf = Pdf::loadView('user.card.card_settings.template1', compact('card'));
+            // }elseif ($card->template_id == '2') {
+            //     $pdf = Pdf::loadView('user.card.card_settings.template2', compact('card'));
+            // }else{
+            //     $pdf = Pdf::loadView('user.card.card_settings.template3', compact('card'));
+            // }
+            // // Save PDF to storage
+            // $pdfContent = $pdf->output();
+
+            Mail::to($email)->send(new TransferCardMail($userName, $url));
+            Toastr::success(__('main.card_transfer_success'), trans('Success'), ["positionClass" => "toast-top-right"]);
+            return redirect()->route('user.card.index');
+
+        } catch (\Throwable $th) {
+            //throw $th;
+            dd($th);
+
+            Toastr::error(__('main.card_transfer_failed'),trans('Success'), ["positionClass" => "toast-top-right"]);
+            return redirect()->route('user.card.index');
+        }
+
+    }
+
+
+    public function getPreview(Request $request, $vcardId)
+    {
+        $token = $request->get('token');
+        $card = Card::with('vcardSocials')->where('url_alias', $vcardId)->first();
+
+        if (!isset($card) && !empty($card)) {
+            abort(404);
+        }
+        if (!Auth::check()) {
+            session(['claim_url' => url()->full()]);
+
+            return redirect()->route('login');
+        }
+
+        return view('user.card.preview.template' . $card->template_id, compact('card'));
+    }
+
 
     public function contact_submit(Request $request)
     {

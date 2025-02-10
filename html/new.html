@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neumorphic Checkout Form</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.6.1/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #e0e0e0;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .checkout-card {
+            width: 420px;
+            background: #f0f0f0;
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 10px 10px 20px #bebebe, -10px -10px 20px #ffffff;
+            text-align: center;
+        }
+
+        .checkout-card h3 {
+            font-size: 26px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            font-size: 14px;
+            color: #666;
+            display: block;
+            margin-bottom: 5px;
+            text-align: left;
+        }
+
+        .form-control {
+            width: 100%;
+            height: 50px;
+            font-size: 16px;
+            border: none;
+            border-radius: 25px;
+            background: #f0f0f0;
+            box-shadow: inset 6px 6px 10px #bebebe, inset -6px -6px 10px #ffffff;
+            padding: 10px 20px;
+            text-transform: capitalize;
+            letter-spacing: 0.5px;
+        }
+
+        .form-control:focus {
+            outline: none;
+            box-shadow: inset 4px 4px 8px #bebebe, inset -4px -4px 8px #ffffff;
+        }
+
+        .radio-group {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .radio-group .radio {
+            width: 60px;
+            height: 60px;
+            border-radius: 30px;
+            background: #f0f0f0;
+            box-shadow: 5px 5px 10px #bebebe, -5px -5px 10px #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .radio-group .radio:hover {
+            transform: scale(1.1);
+            background: #e6e6e6;
+        }
+
+        .radio-group .radio img {
+            width: 30px;
+            height: auto;
+        }
+
+        .btn-checkout {
+            width: 100%;
+            height: 55px;
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+            border-radius: 30px;
+            border: none;
+            background: linear-gradient(90deg, #76b3ff, #63d1ff);
+            box-shadow: 5px 5px 10px #bebebe, -5px -5px 10px #ffffff;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .btn-checkout:hover {
+            transform: translateY(-3px);
+            box-shadow: 3px 3px 6px #bebebe, -3px -3px 6px #ffffff;
+        }
+    </style>
+</head>
+<body>
+    <div class="checkout-card">
+        <h3>Complete Checkout</h3>
+        <form>
+            <!-- Full Name -->
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" class="form-control" id="name" placeholder="Enter your name">
+            </div>
+
+            <!-- Phone Number -->
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" class="form-control" id="phone" placeholder="Enter your phone number">
+            </div>
+
+            <!-- City -->
+            <div class="form-group">
+                <label for="city">City</label>
+                <input type="text" class="form-control" id="city" placeholder="Enter your city">
+            </div>
+
+            <!-- Country -->
+            <div class="form-group">
+                <label for="country">Country</label>
+                <select class="form-control" id="country">
+                    <option>Select your country</option>
+                    <option>United States</option>
+                    <option>United Kingdom</option>
+                    <option>Canada</option>
+                </select>
+            </div>
+
+            <!-- Payment Methods -->
+            <div class="radio-group">
+                <div class="radio"><img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" alt="PayPal"></div>
+                <div class="radio"><img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Stripe_Logo%2C_revised_2016.svg" alt="Stripe"></div>
+            </div>
+
+            <!-- Checkout Button -->
+            <button type="submit" class="btn btn-checkout">Complete Checkout</button>
+        </form>
+    </div>
+</body>
+</html>

@@ -46,7 +46,7 @@
                                         <div class="ml-3">
                                             <h5 class="">{{ __('main.exportContacts') }}</h5>
                                             <p class="text-muted m-0">
-                                                Export all 1 of your contacts to a file type of your choice.
+                                                {{__('main.export_all_of_your_contacts_to_a_file_type_of_your_choice')}}
                                             </p>
                                         </div>
                                     </div>

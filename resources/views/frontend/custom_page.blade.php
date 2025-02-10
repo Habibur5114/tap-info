@@ -33,8 +33,7 @@
         <div class="row justify-content-center">
             <div class="col-lg-8 section_heading text-center">
                 <h2 class="display-4 title font-weight-bold">{{ $row->title }}</h2>
-                <p class="lead subtitle">Your trust is our priority. We strive to provide the highest standards of
-                    security and transparency for all our users.</p>
+                <p class="lead subtitle">{{ __('main.custom_page_subtitle') }}</p>
             </div>
         </div>
         <div class="row justify-content-center mt-5">

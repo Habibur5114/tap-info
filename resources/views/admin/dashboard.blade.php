@@ -17,7 +17,7 @@
                             <div class="icon">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#8a2be2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shopping-cart"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
                             </div>
-                            <a href="{{ route('admin.card.index') }}" class="small-box-footer">More info
+                            <a href="{{ route('admin.card.index') }}" class="small-box-footer">{{ __('main.more_info') }}
                                 <i class="fas fa-arrow-circle-right"></i></a>
                         </div>
                     </div>
@@ -32,7 +32,7 @@
                             <div class="icon">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#8a2be2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-package-open"><path d="M12 22v-9"/><path d="M15.17 2.21a1.67 1.67 0 0 1 1.63 0L21 4.57a1.93 1.93 0 0 1 0 3.36L8.82 14.79a1.655 1.655 0 0 1-1.64 0L3 12.43a1.93 1.93 0 0 1 0-3.36z"/><path d="M20 13v3.87a2.06 2.06 0 0 1-1.11 1.83l-6 3.08a1.93 1.93 0 0 1-1.78 0l-6-3.08A2.06 2.06 0 0 1 4 16.87V13"/><path d="M21 12.43a1.93 1.93 0 0 0 0-3.36L8.83 2.2a1.64 1.64 0 0 0-1.63 0L3 4.57a1.93 1.93 0 0 0 0 3.36l12.18 6.86a1.636 1.636 0 0 0 1.63 0z"/></svg>
                             </div>
-                            <a href="{{ route('admin.plan.index') }}" class="small-box-footer">More info <i
+                            <a href="{{ route('admin.plan.index') }}" class="small-box-footer">{{ __('main.more_info') }} <i
                                     class="fas fa-arrow-circle-right"></i></a>
                         </div>
                     </div>
@@ -47,7 +47,7 @@
                             <div class="icon">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#8a2be2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                             </div>
-                            <a href="{{ route('admin.customer.index') }}" class="small-box-footer">More info <i
+                            <a href="{{ route('admin.customer.index') }}" class="small-box-footer">{{ __('main.more_info') }} <i
                                     class="fas fa-arrow-circle-right"></i></a>
                         </div>
                     </div>
@@ -61,7 +61,7 @@
                             <div class="icon">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#8a2be2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-dollar-sign"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
                             </div>
-                            <a href="{{ route('admin.transaction.index') }}" class="small-box-footer">More info
+                            <a href="{{ route('admin.transaction.index') }}" class="small-box-footer">{{ __('main.more_info') }}
                                 <i class="fas fa-arrow-circle-right"></i></a>
                         </div>
                     </div>
@@ -72,7 +72,7 @@
                         <div class="card">
                             <div class="card-header">
                                 <h3 class="card-title">
-                                    Sales
+                                    {{ __('main.sales') }}
                                 </h3>
                             </div>
                             <div class="card-body">
@@ -107,7 +107,7 @@
                         <div class="card">
                             <div class="card-header">
                                 <h3 class="card-title">
-                                    Card Creations
+                                    {{ __('main.card_creations') }}
                                 </h3>
                             </div>
                             <div class="card-body">
@@ -147,7 +147,7 @@
                                 <div class="card-header">
                                     <div class="d-flex align-items-center justify-content-between">
                                         <div class="">
-                                            <h4 class="card-title">{{ __('main.users') }}</h4>
+                                            <h4 class="card-title">{{ __('main.customers') }}</h4>
                                         </div>
                                         <div class="">
                                             <a href="{{ route('admin.customer.index') }}"
@@ -159,7 +159,7 @@
                                     <table class="table table-striped">
                                         <thead>
                                             <tr>
-                                                <th>SN</th>
+                                                <th>{{ __('main.sl') }}</th>
                                                 <th>{{ __('main.image') }}</th>
                                                 <th>{{ __('main.user') }}</th>
                                                 <th>{{ __('main.date') }}</th>
@@ -185,9 +185,9 @@
                                                     </td>
                                                     <td>
                                                         @if ($row->status == 1)
-                                                            <span class="text-success">Active</span>
+                                                            <span class="text-success">{{ __('main.active') }}</span>
                                                         @else
-                                                            <span class="text-danger">Inactive</span>
+                                                            <span class="text-danger">{{ __('main.inactive') }}</span>
                                                         @endif
                                                     </td>
                                                     <td>
@@ -288,7 +288,7 @@
                                     <table class="table table-striped">
                                         <thead>
                                             <tr>
-                                                <th>SN</th>
+                                                <th>{{ __('main.sl') }}</th>
                                                 <th>{{ __('main.image') }}</th>
                                                 <th>{{ __('main.card_name') }}</th>
                                                 <th>{{ __('main.user') }}</th>
@@ -321,9 +321,9 @@
                                                     </td>
                                                     <td>
                                                         @if ($row->status == '1')
-                                                            <span class="text-danger">Active</span>
+                                                            <span class="text-danger">{{ __('main.active') }}</span>
                                                         @else
-                                                            <span class="text-danger">Inactive</span>
+                                                            <span class="text-danger">{{ __('main.inactive') }}</span>
                                                         @endif
                                                     </td>
                                                     <td>

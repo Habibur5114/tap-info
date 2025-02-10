@@ -46,3 +46,70 @@
         });
     });
 </script>
+
+<script>
+    var dataTables_info = "{{ __('main.datatables.showing') }} _START_ {{ __('main.datatables.to') }} _END_ {{ __('main.datatables.of') }} _TOTAL_ {{ __('main.datatables.entries') }}";
+    var dataTables_infoEmpty = "{{ __('main.datatables.showing') }} 0 {{ __('main.datatables.to') }} 0 {{ __('main.datatables.of') }} 0 {{ __('main.datatables.entries') }}";
+    var dataTables_length = "{{ __('main.datatables.show') }} _MENU_ {{ __('main.datatables.entries') }}";
+    var paginate_button_previous = "{{ __('main.datatables.previous') }}";
+    var paginate_button_next = "{{ __('main.datatables.next') }}";
+    var dataTables_filter = "{{ __('main.datatables.search') }}:";
+    var dataTables_copy_btn = "{{ __('main.datatables.copy') }}";
+    var dataTables_print_btn = "{{ __('main.datatables.print') }}";
+    var dataTables_empty = "{{ __('main.datatables.no_data_available') }}";
+
+    $(function () {
+        $("#dataTables").DataTable({
+            "responsive": true,
+            "lengthChange": true,
+            "autoWidth": false,
+            "language": {
+                "info": dataTables_info,
+                "infoEmpty": dataTables_infoEmpty, // Specify infoEmpty for when the table is empty
+                "lengthMenu": dataTables_length,
+                "paginate": {
+                    "previous": paginate_button_previous,
+                    "next": paginate_button_next
+                },
+                "search": dataTables_filter,
+                "emptyTable": dataTables_empty // Empty table text
+            },
+            "buttons": [
+                {
+                    extend: 'copy',
+                    text: dataTables_copy_btn,
+                    exportOptions: {
+                        columns: ':not(:last-child)'
+                    }
+                },
+                {
+                    extend: 'csv',
+                    exportOptions: {
+                        columns: ':not(:last-child)'
+                    }
+                },
+                {
+                    extend: 'excel',
+                    exportOptions: {
+                        columns: ':not(:last-child)'
+                    }
+                },
+                {
+                    extend: 'pdf',
+                    exportOptions: {
+                        columns: ':not(:last-child)'
+                    }
+                },
+                {
+                    extend: 'print',
+                    text: dataTables_print_btn,
+                    exportOptions: {
+                        columns: ':not(:last-child)'
+                    }
+                }
+            ]
+        }).buttons().container().appendTo('#dataTables_wrapper .col-md-6:eq(0)');
+    });
+</script>
+
+

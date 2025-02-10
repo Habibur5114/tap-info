@@ -44,12 +44,12 @@
             <div class="row gy-3 g-sm-2 justify-content-center">
 
                 <div class="pricing_toggle d-flex align-items-center justify-content-center mb-4">
-                    <span class="me-3">Annually</span>
+                    <span class="me-3">{{__('main.annually')}}</span>
                     <div class="form-check p-0 m-0">
                         <input class="form-check-input" type="checkbox" value="" id="pricing_toggle">
                         <label class="form-check-label" for="pricing_toggle"></label>
                     </div>
-                    <span class="ms-3">Monthly</span>
+                    <span class="ms-3">{{__('main.monthly')}}</span>
                 </div>
 
                 @foreach ($plans as $item)
@@ -65,13 +65,13 @@
                             {{-- <div class="pricing-description mb-2">Get started with digital business cards</div> --}}
                             <div class="pricing-price-wrapper pb-2">
                                 <div class="pricing-plan-price text-center">
-                                    ${{ $item->price }}
+                                    {{getCurrencySymbol()}} {{ $item->price }}
                                     <sub>
                                         /
                                         @if ($item->frequency == '2')
-                                            Yearly
+                                        {{__('main.annually')}}
                                         @else
-                                            Monthly
+                                        {{__('main.monthly')}}
                                         @endif
                                     </sub>
                                 </div>
@@ -79,9 +79,15 @@
                             <hr>
                             <div class="pricing-list-wrapper py-4">
                                 <ul class="list-unstyled price_list">
-                                    <li>Digital Wallet: {{ $item->digital_wallet == 1 ? 'Yes' : 'No' }} </li>
+                                    {{-- <li>Digital Wallet: {{ $item->digital_wallet == 1 ? 'Yes' : 'No' }} </li>
                                     <li>Self Branding: {{ $item->self_branding == 1 ? 'Yes' : 'No' }}</li>
-                                    <li>Analytics: {{ $item->analytics == 1 ? 'Yes' : 'No' }}</li>
+                                    <li>Analytics: {{ $item->analytics == 1 ? 'Yes' : 'No' }}</li> --}}
+                                    <li>{{ __('main.digital_wallet') }}:
+                                        {{ $item->digital_wallet == 1 ? __('main.yes') : __('main.no') }}</li>
+                                    <li>{{ __('main.self_branding') }}:
+                                        {{ $item->self_branding == 1 ? __('main.yes') : __('main.no') }}</li>
+                                    <li>{{ __('main.analytics') }}:
+                                        {{ $item->analytics == 1 ? __('main.yes') : __('main.no') }}</li>
                                     @foreach ($item->features as $feature)
                                         <li>{{ $feature->feature_name ?? '' }}</li>
                                     @endforeach
@@ -94,11 +100,11 @@
                             <div class="pricing-footer mt-auto text-center">
                                 @if ($item->price == 0)
                                     <a href="{{ route('user.card.index') }}" class="bt btn-primary w-100 d-block">
-                                        Create a free card
+                                        {{__('main.create_a_free_card')}}
                                     </a>
                                 @else
                                     <a href="{{ route('user.checkout', $item->id) }}"
-                                        class="bt btn-primary w-100 d-block">Signup</a>
+                                        class="bt btn-primary w-100 d-block">{{__('main.signup')}}</a>
                                 @endif
                             </div>
                         </div>

@@ -17,6 +17,7 @@ use App\Http\Controllers\Auth\SocialLoginController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\PayPalController;
 use App\Http\Controllers\User\BackgroundController;
+use App\Http\Controllers\User\SubscriptionController;
 use App\Http\Controllers\User\CardController;
 use App\Http\Controllers\User\OnboardingController;
 use App\Http\Controllers\User\ContactController;
@@ -142,7 +143,7 @@ Route::middleware('setLanguage')->group(function () {
 
         });
 
-        Route::middleware(['card_check', 'forget.card.session'])->group(function () {
+        Route::middleware(['forget.card.session'])->group(function () {
             Route::get('/', [UserDashboardController::class, 'index'])->name('dashboard');
             Route::get('/profile', [UserDashboardController::class, 'profile'])->name('profile');
             Route::get('/setting', [UserDashboardController::class, 'setting'])->name('setting');
@@ -154,6 +155,7 @@ Route::middleware('setLanguage')->group(function () {
             Route::get('/setting/plans', [UserDashboardController::class, 'allPlan'])->name('allPlan');
             Route::get('/setting/checkout/{plan_id}', [UserDashboardController::class, 'checkout'])->name('checkout');
             Route::get('/setting/branding', [UserDashboardController::class, 'brand'])->name('brand');
+            Route::post('/setting/brandupdate', [UserDashboardController::class, 'brandupdate'])->name('brandupdate');
             Route::get('/setting/products', [UserDashboardController::class, 'product'])->name('product');
             Route::post('/profile/update', [UserDashboardController::class, 'profileUpdate'])->name('profile.update');
             Route::post('/password/update', [UserDashboardController::class, 'passwordUpdate'])->name('password.update');
@@ -164,7 +166,7 @@ Route::middleware('setLanguage')->group(function () {
             Route::get('success-transaction', [PayPalController::class, 'successTransaction'])->name('successTransaction');
             Route::get('cancel-transaction', [PayPalController::class, 'cancelTransaction'])->name('cancelTransaction');
 
-            Route::group(['as' => 'card.', 'prefix' => 'card'], function () {
+            Route::group(['as' => 'card.', 'prefix' => 'card',  'middleware' => ['card_check']], function () {
                 Route::get('/', [CardController::class, 'index'])->name('index');
                 Route::get('theme', [CardController::class, 'theme'])->name('theme');
                 Route::get('create', [CardController::class, 'create'])->name('create');
@@ -173,7 +175,7 @@ Route::middleware('setLanguage')->group(function () {
                 Route::post('/remove-socialfield', [CardController::class, 'removeFieldFromSession'])->name('card.removeFieldFromSession');
                 Route::post('store', [CardController::class, 'store'])->name('store');
                 // Route::get('{id}/view', [CardController::class, 'view'])->name('view');
-                Route::get('{id}/edit', [CardController::class, 'edit'])->name('edit');
+                Route::get('/edit/{id}', [CardController::class, 'edit'])->name('edit');
                 Route::post('/addField', [CardController::class, 'addField'])->name('addField');
                 Route::post('/image/delete', [CardController::class, 'deleteImage'])->name('image.delete');
                 Route::post('/remove-field', [CardController::class, 'removeField'])->name('removeField');
@@ -184,6 +186,14 @@ Route::middleware('setLanguage')->group(function () {
                 Route::post('upload/cover', [CardController::class, 'uploadCover'])->name('upload.cover');
                 Route::get('preview/template', [CardController::class, 'previewTemplate'])->name('preview.template');
                 Route::get('/{slug}', [CardController::class, 'cardSettings'])->name('cardSettings');
+                Route::post('/settings/update/{slug}', [CardController::class, 'cardSettingsUpdate'])->name('cardSettings.update');
+                Route::get('/cards/{id}/delete', [CardController::class, 'destroy'])->name('destroy');
+                Route::post('/cards/{id}/duplicate', [CardController::class, 'duplicate'])->name('card.duplicate');
+                Route::post('/cards/{id}/transfer', [CardController::class, 'transfer'])->name('transfer');
+
+                Route::get('/vcard/claim/{vcard}', [CardController::class, 'getPreview'])->withoutMiddleware('card_check')->name('preview');
+
+
 
             });
 

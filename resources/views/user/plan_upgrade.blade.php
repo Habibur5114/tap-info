@@ -75,7 +75,7 @@
             </div>
             <div class="row gy-4 gy-lg-0">
                 @foreach ($plans as $plan)
-                    <div class="col-lg-4 my-2">
+                    <div class="col-lg-3 col-md-3 col-sm-3 my-2">
                         <div class="card h-100">
                             <div class="card-body">
                                 <div class="pricing-header d-flex align-items-center justify-content-between mb-4">
@@ -106,17 +106,20 @@
                                     @endforeach
                                 </ul>
                             </div>
+                            @if($plan->is_default == 0)
                             <div class="card-footer">
                                 <a href="{{ route('user.checkout', $plan->id) }}"
-                                    class="btn {{ $currentPlanId == $plan->id ? 'btn-success' : 'btn-outline-primary' }} w-100 {{ $currentPlanId == $plan->id ? 'disabled' : '' }}"
-                                    {{ $currentPlanId == $plan->id ? 'aria-disabled="true"' : '' }}>
-                                    {{ $currentPlanId == $plan->id ? __('main.active_plan') : __('main.subscribe_now') }}
+                                    class="btn {{ $currentPlanId == $plan->id && \Carbon\Carbon::parse(auth()->user()->current_pan_valid_date)->isFuture() ? 'btn-success' : 'btn-outline-primary' }} w-100 {{ $currentPlanId == $plan->id && \Carbon\Carbon::parse(auth()->user()->current_pan_valid_date)->isFuture() ? 'disabled' : '' }}"
+                                    {{ $currentPlanId == $plan->id && \Carbon\Carbon::parse(auth()->user()->current_pan_valid_date)->isFuture() ? 'aria-disabled="true"' : '' }}>
+                                    {{ $currentPlanId == $plan->id && \Carbon\Carbon::parse(auth()->user()->current_pan_valid_date)->isFuture() ? __('main.active_plan') : __('main.subscribe_now') }}
                                 </a>
                                 {{-- <div class="choose-plan text-center">
                                     <a href="{{ route('user.processTransaction', ['planId' => $plan->id]) }}"
                                         class="btn btn-primary">{{ __('main.upgrade_plan') }}</a>
                                 </div> --}}
                             </div>
+                            @endif
+
                         </div>
                     </div>
                 @endforeach

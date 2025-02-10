@@ -96,7 +96,7 @@
                                                             <button data-toggle="modal"
                                                                 data-target="#editModal-{{ $row->id }}"
                                                                 class="dropdown-item edit" data-id="{{ $row->id }}">
-                                                                <i class="fa-regular fa-pen-to-square"></i> Change Status
+                                                                <i class="fa-regular fa-pen-to-square"></i> {{ __('main.change_status') }}
                                                             </button>
                                                         </div>
                                                     </div>
@@ -110,8 +110,7 @@
                                                 <div class="modal-dialog" role="document">
                                                     <div class="modal-content">
                                                         <div class="modal-header">
-                                                            <h5 class="modal-title" id="exampleModalLabel">Update Order
-                                                                Status</h5>
+                                                            <h5 class="modal-title" id="exampleModalLabel">{{__('main.update_order_status')}}</h5>
                                                             <button type="button" class="close" data-dismiss="modal"
                                                                 aria-label="Close">
                                                                 <img src="{{ asset('assets/images/icons/close.svg') }}"
@@ -127,8 +126,7 @@
                                                                         @if ($row->payment_status == '0')
                                                                             <div class="form-group">
                                                                                 <label for="status"
-                                                                                    class="form-label">Payment
-                                                                                    Status</label>
+                                                                                    class="form-label">{{__('main.payment_status')}}</label>
 
                                                                                 <select name="payment_status"
                                                                                     class="form-control">
@@ -144,8 +142,7 @@
                                                                         @endif
 
                                                                         <div class="form-group">
-                                                                            <label for="status" class="form-label">Order
-                                                                                Status</label>
+                                                                            <label for="status" class="form-label">{{__('main.order_status')}}</label>
                                                                             <select name="status" class="form-control">
                                                                                 <option value="5"
                                                                                     {{ $row->status == '5' ? 'selected' : '' }}>
@@ -167,8 +164,8 @@
                                                             </div>
                                                             <div class="modal-footer">
                                                                 <button type="button" class="btn btn-secondary"
-                                                                    data-dismiss="modal">Close</button>
-                                                                <button type="submit" class="btn btn-primary">Save
+                                                                    data-dismiss="modal">{{__('main.close')}}</button>
+                                                                <button type="submit" class="btn btn-primary">{{__('main.save')}}
                                                                 </button>
                                                             </div>
                                                         </form>

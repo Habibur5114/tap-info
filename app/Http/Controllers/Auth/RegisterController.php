@@ -14,6 +14,7 @@ use Illuminate\Foundation\Auth\RegistersUsers;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Hash;
 use Brian2694\Toastr\Facades\Toastr;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
 
@@ -48,6 +49,34 @@ class RegisterController extends Controller
     {
         $this->middleware('guest');
     }
+
+    public function showRegistrationForm(Request $request)
+    {
+        $clamUrl = session('url.intended');
+        $previousRoute = session('previous_route_name');
+
+        // If the user came from 'show-cart', store that in session for post-registration redirect
+        if ($previousRoute === 'frontend.showCart') {
+            session(['redirect_after_registration' => route('frontend.checkout')]);
+        }else{
+            session(['claim_url' => $clamUrl]);
+        }
+
+        return view('auth.register');
+    }
+
+    protected function registered(Request $request, $user)
+    {
+        // Get the referrer URL from the session, or default to dashboard
+        // $redirectTo = session('redirect_after_registration', route('user.dashboard'));
+
+        // // Forget the session to prevent future redirects
+        // session()->forget('redirect_after_registration');
+
+        // // Redirect user
+        // return redirect($redirectTo);
+    }
+
 
     /**
      * Get a validator for an incoming registration request.
@@ -169,8 +198,5 @@ class RegisterController extends Controller
             // 'username' => $username,
             // 'user_code' => $user_code,
         ]);
-
-
-
     }
 }

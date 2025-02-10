@@ -32,7 +32,7 @@
                                 <table id="dataTables" class="table table-hover jsgrid-table">
                                     <thead>
                                         <tr>
-                                            <th width="5%">SL</th>
+                                            <th width="5%">{{ __('main.sl') }}</th>
                                             <th width="25%">{{ __('main.category_name') }}</th>
                                             <th width="15%">{{ __('main.order_number') }}</th>
                                             <th width="15%">{{ __('main.published_status') }}</th>

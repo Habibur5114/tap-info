@@ -91,7 +91,7 @@
                                     <div class="row">
                                         <div class="col-md-5 col-lg-4 col-xl-2">
                                             <div class="form-group">
-                                                <label for="featured" class="form-lable">Featured Post</label>
+                                                <label for="featured" class="form-lable">{{ __('main.featured_post') }}</label>
                                                 <div class="custom-control custom-switch">
                                                     <input type="checkbox" name="is_feature_post" id="featured"
                                                         class="custom-control-input" value="1"
@@ -117,7 +117,7 @@
                                     <div class="row">
                                         <div class="col-lg-6">
                                             <div class="form-group">
-                                                <label for="image" class="form-lable">Image</label>
+                                                <label for="image" class="form-lable">{{ __('main.image') }}</label>
                                                 <input type="file" name="image" id="image" class="form-control">
                                                 @if ($row->image)
                                                     <img class="custom-img mt-2" src="{{ asset($row->image) }}"
@@ -127,14 +127,14 @@
                                         </div>
                                         <div class="col-lg-6">
                                             <div class="form-group">
-                                                <label for="title" class="form-lable">Title</label>
+                                                <label for="title" class="form-lable">{{ __('main.title') }}</label>
                                                 <input type="text" name="title" id="title"
                                                     value="{{ $row->title }}" class="form-control">
                                             </div>
                                         </div>
                                         <div class="col-lg-6">
                                             <div class="form-group">
-                                                <label for="title" class="form-lable">Tags <span
+                                                <label for="title" class="form-lable">{{ __('main.tags') }}<span
                                                         class="text-danger">*</span></label>
                                                 <input type="text" name="tags[]" id="tags"
                                                     value=" @if ($row->tags) @foreach (json_decode($row->tags, true) as $key => $value){{ $value }} @endforeach @endif "
@@ -143,10 +143,10 @@
                                         </div>
                                         <div class="col-lg-6">
                                             <div class="form-group">
-                                                <label for="category" class="form-lable">Category<span
+                                                <label for="category" class="form-lable">{{ __('main.category') }}<span
                                                         class="text-danger">*</span></label>
                                                 <select name="category_id" id="category_id" class="form-control" required>
-                                                    <option value="" class="d-none">-- Select Category --</option>
+                                                    <option value="" class="d-none">{{ __('main.select_category') }}</option>
                                                     @foreach ($data['bog_category'] as $category)
                                                         <option value="{{ $category->id }}"
                                                             {{ $row->category_id == $category->id ? 'selected' : '' }}>
@@ -157,13 +157,13 @@
                                         </div>
                                         <div class="col-lg-6">
                                             <div class="form-group">
-                                                <label for="status" class="form-lable">Published Status</label>
+                                                <label for="status" class="form-lable">{{ __('main.published_status') }}</label>
                                                 <select name="status" id="status" class="form-control">
                                                     <option value="1" {{ $row->status == 1 ? 'selected' : '' }}>
-                                                        Published
+                                                        {{ __('main.published') }}
                                                     </option>
                                                     <option value="0" {{ $row->status == 0 ? 'selected' : '' }}>
-                                                        Unpublished
+                                                        {{ __('main.unpublished') }}
                                                     </option>
                                                 </select>
                                             </div>
@@ -193,7 +193,7 @@
                                         </div>
                                         <div class="col-12">
                                             <div class="form-group">
-                                                <label for="status" class="form-lable">Description</label>
+                                                <label for="status" class="form-lable">{{ __('main.description') }}</label>
                                                 <textarea name="details" id="summernote" class="summernote" cols="30" rows="5" class="form-control">{{ $row->description }}</textarea>
                                             </div>
                                         </div>

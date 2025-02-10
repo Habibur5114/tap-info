@@ -142,7 +142,7 @@ class ProductController extends Controller
         try {
             $product = Products::find($id);
             if ($product->colors()->count() > 0) {
-                DB::rollback();
+                // DB::rollback();
                 Toastr::error(__('main.product_has_colors'), 'Error', ["positionClass" => "toast-top-right"]);
                 return redirect()->route('admin.product.index');
             }

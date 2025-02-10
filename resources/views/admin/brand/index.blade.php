@@ -14,7 +14,7 @@
                         <div class="card">
                             <div class="card-header">
                                 <div class="d-flex justify-content-between">
-                                    <h3 class="card-title float-none" style="line-height: 36px;">{{ __('Partners List') }}</h3>
+                                    <h3 class="card-title float-none" style="line-height: 36px;">{{ __('main.partners_list') }}</h3>
                                     <a href="{{ route('admin.brand.create') }}" class="btn btn-primary btn-sm d-inline-block">{{ __('main.add_partners') }}</a>
                                 </div>
                             </div>
@@ -46,9 +46,9 @@
                                                 <td class="pl-3">{{ $brand->order_id }}</td>
                                                 <td>
                                                     @if ($brand->status == 1)
-                                                        <span class="text-success pl-2">Active</span>
+                                                        <span class="text-success pl-2">{{ __('main.active') }}</span>
                                                     @else
-                                                        <span class="text-danger pl-2">Inactive</span>
+                                                        <span class="text-danger pl-2">{{ __('main.inactive') }}</span>
                                                     @endif
                                                 </td>
                                                 <td>
