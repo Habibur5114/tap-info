@@ -59,8 +59,9 @@ class CartController extends Controller
 
     public function showCart()
     {
+        // session()->forget('cart');
         session(['previous_route_name' => Route::currentRouteName()]);
-        
+
         $settings = Setting::first();
         $data['title']          = __('main.checkout');
         $data['og_title']       = 'Checkout | TaponLink';
@@ -87,6 +88,7 @@ class CartController extends Controller
 
 
         $data['carts'] = collect($cart);
+        // dd($data['carts']);
         return view('frontend.cart', $data);
     }
 

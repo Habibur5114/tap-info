@@ -10,6 +10,9 @@
     <meta name="keywords" content="{{ $setting->seo_keywords }}">
 @endsection
 @push('style')
+    <style>
+
+    </style>
 @endpush
 
 @section('content')

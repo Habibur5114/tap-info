@@ -46,6 +46,24 @@
         .spinner-border {
             display: inline-block;
         }
+        /* .slim-label:before {
+            content: "\f0ee";
+            position: absolute;
+            z-index: 999;
+            font-family: 'FontAwesome';
+            font-size: 38px;
+            top: -25px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .slim-label {
+            position: relative;
+            font-size: 0;
+        } */
     </style>
 @endpush
 

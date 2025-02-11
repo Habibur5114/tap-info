@@ -70,7 +70,7 @@
                     </form>
                 </div>
                 @if ($setting->login_with_google == '1' || $setting->login_with_facebook == '1')
-                    <div class="divider mb-3">
+                    <div class="divider mb-3 mt-3">
                         <hr aria-orientation="horizontal" class="chakra-divider">
                         <span>{{ __('main.or_continue_with') }}</span>
                         <hr aria-orientation="horizontal" class="chakra-divider">
