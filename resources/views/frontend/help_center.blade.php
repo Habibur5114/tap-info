@@ -14,7 +14,7 @@
 @push('style')
     <style>
         .hero-image {
-            background-image: url('{{ asset($help_center_image) }}');
+            background-image: url("{{ asset($help_center_image) }}");
             background-position: center;
             background-size: cover;
             background-repeat: no-repeat;

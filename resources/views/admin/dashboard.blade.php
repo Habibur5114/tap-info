@@ -7,7 +7,7 @@
         <div class="content">
             <div class="container-fluid pt-3">
                 <div class="row">
-                    <div class="col-lg-3 col-6">
+                    <div class="col-lg-3 col-sm-6">
 
                         <div class="small-box">
                             <div class="inner">
@@ -22,7 +22,7 @@
                         </div>
                     </div>
 
-                    <div class="col-lg-3 col-6">
+                    <div class="col-lg-3 col-sm-6">
 
                         <div class="small-box">
                             <div class="inner">
@@ -37,7 +37,7 @@
                         </div>
                     </div>
 
-                    <div class="col-lg-3 col-6">
+                    <div class="col-lg-3 col-sm-6">
 
                         <div class="small-box">
                             <div class="inner">
@@ -51,7 +51,7 @@
                                     class="fas fa-arrow-circle-right"></i></a>
                         </div>
                     </div>
-                    <div class="col-lg-3 col-6">
+                    <div class="col-lg-3 col-sm-6">
 
                         <div class="small-box">
                             <div class="inner">

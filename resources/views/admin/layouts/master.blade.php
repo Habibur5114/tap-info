@@ -49,7 +49,7 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 
-<body class="hold-transition sidebar-mini ">
+<body class="sidebar-mini layout-fixed">
     <div class="wrapper">
         {{-- header area --}}
         @include('admin.layouts.header')
@@ -91,7 +91,7 @@
         var dataTables_copy_btn = "{{ __('main.datatables.copy') }}";
         var dataTables_print_btn = "{{ __('main.datatables.print') }}";
         var dataTables_empty = "{{ __('main.datatables.no_data_available') }}";
-    
+
         $(function () {
             $("#dataTables").DataTable({
                 "responsive": true,
@@ -145,7 +145,7 @@
             }).buttons().container().appendTo('#dataTables_wrapper .col-md-6:eq(0)');
         });
     </script>
-    
+
 
     {{-- delete sweetalert2 --}}
     <script>
@@ -184,13 +184,13 @@
         document.addEventListener("DOMContentLoaded", function () {
             const pushMenuButton = document.querySelector("#pushmenu-button");
             const body = document.body;
-    
+
             if (Cookies.get('sidebar-collapse') === 'true') {
                 body.classList.add('sidebar-collapse');
             }
             pushMenuButton.addEventListener("click", function (event) {
                 event.preventDefault();
-                body.classList.toggle("sidebar-collapse"); 
+                body.classList.toggle("sidebar-collapse");
                 const isCollapsed = body.classList.contains('sidebar-collapse');
                 Cookies.set('sidebar-collapse', isCollapsed, { expires: 7, path: '/' }); // Cookie expires in 7 days
             });
