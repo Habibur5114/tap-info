@@ -25,8 +25,24 @@
             width: 150px;
             height: 150px;
             border-radius: 50%;
-
+            font-size: 0px;
         }
+
+        .dropify-wrapper .dropify-preview .dropify-render img {
+            max-width: 100% !important;
+            max-height: 100% !important;
+            width: 150px !important;
+            height: 150px !important;
+            border-radius: 50% !important;
+        }
+
+        .dropify-wrapper .dropify-clear {
+                font-size: 10px;
+                border: 1px solid #fff;
+                padding: 0px 9px;
+                border-radius: 29px;
+                margin-top: 5px;
+            }
 
         .dropify-wrapper .dropify-message span.file-icon {
             font-size: 16px;
@@ -139,7 +155,7 @@
                                         <div class="form-group">
                                             <label for="" class="form-label">{{ __('main.address') }} <span
                                                     class="text-danger">*</span></label>
-                                            <textarea name="address" class="form-control" required>{!! ($user->address ?? old('address')) !!}</textarea>
+                                            <textarea name="address" class="form-control" required>{!! $user->address ?? old('address') !!}</textarea>
                                         </div>
                                         {{-- <img class="profile-user-img img-fluid img-circle"
                                         src="{{getProfile($user->image)}}" alt="{{$user->name}}">
@@ -241,7 +257,8 @@
                                         <div class="modal-dialog modal-dialog-centered" role="document">
                                             <div class="modal-content">
                                                 <div class="modal-header">
-                                                    <h5 class="modal-title" id="exampleModalLongTitle">{{__('main.delete_account')}}
+                                                    <h5 class="modal-title" id="exampleModalLongTitle">
+                                                        {{ __('main.delete_account') }}
                                                     </h5>
                                                     <button type="button" class="close" data-dismiss="modal"
                                                         aria-label="Close">
@@ -257,9 +274,10 @@
                                                         </div>
                                                     </div>
                                                     <div class="modal-footer">
-                                                        <button type="submit" class="btn btn-primary">{{__('main.proceed')}}
+                                                        <button type="submit"
+                                                            class="btn btn-primary">{{ __('main.proceed') }}
                                                             <button type="button" class="btn btn-secondary"
-                                                                data-dismiss="modal">{{__('main.close')}}</button>
+                                                                data-dismiss="modal">{{ __('main.close') }}</button>
 
                                                     </div>
                                                 </form>

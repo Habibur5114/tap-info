@@ -15,7 +15,7 @@
                 <div
                     class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-3 row-cols-lg-3 row-cols-xl-5 d-flex justify-content-center">
                     @foreach ($cards as $card)
-                        <div class="col mb-5">
+                        <div class="col mb-3">
                             <div class="card h-100 position-relative">
                                 <div class="card_header {{ $card->template_id == '2' ? 'card_shape2' : '' }} {{ $card->template_id == '3' ? 'card_shape3' : '' }}">
                                     <div class="card_profile h-100">

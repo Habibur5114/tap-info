@@ -15,23 +15,23 @@
 @push('style')
     <style>
         /* @media (min-width: 1025px) {
-                                        .h-custom {
-                                            height: 100%;
-                                            overflow-y: auto;
+                                                .h-custom {
+                                                    height: 100%;
+                                                    overflow-y: auto;
 
-                                        }
-                                    }
+                                                }
+                                            }
 
-                                    .card-registration .select-input.form-control[readonly]:not([disabled]) {
-                                        font-size: 1rem;
-                                        line-height: 2.15;
-                                        padding-left: .75em;
-                                        padding-right: .75em;
-                                    }
+                                            .card-registration .select-input.form-control[readonly]:not([disabled]) {
+                                                font-size: 1rem;
+                                                line-height: 2.15;
+                                                padding-left: .75em;
+                                                padding-right: .75em;
+                                            }
 
-                                    .card-registration .select-arrow {
-                                        top: 13px;
-                                    } */
+                                            .card-registration .select-arrow {
+                                                top: 13px;
+                                            } */
 
         .wrap-table-shopping-cart {
             overflow: auto;
@@ -89,11 +89,12 @@
             appearance: none;
             -webkit-appearance: none;
         }
+
         .qty_btn {
-    border: 1px solid #ddd;
-    padding: 10px 10px;
-    background: #fafafa;
-}
+            border: 1px solid #ddd;
+            padding: 10px 10px;
+            background: #fafafa;
+        }
     </style>
 @endpush
 @php
@@ -121,6 +122,7 @@
                         <h5 class="fw-bold mb-4">{{ __('main.shopping_cart') }}</h5>
                         @php
                             $cart = session('cart');
+
                             $totalQuantity = $cart && is_array($cart) ? array_sum(array_column($cart, 'quantity')) : 0;
                         @endphp
                     </div>
@@ -164,7 +166,8 @@
                                                 </button>
                                             </div>
                                         </td>
-                                        <td class="column-3">{{ getCurrencySymbol() }} {{ number_format($cart['price'] ?? @$cart['product']->price, 2) }}</td>
+                                        <td class="column-3">{{ getCurrencySymbol() }}
+                                            {{ number_format($cart['price'] ?? @$cart['product']->price, 2) }}</td>
                                         <td class="column-5 text-end">
                                             <button class="btn btn-link text-danger delete-item"
                                                 data-cart-id="{{ $cart['cart_id'] }}">
@@ -223,7 +226,7 @@
                         <p class="text-center">{{ __('main.your_cart_is_empty') }}</p>
                     @endforelse --}}
 
-                    <div class="pt-5">
+                    <div class="pt-5 mb-4">
                         <h6 class="mb-0">
                             <a href="{{ route('frontend.shop') }}" class="btn btn-primary">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
@@ -271,7 +274,7 @@
                         </div>
                     </div>
                     <hr class="mt-0">
-                    <div class="d-flex justify-content-between mb-5">
+                    <div class="d-flex justify-content-between">
                         <h6 class="text-uppercase"><strong>{{ __('main.total_price') }}</strong></h6>
                         <h6>{{ getCurrencySymbol() }}
                             <sapn class="grand-total-price">
@@ -281,7 +284,7 @@
                     </div>
 
                     <a href="{{ route('frontend.checkout') }}" data-mdb-button-init data-mdb-ripple-init
-                        class="btn btn-primary w-100 {{ $cart ? '' : 'disabled' }}" data-mdb-ripple-color="dark"
+                        class="btn btn-primary mt-4 w-100 {{ $cart ? '' : 'disabled' }}" data-mdb-ripple-color="dark"
                         {{ $cart ? '' : 'aria-disabled=true tabindex=-1' }}>
                         {{ __('main.checkout') }}
                     </a>
@@ -298,11 +301,11 @@
 @push('script')
 <script>
     $(document).ready(function() {
-        $('.delete-item').on('click', function() {
+        $('.delete-item').on('click', function(event) {
+            event.preventDefault();
             const cartId = $(this).data('cart-id');
-            const $row = $(this).closest('.row');
+            const row = $(this).closest('.table_row');
 
-            // SweetAlert confirmation dialog
             Swal.fire({
                 title: '{{ __('main.are_you_sure') }}',
                 text: '{{ __('MAIN.do_you_want_to_remove_this_item_from_the_cart') }}',
@@ -321,39 +324,29 @@
                             _token: '{{ csrf_token() }}',
                             cart_id: cartId
                         },
+                        dataType: 'json', // <-- Ensure JSON response
                         success: function(response) {
                             if (response.status === 'success') {
-                                // Remove the item row
-                                $row.remove();
-
-                                // Update cart count
-                                // $('#cart-count').text(response.cart_count);
+                                row.remove();
                                 updateCartCount(response.cart_count);
                                 $('.cart-items').text(response.cart_count);
-
-                                // Update total price
-                                $('.total-price').text(
-                                    `${parseFloat(response.total_price).toFixed(2)}`
-                                );
-
-                                // Update VAT amount
-                                $('.vat-amount').text(
-                                    `${parseFloat(response.vat_amount).toFixed(2)}`
-                                );
-
-                                // Update grand total
+                                $('.total-price').text(parseFloat(response
+                                    .total_price).toFixed(2));
+                                $('.vat-amount').text(parseFloat(response
+                                    .vat_amount).toFixed(2));
                                 $('.grand-total-price').text(
                                     (parseFloat(response.total_price) +
                                         parseFloat('{{ $shipping_cost }}') +
                                         parseFloat(response.vat_amount))
                                     .toFixed(2)
                                 );
-
-                                // Show success message
                                 toastr.success(response.message);
+                            } else {
+                                toastr.error(response.message);
                             }
                         },
-                        error: function() {
+                        error: function(xhr, status, error) {
+                            console.log(xhr.responseText);
                             alert('An error occurred. Please try again.');
                         }
                     });

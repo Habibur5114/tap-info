@@ -145,11 +145,14 @@ class CartController extends Controller
         $defaultVat = Setting::first()->default_vat;
         $vatAmount = ($totalPrice * $defaultVat) / 100; // Calculate VAT
 
+
+
         return response()->json([
             'status' => 'success',
             'message' => 'Item removed from cart.',
             'cart_count' => $cartCount,
             'total_price' => $totalPrice,
+            'vat_amount' => $vatAmount,
             'vat_amount' => $vatAmount,
         ]);
     }

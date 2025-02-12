@@ -48,7 +48,7 @@
                         <div class="form-group mb-3">
                             <label for="password" class="form-label">{{ __('main.Password') }}</label>
                             <div class="input-group position-relative">
-                                <input type="password" name="password" id="password-field" class="form-control" required>
+                                <input type="password" name="password" id="password-field" class="form-control rounded-end" required>
                                 <button type="button"
                                     class="bg-white border-0 position-absolute input-group-text fa fa-fw fa-eye toggle-password"
                                     toggle="#password-field"></button>
@@ -58,7 +58,7 @@
                             <label for="password_confirmation" class="form-label">{{ __('main.Verify password') }}</label>
                             <div class="input-group position-relative">
                                 <input type="password" name="password_confirmation" id="password_confirmation-field"
-                                    class="form-control" required>
+                                    class="form-control rounded-end" required>
                                 <button type="button"
                                     class="bg-white border-0 position-absolute input-group-text fa fa-fw fa-eye toggle-password"
                                     toggle="#password_confirmation-field"></button>

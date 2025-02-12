@@ -169,6 +169,8 @@ td {
     -o-transition: all 0.3s ease;
     margin-bottom: 20px;
     margin: auto;
+    max-height: 26.4375rem;
+    max-width: 256px !important;
 }
 
 .grid_card .card:hover {
@@ -841,6 +843,7 @@ hr.divider {
     border-radius: 16px;
     margin: 15px;
     overflow: hidden;
+    margin-bottom: 77px;
 }
 
 .cover_photo {

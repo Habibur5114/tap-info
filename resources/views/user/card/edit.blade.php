@@ -47,8 +47,9 @@
         }
         @media screen and (max-width:991px) {
             .card_template {
-                height: 890px;
+                height: 100svh !important;
                 max-width: 25rem;
+                overflow-y: auto;
             }
 
             .offcanvas_mobile {
