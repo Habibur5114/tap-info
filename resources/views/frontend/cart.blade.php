@@ -241,7 +241,7 @@
                 </div>
             </div>
             <div class="col-lg-4">
-                <div class="p-4 bg-body-tertiary rounded sticky-top" style="top:6rem;">
+                <div class="p-4 bg-body-tertiary rounded">
                     <h5 class="fw-bold mb-3">{{ __('main.order_summary') }}</h5>
                     <hr class="mb-0">
                     <div class="py-4">
@@ -283,11 +283,13 @@
                         </h6>
                     </div>
 
-                    <a href="{{ route('frontend.checkout') }}" data-mdb-button-init data-mdb-ripple-init
-                        class="btn btn-primary mt-4 w-100 {{ $cart ? '' : 'disabled' }}" data-mdb-ripple-color="dark"
-                        {{ $cart ? '' : 'aria-disabled=true tabindex=-1' }}>
-                        {{ __('main.checkout') }}
-                    </a>
+                    @if ($cart)
+                        <a href="{{ route('frontend.checkout') }}" data-mdb-button-init data-mdb-ripple-init
+                            class="btn btn-primary checkout_btn mt-4 w-100 {{ $cart ? '' : 'disabled' }}" data-mdb-ripple-color="dark"
+                             >
+                            {{ __('main.checkout') }}
+                        </a>
+                    @endif
 
 
                 </div>
@@ -385,6 +387,7 @@
                         toastr.success(response.message);
                         // $('#cart-count').text(response.cart_count);
                         updateCartCount(response.cart_count);
+
                         $('.cart-items').text(response.cart_count);
                     }
                 },
@@ -399,8 +402,10 @@
             // Show or hide the cart count based on the quantity
             if (cartCount > 0) {
                 $('.cart-count').removeClass('d-none');
+                $('.checkout_btn').fadeIn();
             } else {
                 $('.cart-count').addClass('d-none');
+                $('.checkout_btn').fadeOut();
             }
             // Update cart item display in other places (like cart items in the sidebar)
             $('.cart-items').text(cartCount);

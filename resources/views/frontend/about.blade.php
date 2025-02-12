@@ -24,8 +24,7 @@
 @endsection
 <!-- ======================= breadcrumb end  ============================ -->
 
-<section class="about-section mb-5"
-    style="background-image: url('{{ asset($row->meta_image) }}');">
+<div class="about-section mb-5" style="background-image: url('{{ asset($row->meta_image) }}');">
     <div class="container">
         <div class="row justify-content-md-center align-items-center">
             <div class="col-12 col-md-11 col-lg-9 col-xl-8 position-relative z-3">
@@ -36,7 +35,7 @@
             </div>
         </div>
     </div>
-</section>
+</div>
 
 <div class="about_section pb-5">
     <div class="container overflow-hidden">

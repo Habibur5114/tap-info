@@ -192,7 +192,7 @@
                         @endif
                     </ul>
                     <ul
-                        class="navbar-nav navbar_left ms-2 me-2 me-lg-0 ms-lg-auto navbar_right text-end d-lg-flex align-items-lg-center">
+                        class="navbar-nav navbar_left ms-0 ms-sm-2 me-0 me-sm-2 me-lg-0 ms-lg-auto navbar_right text-lg-end d-lg-flex align-items-lg-center">
                         <div class="dropdown d-none d-lg-block">
                             <button class="nav-link bg-transparent border-0 dropdown-toggle" type="button"
                                 data-bs-toggle="dropdown" aria-expanded="false">
@@ -201,7 +201,7 @@
                                 {{ getLanguageByKey($lang_code) }}
                                 <i class="dropdown_icon fa-solid fa-angle-down"></i>
                             </button>
-                            <ul class="dropdown-menu resource_menu p-3 py-2">
+                            <ul class="dropdown-menu resource_menu p-3 z-3 py-2">
                                 <div class="dropdown_menu">
                                     @foreach ($languages as $language)
                                         <li class="languageSelection m-2 dropdown-item"

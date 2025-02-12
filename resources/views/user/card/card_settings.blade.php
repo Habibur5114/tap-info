@@ -205,12 +205,12 @@
                                             <button class="nav-link active py-3 " id="nav-share-info-tab" data-toggle="tab"
                                                 data-target="#nav-share-info" type="button" role="tab"
                                                 aria-controls="nav-share-info" aria-selected="true">
-                                                {{__('main.share')}}
+                                                {{ __('main.share') }}
                                             </button>
                                             <button class="nav-link py-3" id="nav-setting-tab" data-toggle="tab"
                                                 data-target="#nav-setting" type="button" role="tab"
                                                 aria-controls="nav-setting" aria-selected="false">
-                                                {{__('main.settings')}}
+                                                {{ __('main.settings') }}
                                             </button>
                                         </div>
                                     </nav>
@@ -259,7 +259,7 @@
                                                         d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" />
                                                     <path d="m15 5 4 4" />
                                                 </svg>
-                                                {{__('main.‍edit')}}
+                                                {{ __('main.‍edit') }}
                                             </a>
 
                                         </div>
@@ -301,13 +301,13 @@
                                                     <img class="mr-2"
                                                         src="{{ asset('assets/images/icons/virtual.svg') }}"
                                                         alt="Virtual Background">
-                                                    <span>{{__('main.virtual_background')}}</span>
+                                                    <span>{{ __('main.virtual_background') }}</span>
                                                 </button>
                                                 <button type="button" class="dropdown-item">
                                                     <img class="mr-2"
                                                         src="{{ asset('assets/images/icons/email-signature.svg') }}"
                                                         alt="Email Signature">
-                                                    <span>{{__('main.email_signature')}}</span>
+                                                    <span>{{ __('main.email_signature') }}</span>
                                                 </button>
                                                 <a href="#" class="dropdown-item">
                                                     <svg class="mr-2" xmlns="http://www.w3.org/2000/svg" width="16"
@@ -318,7 +318,7 @@
                                                             d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" />
                                                         <path d="m15 5 4 4" />
                                                     </svg>
-                                                    <span>{{__('main.‍edit')}}</span>
+                                                    <span>{{ __('main.‍edit') }}</span>
                                                 </a>
                                             </div>
                                         </div>
@@ -346,7 +346,8 @@
                                                                 class="analytics_card border card h-100 shadow-none border-light p-3 rounded">
                                                                 <div
                                                                     class="d-flex align-items-center justify-content-between mb-2">
-                                                                    <div class="name text-uppercase">{{__('main.total_views')}}</div>
+                                                                    <div class="name text-uppercase">
+                                                                        {{ __('main.total_views') }}</div>
                                                                     <div class="info_tooltip">
                                                                         <button type="button"
                                                                             class="border-0 bg-transparent"
@@ -451,10 +452,10 @@
                                                     <div
                                                         class="analytics_card border card h-100 shadow-none border-light p-3 rounded">
                                                         <div class="grid_h">
-                                                            <div class="name">{{__('main.view_all_analytics')}}</div>
+                                                            <div class="name">{{ __('main.view_all_analytics') }}</div>
                                                             <a href="{{ route('user.dashboard') }}"
                                                                 class="view_all_analytics d-flex align-items-center">
-                                                                <span>{{__('main.go_to_dashbaord')}}</span>
+                                                                <span>{{ __('main.go_to_dashbaord') }}</span>
                                                                 <svg class="ml-2" viewBox="0 0 24 24" width="16"
                                                                     height="16" focusable="false"
                                                                     class="chakra-icon css-1j5r502">
@@ -475,18 +476,19 @@
                                                     <div class="qr_code text-center">
                                                         <div class="qr_code_preview mb-2 position-relative overflow-hidden"
                                                             id="qrCodeContainer">
-                                                            {!! QrCode::size(180)->generate(route('card.preview', $card->url_alias)) !!}
-                                                            {{-- <a href="#" class="stretched-link">
-                                                                </a> --}}
-                                                        </div>
-                                                        <p class="m-0">{{__('main.scan_or_click_to_preview')}}</p>
+                                                            <a href="{{ route('card.preview', $card->url_alias) }}" target="_blank">
+                                                                {!! QrCode::size(180)->generate(route('card.preview', $card->url_alias)) !!}
+
+                                                            </a>
+                                                            </div>
+                                                        <p class="m-0">{{ __('main.scan_or_click_to_preview') }}</p>
                                                     </div>
                                                 </div>
                                                 <div class="col-md-6 col-lg-12 col-xl-6">
 
                                                     <div class=" p-3 p-lg-5">
                                                         <div class="card_share text-center">
-                                                            <h5 class="title mb-3">{{__('main.share_your_card')}}</h5>
+                                                            <h5 class="title mb-3">{{ __('main.share_your_card') }}</h5>
                                                             <button type="button" class="btn btn-light"
                                                                 id="copy-link-btn"
                                                                 data-url="{{ route('card.preview', $card->url_alias) }}"
@@ -498,7 +500,7 @@
                                                                         d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z">
                                                                     </path>
                                                                 </svg>
-                                                                {{__('main.copy_link')}}
+                                                                {{ __('main.copy_link') }}
                                                             </button>
                                                             {{-- <div class="mt-4 mb-2">
                                                                     <span class="divider">Or share by</span>
@@ -516,7 +518,7 @@
                                                         </div>
 
                                                         <div class="card_email_form" style="display: none">
-                                                            <h5 class="title mb-3">{{__('main.‍email_your_card')}}</h5>
+                                                            <h5 class="title mb-3">{{ __('main.‍email_your_card') }}</h5>
                                                             {{-- <form action="#" method="post"> --}}
                                                             <div class="row">
                                                                 <div class="col-md-6">
@@ -552,12 +554,12 @@
                                                                             class="lucide lucide-chevron-left">
                                                                             <path d="m15 18-6-6 6-6" />
                                                                         </svg>
-                                                                        {{__('main.‍go_back')}}
+                                                                        {{ __('main.‍go_back') }}
                                                                     </button>
                                                                 </div>
                                                                 <div class="">
                                                                     <button type="submit" class="btn btn-primary">
-                                                                        {{__('main.‍send')}}
+                                                                        {{ __('main.‍send') }}
                                                                         <svg xmlns="http://www.w3.org/2000/svg"
                                                                             width="15" height="15"
                                                                             viewBox="0 0 24 24" fill="none"
@@ -589,10 +591,10 @@
                                                             <div class="p-3">
                                                                 <div class="grid_h">
                                                                     <div class="name">
-                                                                        <span>{{__('main.Your QR Code')}}
+                                                                        <span>{{ __('main.Your QR Code') }}
                                                                         </span>
                                                                         <p>
-                                                                            {{__('main.scan_qr_msg')}}
+                                                                            {{ __('main.scan_qr_msg') }}
                                                                         </p>
                                                                     </div>
                                                                 </div>
@@ -611,7 +613,7 @@
                                                                                 <path d="M10 14L21 3"></path>
                                                                             </g>
                                                                         </svg>
-                                                                        {{__('main.app_store')}}
+                                                                        {{ __('main.app_store') }}
                                                                     </a>
                                                                     <a href="#" class="app_btn">
                                                                         <svg viewBox="0 0 24 24" width="12"
@@ -627,7 +629,7 @@
                                                                                 <path d="M10 14L21 3"></path>
                                                                             </g>
                                                                         </svg>
-                                                                        {{__('main.app_store')}}
+                                                                        {{ __('main.app_store') }}
                                                                     </a>
                                                                 </div>
                                                             </div>
@@ -649,9 +651,9 @@
                                                             <div class="p-3">
                                                                 <div class="grid_h">
                                                                     <div class="name">
-                                                                        <span>{{__('main.your_brand_toolkit')}}</span>
+                                                                        <span>{{ __('main.your_brand_toolkit') }}</span>
                                                                         <p>
-                                                                            {{__('main.toolkit_msg')}}
+                                                                            {{ __('main.toolkit_msg') }}
                                                                         </p>
                                                                     </div>
                                                                 </div>
@@ -665,7 +667,7 @@
                                                                                 d="M16.0708 4H3.56342C2.70354 4 2.00782 4.70354 2.00782 5.56342L2 14.944C2 15.8038 2.70354 16.5074 3.56342 16.5074H16.0708C16.9307 16.5074 17.6342 15.8038 17.6342 14.944V5.56342C17.6342 4.70354 16.9307 4 16.0708 4ZM15.7581 7.32227L10.2314 10.7774C9.98127 10.9338 9.65295 10.9338 9.4028 10.7774L3.87611 7.32227C3.68068 7.1972 3.56342 6.98614 3.56342 6.75944C3.56342 6.23569 4.13407 5.92301 4.57965 6.19661L9.81711 9.47198L15.0546 6.19661C15.5001 5.92301 16.0708 6.23569 16.0708 6.75944C16.0708 6.98614 15.9535 7.1972 15.7581 7.32227Z"
                                                                                 fill="currentColor"></path>
                                                                         </svg>
-                                                                        {{__('main.email_signature')}}
+                                                                        {{ __('main.email_signature') }}
                                                                     </a>
                                                                     <a href="#" class="app_btn">
                                                                         <svg viewBox="0 0 20 20" width="12"
@@ -677,7 +679,7 @@
                                                                                 fill="currentColor" fill-rule="evenodd">
                                                                             </path>
                                                                         </svg>
-                                                                        {{__('main.virtual_backgrounds')}}
+                                                                        {{ __('main.virtual_backgrounds') }}
                                                                     </a>
                                                                 </div>
                                                             </div>
@@ -699,8 +701,9 @@
                                         aria-labelledby="nav-setting-tab">
                                         <div class="p-4">
                                             <div class="pb-3">
-                                                <h5 class="heading mb-2">{{__('main.design')}}</h5>
-                                                <p class="mb-0 text-sm text-muted">{{__('main.edit_the_details_of_this_card')}}.</p>
+                                                <h5 class="heading mb-2">{{ __('main.design') }}</h5>
+                                                <p class="mb-0 text-sm text-muted">
+                                                    {{ __('main.edit_the_details_of_this_card') }}.</p>
                                                 <hr class="divider mt-4">
                                             </div>
                                             <form action="{{ route('user.card.cardSettings.update', $card->url_alias) }}"
@@ -710,9 +713,9 @@
                                                     <div class="row d-flex align-items-center">
                                                         <div
                                                             class="col-md-7 col-lg-12 col-xl-5 mb-3 mb-md-0 mb-lg-3 mb-xl-0">
-                                                            <h5 class="heading mb-2">{{__('main.card_name')}}</h5>
+                                                            <h5 class="heading mb-2">{{ __('main.card_name') }}</h5>
                                                             <p class="mb-0 text-sm text-muted">
-                                                                {{__('main.change_the_name_of_this_card')}}
+                                                                {{ __('main.change_the_name_of_this_card') }}
                                                             </p>
                                                         </div>
                                                         <div class="col-md-4 col-lg-12 col-xl-5">
@@ -809,7 +812,8 @@
                                                         <div
                                                             class="col-md-7 col-lg-12 col-xl-5 mb-3 mb-md-0 mb-lg-3 mb-xl-0">
                                                             <h5 class="heading mb-2 d-flex align-items-center">
-                                                                <span class="mr-2">{{__('main.personalized_link')}}</span>
+                                                                <span
+                                                                    class="mr-2">{{ __('main.personalized_link') }}</span>
                                                                 <span data-toggle="tooltip" data-placement="right"
                                                                     data-html="true"
                                                                     title="We support letters, numbers and dashes">
@@ -818,7 +822,7 @@
                                                                 </span>
                                                             </h5>
                                                             <p class="mb-0 text-sm text-muted">
-                                                                {{__('main.create_your_own_link_to_further_your_brand')}}
+                                                                {{ __('main.create_your_own_link_to_further_your_brand') }}
                                                             </p>
                                                         </div>
                                                         <div class="col-md-4 col-lg-12 col-xl-5">
@@ -849,8 +853,10 @@
                                                     <div class="row d-flex align-items-center">
                                                         <div
                                                             class="col-md-7 col-lg-12 col-xl-5 mb-3 mb-md-0 mb-lg-3 mb-xl-0">
-                                                            <h5 class="heading mb-2">{{__('main.pause_card')}}</h5>
-                                                            <p class="mb-0 text-sm text-muted">{{__('main.create_your_own_link_to_further_your_brand')}}</p>
+                                                            <h5 class="heading mb-2">{{ __('main.pause_card') }}</h5>
+                                                            <p class="mb-0 text-sm text-muted">
+                                                                {{ __('main.create_your_own_link_to_further_your_brand') }}
+                                                            </p>
                                                         </div>
                                                         <div class="col-md-4 col-lg-12 col-xl-5">
                                                             <div class="custom-control custom-switch shadow-none">
@@ -871,8 +877,9 @@
                                             <div class="py-3">
                                                 <div class="row d-flex align-items-center">
                                                     <div class="col-md-7 col-lg-12 col-xl-5 mb-3 mb-md-0 mb-lg-3 mb-xl-0">
-                                                        <h5 class="heading mb-2">{{__('main.delete')}}</h5>
-                                                        <p class="mb-0 text-sm text-muted">{{__('main.delete_this_card_permanently')}}
+                                                        <h5 class="heading mb-2">{{ __('main.delete') }}</h5>
+                                                        <p class="mb-0 text-sm text-muted">
+                                                            {{ __('main.delete_this_card_permanently') }}
                                                         </p>
                                                     </div>
                                                     <div class="col-md-4 col-lg-12 col-xl-5">
@@ -892,7 +899,7 @@
                                                                 <line x1="14" x2="14" y1="11"
                                                                     y2="17" />
                                                             </svg>
-                                                            {{__('main.delete')}}
+                                                            {{ __('main.delete') }}
                                                         </a>
                                                     </div>
                                                 </div>
@@ -907,7 +914,8 @@
                                     <div
                                         class="card_fixed_btn bg-white py-3 pr-5 justify-content-end d-flex z-3 position-relative">
                                         {{-- <button type="button" class="btn btn-light mr-4">Cancel</button> --}}
-                                        <button type="submit" id="saveButton" class="btn btn-primary">{{__('main.save')}}</button>
+                                        <button type="submit" id="saveButton"
+                                            class="btn btn-primary">{{ __('main.save') }}</button>
                                     </div>
                                 </div>
                                 {{-- </form> --}}
@@ -1073,10 +1081,10 @@
             // Optional: Toast notification or alert
             alert('Copied');
         }
+
         $(document).ready(function() {
             $('#copy-link-btn').on('click', function() {
                 var url = $(this).data('url');
-
                 navigator.clipboard.writeText(url).then(function() {
                     swal("Success!", "The card preview link has been copied to your clipboard.",
                         "success");
@@ -1085,6 +1093,7 @@
                 });
             });
         });
+
         // QR code download
         $("#downloadQrCodeButton").on("click", function() {
             var qrCodeSvg = $("#qrCodeContainer svg"); // Get the SVG element generated by QrCode::generate()
@@ -1131,7 +1140,7 @@
                     link.click(); // Simulate a click to trigger the download
                 };
                 img.src = "data:image/svg+xml;base64," + btoa(
-                svgData); // Convert the SVG string to a base64 data URL
+                    svgData); // Convert the SVG string to a base64 data URL
             } else {
                 alert("QR code not found.");
             }

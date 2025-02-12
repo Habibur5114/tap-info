@@ -465,6 +465,9 @@
     .navbar-brand img {
         height: 50px;
     }
+    .category_filter {
+        top: 15%; 
+    }
 
 }
 
