@@ -49,7 +49,7 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 
-<body class="sidebar-mini layout-fixed">
+<body class="sidebar-mini">
     <div class="wrapper">
         {{-- header area --}}
         @include('admin.layouts.header')

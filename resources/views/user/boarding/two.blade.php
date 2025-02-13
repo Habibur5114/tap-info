@@ -17,8 +17,8 @@
         }
 
         .slim-result img {
-            width: 110px !important;
-            height: 110px !important;
+            width: 200px !important;
+            height: 200px !important;
             border-radius: 100px;
             margin: auto;
             display: flex;
@@ -28,6 +28,7 @@
             left: 0;
             top: 17% !important;
             right: 0;
+            z-index: 999 !important;
         }
 
         .slim-label {
@@ -35,6 +36,7 @@
             position: relative;
             z-index: 5;
             font-size: 16px;
+            z-index: 0;
         }
 
 
@@ -46,7 +48,8 @@
         .spinner-border {
             display: inline-block;
         }
-        /* .slim-label:before {
+
+        .slim-label:before {
             content: "\f0ee";
             position: absolute;
             z-index: 999;
@@ -63,7 +66,7 @@
         .slim-label {
             position: relative;
             font-size: 0;
-        } */
+        }
     </style>
 @endpush
 
@@ -93,13 +96,11 @@
                             <div class="preview_logo_div">
                                 <input id="photo" name="photo" type="file"
                                     @if (session('form3.photo')) data-src="{{ session('form3.photo') }}" @endif>
-
-                                {{-- @if (session('form3.photo'))
-                            <img id="preview"
-                            src="{{ session('form3.photo') }}"
-                            alt="preview image">
-
-                            @endif --}}
+                                {{--
+                                    @if (session('form3.photo'))
+                                        <img id="preview" src="{{ session('form3.photo') }}" alt="preview image">
+                                    @endif
+                                --}}
                             </div>
                         </div>
                         <div class="d-flex justify-content-between mt-5">
@@ -108,7 +109,7 @@
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                                     fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                     stroke-linejoin="round" class="lucide lucide-chevron-left">
-                                    <path d="m15 18-6-6 6-6" />
+                                    <path d="m15 18-6-6 6-6">
                                 </svg>
                                 <span>{{ __('main.back') }}</span>
                             </a>
@@ -130,7 +131,6 @@
 @endsection
 @push('script')
     <script type="text/javascript" src="{{ asset('assets/js/slim.kickstart.min.js') }}"></script>
-
     <script>
         var cropper = new Slim(document.getElementById('photo'), {
             ratio: '1:1',
@@ -164,6 +164,9 @@
             // buttonUploadTitle: 'Upload',
             statusImageTooSmall: 'This photo is too small. The minimum size is 360 * 240 pixels.'
         });
+
+
+
     </script>
     <script>
         $(document).ready(function() {
@@ -172,11 +175,11 @@
 
             $form.on("submit", function() {
                 $submitButton.html(`
-            <span aria-live="polite">
-                <span class="spinner-border spinner-border-sm text-white" role="status" aria-hidden="false"></span>
-                Loading...
-            </span>
-        `);
+                    <span aria-live="polite">
+                        <span class="spinner-border spinner-border-sm text-white" role="status" aria-hidden="false"></span>
+                        Loading...
+                    </span>
+                `);
                 $submitButton.prop("disabled", true);
             });
         });
