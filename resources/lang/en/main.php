@@ -575,7 +575,7 @@ return [
     'transactions' => 'Transactions',
     'branding' => 'Branding',
     'product' => 'Product',
-    'paid' => 'PAID',
+    'paid' => 'Paid',
     'due' => 'DUE',
     'invoice' => 'Invoice',
     'purchase_date' => 'Purchase Date',
@@ -841,7 +841,7 @@ return [
     'change_the_logo_inside_the_qr'=>'Change the logo inside the QR code of your cards.',
 
 
-   
-    
+
+
 
 ];

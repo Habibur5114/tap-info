@@ -69,9 +69,9 @@
         </div>
     @endif
     @if ($sliders && count($sliders) > 0)
-        <div class="about_sec overflow-hidden position-relative">
+        <div class="about_sec mb-5 position-relative">
             <div class="container">
-                <div class="row d-flex justify-content-center">
+                <div class="row d-flex justify-content-center align-items-center">
                     <div class="col-xl-9">
                         <div class="position-relative">
                             <div class="mb-5 mb-lg-0">
@@ -90,12 +90,11 @@
                                                 </div>
                                             </div>
                                         @endforeach
-
                                     </div>
                                 </div>
                             </div>
                             <div class="about_content">
-                                {{-- <div class="row">
+                                <div class="row">
                                     <div class="col-lg-5"></div>
                                     <div class="col-lg-7">
                                         <h3>{{ $blog->title ?? '' }}</h3>
@@ -103,7 +102,7 @@
                                         <a href="{{ route('frontend.blogs.details', ['cat_slug' => $blog->cat_slug, 'slug' => $blog->slug]) }}">{{ __('Learn more') }}
                                             → </a>
                                     </div>
-                                </div> --}}
+                                </div>
                             </div>
                         </div>
                     </div>

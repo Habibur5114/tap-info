@@ -85,6 +85,7 @@ class HomeController extends Controller
 
         $data['blog'] = DB::table('blogs')->where('id', '1')->first();
         $data['blog2'] = DB::table('blogs')->where('id', '2')->first();
+
         $data['blog3'] = DB::table('blogs')->where('id', '3')->first();
         $data['blog4'] = DB::table('blogs')->where('id', '4')->first();
         $data['blog5'] = DB::table('blogs')->where('id', '5')->first();

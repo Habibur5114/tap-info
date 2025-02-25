@@ -82,8 +82,10 @@
         $('#dataTables').DataTable();
     </script> --}}
     <script>
-        var dataTables_info = "{{ __('main.datatables.showing') }} _START_ {{ __('main.datatables.to') }} _END_ {{ __('main.datatables.of') }} _TOTAL_ {{ __('main.datatables.entries') }}";
-        var dataTables_infoEmpty = "{{ __('main.datatables.showing') }} 0 {{ __('main.datatables.to') }} 0 {{ __('main.datatables.of') }} 0 {{ __('main.datatables.entries') }}";
+        var dataTables_info =
+            "{{ __('main.datatables.showing') }} _START_ {{ __('main.datatables.to') }} _END_ {{ __('main.datatables.of') }} _TOTAL_ {{ __('main.datatables.entries') }}";
+        var dataTables_infoEmpty =
+            "{{ __('main.datatables.showing') }} 0 {{ __('main.datatables.to') }} 0 {{ __('main.datatables.of') }} 0 {{ __('main.datatables.entries') }}";
         var dataTables_length = "{{ __('main.datatables.show') }} _MENU_ {{ __('main.datatables.entries') }}";
         var paginate_button_previous = "{{ __('main.datatables.previous') }}";
         var paginate_button_next = "{{ __('main.datatables.next') }}";
@@ -92,7 +94,7 @@
         var dataTables_print_btn = "{{ __('main.datatables.print') }}";
         var dataTables_empty = "{{ __('main.datatables.no_data_available') }}";
 
-        $(function () {
+        $(function() {
             $("#dataTables").DataTable({
                 "responsive": true,
                 "lengthChange": true,
@@ -108,8 +110,7 @@
                     "search": dataTables_filter,
                     "emptyTable": dataTables_empty
                 },
-                "buttons": [
-                    {
+                "buttons": [{
                         extend: 'copy',
                         text: dataTables_copy_btn,
                         exportOptions: {
@@ -181,19 +182,34 @@
     @stack('script')
     <script src="https://cdn.jsdelivr.net/npm/js-cookie@3.0.5/dist/js.cookie.min.js"></script>
     <script>
-        document.addEventListener("DOMContentLoaded", function () {
+        document.addEventListener("DOMContentLoaded", function() {
             const pushMenuButton = document.querySelector("#pushmenu-button");
             const body = document.body;
 
             if (Cookies.get('sidebar-collapse') === 'true') {
                 body.classList.add('sidebar-collapse');
             }
-            pushMenuButton.addEventListener("click", function (event) {
+            pushMenuButton.addEventListener("click", function(event) {
                 event.preventDefault();
                 body.classList.toggle("sidebar-collapse");
                 const isCollapsed = body.classList.contains('sidebar-collapse');
-                Cookies.set('sidebar-collapse', isCollapsed, { expires: 7, path: '/' }); // Cookie expires in 7 days
+                Cookies.set('sidebar-collapse', isCollapsed, {
+                    expires: 7,
+                    path: '/'
+                }); // Cookie expires in 7 days
             });
+        });
+    </script>
+    <script>
+        $(document).on('submit', 'form', function() {
+            var submitBtn = $(this).find('#loading_btn');
+            submitBtn.prop('disabled', true);
+            submitBtn.html(`
+                <button class="w-100 btn btn-primary" type="button" disabled>
+                    <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                    <span class="">Loading...</span>
+                </button>
+            `);
         });
     </script>
 </body>
