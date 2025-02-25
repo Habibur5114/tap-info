@@ -131,6 +131,7 @@
                 });
             }
         });
+        
         // document.addEventListener("DOMContentLoaded", function() {
         //     const input = document.querySelector("#phone_number");
         //     const countryCodeInput = document.querySelector("#country_code");
