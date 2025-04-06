@@ -52,8 +52,12 @@
                                                             style="background:rgb(143, 96, 222)">
                                                             Pro
                                                         </sup>
+                                                        
                                                     </h4>
                                                     <p>{{__('main.sync_your_contacts_with_your_google_account')}}</p>
+                                                    <div>
+                                                        <a href="{{route('google.redirect')}}">Google Contact List</a>
+                                                    </div>
                                                 </div>
                                             </div>
                                             <div class="">

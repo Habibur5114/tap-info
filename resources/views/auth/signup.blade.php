@@ -24,6 +24,7 @@
                 </div>
             </div>
             <div class="mb-4">
+                @csrf
                 <form action="#" method="post">
                     <div class="form-group mb-3">
                         <label for="email" class="form-label">Email</label>

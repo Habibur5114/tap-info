@@ -1,33 +1,39 @@
 <?php
 
-use App\Http\Controllers\CheckoutController;
-use App\Http\Controllers\User\CustomerOrderController;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\DashboardController;
 
-use App\Http\Controllers\HomeController;
-use App\Http\Controllers\ShopController;
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\SocialLoginController;
 use App\Http\Controllers\CartController;
 
+use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\GoogleContactController;
+use App\Http\Controllers\HomeController;
+
 // admin
-use App\Http\Controllers\PhotoController;
-// user
-use App\Http\Controllers\Admin\DashboardController;
-use App\Http\Controllers\Auth\SocialLoginController;
-use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\PayPalController;
+// user
+use App\Http\Controllers\PhotoController;
+use App\Http\Controllers\ShopController;
+use App\Http\Controllers\ShowContactController;
 use App\Http\Controllers\User\BackgroundController;
-use App\Http\Controllers\User\SubscriptionController;
 use App\Http\Controllers\User\CardController;
-use App\Http\Controllers\User\OnboardingController;
 use App\Http\Controllers\User\ContactController;
+use App\Http\Controllers\User\CustomerOrderController;
 use App\Http\Controllers\User\EmailSignaturesController;
+use App\Http\Controllers\User\OnboardingController;
 use App\Http\Controllers\User\PaymentController;
+use App\Http\Controllers\User\SubscriptionController;
 use App\Http\Controllers\User\SupportController;
 use App\Http\Controllers\User\TransactionController;
 use App\Http\Controllers\User\UserDashboardController;
 use App\Models\HomeContent;
+
+
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Route;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -273,3 +279,7 @@ Route::get('auth/{provider}', [SocialLoginController::class, 'redirectToProvider
 Route::get('auth/{provider}/callback', [SocialLoginController::class, 'handleGoogleCallback']);
 
 
+
+Route::get('/auth/google', [ShowContactController::class, 'redirectToGoogle'])->name('google.redirect');
+Route::get('/auth/google/callback', [ShowContactController::class, 'handleGoogleCallback']);
+Route::get('/contacts', [ShowContactController::class, 'fetchContacts'])->name('contacts');
