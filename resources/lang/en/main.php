@@ -134,6 +134,7 @@ return [
     'connected_accounts' => 'Connected Accounts',
     'connected_account_title' => 'Connect your Wave account with a third-party service to use it for login',
     'connect' => 'Connect',
+    'connected' => 'Connected',
     'user_address' => 'User Address',
     'scan_business_card' => 'Upload a business card',
     'upload_business_card' => 'Upload Business Card',
