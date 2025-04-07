@@ -762,13 +762,15 @@ class HomeController extends Controller
 
         $card = Card::with('vcardSocials')->where('url_alias', $cardurl)->first();
 
-        // Increment total views
-        $card->increment('total_view');
+       
 
 
         if (!isset($card) && !empty($card)) {
             abort(404);
         }
+        
+ // Increment total views
+ $card->increment('total_view');
 
         //check plan validity, if expired then redirect to home page
         // $planValidity = User::where('id', $card->user_id)->first('plan_validity')->plan_validity;
