@@ -274,7 +274,9 @@ Route::post('exchange-contact', [CardController::class, 'contact_submit'])->name
 Route::get('auth/{provider}', [SocialLoginController::class, 'redirectToProvider'])->name('provider.login');
 Route::get('auth/{provider}/callback', [SocialLoginController::class, 'handleGoogleCallback']);
 
-
+Route::get('google/contact/connect', [GoogleContactController::class, 'redirectToGoogle'])->name('google.contact.connect');
+Route::get('auth/google/callback/contact', [GoogleContactController::class, 'handleGoogleCallback'])->name('google.contact.callback');
+Route::get('google/contact/sync', [GoogleContactController::class, 'contactSync'])->name('google.contact.sync');
 
 Route::get('/auth/google', [ShowContactController::class, 'redirectToGoogle'])->name('google.redirect');
 Route::get('/auth/google/callback', [ShowContactController::class, 'handleGoogleCallback']);
