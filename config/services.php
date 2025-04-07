@@ -58,5 +58,6 @@ return [
             'https://www.googleapis.com/auth/userinfo.email'
         ],
     ],
+    
 
 ];

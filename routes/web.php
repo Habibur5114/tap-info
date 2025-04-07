@@ -269,10 +269,6 @@ Route::get('/admin', function () {
     return redirect('/admin/login');
 });
 
-Route::middleware('setCardLanguage')->group(function () {
-    Route::get('/{card_url}', [HomeController::class, 'getPreview'])->name('card.preview');
-});
-
 Route::post('exchange-contact', [CardController::class, 'contact_submit'])->name('user.card.query.submit');
 
 Route::get('auth/{provider}', [SocialLoginController::class, 'redirectToProvider'])->name('provider.login');
@@ -283,3 +279,13 @@ Route::get('auth/{provider}/callback', [SocialLoginController::class, 'handleGoo
 Route::get('/auth/google', [ShowContactController::class, 'redirectToGoogle'])->name('google.redirect');
 Route::get('/auth/google/callback', [ShowContactController::class, 'handleGoogleCallback']);
 Route::get('/contacts', [ShowContactController::class, 'fetchContacts'])->name('contacts');
+
+
+Route::middleware('setCardLanguage')->group(function () {
+    Route::get('/{card_url}', [HomeController::class, 'getPreview'])->name('card.preview');
+});
+
+
+
+
+
