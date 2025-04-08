@@ -172,6 +172,13 @@
             <p class="text-center">Didn't receive the code? <button type="submit"
                     class="border-0 text-decoration-underline bg-transparent text-primary">Resend</button></p>
         </form>
+        <div class="d-flex">
+            <a href="{{ route('logout') }}"
+                onclick="event.preventDefault(); document.getElementById('logout-form').submit();">{{ __('click here') }}</a>, {{ __('If you want to leave this mail?') }}
+        </div>
+        <form class="logout" id="logout-form" action="{{ route('logout') }}" method="POST">
+            @csrf
+        </form>
     </div>
 
 
