@@ -14,6 +14,7 @@ use Illuminate\Foundation\Auth\RegistersUsers;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Hash;
 use Brian2694\Toastr\Facades\Toastr;
+use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
@@ -67,16 +68,45 @@ class RegisterController extends Controller
         return view('auth.register');
     }
 
-    protected function registered(Request $request, $user)
+    public function register(Request $request)
     {
-        // Get the referrer URL from the session, or default to dashboard
-        // $redirectTo = session('redirect_after_registration', route('user.dashboard'));
-
-        // // Forget the session to prevent future redirects
-        // session()->forget('redirect_after_registration');
-
-        // // Redirect user
-        // return redirect($redirectTo);
+        $setting = Setting::first();
+    
+        // reCAPTCHA validation FIRST
+        if ($setting && $setting->google_recaptcha3 == '1') {
+            $recaptchaResponse = $request->input('g-recaptcha-response');
+            $secretKey = $setting->recaptcha_secret_key;
+    
+            $response = Http::get('https://www.google.com/recaptcha/api/siteverify', [
+                'secret' => $secretKey,
+                'response' => $recaptchaResponse,
+            ]);
+    
+            $responseBody = $response->json();
+    
+            if (!isset($responseBody['success']) || !$responseBody['success']) {
+                Toastr::error('Google reCAPTCHA verification failed. Please try again.');
+                return back()->withInput();
+            }
+    
+            if ($responseBody['score'] < 0.3) {
+                Toastr::error('Suspicious activity detected. Please try again.');
+                return back()->withInput();
+            }
+        }
+    
+        // Now validate form
+        $this->validator($request->all())->validate();
+    
+        // Create user
+        event(new Registered($user = $this->create($request->all())));
+    
+        // Log in
+        $this->guard()->login($user);
+    
+        // Redirect
+        return $this->registered($request, $user)
+                    ?: redirect($this->redirectPath());
     }
 
 
@@ -150,31 +180,6 @@ class RegisterController extends Controller
         //         return null;
         //     }
         // }
-
-        $setting = Setting::first();
-        if ($setting->google_recaptcha3 == '1') {
-            $recaptchaResponse = $data['g-recaptcha-response'];
-            $secretKey = $setting->recaptcha_secret_key;
-    
-            // Verify reCAPTCHA response with Google
-            $response = Http::get('https://www.google.com/recaptcha/api/siteverify', [
-                'secret' => $secretKey,
-                'response' => $recaptchaResponse,
-            ]);
-            $responseBody = $response->json();
-            Log::info('reCAPTCHA API Response:', $responseBody);
-    
-            // Validate reCAPTCHA success and score
-            if (!isset($responseBody['success']) || !$responseBody['success']) {
-                Toastr::error(trans('Google reCAPTCHA verification failed. Please try again.'), 'Error', ["positionClass" => "toast-top-right"]);
-                return back();
-            }
-    
-            if ($responseBody['score'] < 0.3) { // Adjust threshold as needed
-                Toastr::error(trans('Suspicious activity detected. Please try again.'), 'Error', ["positionClass" => "toast-top-right"]);
-                return back();
-            }
-        }
 
         $paln = Plan::where('is_default','1')->first();
         // dd($paln);
