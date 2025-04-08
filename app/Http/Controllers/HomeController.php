@@ -31,6 +31,8 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 
 class HomeController extends Controller
 {
@@ -612,6 +614,32 @@ class HomeController extends Controller
             'email' => 'required|max:80|string',
             'message' => 'required',
         ]);
+
+        $setting =  Setting::first();
+        
+        if ($setting->google_recaptcha3 == '1') {
+            $recaptchaResponse = $request->input('g-recaptcha-response');
+            $secretKey = $setting->recaptcha_secret_key;
+    
+            // Verify reCAPTCHA response with Google
+            $response = Http::get('https://www.google.com/recaptcha/api/siteverify', [
+                'secret' => $secretKey,
+                'response' => $recaptchaResponse,
+            ]);
+            $responseBody = $response->json();
+            Log::info('reCAPTCHA API Response:', $responseBody);
+    
+            // Validate reCAPTCHA success and score
+            if (!isset($responseBody['success']) || !$responseBody['success']) {
+                Toastr::error(trans('Google reCAPTCHA verification failed. Please try again.'), 'Error', ["positionClass" => "toast-top-right"]);
+                return back();
+            }
+    
+            if ($responseBody['score'] < 0.3) { // Adjust threshold as needed
+                Toastr::error(trans('Suspicious activity detected. Please try again.'), 'Error', ["positionClass" => "toast-top-right"]);
+                return back();
+            }
+        }
 
         DB::beginTransaction();
         try {

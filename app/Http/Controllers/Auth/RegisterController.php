@@ -15,6 +15,8 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Hash;
 use Brian2694\Toastr\Facades\Toastr;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
 
@@ -94,16 +96,12 @@ class RegisterController extends Controller
         //     'password' => ['required', 'string', 'min:6', 'confirmed'],
         //     'g-recaptcha-response' => ['required'],
         // ]);
-        $recaptchaEnabled = Setting::first()->google_recaptcha3;
-        // Define base validation rules
+
         $rules = [
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'password' => ['required', 'string', 'min:6', 'confirmed'],
         ];
-        // Add reCAPTCHA validation rule if reCAPTCHA is enabled
-        if ($recaptchaEnabled == '1') {
-            $rules['g-recaptcha-response'] = ['required'];
-        }
+
         // Return the validator with conditional rules
         return Validator::make($data, $rules);
 
@@ -140,18 +138,43 @@ class RegisterController extends Controller
 
         //need to check any default plan
         // without default plan not possible registration
-        $recaptchaEnabled = Setting::first()->google_recaptcha3;
 
+
+        // Old recaptcha code
         // Only verify reCAPTCHA if it's enabled
-        if ($recaptchaEnabled == '1') {
-            $captcha = recaptchaVerifier(request());
+        // $recaptchaEnabled = Setting::first()->google_recaptcha3;
+        // if ($recaptchaEnabled == '1') {
+        //     $captcha = recaptchaVerifier(request());
+        //     if ($captcha != 1) {
+        //         Toastr::error(trans('Invalid captcha'), 'Error', ["positionClass" => "toast-top-right"]);
+        //         return null;
+        //     }
+        // }
 
-            if ($captcha != 1) {
-                Toastr::error(trans('Invalid captcha'), 'Error', ["positionClass" => "toast-top-right"]);
-                return null;
+        $setting = Setting::first();
+        if ($setting->google_recaptcha3 == '1') {
+            $recaptchaResponse = $data['g-recaptcha-response'];
+            $secretKey = $setting->recaptcha_secret_key;
+    
+            // Verify reCAPTCHA response with Google
+            $response = Http::get('https://www.google.com/recaptcha/api/siteverify', [
+                'secret' => $secretKey,
+                'response' => $recaptchaResponse,
+            ]);
+            $responseBody = $response->json();
+            Log::info('reCAPTCHA API Response:', $responseBody);
+    
+            // Validate reCAPTCHA success and score
+            if (!isset($responseBody['success']) || !$responseBody['success']) {
+                Toastr::error(trans('Google reCAPTCHA verification failed. Please try again.'), 'Error', ["positionClass" => "toast-top-right"]);
+                return back();
+            }
+    
+            if ($responseBody['score'] < 0.3) { // Adjust threshold as needed
+                Toastr::error(trans('Suspicious activity detected. Please try again.'), 'Error', ["positionClass" => "toast-top-right"]);
+                return back();
             }
         }
-
 
         $paln = Plan::where('is_default','1')->first();
         // dd($paln);

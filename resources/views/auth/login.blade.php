@@ -54,7 +54,7 @@
                                     class="text-primary forget_pass">{{ __('main.forgot_password') }}</a>
                             </div>
                         </div>
-                        @if ($setting->google_recaptcha3 == '1')
+                        {{-- @if ($setting->google_recaptcha3 == '1')
                             <div class="mb-4">
                                 <div class="g-recaptcha" data-sitekey="{{ $setting->recaptcha_site_key }}">
                                 </div>
@@ -62,6 +62,11 @@
                                     <span class="text-danger text-left">{{ $errors->first('g-recaptcha-response') }}</span>
                                 @endif
                             </div>
+                        @endif --}}
+                        @if ($setting->google_recaptcha3 == '1')
+                        <div>
+                            <input type="hidden" name="g-recaptcha-response" id="g-recaptcha-response">
+                        </div>
                         @endif
                         <div class="" id="loading_btn">
                             <button type="submit" class="w-100 btn btn-primary">{{ __('main.Submit') }}</button>
@@ -150,7 +155,7 @@
 
 @endsection
 @push('script')
-    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+    {{-- <script src="https://www.google.com/recaptcha/api.js" async defer></script> --}}
     <script>
         // password show hide
         $(".toggle-password").click(function() {
@@ -163,4 +168,17 @@
             }
         });
     </script>
+    @if ($setting->google_recaptcha3 == '1')
+    <script src="https://www.google.com/recaptcha/api.js?render={{$setting->recaptcha_site_key}}"></script>
+    <script>
+        grecaptcha.ready(function() {
+            console.log("reCAPTCHA is ready");
+            grecaptcha.execute('{{$setting->recaptcha_site_key}}', { action: 'submit' }).then(function(token) {
+                document.getElementById('g-recaptcha-response').value = token;
+            }).catch(function(error) {
+                console.error("reCAPTCHA execution error:", error);
+            });
+        });
+    </script>
+    @endif
 @endpush
