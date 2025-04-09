@@ -250,6 +250,7 @@ return [
     'get_the_most_out_of_your_Taponlink_address_book_with_these_in-depth_resources_and_guides' => 'এই গভীর রিসোর্স এবং গাইডগুলির মাধ্যমে আপনার HiHello ঠিকানা বই থেকে সর্বাধিক সুবিধা পান।',
     'aboutus' => 'আমাদের সম্পর্কে',
     'business_card_scanner' => 'বিজনেস কার্ড স্ক্যানার',
+    'business_card_feature' => 'বিজনেস কার্ড বৈশিষ্ট্য',
     'try_for_free' => 'ফ্রি ট্রাই করুন',
     'our_mission' => 'আমাদের মিশন',
     'we_aim_to_help_people_strengthen_relationships_and_amplify_the_power_of_their_network' => 'আমাদের লক্ষ্য হল মানুষকে সম্পর্ক শক্তিশালী করতে সাহায্য করা এবং তাদের নেটওয়ার্কের শক্তি বৃদ্ধি করা।',

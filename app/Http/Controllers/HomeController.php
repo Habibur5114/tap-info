@@ -382,6 +382,7 @@ class HomeController extends Controller
     }
     public function virtualBackgrounds()
     {
+ 
         $settings = Setting::first();
         $data['title'] = __('main.virtual_backgrounds');
         $data['og_title'] = 'virtual Backgrounds | TaponLink';
@@ -532,16 +533,23 @@ class HomeController extends Controller
     public function feature($slug)
     {
         $settings = Setting::first();
-        $data['feature'] = Blog::where('slug', $slug)->first();
-        $data['title'] = __('main.business_card_scanner');
-        $data['og_title'] = 'Business Card Scanner | TaponLink';
-        $data['og_description'] = $settings->seo_meta_description;
-        $data['og_image'] = $settings->site_logo;
-        $data['meta_keywords'] = $settings->seo_keywords;
+        $feature = Blog::where('slug', $slug)->first();
+     
+        if(empty($feature)){
+            abort(404);
+        }
+
+        $data['title'] = $feature->meta_title ?? $settings->seo_meta_description;
+        $data['og_title'] = $feature->meta_title ?? $settings->seo_meta_description;
+        $data['og_description'] = $feature->meta_description ?? $settings->seo_meta_description;
+        $data['og_image'] =  $feature->image ?? $settings->site_logo;
+        $data['meta_keywords'] = $feature->meta_keyword ?? $settings->seo_keywords;
+
+        $data['feature'] = $feature;
         $data['partners'] = DB::table('partners')->where('status', 1)->orderBy('order_id', 'ASC')->get();
 
         return view('frontend.feature', $data);
-        // return view('frontend.business_card_scanner', $data);
+        
     }
     public function shop()
     {
@@ -793,10 +801,11 @@ class HomeController extends Controller
        
 
 
-        if (!isset($card) && !empty($card)) {
+        if (empty($card)) {
             abort(404);
         }
         
+   
  // Increment total views
  $card->increment('total_view');
 

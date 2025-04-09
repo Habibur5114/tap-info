@@ -1,9 +1,6 @@
 @extends('frontend.layouts2.master')
 
-@section('title')
-    {{ $title ?? 'Taponlink' }}
-@endsection
-
+@section('title'){{ $title ?? 'Taponlink' }}@endsection
 @section('meta')
     <meta property="og:title" content="{{ $seo->title ?? $og_title }}" />
     <meta property="og:description" content="{{ $seo->description ?? $og_description }}" />
@@ -27,13 +24,13 @@
 
 <!-- ======================= pricing start  ============================ -->
 
-{{-- @if (!empty($feature->description))
+@if (!empty($feature->description))
     <div class="py-5">
         <div class="container">
             {!! $feature->description !!}
         </div>
     </div>
-@endif --}}
+@endif
 
 @if ($partners && count($partners) > 0)
     {{-- brand section --}}

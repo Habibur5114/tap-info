@@ -144,14 +144,15 @@ class BlogPostController extends Controller
     {
 
         $this->validate($request, [
-            'title'         => 'required|max:150',
+            'title'         => 'required',
             'tags'          => 'required',
             'category_id'   => 'required',
             'status'        => 'required',
             'details'       => 'required',
-            'short_description' => 'required|max:160',
-            'meta_title'        =>'nullable|max:60',
-            'meta_description'  =>'nullable|max:160',
+            'short_description' => 'required',
+            'meta_title'        =>'nullable',
+            'meta_description'  =>'nullable',
+            'meta_keyword'  =>'nullable',
             'is_help_center_post'  =>'nullable',
             'help_center_id'    => 'required_if:is_help_center_post,1',         
         ]);

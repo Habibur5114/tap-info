@@ -17,6 +17,7 @@
                                         <h3 class="card-title">{{ __('main.manage') }} {{ $data['title'] ?? '' }} </h3>
                                     </div>
                                     <div class="col-6">
+                                        
                                         <div class="float-right">
                                             <a href="javascript:void(0)" data-toggle="modal" data-target="#createModal"
                                                 class="btn btn-primary btn-sm">{{ __('main.add_new') }}</a>
@@ -83,7 +84,7 @@
                                                         <div class="modal-content">
                                                             <div class="modal-header">
                                                                 <h5 class="modal-title" id="editModalLabel">
-                                                                    {{ __('main.edit_category') }}</h5>
+                                                                    {{ __('main.edit_category_image') }}</h5>
                                                                 <button type="button" class="close" data-dismiss="modal"
                                                                     aria-label="Close">
                                                                     <span aria-hidden="true">&times;</span>
@@ -114,7 +115,7 @@
                                                                         </div>
                                                                         <div class="col-md-6 mb-3">
                                                                             <label for="category_id"
-                                                                                class="form-label">{{ __('main.category_name') }}
+                                                                                class="form-label">{{ __('main.category') }}
                                                                                 <span class="text-danger">*</span></label>
                                                                             <select class="form-select form-control"
                                                                                 id="category_id" name="category_id"
@@ -177,7 +178,7 @@
         <div class="modal-dialog modal-dialog-centered modal-lg">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="createModalLabel">{{ __('main.add_category') }}</h5>
+                    <h5 class="modal-title" id="createModalLabel">{{ __('main.add_category_image') }}</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
@@ -196,7 +197,7 @@
                                 </div>
                             </div>
                             <div class="col-md-6 mb-3">
-                                <label for="category_id" class="form-label">{{ __('main.category_name') }}
+                                <label for="category_id" class="form-label">{{ __('main.category') }}
                                     <span class="text-danger">*</span></label>
                                 <select class="form-select form-control" id="category_id" name="category_id" required>
                                     <option value="">{{ __('main.select_category') }}</option>

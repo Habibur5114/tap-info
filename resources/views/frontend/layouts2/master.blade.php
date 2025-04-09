@@ -1,25 +1,24 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-@php
-    $settings = \App\Models\Setting::first();
-@endphp
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="author" content="dhakasoftwares.com">
     <title>@yield('title')</title>
+
     <meta name="robots" content="noindex, nofollow">
     <meta name="Developed By" content="dhakasoftwares.com">
     <meta name="Developer" content="dhakasoftwares.com">
+
     <meta property="og:site_name" content="{{ $setting->site_name ?? '' }}">
-    <meta property="og:url" content="">
+    <meta property="og:url" content="{{ url()->current() }}">
     <meta property="og:type" content="WEBSITE">
     <meta name="csrf-token" id="csrf-token" content="{{ csrf_token() }}">
     <meta property="og:type" content="article">
 
     @if (View::hasSection('meta'))
-        @yield('meta')
+    @yield('meta')
     @else
         <meta property="og:title" content="{{ $setting->site_name ?? config('app.name') }} - @yield('title')" />
         <meta property="og:description" content="{{ @$setting->seo_meta_desc }}" />

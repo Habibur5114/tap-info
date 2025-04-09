@@ -249,6 +249,7 @@ return [
     'get_the_most_out_of_your_Taponlink_address_book_with_these_in-depth_resources_and_guides' => 'Get the most out of your address book with these in-depth resources and guides.',
     'aboutus' => 'About us',
     'business_card_scanner' => 'Business Card Scanner',
+    'business_card_feature' => 'Business Card Features',
     'try_for_free' => 'Try For Free',
     'our_mission' => 'Our Mission',
     'we_aim_to_help_people_strengthen_relationships_and_amplify_the_power_of_their_network' => 'We aim to help people strengthen relationships and amplify the power of their network.',
@@ -840,6 +841,8 @@ return [
     'qr_code_logo'=>'QR Code Logo',
     'choose_your_brand_color_msg'=>'Choose your brand color. This only affects your web app theme.',
     'change_the_logo_inside_the_qr'=>'Change the logo inside the QR code of your cards.',
+    'add_category_image'=>'Add category image',
+    'edit_category_image'=>'Edit category image',
 
 
 

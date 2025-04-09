@@ -54,11 +54,8 @@
         </style>
     @endif
 @endpush
-{{-- @section('blogDropdown', 'menu-open')
-@section('blockDropdownMenu', 'd-block')
-@section('post_create', 'active') --}}
-@section('title') {{ $data['title'] ?? '' }} @endsection
 
+@section('title') {{ $data['title'] ?? '' }} @endsection
 
 
 @section('content')
@@ -129,16 +126,15 @@
                                             <div class="form-group">
                                                 <label for="title" class="form-lable">{{ __('main.title') }}</label>
                                                 <input type="text" name="title" id="title"
-                                                    value="{{ $row->title }}" class="form-control">
+                                                    value="{{ $row->title ?? old('title') }}" class="form-control">
                                             </div>
                                         </div>
                                         <div class="col-lg-6">
                                             <div class="form-group">
-                                                <label for="title" class="form-lable">{{ __('main.tags') }}<span
-                                                        class="text-danger">*</span></label>
+                                                <label for="title" class="form-lable">{{ __('main.tags') }}</label>
                                                 <input type="text" name="tags[]" id="tags"
                                                     value=" @if ($row->tags) @foreach (json_decode($row->tags, true) as $key => $value){{ $value }} @endforeach @endif "
-                                                    class="form-control tags"data-role="tagsinput" required>
+                                                    class="form-control tags"data-role="tagsinput" >
                                             </div>
                                         </div>
                                         <div class="col-lg-6">
@@ -186,15 +182,14 @@
                                         <div class="col-12">
                                             <div class="form-group">
                                                 <label for="status"
-                                                    class="form-lable">{{ __('main.short_description') }}<span
-                                                        class="text-danger">*</span></label>
-                                                <textarea name="short_description" class="form-control" required>{{ $row->short_description }}</textarea>
+                                                    class="form-lable">{{ __('main.short_description') }}<span  class="text-danger">*</span></label>
+                                                <textarea name="short_description" class="form-control" >{{ $row->short_description ?? old('short_description') }}</textarea>
                                             </div>
                                         </div>
                                         <div class="col-12">
                                             <div class="form-group">
                                                 <label for="status" class="form-lable">{{ __('main.description') }}</label>
-                                                <textarea name="details" id="summernote" class="summernote" cols="30" rows="5" class="form-control">{{ $row->description }}</textarea>
+                                                <textarea name="details" id="summernote" class="summernote" cols="30" rows="5" class="form-control">{{ $row->description ?? old('details') }}</textarea>
                                             </div>
                                         </div>
                                         <div class="hr-text col-lg-12">{{ __('main.meta_information') }}</div>
@@ -206,7 +201,7 @@
                                                 </label>
                                                 <input type="text" name="meta_title" id="meta_title"
                                                     placeholder="{{ __('main.meta_title') }}" class="form-control"
-                                                    value="{{ $row->meta_title }}" required>
+                                                    value="{{ $row->meta_title ?? old('meta_title') }}" required>
                                             </div>
                                         </div>
                                         <div class="col-lg-6">
@@ -216,7 +211,7 @@
                                                     <span class="text-danger">*</span></label>
                                                 <input type="text" name="meta_keyword" id="meta_keyword"
                                                     placeholder="{{ __('main.meta_keywords') }}" class="form-control"
-                                                    value="{{ $row->meta_keyword }}" required>
+                                                    value="{{ $row->meta_keyword ?? old('meta_keyword') }}" required>
                                             </div>
                                         </div>
                                         <div class="col-12">
@@ -227,7 +222,7 @@
                                                         {{ __('main.meta_description_hint') }} )</span>
                                                 </label>
                                                 <textarea name="meta_description" cols="30" rows="5" id="{{ __('main.meta_description') }}"
-                                                    class="form-control" placeholder="Meta Description">{{ $row->meta_description }}</textarea>
+                                                    class="form-control" placeholder="Meta Description">{{ $row->meta_description ?? old('meta_description') }}</textarea>
                                             </div>
                                         </div>
                                         <div class="col-lg-4">
