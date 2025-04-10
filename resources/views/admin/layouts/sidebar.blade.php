@@ -405,7 +405,7 @@
                     </a>
                 </li> --}}
 
-                {{-- @if (Auth::user()->can('admin.brand.index')) --}}
+                {{-- @if (Auth::user()->can('admin.partner.index')) --}}
                 <li class="nav-item">
                     <a href="{{ route('admin.slider.index') }}" class="nav-link @yield('slider')">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
@@ -421,7 +421,7 @@
                 </li>
 
                 <li class="nav-item">
-                    <a href="{{ route('admin.brand.index') }}" class="nav-link  @yield('brand')">
+                    <a href="{{ route('admin.partner.index') }}" class="nav-link  @yield('brand')">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
                             stroke-linejoin="round" class="nav-icon lucide lucide-handshake">

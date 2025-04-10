@@ -350,7 +350,7 @@ return [
     'slider_edit' => 'Slider Edit',
     'add_partners' => 'Add Partners',
     'create_partners' => 'Create Partners',
-    'partner_edit' => 'Edit Partners',
+    'partner_edit' => 'Edit Partner',
     'logo' => 'Logo',
     'comment' => 'Comment',
     'admin_create' => 'Admin Create',

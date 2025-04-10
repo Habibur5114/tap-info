@@ -11,7 +11,7 @@ use Brian2694\Toastr\Facades\Toastr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 
-class BrandController extends Controller
+class PartnerController extends Controller
 {
 
     // protected $brand;
@@ -20,18 +20,18 @@ class BrandController extends Controller
     //     $this->brand = $brand;
     // }
 
-    public function view(){
+    public function index(){
         $title = "Partners List";
         $brands = Partners::orderBy('order_id')->get();
         // dd($brands);
-        return view('admin.brand.index', compact('brands', 'title'));
+        return view('admin.partner.index', compact('brands', 'title'));
     }
     public function create(){
         // if(!usercan('brand.create')){
         //     return abort(403);
         // }
-        $title = "Create Partners";
-        return view('admin.brand.create', compact('title'));
+        $title = "Create Partner";
+        return view('admin.partner.create', compact('title'));
 
     }
     public function store(Request $request){
@@ -74,15 +74,15 @@ class BrandController extends Controller
         }
         DB::commit();
         Toastr::success(trans('Partner created successfully !'), 'Success', ["positionClass" => "toast-top-center"]);
-        return redirect()->route('admin.brand.index');
+        return redirect()->route('admin.partner.index');
     }
 
 
     public function edit($id)
     {
-        $title = "Partners Edit";
+        $title = "Partner Edit";
         $brand = Partners::find($id);
-        return view('admin.brand.edit', compact('brand', 'title'));
+        return view('admin.partner.edit', compact('brand', 'title'));
     }
 
     public function update(Request $request, $id)
@@ -126,7 +126,7 @@ class BrandController extends Controller
         }
         DB::commit();
         Toastr::success(trans('Partner Updated successfully !'), 'Success', ["positionClass" => "toast-top-center"]);
-        return redirect()->route('admin.brand.index');
+        return redirect()->route('admin.partner.index');
     }
     public function destroy($id)
     {
@@ -148,7 +148,7 @@ class BrandController extends Controller
         }
         DB::commit();
         Toastr::success(trans('Partner Deleted successfully !'), 'Success', ["positionClass" => "toast-top-center"]);
-        return redirect()->route('admin.brand.index');
+        return redirect()->route('admin.partner.index');
     }
     public function show(Brand $brand){
         $brand->loadCount('ads');

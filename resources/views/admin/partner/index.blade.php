@@ -15,7 +15,7 @@
                             <div class="card-header">
                                 <div class="d-flex justify-content-between">
                                     <h3 class="card-title float-none" style="line-height: 36px;">{{ __('main.partners_list') }}</h3>
-                                    <a href="{{ route('admin.brand.create') }}" class="btn btn-primary btn-sm d-inline-block">{{ __('main.add_partners') }}</a>
+                                    <a href="{{ route('admin.partner.create') }}" class="btn btn-primary btn-sm d-inline-block">{{ __('main.add_partners') }}</a>
                                 </div>
                             </div>
                             <div class="card-body table-responsive p-0">
@@ -58,13 +58,13 @@
                                                             {{ __('main.actions') }}
                                                         </button>
                                                         <div class="dropdown-menu">
-                                                            <a title="{{ __('Edit Brand') }}"href="{{ route('admin.brand.edit', $brand->id) }}"
+                                                            <a title="{{ __('Edit Brand') }}"href="{{ route('admin.partner.edit', $brand->id) }}"
                                                                 class="dropdown-item">
                                                                 <i class="fas fa-edit"></i>
                                                             {{__('main.edit')}}
                                                             </a>
 
-                                                            <a href="{{ route('admin.brand.destroy', $brand->id) }}"
+                                                            <a href="{{ route('admin.partner.destroy', $brand->id) }}"
                                                                 id="deleteData" class="dropdown-item">
                                                                 <i class="fas fa-trash"></i>
                                                                 {{__('main.delete')}}
@@ -77,7 +77,7 @@
                                         @empty
                                             <tr>
                                                 <td colspan="10" class="text-center">
-                                                    {{-- <x-not-found word="Brand" route="admin.brand.create" /> --}}
+                                                    {{-- <x-not-found word="Brand" route="admin.partner.create" /> --}}
                                                 </td>
                                             </tr>
                                         @endforelse

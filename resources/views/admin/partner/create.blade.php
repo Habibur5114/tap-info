@@ -22,17 +22,17 @@
                             <div class="card-header">
                                 <div class="d-flex justify-content-between">
                                     <h3 class="card-title float-none" style="line-height: 36px;">{{ __('main.create_partners') }}</h3>
-                                    <a href="{{ route('admin.brand.index') }}" class="btn bg-primary d-inline-block">{{ __('main.back') }}</a>
+                                    <a href="{{ route('admin.partner.index') }}" class="btn bg-primary d-inline-block">{{ __('main.back') }}</a>
                                 </div>
                             </div>
                             <div class="row pb-4">
                                 <div class="col-12">
-                                    <form action="{{ route('admin.brand.store') }}" method="POST" enctype="multipart/form-data" class="p-4">
+                                    <form action="{{ route('admin.partner.store') }}" method="POST" enctype="multipart/form-data" class="p-4">
                                         @csrf
                                         <div class="row mb-3">
                                             <!-- Logo -->
                                             <div class="col-md-6">
-                                                <label for="logo" class="form-label">{{__('main.logo')}} <span class="text-danger">*</span></label>
+                                                <label for="logo" class="form-label">{{__('main.logo')}} <span class="text-danger">*</span>(850X400 px is perfect)</label>
                                                 <div class="input-group">
                                                     <input type="file" class="form-control" id="logo" name="logo" required>
                                                     <label class="input-group-text" for="logo">{{__('main.upload')}}</label>

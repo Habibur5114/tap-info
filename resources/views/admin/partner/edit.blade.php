@@ -22,12 +22,12 @@
                             <div class="card-header">
                                 <div class="d-flex justify-content-between">
                                     <h3 class="card-title float-none" style="line-height: 36px;">{{ __('main.partner_edit') }}</h3>
-                                    <a href="{{ route('admin.brand.index') }}" class="btn btn-primary btn-sm d-inline-block">{{ __('main.back') }}</a>
+                                    <a href="{{ route('admin.partner.index') }}" class="btn btn-primary btn-sm d-inline-block">{{ __('main.back') }}</a>
                                 </div>
                             </div>
                             <div class="row pt-3 pb-4">
                                 <div class="col-12">
-                                    <form action="{{ route('admin.brand.update', $brand->id) }}" method="POST" enctype="multipart/form-data" class="p-4">
+                                    <form action="{{ route('admin.partner.update', $brand->id) }}" method="POST" enctype="multipart/form-data" class="p-4">
                                         @csrf
                                         <div class="row mb-3">
                                             <!-- Logo -->

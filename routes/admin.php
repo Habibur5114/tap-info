@@ -7,7 +7,7 @@ use App\Http\Controllers\Admin\ProductOrderController;
 use App\Models\BlogCategory;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\MailController;
-use App\Http\Controllers\BrandController;
+use App\Http\Controllers\PartnerController;
 use App\Http\Controllers\GeneralController;
 use App\Http\Controllers\CurrencyController;
 use App\Http\Controllers\SettingsController;
@@ -72,13 +72,23 @@ Route::middleware('setLanguage')->group(function () {
         Route::get('/view', [NewsLetterController::class, 'index'])->name('newsletter.list');
 
 
-        Route::get('/partner', [BrandController::class, 'view'])->name('brand.index');
-        Route::get('/partner/create', [BrandController::class, 'create'])->name('brand.create');
-        Route::post('/partner/store', [BrandController::class, 'store'])->name('brand.store');
-        Route::get('/edit/{id}', [BrandController::class, 'edit'])->name('brand.edit');
-        Route::post('/update/{id}', [BrandController::class, 'update'])->name('brand.update');
-        // Route::get('/{brand:slug}/ads', [BrandController::class, 'show'])->name('admin.brand.show');
-        Route::get('/destroy/{id}', [BrandController::class, 'destroy'])->name('brand.destroy');
+        //Slider
+        Route::group(['prefix' => 'partner', 'as' => 'partner.'], function () {
+            Route::get('/', [PartnerController::class, 'index'])->name('index');
+            Route::get('/add', [PartnerController::class, 'create'])->name('create');
+            Route::post('/add', [PartnerController::class, 'store'])->name('store');
+            Route::get('/edit/{id}', [PartnerController::class, 'edit'])->name('edit');
+            Route::post('/update/{id}', [PartnerController::class, 'update'])->name('update');
+            Route::get('/destroy/{id}', [PartnerController::class, 'destroy'])->name('destroy');
+        });
+
+        // Route::get('/partner', [BrandController::class, 'view'])->name('brand.index');
+        // Route::get('/partner/create', [BrandController::class, 'create'])->name('brand.create');
+        // Route::post('/partner/store', [BrandController::class, 'store'])->name('brand.store');
+        // Route::get('/edit/{id}', [BrandController::class, 'edit'])->name('brand.edit');
+        // Route::post('/update/{id}', [BrandController::class, 'update'])->name('brand.update');
+        // // Route::get('/{brand:slug}/ads', [BrandController::class, 'show'])->name('admin.partner.show');
+        // Route::get('/destroy/{id}', [BrandController::class, 'destroy'])->name('brand.destroy');
 
 
         Route::get('/sc', [SettingsController::class, 'setview'])->name('settings.MobileApp.index');
