@@ -65,11 +65,7 @@
                            
                             <div class="pricing-price-wrapper pb-2">
                                 <div class="pricing-plan-price text-center">
-                                    @if($item->price == 0) 
-                                     FREE
-                                    @else
                                     {{getCurrencySymbol()}} {{ $item->price }}
-                                    @endif
                                     <sub>
                                         /
                                         @if ($item->frequency == '2')

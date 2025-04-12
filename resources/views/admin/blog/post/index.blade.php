@@ -92,11 +92,13 @@
                                                                     </a>
                                                                 @endif
 
+                                                                @if($row->id > 17)
                                                                 @if (Auth::user()->can('admin.blog-post.delete'))
                                                                     <a href="{{ route('admin.blog-post.delete', $row->id) }}"
                                                                         id="deleteData" class="dropdown-item">
                                                                         <i class="fa-solid fa-trash-can"></i> {{__('main.delete')}}
                                                                     </a>
+                                                                @endif
                                                                 @endif
 
                                                             </div>
