@@ -52,8 +52,7 @@
                 </div>
                 <div class="row d-flex justify-content-center">
                     <div class="col-xl-10">
-                        <div
-                            class="gy-2 gx-2 row row-cols-2 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-6 d-flex align-items-center text-center">
+                        <div class="gy-2 gx-2 row row-cols-2 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-6 d-flex align-items-center text-center">
                             @foreach ($partners as $key => $partner)
                                 <div class="col">
                                     <div class="brand_logo">
@@ -121,7 +120,7 @@
                             <li class="carouselTicker__item">
                                 <div class="review_item card h-100 border-0 rounded-4">
                                     <p>{{ $partner->comment }}</p>
-                                    <a href="#">
+                                    <a href="javascript:void(0)">
                                         <img src="{{ asset($partner->logo) }}" class="img-fluid"
                                             alt="{{ $partner->title }}">
                                     </a>
