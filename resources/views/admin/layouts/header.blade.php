@@ -3,9 +3,7 @@
     <!-- Left navbar links -->
     <ul class="navbar-nav">
         <li class="nav-item">
-            {{-- <a class="nav-link" data-widget="pushmenu" href="#" role="button">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-align-justify"><path d="M3 12h18"/><path d="M3 18h18"/><path d="M3 6h18"/></svg>
-            </a> --}}
+           
             <a class="nav-link" id="pushmenu-button" href="#" role="button">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-align-justify"><path d="M3 12h18"/><path d="M3 18h18"/><path d="M3 6h18"/></svg>
             </a>
@@ -24,11 +22,7 @@
 
     <!-- Right navbar links -->
     <ul class="navbar-nav ml-auto">
-        {{-- <li class="nav-item">
-            <a class="nav-link" data-widget="fullscreen" href="#" role="button">
-                <i class="fas fa-expand-arrows-alt"></i>
-            </a>
-        </li> --}}
+       
         @php
             $lang_code = checkFrontLanguageSession() ?? geDefaultLanguage()->iso_code;
             $languages = getAllLanguageWithFullData();
@@ -39,21 +33,13 @@
             <div class="dropdown">
                 <a class="dropdown-toggle px-0 text-dark" href="#" role="button" id="dropdownMenuLink"
                     data-toggle="dropdown" aria-expanded="false">
-                     <img class="flag" src="{{ asset($selectedLanguage->icon) }}"
-                                alt="{{ $lang_code == 'en' ? 'English' : ($lang_code == 'de' ? 'German' : 'German') }}">
-                    {{-- <img class="flag" src="{{ asset('assets/images/flags/' . ($lang_code == 'en' ? 'english' :
-                                ($lang_code == 'de' ? 'german' : 'german')) . '.png') }}"
-                                alt="{{ $lang_code == 'en' ? 'English' : ($lang_code == 'de' ? 'German' : 'German') }}"> --}}
+                     <img class="flag" src="{{ asset($selectedLanguage->icon) }}" alt="{{ $lang_code == 'en' ? 'English' : ($lang_code == 'de' ? 'German' : 'German') }}">
+            
                     {{ getLanguageByKey(checkFrontLanguageSession()) }}
                 </a>
                 <ul class="dropdown-menu p-2" aria-labelledby="dropdownMenuLink">
                     @foreach (getAllLanguageWithFullData() as $key => $language)
-                    <li class="languageSelection m-2" data-prefix-value="{{ $language->iso_code }}">
-                       {{-- @if($language->iso_code == 'en')
-                            <img class="flag" src="{{asset('assets/images/flags/english.png')}}" alt="English">
-                        @elseif ($language->iso_code == 'de')
-                            <img class="flag" src="{{asset('assets/images/flags/german.png')}}" alt="German">
-                        @endif --}}
+                    <li class="languageSelection m-2" data-prefix-value="{{ $language->iso_code }}">                
                         <img class="flag" src="{{asset($language->icon)}}" alt="No Image">
                        <span style="cursor: pointer;">{{ $language->name }}</span>
                     </li>

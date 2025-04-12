@@ -469,58 +469,7 @@
                                             <input type="hidden" id="country_code" name="country_code">
                                             <input type="hidden" id="country_name" name="country_name">
                                         </div>
-                                        {{-- <div class="row g-1">
-                                        <div class="col-4">
-                                            <select id="country_name" name="country_name" class="form-select form-control me-2" required>
-                                                <option value="BN" data-code="+880" selected>Bangladesh</option>
-                                                <option value="AF" data-code="+93">Afghanistan</option>
-                                                <option value="AL" data-code="+355">Albania</option>
-                                                <option value="DZ" data-code="+213">Algeria</option>
-                                                <option value="AS" data-code="+1684">American Samoa</option>
-                                                <option value="AD" data-code="+376">Andorra</option>
-                                                <option value="AO" data-code="+244">Angola</option>
-                                                <option value="AI" data-code="+1264">Anguilla</option>
-                                                <option value="AG" data-code="+1268">Antigua and Barbuda
-                                                </option>
-                                                <option value="AR" data-code="+54">Argentina</option>
-                                                <option value="AM" data-code="+374">Armenia</option>
-                                                <option value="AW" data-code="+297">Aruba</option>
-                                                <option value="AU" data-code="+61">Australia</option>
-                                                <option value="AT" data-code="+43">Austria</option>
-                                                <option value="AZ" data-code="+994">Azerbaijan</option>
-                                                <option value="BS" data-code="+1242">Bahamas</option>
-                                                <option value="BH" data-code="+973">Bahrain</option>
-                                                <option value="BD" data-code="+880">Bangladesh</option>
-                                                <option value="BB" data-code="+1246">Barbados</option>
-                                                <option value="BY" data-code="+375">Belarus</option>
-                                                <option value="BE" data-code="+32">Belgium</option>
-                                                <option value="BZ" data-code="+501">Belize</option>
-                                                <option value="BJ" data-code="+229">Benin</option>
-                                                <option value="BM" data-code="+1441">Bermuda</option>
-                                                <option value="BT" data-code="+975">Bhutan</option>
-                                                <option value="BO" data-code="+591">Bolivia</option>
-                                                <option value="BA" data-code="+387">Bosnia and Herzegovina
-                                                </option>
-                                                <option value="BW" data-code="+267">Botswana</option>
-                                                <option value="BR" data-code="+55">Brazil</option>
-                                                <option value="IO" data-code="+246">British Indian Ocean
-                                                    Territory
-                                                </option>
-                                                <option value="VG" data-code="+1284">British Virgin Islands
-                                                </option>
-                                                <option value="BN" data-code="+673">Brunei</option>
-                                                <option value="BG" data-code="+359">Bulgaria</option>
-                                                <option value="BF" data-code="+226">Burkina Faso</option>
-                                                <option value="BI" data-code="+257">Burundi</option>
-                                            </select>
-                                        </div>
-                                        <div class="col-8">
-                                            <div class="input-group">
-                                                <input id="country_code" name="country_code" class="form-control rounded-end-0 input-group-text text-start border-end-0" value="+880" readonly>
-                                                <input type="text" name="phone_number" id="phone_number" class="form-control border-start-0 ps-1" required>
-                                            </div>
-                                        </div>
-                                    </div> --}}
+                                        
                                     </div>
                                 </div>
                             </div>
