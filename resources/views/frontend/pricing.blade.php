@@ -62,10 +62,14 @@
                                     <div class="plan-user-count"> {{ $item->no_of_vcards }} Card</div>
                                 </div>
                             </div>
-                            {{-- <div class="pricing-description mb-2">Get started with digital business cards</div> --}}
+                           
                             <div class="pricing-price-wrapper pb-2">
                                 <div class="pricing-plan-price text-center">
+                                    @if($item->price == 0) 
+                                     FREE
+                                    @else
                                     {{getCurrencySymbol()}} {{ $item->price }}
+                                    @endif
                                     <sub>
                                         /
                                         @if ($item->frequency == '2')
@@ -79,9 +83,7 @@
                             <hr>
                             <div class="pricing-list-wrapper py-4">
                                 <ul class="list-unstyled price_list">
-                                    {{-- <li>Digital Wallet: {{ $item->digital_wallet == 1 ? 'Yes' : 'No' }} </li>
-                                    <li>Self Branding: {{ $item->self_branding == 1 ? 'Yes' : 'No' }}</li>
-                                    <li>Analytics: {{ $item->analytics == 1 ? 'Yes' : 'No' }}</li> --}}
+                                    
                                     <li>{{ __('main.digital_wallet') }}:
                                         {{ $item->digital_wallet == 1 ? __('main.yes') : __('main.no') }}</li>
                                     <li>{{ __('main.self_branding') }}:
