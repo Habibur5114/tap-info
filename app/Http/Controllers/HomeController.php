@@ -515,8 +515,8 @@ class HomeController extends Controller
 
             $setting =  Setting::first();
             //if mail exist
-            $support_email = $settings->support_email;
-            if ($support_email && $settings->app_mode == 'live') {
+            $support_email = $setting->support_email;
+            if ($support_email && $setting->app_mode == 'live') {
                 Mail::to($support_email)->send(new SendContact($data));
             }
         } catch (\Exception $e) {
