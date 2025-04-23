@@ -571,7 +571,7 @@
                                                         <div class="col-lg-6">
                                                             <div class="mb-3">
                                                                 <label
-                                                                    class="form-label">{{ __('Main.support_email') }}</label>
+                                                                    class="form-label">{{ __('main.support_email') }}</label>
                                                                 <input type="support_email" name="support_email"
                                                                     class="form-control"
                                                                     value="{{ $setting->support_email }}">
@@ -596,7 +596,7 @@
                                                         <div class="col-lg-12">
                                                             <div class="mb-3">
                                                                 <label
-                                                                    class="form-label">{{ __('Main.office_address') }}</label>
+                                                                    class="form-label">{{ __('main.office_address') }}</label>
                                                                 <textarea class="form-control" name="office_address" cols="1" rows="2">{{ $setting->address }}</textarea>
                                                                 @error('office_address')
                                                                     <span
@@ -683,7 +683,7 @@
                                                         <div class="col-lg-12">
                                                             <div class="mb-3">
                                                                 <label
-                                                                    class="form-label required">{{ __('main.default_shipping_cost') }}</label>
+                                                                    class="form-label required">{{ __('main.default_shipping_cost') }} ({{ $config[1]->config_value ?? '' }})</label>
                                                                 <input type="text" class="form-control"
                                                                     name="default_shipping_cost"
                                                                     value="{{ $setting->default_shipping_cost }}"
@@ -691,7 +691,7 @@
                                                             </div>
                                                             <div class="mb-3">
                                                                 <label
-                                                                    class="form-label required">{{ __('main.default_payment_fee') }}</label>
+                                                                    class="form-label required">{{ __('main.default_payment_fee') }} ({{ $config[1]->config_value ?? '' }})</label>
                                                                 <div class="input-group">
                                                                     <input type="text" class="form-control"
                                                                         name="default_payment_fee"
@@ -702,7 +702,7 @@
                                                             </div>
                                                             <div class="mb-3">
                                                                 <label
-                                                                    class="form-label required">{{ __('main.default_vat') }}</label>
+                                                                    class="form-label required">{{ __('main.default_vat') }} ({{ $config[1]->config_value ?? '' }})</label>
                                                                 <div class="input-group">
                                                                     <input type="text" class="form-control"
                                                                         name="default_vat"

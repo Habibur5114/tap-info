@@ -290,25 +290,20 @@ if (!function_exists('getSocialIcon')) {
 if (!function_exists('getCurrencySymbol')) {
     function getCurrencySymbol($key=null)
     {
-        $config_currency = DB::table('config')->where('id',2)->first()->config_value ?? null;
-        $key = DB::table('currencies')->where('iso_code',$config_currency)->first()->id ?? null;
+       return  DB::table('config')->where('id',2)->first()->config_value ?? null;
+        // $key = DB::table('currencies')->where('iso_code',$config_currency)->first()->id ?? null;
 
-        if($key){
-            return Currency::where('id', $key)->first()->symbol;
-        }else{
-            return Currency::where('is_default', 1)->first()->symbol;
-        }
+      
 
     }
 }
 
-if (!function_exists('getDefaultCurrencySymbol')) {
-    function getDefaultCurrencySymbol()
-    {
-        // $currency = DB::table('country')->where('is_default', 1)->first();
-        return "€";
-    }
-}
+// if (!function_exists('getDefaultCurrencySymbol')) {
+//     function getDefaultCurrencySymbol()
+//     {
+//         return "€";
+//     }
+// }
 
 if (!function_exists('CurrencyFormat')) {
     function CurrencyFormat($number, $decimal = 1)

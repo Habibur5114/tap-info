@@ -520,7 +520,7 @@ class HomeController extends Controller
                 Mail::to($support_email)->send(new SendContact($data));
             }
         } catch (\Exception $e) {
-          
+          dd($e);
             DB::rollback();
             Toastr::error(trans('An unexpected error occured while submit your query'), 'Error', ["positionClass" => "toast-top-right"]);
             return redirect()->back();
