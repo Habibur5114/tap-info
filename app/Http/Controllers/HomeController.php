@@ -505,7 +505,8 @@ class HomeController extends Controller
             $data = [];
           
             $data = [
-                'greeting'    => 'Hello, Admin,',
+                'subject'    => 'You have a new query from '. $request->first_name.' '.$request->last_name,
+                'greeting'    => 'Hello, Support Team,',
                 'body'        => 'An user send a contact message to your system. Please review and respond to the users query as soon as possible.',
                 'name'        => $request->first_name.' '.$request->last_name,
                 'email'       => $request->email,
