@@ -519,7 +519,7 @@ class HomeController extends Controller
             
 
          
-                Mail::to($support_email)->send(new SendContact($data));
+                Mail::to($setting->support_email)->send(new SendContact($data));
             }
         } catch (\Exception $e) {
           dd($e);
