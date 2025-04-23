@@ -496,8 +496,10 @@ class HomeController extends Controller
             $contact->message = $request->message;
             $contact->employee_number = $request->employee_number;
             $contact->save();
-
+            
+            $setting =  Setting::first();
             // Send Contact Mail
+            if ($support_email && $setting->app_mode == 'live') {
             $data = [];
             $data = [
                 'greeting'    => 'Hello, Admin,',
@@ -513,10 +515,10 @@ class HomeController extends Controller
                 'copyright'   => ' © ' . ' ' . Carbon::now()->format('Y') . config('app.name') . ' ' . 'All rights reserved.',
             ];
 
-            $setting =  Setting::first();
+            
             //if mail exist
             $support_email = $setting->support_email;
-            if ($support_email && $setting->app_mode == 'live') {
+            
                 Mail::to($support_email)->send(new SendContact($data));
             }
         } catch (\Exception $e) {
