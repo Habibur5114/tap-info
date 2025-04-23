@@ -74,32 +74,32 @@
                         <div class="col-md-6 mb-3">
                             <label for="firstName" class="form-label">{{ __('main.first_name') }} <span
                                     class="text-danger">*</span></label>
-                            <input type="text" class="form-control" id="firstName" name="first_name" required>
+                            <input type="text" class="form-control" id="firstName" name="first_name" required value="{{ old('first_name') }}">
                         </div>
                         <div class="col-md-6 mb-3">
                             <label for="lastName" class="form-label">{{ __('main.last_name') }} <span
                                     class="text-danger">*</span></label>
-                            <input type="text" class="form-control" id="lastName" name="last_name" required>
+                            <input type="text" class="form-control" id="lastName" name="last_name" required value="{{ old('last_name') }}">
                         </div>
                         <div class="col-md-6 mb-3">
                             <label for="email" class="form-label">{{ __('main.email') }} <span
                                     class="text-danger">*</span></label>
-                            <input type="email" class="form-control" id="email" name="email" required>
+                            <input type="email" class="form-control" id="email" name="email" required value="{{ old('email') }}">
                         </div>
                         <div class="col-md-6 mb-3">
                             <label for="phone" class="form-label">{{ __('main.phone_number') }} <span
                                     class="text-danger">*</span></label>
                             <div class="input-group">
                                 <input type="tel" class="form-control bg-transparent" id="phone" name="phone"
-                                    required>
-                                <input type="hidden" id="country_code" name="country_code">
-                                <input type="hidden" id="country_name" name="country_name">
+                                    required value="{{ old('phone') }}">
+                                <input type="hidden" id="country_code" name="country_code" value="{{ old('country_code') }}">
+                                <input type="hidden" id="country_name" name="country_name" value="{{ old('country_name') }}">
                             </div>
                         </div>
                         <div class="col-md-12 mb-3">
                             <label for="jobtitle" class="form-label">{{ __('main.job_title') }} <span
                                     class="text-danger">*</span></label>
-                            <input type="text" class="form-control" id="jobtitle" name="jobtitle" required>
+                            <input type="text" class="form-control" id="jobtitle" name="jobtitle" required value="{{ old('jobtitle') }}">
                         </div>
                         <div class="col-md-12 mb-3">
                             <label for="website_url" class="form-label">{{ __('main.website_url') }}</label>
@@ -117,6 +117,14 @@
                                 <option value="1001-5000">1001-5000</option>
                                 <option value="5001+">5001+</option>
                             </select>
+                        </div>
+                        <div class="col-12">
+                            <div class="mb-3">
+                                <label for="message" class="form-label">{{ __('main.message') }} <span
+                                        class="text-danger">*</span></label>
+                                <textarea name="message" id="message" class="form-control"
+                                    placeholder="{{ __('main.leave_message') }}" cols="30" rows="5">{{ old('message') }}</textarea>
+                            </div>
                         </div>
                         <div class="col-md-12 d-flex justify-content-center">
                             <button class="btn btn-primary" type="submit">{{ __('main.schedule_a_demo') }}</button>

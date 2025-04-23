@@ -476,10 +476,10 @@ class HomeController extends Controller
             'first_name' => 'required|max:100|string',
             'last_name' => 'required|max:100|string',
             'email' => 'required|max:80|string',
-            'phone' => 'required',
-            'message' => 'required',
+            'phone' => 'required|max:50',
+            'message' => 'required|max:2048',
             'jobtitle' => 'required|max:512|string',
-            'employee_number' => 'required',
+            'employee_number' => 'required|max:500',
         ]);
 
         DB::beginTransaction();
@@ -497,35 +497,35 @@ class HomeController extends Controller
             $contact->save();
 
             // Send Contact Mail
-            // $data = [];
-            // $data = [
-            //     'greeting'    => 'Hello, Admin,',
-            //     'body'        => 'An user send a contact message to your system. Please review and respond to the users query as soon as possible.',
-            //     'name'        => 'User name- '.$request->first_name.' '.$request->last_name,
-            //     'email'       => 'User email- '.$request->email,
-            //     'link'        => route('admin.contact.index'),
-            //     'msg'         => 'Click here to navigate to the query',
-            //     'thanks'      => 'Thank you and stay with ' . ' ' . config('app.name'),
-            //     'site_url'    => route('home'),
-            //     'footer'      => '0',
-            //     'site_name'   => config('app.name'),
-            //     'copyright'   => ' © ' . ' ' . Carbon::now()->format('Y') . config('app.name') . ' ' . 'All rights reserved.',
-            // ];
+            $data = [];
+            $data = [
+                'greeting'    => 'Hello, Admin,',
+                'body'        => 'An user send a contact message to your system. Please review and respond to the users query as soon as possible.',
+                'name'        => 'User name- '.$request->first_name.' '.$request->last_name,
+                'email'       => 'User email- '.$request->email,
+                'link'        => route('admin.contact.index'),
+                'msg'         => 'Click here to navigate to the query',
+                'thanks'      => 'Thank you and stay with ' . ' ' . config('app.name'),
+                'site_url'    => route('home'),
+                'footer'      => '0',
+                'site_name'   => config('app.name'),
+                'copyright'   => ' © ' . ' ' . Carbon::now()->format('Y') . config('app.name') . ' ' . 'All rights reserved.',
+            ];
 
-            // $setting =  Setting::first();
-            // //if mail exist
-            // $support_email = $settings->email ?? $settings->support_email;
-            // if ($support_email) {
-            //     Mail::to($support_email)->send(new SendContact($data));
-            // }
+            $setting =  Setting::first();
+            //if mail exist
+            $support_email = $settings->support_email;
+            if ($support_email && $settings->app_mode == 'live') {
+                Mail::to($support_email)->send(new SendContact($data));
+            }
         } catch (\Exception $e) {
-            dd($e);
+          
             DB::rollback();
             Toastr::error(trans('An unexpected error occured while submit your query'), 'Error', ["positionClass" => "toast-top-right"]);
             return redirect()->back();
         }
         DB::commit();
-        Toastr::success(trans('Your query is submitted'), 'Success', ["positionClass" => "toast-top-right"]);
+        Toastr::success(trans('Your query is submitted very soon support team will contact with you.'), 'Success', ["positionClass" => "toast-top-right"]);
         return redirect()->back();
     }
 
