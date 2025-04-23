@@ -503,7 +503,7 @@ class HomeController extends Controller
 
             if ($setting->support_email && $setting->app_mode == 'live') {
             $data = [];
-            $data['phone'] = '';
+            $data['phone_no'] = '';
             $data = [
                 'greeting'    => 'Hello, Admin,',
                 'body'        => 'An user send a contact message to your system. Please review and respond to the users query as soon as possible.',
@@ -518,7 +518,7 @@ class HomeController extends Controller
                 'copyright'   => ' © ' . ' ' . Carbon::now()->format('Y') . config('app.name') . ' ' . 'All rights reserved.',
             ];
             if($request->phone_number){
-                $data['phone'] = $request->phone_number;
+                $data['phone_no'] = $request->phone_number;
             }
 
             
