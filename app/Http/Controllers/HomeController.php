@@ -499,7 +499,7 @@ class HomeController extends Controller
 
             $setting =  Setting::first();
             // Send Contact Mail
-dd($setting->support_email);
+
             if ($setting->support_email && $setting->app_mode == 'live') {
             $data = [];
             $data = [
