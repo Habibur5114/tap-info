@@ -6,6 +6,7 @@ use App\Models\Faq;
 use App\Models\FaqCategory;
 use App\Models\HelpCenter;
 use App\Models\User;
+use App\Mail\SendContact;
 use App\Mail\TestMail;
 use App\Mail\VerificationEmail;
 use App\Mail\WellcomeMail;
