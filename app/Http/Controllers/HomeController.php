@@ -503,11 +503,12 @@ class HomeController extends Controller
 
             if ($setting->support_email && $setting->app_mode == 'live') {
             $data = [];
+            $data['phone'] = '';
             $data = [
                 'greeting'    => 'Hello, Admin,',
                 'body'        => 'An user send a contact message to your system. Please review and respond to the users query as soon as possible.',
-                'name'        => 'User name- '.$request->first_name.' '.$request->last_name,
-                'email'       => 'User email- '.$request->email,
+                'name'        => $request->first_name.' '.$request->last_name,
+                'email'       => $request->email,
                 'link'        => route('admin.contact.index'),
                 'msg'         => 'Click here to navigate to the query',
                 'thanks'      => 'Thank you and stay with ' . ' ' . config('app.name'),
@@ -516,6 +517,9 @@ class HomeController extends Controller
                 'site_name'   => config('app.name'),
                 'copyright'   => ' © ' . ' ' . Carbon::now()->format('Y') . config('app.name') . ' ' . 'All rights reserved.',
             ];
+            if($request->phone_number){
+                $data['phone'] = $request->phone_number;
+            }
 
             
 
