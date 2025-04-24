@@ -26,28 +26,7 @@
 @endsection
 <!-- ======================= breadcrumb end  ============================ -->
 
-{{-- <div class="blog_section">
-    <div class="container">
-        <div class="py-5 text-center">
-            <h1 class="fw-bold">{{ __('main.our_blog') }}</h1>
-            <p class="fs-6">{{ __('main.read_the_Taponlink_blog_to_learn_more_about') }}</p>
-            <div class="mt-4">
-                <form action="#" method="post">
-                    @csrf
-                    <div class="row d-flex justify-content-center">
-                        <div class="mb-3 mb-md-0 col-md-8 col-lg-4">
-                            <input type="text" class="form-control custom-input" name="search"
-                                placeholder="{{ __('What are you Looking for') }}" required>
-                        </div>
-                        <div class="col-md-2 col-lg-2">
-                            <button class="btn btn-primary w-100" type="submit">{{ __('main.Submit') }}</button>
-                        </div>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-</div> --}}
+
 
 <div class="blog_section position-relative overflow-hidden pt-5 pb-5">
     @if (isset($catagories) && $catagories->count() > 0)
@@ -79,7 +58,7 @@
                             <img src="{{ getBlogPhoto($blog->image) }}" style="max-height: 600px; object-fit: cover; width: 100%;" class="w-100 rounded" alt="">
                         </div>
                         <div class="post_info mb-4">
-                            <div class="d-flex align-items-center">
+                            <div class="align-items-center">
                                 <div class="date me-4">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
                                         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -98,23 +77,25 @@
                                     </svg>
                                     <span>{{ date('F d, Y', strtotime($blog->created_at)) }}</span>
                                 </div>
-                                <div class="category">
+                                @php
+                                $tags = json_decode($blog->tags, true);
+                            
+                                @endphp
+                                @if (!empty($tags[0]) )
+                                <div class="category mt-2 mb-2"> 
                                     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
                                         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                         stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-tag">
                                         <path
                                             d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" />
                                         <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" />
-                                    </svg>
-                                    @php
-                                        $tags = json_decode($blog->tags, true);
-                                    @endphp
-                                    @if (!empty($tags) && is_array($tags))
-                                        <span>
-                                            {{ implode(', ', $tags) }}
-                                        </span>
-                                    @endif
+                                    </svg>                               
+                                    
+                                        <span >
+                                            {{ str_replace(',', ', ', $tags[0]); }}
+                                        </span>                                  
                                 </div>
+                                @endif
                             </div>
                         </div>
                         <div class="post_content mb-4">
