@@ -39,7 +39,9 @@
                                                 <tr>
                                                     <td>{{ $key + 1 }}</td>
                                                     <td>{{ $row->name }}</td>
-                                                    <td>{{ $row->email }}</td>
+                                                    <td>
+                                                        <a href="mailto:{{ $row->email }}">{{ $row->email }}</a>
+                                                    </td>
                                                     {{-- <td>{{ $row->phone }}</td>
                                                     <td>{{ $row->reason }}</td> --}}
                                                     <td>{{ \Illuminate\Support\Str::limit($row->message,100,"...") }}</td>
