@@ -178,9 +178,7 @@
                                             <li><a class="dropdown-item"
                                                     href="{{ route('frontend.press') }}">{{ __('main.Press') }}</a>
                                             </li>
-                                            <li><a class="dropdown-item"
-                                                    href="{{ route('frontend.legal') }}">{{ __('main.Legal') }}</a>
-                                            </li>
+                                         
                                         </div>
                                     </div>
                                 </ul>
