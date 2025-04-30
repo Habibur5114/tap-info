@@ -1227,7 +1227,7 @@
     <script>
         $(document).ready(function() {
             document.querySelector('.emailShareCustom').addEventListener('click', function() {
-                var url = '{{ config('app.url') }}/{{ $card->url_alias }}';
+                var url = '{{ route('home') }}/{{ $card->url_alias }}';
                 var subject = 'Check out this link';
                 var body = 'Visit Link: ' + url;
 

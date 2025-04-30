@@ -247,7 +247,7 @@
             </div>
 
             <div class="text-center">
-                <a href="{{ route('user.card.index') }}" class="site_link" target="_blank">A free digital business card from
+                <a href="{{ route('user.card.index') }}" class="site_link" target="_blank">Digital business card from
                     Taponlink</a>
             </div>
         </div>
