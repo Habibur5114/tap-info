@@ -80,12 +80,12 @@
                             <div class="pricing-list-wrapper py-4">
                                 <ul class="list-unstyled price_list">
                                     
-                                    <li>{{ __('main.digital_wallet') }}:
-                                        {{ $item->digital_wallet == 1 ? __('main.yes') : __('main.no') }}</li>
-                                    <li>{{ __('main.self_branding') }}:
-                                        {{ $item->self_branding == 1 ? __('main.yes') : __('main.no') }}</li>
-                                    <li>{{ __('main.analytics') }}:
-                                        {{ $item->analytics == 1 ? __('main.yes') : __('main.no') }}</li>
+                                    <li>{{ 'Digital Wallet' }}:
+                                        {{ $item->digital_wallet == 1 ? 'Yes' : 'No' }}</li>
+                                    <li>{{ 'Self Branding' }}:
+                                        {{ $item->self_branding == 1 ? 'Yes' : 'No' }}</li>
+                                    <li>{{ 'Analytics' }}:
+                                        {{ $item->analytics == 1 ? 'Yes' : 'No' }}</li>
                                     @foreach ($item->features as $feature)
                                         <li>{{ $feature->feature_name ?? '' }}</li>
                                     @endforeach
