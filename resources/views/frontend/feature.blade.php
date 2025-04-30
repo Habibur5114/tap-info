@@ -130,6 +130,11 @@
                             <button class="btn btn-primary" type="submit">{{ __('main.schedule_a_demo') }}</button>
                         </div>
                     </div>
+                    @if ($setting->google_recaptcha3 == '1')
+                    <div>
+                        <input type="hidden" name="g-recaptcha-response" id="g-recaptcha-response">
+                    </div>
+                    @endif
                 </form>
             </div>
         </div>
@@ -182,4 +187,17 @@
         });
     });
 </script>
+@if ($setting->google_recaptcha3 == '1')
+<script src="https://www.google.com/recaptcha/api.js?render={{$setting->recaptcha_site_key}}"></script>
+<script>
+    grecaptcha.ready(function() {
+        console.log("reCAPTCHA is ready");
+        grecaptcha.execute('{{$setting->recaptcha_site_key}}', { action: 'submit' }).then(function(token) {
+            document.getElementById('g-recaptcha-response').value = token;
+        }).catch(function(error) {
+            console.error("reCAPTCHA execution error:", error);
+        });
+    });
+</script>
+@endif
 @endpush

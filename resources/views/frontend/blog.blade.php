@@ -88,7 +88,7 @@
                                 <div class="blog_image">
                                     <a href="{{ route('frontend.blogs.details', [$item->cat_slug, $item->slug]) }}">
                                         <img src="{{ getBlogPhoto($item->image) }}"
-                                            class="rounded img-fluid" alt="{{ $item->title }}">
+                                            class="img-fluid" alt="{{ $item->title }}">
                                     </a>
                                 </div>
                                 <div class="card-body p-0 pt-3">

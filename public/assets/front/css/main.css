@@ -1915,13 +1915,16 @@ button.accordion-button.collapsed {
     -ms-flex-pack: center;
     justify-content: center;
     -ms-flex-align: center;
-    height: 250px;
+    height: 200px;
     overflow: hidden;
+    background: #efefefd1;
+    align-items: center;
+    border-radius: 10px;
 }
 
 .blog-card img {
     width: auto !important;
-    max-height: 250px;
+    max-height: 200px;
     display: block;
     margin-left: auto;
     margin-right: auto;
