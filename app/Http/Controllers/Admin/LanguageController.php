@@ -103,6 +103,7 @@ class LanguageController extends Controller
         $sourceFile = resource_path("lang/en/{$file}");
         return response()->download($sourceFile, $file);
     }
+    
 
     public function edit($id)
     {
