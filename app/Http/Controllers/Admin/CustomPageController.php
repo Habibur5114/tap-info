@@ -75,10 +75,10 @@ class CustomPageController extends Controller
     public function update(Request $request, $id)
     {
         $request->validate([
-            'title'=>'required|max:60',
-            'meta_title'=>'required|max:60',
+            'title'=>'required',
+            'meta_title'=>'required',
             'meta_keywords'=>'required',
-            'meta_description'=>'required|max:160',
+            'meta_description'=>'required',
          ]);
 
         $this->resp = $this->page->putUpdate($request, $id);
