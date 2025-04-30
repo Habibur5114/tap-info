@@ -11,5 +11,5 @@
 <link rel="stylesheet" href="{{ asset('assets/front/css/carouselTicker.css') }}">
 <link rel="stylesheet" href="{{ asset('assets/front/css/aos.css') }}">
 <link rel="stylesheet" href="{{ asset('assets/front/css/swiper-bundle.min.css') }}">
-<link rel="stylesheet" href="{{ asset('assets/front/css/main.css') }}?v=1">
+<link rel="stylesheet" href="{{ asset('assets/front/css/main.css') }}?v=1.2">
 <link rel="stylesheet" href="{{ asset('assets/front/css/responsive.css') }}">

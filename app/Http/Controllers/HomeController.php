@@ -484,6 +484,31 @@ class HomeController extends Controller
             'employee_number' => 'required|max:500',
         ]);
 
+        $setting =  Setting::first();
+        if ($setting->google_recaptcha3 == '1') {
+            $recaptchaResponse = $request->input('g-recaptcha-response');
+            $secretKey = $setting->recaptcha_secret_key;
+    
+            // Verify reCAPTCHA response with Google
+            $response = Http::get('https://www.google.com/recaptcha/api/siteverify', [
+                'secret' => $secretKey,
+                'response' => $recaptchaResponse,
+            ]);
+            $responseBody = $response->json();
+            Log::info('reCAPTCHA API Response:', $responseBody);
+    
+            // Validate reCAPTCHA success and score
+            if (!isset($responseBody['success']) || !$responseBody['success']) {
+                Toastr::error(trans('Google reCAPTCHA verification failed. Please try again.'), 'Error', ["positionClass" => "toast-top-right"]);
+                return back();
+            }
+    
+            if ($responseBody['score'] < 0.3) { // Adjust threshold as needed
+                Toastr::error(trans('Suspicious activity detected. Please try again.'), 'Error', ["positionClass" => "toast-top-right"]);
+                return back();
+            }
+        }
+        
         DB::beginTransaction();
         try {
             $contact = new Contact();

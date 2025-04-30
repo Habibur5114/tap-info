@@ -162,10 +162,10 @@
                                 <label for="website_url" class="form-label">{{ __('main.website_url') }}</label>
                                 <input type="text" class="form-control" id="website_url" name="website_url">
                             </div>
-                            <div class="col-md-12 mb-3">
+                            {{-- <div class="col-md-12 mb-3">
                                 <label for="message" class="form-label">{{ __('main.message') }}</label>
                                 <input type="text" class="form-control" id="message" name="message" required>
-                            </div>
+                            </div> --}}
                             <div class="col-md-12 mb-3">
                                 <label for="employee_number"
                                     class="form-label">{{ __('main.number_of_employees_at_company') }} <span
@@ -179,12 +179,25 @@
                                     <option value="5001+">5001+</option>
                                 </select>
                             </div>
+                            <div class="col-12">
+                                <div class="mb-3">
+                                    <label for="message" class="form-label">{{ __('main.message') }} <span
+                                            class="text-danger">*</span></label>
+                                    <textarea name="message" id="message" class="form-control"
+                                        placeholder="{{ __('main.leave_message') }}" cols="30" rows="5">{{ old('message') }}</textarea>
+                                </div>
+                            </div>
                             <div class="col-md-12 mt-4 d-flex justify-content-center">
                                 <button class="btn btn-primary" type="submit">
                                     {{ __('main.schedule_a_demo') }}
                                 </button>
                             </div>
                         </div>
+                        @if ($setting->google_recaptcha3 == '1')
+                        <div>
+                            <input type="hidden" name="g-recaptcha-response" id="g-recaptcha-response">
+                        </div>
+                        @endif
                     </form>
                 </div>
             </div>
@@ -255,7 +268,19 @@
     });
 </script>
 
-
+@if ($setting->google_recaptcha3 == '1')
+<script src="https://www.google.com/recaptcha/api.js?render={{$setting->recaptcha_site_key}}"></script>
+<script>
+    grecaptcha.ready(function() {
+        console.log("reCAPTCHA is ready");
+        grecaptcha.execute('{{$setting->recaptcha_site_key}}', { action: 'submit' }).then(function(token) {
+            document.getElementById('g-recaptcha-response').value = token;
+        }).catch(function(error) {
+            console.error("reCAPTCHA execution error:", error);
+        });
+    });
+</script>
+@endif
 
 
 {{-- <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@24.5.0/build/js/intlTelInput.min.js"></script>
