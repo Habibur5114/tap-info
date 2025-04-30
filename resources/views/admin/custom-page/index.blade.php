@@ -34,6 +34,7 @@
                                         <tr>
                                             <th>{{ __('main.sl') }}</th>
                                             <th>{{ __('main.page_name') }}</th>
+                                            <th>{{ __('main.url') }}</th>
                                             <th>{{ __('main.published_status') }}</th>
                                             <th style="width:15%;" class="text-center">{{__('main.actions')}}</th>
                                         </tr>
@@ -43,6 +44,7 @@
                                             <tr>
                                                 <td><span class="pl-2">{{ $loop->iteration }}</span></td>
                                                 <td><span class="pl-2">{{ $row->title }}</span></td>
+                                                <td><span class="pl-2">{{ $row->url_slug }}</span></td>
                                                 <td>
                                                     @if ($row->is_active == 1)
                                                         <span class="text-success pl-2">{{__('main.published')}}</span>

@@ -214,6 +214,7 @@ return [
     'partners' => 'Partners',
     'language_list' => 'Language List',
     'website_url' => 'Website URL',
+    'url' => 'URL',
     'number_of_employees_at_company' => 'Number of employees at company',
     'what_is_the_total_number_of_employees_at_your_company' => 'What is the total number of employees at your company?',
     'schedule_a_demo' => 'Schedule a Demo',
