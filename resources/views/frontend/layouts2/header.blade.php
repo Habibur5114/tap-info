@@ -163,7 +163,7 @@
                                                     href="{{ route('frontend.security') }}">{{ __('main.Security') }}</a>
                                             </li>
                                             <li><a class="dropdown-item"
-                                                    href="{{ route('frontend.privacy') }}">{{ __('main.Privacy') }}</a>
+                                                    href="{{ route('frontend.privacy-notice') }}">{{ __('main.Privacy') }}</a>
                                             </li>
                                             <li><a class="dropdown-item"
                                                     href="{{ route('frontend.faq') }}">{{ __('main.faq') }}</a> </li>

@@ -121,7 +121,7 @@ Route::middleware('setLanguage')->group(function () {
     Route::get('refund-policy', [HomeController::class, 'refundPolicy'])->name('frontend.refund-policy');
     Route::get('shipping-policy', [HomeController::class, 'shippingPolicy'])->name('frontend.shipping-policy');
     Route::get('security', [HomeController::class, 'security'])->name('frontend.security');
-    Route::get('privacy', [HomeController::class, 'privacy'])->name('frontend.privacy');
+    // Route::get('privacy', [HomeController::class, 'privacy'])->name('frontend.privacy');
     Route::get('careers', [HomeController::class, 'careers'])->name('frontend.careers');
     Route::get('press', [HomeController::class, 'press'])->name('frontend.press');
     Route::get('legal', [HomeController::class, 'legal'])->name('frontend.legal');
