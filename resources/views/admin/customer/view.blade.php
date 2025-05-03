@@ -147,7 +147,7 @@
                                                     </span>
                                                 </td>
                                                 <td>
-                                                    <a href="{{route('card.preview', $card->url_alias)}}" class="btn btn-info">{{__('main.preview')}}</a>
+                                                    <a href="{{route('card.preview', $card->url_alias)}}" class="btn btn-info" target="_blank">{{__('main.preview')}}</a>
                                                     {{-- <div class="dropdown">
                                                         <button class="btn btn-xs btn-secondary dropdown-toggle btn-sm" type="button"
                                                             data-toggle="dropdown" aria-expanded="false">

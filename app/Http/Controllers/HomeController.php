@@ -221,7 +221,7 @@ class HomeController extends Controller
         $data['og_description'] = $data['row']->meta_description;
         $data['og_image'] = $settings->site_logo;
         $data['meta_keywords'] = $data['row']->seo_keywords;
-        return view('frontend.custom_page', $data);
+        return view('frontend.press', $data);
     }
     public function legal()
     {
