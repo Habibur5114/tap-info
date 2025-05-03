@@ -255,7 +255,8 @@
                                                     height="16" viewBox="0 0 24 24" fill="none"
                                                     stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                                     stroke-linejoin="round" class="lucide lucide-pencil">
-                                                    <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" />
+                                                    <path
+                                                        d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" />
                                                     <path d="m15 5 4 4" />
                                                 </svg>
                                                 {{ __('main.edit') }}
@@ -475,11 +476,12 @@
                                                     <div class="qr_code text-center">
                                                         <div class="qr_code_preview mb-2 position-relative overflow-hidden"
                                                             id="qrCodeContainer">
-                                                            <a href="{{ route('card.preview', $card->url_alias) }}" target="_blank">
+                                                            <a href="{{ route('card.preview', $card->url_alias) }}"
+                                                                target="_blank">
                                                                 {!! QrCode::size(180)->generate(route('card.preview', $card->url_alias)) !!}
 
                                                             </a>
-                                                            </div>
+                                                        </div>
                                                         <p class="m-0">{{ __('main.scan_or_click_to_preview') }}</p>
                                                     </div>
                                                 </div>
@@ -598,7 +600,7 @@
                                                                     </div>
                                                                 </div>
                                                                 <div class="">
-                                                                    <a href="#" class="app_btn mr-2">
+                                                                    <a href="#" class="app_btn mr-2" onclick="showComingSoon(event)">
                                                                         <svg viewBox="0 0 24 24" width="12"
                                                                             focusable="false"
                                                                             class="chakra-icon css-onkibi"
@@ -614,7 +616,7 @@
                                                                         </svg>
                                                                         {{ __('main.app_store') }}
                                                                     </a>
-                                                                    <a href="#" class="app_btn">
+                                                                    <a href="#" class="app_btn" onclick="showComingSoon(event)">
                                                                         <svg viewBox="0 0 24 24" width="12"
                                                                             focusable="false"
                                                                             class="chakra-icon css-onkibi"
@@ -657,7 +659,8 @@
                                                                     </div>
                                                                 </div>
                                                                 <div class="">
-                                                                    <a href="#" class="app_btn mr-2">
+                                                                    <a href="{{ route('user.email_signatures.index') }}"
+                                                                        class="app_btn mr-2">
                                                                         <svg viewBox="0 0 20 20" width="12"
                                                                             focusable="false"
                                                                             class="chakra-icon css-onkibi"
@@ -668,7 +671,8 @@
                                                                         </svg>
                                                                         {{ __('main.email_signature') }}
                                                                     </a>
-                                                                    <a href="#" class="app_btn">
+                                                                    <a href="{{ route('user.background.index') }}"
+                                                                        class="app_btn">
                                                                         <svg viewBox="0 0 20 20" width="12"
                                                                             focusable="false"
                                                                             class="chakra-icon css-onkibi"
@@ -1249,5 +1253,16 @@
             });
 
         });
+    </script>
+    <script>
+        function showComingSoon(event) {
+            event.preventDefault();
+            Swal.fire({
+                icon: 'info',
+                title: 'Coming Soon!',
+                text: 'This feature will be available shortly.',
+                confirmButtonText: 'Got it'
+            });
+        }
     </script>
 @endpush

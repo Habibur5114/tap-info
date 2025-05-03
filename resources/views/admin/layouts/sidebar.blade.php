@@ -42,7 +42,7 @@
                     </li>
                 @endif
 
-                @if (Auth::user()->can('admin.card.index'))
+                @if (Auth::user()->can('admin.card.view'))
                     <li class="nav-item">
                         <a href="{{ route('admin.card.index') }}" class="nav-link @yield('card')">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"

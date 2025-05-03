@@ -330,4 +330,21 @@ class CustomerController extends Controller
         return redirect()->route('admin.customer.index');
     }
 
+    public function authAs(Request $request, $id)
+    {
+        $user_details = User::find($id);
+        dd($user_details);
+        if ($user_details && Carbon::parse($user_details->current_plan_expire_date)->lessThan(Carbon::now())) {
+            Toastr::error(trans('This customer\'s plan has expired'), 'Error', ["positionClass" => "toast-top-center"]);
+            return redirect()->route('admin.customer.index');
+        }
+        if (isset($user_details)) {
+            Auth::guard('user')->loginUsingId($user_details->id);
+            return redirect()->route('user.dashboard');
+        } else {
+            Toastr::error(trans('This customer account is currently inactive'), 'Error', ["positionClass" => "toast-top-center"]);
+            return redirect()->route('admin.customer.index');
+        }
+    }
+
 }
