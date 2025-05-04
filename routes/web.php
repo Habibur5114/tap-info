@@ -199,6 +199,8 @@ Route::middleware('setLanguage')->group(function () {
 
                 Route::get('/vcard/claim/{vcard}', [CardController::class, 'getPreview'])->withoutMiddleware('card_check')->name('preview');
 
+                Route::post('inqueries/{id}', [CardController::class, 'inquiries'])->name('inquiries');
+
 
 
             });

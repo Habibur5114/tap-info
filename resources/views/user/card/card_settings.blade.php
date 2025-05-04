@@ -245,6 +245,11 @@
                                                 <img src="{{ asset('assets/images/icons/email-signature.svg') }}"
                                                     alt="Email Signature">
                                             </button>
+                                            <a href="{{route('user.card.inquiries',$card->id)}}" style="width: 100px" class="btn btn-outline-light" data-toggle="tooltip"
+                                                data-placement="bottom" data-html="true" title="Inquiries">
+                                                Inquiruies
+                                                 {{-- <span class="badge badge-warning inquery_badge">5</span> --}}
+                                            </a>
 
                                             <a href="{{ route('user.card.edit', $card->url_alias) }}"
                                                 class="btn btn-primary about-section

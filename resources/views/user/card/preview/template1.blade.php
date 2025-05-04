@@ -9,7 +9,7 @@
 @push('style')
     <style>
         :root {
-            --bg-primary: {{$card->card_color}};
+            --bg-primary: {{ $card->card_color }};
         }
 
         .social_links .social_item:hover {
@@ -36,8 +36,8 @@
     <div class="card_template">
         <div class="card_preview m-3 overflow-hidden">
             <div class="position-relative">
-                <div class="cover_photo" style="{{!$card->cover_image ? 'height: 350px' : ''}}">
-                    <img src="{{ asset($card->cover_image )}}" class="img-fluid w-100" alt="">
+                <div class="cover_photo" style="{{ !$card->cover_image ? 'height: 350px' : '' }}">
+                    <img src="{{ asset($card->cover_image) }}" class="img-fluid w-100" alt="">
                     <div class="shape">
                         <div class="position-relative">
                             <svg preserveAspectRatio="xMinYMax meet" viewBox="0 0 246 57" xmlns="http://www.w3.org/2000/svg"
@@ -50,38 +50,50 @@
                                     fill="white" fill-rule="evenodd"></path>
                                 <path clip-rule="evenodd"
                                     d="m 0,16.7221 v 19.052 C 45.4067,63.7643 82.6667,65.4583 137.873,32.5286 193.08,-0.401184 219.54,3.87965 246,11.4535 V 6.51403 C 185.24,-16.8661 135.913,29.331 97.6933,40.8564 59.4733,52.3818 33.6467,44.1494 0,16.7221 Z "
-                                    fill="{{$card->card_color}}" fill-rule="evenodd"></path>
+                                    fill="{{ $card->card_color }}" fill-rule="evenodd"></path>
                             </svg>
                             <div class="logo">
-                                <img src="{{$card->profile_image ? asset($card->profile_image) : asset('assets/images/user.jpg')}}" class="img-fluid" alt="User name">
+                                <img src="{{ $card->profile_image ? asset($card->profile_image) : asset('assets/images/user.jpg') }}"
+                                    class="img-fluid" alt="User name">
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="p-3 bg-white">
-                @if($card->prefix || $card->first_name || $card->middle_name || $card->last_name || $card->suffix || $card->maiden_name || $card->accreditations || $card->job_title || $card->department || $card->company)
+                @if (
+                    $card->prefix ||
+                        $card->first_name ||
+                        $card->middle_name ||
+                        $card->last_name ||
+                        $card->suffix ||
+                        $card->maiden_name ||
+                        $card->accreditations ||
+                        $card->job_title ||
+                        $card->department ||
+                        $card->company)
                     <div class="card_info mb-4">
                         <h2 class="preview__name">
-                            {{$card->prefix}} {{$card->first_name}} {{$card->middle_name}} {{$card->last_name}} {{$card->suffix}}
+                            {{ $card->prefix }} {{ $card->first_name }} {{ $card->middle_name }} {{ $card->last_name }}
+                            {{ $card->suffix }}
                             @if ($card->maiden_name)
-                                <span class="maiden-name">({{$card->maiden_name}})</span>
+                                <span class="maiden-name">({{ $card->maiden_name }})</span>
                             @endif
                             @if ($card->accreditations)
-                                <small>{{$card->accreditations}}</small>
+                                <small>{{ $card->accreditations }}</small>
                             @endif
                         </h2>
-                        <h5 class="preview__title">{{$card->job_title}}</h5>
-                        <h4 class="preview__department">{{$card->department}}</h4>
+                        <h5 class="preview__title">{{ $card->job_title }}</h5>
+                        <h4 class="preview__department">{{ $card->department }}</h4>
                         <h6 class="preview__company">
-                            <em>{{$card->company}}</em>
+                            <em>{{ $card->company }}</em>
                         </h6>
                     </div>
                 @endif
                 @if ($card->headline || $card->preferred_name || $card->pronouns)
                     <div class="mb-2">
                         <div class="headline mb-4 preview__headline">
-                            {{$card->headline}}
+                            {{ $card->headline }}
                         </div>
                         @if ($card->preferred_name || $card->pronouns)
                             <div class="goes_by_info">
@@ -93,9 +105,10 @@
                                         </path>
                                     </svg>
                                     <span class="goes_by">Goes by </span>
-                                    <span class="preferred_name preview__preferred__name" id="preview_preferred_name"> {{$card->preferred_name}}</span>
+                                    <span class="preferred_name preview__preferred__name" id="preview_preferred_name">
+                                        {{ $card->preferred_name }}</span>
                                     <span class="pronouns_name preview__pronouns__name" id="preview_pronouns_name">
-                                        <em>({{$card->pronouns}})</em>
+                                        <em>({{ $card->pronouns }})</em>
                                     </span>
                                 </div>
                             </div>
@@ -105,49 +118,103 @@
             </div>
             <div class="social_links bg-white">
                 <ul class="m-0 pl-0">
-                    @foreach($card->vcardSocials as $fieldCounter => $field)
+                    @foreach ($card->vcardSocials as $fieldCounter => $field)
+                        @php
+                            $id = $field->social_field_id;
+                            $item = DB::table('fields_inputs')->where('id', $id)->first();
+                            $link = '';
+                            if ($item->type == 'link' || $item->type == 'username') {
+                                $link = $field->url;
+                            } elseif ($item->type == 'pdf') {
+                                $link = asset($field->url);
+                            } elseif ($item->type == 'phone') {
+                                $link = 'tel:' . $field->url;
+                            } elseif ($item->type == 'email') {
+                                $link = 'mailto:' . $field->url;
+                            }
+                            // dump($link, $item->type);
+                        @endphp
+                        <li>
+                            <a href="{{ $link }}" target="_blank" class="d-flex align-items-center social_item">
+                                <div>
+                                    <i class="icon {{ $item->icon }}"></i>
+                                </div>
+                                <div>
+                                    @if ($item->type == 'phone')
+                                        <span>{{ $field->country_code }}{{ $field->url }}</span>
+                                    @elseif($item->type == 'username' || $item->type == 'pdf')
+                                        <span>{{ $field->display_text }}</span>
+                                    @elseif($item->type == 'link')
+                                        <span>{{ $field->display_text }}</span>
+                                    @else
+                                        <span>{{ $field->url }}</span>
+                                    @endif
+                                    @if ($item->label_type == 'dropdown' && $field->display_text)
+                                        @if ($item->type == 'phone')
+                                            <p class='m-0' style='font-size: 15px; font-weight:300'>
+                                                {{ ucfirst($field->display_text) }}</p>
+                                        @else
+                                            <p class='m-0' style='font-size: 15px; font-weight:300'>
+                                                {{ $field->display_text }}</p>
+                                        @endif
+                                    @endif
+                                </div>
+                            </a>
+                        </li>
+                    @endforeach
 
-                    @php
-                        $id = $field->social_field_id;
-                        $item = DB::table('fields_inputs')->where('id', $id)->first();
-                        $link ='';
-                        if($item->type == 'link' || $item->type == 'username'){
-                            $link = $field->url;
-                        }elseif ($item->type == 'pdf') {
-                            $link = asset($field->url);
-                        }elseif ($item->type == 'phone') {
-                            $link = 'tel:' . $field->url;
-                        }elseif ($item->type == 'email') {
-                            $link = 'mailto:' . $field->url;
-                        }
-                        // dump($link, $item->type);
-                    @endphp
                     <li>
-                        <a href="{{$link}}" target="_blank" class="d-flex align-items-center social_item">
+                        <a href="#" data-bs-toggle="modal" data-bs-target="#inquiryModal"
+                            class="d-flex align-items-center social_item">
                             <div>
-                                <i class="icon {{$item->icon}}"></i>
+                                <i class="icon fa-solid fa-clipboard-question"></i>
                             </div>
                             <div>
-                                @if ($item->type == 'phone')
-                                   <span>{{ $field->country_code }}{{$field->url}}</span>
-                                @elseif($item->type == 'username' || $item->type == 'pdf')
-                                   <span>{{ $field->display_text }}</span>
-                                @elseif($item->type == 'link')
-                                   <span>{{ $field->display_text }}</span>
-                                @else
-                                   <span>{{$field->url}}</span>
-                                @endif
-                                @if ($item->label_type == 'dropdown' && $field->display_text)
-                                    @if ($item->type == 'phone')
-                                        <p class='m-0' style='font-size: 15px; font-weight:300'>{{ucfirst($field->display_text)}}</p>
-                                    @else
-                                        <p class='m-0' style='font-size: 15px; font-weight:300'>{{$field->display_text}}</p>
-                                    @endif
-                                @endif
+                                <span>Inquiries</span>
+                                <p class='m-0' style='font-size: 15px; font-weight:300'></p>
                             </div>
                         </a>
                     </li>
-                    @endforeach
+                    <!-- Modal -->
+                    <div class="modal fade" id="inquiryModal" tabindex="-1" aria-labelledby="inquiryModalLabel"
+                        aria-hidden="true">
+                        <div class="modal-dialog" style="width: 470px">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="inquiryModalLabel">Inquiries</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                        aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <form id="inquiryForm" action="{{route('user.card.query.submit')}}" method="post">
+                                        @csrf
+                                        <div class="mb-3">
+                                            <label for="name" class="form-label">Name</label>
+                                            <input type="text" name="name" class="form-control" id="name" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="phone" class="form-label">Phone</label>
+                                            <input type="tel" name="phone" class="form-control" id="phone">
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="email" class="form-label">Email address</label>
+                                            <input type="email" name="email" class="form-control" id="email" required>
+                                        </div>
+                                        <input type="hidden" name="vcard_id" value="{{$card->id}}">
+                                        <div class="mb-3">
+                                            <label for="message" class="form-label">Message</label>
+                                            <textarea class="form-control" name="message" id="message" rows="3" required></textarea>
+                                        </div>
+                                    </form>
+                                </div>
+                                <div class="modal-footer text-center">
+                                    <button type="button" class="btn btn-secondary"
+                                        data-bs-dismiss="modal">Close</button>
+                                    <button type="submit" form="inquiryForm" class="btn btn-success">Send Message</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                     {{-- <li>
                         <a href="#" class="d-flex align-items-center social_item">
                             <div>
@@ -226,8 +293,8 @@
             {{-- card button --}}
             <div class="text-center mt-4 mb-4">
                 <button class="card_btn btn btn-primary text-uppercase">
-                    <svg viewBox="0 0 24 24" width="20" height="20" focusable="false" class="chakra-icon css-1f73ss7"
-                        aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" focusable="false"
+                        class="chakra-icon css-1f73ss7" aria-hidden="true">
                         <path
                             d="M7 4.25C7 3.69772 7.44772 3.25 8 3.25C8.55228 3.25 9 3.69772 9 4.25V6.25C9 6.80228 8.55228 7.25 8 7.25C7.44772 7.25 7 6.80228 7 6.25V4.25Z"
                             fill="currentColor"></path>
