@@ -1,9 +1,6 @@
-@php
-    $brandColor = auth()->user()->brand_color ?? '#1f1e1e'; // Default to black if not set
-@endphp
 <style>
     .brand_color {
-        color: {{ $brandColor }};
+        color: #8a2be2;
     }
 </style>
 <aside class="main-sidebar sidebar-dark-primary elevation-4">

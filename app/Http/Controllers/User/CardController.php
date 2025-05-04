@@ -179,9 +179,9 @@ class CardController extends Controller
         ]);
 
         foreach ($requestData as $key => $value) {
-            if (!empty($value)) {
+            // if (!empty($value)) {  //commented for null value (rayhan)
                 session(["card_info.$key" => $value]);
-            }
+            // }
         }
 
         // session([
@@ -225,7 +225,6 @@ class CardController extends Controller
         $selected_color = Session::get('selected_color', '');
         $fields         = Session::get('fields', []);
         // dd($cardData, $cardinfo, $selected_color, $fields);
-        // dd(Session::all());
 
         DB::beginTransaction();
         try {
@@ -507,6 +506,7 @@ class CardController extends Controller
         $selected_color = Session::get('selected_color' , '');
         $fields         = Session::get('fields', []);
         // dd($slug, $cardData, $cardinfo, $selected_color, $fields , session()->all());
+        // dd($cardData,$cardinfo);
 
         $card = Card::where('url_alias', $url)->first();
 
@@ -525,57 +525,57 @@ class CardController extends Controller
                 $card->card_name = $cardData['card_name'];
             }
 
-            if (!empty($cardinfo['prefix'])) {
+            // if (!empty($cardinfo['prefix'])) {
                 $card->prefix = $cardinfo['prefix'];
-            }
+            // }
 
             if (!empty($cardinfo['first_name'])) {
                 $card->first_name = $cardinfo['first_name'];
             }
 
-            if (!empty($cardinfo['middle_name'])) {
+            // if (!empty($cardinfo['middle_name'])) {
                 $card->middle_name = $cardinfo['middle_name'];
-            }
+            // }
 
-            if (!empty($cardinfo['last_name'])) {
+            // if (!empty($cardinfo['last_name'])) {
                 $card->last_name = $cardinfo['last_name'];
-            }
+            // }
 
-            if (!empty($cardinfo['suffix'])) {
+            // if (!empty($cardinfo['suffix'])) {
                 $card->suffix = $cardinfo['suffix'];
-            }
+            // }
 
-            if (!empty($cardinfo['accreditations'])) {
+            // if (!empty($cardinfo['accreditations'])) {
                 $card->accreditations = $cardinfo['accreditations'];
-            }
+            // }
 
-            if (!empty($cardinfo['preferred_name'])) {
+            // if (!empty($cardinfo['preferred_name'])) {
                 $card->preferred_name = $cardinfo['preferred_name'];
-            }
+            // }
 
-            if (!empty($cardinfo['maiden_name'])) {
+            // if (!empty($cardinfo['maiden_name'])) {
                 $card->maiden_name = $cardinfo['maiden_name'];
-            }
+            // }
 
-            if (!empty($cardinfo['pronouns'])) {
+            // if (!empty($cardinfo['pronouns'])) {
                 $card->pronouns = $cardinfo['pronouns'];
-            }
+            // }
 
-            if (!empty($cardinfo['company'])) {
+            // if (!empty($cardinfo['company'])) {
                 $card->company = $cardinfo['company'];
-            }
+            // }
 
-            if (!empty($cardinfo['department'])) {
+            // if (!empty($cardinfo['department'])) {
                 $card->department = $cardinfo['department'];
-            }
+            // }
 
-            if (!empty($cardinfo['title'])) {
+            // if (!empty($cardinfo['title'])) {
                 $card->job_title = $cardinfo['title'];
-            }
+            // }
 
-            if (!empty($cardinfo['headline'])) {
+            // if (!empty($cardinfo['headline'])) {
                 $card->headline = $cardinfo['headline'];
-            }
+            // }
 
 
             if (isset($cardData['profile_image'])) {

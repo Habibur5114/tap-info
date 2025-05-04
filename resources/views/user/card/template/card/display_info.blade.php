@@ -410,8 +410,8 @@
             </div>
             <div class="col-sm-6 col-lg-12 col-xl-6">
                 <div class="form-group">
-                    <label for="firstname" class="form-label">{{__('main.first_name')}}</label>
-                    <input type="text" class="form-control" id="firstname" name="firstname" value="{{ session('card_info.first_name', old('first_name')) }}">
+                    <label for="firstname" class="form-label">{{__('main.first_name')}} <span>*</span> </label>
+                    <input type="text" class="form-control" id="firstname" name="firstname" value="{{ session('card_info.first_name', old('first_name')) }}" required>
                 </div>
             </div>
             <div class="col-sm-6 col-lg-12 col-xl-6">
