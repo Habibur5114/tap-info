@@ -266,7 +266,7 @@ Route::middleware('setLanguage')->group(function () {
             Route::post('update-password', [CustomerController::class, 'updatePassword'])->name('password.change');
             Route::get('/subscription/{id}', [CustomerController::class, 'fetchSubscriptionModal'])->name('subscriptionModal');
             Route::post('/assign-plan', [CustomerController::class, 'assignPricing'])->name('assign.plan');
-            Route::get('{id}/login', CustomerController::class,'authAs')->name('login');
+            Route::get('{id}/login', [CustomerController::class,'authAs'])->name('login');
 
         });
 

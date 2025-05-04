@@ -64,7 +64,7 @@
                                 <div class="col-10 col-lg-3 d-none d-lg-block">
                                     <div class="card bg-white rounded-3 shadow-sm" style="aspect-ratio: 1/1;">
                                         <div class="card-body text-center p-4 d-flex flex-column">
-                                            <img src="https://via.placeholder.com/132x33" alt="Axios logo" class="img-fluid mb-3">
+                                            <img src="{{asset('assets/sponsor.svg')}}" width="100px" alt="Axios logo" class="img-fluid mb-3">
                                             <h4 class="mb-3 flex-grow-1">CardMunch founder gives business card scanning another go</h4>
                                             <a href="#" class="d-inline-flex align-items-center text-decoration-none" style="color: #8a2be2;">
                                                 <span class="me-2">Read more</span>
@@ -80,7 +80,7 @@
                                 <div class="col-10 col-lg-3 d-none d-lg-block">
                                     <div class="card bg-white rounded-3 shadow-sm" style="aspect-ratio: 1/1;">
                                         <div class="card-body text-center p-4 d-flex flex-column">
-                                            <img src="https://via.placeholder.com/63x34" alt="WSJ logo" class="img-fluid mb-3">
+                                            <img src="{{asset('assets/sponsor.svg')}}" width="100px" alt="WSJ logo" class="img-fluid mb-3">
                                             <h4 class="mb-3 flex-grow-1">The Slow Death of the Traditional Business Card</h4>
                                             <a href="#" class="d-inline-flex align-items-center text-decoration-none" style="color: #8a2be2;">
                                                 <span class="me-2">Read more</span>
@@ -96,7 +96,7 @@
                                 <div class="col-10 col-lg-3 d-none d-lg-block">
                                     <div class="card bg-white rounded-3 shadow-sm" style="aspect-ratio: 1/1;">
                                         <div class="card-body text-center p-4 d-flex flex-column">
-                                            <img src="https://via.placeholder.com/50x34" alt="TechCrunch logo" class="img-fluid mb-3">
+                                            <img src="{{asset('assets/sponsor.svg')}}" width="100px" alt="TechCrunch logo" class="img-fluid mb-3">
                                             <h4 class="mb-3 flex-grow-1">CardMunch founder returns with Taponlink</h4>
                                             <a href="#" class="d-inline-flex align-items-center text-decoration-none" style="color: #8a2be2;">
                                                 <span class="me-2">Read more</span>
@@ -112,7 +112,7 @@
                                 <div class="col-10 col-lg-3 d-none d-lg-block">
                                     <div class="card bg-white rounded-3 shadow-sm" style="aspect-ratio: 1/1;">
                                         <div class="card-body text-center p-4 d-flex flex-column">
-                                            <img src="https://via.placeholder.com/50x34" alt="TechCrunch logo" class="img-fluid mb-3">
+                                            <img src="{{asset('assets/sponsor.svg')}}" width="100px" alt="TechCrunch logo" class="img-fluid mb-3">
                                             <h4 class="mb-3 flex-grow-1">CardMunch founder returns with Taponlink</h4>
                                             <a href="#" class="d-inline-flex align-items-center text-decoration-none" style="color: #8a2be2;">
                                                 <span class="me-2">Read more</span>
@@ -128,7 +128,7 @@
                                 <div class="col-10 d-lg-none">
                                     <div class="card bg-white rounded-3 shadow-sm" style="aspect-ratio: 1/1;">
                                         <div class="card-body text-center p-4 d-flex flex-column">
-                                            <img src="https://via.placeholder.com/132x33" alt="Axios logo" class="img-fluid mb-3">
+                                            <img src="{{asset('assets/sponsor.svg')}}" width="100px" alt="Axios logo" class="img-fluid mb-3">
                                             <h4 class="mb-3 flex-grow-1">CardMunch founder gives business card scanning another go</h4>
                                             <a href="#" class="d-inline-flex align-items-center text-decoration-none" style="color: #8a2be2;">
                                                 <span class="me-2">Read more</span>
@@ -149,7 +149,7 @@
                                 <div class="col-10 col-lg-3 d-none d-lg-block">
                                     <div class="card bg-white rounded-3 shadow-sm" style="aspect-ratio: 1/1;">
                                         <div class="card-body text-center p-4 d-flex flex-column">
-                                            <img src="https://via.placeholder.com/132x33" alt="Forbes logo" class="img-fluid mb-3">
+                                            <img src="{{asset('assets/sponsor.svg')}}" width="100px" alt="Forbes logo" class="img-fluid mb-3">
                                             <h4 class="mb-3 flex-grow-1">Digital Business Cards Are Changing Networking</h4>
                                             <a href="#" class="d-inline-flex align-items-center text-decoration-none" style="color: #8a2be2;">
                                                 <span class="me-2">Read more</span>
@@ -165,7 +165,7 @@
                                 <div class="col-10 col-lg-3 d-none d-lg-block">
                                     <div class="card bg-white rounded-3 shadow-sm" style="aspect-ratio: 1/1;">
                                         <div class="card-body text-center p-4 d-flex flex-column">
-                                            <img src="https://via.placeholder.com/63x34" alt="Bloomberg logo" class="img-fluid mb-3">
+                                            <img src="{{asset('assets/sponsor.svg')}}" width="100px" alt="Bloomberg logo" class="img-fluid mb-3">
                                             <h4 class="mb-3 flex-grow-1">The Future of Professional Networking</h4>
                                             <a href="#" class="d-inline-flex align-items-center text-decoration-none" style="color: #8a2be2;">
                                                 <span class="me-2">Read more</span>
@@ -181,7 +181,7 @@
                                 <div class="col-10 col-lg-3 d-none d-lg-block">
                                     <div class="card bg-white rounded-3 shadow-sm" style="aspect-ratio: 1/1;">
                                         <div class="card-body text-center p-4 d-flex flex-column">
-                                            <img src="https://via.placeholder.com/50x34" alt="Inc logo" class="img-fluid mb-3">
+                                            <img src="{{asset('assets/sponsor.svg')}}" width="100px" alt="Inc logo" class="img-fluid mb-3">
                                             <h4 class="mb-3 flex-grow-1">Why Paper Business Cards Are Becoming Obsolete</h4>
                                             <a href="#" class="d-inline-flex align-items-center text-decoration-none" style="color: #8a2be2;">
                                                 <span class="me-2">Read more</span>
@@ -197,7 +197,7 @@
                                 <div class="col-10 col-lg-3 d-none d-lg-block">
                                     <div class="card bg-white rounded-3 shadow-sm" style="aspect-ratio: 1/1;">
                                         <div class="card-body text-center p-4 d-flex flex-column">
-                                            <img src="https://via.placeholder.com/50x34" alt="Inc logo" class="img-fluid mb-3">
+                                            <img src="{{asset('assets/sponsor.svg')}}" width="100px" alt="Inc logo" class="img-fluid mb-3">
                                             <h4 class="mb-3 flex-grow-1">Why Paper Business Cards Are Becoming Obsolete</h4>
                                             <a href="#" class="d-inline-flex align-items-center text-decoration-none" style="color: #8a2be2;">
                                                 <span class="me-2">Read more</span>
@@ -213,7 +213,7 @@
                                 <div class="col-10 d-lg-none">
                                     <div class="card bg-white rounded-3 shadow-sm" style="aspect-ratio: 1/1;">
                                         <div class="card-body text-center p-4 d-flex flex-column">
-                                            <img src="https://via.placeholder.com/132x33" alt="Forbes logo" class="img-fluid mb-3">
+                                            <img src="{{asset('assets/sponsor.svg')}}" width="100px" alt="Forbes logo" class="img-fluid mb-3">
                                             <h4 class="mb-3 flex-grow-1">Digital Business Cards Are Changing Networking</h4>
                                             <a href="#" class="d-inline-flex align-items-center text-decoration-none" style="color: #8a2be2;">
                                                 <span class="me-2">Read more</span>

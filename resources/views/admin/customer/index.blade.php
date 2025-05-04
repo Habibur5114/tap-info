@@ -145,7 +145,16 @@
                                                                 {{ __('main.actions') }}
                                                             </button>
                                                             <div class="dropdown-menu">
-                                                                @if (Auth::user()->can('admin.card.index'))
+                                                                @if (Auth::user()->can('admin.customer.view'))
+                                                                    <a href="{{ route('admin.customer.login', $row->id) }}"
+                                                                        class="login  dropdown-item"
+                                                                        data-id="{{ $row->id }}"
+                                                                        title="{{ __('main.login_as_customer') }}">
+                                                                        <i class="fa-solid fa-right-to-bracket"></i>
+                                                                        {{ __('main.login_as_customer') }}
+                                                                    </a>
+                                                                @endif
+                                                                @if (Auth::user()->can('admin.card.view'))
                                                                     <a href="{{ route('admin.card.index', ['user_id' => $row->id]) }}"
                                                                         class="cards  dropdown-item"
                                                                         data-id="{{ $row->id }}"

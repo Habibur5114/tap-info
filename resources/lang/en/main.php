@@ -844,6 +844,7 @@ return [
     'change_the_logo_inside_the_qr'=>'Change the logo inside the QR code of your cards.',
     'add_category_image'=>'Add category image',
     'edit_category_image'=>'Edit category image',
+    'login_as_customer'=>'Login as Customer',
 
 
 
