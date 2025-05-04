@@ -1,3 +1,18 @@
+<style>
+    .brand_color {
+        color: #8a2be2;
+    }
+    
+    /* For inactive nav items */
+    .nav-link:not(.active) .nav-icon {
+        stroke: #8a2be2;
+    }
+    
+    /* For active nav items (optional - if you want to style active differently) */
+    .nav-link.active .nav-icon {
+        stroke: white !important; /* or any other color you prefer */
+    }
+</style>
 <aside class="main-sidebar sidebar-dark-primary elevation-4">
     <div class="text-center bg-white py-1" style="border-bottom: 1px solid #dee2e6;">
         <a href="{{ route('admin.dashboard') }}">

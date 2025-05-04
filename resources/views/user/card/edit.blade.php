@@ -630,7 +630,6 @@
                 const middleName = $('#middlename').val();
                 const lastName = $('#lastname').val();
                 const suffix = $('#suffix').val();
-                console.log(suffix);
                 const maidenName = $('#maidenName').val();
                 const accreditations = $('#accreditations').val();
                 const preferredName = $('#preferredname').val();
@@ -681,7 +680,6 @@
                         _token: $('meta[name="csrf-token"]').attr('content')
                     },
                     success: function(response) {
-                        console.log(response);
                         console.log('Card information stored in session:', response.message);
                     },
                     error: function(xhr, status, error) {
