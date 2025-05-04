@@ -1,5 +1,5 @@
 @php
-    $brandColor = auth()->user()->brand_color ?? ''; // Default to black if not set
+    $brandColor = auth()->user()->brand_color ?? '#1f1e1e'; // Default to black if not set
 @endphp
 <style>
     .brand_color {
