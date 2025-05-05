@@ -940,7 +940,7 @@ hr.divider {
 .modal-footer {
     background: rgb(250 250 250);
     display: flex;
-    justify-content: space-between;
+    justify-content: end;
 }
 
 .modal-footer .btn-white {

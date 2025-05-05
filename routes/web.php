@@ -23,6 +23,7 @@ use App\Http\Controllers\User\CustomerOrderController;
 use App\Http\Controllers\User\EmailSignaturesController;
 use App\Http\Controllers\User\OnboardingController;
 use App\Http\Controllers\User\PaymentController;
+use App\Http\Controllers\User\StoreController;
 use App\Http\Controllers\User\SubscriptionController;
 use App\Http\Controllers\User\SupportController;
 use App\Http\Controllers\User\TransactionController;
@@ -253,6 +254,15 @@ Route::middleware('setLanguage')->group(function () {
             Route::group(['as' => 'analytics.', 'prefix' => 'analytics'], function () {
                 Route::get('/', [CardController::class, 'analytics'])->name('index');
             });
+
+            // store
+
+
+            Route::group(['as' => 'mystore.', 'prefix' => 'mystore'], function () {
+                Route::get('/{id?}', [StoreController::class, 'index'])->name('index');
+                Route::get('/store', [StoreController::class, 'store'])->name('store');
+            });
+
 
             Route::post('/process-payment', [PaymentController::class, 'processPayment'])->name('process.payment');
             Route::get('/payment-paypalsuccess', [PaymentController::class, 'paypalSuccess'])->name('payment.paypalSuccess');
