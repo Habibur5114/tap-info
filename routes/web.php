@@ -199,7 +199,8 @@ Route::middleware('setLanguage')->group(function () {
 
                 Route::get('/vcard/claim/{vcard}', [CardController::class, 'getPreview'])->withoutMiddleware('card_check')->name('preview');
 
-                Route::post('inqueries/{id}', [CardController::class, 'inquiries'])->name('inquiries');
+                Route::get('inquiries/{id}', [CardController::class, 'inquiries'])->name('inquiries');
+                Route::get('destroy-inquery/{id}', [CardController::class, 'destroyInquery'])->name('destroyInquery');
 
 
 

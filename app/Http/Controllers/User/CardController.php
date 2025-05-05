@@ -885,7 +885,7 @@ class CardController extends Controller
     {
         // dd($request->all());
 
-        // $vcard = Card::where('id', $request->vcard_id)->first();
+        $vcard = Card::where('id', $request->vcard_id)->first();
 
         // if (Auth::check()) {
         //     if ($vcard->user_id == Auth::user()->id) {
@@ -917,23 +917,23 @@ class CardController extends Controller
             $inquiry->message        = $request->message;
             $inquiry->save();
 
-            // $data = [];
-            // $data = [
-            //     'greeting'    => 'Hello,',
-            //     'body' => 'A user sent a contact message to your vcard - <a href="' . route('card.preview', $vcard->url_alias) . '">' . $vcard->url_alias . '</a>. Please review and respond to the user\'s query as soon as possible.',
-            //     'name'        => 'User name- ' . $request->name,
-            //     'email'       => 'User email- ' . $request->email,
-            //     'phone'       => 'User phone- ' . $request->phone,
-            //     'link'        => route('user.contact.index'),
-            //     'msg'         => 'Click here to navigate to the query',
-            //     'thanks'      => 'Thank you and stay with ' . ' ' . config('app.name'),
-            //     'site_url'    => route('home'),
-            //     'footer'      => '0',
-            //     'site_name'   => config('app.name'),
-            //     'copyright'   => ' © ' . ' ' . Carbon::now()->format('Y') . config('app.name') . ' ' . 'All rights reserved.',
-            // ];
+            $data = [];
+            $data = [
+                'greeting'    => 'Hello,',
+                'body' => 'A user sent a contact message to your vcard - <a href="' . route('card.preview', $vcard->url_alias) . '">' . $vcard->url_alias . '</a>. Please review and respond to the user\'s query as soon as possible.',
+                'name'        => 'User name- ' . $request->name,
+                'email'       => 'User email- ' . $request->email,
+                'phone'       => 'User phone- ' . $request->phone,
+                'link'        => route('user.card.inquiries',$vcard->id),
+                'msg'         => 'Click here to navigate to the query',
+                'thanks'      => 'Thank you and stay with ' . ' ' . config('app.name'),
+                'site_url'    => route('home'),
+                'footer'      => '0',
+                'site_name'   => config('app.name'),
+                'copyright'   => ' © ' . ' ' . Carbon::now()->format('Y') . config('app.name') . ' ' . 'All rights reserved.',
+            ];
 
-            // Mail::to($vcard->user->email)->send(new VcardContact($data));
+            Mail::to($vcard->user->email)->send(new VcardContact($data));
         } catch (\Exception $e) {
             dd($e->getMessage());
             DB::rollback();
@@ -949,9 +949,26 @@ class CardController extends Controller
     public function inquiries($id)
     {
         $title = __('main.inquiries');
-        $inquiry = Inquiry::where('vcard_id', $id)->first();
-        dd($inquiry);
-        return view('user.card.index', compact('title', 'cards'));
+        $inquiries = Inquiry::where('vcard_id', $id)->latest()->get();
+        // dd($inquiry);
+        return view('user.card.inquiries.index', compact('title', 'inquiries'));
+    }
+
+    public function destroyInquery($id)
+    {
+
+        try {
+            $inquiry = Inquiry::find($id);
+
+            $inquiry->delete();
+
+            Toastr::success(__('Inquiry deleted successfully'), __('Success'), ["positionClass" => "toast-top-right"]);
+            return redirect()->back();
+
+        } catch (\Throwable $e) {
+            Toastr::error(__('main.create_error'), __('Error'), ["positionClass" => "toast-top-right"]);
+            return redirect()->back();
+        }
     }
 
 }

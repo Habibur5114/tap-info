@@ -151,8 +151,39 @@
             opacity: 0.6;
             /* Make the link appear disabled */
         }
+
+        .inquery_badge {
+            position: absolute;
+            top: 5px;
+            right: 105px;
+            background-color: red;
+            color: white;
+            padding: 2px 6px;
+            font-size: 12px;
+            border-radius: 50%;
+            font-weight: bold;
+            line-height: 1;
+        }
+
+        @media screen and (max-width:1200px) {
+            .inquery_badge {
+                position: absolute;
+                top: 228px;
+                right: 70px;
+                background-color: red;
+                color: white;
+                padding: 2px 2px;
+                font-size: 10px;
+                border-radius: 50%;
+                font-weight: bold;
+                line-height: 1;
+            }
+        }
     </style>
 @endpush
+@php
+    $inquiryCount = \App\Models\Inquiry::where('vcard_id', $card->id)->count();
+@endphp
 
 
 @section('content')
@@ -245,10 +276,14 @@
                                                 <img src="{{ asset('assets/images/icons/email-signature.svg') }}"
                                                     alt="Email Signature">
                                             </button>
-                                            <a href="{{route('user.card.inquiries',$card->id)}}" style="width: 100px" class="btn btn-outline-light" data-toggle="tooltip"
-                                                data-placement="bottom" data-html="true" title="Inquiries">
-                                                Inquiruies
-                                                 {{-- <span class="badge badge-warning inquery_badge">5</span> --}}
+
+                                            <a href="{{ route('user.card.inquiries', $card->id) }}" style="width: 100px"
+                                                class="btn btn-outline-light" data-toggle="tooltip"
+                                                data-placement="bottom" data-html="true" title="inquiries">
+                                                {{ __('main.inquiries') }}
+                                                @if ($inquiryCount > 0)
+                                                    <span class="inquery_badge">{{ $inquiryCount }}</span>
+                                                @endif
                                             </a>
 
                                             <a href="{{ route('user.card.edit', $card->url_alias) }}"
@@ -314,6 +349,14 @@
                                                         alt="Email Signature">
                                                     <span>{{ __('main.email_signature') }}</span>
                                                 </button>
+                                                <a href="{{ route('user.card.inquiries', $card->id) }}"
+                                                    class="dropdown-item">
+                                                    <i class="fa-solid fa-clipboard-question px-1 mr-2"></i>
+                                                    <span>{{ __('main.inquiries') }}</span>
+                                                    @if ($inquiryCount > 0)
+                                                        <span class="inquery_badge">{{ $inquiryCount }}</span>
+                                                    @endif
+                                                </a>
                                                 <a href="#" class="dropdown-item">
                                                     <svg class="mr-2" xmlns="http://www.w3.org/2000/svg" width="16"
                                                         height="16" viewBox="0 0 24 24" fill="none"
@@ -323,7 +366,7 @@
                                                             d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" />
                                                         <path d="m15 5 4 4" />
                                                     </svg>
-                                                    <span>{{ __('main.‍edit') }}</span>
+                                                    <span>{{ __('main.edit') }}</span>
                                                 </a>
                                             </div>
                                         </div>
@@ -605,7 +648,8 @@
                                                                     </div>
                                                                 </div>
                                                                 <div class="">
-                                                                    <a href="#" class="app_btn mr-2" onclick="showComingSoon(event)">
+                                                                    <a href="#" class="app_btn mr-2"
+                                                                        onclick="showComingSoon(event)">
                                                                         <svg viewBox="0 0 24 24" width="12"
                                                                             focusable="false"
                                                                             class="chakra-icon css-onkibi"
@@ -621,7 +665,8 @@
                                                                         </svg>
                                                                         {{ __('main.app_store') }}
                                                                     </a>
-                                                                    <a href="#" class="app_btn" onclick="showComingSoon(event)">
+                                                                    <a href="#" class="app_btn"
+                                                                        onclick="showComingSoon(event)">
                                                                         <svg viewBox="0 0 24 24" width="12"
                                                                             focusable="false"
                                                                             class="chakra-icon css-onkibi"

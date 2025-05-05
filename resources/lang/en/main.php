@@ -845,6 +845,7 @@ return [
     'add_category_image'=>'Add category image',
     'edit_category_image'=>'Edit category image',
     'login_as_customer'=>'Login as Customer',
+    'inquiries'=>'Inquiries',
 
 
 
