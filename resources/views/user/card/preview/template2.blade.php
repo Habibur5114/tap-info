@@ -1,15 +1,48 @@
 @extends('user.card.preview.app')
 
 @section('title')
+    <title>Taponlink|Cards2</title>
 @endsection
 
 @section('meta')
+    <meta name="description" content="{{ $card->meta_description }}">
+    <meta name="keywords" content="{{ $card->meta_keyword }}">
+    <!-- Open Graph / Social Media Meta Tags (optional but recommended) -->
+    <meta property="og:title" content="{{ $card->meta_title }}">
+    <meta property="og:description" content="{{ $card->meta_description }}">
 @endsection
+
+@php
+    $qr_color = $card->vcardQr->color ?? '#000000';
+    $qr_background_color = $card->vcardQr->bg_color ?? '#ffffff';
+    $qr_style = $card->vcardQr->style ?? 'square';
+    $qr_eye_style = $card->vcardQr->eye_style ?? 'square';
+    function hexToRgb($hex)
+    {
+        // Remove the "#" if present
+        $hex = ltrim($hex, '#');
+
+        // If shorthand (e.g. "f00"), expand it to "ff0000"
+        if (strlen($hex) === 3) {
+            $hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
+        }
+
+        // Convert to RGB
+        $r = hexdec(substr($hex, 0, 2));
+        $g = hexdec(substr($hex, 2, 2));
+        $b = hexdec(substr($hex, 4, 2));
+
+        return [$r, $g, $b];
+    }
+
+    [$r, $g, $b] = hexToRgb($qr_color); //qr color
+    [$br, $bg, $bb] = hexToRgb($qr_background_color); //qr background color
+@endphp
 
 @push('style')
     <style>
         :root {
-            --bg-primary: {{$card->card_color}};
+            --bg-primary: {{ $card->card_color }};
         }
     </style>
     <link rel="stylesheet" href="{{ asset('assets/css/card_preview.css') }}">
@@ -59,34 +92,36 @@
     <div class="card_template">
         <div class="card_preview m-3 overflow-hidden">
             <div class="position-relative bg-white">
-                <div class="morder_card cover_photo" style="{{!$card->cover_image ? 'height: 350px' : ''}}">
-                    <img src="{{ asset($card->cover_image )}}" class="img-fluid w-100" alt="">
+                <div class="morder_card cover_photo" style="{{ !$card->cover_image ? 'height: 350px' : '' }}">
+                    <img src="{{ asset($card->cover_image) }}" class="img-fluid w-100" alt="">
                 </div>
                 <div class="logo morder_card_logo position-relative">
-                    <img src="{{$card->profile_image ? asset($card->profile_image) : asset('assets/images/user.jpg')}}" alt="">
+                    <img src="{{ $card->profile_image ? asset($card->profile_image) : asset('assets/images/user.jpg') }}"
+                        alt="">
                 </div>
             </div>
             <div class="p-3 bg-white">
                 <div class="card_info mb-4">
                     <h2 class="preview__name">
-                        {{$card->prefix}} {{$card->first_name}} {{$card->middle_name}} {{$card->last_name}} {{$card->suffix}}
+                        {{ $card->prefix }} {{ $card->first_name }} {{ $card->middle_name }} {{ $card->last_name }}
+                        {{ $card->suffix }}
                         @if ($card->maiden_name)
-                            <span class="maiden-name">({{$card->maiden_name}})</span>
+                            <span class="maiden-name">({{ $card->maiden_name }})</span>
                         @endif
                         @if ($card->accreditations)
-                            <small>{{$card->accreditations}}</small>
+                            <small>{{ $card->accreditations }}</small>
                         @endif
                     </h2>
-                    <h5 class="preview__title">{{$card->job_title}}</h5>
-                    <h4 class="preview__department">{{$card->department}}</h4>
+                    <h5 class="preview__title">{{ $card->job_title }}</h5>
+                    <h4 class="preview__department">{{ $card->department }}</h4>
                     <h6 class="preview__company">
-                        <em>{{$card->company}}</em>
+                        <em>{{ $card->company }}</em>
                     </h6>
 
                 </div>
                 <div class="mb-2">
                     <div class="headline mb-4 preview__headline" id="preview_headline">
-                        {{$card->headline}}
+                        {{ $card->headline }}
                     </div>
                     @if ($card->preferred_name || $card->pronouns)
                         <div class="goes_by_info">
@@ -98,9 +133,10 @@
                                     </path>
                                 </svg>
                                 <span class="goes_by">Goes by </span>
-                                <span class="preferred_name preview__preferred__name" id="preview_preferred_name">{{$card->preferred_name}}</span>
+                                <span class="preferred_name preview__preferred__name"
+                                    id="preview_preferred_name">{{ $card->preferred_name }}</span>
                                 <span class="pronouns_name preview__pronouns__name" id="preview_pronouns_name">
-                                    <em>({{$card->pronouns}})</em>
+                                    <em>({{ $card->pronouns }})</em>
                                 </span>
                             </div>
                         </div>
@@ -109,49 +145,131 @@
             </div>
             <div class="social_links bg-white">
                 <ul class="m-0 pl-0">
-                    @foreach($card->vcardSocials as $fieldCounter => $field)
-
-                    @php
-                        $id = $field->social_field_id;
-                        $item = DB::table('fields_inputs')->where('id', $id)->first();
-                        $link ='';
-                        if($item->type == 'link' || $item->type == 'username'){
-                            $link = $field->url;
-                        }elseif ($item->type == 'pdf') {
-                            $link = asset($field->url);
-                        }elseif ($item->type == 'phone') {
-                            $link = 'tel:' . $field->url;
-                        }elseif ($item->type == 'email') {
-                            $link = 'mailto:' . $field->url;
-                        }
-                        // dump($link, $item->type);
-                    @endphp
+                    @foreach ($card->vcardSocials as $fieldCounter => $field)
+                        @php
+                            $id = $field->social_field_id;
+                            $item = DB::table('fields_inputs')->where('id', $id)->first();
+                            $link = '';
+                            if ($item->type == 'link' || $item->type == 'username') {
+                                $link = $field->url;
+                            } elseif ($item->type == 'pdf') {
+                                $link = asset($field->url);
+                            } elseif ($item->type == 'phone') {
+                                $link = 'tel:' . $field->url;
+                            } elseif ($item->type == 'email') {
+                                $link = 'mailto:' . $field->url;
+                            }
+                            // dump($link, $item->type);
+                        @endphp
+                        <li>
+                            <a href="{{ $link }}" target="_blank" class="d-flex align-items-center social_item">
+                                <div>
+                                    <i class="icon {{ $item->icon }}"></i>
+                                </div>
+                                <div>
+                                    @if ($item->type == 'phone')
+                                        <span>{{ $field->country_code }}{{ $field->url }}</span>
+                                    @elseif($item->type == 'username' || $item->type == 'pdf')
+                                        <span>{{ $field->display_text }}</span>
+                                    @elseif($item->type == 'link')
+                                        <span>{{ $field->display_text }}</span>
+                                    @else
+                                        <span>{{ $field->url }}</span>
+                                    @endif
+                                    @if ($item->label_type == 'dropdown' && $field->display_text)
+                                        @if ($item->type == 'phone')
+                                            <p class='m-0' style='font-size: 15px; font-weight:300'>
+                                                {{ ucfirst($field->display_text) }}</p>
+                                        @else
+                                            <p class='m-0' style='font-size: 15px; font-weight:300'>
+                                                {{ $field->display_text }}</p>
+                                        @endif
+                                    @endif
+                                </div>
+                            </a>
+                        </li>
+                    @endforeach
                     <li>
-                        <a href="{{$link}}" target="_blank" class="d-flex align-items-center social_item">
+                        <a href="#" data-bs-toggle="modal" data-bs-target="#inquiryModal"
+                            class="d-flex align-items-center social_item">
                             <div>
-                                <i class="icon {{$item->icon}}"></i>
+                                <i class="icon fa-solid fa-clipboard-question"></i>
                             </div>
                             <div>
-                                @if ($item->type == 'phone')
-                                   <span>{{ $field->country_code }}{{$field->url}}</span>
-                                @elseif($item->type == 'username' || $item->type == 'pdf')
-                                   <span>{{ $field->display_text }}</span>
-                                @elseif($item->type == 'link')
-                                   <span>{{ $field->display_text }}</span>
-                                @else
-                                   <span>{{$field->url}}</span>
-                                @endif
-                                @if ($item->label_type == 'dropdown' && $field->display_text)
-                                    @if ($item->type == 'phone')
-                                        <p class='m-0' style='font-size: 15px; font-weight:300'>{{ucfirst($field->display_text)}}</p>
-                                    @else
-                                        <p class='m-0' style='font-size: 15px; font-weight:300'>{{$field->display_text}}</p>
-                                    @endif
-                                @endif
+                                <span>Inquiries</span>
+                                <p class='m-0' style='font-size: 15px; font-weight:300'></p>
                             </div>
                         </a>
                     </li>
-                    @endforeach
+                    <!-- Modal -->
+                    <div class="modal fade" id="inquiryModal" tabindex="-1" aria-labelledby="inquiryModalLabel"
+                        aria-hidden="true">
+                        <div class="modal-dialog" style="width: 470px">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="inquiryModalLabel">Inquiries</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                        aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <form id="inquiryForm" action="{{ route('user.card.query.submit') }}" method="post">
+                                        @csrf
+                                        <div class="mb-3">
+                                            <label for="name" class="form-label">Name</label>
+                                            <input type="text" name="name" class="form-control" id="name"
+                                                required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="phone" class="form-label">Phone</label>
+                                            <input type="tel" name="phone" class="form-control" id="phone">
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="email" class="form-label">Email address</label>
+                                            <input type="email" name="email" class="form-control" id="email"
+                                                required>
+                                        </div>
+                                        <input type="hidden" name="vcard_id" value="{{ $card->id }}">
+                                        <div class="mb-3">
+                                            <label for="message" class="form-label">Message</label>
+                                            <textarea class="form-control" name="message" id="message" rows="3" required></textarea>
+                                        </div>
+                                        <div class="col-12 mb-3 mt-2">
+                                            <div class="form-check">
+                                                <input type="checkbox" name="term_policy_check" class="form-check-input"
+                                                    id="privacyPolicyCheckbox" placeholder="" required="">
+                                                <label class="form-check-label fs-small primaryfontColor"
+                                                    for="privacyPolicyCheckbox" style="  color : #000 !important  ">
+                                                    By contacting us, you agree to our <a
+                                                        href="{{ route('frontend.terms-condition') }}" target="_blank"
+                                                        class="text-decoration-underline link-info primaryfontColor"
+                                                        style="font-size: 13px;  color : #000 !important  ">Terms &amp;
+                                                        Conditions</a>
+                                                    &amp;
+                                                    <a href="{{ route('frontend.privacy-policy') }}" target="_blank"
+                                                        class="text-decoration-underline link-info primaryfontColor"
+                                                        style="font-size: 13px;  color : #000 !important  ">Privacy
+                                                        Policy</a>
+                                                    <span>.</span> <span class="text-danger">*</span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                        @if ($setting->google_recaptcha3 == '1')
+                                            <div>
+                                                <input type="hidden" name="g-recaptcha-response"
+                                                    id="g-recaptcha-response">
+                                            </div>
+                                        @endif
+                                    </form>
+                                </div>
+                                <div class="modal-footer text-center">
+                                    <button type="button" class="btn btn-secondary"
+                                        data-bs-dismiss="modal">Close</button>
+                                    <button type="submit" form="inquiryForm" class="btn btn-success">Send
+                                        Message</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                     {{-- <li>
                         <a href="#" class="d-flex align-items-center social_item">
                             <div>
@@ -224,14 +342,32 @@
                     </li> --}}
                 </ul>
             </div>
+
+            <div class="container my-5">
+                <div class="row justify-content-center">
+                    <div class="col-lg-12 col-md-12 col-sm-10">
+                        <div class="card shadow-sm border-0">
+                            <div class="card-body p-4 text-center">
+                                <h2 class="card-title mb-4">QR Code</h2>
+
+                                <div class="qr-container position-relative d-inline-block mt-3">
+                                    <!-- QR Code SVG -->
+                                    {!! QrCode::size(180)->style($qr_style)->eye($qr_eye_style)->color($r, $g, $b)->backgroundColor($br, $bg, $bb)->generate(route('card.preview', $card->url_alias)) !!}
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
 
         <div class="fixed-bottom z-3">
             {{-- card button --}}
             <div class="text-center mt-4 mb-4">
                 <button class="card_btn btn btn-primary text-uppercase">
-                    <svg viewBox="0 0 24 24" width="20" height="20" focusable="false" class="chakra-icon css-1f73ss7"
-                        aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" focusable="false"
+                        class="chakra-icon css-1f73ss7" aria-hidden="true">
                         <path
                             d="M7 4.25C7 3.69772 7.44772 3.25 8 3.25C8.55228 3.25 9 3.69772 9 4.25V6.25C9 6.80228 8.55228 7.25 8 7.25C7.44772 7.25 7 6.80228 7 6.25V4.25Z"
                             fill="currentColor"></path>
@@ -255,4 +391,19 @@
     </div>
 @endsection
 @push('script')
+    @if ($setting->google_recaptcha3 == '1')
+        <script src="https://www.google.com/recaptcha/api.js?render={{ $setting->recaptcha_site_key }}"></script>
+        <script>
+            grecaptcha.ready(function() {
+                console.log("reCAPTCHA is ready");
+                grecaptcha.execute('{{ $setting->recaptcha_site_key }}', {
+                    action: 'submit'
+                }).then(function(token) {
+                    document.getElementById('g-recaptcha-response').value = token;
+                }).catch(function(error) {
+                    console.error("reCAPTCHA execution error:", error);
+                });
+            });
+        </script>
+    @endif
 @endpush

@@ -846,6 +846,9 @@ return [
     'edit_category_image'=>'Edit category image',
     'login_as_customer'=>'Login as Customer',
     'inquiries'=>'Inquiries',
+    'appointment'=>'Appointment',
+    'affiliations'=>'Affiliations',
+    'view_appointment'=>'View Appointment',
 
 
 

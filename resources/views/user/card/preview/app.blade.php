@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+
 <head>
     <title>@yield('title')</title>
 
@@ -10,8 +11,8 @@
     <meta name="author" content="dhakasoftwares">
     <meta property="fb:app_id" content="{{ '100087492087217' }}" />
     <meta name="robots" content="index,follow">
-    <meta name="Developed By" content="Arobil Limited" />
-    <meta name="Developer" content="Md. Shakib Hossain Rijon" />
+    <meta name="Developed By" content="Dhaka Softwares" />
+    <meta name="Developer" content="Md. Shakib Hossain Rijon,Sajid Rayhan" />
     <meta property="og:image:width" content="700" />
     <meta property="og:image:height" content="400" />
     <meta property="og:site_name" content="{{ $setting->site_name ?? 'Taponlink' }}" />
@@ -30,13 +31,15 @@
     <!-- favicon -->
     <link rel="icon" href="{{ asset($setting->favicon) }}">
     <!-- google fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap"
+        rel="stylesheet">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <!-- css -->
     <link rel="stylesheet" href="{{ asset('assets/css/bootstrap.min.css') }}">
     {{-- toastr style  --}}
-    <link rel="stylesheet" href="{{asset('massage/toastr/toastr.css')}}">
+    <link rel="stylesheet" href="{{ asset('massage/toastr/toastr.css') }}">
 
     {{-- custom style  --}}
     @stack('style')
@@ -49,17 +52,20 @@
     @yield('content')
 
 
+    @if (!empty($card->google_analytics))
+        {!! $card->google_analytics !!}
+    @endif
     {{-- javascript  --}}
     <script src="{{ asset('assets/js/jquery.min.js') }}"></script>
     <script src="{{ asset('assets/js/bootstrap.min.js') }}"></script>
-    <script src="{{asset('massage/toastr/toastr.js')}}"></script>
-        {!! Toastr::message() !!}
+    <script src="{{ asset('massage/toastr/toastr.js') }}"></script>
+    {!! Toastr::message() !!}
     <script>
         @if ($errors->any())
             @foreach ($errors->all() as $error)
-                toastr.error('{{ $error }}','Error',{
-                    closeButton:true,
-                    progressBar:true,
+                toastr.error('{{ $error }}', 'Error', {
+                    closeButton: true,
+                    progressBar: true,
                 });
             @endforeach
         @endif

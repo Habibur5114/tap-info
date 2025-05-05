@@ -183,6 +183,30 @@
 @endpush
 @php
     $inquiryCount = \App\Models\Inquiry::where('vcard_id', $card->id)->count();
+    $qr_color = $card->vcardQr->color ?? '#000000';
+    $qr_background_color = $card->vcardQr->bg_color ?? '#ffffff';
+    $qr_style = $card->vcardQr->style ?? 'square';
+    $qr_eye_style = $card->vcardQr->eye_style ?? 'square';
+    function hexToRgb($hex)
+    {
+        // Remove the "#" if present
+        $hex = ltrim($hex, '#');
+
+        // If shorthand (e.g. "f00"), expand it to "ff0000"
+        if (strlen($hex) === 3) {
+            $hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
+        }
+
+        // Convert to RGB
+        $r = hexdec(substr($hex, 0, 2));
+        $g = hexdec(substr($hex, 2, 2));
+        $b = hexdec(substr($hex, 4, 2));
+
+        return [$r, $g, $b];
+    }
+
+    [$r, $g, $b] = hexToRgb($qr_color); //qr color
+    [$br, $bg, $bb] = hexToRgb($qr_background_color); //qr background color
 @endphp
 
 
@@ -496,7 +520,7 @@
                                                             </div> --}}
                                                     </div>
                                                 </div>
-                                                <div class="col-xl-4 mb-3">
+                                                <div class="col-xl-2 mb-3">
                                                     <div
                                                         class="analytics_card border card h-100 shadow-none border-light p-3 rounded">
                                                         <div class="grid_h">
@@ -504,6 +528,25 @@
                                                             <a href="{{ route('user.dashboard') }}"
                                                                 class="view_all_analytics d-flex align-items-center">
                                                                 <span>{{ __('main.go_to_dashbaord') }}</span>
+                                                                <svg class="ml-2" viewBox="0 0 24 24" width="16"
+                                                                    height="16" focusable="false"
+                                                                    class="chakra-icon css-1j5r502">
+                                                                    <path fill="currentColor"
+                                                                        d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z">
+                                                                    </path>
+                                                                </svg>
+                                                            </a>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-xl-2 mb-3">
+                                                    <div
+                                                        class="analytics_card border card h-100 shadow-none border-light p-3 rounded">
+                                                        <div class="grid_h">
+                                                            <div class="name">{{ __('main.appointment') }}</div>
+                                                            <a href="#"
+                                                                class="view_all_analytics d-flex align-items-center">
+                                                                <span>{{ __('main.view_appointment') }}</span>
                                                                 <svg class="ml-2" viewBox="0 0 24 24" width="16"
                                                                     height="16" focusable="false"
                                                                     class="chakra-icon css-1j5r502">
@@ -526,7 +569,9 @@
                                                             id="qrCodeContainer">
                                                             <a href="{{ route('card.preview', $card->url_alias) }}"
                                                                 target="_blank">
-                                                                {!! QrCode::size(180)->generate(route('card.preview', $card->url_alias)) !!}
+                                                                {!! QrCode::size(180)->style($qr_style)->eye($qr_eye_style)->color($r, $g, $b)->backgroundColor($br, $bg, $bb)->generate(route('card.preview', $card->url_alias)) !!}
+
+
 
                                                             </a>
                                                         </div>

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\User;
 
+use App\Models\Setting;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
@@ -26,6 +27,8 @@ use Illuminate\Support\Facades\Session;
 use Illuminate\Validation\Rule;
 use Barryvdh\DomPDF\Facade;
 use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 
 class CardController extends Controller
 {
@@ -59,7 +62,8 @@ class CardController extends Controller
         return view('user.card.create', compact('title', 'sections'));
     }
 
-    public function uploadFile(Request $request) {
+    public function uploadFile(Request $request)
+    {
         if ($request->hasFile('file')) {
             $file = $request->file('file');
             $directory = public_path('uploads/cards/pdf-files');
@@ -113,7 +117,7 @@ class CardController extends Controller
 
         if ($request->card_shape) {
             session([
-                'card.card_shape'   =>  $selectedCardShape ,
+                'card.card_shape' => $selectedCardShape,
             ]);
         }
         if ($request->filled('image_data') && $request->filled('image_type')) {
@@ -180,7 +184,7 @@ class CardController extends Controller
 
         foreach ($requestData as $key => $value) {
             // if (!empty($value)) {  //commented for null value (rayhan)
-                session(["card_info.$key" => $value]);
+            session(["card_info.$key" => $value]);
             // }
         }
 
@@ -200,7 +204,7 @@ class CardController extends Controller
         //     'card_info.headline' => $request->headline,
         // ]);
 
-        if($request->input('color')){
+        if ($request->input('color')) {
             $request->session()->put('selected_color', $request->input('color'));
         }
 
@@ -220,55 +224,55 @@ class CardController extends Controller
     {
 
         $user_id = Auth::user()->id;
-        $cardData       = Session::get('card', '');
-        $cardinfo       = Session::get('card_info', '');
+        $cardData = Session::get('card', '');
+        $cardinfo = Session::get('card_info', '');
         $selected_color = Session::get('selected_color', '');
-        $fields         = Session::get('fields', []);
+        $fields = Session::get('fields', []);
         // dd($cardData, $cardinfo, $selected_color, $fields);
 
         DB::beginTransaction();
         try {
 
-            $card                 = new Card();
-            $card->user_id        = $user_id;
-            $card->url_alias      = uniqid();
-            $card->template_id    = $cardData['card_shape'];
-            $card->card_color     = $selected_color;
-            $card->card_name      = $cardData['card_name'];
-            $card->prefix         = $cardinfo['prefix'] ?? '';
-            $card->first_name     = $cardinfo['first_name'] ?? '';
-            $card->middle_name    = $cardinfo['middle_name'] ?? '';
-            $card->last_name      = $cardinfo['last_name'] ?? '';
-            $card->suffix         = $cardinfo['suffix'] ?? '';
+            $card = new Card();
+            $card->user_id = $user_id;
+            $card->url_alias = uniqid();
+            $card->template_id = $cardData['card_shape'];
+            $card->card_color = $selected_color;
+            $card->card_name = $cardData['card_name'];
+            $card->prefix = $cardinfo['prefix'] ?? '';
+            $card->first_name = $cardinfo['first_name'] ?? '';
+            $card->middle_name = $cardinfo['middle_name'] ?? '';
+            $card->last_name = $cardinfo['last_name'] ?? '';
+            $card->suffix = $cardinfo['suffix'] ?? '';
             $card->accreditations = $cardinfo['accreditations'] ?? '';
             $card->preferred_name = $cardinfo['preferred_name'] ?? '';
-            $card->maiden_name    = $cardinfo['maiden_name'] ?? '';
-            $card->pronouns       = $cardinfo['pronouns'] ?? '';
-            $card->company        = $cardinfo['company'] ?? '';
-            $card->department     = $cardinfo['department'] ?? '';
-            $card->job_title      = $cardinfo['title'] ?? '';
-            $card->headline       = $cardinfo['headline'] ?? '';
-            $card->status         = 1;
+            $card->maiden_name = $cardinfo['maiden_name'] ?? '';
+            $card->pronouns = $cardinfo['pronouns'] ?? '';
+            $card->company = $cardinfo['company'] ?? '';
+            $card->department = $cardinfo['department'] ?? '';
+            $card->job_title = $cardinfo['title'] ?? '';
+            $card->headline = $cardinfo['headline'] ?? '';
+            $card->status = 1;
 
             if (isset($cardData['profile_image'])) {
-                $card->profile_image  = $cardData['profile_image'];
+                $card->profile_image = $cardData['profile_image'];
             }
             if (isset($cardData['cover_photo'])) {
-                $card->cover_image  = $cardData['cover_photo'];
+                $card->cover_image = $cardData['cover_photo'];
             }
             $card->save();
 
             if (!empty($fields)) {
                 foreach ($fields as $field) {
-                    $cardSocial                  = new CardSocial();
-                    $cardSocial->vcard_id        = $card->id;
-                    $cardSocial->user_id         = $user_id;
+                    $cardSocial = new CardSocial();
+                    $cardSocial->vcard_id = $card->id;
+                    $cardSocial->user_id = $user_id;
                     $cardSocial->social_field_id = $field['id'];
-                    $cardSocial->name            = $field['name'];
-                    $cardSocial->url             = $field['url'];
-                    $cardSocial->country_code    = $field['countryCode'] ?? '';
-                    $cardSocial->display_text    = $field['display_text'];
-                    $cardSocial->order_id        = CardSocial::max('order_id') + 1;
+                    $cardSocial->name = $field['name'];
+                    $cardSocial->url = $field['url'];
+                    $cardSocial->country_code = $field['countryCode'] ?? '';
+                    $cardSocial->display_text = $field['display_text'];
+                    $cardSocial->order_id = CardSocial::max('order_id') + 1;
                     $cardSocial->save();
                 }
             }
@@ -314,20 +318,20 @@ class CardController extends Controller
             'field_counter' => 'required|integer',
         ]);
         // dd($request->all());
-        $user_id        = Auth::user()->id;
+        $user_id = Auth::user()->id;
         $existingField = CardSocial::where('id', $request->id)->first();
 
         if ($existingField) {
-            if($request->name){
+            if ($request->name) {
                 $existingField->name = $request->name;
             }
-            if($request->value){
-                $existingField->url  = $request->value;
+            if ($request->value) {
+                $existingField->url = $request->value;
             }
-            if($request->countryCode){
+            if ($request->countryCode) {
                 $existingField->country_code = $request->countryCode;
             }
-            if($request->display_text){
+            if ($request->display_text) {
                 $existingField->display_text = $request->display_text;
             }
             $existingField->save();
@@ -336,20 +340,20 @@ class CardController extends Controller
             $id = $existingField->id;
         } else {
             // Create new field
-             $cardSocial                  = new CardSocial();
-             $cardSocial->vcard_id        = $request->cardId;
-             $cardSocial->user_id         = $user_id;
-             $cardSocial->social_field_id = $request->socialFieldId;
-             $cardSocial->name            = $request->name;
-             $cardSocial->url             = $request->value;
-             if($request->countryCode){
-                $cardSocial->country_code    = $request->countryCode ?? '';
-             }
-             if($request->display_text){
-                 $cardSocial->display_text    = $request->display_text;
-             }
-             $cardSocial->order_id = CardSocial::max('order_id') + 1;
-             $cardSocial->save();
+            $cardSocial = new CardSocial();
+            $cardSocial->vcard_id = $request->cardId;
+            $cardSocial->user_id = $user_id;
+            $cardSocial->social_field_id = $request->socialFieldId;
+            $cardSocial->name = $request->name;
+            $cardSocial->url = $request->value;
+            if ($request->countryCode) {
+                $cardSocial->country_code = $request->countryCode ?? '';
+            }
+            if ($request->display_text) {
+                $cardSocial->display_text = $request->display_text;
+            }
+            $cardSocial->order_id = CardSocial::max('order_id') + 1;
+            $cardSocial->save();
 
             $message = 'New field created successfully.';
             $id = $cardSocial->id;
@@ -440,7 +444,7 @@ class CardController extends Controller
         $title = __('main.edit_card');
         // dd(session()->all());
         $card = Card::with('vcardSocials')->where('url_alias', $slug)->first();
-        $sections = FieldsSection::with('inputs')->where('status', '1')->orderBy('order_id','asc')->get();
+        $sections = FieldsSection::with('inputs')->where('status', '1')->orderBy('order_id', 'asc')->get();
         // $card = Card::with('icons')->findOrFail($id);
         return view('user.card.edit', compact('title', 'card', 'sections'));
     }
@@ -472,10 +476,10 @@ class CardController extends Controller
         $request->validate([
             'card_name' => 'nullable|string|max:255',
             'personalized_link' => [
-            'required',
-            'string',
-            'max:255',
-            Rule::unique('vcards', 'url_alias')->ignore($card->id),
+                'required',
+                'string',
+                'max:255',
+                Rule::unique('vcards', 'url_alias')->ignore($card->id),
             ],
         ]);
 
@@ -483,7 +487,7 @@ class CardController extends Controller
         try {
             $card->card_name = $request->input('card_name');
             $card->url_alias = $request->input('personalized_link');
-            $card->status    = $request->has('pause_card') ? 0 : 1;
+            $card->status = $request->has('pause_card') ? 0 : 1;
             $card->save();
 
             Toastr::success(__('main.card_update_successfully'), __('Success'), ["positionClass" => "toast-top-right"]);
@@ -498,14 +502,14 @@ class CardController extends Controller
 
 
 
-    public function update(Request $request,$url)
+    public function update(Request $request, $url)
     {
         // dd($request->all());
-        $user_id        = Auth::user()->id;
-        $cardData       = Session::get('card', '');
-        $cardinfo       = Session::get('card_info', '');
-        $selected_color = Session::get('selected_color' , '');
-        $fields         = Session::get('fields', []);
+        $user_id = Auth::user()->id;
+        $cardData = Session::get('card', '');
+        $cardinfo = Session::get('card_info', '');
+        $selected_color = Session::get('selected_color', '');
+        $fields = Session::get('fields', []);
         // dd($slug, $cardData, $cardinfo, $selected_color, $fields , session()->all());
         // dd($request->all(),$cardinfo);
 
@@ -528,79 +532,79 @@ class CardController extends Controller
 
             if (!empty($cardinfo['prefix'])) {
                 $card->prefix = $cardinfo['prefix'];
-            }else{
+            } else {
                 $card->prefix = $request->prefix;
             }
 
             if (!empty($cardinfo['first_name'])) {
                 $card->first_name = $cardinfo['first_name'];
-            }else{
-                $card->first_name = $request->first_name;
+            } else {
+                $card->first_name = $request->firstname;
             }
 
             if (!empty($cardinfo['middle_name'])) {
                 $card->middle_name = $cardinfo['middle_name'];
-            }else{
-                $card->middle_name = $request->middle_name;
+            } else {
+                $card->middle_name = $request->middlename;
             }
 
             if (!empty($cardinfo['last_name'])) {
                 $card->last_name = $cardinfo['last_name'];
-            }else{
-                $card->last_name = $request->last_name;
+            } else {
+                $card->last_name = $request->lastname;
             }
 
             if (!empty($cardinfo['suffix'])) {
                 $card->suffix = $cardinfo['suffix'];
-            }else{
+            } else {
                 $card->suffix = $request->suffix;
             }
 
             if (!empty($cardinfo['accreditations'])) {
                 $card->accreditations = $cardinfo['accreditations'];
-            }else{
+            } else {
                 $card->accreditations = $request->accreditations;
             }
 
             if (!empty($cardinfo['preferred_name'])) {
                 $card->preferred_name = $cardinfo['preferred_name'];
-            }else{
-                $card->preferred_name = $request->preferred_name;
+            } else {
+                $card->preferred_name = $request->preferredname;
             }
 
             if (!empty($cardinfo['maiden_name'])) {
                 $card->maiden_name = $cardinfo['maiden_name'];
-            }else{
-                $card->maiden_name = $request->maiden_name;
+            } else {
+                $card->maiden_name = $request->maidenName;
             }
 
             if (!empty($cardinfo['pronouns'])) {
                 $card->pronouns = $cardinfo['pronouns'];
-            }else{
+            } else {
                 $card->pronouns = $request->pronouns;
             }
 
             if (!empty($cardinfo['company'])) {
                 $card->company = $cardinfo['company'];
-            }else{
+            } else {
                 $card->company = $request->company;
             }
 
             if (!empty($cardinfo['department'])) {
                 $card->department = $cardinfo['department'];
-            }else{
+            } else {
                 $card->department = $request->department;
             }
 
             if (!empty($cardinfo['title'])) {
                 $card->job_title = $cardinfo['title'];
-            }else{
+            } else {
                 $card->job_title = $request->title;
             }
 
             if (!empty($cardinfo['headline'])) {
                 $card->headline = $cardinfo['headline'];
-            }else{
+            } else {
                 $card->headline = $request->headline;
             }
 
@@ -609,15 +613,35 @@ class CardController extends Controller
                 if (File::exists(public_path($card->profile_image))) {
                     File::delete(public_path($card->profile_image));
                 }
-                $card->profile_image  = $cardData['profile_image'];
+                $card->profile_image = $cardData['profile_image'];
             }
             if (isset($cardData['cover_photo'])) {
                 if (File::exists(public_path($card->cover_image))) {
                     File::delete(public_path($card->cover_image));
                 }
-                $card->cover_image  = $cardData['cover_photo'];
+                $card->cover_image = $cardData['cover_photo'];
             }
+
+            $card->meta_title = $request->meta_title;
+            $card->meta_keyword = $request->meta_keyword;
+            $card->meta_description = $request->meta_description;
+            $card->google_analytics = $request->google_analytics;
             $card->save();
+
+            // Update or create the VcardQr record
+            // if ($request->has('qr_code_data')) {
+                $card->vcardQr()->updateOrCreate(
+                    ['vcard_id' => $card->id],
+                    [
+                        'user_id' => $user_id,
+                        // 'vcard_id' => $request->color,
+                        'color' => $request->qr_color,
+                        'bg_color' => $request->bg_color,
+                        'style' => $request->style,
+                        'eye_style' => $request->eye_style,
+                    ]
+                );
+            // }
 
             // if (!empty($fields)) {
             //     foreach ($fields as $field) {
@@ -776,21 +800,21 @@ class CardController extends Controller
             if (!$card) {
                 return response()->json(['message' => 'Card not found'], 404);
             }
-            $duplicateCard            = $card->replicate();
+            $duplicateCard = $card->replicate();
             $duplicateCard->card_name = $card->card_name . ' Copy';
             $duplicateCard->url_alias = uniqid();
             $duplicateCard->save();
 
             // $card->load('vcardSocials');
-            $card->vcardSocials->each(function($social) use ($duplicateCard) {
-                $socialfield                  = new CardSocial();
-                $socialfield->vcard_id        = $duplicateCard->id;
-                $socialfield->user_id         = $social->user_id;
+            $card->vcardSocials->each(function ($social) use ($duplicateCard) {
+                $socialfield = new CardSocial();
+                $socialfield->vcard_id = $duplicateCard->id;
+                $socialfield->user_id = $social->user_id;
                 $socialfield->social_field_id = $social->social_field_id;
-                $socialfield->name            = $social->name;
-                $socialfield->url             = $social->url;
-                $socialfield->order_id        = CardSocial::max('order_id') + 1;
-                $socialfield->display_text    = $social->display_text;
+                $socialfield->name = $social->name;
+                $socialfield->url = $social->url;
+                $socialfield->order_id = CardSocial::max('order_id') + 1;
+                $socialfield->display_text = $social->display_text;
                 $socialfield->save();
             });
             DB::commit();
@@ -811,7 +835,7 @@ class CardController extends Controller
             $card = Card::find($id);
             $email = $request->input('email');
             $user = auth()->user();
-            $userName = $user->name.' '.$user->last_name;
+            $userName = $user->name . ' ' . $user->last_name;
             $recipientUser = User::where('email', $email)->first();
             $userHasAccount = $recipientUser ? true : false;
             $url = route('user.card.preview', [
@@ -822,18 +846,18 @@ class CardController extends Controller
 
             // Check if the email already exists for the same card
             $existingTransfer = CardTransfers::where('transfer_email', $email)
-                                            ->where('card_id', $card->id)
-                                            ->where('status', '0')
-                                            ->first();
+                ->where('card_id', $card->id)
+                ->where('status', '0')
+                ->first();
 
             if ($existingTransfer) {
-            Toastr::error(__('main.card_already_transferred'), trans('Error'), ["positionClass" => "toast-top-right"]);
-            return redirect()->back();
+                Toastr::error(__('main.card_already_transferred'), trans('Error'), ["positionClass" => "toast-top-right"]);
+                return redirect()->back();
             }
 
-            $transfer                 = new CardTransfers();
-            $transfer->card_id        = $card->id;
-            $transfer->card_owner_id  = auth()->user()->id;
+            $transfer = new CardTransfers();
+            $transfer->card_id = $card->id;
+            $transfer->card_owner_id = auth()->user()->id;
             $transfer->transfer_email = $email;
             $transfer->save();
 
@@ -856,7 +880,7 @@ class CardController extends Controller
             //throw $th;
             dd($th);
 
-            Toastr::error(__('main.card_transfer_failed'),trans('Success'), ["positionClass" => "toast-top-right"]);
+            Toastr::error(__('main.card_transfer_failed'), trans('Success'), ["positionClass" => "toast-top-right"]);
             return redirect()->route('user.card.index');
         }
 
@@ -904,33 +928,60 @@ class CardController extends Controller
             'message' => 'required|string|max:512',
         ]);
 
+        $setting = Setting::first();
+
+        if ($setting->google_recaptcha3 == '1') {
+            $recaptchaResponse = $request->input('g-recaptcha-response');
+            $secretKey = $setting->recaptcha_secret_key;
+    
+            // Verify reCAPTCHA response with Google
+            $response = Http::get('https://www.google.com/recaptcha/api/siteverify', [
+                'secret' => $secretKey,
+                'response' => $recaptchaResponse,
+            ]);
+            $responseBody = $response->json();
+
+            Log::info('reCAPTCHA API Response:', $responseBody);
+    
+            // Validate reCAPTCHA success and score
+            if (!isset($responseBody['success']) || !$responseBody['success']) {
+                Toastr::error(trans('Google reCAPTCHA verification failed. Please try again.'), 'Error', ["positionClass" => "toast-top-right"]);
+                return back();
+            }
+    
+            if ($responseBody['score'] < 0.3) { // Adjust threshold as needed
+                Toastr::error(trans('Suspicious activity detected. Please try again.'), 'Error', ["positionClass" => "toast-top-right"]);
+                return back();
+            }
+        }
+
         DB::beginTransaction();
         try {
 
-            $inquiry    = new Inquiry();
-            $inquiry->vcard_id       = $request->vcard_id;
-            $inquiry->name           = $request->name;
-            $inquiry->email          = $request->email;
-            $inquiry->phone          = $request->phone;
-            $inquiry->job_title      = $request->job_title;
-            $inquiry->company_name   = $request->company_name;
-            $inquiry->message        = $request->message;
+            $inquiry = new Inquiry();
+            $inquiry->vcard_id = $request->vcard_id;
+            $inquiry->name = $request->name;
+            $inquiry->email = $request->email;
+            $inquiry->phone = $request->phone;
+            $inquiry->job_title = $request->job_title;
+            $inquiry->company_name = $request->company_name;
+            $inquiry->message = $request->message;
             $inquiry->save();
 
             $data = [];
             $data = [
-                'greeting'    => 'Hello,',
+                'greeting' => 'Hello,',
                 'body' => 'A user sent a contact message to your vcard - <a href="' . route('card.preview', $vcard->url_alias) . '">' . $vcard->url_alias . '</a>. Please review and respond to the user\'s query as soon as possible.',
-                'name'        => 'User name- ' . $request->name,
-                'email'       => 'User email- ' . $request->email,
-                'phone'       => 'User phone- ' . $request->phone,
-                'link'        => route('user.card.inquiries',$vcard->id),
-                'msg'         => 'Click here to navigate to the query',
-                'thanks'      => 'Thank you and stay with ' . ' ' . config('app.name'),
-                'site_url'    => route('home'),
-                'footer'      => '0',
-                'site_name'   => config('app.name'),
-                'copyright'   => ' © ' . ' ' . Carbon::now()->format('Y') . config('app.name') . ' ' . 'All rights reserved.',
+                'name' => 'User name- ' . $request->name,
+                'email' => 'User email- ' . $request->email,
+                'phone' => 'User phone- ' . $request->phone,
+                'link' => route('user.card.inquiries', $vcard->id),
+                'msg' => 'Click here to navigate to the query',
+                'thanks' => 'Thank you and stay with ' . ' ' . config('app.name'),
+                'site_url' => route('home'),
+                'footer' => '0',
+                'site_name' => config('app.name'),
+                'copyright' => ' © ' . ' ' . Carbon::now()->format('Y') . config('app.name') . ' ' . 'All rights reserved.',
             ];
 
             Mail::to($vcard->user->email)->send(new VcardContact($data));

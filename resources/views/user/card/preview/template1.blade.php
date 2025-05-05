@@ -1,10 +1,42 @@
 @extends('user.card.preview.app')
 
 @section('title')
+    <title>Taponlink|Cards1</title>
 @endsection
 
 @section('meta')
+    <meta name="description" content="{{ $card->meta_description }}">
+    <meta name="keywords" content="{{ $card->meta_keyword }}">
+    <!-- Open Graph / Social Media Meta Tags (optional but recommended) -->
+    <meta property="og:title" content="{{ $card->meta_title }}">
+    <meta property="og:description" content="{{ $card->meta_description }}">
 @endsection
+@php
+    $qr_color = $card->vcardQr->color ?? '#000000';
+    $qr_background_color = $card->vcardQr->bg_color ?? '#ffffff';
+    $qr_style = $card->vcardQr->style ?? 'square';
+    $qr_eye_style = $card->vcardQr->eye_style ?? 'square';
+    function hexToRgb($hex)
+    {
+        // Remove the "#" if present
+        $hex = ltrim($hex, '#');
+
+        // If shorthand (e.g. "f00"), expand it to "ff0000"
+        if (strlen($hex) === 3) {
+            $hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
+        }
+
+        // Convert to RGB
+        $r = hexdec(substr($hex, 0, 2));
+        $g = hexdec(substr($hex, 2, 2));
+        $b = hexdec(substr($hex, 4, 2));
+
+        return [$r, $g, $b];
+    }
+
+    [$r, $g, $b] = hexToRgb($qr_color); //qr color
+    [$br, $bg, $bb] = hexToRgb($qr_background_color); //qr background color
+@endphp
 
 @push('style')
     <style>
@@ -186,11 +218,12 @@
                                         aria-label="Close"></button>
                                 </div>
                                 <div class="modal-body">
-                                    <form id="inquiryForm" action="{{route('user.card.query.submit')}}" method="post">
+                                    <form id="inquiryForm" action="{{ route('user.card.query.submit') }}" method="post">
                                         @csrf
                                         <div class="mb-3">
                                             <label for="name" class="form-label">Name</label>
-                                            <input type="text" name="name" class="form-control" id="name" required>
+                                            <input type="text" name="name" class="form-control" id="name"
+                                                required>
                                         </div>
                                         <div class="mb-3">
                                             <label for="phone" class="form-label">Phone</label>
@@ -198,19 +231,47 @@
                                         </div>
                                         <div class="mb-3">
                                             <label for="email" class="form-label">Email address</label>
-                                            <input type="email" name="email" class="form-control" id="email" required>
+                                            <input type="email" name="email" class="form-control" id="email"
+                                                required>
                                         </div>
-                                        <input type="hidden" name="vcard_id" value="{{$card->id}}">
+                                        <input type="hidden" name="vcard_id" value="{{ $card->id }}">
                                         <div class="mb-3">
                                             <label for="message" class="form-label">Message</label>
                                             <textarea class="form-control" name="message" id="message" rows="3" required></textarea>
                                         </div>
+                                        <div class="col-12 mb-3 mt-2">
+                                            <div class="form-check">
+                                                <input type="checkbox" name="term_policy_check" class="form-check-input"
+                                                    id="privacyPolicyCheckbox" placeholder="" required="">
+                                                <label class="form-check-label fs-small primaryfontColor"
+                                                    for="privacyPolicyCheckbox" style="  color : #000 !important  ">
+                                                    By contacting us, you agree to our <a
+                                                        href="{{ route('frontend.terms-condition') }}" target="_blank"
+                                                        class="text-decoration-underline link-info primaryfontColor"
+                                                        style="font-size: 13px;  color : #000 !important  ">Terms &amp;
+                                                        Conditions</a>
+                                                    &amp;
+                                                    <a href="{{ route('frontend.privacy-policy') }}" target="_blank"
+                                                        class="text-decoration-underline link-info primaryfontColor"
+                                                        style="font-size: 13px;  color : #000 !important  ">Privacy
+                                                        Policy</a>
+                                                    <span>.</span> <span class="text-danger">*</span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                        @if ($setting->google_recaptcha3 == '1')
+                                            <div>
+                                                <input type="hidden" name="g-recaptcha-response"
+                                                    id="g-recaptcha-response">
+                                            </div>
+                                        @endif
                                     </form>
                                 </div>
                                 <div class="modal-footer text-center">
                                     <button type="button" class="btn btn-secondary"
                                         data-bs-dismiss="modal">Close</button>
-                                    <button type="submit" form="inquiryForm" class="btn btn-success">Send Message</button>
+                                    <button type="submit" form="inquiryForm" class="btn btn-success">Send
+                                        Message</button>
                                 </div>
                             </div>
                         </div>
@@ -287,6 +348,25 @@
                     </li> --}}
                 </ul>
             </div>
+
+            <div class="container my-5">
+                <div class="row justify-content-center">
+                    <div class="col-lg-12 col-md-12 col-sm-10">
+                        <div class="card shadow-sm border-0">
+                            <div class="card-body p-4 text-center">
+                                <h2 class="card-title mb-4">QR Code</h2>
+
+                                <div class="qr-container position-relative d-inline-block mt-3">
+                                    <!-- QR Code SVG -->
+                                    {!! QrCode::size(180)->style($qr_style)->eye($qr_eye_style)->color($r, $g, $b)->backgroundColor($br, $bg, $bb)->generate(route('card.preview', $card->url_alias)) !!}
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
         </div>
 
         <div class="fixed-bottom z-3">
@@ -318,4 +398,19 @@
     </div>
 @endsection
 @push('script')
+    @if ($setting->google_recaptcha3 == '1')
+        <script src="https://www.google.com/recaptcha/api.js?render={{ $setting->recaptcha_site_key }}"></script>
+        <script>
+            grecaptcha.ready(function() {
+                console.log("reCAPTCHA is ready");
+                grecaptcha.execute('{{ $setting->recaptcha_site_key }}', {
+                    action: 'submit'
+                }).then(function(token) {
+                    document.getElementById('g-recaptcha-response').value = token;
+                }).catch(function(error) {
+                    console.error("reCAPTCHA execution error:", error);
+                });
+            });
+        </script>
+    @endif
 @endpush

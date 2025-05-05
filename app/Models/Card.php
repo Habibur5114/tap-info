@@ -31,4 +31,9 @@ class Card extends Model
     {
         return $this->hasMany(CardAnalytic::class,'vcard_id','id');
     }
+
+    public function vcardQr(): HasOne
+    {
+        return $this->hasOne(VcardQr::class, 'vcard_id');
+    }
 }
