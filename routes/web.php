@@ -260,7 +260,7 @@ Route::middleware('setLanguage')->group(function () {
 
             Route::group(['as' => 'mystore.', 'prefix' => 'mystore'], function () {
                 Route::get('/{id?}', [StoreController::class, 'index'])->name('index');
-                Route::get('/store', [StoreController::class, 'store'])->name('store');
+                Route::post('/store', [StoreController::class, 'store'])->name('store');
             });
 
 
