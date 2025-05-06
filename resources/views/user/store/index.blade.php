@@ -91,6 +91,7 @@
                                         <th style="width:25%;">{{ __('Image') }}</th>
                                         <th style="width:15%;">{{ __('Price') }}</th>
                                         <th style="width:15%;">{{ __('Cards') }}</th>         
+                                        <th style="width:15%;">{{ __('Status') }}</th>         
                                          <th style="width:15%">{{ __('main.action') }}</th>
                                        
                                         
@@ -101,10 +102,11 @@
 
                                      <tr>
                                         <th>1</th>
-                                        <th>2</th>
-                                        <th>3</th>
-                                        <th>3</th>
-                                        <th>4</th>
+                                        <th>Habibur Rahman</th>
+                                        <th> <img src="{{ asset('assets/images/about.jpg') }}" alt="" style="width:50px; height:50px;" class="rounded"></th>
+                                        <th>123</th>
+                                        <th>sojib</th>
+                                        <th>Active</th>
                                         <th>
                                             <div class="dropdown">
                                                 <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
@@ -443,3 +445,4 @@
       </script>
 
 @endpush
+
