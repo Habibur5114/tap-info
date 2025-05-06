@@ -45,6 +45,7 @@
             padding: 0;
             background: #f4f4f4;
         }
+
         @media screen and (max-width:991px) {
             .card_template {
                 height: 100svh !important;
@@ -83,9 +84,6 @@
                 opacity: 1;
             }
         }
-
-
-
     </style>
 @endpush
 @php
@@ -127,7 +125,7 @@
                             </svg>
                         </div>
                         <div id="classic_card_preview"
-                        class="card-preview {{ $selectedCardShape == '1' ? 'd-block' : '' }} {{ $selectedCardShape == null ? 'd-block' : 'd-none' }}">
+                            class="card-preview {{ $selectedCardShape == '1' ? 'd-block' : '' }} {{ $selectedCardShape == null ? 'd-block' : 'd-none' }}">
                             @include('user.card.template.card_edit.classic_card_preview')
                         </div>
                         <div id="modern_card_preview" class="card-preview {{ $selectedCardShape == '2' ? 'd-block' : '' }}"
@@ -142,63 +140,72 @@
                 </div>
                 {{-- --------------------- Card Form---------------------- --}}
                 <div class="col-lg-7 col-xl-9">
-                    <form action="{{ route('user.card.update', $card->url_alias) }}" method="post"
-                        enctype="multipart/form-data">
-                        @csrf
-                        <input type="hidden" name="card_id" value="{{ $card->id }}" id="card_id">
-                        <div class="position-relative">
-                            <div class="card_tabs bg-white shadow-sm pt-3">
-                                <nav>
-                                    <div class="nav nav-tabs" id="nav-tab" role="tablist">
-                                        <button class="nav-link active" id="nav-display-info-tab" data-toggle="tab"
-                                            data-target="#nav-display-info" type="button" role="tab"
-                                            aria-controls="nav-display-info" aria-selected="true">
-                                            Display and Information
-                                        </button>
-                                        <button class="nav-link" id="nav-social-tab" data-toggle="tab"
-                                            data-target="#nav-social" type="button" role="tab"
-                                            aria-controls="nav-social" aria-selected="false">
-                                            Social
-                                        </button>
-                                        <button class="nav-link" id="nav-advance-tab" data-toggle="tab"
-                                            data-target="#nav-advance" type="button" role="tab"
-                                            aria-controls="nav-advance" aria-selected="false">
-                                            Advance
-                                        </button>
-                                    </div>
-                                </nav>
-                            </div>
-                            <div class="card_create_form bg-white shadow-sm" style="padding-right: 0 !important;">
-                                <div class="card_tabs">
-                                    <div class="tab-content" id="nav-tabContent">
-                                        {{-- Display and Information --}}
-                                        <div class="tab-pane fade show active p-4" id="nav-display-info" role="tabpanel"
-                                            aria-labelledby="nav-display-info-tab">
+                    <div class="position-relative">
+                        <div class="card_tabs bg-white shadow-sm pt-3">
+                            <nav>
+                                <div class="nav nav-tabs" id="nav-tab" role="tablist">
+                                    <button class="nav-link {{request()->activeTab==null ? 'active':''}}" id="nav-display-info-tab" data-toggle="tab"
+                                        data-target="#nav-display-info" type="button" role="tab"
+                                        aria-controls="nav-display-info" aria-selected="true">
+                                        Display and Information
+                                    </button>
+                                    <button class="nav-link {{request()->activeTab=='social' ? 'active':''}}" id="nav-social-tab" data-toggle="tab" data-target="#nav-social"
+                                        type="button" role="tab" aria-controls="nav-social" aria-selected="false">
+                                        Social
+                                    </button>
+                                    <button class="nav-link {{request()->activeTab=='advance' ? 'active':''}}" id="nav-advance-tab" data-toggle="tab"
+                                        data-target="#nav-advance" type="button" role="tab" aria-controls="nav-advance"
+                                        aria-selected="false">
+                                        Advance
+                                    </button>
+                                </div>
+                            </nav>
+                        </div>
+                        <div class="card_create_form bg-white shadow-sm"
+                            style="padding-right: 0 !important; height:83vh !important">
+                            <div class="card_tabs">
+                                <div class="tab-content" id="nav-tabContent">
+                                    {{-- Display and Information --}}
+
+                                    <div class="tab-pane fade {{request()->activeTab==null ? ' show active':''}} p-4" id="nav-display-info" role="tabpanel"
+                                        aria-labelledby="nav-display-info-tab">
+                                        <form action="{{ route('user.card.update', $card->url_alias) }}" method="post"
+                                            enctype="multipart/form-data">
+                                            @csrf
+                                            <input type="hidden" name="card_id" value="{{ $card->id }}" id="card_id">
                                             @include('user.card.template.card_edit.display_info')
+                                            {{-- save button --}}
+                                            <div
+                                                class="card_fixed_btn bg-white p-2 justify-content-end d-flex z-3 position-relative">
+                                                <button type="button" class="btn btn-light mr-4">Cancel</button>
+                                                <button type="submit" class="btn btn-primary">Save</button>
+                                            </div>
+                                        </form>
+                                    </div>
+
+                                    {{-- Social --}}
+                                    <div class="tab-pane fade {{request()->activeTab=='social' ? ' show active':''}}" id="nav-social" role="tabpanel"
+                                        aria-labelledby="nav-social-tab">
+                                        @include('user.card.template.card_edit.social_info')
+                                        {{-- save button --}}
+                                        <div
+                                            class="card_fixed_btn bg-white p-2 justify-content-end d-flex z-3 position-relative">
+                                            <button type="button" class="btn btn-light mr-4">Cancel</button>
+                                            <a href="{{route('user.card.edit',['id'=>$card->url_alias,'activeTab'=>'social'])}}" class="btn btn-primary text-light">Save</a>
                                         </div>
 
-                                        {{-- Social --}}
-                                        <div class="tab-pane fade" id="nav-social" role="tabpanel"
-                                            aria-labelledby="nav-social-tab">
-                                            @include('user.card.template.card_edit.social_info')
+                                    </div>
 
-                                        </div>
-
-                                        {{-- Advance --}}
-                                        <div class="tab-pane fade" id="nav-advance" role="tabpanel"
-                                            aria-labelledby="nav-advance-tab">
-                                            @include('user.card.template.card.advance')
-                                        </div>
+                                    {{-- Advance --}}
+                                    <div class="tab-pane fade {{request()->activeTab=='advance' ? ' show active':''}}" id="nav-advance" role="tabpanel"
+                                        aria-labelledby="nav-advance-tab">
+                                        @include('user.card.template.card_edit.advance')
                                     </div>
                                 </div>
                             </div>
-                            {{-- save button --}}
-                            <div class="card_fixed_btn bg-white p-2 justify-content-end d-flex z-3 position-relative">
-                                <button type="button" class="btn btn-light mr-4">Cancel</button>
-                                <button type="submit" class="btn btn-primary">Save</button>
-                            </div>
                         </div>
-                    </form>
+
+                    </div>
                 </div>
             </div>
         </div>
@@ -623,7 +630,7 @@
     <script>
         $(document).ready(function() {
             function updateCardInfo() {
-                
+
                 // Gather values from input fields
                 const prefix = $('#prefix').val();
                 const firstName = $('#firstname').val();
@@ -1497,24 +1504,22 @@
         });
 
 
-            // mobile device card preview
-                $('body').on('click', '.cardPreview', function() {
-                $('.offcanvas_mobile').addClass('open');
-                $('body').css({
-                    'overflow': 'hidden',
-                    'margin-right': '16px',
-                });
+        // mobile device card preview
+        $('body').on('click', '.cardPreview', function() {
+            $('.offcanvas_mobile').addClass('open');
+            $('body').css({
+                'overflow': 'hidden',
+                'margin-right': '16px',
             });
+        });
 
-            // Close the off-canvas menu
-            $('body').on('click', '.closeButton', function() {
-                $('.offcanvas_mobile').removeClass('open');
-                $('body').css({
-                    'overflow': '',
-                    'margin-right': '0',
-                });
+        // Close the off-canvas menu
+        $('body').on('click', '.closeButton', function() {
+            $('.offcanvas_mobile').removeClass('open');
+            $('body').css({
+                'overflow': '',
+                'margin-right': '0',
             });
-
-
+        });
     </script>
 @endpush
