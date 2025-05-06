@@ -140,7 +140,7 @@
                             <div class="modal-dialog modal-lg" role="document">
                               <div class="modal-content ">
                                 <div class="modal-header">
-                                  <h5 class="modal-title" id="exampleModalLabel">Add My-Store</h5>
+                                  <h5 class="modal-title" id="exampleModalLabel">Add New Product</h5>
                                   <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                                     <span aria-hidden="true">&times;</span>
                                   </button>
@@ -192,7 +192,7 @@
                                       <div class="col-lg-12">
                                           <div class="form-group  "> 
                                               <div class="position-relative">
-                                                <label>Cards:</label>:</label>
+                                                <label>Cards:</label>
                                                <i class="fa-solid fa-chevron-down" style="    position: absolute;right: 15px;top: 50px; z-index: 99;font-size: 12px;"></i>
                                               </div>
                                               <select class="form-select form-select-sm tech-stack" name="tech_stack[]" id="cards" multiple>
@@ -240,7 +240,7 @@
                        <div class="modal-dialog" role="document">
                          <div class="modal-content">
                            <div class="modal-header">
-                             <p class="modal-title" id="exampleModalLongTitle">My-Store-View</p>
+                             <p class="modal-title" id="exampleModalLongTitle">Product</p>
                             
                              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                                <span aria-hidden="true">&times;</span>
@@ -250,20 +250,23 @@
                             <hr>
                           </div>
                            <div class="modal-body">
-                           <div class="form-group">
-                             <label for="">Name :</label>
+                            <div style="text-align: center;">
+                                <img src="{{ asset('assets/images/about.jpg') }}" alt="" style="width:150px; height:100px;" class="rounded">
+                            </div>
+                           <div class="form-group mt-5">
+                             <label for="">Name : Md Habibur Rahman</label>
                              <label for=""></label>
                            </div>
                            <div class="form-group">
-                             <label for="">Name :</label>
+                             <label for="">Price : 258</label>
                              <label for=""></label>
                            </div>
                            <div class="form-group">
-                             <label for="">Name :</label>
+                             <label for="">Currency : usa</label>
                              <label for=""></label>
                            </div>
                            <div class="form-group">
-                             <label for="">Name :</label>
+                             <label for="">Status : Active</label>
                              <label for=""></label>
                            </div>
 
@@ -280,7 +283,7 @@
                         <div class="modal-dialog modal-lg" role="document">
                           <div class="modal-content ">
                             <div class="modal-header">
-                              <h5 class="modal-title" id="exampleModalLabel">Edit Store</h5>
+                              <h5 class="modal-title" id="exampleModalLabel">Edit Product</h5>
                               <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                                 <span aria-hidden="true">&times;</span>
                               </button>
@@ -333,7 +336,7 @@
                                   <div class="col-lg-12">
                                     <div class="form-group  "> 
                                         <div class="position-relative">
-                                          <label>Cards:</label>:</label>
+                                          <label>Cards:</label>
                                          <i class="fa-solid fa-chevron-down" style="    position: absolute;right: 15px;top: 50px; z-index: 99;font-size: 12px;"></i>
                                         </div>
                                         <select class="form-select form-select-sm tech-stackk" name="tech_stackk[]" id="cards" multiple>
@@ -364,7 +367,7 @@
                             
                             <div class="modal-footer">
                               <button type="button" class="btn btn-secondary " data-dismiss="modal">Close</button>
-                              <button type="submit" class="btn btn-primary m-2">Save</button>
+                              <button type="submit" class="btn btn-primary m-2">Update</button>
                           </div>
                       
                         </form>
