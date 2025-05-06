@@ -265,7 +265,7 @@ class CardController extends Controller
             $card->meta_keyword = $request->meta_keyword;
             $card->meta_description = $request->meta_description;
             $card->google_analytics = $request->google_analytics;
-            
+
             $card->save();
 
             // Update or create the VcardQr record

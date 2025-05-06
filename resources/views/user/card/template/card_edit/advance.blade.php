@@ -45,7 +45,7 @@
                         </div>
                     </div>
                     <div class="col-md-4">
-                        <label class="form-label">Qr Code Color</label>
+                        <label class="form-label">Qr Background Color</label>
                         <div class="input-group custome_color">
                             <label class="input-group-text p-0 border-0 border-right-0" for="brand_color">
                                 <input class="colour_btn" id="brand_color" name="bg_color" type="color"

@@ -44,11 +44,11 @@
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <label class="form-label">Qr Code Color</label>
+                    <label class="form-label">Qr Background Color</label>
                     <div class="input-group custome_color">
                         <label class="input-group-text p-0 border-0 border-right-0" for="brand_color">
                             <input class="colour_btn" id="brand_color" name="bg_color" type="color" tabindex=""
-                                placeholder="Brand color" required>
+                                placeholder="Brand color" value="#FFFFFF" required>
                         </label>
                         {{-- <input class="form-control border-left-0" id="brand_color_code" type="hidden" value=""
                                 disabled> --}}
@@ -126,14 +126,9 @@
                     </div>
                 </div>
             @endforeach
-            <div class="py-3 justify-content-start d-flex z-3">
-                <button type="button" onclick="alert('Card not created yet')"
-                    class="btn btn-primary mr-4">Save</button>
-                <a href="{{ route('user.card.index') }}" type="button" class="btn btn-light">Discard</a>
-            </div>
+            
         </div>
     </div>
-
 </div>
 <div class="p-4 mt-5">
     <div class="card shadow">
