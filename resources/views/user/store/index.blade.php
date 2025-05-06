@@ -55,6 +55,21 @@
             border: 1px dashed #ddd;
             border-radius: 10px;
         }
+
+        .choices__inner {
+          display: inline-block;
+          vertical-align: top;
+          width: 100%;
+          background-color: transparent; /* Set background to transparent */
+          /* padding: 7.5px 7.5px 3.75px; */
+          border: 1px solid #ddd;
+          border-radius: 2.5px;
+          font-size: 14px;
+          min-height: 44px;
+          overflow: hidden;
+          padding: 0px;
+      }
+        
     </style>
 @endpush
 
@@ -73,8 +88,8 @@
                     <div class="card">
 
                         <div class="m-4" style="display: flex; justify-content: flex-end; align-items: center;">
-                            <h6 style="margin-right: auto;">Store</h6>
-                            <button  class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">Add New</button>
+                            <h6 style="margin-right: auto;">My Store</h6>
+                            <button  class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">Add New Product</button>
                         </div>
 
                         <div class="card-body p-0 table-responsive">
@@ -102,10 +117,10 @@
 
                                      <tr>
                                         <th>1</th>
-                                        <th>Habibur Rahman</th>
-                                        <th> <img src="{{ asset('assets/images/about.jpg') }}" alt="" style="width:50px; height:50px;" class="rounded"></th>
-                                        <th>123</th>
-                                        <th>sojib</th>
+                                        <th>T-Shirt</th>
+                                        <th> <img src="{{ asset('assets/images/about.jpg') }}" alt="" style="width:80px; " class="rounded"></th>
+                                        <th>$874</th>
+                                        <th>Ezra Bennett</th>
                                         <th>Active</th>
                                         <th>
                                             <div class="dropdown">
@@ -116,6 +131,51 @@
                                                
                                                   <a href="#"  class=" dropdown-item" data-toggle="modal" data-target="#exampleModalLong">View</a>
                                                   <a class="dropdown-item" href="#"  data-toggle="modal" data-target="#exampleModall">Edit</a>
+                                                  <a class="dropdown-item" href="#" >Deactive</a>
+                                                  <a href="#"  id="deleteData" class="dropdown-item">Delete</a>
+                                                </div>
+                                              </div>
+                                         </th>      
+                                      </tr>
+                                     <tr>
+                                        <th>2</th>
+                                        <th>Knox Ortega</th>
+                                        <th> <img src="{{ asset('assets/images/t-shirt.jpg') }}" alt="" style="width:80px; " class="rounded"></th>
+                                        <th>$196</th>
+                                        <th>Knox Ortega</th>
+                                        <th>Active</th>
+                                        <th>
+                                            <div class="dropdown">
+                                                <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                                  Actions
+                                                </button>
+                                                <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                               
+                                                  <a href="#"  class=" dropdown-item" data-toggle="modal" data-target="#exampleModalLong">View</a>
+                                                  <a class="dropdown-item" href="#"  data-toggle="modal" data-target="#exampleModall">Edit</a>
+                                                  <a class="dropdown-item" href="#" >Deactive</a>
+                                                  <a href="#"  id="deleteData" class="dropdown-item">Delete</a>
+                                                </div>
+                                              </div>
+                                         </th>      
+                                      </tr>
+                                     <tr>
+                                        <th>3</th>
+                                        <th>Car</th>
+                                        <th> <img src="{{ asset('assets/images/car.jpg') }}" alt="" style="width:80px; " class="rounded"></th>
+                                        <th>$258</th>
+                                        <th>Professional</th>
+                                        <th style="color: red">Inactive</th>
+                                        <th>
+                                            <div class="dropdown">
+                                                <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                                  Actions
+                                                </button>
+                                                <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                               
+                                                  <a href="#"  class=" dropdown-item" data-toggle="modal" data-target="#exampleModalLong">View</a>
+                                                  <a class="dropdown-item" href="#"  data-toggle="modal" data-target="#exampleModall">Edit</a>
+                                                  <a class="dropdown-item" href="#" >Active</a>
                                                   <a href="#"  id="deleteData" class="dropdown-item">Delete</a>
                                                 </div>
                                               </div>
@@ -138,7 +198,7 @@
 
                           <!-- Modal store  -->
  
-                          <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                          <div class="modal fade" id="exampleModal" tabindex="-1" data-backdrop="static" data-keyboard="false"  aria-labelledby="staticBackdropLabel"   role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
                             <div class="modal-dialog modal-lg" role="document">
                               <div class="modal-content ">
                                 <div class="modal-header">
@@ -200,7 +260,7 @@
                                               <select class="form-select form-select-sm tech-stack" name="tech_stack[]" id="cards" multiple>
                                                 
                                               @foreach ($card as $row)
-                                                  <option value="{{$row->id}}">{{ $row->last_name }}</option>
+                                                  <option value="{{$row->id}}">{{ $row->card_name }}</option>
                                                @endforeach
                                               </select> 
                                                 
@@ -238,7 +298,7 @@
 
                      <!-- Modal view  -->
                    
-                     <div class="modal fade" id="exampleModalLong" tabindex="-1" role="dialog" aria-labelledby="exampleModalLongTitle" aria-hidden="true">
+                     <div class="modal fade" id="exampleModalLong" data-backdrop="static" data-keyboard="false"  aria-labelledby="staticBackdropLabel" tabindex="-1" role="dialog" aria-labelledby="exampleModalLongTitle" aria-hidden="true">
                        <div class="modal-dialog" role="document">
                          <div class="modal-content">
                            <div class="modal-header">
@@ -252,24 +312,26 @@
                             <hr>
                           </div>
                            <div class="modal-body">
-                            <div style="text-align: center;">
+                            <div >
                                 <img src="{{ asset('assets/images/about.jpg') }}" alt="" style="width:150px; height:100px;" class="rounded">
                             </div>
-                           <div class="form-group mt-5">
-                             <label for="">Name : Md Habibur Rahman</label>
-                             <label for=""></label>
+                           <div class="form-group mt-5 d-flex">
+                             <h6 for="">Name : </h6>
+                             <label style="margin-left: 160px" for="">T-shirt</label>
                            </div>
-                           <div class="form-group">
-                             <label for="">Price : 258</label>
-                             <label for=""></label>
+                           <div class="form-group d-flex">
+                             <h6 for="">Price : </h6>
+                             <label for="" style="margin-left: 167px">  $258</label>
                            </div>
-                           <div class="form-group">
-                             <label for="">Currency : usa</label>
-                             <label for=""></label>
+                           
+                           <div class="form-group d-flex">
+                             <h6 for="" >Status : </h6>
+                             <label for="" style="margin-left: 162px" class="btn btn-success rounded">Active</label>
                            </div>
+
                            <div class="form-group">
-                             <label for="">Status : Active</label>
-                             <label for=""></label>
+                             <h6 for="">Description:</labe>
+                             <label for="" class="mt-2">Lorem ipsum dolor sit amet consectetur adipisicing elit. Repudiandae laboriosam aliquid iusto, odio repellendus soluta neque maiores dolorem, illum ea, voluptatem dicta sit veritatis excepturi! Sequi voluptate aliquam debitis vero?</label>
                            </div>
 
                            </div>
@@ -281,7 +343,7 @@
                      <!-- Modal Edit  -->
 
 
-                     <div class="modal fade" id="exampleModall" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                     <div class="modal fade" id="exampleModall" data-backdrop="static" data-keyboard="false"  aria-labelledby="staticBackdropLabel" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
                         <div class="modal-dialog modal-lg" role="document">
                           <div class="modal-content ">
                             <div class="modal-header">
@@ -328,30 +390,30 @@
                       
                                   <div class="col-lg-6">
                                       <div class="form-group">
-                                          <label>Image:</label>
+                                        <label>Image: <a href="" target="_blank">(Old Image)</a></label>
                                       <input type="file" class="form-control" name="image">
                                       </div>
                                   </div>
-                      
-                      
-                                  
                                   <div class="col-lg-12">
                                     <div class="form-group  "> 
                                         <div class="position-relative">
                                           <label>Cards:</label>
                                          <i class="fa-solid fa-chevron-down" style="    position: absolute;right: 15px;top: 50px; z-index: 99;font-size: 12px;"></i>
                                         </div>
-                                        <select class="form-select form-select-sm tech-stackk" name="tech_stackk[]" id="cards" multiple>
-                                          
+                                        <select class=" form-select-sm tech-stackk" name="tech_stackk[]" id="cards"   multiple>
+                                       
                                         @foreach ($card as $row)
-                                            <option value="{{$row->id}}">{{ $row->last_name }}</option>
+                                           
+                                            <option value="{{$row->id}}">{{ $row->card_name }}</option>
                                          @endforeach
                                         </select> 
                                           
                                     </div>
-                                </div>
+                                 </div>
                       
                                   
+
+
                       
                       
                                   <div class="col-lg-12">
