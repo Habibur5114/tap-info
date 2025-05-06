@@ -222,7 +222,7 @@ class CardController extends Controller
 
     public function store(Request $request)
     {
-
+        // dd($request->all());
         $user_id = Auth::user()->id;
         $cardData = Session::get('card', '');
         $cardinfo = Session::get('card_info', '');
@@ -260,7 +260,25 @@ class CardController extends Controller
             if (isset($cardData['cover_photo'])) {
                 $card->cover_image = $cardData['cover_photo'];
             }
+
+            $card->meta_title = $request->meta_title;
+            $card->meta_keyword = $request->meta_keyword;
+            $card->meta_description = $request->meta_description;
+            $card->google_analytics = $request->google_analytics;
+            
             $card->save();
+
+            // Update or create the VcardQr record
+            $card->vcardQr()->create(
+                [
+                    'user_id' => $user_id,
+                    // 'vcard_id' => $request->color,
+                    'color' => $request->qr_color,
+                    'bg_color' => $request->bg_color,
+                    'style' => $request->style,
+                    'eye_style' => $request->eye_style,
+                ]
+            );
 
             if (!empty($fields)) {
                 foreach ($fields as $field) {
@@ -694,7 +712,7 @@ class CardController extends Controller
 
         DB::commit();
         Toastr::success(__('main.card_update_success'), __('Success'), ["positionClass" => "toast-top-right"]);
-        return redirect()->route('user.card.edit',['id'=>$card->url_alias,'activeTab'=>'advance']);
+        return redirect()->route('user.card.edit', ['id' => $card->url_alias, 'activeTab' => 'advance']);
     }
 
     public function cardSeoUpdate(Request $request, $url)
@@ -704,7 +722,7 @@ class CardController extends Controller
         $card = Card::where('url_alias', $url)->first();
 
         try {
-            
+
             $card->vcardQr()->updateOrCreate(
                 ['vcard_id' => $card->id],
                 [
@@ -725,7 +743,7 @@ class CardController extends Controller
         }
 
         Toastr::success(__('main.card_update_success'), __('Success'), ["positionClass" => "toast-top-right"]);
-        return redirect()->route('user.card.edit',['id'=>$card->url_alias,'activeTab'=>'social']);
+        return redirect()->route('user.card.edit', ['id' => $card->url_alias, 'activeTab' => 'social']);
     }
 
     public function businessHourUpdate(Request $request, $url)
@@ -735,7 +753,7 @@ class CardController extends Controller
         $card = Card::where('url_alias', $url)->first();
 
         try {
-            
+
             $card->meta_title = $request->meta_title;
             $card->meta_keyword = $request->meta_keyword;
             $card->meta_description = $request->meta_description;
@@ -750,7 +768,7 @@ class CardController extends Controller
         }
 
         Toastr::success(__('main.card_update_success'), __('Success'), ["positionClass" => "toast-top-right"]);
-        return redirect()->route('user.card.edit',['id'=>$card->url_alias,'activeTab'=>'social']);
+        return redirect()->route('user.card.edit', ['id' => $card->url_alias, 'activeTab' => 'social']);
     }
 
     public function previewTemplate(Request $request)

@@ -27,67 +27,65 @@
 @endphp
 <div class="p-4 mb-3">
     <div class="card shadow">
-        <div class="container mt-2">
+        <div class="container my-4">
             <h4>Qr Settings</h4>
-            <form action="" method="post">
-                @csrf
-                <div class="row">
-                    <div class="col-md-4">
-                        <label class="form-label">Qr Code Color</label>
-                        <div class="input-group custome_color">
-                            <label class="input-group-text p-0 border-0 border-right-0" for="brand_color">
-                                <input class="colour_btn" id="brand_color" name="qr_color" type="color"
-                                     tabindex="" placeholder="Brand color"
-                                    required>
-                            </label>
-                            {{-- <input class="form-control border-left-0" id="brand_color_code" type="hidden" value=""
+            {{-- <form action="" method="post">
+                @csrf --}}
+            <div class="row">
+                <div class="col-md-4">
+                    <label class="form-label">Qr Code Color</label>
+                    <div class="input-group custome_color">
+                        <label class="input-group-text p-0 border-0 border-right-0" for="brand_color">
+                            <input class="colour_btn" id="brand_color" name="qr_color" type="color" tabindex=""
+                                placeholder="Brand color" required>
+                        </label>
+                        {{-- <input class="form-control border-left-0" id="brand_color_code" type="hidden" value=""
                                 disabled> --}}
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <label class="form-label">Qr Code Color</label>
-                        <div class="input-group custome_color">
-                            <label class="input-group-text p-0 border-0 border-right-0" for="brand_color">
-                                <input class="colour_btn" id="brand_color" name="bg_color" type="color"
-                                     tabindex="" placeholder="Brand color"
-                                    required>
-                            </label>
-                            {{-- <input class="form-control border-left-0" id="brand_color_code" type="hidden" value=""
-                                disabled> --}}
-                        </div>
                     </div>
                 </div>
-                <div class="row mt-5">
-                    <div class="col-md-4">
-                        <label class="form-label">Select Style</label>
-                        <div class="input-group">
-                            <select class="form-control" name="style" id="">
-                                <option value="square" >square
-                                </option>
-                                <option value="dot">dot</option>
-                                <option value="round">round</option>
-                            </select>
-                        </div>
+                <div class="col-md-4">
+                    <label class="form-label">Qr Code Color</label>
+                    <div class="input-group custome_color">
+                        <label class="input-group-text p-0 border-0 border-right-0" for="brand_color">
+                            <input class="colour_btn" id="brand_color" name="bg_color" type="color" tabindex=""
+                                placeholder="Brand color" required>
+                        </label>
+                        {{-- <input class="form-control border-left-0" id="brand_color_code" type="hidden" value=""
+                                disabled> --}}
                     </div>
-                    <div class="col-md-4">
-                        <label class="form-label">Select Eye Style</label>
-                        <div class="input-group">
-                            <select class="form-control" name="eye_style" id="">
-                                <option value="square" >square
-                                </option>
-                                <option value="circle" >circle
-                                </option>
-                            </select>
-                        </div>
+                </div>
+            </div>
+            <div class="row mt-5">
+                <div class="col-md-4">
+                    <label class="form-label">Select Style</label>
+                    <div class="input-group">
+                        <select class="form-control" name="style" id="">
+                            <option value="square">square
+                            </option>
+                            <option value="dot">dot</option>
+                            <option value="round">round</option>
+                        </select>
                     </div>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Select Eye Style</label>
+                    <div class="input-group">
+                        <select class="form-control" name="eye_style" id="">
+                            <option value="square">square
+                            </option>
+                            <option value="circle">circle
+                            </option>
+                        </select>
+                    </div>
+                </div>
 
-                </div>
-                <div
+            </div>
+            {{-- <div
                     class="py-3 justify-content-start d-flex z-3">
                     <button type="button" onclick="alert('Card not created yet')" class="btn btn-primary mr-4">Save</button>
                     <a href="{{route('user.card.index')}}" type="button" class="btn btn-light">Discard</a>
                 </div>
-            </form>
+            </form> --}}
         </div>
     </div>
 
@@ -95,52 +93,54 @@
 <div class="p-4 mb-3">
     <div class="card shadow">
         <div class="container mt-2">
-        <h4>Business Hours</h4>
+            <h4>Business Hours</h4>
 
-        @foreach ($days as $index => $day)
-            <div class="row mb-3 align-items-center">
-                <!-- Day Checkbox -->
-                <div class="col-md-2 col-sm-4">
-                    <div class="form-check">
-                        <input class="form-check-input feature" type="checkbox" value="1" name="days[]"
-                            id="day{{ $index }}">
-                        <label class="form-check-label" for="day{{ $index }}">
-                            {{ strtoupper($day) }}
-                        </label>
+            @foreach ($days as $index => $day)
+                <div class="row mb-3 align-items-center">
+                    <!-- Day Checkbox -->
+                    <div class="col-md-2 col-sm-4">
+                        <div class="form-check">
+                            <input class="form-check-input feature" type="checkbox" value="1" name="days[]"
+                                id="day{{ $index }}">
+                            <label class="form-check-label" for="day{{ $index }}">
+                                {{ strtoupper($day) }}
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Time Selects -->
+                    <div class="col-md-10 col-sm-8 d-flex align-items-center">
+                        <div class="me-2" style="min-width: 150px;">
+                            <select class="form-select form-control" name="startTime[{{ $index }}]"
+                                data-control="select2">
+                                {{ generateTimeOptions() }}
+                            </select>
+                        </div>
+                        <span class="px-2">To</span>
+                        <div style="min-width: 150px;">
+                            <select class="form-select form-control" name="endTime[{{ $index }}]"
+                                data-control="select2">
+                                {{ generateTimeOptions() }}
+                            </select>
+                        </div>
                     </div>
                 </div>
-
-                <!-- Time Selects -->
-                <div class="col-md-10 col-sm-8 d-flex align-items-center">
-                    <div class="me-2" style="min-width: 150px;">
-                        <select class="form-select form-control" name="startTime[{{ $index }}]" data-control="select2">
-                            {{ generateTimeOptions() }}
-                        </select>
-                    </div>
-                    <span class="px-2">To</span>
-                    <div style="min-width: 150px;">
-                        <select class="form-select form-control" name="endTime[{{ $index }}]" data-control="select2">
-                            {{ generateTimeOptions() }}
-                        </select>
-                    </div>
-                </div>
+            @endforeach
+            <div class="py-3 justify-content-start d-flex z-3">
+                <button type="button" onclick="alert('Card not created yet')"
+                    class="btn btn-primary mr-4">Save</button>
+                <a href="{{ route('user.card.index') }}" type="button" class="btn btn-light">Discard</a>
             </div>
-        @endforeach
-        <div
-            class="py-3 justify-content-start d-flex z-3">
-            <button type="button" onclick="alert('Card not created yet')" class="btn btn-primary mr-4">Save</button>
-            <a href="{{route('user.card.index')}}" type="button" class="btn btn-light">Discard</a>
         </div>
-     </div>
     </div>
 
 </div>
 <div class="p-4 mt-5">
     <div class="card shadow">
-        <div class="container mt-2">
-        <h4>SEO Settings</h4>
-        <form action="" method="post">
-            @csrf
+        <div class="container my-4">
+            <h4>SEO Settings</h4>
+            {{-- <form action="" method="post">
+            @csrf --}}
             <div class="row">
                 <div class="col-lg-6 mb-3">
                     <label for="Site title" class="form-label">Meta Title:</label>
@@ -168,12 +168,12 @@
                 </div>
 
             </div>
-            <div
-            class="py-3 justify-content-start d-flex z-3">
-                <button type="button" onclick="alert('Card not created yet')" class="btn btn-primary mr-4">Save</button>
-                <a href="{{route('user.card.index')}}" type="button" class="btn btn-light">Discard</a>
-            </div>
-        </form>
+            {{-- <div class="py-3 justify-content-start d-flex z-3">
+                <button type="button" onclick="alert('Card not created yet')"
+                    class="btn btn-primary mr-4">Save</button>
+                <a href="{{ route('user.card.index') }}" type="button" class="btn btn-light">Discard</a>
+            </div> --}}
+            {{-- </form> --}}
+        </div>
     </div>
-   </div>
 </div>
