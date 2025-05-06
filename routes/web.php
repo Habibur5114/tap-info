@@ -187,6 +187,9 @@ Route::middleware('setLanguage')->group(function () {
                 Route::post('/remove-field', [CardController::class, 'removeField'])->name('removeField');
                 Route::post('/updateOrder', [CardController::class, 'updateOrder'])->name('updateOrder');
                 Route::post('{id}/update', [CardController::class, 'update'])->name('update');
+                Route::post('{id}/qr-update', [CardController::class, 'qr_update'])->name('qr_update');
+                Route::post('{id}/seo-update', [CardController::class, 'cardSeoUpdate'])->name('seo.update');
+                Route::post('{id}/business-hour-update', [CardController::class, 'businessHourUpdate'])->name('business-hour.update');
                 Route::get('{id}/delete', [CardController::class, 'getDelete'])->name('delete');
                 Route::post('upload/profie', [CardController::class, 'uploadImage'])->name('upload.image');
                 Route::post('upload/cover', [CardController::class, 'uploadCover'])->name('upload.cover');

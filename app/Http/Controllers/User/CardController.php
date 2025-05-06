@@ -438,9 +438,9 @@ class CardController extends Controller
     }
 
 
-    public function edit($slug)
+    public function edit(Request $request, $slug)
     {
-
+        // dd($request->all());
         $title = __('main.edit_card');
         // dd(session()->all());
         $card = Card::with('vcardSocials')->where('url_alias', $slug)->first();
@@ -621,27 +621,7 @@ class CardController extends Controller
                 }
                 $card->cover_image = $cardData['cover_photo'];
             }
-
-            $card->meta_title = $request->meta_title;
-            $card->meta_keyword = $request->meta_keyword;
-            $card->meta_description = $request->meta_description;
-            $card->google_analytics = $request->google_analytics;
             $card->save();
-
-            // Update or create the VcardQr record
-            // if ($request->has('qr_code_data')) {
-                $card->vcardQr()->updateOrCreate(
-                    ['vcard_id' => $card->id],
-                    [
-                        'user_id' => $user_id,
-                        // 'vcard_id' => $request->color,
-                        'color' => $request->qr_color,
-                        'bg_color' => $request->bg_color,
-                        'style' => $request->style,
-                        'eye_style' => $request->eye_style,
-                    ]
-                );
-            // }
 
             // if (!empty($fields)) {
             //     foreach ($fields as $field) {
@@ -683,6 +663,94 @@ class CardController extends Controller
         session()->forget(['card', 'card_info', 'selected_color', 'fields']);
         Toastr::success(__('main.card_update_success'), __('Success'), ["positionClass" => "toast-top-right"]);
         return redirect()->route('user.card.index')->with('clear_local_storage', true);
+    }
+
+    public function qr_update(Request $request, $url)
+    {
+        // dd($request->all());
+        $user_id = Auth::user()->id;
+        $card = Card::where('url_alias', $url)->first();
+
+        DB::beginTransaction();
+        try {
+            // Update or create the VcardQr record
+            $card->vcardQr()->updateOrCreate(
+                ['vcard_id' => $card->id],
+                [
+                    'user_id' => $user_id,
+                    // 'vcard_id' => $request->color,
+                    'color' => $request->qr_color,
+                    'bg_color' => $request->bg_color,
+                    'style' => $request->style,
+                    'eye_style' => $request->eye_style,
+                ]
+            );
+
+        } catch (\Exception $e) {
+            DB::rollback();
+            Toastr::error(__('main.card_update_error'), __('Error'), ["positionClass" => "toast-top-right"]);
+            return redirect()->back();
+        }
+
+        DB::commit();
+        Toastr::success(__('main.card_update_success'), __('Success'), ["positionClass" => "toast-top-right"]);
+        return redirect()->route('user.card.edit',['id'=>$card->url_alias,'activeTab'=>'advance']);
+    }
+
+    public function cardSeoUpdate(Request $request, $url)
+    {
+        // dd($request->all());
+        $user_id = Auth::user()->id;
+        $card = Card::where('url_alias', $url)->first();
+
+        try {
+            
+            $card->vcardQr()->updateOrCreate(
+                ['vcard_id' => $card->id],
+                [
+                    'user_id' => $user_id,
+                    // 'vcard_id' => $request->color,
+                    'color' => $request->qr_color,
+                    'bg_color' => $request->bg_color,
+                    'style' => $request->style,
+                    'eye_style' => $request->eye_style,
+                ]
+            );
+
+
+        } catch (\Exception $e) {
+            DB::rollback();
+            Toastr::error(__('main.card_update_error'), __('Error'), ["positionClass" => "toast-top-right"]);
+            return redirect()->back();
+        }
+
+        Toastr::success(__('main.card_update_success'), __('Success'), ["positionClass" => "toast-top-right"]);
+        return redirect()->route('user.card.edit',['id'=>$card->url_alias,'activeTab'=>'social']);
+    }
+
+    public function businessHourUpdate(Request $request, $url)
+    {
+        // dd($request->all());
+        $user_id = Auth::user()->id;
+        $card = Card::where('url_alias', $url)->first();
+
+        try {
+            
+            $card->meta_title = $request->meta_title;
+            $card->meta_keyword = $request->meta_keyword;
+            $card->meta_description = $request->meta_description;
+            $card->google_analytics = $request->google_analytics;
+            $card->save();
+
+
+        } catch (\Exception $e) {
+            DB::rollback();
+            Toastr::error(__('main.card_update_error'), __('Error'), ["positionClass" => "toast-top-right"]);
+            return redirect()->back();
+        }
+
+        Toastr::success(__('main.card_update_success'), __('Success'), ["positionClass" => "toast-top-right"]);
+        return redirect()->route('user.card.edit',['id'=>$card->url_alias,'activeTab'=>'social']);
     }
 
     public function previewTemplate(Request $request)
@@ -933,7 +1001,7 @@ class CardController extends Controller
         if ($setting->google_recaptcha3 == '1') {
             $recaptchaResponse = $request->input('g-recaptcha-response');
             $secretKey = $setting->recaptcha_secret_key;
-    
+
             // Verify reCAPTCHA response with Google
             $response = Http::get('https://www.google.com/recaptcha/api/siteverify', [
                 'secret' => $secretKey,
@@ -942,13 +1010,13 @@ class CardController extends Controller
             $responseBody = $response->json();
 
             Log::info('reCAPTCHA API Response:', $responseBody);
-    
+
             // Validate reCAPTCHA success and score
             if (!isset($responseBody['success']) || !$responseBody['success']) {
                 Toastr::error(trans('Google reCAPTCHA verification failed. Please try again.'), 'Error', ["positionClass" => "toast-top-right"]);
                 return back();
             }
-    
+
             if ($responseBody['score'] < 0.3) { // Adjust threshold as needed
                 Toastr::error(trans('Suspicious activity detected. Please try again.'), 'Error', ["positionClass" => "toast-top-right"]);
                 return back();

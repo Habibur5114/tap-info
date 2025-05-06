@@ -1,7 +1,7 @@
 @extends('user.card.preview.app')
 
 @section('title')
-    <title>Taponlink|Cards2</title>
+    {{ $card->card_name ?? $card->meta_title }}
 @endsection
 
 @section('meta')
@@ -204,7 +204,7 @@
                     <!-- Modal -->
                     <div class="modal fade" id="inquiryModal" tabindex="-1" aria-labelledby="inquiryModalLabel"
                         aria-hidden="true">
-                        <div class="modal-dialog" style="width: 470px">
+                        <div class="modal-dialog" style="width:auto">
                             <div class="modal-content">
                                 <div class="modal-header">
                                     <h5 class="modal-title" id="inquiryModalLabel">Inquiries</h5>
