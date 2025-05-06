@@ -49,8 +49,10 @@
                             </p>
                         </a>
                     </li>
+                    
                     <li class="nav-item mb-3">
-                        <a href="{{ route('user.order.index') }}" class="nav-link @yield('orders')">
+                        <a href="{{ route('user.order.index') }}" 
+                           class="nav-link {{ request()->routeIs('user.order.index') ? 'active' : '' }}">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                 stroke-linejoin="round" class="lucide lucide-shopping-cart brand_color">
@@ -59,11 +61,10 @@
                                 <path d="M2.5 2h3l3.6 7.59a2 2 0 0 0 1.8 1.21h7.2a2 2 0 0 0 1.8-1.21L18.5 2h3"></path>
                                 <path d="M7.5 6h11l1.5 9h-14l1.5-9z"></path>
                             </svg>
-                            <p>
-                                {{ __('main.orders') }}
-                            </p>
+                            <p>{{ __('main.orders') }}</p>
                         </a>
                     </li>
+                    
 
                     <li class="nav-item mb-3">
                         <a href="{{ route('user.contact.index') }}" class="nav-link @yield('contact')">

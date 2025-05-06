@@ -103,11 +103,11 @@
                                         
                                         <th style="width:5%;">{{ __('main.sl') }}</th>
                                         <th style="width:25%;">{{ __('Name') }}</th>     
-                                        <th style="width:25%;">{{ __('Image') }}</th>
+                                        <th style="width:15%;">{{ __('Image') }}</th>
                                         <th style="width:15%;">{{ __('Price') }}</th>
                                         <th style="width:15%;">{{ __('Cards') }}</th>         
                                         <th style="width:15%;">{{ __('Status') }}</th>         
-                                         <th style="width:15%">{{ __('main.action') }}</th>
+                                         <th style="width:25%;">{{ __('main.action') }}</th>
                                        
                                         
                                     </tr>
@@ -118,65 +118,64 @@
                                      <tr>
                                         <th>1</th>
                                         <th>T-Shirt</th>
-                                        <th> <img src="{{ asset('assets/images/about.jpg') }}" alt="" style="width:80px; " class="rounded"></th>
+                                        <th> <img src="{{ asset('assets/images/about.jpg') }}" alt="" style="width:50px; " class="rounded"></th>
                                         <th>$874</th>
                                         <th>Ezra Bennett</th>
                                         <th>Active</th>
                                         <th>
-                                            <div class="dropdown">
-                                                <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                                  Actions
-                                                </button>
-                                                <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                                               
-                                                  <a href="#"  class=" dropdown-item" data-toggle="modal" data-target="#exampleModalLong">View</a>
-                                                  <a class="dropdown-item" href="#"  data-toggle="modal" data-target="#exampleModall">Edit</a>
-                                                  <a class="dropdown-item" href="#" >Deactive</a>
-                                                  <a href="#"  id="deleteData" class="dropdown-item">Delete</a>
-                                                </div>
-                                              </div>
+                                          <div class="dropdown">
+                                            <label class=""  id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                             <h2> ...</h2>
+                                            </label>
+                                            <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                           
+                                              <a href="#"  class=" dropdown-item" data-toggle="modal" data-target="#exampleModalLong"><i class="fa-regular fa-eye m-2"></i>View</a>
+                                              <a class="dropdown-item" href="#"  data-toggle="modal" data-target="#exampleModall"><i class="fa-solid fa-pen-to-square m-2"></i>Edit</a>
+                                              <a class="dropdown-item" href="#" > <i class="fa-solid fa-chart-line m-2"></i>Active</a>
+                                              <a href="#"  id="deleteData" class="dropdown-item"><i class="fa-solid fa-trash m-2"></i>Delete</a>
+                                            </div>
+                                          </div>
                                          </th>      
                                       </tr>
                                      <tr>
                                         <th>2</th>
                                         <th>Knox Ortega</th>
-                                        <th> <img src="{{ asset('assets/images/t-shirt.jpg') }}" alt="" style="width:80px; " class="rounded"></th>
+                                        <th> <img src="{{ asset('assets/images/t-shirt.jpg') }}" alt="" style="width:50px; " class="rounded"></th>
                                         <th>$196</th>
                                         <th>Knox Ortega</th>
                                         <th>Active</th>
                                         <th>
-                                            <div class="dropdown">
-                                                <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                                  Actions
-                                                </button>
-                                                <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                                               
-                                                  <a href="#"  class=" dropdown-item" data-toggle="modal" data-target="#exampleModalLong">View</a>
-                                                  <a class="dropdown-item" href="#"  data-toggle="modal" data-target="#exampleModall">Edit</a>
-                                                  <a class="dropdown-item" href="#" >Deactive</a>
-                                                  <a href="#"  id="deleteData" class="dropdown-item">Delete</a>
-                                                </div>
-                                              </div>
+                                          <div class="dropdown">
+                                            <label class=""  id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                             <h2> ...</h2>
+                                            </label>
+                                            <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                              <a href="#"  class=" dropdown-item" data-toggle="modal" data-target="#exampleModalLong"><i class="fa-regular fa-eye m-2"></i>View</a>
+                                              <a class="dropdown-item" href="#"  data-toggle="modal" data-target="#exampleModall"><i class="fa-solid fa-pen-to-square m-2"></i>Edit</a>
+                                              <a class="dropdown-item" href="#" > <i class="fa-solid fa-chart-line m-2"></i>Active</a>
+                                              <a href="#"  id="deleteData" class="dropdown-item"><i class="fa-solid fa-trash m-2"></i>Delete</a>
+                                            </div>
+                                          </div>
                                          </th>      
                                       </tr>
                                      <tr>
                                         <th>3</th>
                                         <th>Car</th>
-                                        <th> <img src="{{ asset('assets/images/car.jpg') }}" alt="" style="width:80px; " class="rounded"></th>
+                                        <th> <img src="{{ asset('assets/images/car.jpg') }}" alt="" style="width:50px; " class="rounded"></th>
                                         <th>$258</th>
                                         <th>Professional</th>
                                         <th style="color: red">Inactive</th>
                                         <th>
                                             <div class="dropdown">
-                                                <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                                  Actions
-                                                </button>
+                                                <label class=""  id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                                 <h2> ...</h2>
+                                                </label>
                                                 <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
                                                
-                                                  <a href="#"  class=" dropdown-item" data-toggle="modal" data-target="#exampleModalLong">View</a>
-                                                  <a class="dropdown-item" href="#"  data-toggle="modal" data-target="#exampleModall">Edit</a>
-                                                  <a class="dropdown-item" href="#" >Active</a>
-                                                  <a href="#"  id="deleteData" class="dropdown-item">Delete</a>
+                                                  <a href="#"  class=" dropdown-item" data-toggle="modal" data-target="#exampleModalLong"><i class="fa-regular fa-eye m-2"></i>View</a>
+                                                  <a class="dropdown-item" href="#"  data-toggle="modal" data-target="#exampleModall"><i class="fa-solid fa-pen-to-square m-2"></i>Edit</a>
+                                                  <a class="dropdown-item" href="#" > <i class="fa-solid fa-chart-line m-2"></i>Active</a>
+                                                  <a href="#"  id="deleteData" class="dropdown-item"><i class="fa-solid fa-trash m-2"></i>Delete</a>
                                                 </div>
                                               </div>
                                          </th>      
@@ -313,7 +312,7 @@
                           </div>
                            <div class="modal-body">
                             <div >
-                                <img src="{{ asset('assets/images/about.jpg') }}" alt="" style="width:150px; height:100px;" class="rounded">
+                                <img src="{{ asset('assets/images/about.jpg') }}" alt="" style="width:150px; " class="rounded">
                             </div>
                            <div class="form-group mt-5 d-flex">
                              <h6 for="">Name : </h6>
