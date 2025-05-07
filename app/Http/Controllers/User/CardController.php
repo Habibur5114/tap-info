@@ -287,9 +287,11 @@ class CardController extends Controller
                 'is_active' => $request->is_active_business,
             ];
 
+            $daysInput = $request->days ?? []; // default to empty array
+
             foreach ($allDays as $day) {
                 $key = strtolower($day); // e.g., 'monday'
-                $isActive = in_array($day, $request->days);
+                $isActive = in_array($day, $daysInput);
 
                 $businessHourData["{$key}_status"] = $isActive ? 1 : 0;
                 $businessHourData["{$key}_start"] = $isActive ? $request->startTime[$day] : null;
