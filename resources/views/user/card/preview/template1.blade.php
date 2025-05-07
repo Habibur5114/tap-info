@@ -61,6 +61,20 @@
             background-color: #6a04c9 !important;
             border-color: #6a04c9 !important;
         }
+        .business-hour-section {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .section-heading h2 {
+            font-weight: 600;
+        }
+        .font-business-hour {
+            font-size: 1rem;
+            font-weight: 500;
+        }
+        .mb-10 {
+            margin-bottom: 10px;
+        }
     </style>
     <link rel="stylesheet" href="{{ asset('assets/css/card_preview.css') }}">
 @endpush
@@ -208,78 +222,74 @@
                         </a>
                     </li>
                     <!-- Modal -->
-                        <div class="modal fade" id="inquiryModal" tabindex="-1" aria-labelledby="inquiryModalLabel"
-                            aria-hidden="true">
-                            <div class="modal-dialog" style="width: auto">
-                                <div class="modal-content">
-                                    <div class="modal-header">
-                                        <h5 class="modal-title" id="inquiryModalLabel">Inquiries</h5>
-                                        <button type="button" class="btn-close" data-bs-dismiss="modal"
-                                            aria-label="Close"></button>
-                                    </div>
-                                    <div class="modal-body">
-                                        <form id="inquiryForm" action="{{ route('user.card.query.submit') }}"
-                                            method="post">
-                                            @csrf
-                                            <div class="mb-3">
-                                                <label for="name" class="form-label">Name</label>
-                                                <input type="text" name="name" class="form-control" id="name"
-                                                    required>
+                    <div class="modal fade" id="inquiryModal" tabindex="-1" aria-labelledby="inquiryModalLabel"
+                        aria-hidden="true">
+                        <div class="modal-dialog" style="width: auto">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="inquiryModalLabel">Inquiries</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                        aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <form id="inquiryForm" action="{{ route('user.card.query.submit') }}" method="post">
+                                        @csrf
+                                        <div class="mb-3">
+                                            <label for="name" class="form-label">Name</label>
+                                            <input type="text" name="name" class="form-control" id="name"
+                                                required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="phone" class="form-label">Phone</label>
+                                            <input type="tel" name="phone" class="form-control" id="phone">
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="email" class="form-label">Email address</label>
+                                            <input type="email" name="email" class="form-control" id="email"
+                                                required>
+                                        </div>
+                                        <input type="hidden" name="vcard_id" value="{{ $card->id }}">
+                                        <div class="mb-3">
+                                            <label for="message" class="form-label">Message</label>
+                                            <textarea class="form-control" name="message" id="message" rows="3" required></textarea>
+                                        </div>
+                                        <div class="col-12 mb-3 mt-2">
+                                            <div class="form-check">
+                                                <input type="checkbox" name="term_policy_check" class="form-check-input"
+                                                    id="privacyPolicyCheckbox" placeholder="" required="">
+                                                <label class="form-check-label fs-small primaryfontColor"
+                                                    for="privacyPolicyCheckbox" style="  color : #000 !important  ">
+                                                    By contacting us, you agree to our <a
+                                                        href="{{ route('frontend.terms-condition') }}" target="_blank"
+                                                        class="text-decoration-underline link-info primaryfontColor"
+                                                        style="font-size: 13px;  color : #000 !important  ">Terms &amp;
+                                                        Conditions</a>
+                                                    &amp;
+                                                    <a href="{{ route('frontend.privacy-policy') }}" target="_blank"
+                                                        class="text-decoration-underline link-info primaryfontColor"
+                                                        style="font-size: 13px;  color : #000 !important  ">Privacy
+                                                        Policy</a>
+                                                    <span>.</span> <span class="text-danger">*</span>
+                                                </label>
                                             </div>
-                                            <div class="mb-3">
-                                                <label for="phone" class="form-label">Phone</label>
-                                                <input type="tel" name="phone" class="form-control"
-                                                    id="phone">
+                                        </div>
+                                        @if ($setting->google_recaptcha3 == '1')
+                                            <div>
+                                                <input type="hidden" name="g-recaptcha-response"
+                                                    id="g-recaptcha-response">
                                             </div>
-                                            <div class="mb-3">
-                                                <label for="email" class="form-label">Email address</label>
-                                                <input type="email" name="email" class="form-control" id="email"
-                                                    required>
-                                            </div>
-                                            <input type="hidden" name="vcard_id" value="{{ $card->id }}">
-                                            <div class="mb-3">
-                                                <label for="message" class="form-label">Message</label>
-                                                <textarea class="form-control" name="message" id="message" rows="3" required></textarea>
-                                            </div>
-                                            <div class="col-12 mb-3 mt-2">
-                                                <div class="form-check">
-                                                    <input type="checkbox" name="term_policy_check"
-                                                        class="form-check-input" id="privacyPolicyCheckbox"
-                                                        placeholder="" required="">
-                                                    <label class="form-check-label fs-small primaryfontColor"
-                                                        for="privacyPolicyCheckbox" style="  color : #000 !important  ">
-                                                        By contacting us, you agree to our <a
-                                                            href="{{ route('frontend.terms-condition') }}"
-                                                            target="_blank"
-                                                            class="text-decoration-underline link-info primaryfontColor"
-                                                            style="font-size: 13px;  color : #000 !important  ">Terms &amp;
-                                                            Conditions</a>
-                                                        &amp;
-                                                        <a href="{{ route('frontend.privacy-policy') }}" target="_blank"
-                                                            class="text-decoration-underline link-info primaryfontColor"
-                                                            style="font-size: 13px;  color : #000 !important  ">Privacy
-                                                            Policy</a>
-                                                        <span>.</span> <span class="text-danger">*</span>
-                                                    </label>
-                                                </div>
-                                            </div>
-                                            @if ($setting->google_recaptcha3 == '1')
-                                                <div>
-                                                    <input type="hidden" name="g-recaptcha-response"
-                                                        id="g-recaptcha-response">
-                                                </div>
-                                            @endif
-                                        </form>
-                                    </div>
-                                    <div class="modal-footer text-center">
-                                        <button type="button" class="btn btn-secondary"
-                                            data-bs-dismiss="modal">Close</button>
-                                        <button type="submit" form="inquiryForm" class="btn btn-success">Send
-                                            Message</button>
-                                    </div>
+                                        @endif
+                                    </form>
+                                </div>
+                                <div class="modal-footer text-center">
+                                    <button type="button" class="btn btn-secondary"
+                                        data-bs-dismiss="modal">Close</button>
+                                    <button type="submit" form="inquiryForm" class="btn btn-success">Send
+                                        Message</button>
                                 </div>
                             </div>
                         </div>
+                    </div>
                     {{-- <li>
                         <a href="#" class="d-flex align-items-center social_item">
                             <div>
@@ -370,6 +380,82 @@
                     </div>
                 </div>
             </div>
+
+            @if (@$card->businessHour->is_active == 1)
+                <div class="container my-4">
+                    <div class="business-hour-section pt-4 px-4">
+                        <div class="section-heading text-center overflow-hidden mb-2">
+                            <h2 class="mb-0" style="color: #000 !important;">Business Hours</h2>
+                        </div>
+                        <div class="business-hours mt-3">
+                            <div class="mb-10 d-flex justify-content-between" style="color: #000 !important;">
+                                <span class="font-business-hour">Monday:</span>
+                                @if ($card->businessHour->monday_status == 1)
+                                    <span class="font-business-hour">{{ $card->businessHour->monday_start }} -
+                                        {{ $card->businessHour->monday_end }}</span>
+                                @else
+                                    <span class="font-business-hour">Closed</span>
+                                @endif
+                            </div>
+                            <div class="mb-10 d-flex justify-content-between" style="color: #000 !important;">
+                                <span class="font-business-hour">Tuesday:</span>
+                                @if ($card->businessHour->tuesday_status == 1)
+                                    <span class="font-business-hour">{{ $card->businessHour->tuesday_start }} -
+                                        {{ $card->businessHour->tuesday_end }}</span>
+                                @else
+                                    <span class="font-business-hour">Closed</span>
+                                @endif
+                            </div>
+                            <div class="mb-10 d-flex justify-content-between" style="color: #000 !important;">
+                                <span class="font-business-hour">Wednesday:</span>
+                                @if ($card->businessHour->wednesday_status == 1)
+                                    <span class="font-business-hour">{{ $card->businessHour->wednesday_start }} -
+                                        {{ $card->businessHour->wednesday_end }}</span>
+                                @else
+                                    <span class="font-business-hour">Closed</span>
+                                @endif
+                            </div>
+                            <div class="mb-10 d-flex justify-content-between" style="color: #000 !important;">
+                                <span class="font-business-hour">Thursday:</span>
+                                @if ($card->businessHour->thursday_status == 1)
+                                    <span class="font-business-hour">{{ $card->businessHour->thursday_start }} -
+                                        {{ $card->businessHour->thursday_end }}</span>
+                                @else
+                                    <span class="font-business-hour">Closed</span>
+                                @endif
+                            </div>
+                            <div class="mb-10 d-flex justify-content-between" style="color: #000 !important;">
+                                <span class="font-business-hour">Friday:</span>
+                                @if ($card->businessHour->friday_status == 1)
+                                    <span class="font-business-hour">{{ $card->businessHour->friday_start }} -
+                                        {{ $card->businessHour->friday_end }}</span>
+                                @else
+                                    <span class="font-business-hour">Closed</span>
+                                @endif
+                            </div>
+                            <div class="mb-10 d-flex justify-content-between" style="color: #000 !important;">
+                                <span class="font-business-hour">Saturday:</span>
+                                @if ($card->businessHour->saturday_status == 1)
+                                    <span class="font-business-hour">{{ $card->businessHour->saturday_start }} -
+                                        {{ $card->businessHour->saturday_end }}</span>
+                                @else
+                                    <span class="font-business-hour">Closed</span>
+                                @endif
+                            </div>
+                            <div class="mb-10 d-flex justify-content-between" style="color: #000 !important;">
+                                <span class="font-business-hour">Sunday:</span>
+                                @if ($card->businessHour->sunday_status == 1)
+                                    <span class="font-business-hour">{{ $card->businessHour->sunday_start }} -
+                                        {{ $card->businessHour->sunday_end }}</span>
+                                @else
+                                    <span class="font-business-hour">Closed</span>
+                                @endif
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            @endif
+
 
         </div>
 

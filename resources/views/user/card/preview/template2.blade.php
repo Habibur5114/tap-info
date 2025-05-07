@@ -360,6 +360,81 @@
                     </div>
                 </div>
             </div>
+
+            @if (@$card->businessHour->is_active == 1)
+                <div class="container my-4">
+                    <div class="business-hour-section pt-4 px-4">
+                        <div class="section-heading text-center overflow-hidden mb-2">
+                            <h2 class="mb-0" style="color: #000 !important;">Business Hours</h2>
+                        </div>
+                        <div class="business-hours mt-3">
+                            <div class="mb-10 d-flex justify-content-between" style="color: #000 !important;">
+                                <span class="font-business-hour">Monday:</span>
+                                @if ($card->businessHour->monday_status == 1)
+                                    <span class="font-business-hour">{{ $card->businessHour->monday_start }} -
+                                        {{ $card->businessHour->monday_end }}</span>
+                                @else
+                                    <span class="font-business-hour">Closed</span>
+                                @endif
+                            </div>
+                            <div class="mb-10 d-flex justify-content-between" style="color: #000 !important;">
+                                <span class="font-business-hour">Tuesday:</span>
+                                @if ($card->businessHour->tuesday_status == 1)
+                                    <span class="font-business-hour">{{ $card->businessHour->tuesday_start }} -
+                                        {{ $card->businessHour->tuesday_end }}</span>
+                                @else
+                                    <span class="font-business-hour">Closed</span>
+                                @endif
+                            </div>
+                            <div class="mb-10 d-flex justify-content-between" style="color: #000 !important;">
+                                <span class="font-business-hour">Wednesday:</span>
+                                @if ($card->businessHour->wednesday_status == 1)
+                                    <span class="font-business-hour">{{ $card->businessHour->wednesday_start }} -
+                                        {{ $card->businessHour->wednesday_end }}</span>
+                                @else
+                                    <span class="font-business-hour">Closed</span>
+                                @endif
+                            </div>
+                            <div class="mb-10 d-flex justify-content-between" style="color: #000 !important;">
+                                <span class="font-business-hour">Thursday:</span>
+                                @if ($card->businessHour->thursday_status == 1)
+                                    <span class="font-business-hour">{{ $card->businessHour->thursday_start }} -
+                                        {{ $card->businessHour->thursday_end }}</span>
+                                @else
+                                    <span class="font-business-hour">Closed</span>
+                                @endif
+                            </div>
+                            <div class="mb-10 d-flex justify-content-between" style="color: #000 !important;">
+                                <span class="font-business-hour">Friday:</span>
+                                @if ($card->businessHour->friday_status == 1)
+                                    <span class="font-business-hour">{{ $card->businessHour->friday_start }} -
+                                        {{ $card->businessHour->friday_end }}</span>
+                                @else
+                                    <span class="font-business-hour">Closed</span>
+                                @endif
+                            </div>
+                            <div class="mb-10 d-flex justify-content-between" style="color: #000 !important;">
+                                <span class="font-business-hour">Saturday:</span>
+                                @if ($card->businessHour->saturday_status == 1)
+                                    <span class="font-business-hour">{{ $card->businessHour->saturday_start }} -
+                                        {{ $card->businessHour->saturday_end }}</span>
+                                @else
+                                    <span class="font-business-hour">Closed</span>
+                                @endif
+                            </div>
+                            <div class="mb-10 d-flex justify-content-between" style="color: #000 !important;">
+                                <span class="font-business-hour">Sunday:</span>
+                                @if ($card->businessHour->sunday_status == 1)
+                                    <span class="font-business-hour">{{ $card->businessHour->sunday_start }} -
+                                        {{ $card->businessHour->sunday_end }}</span>
+                                @else
+                                    <span class="font-business-hour">Closed</span>
+                                @endif
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            @endif
         </div>
 
         <div class="fixed-bottom z-3">
