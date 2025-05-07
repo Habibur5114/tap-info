@@ -23,7 +23,7 @@ use App\Http\Controllers\User\CustomerOrderController;
 use App\Http\Controllers\User\EmailSignaturesController;
 use App\Http\Controllers\User\OnboardingController;
 use App\Http\Controllers\User\PaymentController;
-use App\Http\Controllers\User\StoreController;
+use App\Http\Controllers\User\UserProductController;
 use App\Http\Controllers\User\SubscriptionController;
 use App\Http\Controllers\User\SupportController;
 use App\Http\Controllers\User\TransactionController;
@@ -258,14 +258,7 @@ Route::middleware('setLanguage')->group(function () {
                 Route::get('/', [CardController::class, 'analytics'])->name('index');
             });
 
-            // store
-
-
-            Route::group(['as' => 'mystore.', 'prefix' => 'mystore'], function () {
-                Route::get('/{id?}', [StoreController::class, 'index'])->name('index');
-                Route::post('/store', [StoreController::class, 'store'])->name('store');
-            });
-
+        
 
             Route::post('/process-payment', [PaymentController::class, 'processPayment'])->name('process.payment');
             Route::get('/payment-paypalsuccess', [PaymentController::class, 'paypalSuccess'])->name('payment.paypalSuccess');
@@ -277,9 +270,23 @@ Route::middleware('setLanguage')->group(function () {
         Route::get('/product-order/{id}', [CustomerOrderController::class, 'viewDetails'])->name('order.view');
         Route::get('/product-invoice/{id}', [CustomerOrderController::class, 'invoice'])->name('order.invoice');
 
+
+
+
+      
+
     });
 
 });
+
+  // user-product
+
+  Route::get('/userproduct/{id?}', [UserProductController::class, 'index'])->name('userproduct.index');
+  Route::post('/userproduct/store', [UserProductController::class, 'store'])->name('userproduct.store');
+  Route::post('/userproduct/{id}/edit/', [UserProductController::class, 'edit'])->name('userproduct.edit');
+  Route::post('/userproduct/view/{id}', [UserProductController::class, 'view'])->name('userproduct.view');
+
+
 
 Route::get('/admin', function () {
     return redirect('/admin/login');

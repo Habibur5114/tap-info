@@ -36,4 +36,11 @@ class Card extends Model
     {
         return $this->hasOne(VcardQr::class, 'vcard_id');
     }
+
+    public function userproduct() {
+        return $this->hasMany( UserProduct::class);
+    }
+    
+
+   
 }

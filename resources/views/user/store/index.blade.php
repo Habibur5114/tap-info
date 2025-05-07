@@ -114,14 +114,20 @@
                                     <thead>
                                         <tbody>
 
+                                    
 
+                                  
+                                  @foreach ($userproducts as $key =>  $userproduct) 
                                      <tr>
-                                        <th>1</th>
-                                        <th>T-Shirt</th>
-                                        <th> <img src="{{ asset('assets/images/about.jpg') }}" alt="" style="width:50px; " class="rounded"></th>
-                                        <th>$874</th>
-                                        <th>Ezra Bennett</th>
-                                        <th>Active</th>
+                                        <th>{{ ++$key }}</th>
+                                        <th>{{ $userproduct->name }}</th>
+                                      
+                                        <th><img src="{{ asset($userproduct->image) }}" alt="" style="width:50px;" class="rounded"></th>
+
+                                        <th>{{ $userproduct->currency->symbol}} {{ $userproduct->price }}</th>
+                                          <th>{{ $userproduct->vcard->card_name}}</th>  
+                                                                        
+                                        <th>{{ $userproduct->status }}</th>
                                         <th>
                                           <div class="dropdown">
                                             <label class=""  id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
@@ -129,58 +135,20 @@
                                             </label>
                                             <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
                                            
-                                              <a href="#"  class=" dropdown-item" data-toggle="modal" data-target="#exampleModalLong"><i class="fa-regular fa-eye m-2"></i>View</a>
-                                              <a class="dropdown-item" href="#"  data-toggle="modal" data-target="#exampleModall"><i class="fa-solid fa-pen-to-square m-2"></i>Edit</a>
+                                              <a href=""  class=" dropdown-item" data-toggle="modal" data-target="#exampleModalLong"><i class="fa-regular fa-eye m-2"></i>View</a>
+                                            
+                                              <a  href="" class="dropdown-item" data-toggle="modal" data-target="#exampleModall"><i class="fa-solid fa-pen-to-square m-2"></i>Edit</a>
+                                              
+                                           
+
                                               <a class="dropdown-item" href="#" > <i class="fa-solid fa-chart-line m-2"></i>Active</a>
                                               <a href="#"  id="deleteData" class="dropdown-item"><i class="fa-solid fa-trash m-2"></i>Delete</a>
                                             </div>
                                           </div>
-                                         </th>      
-                                      </tr>
-                                     <tr>
-                                        <th>2</th>
-                                        <th>Knox Ortega</th>
-                                        <th> <img src="{{ asset('assets/images/t-shirt.jpg') }}" alt="" style="width:50px; " class="rounded"></th>
-                                        <th>$196</th>
-                                        <th>Knox Ortega</th>
-                                        <th>Active</th>
-                                        <th>
-                                          <div class="dropdown">
-                                            <label class=""  id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                             <h2> ...</h2>
-                                            </label>
-                                            <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                                              <a href="#"  class=" dropdown-item" data-toggle="modal" data-target="#exampleModalLong"><i class="fa-regular fa-eye m-2"></i>View</a>
-                                              <a class="dropdown-item" href="#"  data-toggle="modal" data-target="#exampleModall"><i class="fa-solid fa-pen-to-square m-2"></i>Edit</a>
-                                              <a class="dropdown-item" href="#" > <i class="fa-solid fa-chart-line m-2"></i>Active</a>
-                                              <a href="#"  id="deleteData" class="dropdown-item"><i class="fa-solid fa-trash m-2"></i>Delete</a>
-                                            </div>
-                                          </div>
-                                         </th>      
-                                      </tr>
-                                     <tr>
-                                        <th>3</th>
-                                        <th>Car</th>
-                                        <th> <img src="{{ asset('assets/images/car.jpg') }}" alt="" style="width:50px; " class="rounded"></th>
-                                        <th>$258</th>
-                                        <th>Professional</th>
-                                        <th style="color: red">Inactive</th>
-                                        <th>
-                                            <div class="dropdown">
-                                                <label class=""  id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                                 <h2> ...</h2>
-                                                </label>
-                                                <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                                               
-                                                  <a href="#"  class=" dropdown-item" data-toggle="modal" data-target="#exampleModalLong"><i class="fa-regular fa-eye m-2"></i>View</a>
-                                                  <a class="dropdown-item" href="#"  data-toggle="modal" data-target="#exampleModall"><i class="fa-solid fa-pen-to-square m-2"></i>Edit</a>
-                                                  <a class="dropdown-item" href="#" > <i class="fa-solid fa-chart-line m-2"></i>Active</a>
-                                                  <a href="#"  id="deleteData" class="dropdown-item"><i class="fa-solid fa-trash m-2"></i>Delete</a>
-                                                </div>
-                                              </div>
                                          </th>      
                                       </tr>
 
+                                      @endforeach  
 
                                     <tbody>
                                 </thead>
@@ -213,23 +181,28 @@
                                
                                 <div class="modal-body">
                           
-                                  <form action= {{ route('user.mystore.store') }} method="POST" enctype="multipart/form-data">
+                                  <form action= "{{ route('userproduct.store') }}" method="POST" enctype="multipart/form-data">
                                       @csrf
                                   <div class="row">
                                       <div class="col-lg-6">
                                           <div class="form-group">
                                               <label>Name:<span style="color: red">*</span></label>
                                           <input type="text" class="form-control" name="name" placeholder="Enter Name">
+                                          <input type="hidden" name="status" value="Active">
+                                         
+                                          
                                           </div>
                                       </div>
                           
                                       <div class="col-lg-6">
                                           <div class="form-group">
                                               <label>Currency:</label>
-                                              <select class="form-select form-control" name="currency" id="currency" aria-label="Default select example">
+                                            
+                                              <select class="form-select form-control" name="currency_id" id="currency_id" aria-label="Default select example">
                                                   <option selected>Select Currency</option>
+                                                  
                                                   @foreach ($rows as $row)
-                                                      <option value="{{ $row->id }}">{{ $row->name }}</option> 
+                                                      <option value="{{ $row->id}}">{{ $row->name }}</option> 
                                                   @endforeach
                                               </select>
                                           </div>
@@ -256,23 +229,21 @@
                                                 <label>Cards:</label>
                                                <i class="fa-solid fa-chevron-down" style="    position: absolute;right: 15px;top: 50px; z-index: 99;font-size: 12px;"></i>
                                               </div>
-                                              <select class="form-select form-select-sm tech-stack" name="tech_stack[]" id="cards" multiple>
-                                                
-                                              @foreach ($card as $row)
-                                                  <option value="{{$row->id}}">{{ $row->card_name }}</option>
-                                               @endforeach
-                                              </select> 
+                                              <select class="form-select form-select-sm tech-stack" name="user_card_id[]" id="user_card_id" multiple>
+                                                @foreach ($card as $row)
+                                                    <option value="{{ $row->id}}">{{ $row->card_name }}</option>
+                                                @endforeach
+                                             </select>
                                                 
                                           </div>
                                       </div>
                           
-                                      
-                          
+                                    
                           
                                       <div class="col-lg-12">
                                           <div class="form-group">
                                               <label>Description:</label>
-                                          <textarea name="" id="" cols="5" rows="5" class="form-control"></textarea>
+                                          <textarea name="description" id="" cols="5" rows="5" class="form-control"></textarea>
                                           </div>
                                       </div>
                           
@@ -341,107 +312,109 @@
 
                      <!-- Modal Edit  -->
 
-
-                     <div class="modal fade" id="exampleModall" data-backdrop="static" data-keyboard="false"  aria-labelledby="staticBackdropLabel" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
-                        <div class="modal-dialog modal-lg" role="document">
-                          <div class="modal-content ">
-                            <div class="modal-header">
-                              <h5 class="modal-title" id="exampleModalLabel">Edit Product</h5>
-                              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                                <span aria-hidden="true">&times;</span>
-                              </button>
-                            </div>
-                      
-                            <div style="height: 1px; border: none; margin: 1rem 0; margin-top:-30px">
-                              <hr>
-                            </div>
-                           
-                            <div class="modal-body">
-                      
-                              <form action= {{ route('user.mystore.store') }} method="POST" enctype="multipart/form-data">
-                                  @csrf
-                              <div class="row">
-                                  <div class="col-lg-6">
-                                      <div class="form-group">
-                                          <label>Name:<span style="color: red">*</span></label>
-                                      <input type="text" class="form-control" name="name" placeholder="Enter Name">
-                                      </div>
-                                  </div>
-                      
-                                  <div class="col-lg-6">
-                                      <div class="form-group">
-                                          <label>Currency:</label>
-                                          <select class="form-select form-control" name="currency" id="currency" aria-label="Default select example">
-                                              <option selected>Select Currency</option>
-                                              @foreach ($rows as $row)
-                                                  <option value="{{ $row->id }}">{{ $row->name }}</option> 
-                                              @endforeach
-                                          </select>
-                                      </div>
-                                  </div>
+                    <div class="modal fade" id="exampleModall" data-backdrop="static" data-keyboard="false"  aria-labelledby="staticBackdropLabel" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                      <div class="modal-dialog modal-lg" role="document">
+                        <div class="modal-content ">
+                          <div class="modal-header">
+                            <h5 class="modal-title" id="exampleModalLabel">Edit Product</h5>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                              <span aria-hidden="true">&times;</span>
+                            </button>
+                          </div>
+                    
+                          <div style="height: 1px; border: none; margin: 1rem 0; margin-top:-30px">
+                            <hr>
+                          </div>
+                         
+                          <div class="modal-body">
+                    
+                            <form action="" method="POST" enctype="multipart/form-data">
+                                @csrf
+                            <div class="row">
+                                <div class="col-lg-6">
+                                    <div class="form-group">
+                                        <label>Name:<span style="color: red">*</span></label>
+                                    <input type="text" class="form-control" name="name" placeholder="Enter Name" value="">
                                   
-                                  <div class="col-lg-6">
-                                      <div class="form-group">
-                                          <label>Price:</label>
-                                      <input type="number" class="form-control" name="price" placeholder="Enter Price">
-                                      </div>
-                                  </div>
-                      
-                                  <div class="col-lg-6">
-                                      <div class="form-group">
-                                        <label>Image: <a href="" target="_blank">(Old Image)</a></label>
-                                      <input type="file" class="form-control" name="image">
-                                      </div>
-                                  </div>
-                                  <div class="col-lg-12">
-                                    <div class="form-group  "> 
-                                        <div class="position-relative">
-                                          <label>Cards:</label>
-                                         <i class="fa-solid fa-chevron-down" style="    position: absolute;right: 15px;top: 50px; z-index: 99;font-size: 12px;"></i>
-                                        </div>
-                                        <select class=" form-select-sm tech-stackk" name="tech_stackk[]" id="cards"   multiple>
-                                       
-                                        @foreach ($card as $row)
-                                           
-                                            <option value="{{$row->id}}">{{ $row->card_name }}</option>
-                                         @endforeach
-                                        </select> 
-                                          
+                                    
                                     </div>
-                                 </div>
-                      
-                                  
-
-
-                      
-                      
-                                  <div class="col-lg-12">
-                                      <div class="form-group">
-                                          <label>Description:</label>
-                                      <textarea name="" id="" cols="5" rows="5" class="form-control"></textarea>
+                                </div>
+                    
+                                <div class="col-lg-6">
+                                    <div class="form-group">
+                                        <label>Currency:</label>
+                                        <select class="form-select form-control" name="currency" id="currency" aria-label="Default select example">
+                                            <option selected>Select Currency</option>
+                                            @foreach ($rows as $row)
+                                                <option value="{{ $row->id }}">{{ $row->name }}</option> 
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-lg-6">
+                                    <div class="form-group">
+                                        <label>Price:</label>
+                                    <input type="number" class="form-control" name="price" placeholder="Enter Price" ">
+                                    </div>
+                                </div>
+                    
+                                <div class="col-lg-6">
+                                    <div class="form-group">
+                                      <label>Image: <a href="" target="_blank">(Old Image)</a></label>
+                                    <input type="file" class="form-control" name="image">
+                                    </div>
+                                </div>
+                                <div class="col-lg-12">
+                                  <div class="form-group  "> 
+                                      <div class="position-relative">
+                                        <label>Cards:</label>
+                                       <i class="fa-solid fa-chevron-down" style="    position: absolute;right: 15px;top: 50px; z-index: 99;font-size: 12px;"></i>
                                       </div>
+                                      <select class=" form-select-sm tech-stackk" name="tech_stackk[]" id="cards"   multiple>
+                                     
+                                      @foreach ($card as $row)
+                                         
+                                          <option value="{{$row->id}}">{{ $row->card_name }}</option>
+                                       @endforeach
+                                      </select> 
+                                        
                                   </div>
-                      
-                      
-                      
-                              </div>
+                               </div>
+                    
+                                
+                  
+                  
+                    
+                    
+                                <div class="col-lg-12">
+                                    <div class="form-group">
+                                        <label>Description:</label>
+                                    <textarea name="" id="" cols="5" rows="5" class="form-control"></textarea>
+                                    </div>
+                                </div>
+                    
+                    
+                    
                             </div>
-                      
-                            
-                            <div class="modal-footer">
-                              <button type="button" class="btn btn-secondary " data-dismiss="modal">Close</button>
-                              <button type="submit" class="btn btn-primary m-2">Update</button>
                           </div>
-                      
-                        </form>
-                      
-                            
-                          </div>
+                    
+                          
+                          <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary " data-dismiss="modal">Close</button>
+                            <button type="submit" class="btn btn-primary m-2">Update</button>
+                        </div>
+                    
+                      </form>
+                    
+                          
                         </div>
                       </div>
-
-                      </div>
                     </div>
+                  
+                    </div>
+                  </div>
+                     
 
                 </div>
             </div>
