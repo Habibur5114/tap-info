@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class UserProductCard extends Model
 {
+    protected $guarded = [];
+
     // public function userproduct()
     // {
     //     return $this->hasMany(UserProduct::class);
