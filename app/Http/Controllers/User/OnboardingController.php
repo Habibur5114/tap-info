@@ -159,7 +159,7 @@ class OnboardingController extends Controller
         $form2 = Session::get('form2');
         $form3 = Session::get('form3');
         $user = Auth()->user();
-        dd($form1, $form2, $form3,$user);
+        // dd($form1, $form2, $form3,$user);
         DB::beginTransaction();
         try {
             $card               = new Card();
@@ -197,13 +197,13 @@ class OnboardingController extends Controller
             $user->save();
 
         } catch (\Throwable $th) {
-            dd($th);
+          
             DB::rollback();
             Toastr::error(trans('Something Wrong Please try again'));
-            return redirect()->back();
+            return redirect()->route('user.onboarding.boarding');
         }
         DB::commit();
-        
+
         Session::forget('card');
         Session::forget('form2');
         Session::forget('form3');
