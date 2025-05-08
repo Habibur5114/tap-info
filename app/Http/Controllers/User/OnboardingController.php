@@ -201,7 +201,7 @@ class OnboardingController extends Controller
             Session::forget('form2');
             Session::forget('form3');
         } catch (\Throwable $th) {
-            // dd($th);
+            dd($th);
             DB::rollback();
             Toastr::error(trans('Something Wrong Please try again'));
             return redirect()->back();
