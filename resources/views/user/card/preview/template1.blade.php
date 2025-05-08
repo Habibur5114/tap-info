@@ -101,13 +101,13 @@
         }
 
         .product-title {
-            color: #8a2be2;
+            color: {{ hexToRgba($card->card_color, 0.8) }};
             font-size: 18px;
             font-weight: bold;
         }
 
         .product-price {
-            color: #8a2be2;
+            color: {{ hexToRgba($card->card_color, 0.8) }};
             font-size: 16px;
             font-weight: bold;
         }
@@ -411,7 +411,7 @@
             {{-- store --}}
             <div class="container py-3">
                 <div class="section-heading text-center overflow-hidden mb-2">
-                    <h2 class="mb-0" style="color: #8a2be2 !important;"><i class="fa-solid fa-store"></i> My Store</h2>
+                    <h2 class="mb-0" style="color: {{ hexToRgba($card->card_color, 0.8) }} !important;"><i class="fa-solid fa-store"></i> My Store</h2>
                 </div>
                 <div class="row mt-2 g-2">
 
