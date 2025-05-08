@@ -159,7 +159,7 @@ class OnboardingController extends Controller
         $form2 = Session::get('form2');
         $form3 = Session::get('form3');
         $user = Auth()->user();
-        // dd($form1, $form2, $form3,$user);
+        dd($form1, $form2, $form3,$user);
         DB::beginTransaction();
         try {
             $card               = new Card();
