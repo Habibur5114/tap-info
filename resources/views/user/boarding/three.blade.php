@@ -37,7 +37,7 @@
                 <div class="mb-4">
                     <div class="text-center mb-4">
                         <video autoplay loop playsinline width="100%" height="100%" muted>
-                            <source src="{{ asset('assets/front/images/step_3.mp4') }}" type="video/mp4">
+                            <source src="{{ asset('assets/front/images/step_3.mp4') }}?v=1" type="video/mp4">
                         </video>
                     </div>
                     <div class="d-flex justify-content-between mt-5">
