@@ -970,6 +970,29 @@
                                                     </div>
                                                     <hr class="divider mt-4">
                                                 </div>
+                                                <div class="py-3">
+                                                    <div class="row d-flex align-items-center">
+                                                        <div
+                                                            class="col-md-7 col-lg-12 col-xl-5 mb-3 mb-md-0 mb-lg-3 mb-xl-0">
+                                                            <h5 class="heading mb-2">{{ __('main.enable_store') }}</h5>
+                                                            <p class="mb-0 text-sm text-muted">
+                                                                {{ __('main.to_show_your_products_enable_this_option') }}
+                                                            </p>
+                                                        </div>
+                                                        <div class="col-md-4 col-lg-12 col-xl-5">
+                                                            <div class="custom-control custom-switch shadow-none">
+                                                                <input type="checkbox" name="store_active"
+                                                                    class="custom-control-input shadow-none"
+                                                                    value="1"
+                                                                    {{ $card->store_active == 1 ? 'checked' : '' }}
+                                                                    id="store_active">
+                                                                <label class="custom-control-label"
+                                                                    for="store_active"></label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <hr class="divider mt-4">
+                                                </div>
                                             </form>
                                             {{-- delete card --}}
                                             <div class="py-3">

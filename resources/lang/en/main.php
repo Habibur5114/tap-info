@@ -849,6 +849,8 @@ return [
     'appointment'=>'Appointment',
     'affiliations'=>'Affiliations',
     'view_appointment'=>'View Appointment',
+    'enable_store'=>'Enable My Store',
+    'to_show_your_products_enable_this_option'=>'To show your products enable this option',
 
 
 

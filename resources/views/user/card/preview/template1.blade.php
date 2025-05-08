@@ -409,38 +409,42 @@
             </div>
 
             {{-- store --}}
-            <div class="container py-3">
-                <div class="section-heading text-center overflow-hidden mb-2">
-                    <h2 class="mb-0" style="color: {{ hexToRgba($card->card_color, 0.8) }} !important;"><i class="fa-solid fa-store"></i> My Store</h2>
-                </div>
-                <div class="row mt-2 g-2">
+            @if ($card->store_active == 1 && $products->count()>0)
+                <div class="container py-3">
+                    <div class="section-heading text-center overflow-hidden mb-2">
+                        <h2 class="mb-0" style="color: {{ hexToRgba($card->card_color, 0.8) }} !important;"><i
+                                class="fa-solid fa-store"></i> My Store</h2>
+                    </div>
+                    <div class="row mt-2 g-2">
 
-                    @foreach ($products as $product)
-                        <div class="col-6 col-md-6 col-lg-6">
-                            <div class="product-card h-100"
-                                onclick="shareProductWithPreview(
+                        @foreach ($products as $product)
+                            <div class="col-6 col-md-6 col-lg-6">
+                                <div class="product-card h-100"
+                                    onclick="shareProductWithPreview(
                             '{{ $product->name }}', 
                             '{{ $product->currency->symbol ?? '$' }} {{ $product->price }}', 
                             'High-quality wireless headphones with noise cancellation and hour battery life. Perfect for music lovers.',
                             '{{ url()->current() }}',
                             '{{ asset($product->image) }}'
                         )">
-                                <img src="{{ asset($product->image) }}" class="product-image card-img-top"
-                                    alt="Premium Headphones">
-                                <div class="card-body p-2">
-                                    <h5 class="card-title product-title">{{ $product->name }}</h5>
-                                    <p class="product-price h5">{{ $product->currency->symbol ?? '$' }}
-                                        {{ $product->price }}</p>
-                                    <p class="card-text product-details">{{ $product->description }}</p>
+                                    <img src="{{ asset($product->image) }}" class="product-image card-img-top"
+                                        alt="Premium Headphones">
+                                    <div class="card-body p-2">
+                                        <h5 class="card-title product-title">{{ $product->name }}</h5>
+                                        <p class="product-price h5">{{ $product->currency->symbol ?? '$' }}
+                                            {{ $product->price }}</p>
+                                        <p class="card-text product-details">{{ $product->description }}</p>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                    @endforeach
+                        @endforeach
 
 
 
+                    </div>
                 </div>
-            </div>
+            @endif
+
 
 
             <div class="container my-5">
