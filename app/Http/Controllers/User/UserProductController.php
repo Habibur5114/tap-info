@@ -17,7 +17,7 @@ class UserProductController extends Controller
 {
     $data['rows'] = Currency::all();
    
-    $data['userproducts'] = UserProduct::where('user_id', auth()->id())->get();
+    $data['userproducts'] = UserProduct::with('userProductCards')->where('user_id', auth()->id())->get();
    
     $data['card'] = Card::where('user_id', Auth::user()->id)->get();
 
@@ -32,14 +32,19 @@ class UserProductController extends Controller
 
 public function store(Request $request)
 {
-       
-    //SR
+    //    dd($request->all());
+    $request->validate([
+        'user_card_id' => 'required|array',
+        'user_card_id.*' => 'exists:vcards,id',
+        'currency_id' => 'required',
+    ]);
 
     $row = new UserProduct();
     $row->user_id = $request->user_id ?? auth()->id(); 
     $row->name = $request->name; 
     $row->currency_id = $request->currency_id;
     $row->price = $request->price;
+    $row->status = $request->status;
     $row->description = $request->description;
     $row->created_by = auth()->id();
     $row->updated_by = auth()->id();

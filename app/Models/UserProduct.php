@@ -15,5 +15,9 @@ class UserProduct extends Model
         return $this->belongsTo(Currency::class, 'currency_id');
     }
 
+    public function userProductCards() {
+        return $this->hasMany(UserProductCard::class);
+    }
+
     
 }
