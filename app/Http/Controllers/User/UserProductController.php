@@ -33,7 +33,7 @@ class UserProductController extends Controller
 public function store(Request $request)
 {
        
-
+    //SR
 
     $row = new UserProduct();
     $row->user_id = $request->user_id ?? auth()->id(); 
