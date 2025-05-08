@@ -196,10 +196,6 @@ class OnboardingController extends Controller
             if (isset($form3['photo'])) { $user->image = $form3['photo'];}
             $user->save();
 
-
-            Session::forget('card');
-            Session::forget('form2');
-            Session::forget('form3');
         } catch (\Throwable $th) {
             dd($th);
             DB::rollback();
@@ -207,6 +203,11 @@ class OnboardingController extends Controller
             return redirect()->back();
         }
         DB::commit();
+        
+        Session::forget('card');
+        Session::forget('form2');
+        Session::forget('form3');
+
         Toastr::success(trans('Card Created Successfully'));
         return redirect()->route('user.card.index');
     }
