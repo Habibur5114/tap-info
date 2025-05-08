@@ -272,13 +272,37 @@ class CardController extends Controller
             $card->vcardQr()->create(
                 [
                     'user_id' => $user_id,
-                    // 'vcard_id' => $request->color,
                     'color' => $request->qr_color,
                     'bg_color' => $request->bg_color,
                     'style' => $request->style,
                     'eye_style' => $request->eye_style,
                 ]
             );
+
+            // Handle Business Hours
+            $allDays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+            $businessHourData = [
+                'vcard_id' => $card->id,
+                'user_id' => $user_id,
+                'is_active' => $request->is_active_business,
+            ];
+
+            $daysInput = $request->days ?? []; // default to empty array
+
+            foreach ($allDays as $day) {
+                $key = strtolower($day); // e.g., 'monday'
+                $isActive = in_array($day, $daysInput);
+
+                $businessHourData["{$key}_status"] = $isActive ? 1 : 0;
+                $businessHourData["{$key}_start"] = $isActive ? $request->startTime[$day] : null;
+                $businessHourData["{$key}_end"] = $isActive ? $request->endTime[$day] : null;
+            }
+
+
+
+            // Update or create the VcardQr record
+            $card->businessHour()->create($businessHourData);
+
 
             if (!empty($fields)) {
                 foreach ($fields as $field) {
@@ -754,11 +778,28 @@ class CardController extends Controller
 
         try {
 
-            $card->meta_title = $request->meta_title;
-            $card->meta_keyword = $request->meta_keyword;
-            $card->meta_description = $request->meta_description;
-            $card->google_analytics = $request->google_analytics;
-            $card->save();
+            $allDays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+            $businessHourData = [
+                'user_id' => $user_id,
+                'is_active' => $request->is_active_business,
+            ];
+    
+            $daysInput = $request->days ?? []; // default to empty array
+
+            foreach ($allDays as $day) {
+                $key = strtolower($day);
+                $isActive = in_array($day, $daysInput);
+    
+                $businessHourData["{$key}_status"] = $isActive ? 1 : 0;
+                $businessHourData["{$key}_start"]  = $isActive ? $request->startTime[$day] : null;
+                $businessHourData["{$key}_end"]    = $isActive ? $request->endTime[$day] : null;
+            }
+    
+            // Match only on vcard_id
+            $card->businessHour()->updateOrCreate(
+                ['vcard_id' => $card->id],
+                $businessHourData
+            );
 
 
         } catch (\Exception $e) {
@@ -768,7 +809,7 @@ class CardController extends Controller
         }
 
         Toastr::success(__('main.card_update_success'), __('Success'), ["positionClass" => "toast-top-right"]);
-        return redirect()->route('user.card.edit', ['id' => $card->url_alias, 'activeTab' => 'social']);
+        return redirect()->route('user.card.edit', ['id' => $card->url_alias, 'activeTab' => 'advance']);
     }
 
     public function previewTemplate(Request $request)

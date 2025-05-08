@@ -103,6 +103,65 @@
             border-radius: 16px;
             padding: 0 15px;
         }
+
+        .business-hour-section {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .section-heading h2 {
+            font-weight: 600;
+        }
+
+        .font-business-hour {
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .mb-10 {
+            margin-bottom: 10px;
+        }
+
+        .product-card {
+            transition: transform 0.3s;
+            cursor: pointer;
+            height: 100%;
+            border: 1px solid #dee2e6;
+            border-radius: 0.375rem;
+            overflow: hidden;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .product-title {
+            color: #8a2be2;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .product-price {
+            color: #8a2be2;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .product-details {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            font-size: 14px;
+        }
     </style>
 @endpush
 
@@ -382,6 +441,60 @@
                 </ul>
             </div>
 
+            {{-- store --}}
+            <div class="container py-3">
+                <div class="section-heading text-center overflow-hidden mb-2">
+                    <h2 class="mb-0" style="color: #8a2be2 !important;"><i class="fa-solid fa-store"></i> My Store</h2>
+                </div>
+                <div class="row mt-2 g-2">
+                    <!-- Product Card 1 -->
+                    <div class="col-6 col-md-6 col-lg-6">
+                        <div class="product-card h-100"
+                            onclick="shareProductWithPreview(
+                                        'Premium Headphones', 
+                                        99.99, 
+                                        'High-quality wireless headphones with noise cancellation and hour battery life. Perfect for music lovers.',
+                                        'https://taponlink.com/6816f12ab0f7a',
+                                        '{{ asset('uploads/product/p2.webp') }}'
+                                    )">
+                            <img src="{{ asset('uploads/product/p1.webp') }}" class="product-image card-img-top"
+                                alt="Premium Headphones">
+                            <div class="card-body p-2">
+                                <h5 class="card-title product-title">Premium Headphones</h5>
+                                <p class="product-price h5">$99.99</p>
+                                <p class="card-text product-details">High-quality wireless headphones with noise
+                                    cancellation and 30-hour battery life. Perfect for music lovers.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 2 -->
+                    <div class="col-6 col-md-6 col-lg-6">
+                        <div class="product-card h-100"
+                            onclick="shareProductWithPreview(
+                                            'Smart Watch', 
+                                            149.99, 
+                                            'Feature-packed smartwatch with heart rate monitoring, GPS, and 7-day battery life. Water resistant up to 50m.',
+                                            'https://taponlink.com/6816f12ab0f7a',
+                                            '{{ asset('uploads/product/p2.webp') }}'
+                                        )">
+                            <img src="{{ asset('uploads/product/p2.webp') }}" class="product-image card-img-top"
+                                alt="Smart Watch">
+                            <div class="card-body p-2">
+                                <h5 class="card-title product-title">Smart Watch</h5>
+                                <p class="product-price h5">$149.99</p>
+                                <p class="card-text product-details">Feature-packed smartwatch with heart rate monitoring,
+                                    GPS, and 7-day battery life. Water resistant up to 50m.</p>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                    <!-- Add more cards as needed -->
+                </div>
+            </div>
+
             <div class="container my-5">
                 <div class="row justify-content-center">
                     <div class="col-lg-12 col-md-12 col-sm-10">
@@ -399,6 +512,81 @@
                     </div>
                 </div>
             </div>
+
+            @if (@$card->businessHour->is_active == 1)
+                <div class="container my-4">
+                    <div class="business-hour-section pt-4 px-4">
+                        <div class="section-heading text-center overflow-hidden mb-2">
+                            <h2 class="mb-0" style="color: #000 !important;">Business Hours</h2>
+                        </div>
+                        <div class="business-hours mt-3">
+                            <div class="mb-10 d-flex justify-content-between" style="color: #000 !important;">
+                                <span class="font-business-hour">Monday:</span>
+                                @if ($card->businessHour->monday_status == 1)
+                                    <span class="font-business-hour">{{ $card->businessHour->monday_start }} -
+                                        {{ $card->businessHour->monday_end }}</span>
+                                @else
+                                    <span class="font-business-hour">Closed</span>
+                                @endif
+                            </div>
+                            <div class="mb-10 d-flex justify-content-between" style="color: #000 !important;">
+                                <span class="font-business-hour">Tuesday:</span>
+                                @if ($card->businessHour->tuesday_status == 1)
+                                    <span class="font-business-hour">{{ $card->businessHour->tuesday_start }} -
+                                        {{ $card->businessHour->tuesday_end }}</span>
+                                @else
+                                    <span class="font-business-hour">Closed</span>
+                                @endif
+                            </div>
+                            <div class="mb-10 d-flex justify-content-between" style="color: #000 !important;">
+                                <span class="font-business-hour">Wednesday:</span>
+                                @if ($card->businessHour->wednesday_status == 1)
+                                    <span class="font-business-hour">{{ $card->businessHour->wednesday_start }} -
+                                        {{ $card->businessHour->wednesday_end }}</span>
+                                @else
+                                    <span class="font-business-hour">Closed</span>
+                                @endif
+                            </div>
+                            <div class="mb-10 d-flex justify-content-between" style="color: #000 !important;">
+                                <span class="font-business-hour">Thursday:</span>
+                                @if ($card->businessHour->thursday_status == 1)
+                                    <span class="font-business-hour">{{ $card->businessHour->thursday_start }} -
+                                        {{ $card->businessHour->thursday_end }}</span>
+                                @else
+                                    <span class="font-business-hour">Closed</span>
+                                @endif
+                            </div>
+                            <div class="mb-10 d-flex justify-content-between" style="color: #000 !important;">
+                                <span class="font-business-hour">Friday:</span>
+                                @if ($card->businessHour->friday_status == 1)
+                                    <span class="font-business-hour">{{ $card->businessHour->friday_start }} -
+                                        {{ $card->businessHour->friday_end }}</span>
+                                @else
+                                    <span class="font-business-hour">Closed</span>
+                                @endif
+                            </div>
+                            <div class="mb-10 d-flex justify-content-between" style="color: #000 !important;">
+                                <span class="font-business-hour">Saturday:</span>
+                                @if ($card->businessHour->saturday_status == 1)
+                                    <span class="font-business-hour">{{ $card->businessHour->saturday_start }} -
+                                        {{ $card->businessHour->saturday_end }}</span>
+                                @else
+                                    <span class="font-business-hour">Closed</span>
+                                @endif
+                            </div>
+                            <div class="mb-10 d-flex justify-content-between" style="color: #000 !important;">
+                                <span class="font-business-hour">Sunday:</span>
+                                @if ($card->businessHour->sunday_status == 1)
+                                    <span class="font-business-hour">{{ $card->businessHour->sunday_start }} -
+                                        {{ $card->businessHour->sunday_end }}</span>
+                                @else
+                                    <span class="font-business-hour">Closed</span>
+                                @endif
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            @endif
         </div>
 
         <div class="fixed-bottom z-3">
@@ -445,4 +633,25 @@
             });
         </script>
     @endif
+    <script>
+        function shareProductWithPreview(title, price, details, productUrl, imageUrl) {
+            // Replace with your WhatsApp number (with country code, no spaces/symbols)
+            const phoneNumber = "8801329497106";
+
+            // Shorten details to 100 characters
+            const shortDetails = details.length > 100 ? details.substring(0, 97) + '...' : details;
+
+            // Create the message with product link
+            const message = `🏷 *${title}* - $${price}\n${shortDetails}\n\n🔗${productUrl}`;
+
+            // Encode the message for URL
+            const encodedMessage = encodeURIComponent(message);
+
+            // Create WhatsApp share URL
+            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+
+            // Open in new tab
+            window.open(whatsappUrl, '_blank');
+        }
+    </script>
 @endpush

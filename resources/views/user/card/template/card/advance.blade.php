@@ -3,6 +3,77 @@
         width: 200px !important;
         height: 35px !important;
     }
+
+    /* Small switch container */
+    .switch {
+        position: relative;
+        display: inline-block;
+        width: 36px;
+        /* Reduced from original */
+        height: 18px;
+        /* Reduced from original */
+    }
+
+    /* Hide default HTML checkbox */
+    .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+    /* The slider */
+    .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #ccc;
+        transition: .4s;
+        border-radius: 18px;
+        /* Half of height */
+    }
+
+    /* The circle inside the slider */
+    .slider:before {
+        position: absolute;
+        content: "";
+        height: 14px;
+        /* Slightly smaller than container height */
+        width: 14px;
+        left: 2px;
+        /* Adjusted for smaller size */
+        bottom: 2px;
+        background-color: white;
+        transition: .4s;
+        border-radius: 50%;
+    }
+
+    /* Checked state */
+    input:checked+.slider {
+        background-color: #2196F3;
+    }
+
+    /* Focus state */
+    input:focus+.slider {
+        box-shadow: 0 0 1px #2196F3;
+    }
+
+    /* Move the circle when checked */
+    input:checked+.slider:before {
+        transform: translateX(18px);
+        /* Matches width minus circle width minus left/right spacing */
+    }
+
+    /* Container for switch and label */
+    .switch-container {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-family: Arial, sans-serif;
+        font-size: 14px;
+    }
 </style>
 @php
     $days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
@@ -90,43 +161,56 @@
     </div>
 
 </div>
+{{-- @dd($days) --}}
 <div class="p-4 mb-3">
     <div class="card shadow">
         <div class="container mt-2">
-            <h4>Business Hours</h4>
-
+            <div class="row justify-content-between">
+                <h4>Business Hours</h4>
+                <div class="col-md-3">
+                    <div class="switch-container text-end">
+                        <label class="switch">
+                            <input type="hidden" name="is_active_business" value="0">
+                            <input type="checkbox" name="is_active_business" value="1">
+                            <span class="slider"></span>
+                        </label>
+                        <p class="mt-2">Enable Business Hours</p>
+                    </div>
+                </div>
+            </div>
             @foreach ($days as $index => $day)
                 <div class="row mb-3 align-items-center">
                     <!-- Day Checkbox -->
                     <div class="col-md-2 col-sm-4">
                         <div class="form-check">
-                            <input class="form-check-input feature" type="checkbox" value="1" name="days[]"
-                                id="day{{ $index }}">
-                            <label class="form-check-label" for="day{{ $index }}">
+                            <input class="form-check-input feature day-checkbox" type="checkbox" value="{{$day}}"
+                                name="days[]" id="day{{ $day }}">
+                            <label class="form-check-label" for="day{{ $day }}" >
                                 {{ strtoupper($day) }}
                             </label>
                         </div>
                     </div>
 
                     <!-- Time Selects -->
-                    <div class="col-md-10 col-sm-8 d-flex align-items-center">
-                        <div class="me-2" style="min-width: 150px;">
-                            <select class="form-select form-control" name="startTime[{{ $index }}]"
-                                data-control="select2">
-                                {{ generateTimeOptions() }}
-                            </select>
-                        </div>
-                        <span class="px-2">To</span>
-                        <div style="min-width: 150px;">
-                            <select class="form-select form-control" name="endTime[{{ $index }}]"
-                                data-control="select2">
-                                {{ generateTimeOptions() }}
-                            </select>
+                    <div id="timeContainer{{ $day }}">
+                        <div class="col-md-10 col-sm-8 d-flex align-items-center">
+                            <div class="me-2" style="min-width: 150px;">
+                                <select class="form-select form-control" name="startTime[{{ $day }}]"
+                                    data-control="select2">
+                                    {{ generateTimeOptions() }}
+                                </select>
+                            </div>
+                            <span class="px-2">To</span>
+                            <div style="min-width: 150px;">
+                                <select class="form-select form-control" name="endTime[{{ $day }}]"
+                                    data-control="select2">
+                                    {{ generateTimeOptions() }}
+                                </select>
+                            </div>
                         </div>
                     </div>
                 </div>
             @endforeach
-            
         </div>
     </div>
 </div>
@@ -172,3 +256,29 @@
         </div>
     </div>
 </div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script>
+    $(document).ready(function() {
+        // Initialize - hide all time containers first
+        $('[id^="timeContainer"]').hide();
+
+        // Show containers for pre-checked checkboxes
+        $('.day-checkbox:checked').each(function() {
+            const index = this.id.replace('day', '');
+            $('#timeContainer' + index).show();
+        });
+
+        // Handle checkbox change events
+        $('.day-checkbox').change(function() {
+            const index = this.id.replace('day', '');
+            if ($(this).is(':checked')) {
+                $('#timeContainer' + index).show();
+            } else {
+                $('#timeContainer' + index).hide();
+                // Optional: Clear the time selects when hidden
+                $('#timeContainer' + index).find('select').val('');
+            }
+        });
+    });
+</script>
