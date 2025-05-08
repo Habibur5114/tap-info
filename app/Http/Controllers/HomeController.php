@@ -21,6 +21,7 @@ use App\Models\Plan;
 use App\Models\Seo;
 use App\Models\Setting;
 use App\Models\SocialIcon;
+use App\Models\UserProduct;
 use Illuminate\Http\Request;
 use Brian2694\Toastr\Facades\Toastr;
 use Brian2694\Toastr\Toastr as ToastrToastr;
@@ -879,8 +880,14 @@ class HomeController extends Controller
             }
             // DB::table('business_cards')->where('id', $card->id)->increment('total_view', 1);
             // $inserted_id = self::insertHistory($card, "history_card_browsing");
+            $products = UserProduct::where('user_id', $card->user_id)
+            ->whereHas('userProductCards', function($query) use ($card) {
+                $query->where('user_card_id', $card->id);
+            })
+            ->get();
+        
 
-            return view('user.card.preview.template' . $card->template_id, compact('card', 'icons'));
+            return view('user.card.preview.template' . $card->template_id, compact('card', 'icons','products'));
         }
     }
     public function emailVerify()
