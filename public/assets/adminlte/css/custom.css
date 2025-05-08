@@ -270,7 +270,7 @@ td {
 
 .grid_card .card_info .accreditations {
     font-size: 14px;
-    color: #777;
+    color: #212121;
 }
 
 .grid_card .card_info .title {
@@ -279,7 +279,7 @@ td {
 }
 
 .grid_card .card_info .department {
-    color: rgb(234, 58, 46);
+    color: 212121;
     font-size: 13px;
     font-weight: 600;
 }

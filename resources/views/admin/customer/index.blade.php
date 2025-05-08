@@ -104,6 +104,7 @@
                                                     <td>
                                                         <img src="{{ getProfile($row->image) }}" class="img-fluid rounded"
                                                             alt="" width="50" height="50">
+                                                            <div>{{ '#'.$row->id }}</div>
                                                     </td>
                                                     <td>
                                                         <div>
