@@ -23,7 +23,7 @@ use App\Http\Controllers\User\CustomerOrderController;
 use App\Http\Controllers\User\EmailSignaturesController;
 use App\Http\Controllers\User\OnboardingController;
 use App\Http\Controllers\User\PaymentController;
-use App\Http\Controllers\User\StoreController;
+use App\Http\Controllers\User\UserProductController;
 use App\Http\Controllers\User\SubscriptionController;
 use App\Http\Controllers\User\SupportController;
 use App\Http\Controllers\User\TransactionController;
@@ -261,9 +261,12 @@ Route::middleware('setLanguage')->group(function () {
             // store
 
 
-            Route::group(['as' => 'mystore.', 'prefix' => 'mystore'], function () {
-                Route::get('/{id?}', [StoreController::class, 'index'])->name('index');
-                Route::post('/store', [StoreController::class, 'store'])->name('store');
+            Route::group(['as' => 'userproduct.', 'prefix' => 'userproduct'], function () {
+                Route::get('/{id?}', [UserProductController::class, 'index'])->name('index');
+                Route::post('/store', [UserProductController::class, 'store'])->name('store');
+                Route::post('/update', [UserProductController::class, 'update'])->name('update');
+                Route::get('/delete/{id}', [UserProductController::class, 'delete'])->name('delete');
+                Route::get('/status/{id}', [UserProductController::class, 'status'])->name('status');
             });
 
 

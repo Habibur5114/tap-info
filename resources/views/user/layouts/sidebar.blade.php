@@ -135,15 +135,9 @@
                         </a>
                     </li>
 
-                   
-
-
-
-                    
-
                     <li class="nav-item mb-3">
-                        <a href="{{ route('user.mystore.index') }}" 
-                           class="nav-link {{ request()->routeIs('user.mystore.index') ? 'active' : '' }}">
+                        <a href="{{ route('user.userproduct.index') }}" 
+                           class="nav-link {{ request()->routeIs('user.userproduct.index') ? 'active' : '' }}">
                             <svg xmlns="http://www.w3.org/2000/svg"
                                 class="icon icon-tabler icon-tabler-report-analytics brand_color" width="24" height="24"
                                 viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none"

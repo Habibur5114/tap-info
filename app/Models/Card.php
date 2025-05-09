@@ -41,4 +41,13 @@ class Card extends Model
     {
         return $this->hasOne(VcardBusinessHour::class, 'vcard_id');
     }
+
+
+
+
+
+
+
+
+
 }
