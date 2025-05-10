@@ -152,9 +152,12 @@
 
                                                 <th>
 
-                                                    @foreach ($userproducts->cards as $usercard)
-                                                        <p>{{ $usercard->ucard->card_name }}</p>
-                                                    @endforeach
+                                                    
+                                                    <div class="d-flex flex-wrap">
+                                                        @foreach ($userproducts->cards as $usercard) 
+                                                            <p style="font-size: 13px; margin-right: 10px;">{{ $usercard->ucard->card_name }} ,</p>
+                                                        @endforeach
+                                                    </div>
                                                 </th>
 
                                                 @if ($userproducts->status == 1)
