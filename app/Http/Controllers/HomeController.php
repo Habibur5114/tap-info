@@ -881,7 +881,7 @@ class HomeController extends Controller
             // DB::table('business_cards')->where('id', $card->id)->increment('total_view', 1);
             // $inserted_id = self::insertHistory($card, "history_card_browsing");
             $products = UserProduct::where('user_id', $card->user_id)
-            ->whereHas('userProductCards', function($query) use ($card) {
+            ->whereHas('cards', function($query) use ($card) {
                 $query->where('user_card_id', $card->id);
             })
             ->get();
@@ -898,11 +898,16 @@ class HomeController extends Controller
     {
         $userData = auth()->user();
         $verificationCode = rand(100000, 999999);
+        $supportMail = Setting::first()->support_email;
         try {
             $user = User::find($userData->id);
             $user->verification_code = $verificationCode;
             $user->save();
-            Mail::to($user->email)->send(new VerificationEmail($user, $verificationCode));
+            $mailData = [
+                'user'=>$user,
+                'supportMail'=>$supportMail,
+            ];
+            Mail::to($user->email)->send(new VerificationEmail($mailData, $verificationCode));
         } catch (\Throwable $th) {
             //throw $th;
             session()->flash('error', trans('Something Wrong Please try again.'));

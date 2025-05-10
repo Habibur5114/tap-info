@@ -544,7 +544,7 @@
                                                         class="analytics_card border card h-100 shadow-none border-light p-3 rounded">
                                                         <div class="grid_h">
                                                             <div class="name">{{ __('main.appointment') }}</div>
-                                                            <a href="#"
+                                                            <a href="#" onclick="showComingSoon(event)"
                                                                 class="view_all_analytics d-flex align-items-center">
                                                                 <span>{{ __('main.view_appointment') }}</span>
                                                                 <svg class="ml-2" viewBox="0 0 24 24" width="16"

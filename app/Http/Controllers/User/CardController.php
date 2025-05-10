@@ -222,7 +222,7 @@ class CardController extends Controller
 
     public function store(Request $request)
     {
-        // dd($request->all());
+        dd($request->all());
         $user_id = Auth::user()->id;
         $cardData = Session::get('card', '');
         $cardinfo = Session::get('card_info', '');

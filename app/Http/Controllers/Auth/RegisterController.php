@@ -204,8 +204,13 @@ class RegisterController extends Controller
 
         // Mail::to($data['email'])->send(new WellcomeMail($data));
         $verificationCode = rand(100000, 999999); // Generates a random 6-digit code
+        $supportMail = Setting::first()->support_email;
+        $mailData = [
+            'user'=>$data,
+            'supportMail'=>$supportMail,
+        ];
 
-        Mail::to($data['email'])->send(new VerificationEmail($data, $verificationCode));
+        Mail::to($data['email'])->send(new VerificationEmail($mailData, $verificationCode));
         return User::create([
             // 'name' => $data['name'] ?? '',
             'name'                   => $firstName,

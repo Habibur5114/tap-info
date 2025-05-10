@@ -300,7 +300,6 @@ class PaymentController extends Controller
                 $trnx->self_branding       = $plan->self_branding;
                 $trnx->analytics           = $plan->analytics;
                 $trnx->save();
-                $trnx->save();
 
 
                 $mailData = [
