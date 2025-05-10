@@ -191,22 +191,23 @@ class OnboardingController extends Controller
             }
 
 
-            $user->address = $form2['location'];
+            $user->address = $form1['address'] ?? '';
             $user->last_name = $form1['last_name'];
             if (isset($form3['photo'])) { $user->image = $form3['photo'];}
             $user->save();
 
-
-            Session::forget('card');
-            Session::forget('form2');
-            Session::forget('form3');
         } catch (\Throwable $th) {
-            // dd($th);
+          
             DB::rollback();
             Toastr::error(trans('Something Wrong Please try again'));
-            return redirect()->back();
+            return redirect()->route('user.onboarding.boarding');
         }
         DB::commit();
+
+        Session::forget('card');
+        Session::forget('form2');
+        Session::forget('form3');
+
         Toastr::success(trans('Card Created Successfully'));
         return redirect()->route('user.card.index');
     }

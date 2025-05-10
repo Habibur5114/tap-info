@@ -304,7 +304,7 @@
                                                                     <div class="col-lg-6">
                                                                         <div class="form-group">
                                                                             <label>Image: <a
-                                                                                    href="{{ $userproducts->image }}"
+                                                                                    href="{{ asset($userproducts->image) }}"
                                                                                     target="_blank">(Old Image)</a></label>
                                                                             <input type="file" class="form-control"
                                                                                 name="image">
@@ -332,12 +332,6 @@
                                                                             </div>
                                                                         </div>
                                                                     </div>
-
-
-
-
-
-
 
                                                                     <div class="col-lg-12">
                                                                         <div class="form-group">
@@ -492,25 +486,26 @@
                 </div>
             </div>
         </div>
+    </div>
 
 
-    @endsection
+@endsection
 
-    @push('script')
-        <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@24.5.0/build/js/intlTelInput.min.js"></script>
-        <script src="{{ asset('assets/js/dropify.min.js') }}"></script>
+@push('script')
+    <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@24.5.0/build/js/intlTelInput.min.js"></script>
+    <script src="{{ asset('assets/js/dropify.min.js') }}"></script>
 
-        <script>
-            $(document).ready(function() {
-                $('.delete-btn').on('click', function() {
-                    var contactId = $(this).data('id');
-                    var deleteUrl = '/user/contact/' + contactId + '/delete';
-                    $('#confirmDelete').attr('href', deleteUrl);
-                    $('#deleteModal').modal('show');
-                });
+    <script>
+        $(document).ready(function() {
+            $('.delete-btn').on('click', function() {
+                var contactId = $(this).data('id');
+                var deleteUrl = '/user/contact/' + contactId + '/delete';
+                $('#confirmDelete').attr('href', deleteUrl);
+                $('#deleteModal').modal('show');
             });
-        </script>
-        {{--  <script>
+        });
+    </script>
+    {{--  <script>
         window.onload = function() {
             // Check if the "Review" button exists for any order with status '20'
             @foreach ($orders as $row)
@@ -525,40 +520,40 @@
 
 
 
-        <script>
-            document.addEventListener("DOMContentLoaded", function() {
-                const elements = document.getElementsByClassName('tech-stack');
-                if (elements.length > 0) {
-                    new Choices(elements[0], {
-                        removeItemButton: true,
-                        searchEnabled: true,
-                        shouldSort: false
-                    });
-                }
-            });
-        </script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const elements = document.getElementsByClassName('tech-stack');
+            if (elements.length > 0) {
+                new Choices(elements[0], {
+                    removeItemButton: true,
+                    searchEnabled: true,
+                    shouldSort: false
+                });
+            }
+        });
+    </script>
 
-        <script>
-            // document.addEventListener("DOMContentLoaded", function() {
-            //     const elements = document.getElementsByClassName('tech-stackk');
-            //     if (elements.length > 0) {
-            //         new Choices(elements[0], {
-            //             removeItemButton: true,
-            //             searchEnabled: true,
-            //             shouldSort: false
-            //         });
-            //     }
-            // });
+    <script>
+        // document.addEventListener("DOMContentLoaded", function() {
+        //     const elements = document.getElementsByClassName('tech-stackk');
+        //     if (elements.length > 0) {
+        //         new Choices(elements[0], {
+        //             removeItemButton: true,
+        //             searchEnabled: true,
+        //             shouldSort: false
+        //         });
+        //     }
+        // });
 
-            document.addEventListener("DOMContentLoaded", function() {
-                const elements = document.getElementsByClassName('tech-stackk');
-                for (let i = 0; i < elements.length; i++) {
-                    new Choices(elements[i], {
-                        removeItemButton: true,
-                        searchEnabled: true,
-                        shouldSort: false
-                    });
-                }
-            });
-        </script>
-    @endpush
+        document.addEventListener("DOMContentLoaded", function() {
+            const elements = document.getElementsByClassName('tech-stackk');
+            for (let i = 0; i < elements.length; i++) {
+                new Choices(elements[i], {
+                    removeItemButton: true,
+                    searchEnabled: true,
+                    shouldSort: false
+                });
+            }
+        });
+    </script>
+@endpush

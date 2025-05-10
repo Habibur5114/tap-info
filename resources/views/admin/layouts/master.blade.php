@@ -171,9 +171,9 @@
     </script>
 
 
-{{-- sweetalert --}}
 
-@if (session('success'))
+
+ @if (session('success'))
 <script>
 const Toast = Swal.mixin({
   toast: true,
@@ -191,8 +191,9 @@ const Toast = Swal.mixin({
     icon: 'success',
     title: "{{ session('success') }}",
   })
-</script>
 
+</script>
+ @endif
     {{-- summernote --}}
     <script>
         $('.summernote').summernote({

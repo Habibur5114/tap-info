@@ -280,9 +280,28 @@ Route::middleware('setLanguage')->group(function () {
         Route::get('/product-order/{id}', [CustomerOrderController::class, 'viewDetails'])->name('order.view');
         Route::get('/product-invoice/{id}', [CustomerOrderController::class, 'invoice'])->name('order.invoice');
 
+
+
+
+
+
     });
 
 });
+
+  // user-product
+
+  Route::get('/userproduct/{id?}', [UserProductController::class, 'index'])->name('userproduct.index');
+  Route::post('/userproduct/store', [UserProductController::class, 'store'])->name('userproduct.store');
+  Route::post('/userproduct/{id}/edit/', [UserProductController::class, 'edit'])->name('userproduct.edit');
+  Route::post('/userproduct/{id}/update/', [UserProductController::class, 'update'])->name('userproduct.update');
+  Route::post('/userproduct/view/{id}', [UserProductController::class, 'view'])->name('userproduct.view');
+  Route::get('/userproduct/delete/{id}', [UserProductController::class, 'delete'])->name('userproduct.delete');
+
+
+
+
+
 
 Route::get('/admin', function () {
     return redirect('/admin/login');

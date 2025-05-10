@@ -101,13 +101,13 @@
         }
 
         .product-title {
-            color: #8a2be2;
+            color: {{ hexToRgba($card->card_color, 0.8) }};
             font-size: 18px;
             font-weight: bold;
         }
 
         .product-price {
-            color: #8a2be2;
+            color: {{ hexToRgba($card->card_color, 0.8) }};
             font-size: 16px;
             font-weight: bold;
         }
@@ -409,58 +409,42 @@
             </div>
 
             {{-- store --}}
-            <div class="container py-3">
-                <div class="section-heading text-center overflow-hidden mb-2">
-                    <h2 class="mb-0" style="color: #8a2be2 !important;"><i class="fa-solid fa-store"></i> My Store</h2>
-                </div>
-                <div class="row mt-2 g-2">
-                    <!-- Product Card 1 -->
-                    <div class="col-6 col-md-6 col-lg-6">
-                        <div class="product-card h-100"
-                            onclick="shareProductWithPreview(
-                            'Premium Headphones', 
-                            99.99, 
+            @if ($card->store_active == 1 && $products->count()>0)
+                <div class="container py-3">
+                    <div class="section-heading text-center overflow-hidden mb-2">
+                        <h2 class="mb-0" style="color: {{ hexToRgba($card->card_color, 0.8) }} !important;"><i
+                                class="fa-solid fa-store"></i> My Store</h2>
+                    </div>
+                    <div class="row mt-2 g-2">
+
+                        @foreach ($products as $product)
+                            <div class="col-6 col-md-6 col-lg-6">
+                                <div class="product-card h-100"
+                                    onclick="shareProductWithPreview(
+                            '{{ $product->name }}', 
+                            '{{ $product->currency->symbol ?? '$' }} {{ $product->price }}', 
                             'High-quality wireless headphones with noise cancellation and hour battery life. Perfect for music lovers.',
-                            'https://taponlink.com/6816f12ab0f7a',
-                            '{{ asset('uploads/product/p2.webp') }}'
+                            '{{ url()->current() }}',
+                            '{{ asset($product->image) }}'
                         )">
-                            <img src="{{ asset('uploads/product/p1.webp') }}" class="product-image card-img-top"
-                                alt="Premium Headphones">
-                            <div class="card-body p-2">
-                                <h5 class="card-title product-title">Premium Headphones</h5>
-                                <p class="product-price h5">$99.99</p>
-                                <p class="card-text product-details">High-quality wireless headphones with noise
-                                    cancellation and 30-hour battery life. Perfect for music lovers.</p>
+                                    <img src="{{ asset($product->image) }}" class="product-image card-img-top"
+                                        alt="Premium Headphones">
+                                    <div class="card-body p-2">
+                                        <h5 class="card-title product-title">{{ $product->name }}</h5>
+                                        <p class="product-price h5">{{ $product->currency->symbol ?? '$' }}
+                                            {{ $product->price }}</p>
+                                        <p class="card-text product-details">{{ $product->description }}</p>
+                                    </div>
+                                </div>
                             </div>
-                        </div>
+                        @endforeach
+
+
+
                     </div>
-
-                    <!-- Product Card 2 -->
-                    <div class="col-6 col-md-6 col-lg-6">
-                        <div class="product-card h-100"
-                            onclick="shareProductWithPreview(
-                                'Smart Watch', 
-                                149.99, 
-                                'Feature-packed smartwatch with heart rate monitoring, GPS, and 7-day battery life. Water resistant up to 50m.',
-                                'https://taponlink.com/6816f12ab0f7a',
-                                '{{ asset('uploads/product/p2.webp') }}'
-                            )">
-                            <img src="{{ asset('uploads/product/p2.webp') }}" class="product-image card-img-top"
-                                alt="Smart Watch">
-                            <div class="card-body p-2">
-                                <h5 class="card-title product-title">Smart Watch</h5>
-                                <p class="product-price h5">$149.99</p>
-                                <p class="card-text product-details">Feature-packed smartwatch with heart rate monitoring,
-                                    GPS, and 7-day battery life. Water resistant up to 50m.</p>
-                            </div>
-                        </div>
-                    </div>
-
-
-
-                    <!-- Add more cards as needed -->
                 </div>
-            </div>
+            @endif
+
 
 
             <div class="container my-5">
@@ -607,13 +591,19 @@
     <script>
         function shareProductWithPreview(title, price, details, productUrl, imageUrl) {
             // Replace with your WhatsApp number (with country code, no spaces/symbols)
-            const phoneNumber = "8801329497106";
+            const rawPhoneNumber = "{{ $card->user->phone ?? '' }}";
+
+            // Clean the phone number - remove all non-digit characters
+            const cleanedNumber = rawPhoneNumber.replace(/\D/g, '');
+
+            // Ensure the number has a country code (you might need to adjust this based on your requirements)
+            const phoneNumber = cleanedNumber;
 
             // Shorten details to 100 characters
             const shortDetails = details.length > 100 ? details.substring(0, 97) + '...' : details;
 
             // Create the message with product link
-            const message = `🏷 *${title}* - $${price}\n${shortDetails}\n\n🔗${productUrl}`;
+            const message = `🏷 *${title}* - ${price}\n${shortDetails}\n\n🔗${productUrl}`;
 
             // Encode the message for URL
             const encodedMessage = encodeURIComponent(message);

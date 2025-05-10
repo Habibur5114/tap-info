@@ -73,7 +73,7 @@
                                     {{ __('main.i_agree_to_the') }} <a target="_blank"
                                         href="{{ route('frontend.terms-condition') }}"
                                         class="text-primary">{{ __('main.Terms of Service') }}</a> {{ __('main.and') }} <a
-                                        target="_blank" href="{{ route('frontend.privacy-policy') }}"
+                                        target="_blank" href="{{ route('frontend.privacy-notice') }}"
                                         class="text-primary">{{ __('main.Acceptable Use Policy.') }}</a>
                                 </label>
                             </div>

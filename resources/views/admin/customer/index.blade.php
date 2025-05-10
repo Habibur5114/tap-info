@@ -104,6 +104,7 @@
                                                     <td>
                                                         <img src="{{ getProfile($row->image) }}" class="img-fluid rounded"
                                                             alt="" width="50" height="50">
+                                                            <div>{{ '#'.$row->id }}</div>
                                                     </td>
                                                     <td>
                                                         <div>
@@ -124,8 +125,10 @@
                                                     </td>
                                                     <td>
                                                         <div>
+                                                            <a href="{{ route('admin.card.index', ['user_id' => $row->id]) }}">
                                                             <p class="mb-0 pb-1"> {{ __('main.card') }} -
                                                                 {{ count($row->card) }} </p>
+                                                            </a>
                                                             <p class="mb-0 pb-1"> {{ __('main.contact') }} - 0 </p>
                                                             <p class="mb-0 pb-1"> {{ __('main.contact_message') }} - 0 </p>
                                                         </div>

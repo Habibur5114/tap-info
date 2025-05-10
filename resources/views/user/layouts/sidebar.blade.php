@@ -49,9 +49,9 @@
                             </p>
                         </a>
                     </li>
-                    
+
                     <li class="nav-item mb-3">
-                        <a href="{{ route('user.order.index') }}" 
+                        <a href="{{ route('user.order.index') }}"
                            class="nav-link {{ request()->routeIs('user.order.index') ? 'active' : '' }}">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -64,7 +64,7 @@
                             <p>{{ __('main.orders') }}</p>
                         </a>
                     </li>
-                    
+
 
                     <li class="nav-item mb-3">
                         <a href="{{ route('user.contact.index') }}" class="nav-link @yield('contact')">
@@ -111,7 +111,7 @@
                         </a>
                     </li>
 
-                    
+
 
                     <li class="nav-item mb-3">
                         <a href="{{ route('user.analytics.index') }}" class="nav-link @yield('analytics')">
@@ -136,7 +136,7 @@
                     </li>
 
                     <li class="nav-item mb-3">
-                        <a href="{{ route('user.userproduct.index') }}" 
+                        <a href="{{ route('user.userproduct.index') }}"
                            class="nav-link {{ request()->routeIs('user.userproduct.index') ? 'active' : '' }}">
                             <svg xmlns="http://www.w3.org/2000/svg"
                                 class="icon icon-tabler icon-tabler-report-analytics brand_color" width="24" height="24"
@@ -152,7 +152,7 @@
                             <p>{{ __('My Store') }}</p>
                         </a>
                     </li>
-                    
+
 
 
 

@@ -508,6 +508,7 @@ class CardController extends Controller
 
     public function cardSettingsUpdate(Request $request, $slug)
     {
+        // dd($request->all());
         $card = Card::where('url_alias', $slug)->first();
 
         if (!$card) {
@@ -530,6 +531,7 @@ class CardController extends Controller
             $card->card_name = $request->input('card_name');
             $card->url_alias = $request->input('personalized_link');
             $card->status = $request->has('pause_card') ? 0 : 1;
+            $card->store_active = $request->has('store_active') ? 1 : 0;
             $card->save();
 
             Toastr::success(__('main.card_update_successfully'), __('Success'), ["positionClass" => "toast-top-right"]);
