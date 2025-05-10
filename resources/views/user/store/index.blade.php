@@ -10,6 +10,9 @@
     <link rel="stylesheet" href="{{ asset('assets/css/dropify.min.css') }}">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css" />
     <script src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css" />
+
 
 
     <style>
@@ -70,6 +73,28 @@
             overflow: hidden;
             padding: 0px;
         }
+
+       
+
+        .choices__list--multiple .choices__item[data-deletable] {
+            padding-right: 5px;
+            margin-top: 7px;
+        }
+        .select2-container--bootstrap-5.select2-container--focus .select2-selection, .select2-container--bootstrap-5.select2-container--open .select2-selection {
+             border-color: none;
+             box-shadow: none;
+             
+        }  
+
+        .select2-container--bootstrap-5 .select2-search {
+            width: 100%;
+            margin-bottom: 18px;
+        }
+        
+        
+        
+        
+
     </style>
 @endpush
 
@@ -206,6 +231,7 @@
                                                                 <label for="" style="margin-left: 167px">
                                                                     {{ $userproducts->price }}</label>
                                                             </div>
+                                                           
 
                                                             <div class="form-group d-flex">
                                                                 <h6 for="">Status : </h6>
@@ -216,6 +242,16 @@
                                                                     <label for="" style="margin-left: 162px"
                                                                         class="btn btn-danger rounded">Deactive</label>
                                                                 @endif
+                                                            </div>
+
+                                                            <div class="form-group d-flex">
+                                                                <h6 for="">cards : </h6>
+                                                                <label for="" style="margin-left: 167px">
+                                                                
+                                                                    @foreach ($userproducts->cards as $usercard)
+                                                                <p>{{ $usercard->ucard->card_name }}</p>
+                                                             
+                                                           @endforeach</label>
                                                             </div>
 
                                                             <div class="form-group">
@@ -260,11 +296,11 @@
                                                             <form action=" {{ route('user.userproduct.update') }}"
                                                                 method="POST" enctype="multipart/form-data">
                                                                 @csrf
+                                                              
                                                                 <div class="row">
                                                                     <div class="col-lg-6">
                                                                         <div class="form-group">
-                                                                            <label>Name:<span
-                                                                                    style="color: red">*</span></label>
+                                                                            <label>Name:</label>
                                                                             <input type="text" class="form-control"
                                                                                 name="name" placeholder="Enter Name"
                                                                                 value="{{ $userproducts->name }}">
@@ -279,18 +315,18 @@
                                                                     <div class="col-lg-6">
                                                                         <div class="form-group">
                                                                             <label>Currency:</label>
-                                                                            <select class="form-select form-control"
-                                                                                name="currency_id" id="currency_id"
-                                                                                aria-label="Default select example">
-                                                                                <option selected>Select Currency</option>
-
+                                                                             <select class="form-select form-control" name="currency_id" id="currency_id" aria-label="Default select example">
+                                                                                <option value="{{$userproducts->currency_id}}"> {{ $userproducts->currency->name }}</option>
                                                                                 @foreach ($rows as $row)
-                                                                                    <option value="{{ $row->id }}">
-                                                                                        {{ $row->name }}</option>
+                                                                                <option value="{{ $row->id }}">
+                                                                                   
+                                                                                    {{ $row->name }}
+                                                                                </option>
                                                                                 @endforeach
-                                                                            </select>
+                                                                            </select>  
                                                                         </div>
                                                                     </div>
+                                                         
 
                                                                     <div class="col-lg-6">
                                                                         <div class="form-group">
@@ -307,31 +343,39 @@
                                                                                     href="{{ asset($userproducts->image) }}"
                                                                                     target="_blank">(Old Image)</a></label>
                                                                             <input type="file" class="form-control"
-                                                                                name="image">
+                                                                                name="image" >
                                                                         </div>
                                                                     </div>
 
+                                                                    
 
+   
                                                                     <div class="col-lg-12">
                                                                         <div class="form-group">
                                                                             <label>Cards:</label>
-                                                                            <div class="position-relative">
-                                                                                <select
-                                                                                    class="form-select form-select-sm tech-stackk"
-                                                                                    name="user_card_id[]"
-                                                                                    id="user_card_id" multiple
-                                                                                    style="padding-right: 30px;">
-                                                                                    @foreach ($card as $row)
-                                                                                        <option
-                                                                                            value="{{ $row->id }}">
-                                                                                            {{ $row->card_name }}</option>
-                                                                                    @endforeach
+                                                                            <div class="position-relative mt-2">
+                                                                                <select class="form-select  select2" name="user_card_id[]" multiple>
+                                                                                    @foreach ($userproducts->cards as $usercard)
+                                                                                        <option value="{{ $usercard->ucard->id }}" selected>
+                                                                                            {{ $usercard->ucard->card_name }}
+                                                                                        </option>
+                                                                                    @endforeach 
+                                                                                
+                                                                                    @foreach ($card as $row)     
+                                                                                        <option value="{{ $row->id }}">
+                                                                                            {{ $row->card_name }}
+                                                                                        </option>
+                                                                                    @endforeach  
                                                                                 </select>
-                                                                                <i class="fa-solid fa-chevron-down"
-                                                                                    style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); pointer-events: none; font-size: 12px; z-index: 1;"></i>
+                                                                                
+                                                                
+                                                                            <i class="fa-solid fa-chevron-down" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); pointer-events: none; font-size: 12px; z-index: 1;"></i>
                                                                             </div>
                                                                         </div>
-                                                                    </div>
+                                                                    </div>     
+
+                                                                    
+
 
                                                                     <div class="col-lg-12">
                                                                         <div class="form-group">
@@ -362,11 +406,6 @@
 
                                 </tbody>
                             </table>
-
-
-
-
-
 
 
                             <!-- Modal store  -->
@@ -435,8 +474,6 @@
 
 
                                                     <div class="col-lg-12">
-
-
                                                         <div class="form-group">
 
                                                             <div class="position-relative">
@@ -444,7 +481,7 @@
                                                                 <i class="fa-solid fa-chevron-down"
                                                                     style="position: absolute; right: 15px; top: 50px; z-index: 99; font-size: 12px;"></i>
                                                             </div>
-                                                            <select class="form-select form-select-sm tech-stack"
+                                                            <select class="form-select form-select-sm select3"
                                                                 name="user_card_id[]" id="user_card_id" multiple>
                                                                 @foreach ($card as $row)
                                                                     <option value="{{ $row->id }}">
@@ -494,6 +531,9 @@
 @push('script')
     <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@24.5.0/build/js/intlTelInput.min.js"></script>
     <script src="{{ asset('assets/js/dropify.min.js') }}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+
 
     <script>
         $(document).ready(function() {
@@ -532,28 +572,22 @@
             }
         });
     </script>
+   
 
-    <script>
-        // document.addEventListener("DOMContentLoaded", function() {
-        //     const elements = document.getElementsByClassName('tech-stackk');
-        //     if (elements.length > 0) {
-        //         new Choices(elements[0], {
-        //             removeItemButton: true,
-        //             searchEnabled: true,
-        //             shouldSort: false
-        //         });
-        //     }
-        // });
 
-        document.addEventListener("DOMContentLoaded", function() {
-            const elements = document.getElementsByClassName('tech-stackk');
-            for (let i = 0; i < elements.length; i++) {
-                new Choices(elements[i], {
-                    removeItemButton: true,
-                    searchEnabled: true,
-                    shouldSort: false
-                });
-            }
+           
+      <script>
+        $(".select2").select2({
+            theme: "bootstrap-5",
+            
         });
-    </script>
+      </script>
+      <script>
+        $(".select3").select2({
+            theme: "bootstrap-5",
+            
+        });
+      </script>
+      
+    
 @endpush

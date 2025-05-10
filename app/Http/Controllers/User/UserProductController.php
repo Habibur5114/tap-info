@@ -31,7 +31,7 @@ class UserProductController extends Controller
 public function store(Request $request)
 {
 
-//   dd($request->all());
+
     $authUserId = Auth::id();
 
     // Save UserProduct
@@ -71,6 +71,10 @@ if ($request->has('user_card_id') && is_array($request->user_card_id)) {
 
 public function update(Request $request)
 {
+    
+ 
+   
+
     $authUserId = Auth::id();
 
 
@@ -85,13 +89,21 @@ public function update(Request $request)
     $product->updated_by = $authUserId;
 
 
+  
     if ($request->hasFile('image')) {
+        
+        if ($product->image && file_exists(public_path($product->image))) {
+            unlink(public_path($product->image));
+        }
+    
+        // Upload the new image
         $image = $request->file('image');
         $imageName = microtime(true) . '.' . $image->getClientOriginalExtension();
         $imagePath = 'uploads/userproduct/';
         $image->move(public_path($imagePath), $imageName);
         $product->image = $imagePath . $imageName;
     }
+    
 
 
     $product->save();
@@ -132,6 +144,10 @@ public function update(Request $request)
 public function delete($id)
 {
     $product = UserProduct::find($id);
+
+    if ($product->image && file_exists(public_path($product->image))) {
+        unlink(public_path($product->image));
+    }
 
     if ($product) {
         // Delete related card(s) first
