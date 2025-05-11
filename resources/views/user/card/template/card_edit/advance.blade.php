@@ -227,10 +227,9 @@
     </div>
 
 </div>
-<div class="p-4 mb-3">
+{{-- <div class="p-4 mb-3">
     <div class="card">
         <div class="container my-2">
-            {{-- <h4>Qr Settings</h4> --}}
             <form action="#" method="post">
                 @csrf
                 <div class="row">
@@ -259,7 +258,7 @@
         </div>
     </div>
 
-</div>
+</div> --}}
 <div class="p-4 mb-3">
     <div class="card shadow">
         <div class="container mt-2">
