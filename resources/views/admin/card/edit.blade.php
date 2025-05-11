@@ -180,7 +180,7 @@
                                             <div class="form-group">
                                                 <label for=""
                                                        class="form-label">{{__('main.website')}}</label>
-                                                <input type="url" name="website" value="{{$card->icons->website}}"
+                                                <input type="url" name="website" value="{{$card->icons->website ?? ""}}"
                                                        class="form-control cin preview_website icon_in"
                                                        data-preview="preview_website"
                                                        placeholder="{{__('main.website')}}"
@@ -196,28 +196,28 @@
                                         <div class="col-md-6 mb-2">
                                             <label for="facebook"
                                                    class="form-label">{{__('messages.card.facebook')}}</label>
-                                            <input type="url" name="facebook" value="{{$card->icons->facebook}}"
+                                            <input type="url" name="facebook" value="{{$card->icons->facebook ?? ""}}"
                                                    placeholder="ex: https://www.facebook.com/venmeo.de"
                                                    class="form-control icon_in" data-icon="facebook">
                                         </div>
                                         <div class="col-md-6 mb-2">
                                             <label for="twitter"
                                                    class="form-label">{{__('messages.card.twitter')}}</label>
-                                            <input type="url" name="twitter" value="{{$card->icons->twitter}}"
+                                            <input type="url" name="twitter" value="{{$card->icons->twitter ?? ""}}"
                                                    placeholder="ex: https://www.twitter.com/venmeo.de"
                                                    class="form-control icon_in" data-icon="twitter">
                                         </div>
                                         <div class="col-md-6 mb-2">
                                             <label for="linkedin"
                                                    class="form-label">{{__('messages.card.linkedin')}}</label>
-                                            <input type="url" name="linkedin" value="{{$card->icons->linkedin}}"
+                                            <input type="url" name="linkedin" value="{{$card->icons->linkedin ?? ""}}"
                                                    placeholder="ex: https://www.linkedin.com/venmeo.de"
                                                    class="form-control icon_in" data-icon="linkedin">
                                         </div>
                                         <div class="col-md-6 mb-2">
                                             <label for="whatsapp"
                                                    class="form-label">{{__('messages.card.whatsapp')}}</label>
-                                            <input type="tel" name="whatsapp" value="{{$card->icons->whatsapp}}"
+                                            <input type="tel" name="whatsapp" value="{{$card->icons->whatsapp ?? ""}}"
                                                    oninput="this.value = this.value.replace(/[^0-9.+]/g, '').replace(/(\..*?)\..*/g, '$1');"
                                                    placeholder="ex: +491733910844" class="form-control icon_in"
                                                    data-icon="whatsapp">
@@ -225,48 +225,42 @@
                                         <div class="col-md-6 mb-2">
                                             <label for="pinterest"
                                                    class="form-label">{{__('messages.card.pinterest')}}</label>
-                                            <input type="url" name="pinterest" value="{{$card->icons->pinterest}}"
+                                            <input type="url" name="pinterest" value="{{$card->icons->pinterest ?? ""}}"
                                                    placeholder="ex: https://www.pinterest.com/venmeo.de"
                                                    class="form-control icon_in" data-icon="pinterest">
                                         </div>
                                         <div class="col-md-6 mb-2">
                                             <label for="instagram"
                                                    class="form-label">{{__('messages.card.instagram')}}</label>
-                                            <input type="url" name="instagram" value="{{$card->icons->instagram}}"
+                                            <input type="url" name="instagram" value="{{$card->icons->instagram ?? ""}}"
                                                    placeholder="ex: https://www.instagram.com/venmeo.de"
                                                    class="form-control icon_in" data-icon="instagram">
                                         </div>
-                                        <div class="col-md-6 mb-2">
-                                            <label for="spotify"
-                                                   class="form-label">{{__('messages.card.spotify')}}</label>
-                                            <input type="url" name="spotify" value="{{$card->icons->spotify}}"
-                                                   placeholder="ex: http://open.spotify.com/user/venmeo.de"
-                                                   class="form-control icon_in" data-icon="spotify">
-                                        </div>
+
                                         <div class="col-md-6 mb-2">
                                             <label for="twitch"
                                                    class="form-label">{{__('messages.card.twitch')}}</label>
-                                            <input type="url" name="twitch" value="{{$card->icons->twitch}}"
+                                            <input type="url" name="twitch" value="{{$card->icons->twitch ?? ""}}"
                                                    placeholder="ex: https://www.twitch.com/venmeo.de"
                                                    class="form-control icon_in" data-icon="twitch">
                                         </div>
                                         <div class="col-md-6 mb-2">
                                             <label for="xing" class="form-label">{{__('messages.card.xing')}}</label>
-                                            <input type="url" name="xing" value="{{$card->icons->xing}}"
+                                            <input type="url" name="xing" value="{{$card->icons->xing ?? ""}}"
                                                    placeholder="ex: https://www.xing.com/venmeo.de"
                                                    class="form-control icon_in" data-icon="xing">
                                         </div>
                                         <div class="col-md-6 mb-2">
                                             <label for="telegram"
                                                    class="form-label">{{__('messages.card.telegram')}}</label>
-                                            <input type="url" name="telegram" value="{{$card->icons->telegram}}"
+                                            <input type="url" name="telegram" value="{{$card->icons->telegram ?? ""}}"
                                                    placeholder="ex: https://t.me/venmeo.de"
                                                    class="form-control icon_in" data-icon="telegram">
                                         </div>
                                         <div class="col-md-6 mb-2">
                                             <label for="paypal"
                                                    class="form-label">{{__('messages.card.paypal')}}</label>
-                                            <input type="text" name="paypal" value="{{$card->icons->paypal}}"
+                                            <input type="text" name="paypal" value="{{$card->icons->paypal ?? ""}}"
                                                    placeholder="{{__('messages.placeholder.your_paypal')}}"
                                                    class="form-control cin preview_paypal icon_in"
                                                    data-preview="preview_paypal" data-icon="paypal">
