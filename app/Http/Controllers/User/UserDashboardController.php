@@ -222,6 +222,7 @@ class UserDashboardController extends Controller
     }
     public function export(Request $request)
     {
+        // dd($request->all);
         $email = $request->input('email');
         $csvDirectory = public_path('uploads/contact_csv/');
         if (!file_exists($csvDirectory)) {
