@@ -8,7 +8,7 @@ use App\Models\Transaction;
 use App\Models\User;
 use Brian2694\Toastr\Facades\Toastr;
 use PDF;
-use DB;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -55,7 +55,6 @@ class OnboardingController extends Controller
                 'card.dial_code' => $request->input('dial_code'),
                 'card.address' => $request->input('address'),
             ]);
-            // dd(session()->all());
         } catch (\Exception $e) {
             // Flash error message for Toastr
             Toastr::error(trans('Failed to store form data'));
@@ -79,7 +78,6 @@ class OnboardingController extends Controller
 
     public function storeFormOneData(Request $request)
     {
-        // dd(session()->all());
         try {
             // Store form data in the session
             session([
@@ -102,7 +100,6 @@ class OnboardingController extends Controller
     public function Boarding2()
     {
         // dd(session()->all());
-
         $title = __('main.upload_profile_image');
         return view('user.boarding.two', compact('title'));
     }
@@ -213,7 +210,6 @@ class OnboardingController extends Controller
         Session::forget('card');
         Session::forget('form2');
         Session::forget('form3');
-        // dd(session()->all());
 
         Toastr::success(trans('Card Created Successfully'));
         return redirect()->route('user.card.index');

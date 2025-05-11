@@ -482,12 +482,9 @@ class CardController extends Controller
 
     public function edit(Request $request, $slug)
     {
-        // dd($request->all());
         $title = __('main.edit_card');
-        // dd(session()->all());
         $card = Card::with('vcardSocials')->where('url_alias', $slug)->first();
         $sections = FieldsSection::with('inputs')->where('status', '1')->orderBy('order_id', 'asc')->get();
-        // $card = Card::with('icons')->findOrFail($id);
         return view('user.card.edit', compact('title', 'card', 'sections'));
     }
 

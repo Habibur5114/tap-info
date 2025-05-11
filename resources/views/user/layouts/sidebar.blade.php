@@ -3,6 +3,32 @@
         color: #8a2be2;
     }
 </style>
+<style>
+    .menu_lists {
+        height: calc(65vh - 100px) !important;
+        /* Adjust height as needed */
+        overflow-y: auto;
+        /* Enable vertical scroll */
+        scrollbar-width: thin;
+        /* For Firefox */
+        scrollbar-color: #888 transparent;
+        /* For Firefox */
+    }
+
+    /* For WebKit browsers (Chrome, Safari) */
+    .menu_lists::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .menu_lists::-webkit-scrollbar-thumb {
+        background-color: #888;
+        border-radius: 3px;
+    }
+
+    .menu_lists::-webkit-scrollbar-track {
+        background: transparent;
+    }
+</style>
 <aside class="main-sidebar sidebar-dark-primary elevation-4">
     <!-- Brand Logo -->
 
