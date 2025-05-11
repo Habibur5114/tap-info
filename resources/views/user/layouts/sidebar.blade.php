@@ -7,8 +7,7 @@
     <!-- Brand Logo -->
 
     <a href="{{ route('user.dashboard') }}" id="pushmenu-button" class="brand-link py-0 text-center">
-        <img src="{{ getLogo($setting->site_logo) }}" alt="{{ $setting->site_name }}" class=""
-            style="height: 60px;">
+        <img src="{{ getLogo($setting->site_logo) }}" alt="{{ $setting->site_name }}" class="" style="height: 60px;">
     </a>
 
     <!-- Sidebar -->
@@ -20,9 +19,9 @@
                 <div class="menu_lists">
                     <li class="nav-item mb-3">
                         <a href="{{ route('user.dashboard') }}" class="nav-link @yield('dashboard')">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="icon brand_color" width="24" height="24"
-                                viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none"
-                                stroke-linecap="round" stroke-linejoin="round">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon brand_color" width="24"
+                                height="24" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                                fill="none" stroke-linecap="round" stroke-linejoin="round">
                                 <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
                                 <path d="M5 12l-2 0l9 -9l9 9l-2 0"></path>
                                 <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"></path>
@@ -52,7 +51,7 @@
 
                     <li class="nav-item mb-3">
                         <a href="{{ route('user.order.index') }}"
-                           class="nav-link {{ request()->routeIs('user.order.index') ? 'active' : '' }}">
+                            class="nav-link {{ request()->routeIs('user.order.index') ? 'active' : '' }}">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                 stroke-linejoin="round" class="lucide lucide-shopping-cart brand_color">
@@ -100,7 +99,8 @@
                         <a href="{{ route('user.email_signatures.index') }}" class="nav-link @yield('email_signatures')">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
                                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                                stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-signature brand_color">
+                                stroke-linecap="round" stroke-linejoin="round"
+                                class="lucide lucide-signature brand_color">
                                 <path
                                     d="m21 17-2.156-1.868A.5.5 0 0 0 18 15.5v.5a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1c0-2.545-3.991-3.97-8.5-4a1 1 0 0 0 0 5c4.153 0 4.745-11.295 5.708-13.5a2.5 2.5 0 1 1 3.31 3.284" />
                                 <path d="M3 21h18" />
@@ -116,9 +116,9 @@
                     <li class="nav-item mb-3">
                         <a href="{{ route('user.analytics.index') }}" class="nav-link @yield('analytics')">
                             <svg xmlns="http://www.w3.org/2000/svg"
-                                class="icon icon-tabler icon-tabler-report-analytics brand_color" width="24" height="24"
-                                viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none"
-                                stroke-linecap="round" stroke-linejoin="round">
+                                class="icon icon-tabler icon-tabler-report-analytics brand_color" width="24"
+                                height="24" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                                fill="none" stroke-linecap="round" stroke-linejoin="round">
                                 <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
                                 <path
                                     d="M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2">
@@ -137,10 +137,12 @@
 
                     <li class="nav-item mb-3">
                         <a href="{{ route('user.userproduct.index') }}"
-                           class="nav-link {{ request()->routeIs('user.userproduct.index') ? 'active' : '' }}">
-                           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-google-play" viewBox="0 0 16 16">
-                            <path d="M14.222 9.374c1.037-.61 1.037-2.137 0-2.748L11.528 5.04 8.32 8l3.207 2.96zm-3.595 2.116L7.583 8.68 1.03 14.73c.201 1.029 1.36 1.61 2.303 1.055zM1 13.396V2.603L6.846 8zM1.03 1.27l6.553 6.05 3.044-2.81L3.333.215C2.39-.341 1.231.24 1.03 1.27"/>
-                          </svg>
+                            class="nav-link {{ request()->routeIs('user.userproduct.index') ? 'active' : '' }}">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                fill="currentColor" class="bi bi-google-play m-1 " style="color:#8a2be2; font-size: 20px;" viewBox="0 0 16 16">
+                                <path
+                                    d="M14.222 9.374c1.037-.61 1.037-2.137 0-2.748L11.528 5.04 8.32 8l3.207 2.96zm-3.595 2.116L7.583 8.68 1.03 14.73c.201 1.029 1.36 1.61 2.303 1.055zM1 13.396V2.603L6.846 8zM1.03 1.27l6.553 6.05 3.044-2.81L3.333.215C2.39-.341 1.231.24 1.03 1.27" />
+                            </svg>
                             <p>{{ __('My Store') }}</p>
                         </a>
                     </li>
@@ -172,7 +174,8 @@
                             class="nav-link @yield('support')">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
                                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                                stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-circle brand_color">
+                                stroke-linecap="round" stroke-linejoin="round"
+                                class="lucide lucide-message-circle brand_color">
                                 <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
                             </svg>
                             <p>
