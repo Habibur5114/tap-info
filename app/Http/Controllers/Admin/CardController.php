@@ -119,7 +119,13 @@ class CardController extends Controller
 
             $card->save();
 
-            SocialIcon::where('vcard_id',$id)->first()->delete();
+            // SocialIcon::where('vcard_id',$id)->first()->delete();
+            
+            $socialIcon = SocialIcon::where('vcard_id', $id)->first();
+
+                if ($socialIcon) {
+                    $socialIcon->delete();
+                }
 
             $social_icon   = new SocialIcon();
             $social_icon->vcard_id  = $card->id;
