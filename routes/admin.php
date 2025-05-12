@@ -263,6 +263,8 @@ Route::middleware('setLanguage')->group(function () {
             Route::post('{id}/update', [CustomerController::class, 'update'])->name('update');
             Route::get('{id}/view', [CustomerController::class, 'view'])->name('view');
             Route::get('{id}/delete', [CustomerController::class, 'delete'])->name('delete');
+            Route::get('{id}/user-contact', [CustomerController::class, 'userContact'])->name('userContact');
+            Route::get('{id}/user-contact-delete', [CustomerController::class, 'userContactDelete'])->name('userContactDelete');
             Route::post('update-password', [CustomerController::class, 'updatePassword'])->name('password.change');
             Route::get('/subscription/{id}', [CustomerController::class, 'fetchSubscriptionModal'])->name('subscriptionModal');
             Route::post('/assign-plan', [CustomerController::class, 'assignPricing'])->name('assign.plan');

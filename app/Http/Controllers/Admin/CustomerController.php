@@ -7,6 +7,7 @@ use App\Mail\PlanPurchaseMail;
 use App\Models\Role;
 use App\Models\Transaction;
 use App\Models\User;
+use App\Models\UserContacts;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -289,6 +290,31 @@ class CustomerController extends Controller
         $data['user'] = User::with('userPlan', 'card')->find($id);
         $data['cards'] = Card::where('user_id', $id)->withCount('analytics')->orderBy('id', 'desc')->get();
         return view('admin.customer.view', compact('data'));
+    }
+
+    public function userContact($id)
+    {
+        if (is_null($this->user) || !$this->user->can('admin.customer.edit')) {
+            abort(403, 'Sorry!! You are Unauthorized.');
+        }
+        $data['title'] = __('main.user_contacts');
+        $data['user'] = User::find($id);
+        $data['rows'] = UserContacts::where('user_id', $id)->orderBy('id', 'desc')->get();
+        return view('admin.customer.user_contact', compact('data'));
+    }
+
+        public function userContactDelete($id)
+    {
+        $contact = UserContacts::findOrFail($id);
+
+        if ($contact) {
+            $contact->delete(); // Delete the contact
+            Toastr::success(trans('Contact deleted successfully.'));
+            return redirect()->back();
+        }
+        // Redirect back with a success message
+        Toastr::error(trans('Contact not found.'));
+        return redirect()->back();
     }
 
     public function fetchSubscriptionModal($id)

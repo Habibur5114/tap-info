@@ -37,26 +37,34 @@
                                                     id="filter_form">
                                                     <select class="form-select form-control pt-0 pb-0" name="search"
                                                         id="search" style="height: 36px !important;">
-                                                        <option value="" class="d-none">{{ __('main.select') }}</option>
+                                                        <option value="" class="d-none">{{ __('main.select') }}
+                                                        </option>
                                                         <option value="all"
-                                                            {{ Request::get('search') == 'all' ? 'selected' : '' }}>{{ __('main.all') }}
+                                                            {{ Request::get('search') == 'all' ? 'selected' : '' }}>
+                                                            {{ __('main.all') }}
                                                         </option>
                                                         <option value="2"
-                                                            {{ Request::get('search') == '2' ? 'selected' : '' }}>{{ __('main.paid') }}
+                                                            {{ Request::get('search') == '2' ? 'selected' : '' }}>
+                                                            {{ __('main.paid') }}
                                                         </option>
                                                         <option value="3"
-                                                            {{ Request::get('search') == '3' ? 'selected' : '' }}>{{ __('main.free') }}
+                                                            {{ Request::get('search') == '3' ? 'selected' : '' }}>
+                                                            {{ __('main.free') }}
                                                         </option>
                                                         <option value="4"
-                                                            {{ Request::get('search') == '4' ? 'selected' : '' }}>{{ __('main.not_verified') }}</option>
+                                                            {{ Request::get('search') == '4' ? 'selected' : '' }}>
+                                                            {{ __('main.not_verified') }}</option>
                                                         <option value="5"
-                                                            {{ Request::get('search') == '5' ? 'selected' : '' }}>{{ __('main.verified') }}
+                                                            {{ Request::get('search') == '5' ? 'selected' : '' }}>
+                                                            {{ __('main.verified') }}
                                                         </option>
                                                         <option value="6"
-                                                            {{ Request::get('search') == '6' ? 'selected' : '' }}>{{ __('main.published') }}
+                                                            {{ Request::get('search') == '6' ? 'selected' : '' }}>
+                                                            {{ __('main.published') }}
                                                         </option>
                                                         <option value="7"
-                                                            {{ Request::get('search') == '7' ? 'selected' : '' }}>{{ __('main.unpublished') }}
+                                                            {{ Request::get('search') == '7' ? 'selected' : '' }}>
+                                                            {{ __('main.unpublished') }}
                                                         </option>
                                                     </select>
 
@@ -104,7 +112,7 @@
                                                     <td>
                                                         <img src="{{ getProfile($row->image) }}" class="img-fluid rounded"
                                                             alt="" width="50" height="50">
-                                                            <div>{{ '#'.$row->id }}</div>
+                                                        <div>{{ '#' . $row->id }}</div>
                                                     </td>
                                                     <td>
                                                         <div>
@@ -125,11 +133,16 @@
                                                     </td>
                                                     <td>
                                                         <div>
-                                                            <a href="{{ route('admin.card.index', ['user_id' => $row->id]) }}">
-                                                            <p class="mb-0 pb-1"> {{ __('main.card') }} -
-                                                                {{ count($row->card) }} </p>
+                                                            <a
+                                                                href="{{ route('admin.card.index', ['user_id' => $row->id]) }}">
+                                                                <p class="mb-0 pb-1"> {{ __('main.card') }} -
+                                                                    {{ count($row->card) }} </p>
                                                             </a>
-                                                            <p class="mb-0 pb-1"> {{ __('main.contact') }} - {{ $row->userContacts->count() }} </p>
+                                                            <a
+                                                                href="{{ route('admin.customer.userContact',  $row->id) }}">
+                                                                <p class="mb-0 pb-1"> {{ __('main.contact') }} -
+                                                                    {{ $row->userContacts->count() }} </p>
+                                                            </a>
                                                             {{-- <p class="mb-0 pb-1"> {{ __('main.contact_message') }} - 0 </p> --}}
                                                         </div>
                                                     </td>
