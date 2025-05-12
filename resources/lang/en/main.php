@@ -852,6 +852,8 @@ return [
     'enable_store'=>'Enable My Store',
     'to_show_your_products_enable_this_option'=>'To show your products enable this option',
     'send' => 'Send',
+    'manage_user_contact' => 'Manage user contact',
+    'password_change_mesage' => 'Password Updated',
 
 
 
