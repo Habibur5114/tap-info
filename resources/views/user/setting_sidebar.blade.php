@@ -104,10 +104,9 @@
                     <a href="{{ route('user.transaction.index') }}"
                         class="nav-link d-flex align-items-center @yield('transactions')">
                         <div class="icon mr-2">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"
-                                stroke-linecap="round" stroke-linejoin="round"
-                                class="lucide lucide-circle-dollar-sign">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-circle-dollar-sign">
                                 <circle cx="12" cy="12" r="10" />
                                 <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8" />
                                 <path d="M12 18V6" />
@@ -119,9 +118,9 @@
                 <li>
                     <a href="{{ route('user.brand') }}" class="nav-link d-flex align-items-center @yield('brand')">
                         <div class="icon mr-2">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="24"
-                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                                stroke-linecap="round" stroke-linejoin="round"
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round"
                                 class="icon icon-tabler icons-tabler-outline icon-tabler-xbox-b">
                                 <path stroke="none" d="M0 0h24v24H0z" fill="none" />
                                 <path d="M12 21a9 9 0 0 0 9 -9a9 9 0 0 0 -9 -9a9 9 0 0 0 -9 9a9 9 0 0 0 9 9z" />
@@ -134,8 +133,7 @@
                     </a>
                 </li>
                 <li>
-                    <a href="{{ route('user.product') }}"
-                        class="nav-link d-flex align-items-center @yield('product')">
+                    <a href="{{ route('user.product') }}" class="nav-link d-flex align-items-center @yield('product')">
                         <div class="icon mr-2">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
                                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
@@ -153,11 +151,13 @@
                     <a href="#" onclick="showComingSoon(event)"
                         class="nav-link d-flex align-items-center @yield('affiliations')">
                         <div class="icon mr-2">
-                            <svg xmlns="http://www.w3.org/2000/svg"  width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M11 12h2a2 2 0 1 0 0-4h-2" />
                                 <path d="M12 11v2a2 2 0 1 1-4 0v-2" />
                                 <path d="M3 12h18" />
-                              </svg>
+                            </svg>
                         </div>
                         <span>{{ __('main.affiliations') }}</span>
                     </a>
@@ -374,4 +374,15 @@
         link.download = 'qr-code.png';
         link.click();
     });
+</script>
+<script>
+    function showComingSoon(event) {
+        event.preventDefault();
+        Swal.fire({
+            icon: 'info',
+            title: 'Coming Soon!',
+            text: 'This feature will be available shortly.',
+            confirmButtonText: 'Got it'
+        });
+    }
 </script>

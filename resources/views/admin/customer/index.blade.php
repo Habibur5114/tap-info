@@ -129,8 +129,8 @@
                                                             <p class="mb-0 pb-1"> {{ __('main.card') }} -
                                                                 {{ count($row->card) }} </p>
                                                             </a>
-                                                            <p class="mb-0 pb-1"> {{ __('main.contact') }} - 0 </p>
-                                                            <p class="mb-0 pb-1"> {{ __('main.contact_message') }} - 0 </p>
+                                                            <p class="mb-0 pb-1"> {{ __('main.contact') }} - {{ $row->userContacts->count() }} </p>
+                                                            {{-- <p class="mb-0 pb-1"> {{ __('main.contact_message') }} - 0 </p> --}}
                                                         </div>
                                                     </td>
                                                     <td>
@@ -267,6 +267,7 @@
         </div>
     </div>
 
+
     <div class="modal fade" id="subscription_modal" tabindex="-1" aria-labelledby="exampleModalLabel"
         aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
@@ -324,7 +325,9 @@
                     // console.log(selectedOption);
 
                     const duration = selectedOption.attr('data-duration');
+                    const price = selectedOption.attr('data-price');
 
+                    // console.log(price);
                     // console.log(duration);
 
                     if (duration) {
@@ -335,6 +338,16 @@
                         // console.log('duration has no value');
                         $('#plan-duration-container').hide();
                         $('#plan_duration').val('');
+                    }
+
+                    if (price != 0) {
+                        // console.log('duration has value');
+                        $('#plan-price-container').show();
+                        $('#plan_price').val(price);
+                    } else {
+                        // console.log('duration has no value');
+                        $('#plan-price-container').hide();
+                        $('#plan_price').val('');
                     }
                 });
             }).fail(function() {

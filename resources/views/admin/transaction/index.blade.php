@@ -41,7 +41,7 @@
                                                 </td>
                                                 <td>{{ $item->plan?->name }}</td>
                                                 <td>{{ $item->payment_method }}</td>
-                                                <td>{{ getCurrencySymbol() }} {{ $item->amount }}</td>
+                                                <td>{{ $item->currency ?? 'USD' }} {{ $item->amount }}</td>
                                                 <td>{{ date('d F, Y', strtotime($item->pay_date)) }}</td>
                                                 <td>
                                                     @if ($item->status == '1')

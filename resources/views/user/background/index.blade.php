@@ -428,6 +428,7 @@
                                         <div class="create_section">
                                             <p class="m-0">Created with</p>
                                             <p class="m-0">{{ $setting->site_name }}</p>
+                                            
                                         </div>
                                     </div>
                                 </div>

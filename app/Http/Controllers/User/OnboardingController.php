@@ -8,7 +8,7 @@ use App\Models\Transaction;
 use App\Models\User;
 use Brian2694\Toastr\Facades\Toastr;
 use PDF;
-use DB;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -48,12 +48,12 @@ class OnboardingController extends Controller
         try {
             // Store form data in the session
             session([
-                'card.first_name'   => $request->input('first_name'),
-                'card.last_name'    => $request->input('last_name'),
+                'card.first_name' => $request->input('first_name'),
+                'card.last_name' => $request->input('last_name'),
                 'card.phone_number' => $request->input('phone_number'),
                 'card.country_code' => $request->input('country_code'),
-                'card.dial_code'    => $request->input('dial_code'),
-                'card.address'    => $request->input('address'),
+                'card.dial_code' => $request->input('dial_code'),
+                'card.address' => $request->input('address'),
             ]);
         } catch (\Exception $e) {
             // Flash error message for Toastr
@@ -81,8 +81,8 @@ class OnboardingController extends Controller
         try {
             // Store form data in the session
             session([
-                'form2.job_title'   => $request->input('job_title'),
-                'form2.company'    => $request->input('company'),
+                'form2.job_title' => $request->input('job_title'),
+                'form2.company' => $request->input('company'),
                 'form2.location' => $request->input('location')
             ]);
         } catch (\Exception $e) {
@@ -99,6 +99,7 @@ class OnboardingController extends Controller
 
     public function Boarding2()
     {
+        // dd(session()->all());
         $title = __('main.upload_profile_image');
         return view('user.boarding.two', compact('title'));
     }
@@ -124,7 +125,7 @@ class OnboardingController extends Controller
                             File::makeDirectory(public_path('uploads/cards/photos'), 0755, true);
                         }
                         $filePath = ('uploads/cards/photos/' . $file_name);
-                        file_put_contents(public_path('uploads/cards/photos/' . $file_name),  file_get_contents($image));
+                        file_put_contents(public_path('uploads/cards/photos/' . $file_name), file_get_contents($image));
                         session(['form3.photo' => $filePath]);
                         // $card->profile =  $this->businessCard->uploadBase64ToImage($image, $file_name, 'jpg');
                     }
@@ -162,30 +163,30 @@ class OnboardingController extends Controller
         // dd($form1, $form2, $form3,$user);
         DB::beginTransaction();
         try {
-            $card               = new Card();
-            $card->user_id      = $user->id;
-            $card->card_name    = 'Professional';
-            $card->url_alias    = uniqid();
-            $card->first_name   = $form1['first_name'];
-            $card->last_name    = $form1['last_name'];
-            $card->phone        = $form1['phone_number'];
+            $card = new Card();
+            $card->user_id = $user->id;
+            $card->card_name = 'Professional';
+            $card->url_alias = uniqid();
+            $card->first_name = $form1['first_name'];
+            $card->last_name = $form1['last_name'];
+            $card->phone = $form1['phone_number'];
             $card->country_code = $form1['dial_code'];
-            $card->job_title    = $form2['job_title'];
-            $card->company      = $form2['company'];
-            $card->location     = $form2['location'];
-            $card->template_id  = '1';
-            $card->card_color   = '#8f60DE';
+            $card->job_title = $form2['job_title'];
+            $card->company = $form2['company'];
+            $card->location = $form2['location'];
+            $card->template_id = '1';
+            $card->card_color = '#8f60DE';
 
             if (isset($form3['photo'])) {
                 $card->profile_image = $form3['photo'];
             }
-            $card->status       = 1;
+            $card->status = 1;
             $card->save();
 
             $user = User::find($user->id);
             //check users table exist data
-            $up = DB::table('users')->where('phone',$form1['phone_number'])->first();
-            if(empty($up)){
+            $up = DB::table('users')->where('phone', $form1['phone_number'])->first();
+            if (empty($up)) {
                 $user->dial_code = $form1['dial_code'];
                 $user->phone = $form1['phone_number'];
             }
@@ -193,11 +194,13 @@ class OnboardingController extends Controller
 
             $user->address = $form1['address'] ?? '';
             $user->last_name = $form1['last_name'];
-            if (isset($form3['photo'])) { $user->image = $form3['photo'];}
+            if (isset($form3['photo'])) {
+                $user->image = $form3['photo'];
+            }
             $user->save();
 
         } catch (\Throwable $th) {
-          
+
             DB::rollback();
             Toastr::error(trans('Something Wrong Please try again'));
             return redirect()->route('user.onboarding.boarding');

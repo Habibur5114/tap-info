@@ -218,6 +218,7 @@ class PaymentController extends Controller
                     'title' => 'Plan Purchase Succesfully for' . ' ' . $plan->title  ,
                     'data' => [
                         'plan_name' => $plan->name,
+                        'currency' => getCurrencySymbol(),
                         'plan_price' => $plan->price,
                         'plan_duration' => $plan->day,
                         'expired_date' => $user->current_pan_valid_date,
@@ -300,13 +301,13 @@ class PaymentController extends Controller
                 $trnx->self_branding       = $plan->self_branding;
                 $trnx->analytics           = $plan->analytics;
                 $trnx->save();
-                $trnx->save();
 
 
                 $mailData = [
                     'title' => 'Plan Purchase Succesfully for' . ' ' . $plan->title  ,
                     'data' => [
                         'plan_name' => $plan->name,
+                        'currency' => getCurrencySymbol(),
                         'plan_price' => $plan->price,
                         'plan_duration' => $plan->day,
                         'expired_date' => $user->current_pan_valid_date,

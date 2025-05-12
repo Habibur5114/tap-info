@@ -93,7 +93,7 @@
                     <address>
                         {{ $setting->address }} <br>
                         {{ $setting->email }} <br>
-                        {{ $setting->phone_no }} <br>
+                        {{ $setting->phone_no ?? ""}} <br>
                         Invoice #{{ $row->transaction_number }}
                     </address>
                 </div>
@@ -102,7 +102,7 @@
                     <address>
 
                         {{ $row->user->name ?? '' }} <br>
-                        {{$row->user->phone ? '+49' .$row->user->phone. '<br>' : ''}}
+                        {{$row->user->phone ?  '+49' .$row->user->phone. '<br>' : ''}}
                         {{ $row->user->email }}
                     </address>
                     {{__('main.purchase_date')}}: {{ $row->pay_date }} <br>
