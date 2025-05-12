@@ -40,13 +40,17 @@
 
                             <div class="">
                                 <div class="card-body pb-0">
+
                                     <!-- Featured Image -->
-                                    <div class="post-image text-center mb-4">
-                                        <div class="col-md-6">
-                                            <img src="{{ asset($row->image) }}" alt="Featured Image"
-                                                class="img-fluid rounded" style="max-width: 100%; height: auto;">
+                                    @if (isset($row->image))
+                                        <div class="post-image text-center mb-4">
+                                            <div class="col-md-6">
+                                                <img src="{{ asset($row->image) }}" alt="Featured Image"
+                                                    class="img-fluid rounded" style="max-width: 100%; height: auto;">
+                                            </div>
                                         </div>
-                                    </div>
+                                    @endif
+
 
                                     <!-- Post Title -->
                                     <div class="post-title mb-3">

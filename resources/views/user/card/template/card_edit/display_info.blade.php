@@ -330,13 +330,13 @@
         <div class="row">
             <div class="col-sm-6 col-lg-12 col-xl-6">
                 <div class="form-group">
-                    <label for="prefix" class="form-label">Prefix <span>*</span> </label>
+                    <label for="prefix" class="form-label">Prefix </label>
                     <input type="text" class="form-control" id="prefix" name="prefix" value="{{ session('card_info.prefix', old('prefix', $card->prefix ?? '')) }}">
                 </div>
             </div>
             <div class="col-sm-6 col-lg-12 col-xl-6">
                 <div class="form-group">
-                    <label for="firstname" class="form-label">First Name</label>
+                    <label for="firstname" class="form-label">First Name<span>*</span></label>
                     <input type="text" class="form-control" id="firstname" name="firstname" value="{{ session('card_info.first_name', old('first_name', $card->first_name ?? '')) }}" required>
                 </div>
             </div>

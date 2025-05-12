@@ -27,13 +27,14 @@
             $lang_code = checkFrontLanguageSession() ?? geDefaultLanguage()->iso_code;
             $languages = getAllLanguageWithFullData();
             // Find the selected language from the collection
-            $selectedLanguage = $languages->firstWhere('iso_code', $lang_code);
+            $selectedLanguage = $languages->firstWhere('iso_code', $lang_code) ?? $languages->first();
+            // dd($lang_code);
         @endphp
         <li class="nav-link">
             <div class="dropdown">
                 <a class="dropdown-toggle px-0 text-dark" href="#" role="button" id="dropdownMenuLink"
                     data-toggle="dropdown" aria-expanded="false">
-                     <img class="flag" src="{{ asset($selectedLanguage->icon) }}" alt="{{ $lang_code == 'en' ? 'English' : ($lang_code == 'de' ? 'German' : 'German') }}">
+                     <img class="flag" src="{{ asset(@$selectedLanguage->icon) }}" alt="{{ $lang_code == 'en' ? 'English' : ($lang_code == 'de' ? 'German' : 'German') }}">
             
                     {{ getLanguageByKey(checkFrontLanguageSession()) }}
                 </a>

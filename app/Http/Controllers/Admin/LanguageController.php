@@ -89,7 +89,7 @@ class LanguageController extends Controller
             }
         } catch (\Exception $e) {
             DB::rollback();
-            dd($e);
+            // dd($e);
             Toastr::error(trans('Language not Created !'), 'Error', ["positionClass" => "toast-top-center"]);
             return redirect()->back();
         }
@@ -153,7 +153,7 @@ class LanguageController extends Controller
             DB::commit();
         } catch (\Exception $e) {
             DB::rollback();
-            dd($e);
+            // dd($e);
             Toastr::error(trans('Language not Created !'), 'Error', ["positionClass" => "toast-top-center"]);
             return redirect()->back();
         }
