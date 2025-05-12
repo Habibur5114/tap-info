@@ -267,6 +267,62 @@ class CustomerController extends Controller
         DB::beginTransaction();
         try {
             $customer = User::find($id);
+            $cards = $customer->card;
+            $transactions = $customer->transactions;
+            $orders = $customer->orders;
+            // $ordersDetails = $orders->orderDetails;
+            $transactions = $customer->transactions;
+            // dd($user);
+
+            if ($cards->isNotEmpty()) {
+                foreach ($cards as $card) {
+                    if (File::exists($card->profile_image)) {
+                        File::delete($card->profile_image);
+                    }
+                    if (File::exists($card->cover_image)) {
+                        File::delete($card->cover_image);
+                    }
+                    $card->delete();
+                }
+            }
+
+            if ($transactions->isNotEmpty()) {
+                foreach ($transactions as $transaction) {
+                    $transaction->delete();
+                }
+            }
+
+            if ($orders->isNotEmpty()) {
+                foreach ($orders as $order) {
+                    $order->orderDetails()->delete();
+                    $order->delete();
+                }
+            }
+
+            // Delete Support Tickets, Details, and Files
+            $supportTickets = $customer->supportTicket;
+            if ($supportTickets->isNotEmpty()) {
+                foreach ($supportTickets as $supportTicket) {
+                    $supportTicket->delete();
+                }
+            }
+
+            $supportDetails = $customer->supportDetails;
+            if ($supportDetails->isNotEmpty()) {
+                foreach ($supportDetails as $detail) {
+                    $files = $detail->supportFiles;
+                    if ($files->isNotEmpty()) {
+                        foreach ($files as $file) {
+                            if (File::exists($file->path)) {
+                                File::delete($file->path); // Assuming `path` stores the file location
+                            }
+                            $file->delete();
+                        }
+                    }
+                    $detail->delete();
+                }
+            }
+
             if (File::exists('assets/images/customer/' . $customer->image)) {
                 File::delete('assets/images/customer/' . $customer->image);
             }
@@ -303,7 +359,7 @@ class CustomerController extends Controller
         return view('admin.customer.user_contact', compact('data'));
     }
 
-        public function userContactDelete($id)
+    public function userContactDelete($id)
     {
         $contact = UserContacts::findOrFail($id);
 

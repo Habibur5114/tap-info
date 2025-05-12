@@ -854,6 +854,8 @@ return [
     'send' => 'Send',
     'manage_user_contact' => 'Manage user contact',
     'password_change_mesage' => 'Password Updated',
+    'banner_section' => 'Banner Section',
+    'review_section' => 'Review Section',
 
 
 

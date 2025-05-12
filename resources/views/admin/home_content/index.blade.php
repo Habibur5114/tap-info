@@ -128,7 +128,8 @@
                                             <h3 class="card-title">{{ __('main.individuals_brands_section') }}</h3>
                                         </div>
                                         <div class="card-body">
-                                            <p class="text-center"><a href="{{route('admin.brand.index')}}">{{__('main.coming_from_partners')}}</a></p>
+                                            <p class="text-center"><a href="#">{{__('main.coming_from_partners')}}</a></p>
+                                            {{-- <p class="text-center"><a href="{{route('admin.brand.index')}}">{{__('main.coming_from_partners')}}</a></p> --}}
                                         </div>
                                     </div>
                                     {{-- Slider section --}}
@@ -147,7 +148,8 @@
                                             <h3 class="card-title">{{ __('main.partners_comment_section') }}</h3>
                                         </div>
                                         <div class="card-body">
-                                            <p class="text-center"><a href="{{route('admin.brand.index')}}">{{__('main.coming_from_partners')}}</a></p>
+                                            <p class="text-center"><a href="#">{{__('main.coming_from_partners')}}</a></p>
+                                            {{-- <p class="text-center"><a href="{{route('admin.brand.index')}}">{{__('main.coming_from_partners')}}</a></p> --}}
                                         </div>
                                     </div>
 
