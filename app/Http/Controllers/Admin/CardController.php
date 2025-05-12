@@ -16,7 +16,8 @@ use Intervention\Image\Facades\Image;
 
 class CardController extends Controller
 {
-    public  function index(){
+    public  function index()
+    {
 
 
         $data['title'] = __('main.cards');
@@ -25,10 +26,10 @@ class CardController extends Controller
             return $query->where('status', 1);
         }])->withCount('analytics')->orderBy('id', 'desc');
 
-        if (request()->has('user_id')){
-            $data['cards']=$query->where('user_id',request()->get('user_id'));
+        if (request()->has('user_id')) {
+            $data['cards'] = $query->where('user_id', request()->get('user_id'));
         }
-        $data['cards']=$query->get();
+        $data['cards'] = $query->get();
 
         return view('admin.card.index', $data);
     }
@@ -52,11 +53,9 @@ class CardController extends Controller
             DB::rollback();
 
             Toastr::error("Something Wrong");
-
         }
         DB::commit();
         return redirect()->back();
-
     }
 
 
@@ -66,7 +65,6 @@ class CardController extends Controller
         $data['card'] = Card::with('icons')->findOrFail($id);
 
         return view('admin.card.edit', $data);
-
     }
 
 
@@ -119,7 +117,11 @@ class CardController extends Controller
 
             $card->save();
 
-            SocialIcon::where('vcard_id',$id)->first()->delete();
+            // SocialIcon::where('vcard_id',$id)->first()->delete();
+            $socialIcon = SocialIcon::where('vcard_id', $id)->first();
+            if ($socialIcon) {
+                $socialIcon->delete();
+            }
 
             $social_icon   = new SocialIcon();
             $social_icon->vcard_id  = $card->id;
@@ -136,7 +138,6 @@ class CardController extends Controller
             // $social_icon->spotify = $request->telegram;
             // $social_icon->paypal = $request->paypal;
             $social_icon->save();
-
         } catch (\Exception $e) {
             dd($e->getMessage());
             DB::rollback();
@@ -157,21 +158,16 @@ class CardController extends Controller
             DB::beginTransaction();
 
             $card = Card::find($id);
-            CardAnalytic::where('vcard_id',$id)->delete();
-            SocialIcon::where('vcard_id',$id)->delete();
+            CardAnalytic::where('vcard_id', $id)->delete();
+            SocialIcon::where('vcard_id', $id)->delete();
             $card->delete();
-
-
-
         } catch (Exception $ex) {
             DB::rollback();
             dd($ex);
             Toastr::error("Something Wrong");
-
         }
         DB::commit();
         return redirect()->back();
-
     }
 
     public function uploadImage(Request $request)

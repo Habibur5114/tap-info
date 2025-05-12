@@ -155,6 +155,7 @@
                                                     
                                                     <div class="d-flex flex-wrap">
                                                         @foreach ($userproducts->cards as $usercard) 
+                                                      
                                                             <p style="font-size: 13px; margin-right: 10px;">{{ $usercard->ucard->card_name }} ,</p>
                                                         @endforeach
                                                     </div>
