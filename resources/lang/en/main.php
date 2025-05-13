@@ -856,6 +856,19 @@ return [
     'password_change_mesage' => 'Password Updated',
     'banner_section' => 'Banner Section',
     'review_section' => 'Review Section',
+    'cover_image' => 'Cover Image',
+    'website' => 'Website',
+    'facebook' => 'facebook',
+    'xing' => 'Xing',
+    'telegram' => 'Telegram',
+    'twitch' => 'Twitch',
+    'spotify' => 'Spotify',
+    'pinterest' => 'Pinterest',
+    'instagram' => 'Instagram',
+    'whatsapp' => 'Whatsapp',
+    'linkedin' => 'Linkedin',
+    'twitter' => 'Twitter',
+    'basic_info' => 'Basic Info',
 
 
 
