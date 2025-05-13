@@ -153,9 +153,9 @@
 
                                                     <div class="d-flex flex-wrap">
                                                         @foreach ($userproducts->cards as  $usercard)
-                                                            <span style="font-size: 14px">
+                                                            <span style="font-size: 14px; margin-right:8px">
                                                                 {{ $usercard->ucard->card_name }}
-                                                                    ,
+                                                                    
                                                              
                                                             </span>
                                                         @endforeach
@@ -251,17 +251,18 @@
 
                                                             <div class="form-group d-flex">
                                                                 <h6 for="">cards : </h6>
-                                                                <label for="" style="margin-left: 167px">
+                                                                <label for="" style="margin-left: 167px; margin-right:8px">
 
 
 
                                                                     <div class="d-flex flex-wrap">
-                                                                        @foreach ($userproducts->cards as $usercard)
-                                                                            <span style="font-size: 14px">
-                                                                                 {{ $usercard->ucard->card_name }} ,
-
-                                                                            </span>
-                                                                        @endforeach
+                                                                        @foreach ($userproducts->cards as  $usercard)
+                                                                <span style="font-size: 14px; margin-right:8px">
+                                                                {{ $usercard->ucard->card_name }}
+                                                                    
+                                                             
+                                                            </span>
+                                                        @endforeach
                                                                     </div>
 
 
