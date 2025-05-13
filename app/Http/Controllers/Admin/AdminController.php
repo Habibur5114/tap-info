@@ -73,7 +73,7 @@ class AdminController extends Controller
         CreateUser::create($request);
         Toastr::success(trans('Admin created Successfully!'), 'Success', ["positionClass" => "toast-top-right"]);
         } catch (\Throwable $th) {
-         dd($th);
+        
         Toastr::error(trans('An unexpected error occured while creating an Admin'), 'Error', ["positionClass" => "toast-top-right"]);
         DB::rollBack();
         return back();

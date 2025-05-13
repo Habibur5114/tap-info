@@ -192,6 +192,10 @@
                                             class="card_fixed_btn bg-white p-2 justify-content-end d-flex z-3 position-relative">
                                             <button type="button" class="btn btn-light mr-4">Cancel</button>
                                             <a href="{{route('user.card.edit',['id'=>$card->url_alias,'activeTab'=>'social'])}}" class="btn btn-primary text-light">Save</a>
+
+                                             {{--  <button type="button" class="btn btn-light mr-4">Cancel</button>
+                                             <a href="{{ route('user.card.edit', ['id' => $card->url_alias, 'activeTab' => 'social']) }}"class="btn btn-primary text-light btn-no-hover" style="text-white">Save</a>
+                                            --}}
                                         </div>
 
                                     </div>

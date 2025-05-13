@@ -32,21 +32,21 @@
                             <form action="{{ route('admin.customer-review.update', $testimonial->id) }}" method="post" enctype="multipart/form-data">
                                 @csrf
                                 <div class="row">
-                                    <div class="col-lg-3">
+                                    <div class="col-lg-4">
                                         <div class="form-group">
                                             <label for="platform" class="form-lable">{{__('main.platform')}}<span class="text-danger">*</span></label>
                                             <input type="text" name="platform" id="name" placeholder="{{__('main.platform')}}" class="form-control"
                                                 required value="{{ $testimonial->platform }}">
                                         </div>
                                     </div>
-                                    <div class="col-lg-3">
+                                    <div class="col-lg-4">
                                         <div class="form-group">
                                             <label for="order_id" class="form-label">{{__('main.order_number')}}</label>
                                             <input type="number" name="order_id" id="order_id" value="{{ $testimonial->order_id }}" class="form-control"
                                                 placeholder="{{__('main.order_number')}}">
                                         </div>
                                     </div>
-                                    <div class="col-lg-3">
+                                    <div class="col-lg-4">
                                         <div class="form-group">
                                             <label for="status" class="form-label">{{__('main.status')}}</label>
                                             <select name="status" id="status" class="form-control">

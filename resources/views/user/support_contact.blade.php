@@ -66,9 +66,12 @@
                         <div class="card-header">
                             <div class="row justify-content-between">
                                 <h4 class="card-title">{{ __('main.contact_taponlink') }}</h4>
-                                <a class="btn btn-primary pull-right"
+                                
+                                    <a class="btn btn-primary pull-right"
                                     href="{{ route('user.support.index') }}?type=create">Create New
                                     Ticket</a>
+
+                             
 
                             </div>
                             <div class="card-body">
@@ -82,7 +85,9 @@
 
                                 @if (count($supports) == 0 || request()->get('type') == 'create')
                                     <div class="row">
+                                        
                                         <div class="col-md-12">
+                                        
                                             <p class="text-muted mb-0"><i class="fa-solid fa-circle-info"></i>
                                                 {{ __('main.for_bugs_suggestions_feedback_and_other') }}</p>
                                             <p class="text-muted text-sm">{{ __('main.submit_an_issue') }}</h5>
@@ -145,6 +150,7 @@
                                             <div class="cards table-responsive ml-2 mr-2 mb-2">
                                                 <table id="dataTables" class="table">
                                                     <thead>
+                                                   
                                                         <tr>
                                                             <th>{{ __('main.sl') }}</th>
                                                             <th>{{ __('main.number') }}</th>
@@ -219,6 +225,7 @@
 
                 </div>
             </div>
+        </div>
         </div>
 
         <style>

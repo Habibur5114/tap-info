@@ -19,7 +19,8 @@ class ProductOrderController extends Controller
     {
         $data['orders'] = Order::where('type',1)->latest()
         ->get();
-        $data['title'] = __('main.orders');
+      $data['title'] = 'All ' . __('main.orders');
+
 
         return view('admin.order.index', $data);
     }

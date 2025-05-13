@@ -78,6 +78,7 @@
                                     <input id="upload_cover_url" name="upload_cover_url" type="hidden"
                                            value="{{ route('admin.card.upload.cover') }}"/>
                                     <p><strong>{{__('messages.card.basic_info')}}</strong></p>
+                                    
                                     <hr>
                                     <div class="row">
                                         <div class="col-md-6">
@@ -300,9 +301,9 @@
                                             </label>
                                         </div>
                                     </div>
-                                    <div class="col-12 text-center mt-4 mb-2">
+                                    <div class="col-12  mt-4 mb-2">
                                         <button type="submit"
-                                                class="btn btn-success btn-sm">{{__('messages.card.save_card')}}</button>
+                                                class="btn btn-success btn-sm">{{__('Update')}}</button>
                                     </div>
                                 </form>
                             </div>

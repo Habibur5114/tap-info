@@ -16,13 +16,11 @@
 @endphp
 
 @section('content')
-    <div class="content-wrapper">
-
-
+    <div class="content-wrapper >
         <div class="content">
             <div class="container-fluid  mt-3">
-                <div class="row">
-                    <div class="col-12">
+                <div class="row justify-content-center">
+                    <div class="col-md-8">
                         <div class="card p-0 border-0">
                             <div class="card-header">
                                 <div class="row align-items-center">
@@ -44,9 +42,9 @@
                                     <!-- Featured Image -->
                                     @if (isset($row->image))
                                         <div class="post-image text-center mb-4">
-                                            <div class="col-md-6">
+                                            <div class="col-md-12">
                                                 <img src="{{ asset($row->image) }}" alt="Featured Image"
-                                                    class="img-fluid rounded" style="max-width: 100%; height: auto;">
+                                                    class="img-fluid rounded" style="width:400px; ">
                                             </div>
                                         </div>
                                     @endif
@@ -63,9 +61,9 @@
                                     </div>
 
                                     <!-- Description -->
-                                    <div class="post-description mt-4">
-                                        <div>{!! $row->description !!}</div>
-                                    </div>
+                                   <div class="post-description mt-4" style="text-align: justify;">
+                                      <div>{!! $row->description !!}</div>
+                                   </div>
 
                                     <!-- Tags -->
                                     @if (isset($tags))
