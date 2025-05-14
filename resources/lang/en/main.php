@@ -869,6 +869,10 @@ return [
     'linkedin' => 'Linkedin',
     'twitter' => 'Twitter',
     'basic_info' => 'Basic Info',
+    'designation' => 'Designation',
+    'social_media' => 'Social Media',
+    'my_store' => 'My Store',
+    'add_new_product' => 'Add New Product',
 
 
 
