@@ -116,7 +116,7 @@
                                         <p class="h3">{{ __('main.user_information') }}</p>
                                         <address>
                                             {{ $row->user->name ?? '' }} <br>
-                                            {{ @$row->user->phone ? '+49' . $row->user->phone . '<br>' : '' }}
+                                            {{ @$row->user->phone }}
                                             {{ @$row->user->email }}
                                         </address>
                                         {{ __('main.purchase_date') }}: {{ $row->pay_date }} <br>

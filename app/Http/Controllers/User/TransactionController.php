@@ -15,7 +15,7 @@ class TransactionController extends Controller
     {
         $title = __('main.transactions');
         $user_id = Auth::user()->id;
-        $transactions = Transaction::with('plan', 'user')->where('user_id', $user_id)->whereNOtNull('plan_id')->orderBy('id', 'desc')->get();
+        $transactions = Transaction::with('plan', 'user')->where('user_id', $user_id)->orderBy('id', 'desc')->get();
         // dd($transactions);
         return view('user.transaction', compact('title', 'transactions'));
     }

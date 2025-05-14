@@ -209,7 +209,7 @@
                                         <div class="page-tools">
                                             <div class="action-buttons">
                                                 <a class="btn bg-white btn-light mx-1px text-95 btn-print"
-                                                    href="{{ route('admin.product-order.index') }}" data-title="Back">
+                                                    href="{{ url()->previous() }}" data-title="Back">
                                                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
                                                         viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                                         stroke-width="2" stroke-linecap="round" stroke-linejoin="round"

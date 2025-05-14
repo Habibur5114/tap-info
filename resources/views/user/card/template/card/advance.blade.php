@@ -104,7 +104,7 @@
                 @csrf --}}
             <div class="row">
                 <div class="col-md-4">
-                    <label class="form-label">Qr Code Color</label>
+                    <label class="form-label">{{__('main.qr_code_color')}}</label>
                     <div class="input-group custome_color">
                         <label class="input-group-text p-0 border-0 border-right-0" for="brand_color">
                             <input class="colour_btn" id="brand_color" name="qr_color" type="color" tabindex=""
@@ -115,7 +115,7 @@
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <label class="form-label">Qr Background Color</label>
+                    <label class="form-label">{{__('main.qr_background_color')}}</label>
                     <div class="input-group custome_color">
                         <label class="input-group-text p-0 border-0 border-right-0" for="brand_color">
                             <input class="colour_btn" id="brand_color" name="bg_color" type="color" tabindex=""
@@ -128,7 +128,7 @@
             </div>
             <div class="row mt-5">
                 <div class="col-md-4">
-                    <label class="form-label">Select Style</label>
+                    <label class="form-label">{{__('main.select_style')}}</label>
                     <div class="input-group">
                         <select class="form-control" name="style" id="">
                             <option value="square">square
@@ -139,7 +139,7 @@
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <label class="form-label">Select Eye Style</label>
+                    <label class="form-label">{{__('main.select_eye_style')}}</label>
                     <div class="input-group">
                         <select class="form-control" name="eye_style" id="">
                             <option value="square">square
@@ -166,7 +166,7 @@
     <div class="card shadow">
         <div class="container mt-2">
             <div class="row justify-content-between">
-                <h4>Business Hours</h4>
+                <h4>{{__('main.business_hours')}}</h4>
                 <div class="col-md-3">
                     <div class="switch-container text-end">
                         <label class="switch">
@@ -174,7 +174,7 @@
                             <input type="checkbox" name="is_active_business" value="1">
                             <span class="slider"></span>
                         </label>
-                        <p class="mt-2">Enable Business Hours</p>
+                        <p class="mt-2">{{__('main.enable_business_hours')}}</p>
                     </div>
                 </div>
             </div>
@@ -217,12 +217,12 @@
 <div class="p-4 mt-5">
     <div class="card shadow">
         <div class="container my-4">
-            <h4>SEO Settings</h4>
+            <h4>{{__('main.seo_settings')}}</h4>
             {{-- <form action="" method="post">
             @csrf --}}
             <div class="row">
                 <div class="col-lg-6 mb-3">
-                    <label for="Site title" class="form-label">Meta Title:</label>
+                    <label for="Site title" class="form-label">{{__('main.meta_title')}}:</label>
                     <input class="form-control" placeholder="Enter Site Title" name="meta_title"
                         value="{{ @$card->meta_title }}" type="text">
                 </div>
@@ -231,17 +231,17 @@
                     <input class="form-control" placeholder="Enter Home Title" name="home_title" type="text">
                 </div> --}}
                 <div class="col-lg-6 mb-3">
-                    <label for="Meta keyword" class="form-label">Meta Keyword:</label>
+                    <label for="Meta keyword" class="form-label">{{__('main.meta_keyword')}}:</label>
                     <input class="form-control" placeholder="Enter Meta Keyword" name="meta_keyword"
                         value="{{ @$card->meta_keyword }}" type="text">
                 </div>
                 <div class="col-lg-12 mb-3">
-                    <label for="Meta Description" class="form-label">Meta Description:</label>
+                    <label for="Meta Description" class="form-label">{{__('main.meta_description')}}:</label>
                     <textarea class="form-control" placeholder="Enter Meta Description" name="meta_description" cols="50"
                         rows="3">{{ @$card->meta_description }}</textarea>
                 </div>
                 <div class="col-lg-12 mb-7">
-                    <label for="Google Analytics" class="form-label">Google Analytics:</label>
+                    <label for="Google Analytics" class="form-label">{{__('main.google_analytics')}}:</label>
                     <textarea class="form-control" placeholder="Google Analytics Code" name="google_analytics" cols="50"
                         rows="10">{{ @$card->google_analytics }}</textarea>
                 </div>

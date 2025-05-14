@@ -873,6 +873,21 @@ return [
     'social_media' => 'Social Media',
     'my_store' => 'My Store',
     'add_new_product' => 'Add New Product',
+    'plan_order' => 'Plan Name/Order No',
+    'transaction_type' => 'Transaction Type',
+    'user_not_found' => 'User Not Found',
+    'seo_settings' => 'SEO Settings',
+    'meta_title' => 'Meta Title',
+    'meta_keyword' => 'Meta Keyword',
+    'meta_description' => 'Meta Description',
+    'google_analytics' => 'Google Analytics',
+    'discard' => 'Discard',
+    'business_hours' => 'Business Hours',
+    'enable_business_hours' => 'Enable Business Hours',
+    'qr_code_color' => 'Qr Code Color',
+    'qr_background_color' => 'Qr Background Color',
+    'select_style' => 'Select Style',
+    'select_eye_style' => 'Select Eye Style',
 
 
 

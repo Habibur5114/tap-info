@@ -148,7 +148,7 @@
                     $hour = $h == 0 ? 12 : $h;
                     for ($m = 0; $m < 60; $m += 15) {
                         $time = sprintf('%02d:%02d %s%s', $hour, $m, $period, $nextDay);
-                        $selected = ($time === $selectedValue) ? 'selected' : '';
+                        $selected = $time === $selectedValue ? 'selected' : '';
                         echo "<option value=\"$time\" $selected>$time</option>";
                     }
                 }
@@ -165,7 +165,7 @@
                 @csrf
                 <div class="row">
                     <div class="col-md-4">
-                        <label class="form-label">Qr Code Color</label>
+                        <label class="form-label">{{__('main.qr_code_color')}}</label>
                         <div class="input-group custome_color">
                             <label class="input-group-text p-0 border-0 border-right-0" for="brand_color">
                                 <input class="colour_btn" id="brand_color" name="qr_color" type="color"
@@ -177,7 +177,7 @@
                         </div>
                     </div>
                     <div class="col-md-4">
-                        <label class="form-label">Qr Background Color</label>
+                        <label class="form-label">{{__('main.qr_background_color')}}</label>
                         <div class="input-group custome_color">
                             <label class="input-group-text p-0 border-0 border-right-0" for="brand_color">
                                 <input class="colour_btn" id="brand_color" name="bg_color" type="color"
@@ -191,7 +191,7 @@
                 </div>
                 <div class="row mt-5">
                     <div class="col-md-4">
-                        <label class="form-label">Select Style</label>
+                        <label class="form-label">{{__('main.select_style')}}</label>
                         <div class="input-group">
                             <select class="form-control" name="style" id="">
                                 <option value="square" {{ @$card->vcardQr->style == 'square' ? 'selected' : '' }}>square
@@ -204,7 +204,7 @@
                         </div>
                     </div>
                     <div class="col-md-4">
-                        <label class="form-label">Select Eye Style</label>
+                        <label class="form-label">{{__('main.select_eye_style')}}</label>
                         <div class="input-group">
                             <select class="form-control" name="eye_style" id="">
                                 <option value="square" {{ @$card->vcardQr->eye_style == 'square' ? 'selected' : '' }}>
@@ -219,8 +219,8 @@
 
                 </div>
                 <div class="py-3 justify-content-start d-flex z-3">
-                    <button type="submit" class="btn btn-primary mr-4">Save</button>
-                    <a href="{{ route('user.card.index') }}" type="button" class="btn btn-light">Discard</a>
+                    <button type="submit" class="btn btn-primary mr-4">{{__('main.save')}}</button>
+                    <a href="{{ route('user.card.index') }}" type="button" class="btn btn-light">{{__('main.discard')}}</a>
                 </div>
             </form>
         </div>
@@ -265,7 +265,7 @@
             <form action="{{ route('user.card.business-hour.update', $card->url_alias) }}" method="post">
                 @csrf
                 <div class="row justify-content-between">
-                    <h4>Business Hours</h4>
+                    <h4>{{__('main.business_hours')}}</h4>
                     <div class="col-md-3">
                         <div class="switch-container text-end">
                             <label class="switch">
@@ -274,7 +274,7 @@
                                     @if (isset($card->businessHour) && $card->businessHour->is_active) checked @endif>
                                 <span class="slider"></span>
                             </label>
-                            <p class="mt-2">Enable Business Hours</p>
+                            <p class="mt-2">{{__('main.enable_business_hours')}}</p>
                         </div>
                     </div>
                 </div>
@@ -289,8 +289,8 @@
                         <!-- Day Checkbox -->
                         <div class="col-md-2 col-sm-4">
                             <div class="form-check">
-                                <input class="form-check-input feature day-checkbox" type="checkbox" value="{{$day}}"
-                                    name="days[]" id="day{{ $day }}"
+                                <input class="form-check-input feature day-checkbox" type="checkbox"
+                                    value="{{ $day }}" name="days[]" id="day{{ $day }}"
                                     @if ($dayStatus) checked @endif>
                                 <label class="form-check-label" for="day{{ $day }}">
                                     {{ strtoupper($day) }}
@@ -320,14 +320,84 @@
                     </div>
                 @endforeach
                 <div class="py-3 justify-content-start d-flex z-3">
-                    <button type="submit" class="btn btn-primary mr-4">Save</button>
-                    <a href="{{ route('user.card.index') }}" type="button" class="btn btn-light">Discard</a>
+                    <button type="submit" class="btn btn-primary mr-4">{{ __('main.save') }}</button>
+                    <a href="{{ route('user.card.index') }}" type="button"
+                        class="btn btn-light">{{ __('main.discard') }}</a>
                 </div>
             </form>
         </div>
     </div>
 </div>
 
+
+<div class="p-4 mt-5">
+    <div class="card shadow">
+        <div class="container mt-2">
+            <h4>{{ __('main.seo_settings') }}</h4>
+            <form action="{{ route('user.card.seo.update', $card->url_alias) }}" method="post">
+                @csrf
+                <div class="row">
+                    <div class="col-lg-6 mb-3">
+                        <label for="Site title" class="form-label">{{ __('main.meta_title') }}:</label>
+                        <input class="form-control" placeholder="Enter Site Title" name="meta_title"
+                            value="{{ @$card->meta_title }}" type="text">
+                    </div>
+                    {{-- <div class="col-lg-6 mb-7">
+                    <label for="Home title" class="form-label">Home Title:</label>
+                    <input class="form-control" placeholder="Enter Home Title" name="home_title" type="text">
+                </div> --}}
+                    <div class="col-lg-6 mb-3">
+                        <label for="Meta keyword" class="form-label">{{ __('main.meta_keyword') }}:</label>
+                        <input class="form-control" placeholder="Enter Meta Keyword" name="meta_keyword"
+                            value="{{ @$card->meta_keyword }}" type="text">
+                    </div>
+                    <div class="col-lg-12 mb-3">
+                        <label for="Meta Description" class="form-label">{{ __('main.meta_description') }}:</label>
+                        <textarea class="form-control" placeholder="Enter Meta Description" name="meta_description" cols="50"
+                            rows="3">{{ @$card->meta_description }}</textarea>
+                    </div>
+                    <div class="col-lg-12 mb-7">
+                        <label for="Google Analytics" class="form-label">{{ __('main.google_analytics') }}:</label>
+                        <textarea class="form-control" placeholder="Google Analytics Code" name="google_analytics" cols="50"
+                            rows="10">{{ @$card->google_analytics }}</textarea>
+                    </div>
+
+                </div>
+                <div class="py-3 justify-content-start d-flex z-3">
+                    <button type="submit" class="btn btn-primary mr-4">{{ __('main.save') }}</button>
+                    <a href="{{ route('user.card.index') }}" type="button"
+                        class="btn btn-light">{{ __('main.discard') }}</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script>
+    $(document).ready(function() {
+        // Initialize - hide all time containers first
+        $('[id^="timeContainer"]').hide();
+
+        // Show containers for pre-checked checkboxes
+        $('.day-checkbox:checked').each(function() {
+            const index = this.id.replace('day', '');
+            $('#timeContainer' + index).show();
+        });
+
+        // Handle checkbox change events
+        $('.day-checkbox').change(function() {
+            const index = this.id.replace('day', '');
+            if ($(this).is(':checked')) {
+                $('#timeContainer' + index).show();
+            } else {
+                $('#timeContainer' + index).hide();
+                // Optional: Clear the time selects when hidden
+                $('#timeContainer' + index).find('select').val('');
+            }
+        });
+    });
+</script>
 <script>
     $(document).ready(function() {
         // Initialize - hide/show time containers based on checkbox state
@@ -356,73 +426,6 @@
         $('input[name="is_active_business"]').change(function() {
             if (!$(this).is(':checked')) {
                 $('.day-checkbox').prop('checked', false).trigger('change');
-            }
-        });
-    });
-</script>
-<div class="p-4 mt-5">
-    <div class="card shadow">
-        <div class="container mt-2">
-            <h4>SEO Settings</h4>
-            <form action="{{ route('user.card.seo.update', $card->url_alias) }}" method="post">
-                @csrf
-                <div class="row">
-                    <div class="col-lg-6 mb-3">
-                        <label for="Site title" class="form-label">Meta Title:</label>
-                        <input class="form-control" placeholder="Enter Site Title" name="meta_title"
-                            value="{{ @$card->meta_title }}" type="text">
-                    </div>
-                    {{-- <div class="col-lg-6 mb-7">
-                    <label for="Home title" class="form-label">Home Title:</label>
-                    <input class="form-control" placeholder="Enter Home Title" name="home_title" type="text">
-                </div> --}}
-                    <div class="col-lg-6 mb-3">
-                        <label for="Meta keyword" class="form-label">Meta Keyword:</label>
-                        <input class="form-control" placeholder="Enter Meta Keyword" name="meta_keyword"
-                            value="{{ @$card->meta_keyword }}" type="text">
-                    </div>
-                    <div class="col-lg-12 mb-3">
-                        <label for="Meta Description" class="form-label">Meta Description:</label>
-                        <textarea class="form-control" placeholder="Enter Meta Description" name="meta_description" cols="50"
-                            rows="3">{{ @$card->meta_description }}</textarea>
-                    </div>
-                    <div class="col-lg-12 mb-7">
-                        <label for="Google Analytics" class="form-label">Google Analytics:</label>
-                        <textarea class="form-control" placeholder="Google Analytics Code" name="google_analytics" cols="50"
-                            rows="10">{{ @$card->google_analytics }}</textarea>
-                    </div>
-
-                </div>
-                <div class="py-3 justify-content-start d-flex z-3">
-                    <button type="submit" class="btn btn-primary mr-4">Save</button>
-                    <a href="{{ route('user.card.index') }}" type="button" class="btn btn-light">Discard</a>
-                </div>
-            </form>
-        </div>
-    </div>
-</div>
-
-<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-<script>
-    $(document).ready(function() {
-        // Initialize - hide all time containers first
-        $('[id^="timeContainer"]').hide();
-
-        // Show containers for pre-checked checkboxes
-        $('.day-checkbox:checked').each(function() {
-            const index = this.id.replace('day', '');
-            $('#timeContainer' + index).show();
-        });
-
-        // Handle checkbox change events
-        $('.day-checkbox').change(function() {
-            const index = this.id.replace('day', '');
-            if ($(this).is(':checked')) {
-                $('#timeContainer' + index).show();
-            } else {
-                $('#timeContainer' + index).hide();
-                // Optional: Clear the time selects when hidden
-                $('#timeContainer' + index).find('select').val('');
             }
         });
     });

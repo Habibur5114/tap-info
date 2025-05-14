@@ -94,7 +94,7 @@ class CheckoutController extends Controller
             'shipping_country' => 'required',
             'shipping_city' => 'nullable',
             'shipping_postcode' => 'required|string|max:20',
-            'shipping_phone' => 'required|string|regex:/^[0-9]{6,15}$/',
+            'shipping_phone' => 'required|string|max:15',
             'payment_method' => 'required|string|in:paypal,stripe,cod',
             'type' => 'required|integer|in:1,2',
             'order_date' => 'required|date',
@@ -233,6 +233,7 @@ class CheckoutController extends Controller
 
             $orderInfos = session()->get('orderInfos', []);
             $requestObject = new Request($orderInfos);
+            $requestObject['transaction_id'] = $trnx->id;
 
             $this->createOrderAndDetails($requestObject);
 
@@ -350,10 +351,12 @@ class CheckoutController extends Controller
                 $trnx->status              = '1';
                 $trnx->save();
 
+                
                  // Decode metadata
                  $metadata = $response['metadata'];
                  $tempDataId = $metadata['temp_data_id'];
                  $requestData = \Cache::get("payment_request_{$tempDataId}");
+                 $requestData['transaction_id'] = $trnx->id;
 
                 $this->createOrderAndDetails(new Request($requestData));
 
@@ -400,6 +403,7 @@ class CheckoutController extends Controller
             }else{
                 $order->payment_status = 1 ;
                 $order->status = 5 ;
+                $order->transaction_id = $request->transaction_id;
             }
 
             $order->type = $request->type;
