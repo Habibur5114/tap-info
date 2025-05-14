@@ -335,78 +335,10 @@
                             </div>
                         </div>
                     </div>
-                    {{-- <li>
-                        <a href="#" class="d-flex align-items-center social_item">
-                            <div>
-                                <i class="icon fas fa-globe"></i>
-                            </div>
-                            <div>
-                                <span>Website</span>
-                            </div>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#" class="d-flex align-items-center social_item">
-                            <div>
-                                <i class="icon fas fa-link"></i>
-                            </div>
-                            <div>
-                                <span>Link</span>
-                            </div>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#" class="d-flex align-items-center social_item">
-                            <div>
-                                <i class="icon fab fa-instagram"></i>
-                            </div>
-                            <div>
-                                <span>Instagram</span>
-                            </div>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#" class="d-flex align-items-center social_item">
-                            <div>
-                                <i class="icon fas fa-envelope"></i>
-                            </div>
-                            <div>
-                                <span>Email</span>
-                            </div>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#" class="d-flex align-items-center social_item">
-                            <div>
-                                <i class="icon fab fa-linkedin"></i>
-                            </div>
-                            <div>
-                                <span>LinkedIn</span>
-                            </div>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#" class="d-flex align-items-center social_item">
-                            <div>
-                                <i class="icon fab fa-facebook"></i>
-                            </div>
-                            <div>
-                                <span>Facebook</span>
-                            </div>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#" class="d-flex align-items-center social_item">
-                            <div>
-                                <i class="icon fab fa-x-twitter"></i>
-                            </div>
-                            <div>
-                                <span>X.com</span>
-                            </div>
-                        </a>
-                    </li> --}}
+                    
                 </ul>
             </div>
+
 
             {{-- store --}}
             @if ($card->store_active == 1 && $products->count()>0)
