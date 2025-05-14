@@ -16,7 +16,7 @@
     {{-- name field --}}
     <div class="form-group mb-2 pb-2">
         <label for="name" class="form-label w-100">
-            Name
+            {{__('main.name')}}
             <span class="tooltip_custom" data-toggle="tooltip" data-placement="top"
                 title="This field does not appear on the card.">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"

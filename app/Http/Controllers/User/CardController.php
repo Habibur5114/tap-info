@@ -694,7 +694,7 @@ class CardController extends Controller
             // }
 
         } catch (\Exception $e) {
-            dd($e->getMessage());
+            // dd($e->getMessage());
             DB::rollback();
             Toastr::error(__('main.card_update_error'), __('Error'), ["positionClass" => "toast-top-right"]);
             return redirect()->back();
@@ -740,23 +740,16 @@ class CardController extends Controller
 
     public function cardSeoUpdate(Request $request, $url)
     {
-        // dd($request->all());
         $user_id = Auth::user()->id;
         $card = Card::where('url_alias', $url)->first();
 
         try {
 
-            $card->vcardQr()->updateOrCreate(
-                ['vcard_id' => $card->id],
-                [
-                    'user_id' => $user_id,
-                    // 'vcard_id' => $request->color,
-                    'color' => $request->qr_color,
-                    'bg_color' => $request->bg_color,
-                    'style' => $request->style,
-                    'eye_style' => $request->eye_style,
-                ]
-            );
+            $card->meta_title = $request->meta_title;
+            $card->meta_keyword = $request->meta_keyword;
+            $card->meta_description = $request->meta_description;
+            $card->google_analytics = $request->google_analytics;
+            $card->save();
 
 
         } catch (\Exception $e) {
@@ -782,18 +775,18 @@ class CardController extends Controller
                 'user_id' => $user_id,
                 'is_active' => $request->is_active_business,
             ];
-    
+
             $daysInput = $request->days ?? []; // default to empty array
 
             foreach ($allDays as $day) {
                 $key = strtolower($day);
                 $isActive = in_array($day, $daysInput);
-    
+
                 $businessHourData["{$key}_status"] = $isActive ? 1 : 0;
-                $businessHourData["{$key}_start"]  = $isActive ? $request->startTime[$day] : null;
-                $businessHourData["{$key}_end"]    = $isActive ? $request->endTime[$day] : null;
+                $businessHourData["{$key}_start"] = $isActive ? $request->startTime[$day] : null;
+                $businessHourData["{$key}_end"] = $isActive ? $request->endTime[$day] : null;
             }
-    
+
             // Match only on vcard_id
             $card->businessHour()->updateOrCreate(
                 ['vcard_id' => $card->id],

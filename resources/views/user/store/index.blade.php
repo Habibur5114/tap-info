@@ -111,9 +111,8 @@
                     <div class="card">
 
                         <div class="m-4" style="display: flex; justify-content: flex-end; align-items: center;">
-                            <h6 style="margin-right: auto;">My Store</h6>
-                            <button class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">Add New
-                                Product</button>
+                            <h6 style="margin-right: auto;">{{ __('main.my_store') }}</h6>
+                            <button class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">{{ __('main.add_new_product') }}</button>
                         </div>
 
                         <div class="card-body p-0 table-responsive">
@@ -126,11 +125,11 @@
                                     <tr>
 
                                         <th style="width:5%;">{{ __('main.sl') }}</th>
-                                        <th style="width:25%;">{{ __('Name') }}</th>
-                                        <th style="width:15%;">{{ __('Image') }}</th>
-                                        <th style="width:15%;">{{ __('Price') }}</th>
-                                        <th style="width:25%;">{{ __('Cards') }}</th>
-                                        <th style="width:15%;">{{ __('Status') }}</th>
+                                        <th style="width:25%;">{{ __('main.name') }}</th>
+                                        <th style="width:15%;">{{ __('main.image') }}</th>
+                                        <th style="width:15%;">{{ __('main.price') }}</th>
+                                        <th style="width:25%;">{{ __('main.cards') }}</th>
+                                        <th style="width:15%;">{{ __('main.status') }}</th>
                                         <th style="width:25%;">{{ __('main.action') }}</th>
 
 
@@ -314,10 +313,10 @@
                                                                 <div class="row">
                                                                     <div class="col-lg-6">
                                                                         <div class="form-group">
-                                                                            <label>Name:</label>
+                                                                            <label>Name:<span style="color: red">*</span></label>
                                                                             <input type="text" class="form-control"
                                                                                 name="name" placeholder="Enter Name"
-                                                                                value="{{ $userproducts->name }}">
+                                                                                value="{{ $userproducts->name }}" required>
 
                                                                             <input type="hidden" class="form-control"
                                                                                 name="id" placeholder="Enter Name"
@@ -328,7 +327,7 @@
 
                                                                     <div class="col-lg-6">
                                                                         <div class="form-group">
-                                                                            <label>Currency:</label>
+                                                                            <label>Currency:<span style="color: red">*</span></label>
                                                                             <select class="form-select form-control"
                                                                                 name="currency_id" id="currency_id"
                                                                                 aria-label="Default select example">
@@ -349,16 +348,16 @@
 
                                                                     <div class="col-lg-6">
                                                                         <div class="form-group">
-                                                                            <label>Price:</label>
+                                                                            <label>Price:<span style="color: red">*</span></label>
                                                                             <input type="number" class="form-control"
                                                                                 name="price" placeholder="Enter Price"
-                                                                                value="{{ $userproducts->price }}">
+                                                                                value="{{ $userproducts->price }}" required>
                                                                         </div>
                                                                     </div>
 
                                                                     <div class="col-lg-6">
                                                                         <div class="form-group">
-                                                                            <label>Image: <a
+                                                                            <label>Image:<span style="color: red">*</span> <a
                                                                                     href="{{ asset($userproducts->image) }}"
                                                                                     target="_blank">(Old Image)</a></label>
                                                                             <input type="file" class="form-control"
@@ -371,7 +370,7 @@
 
                                                                     <div class="col-lg-12">
                                                                         <div class="form-group">
-                                                                            <label>Cards:</label>
+                                                                            <label>Cards:<span style="color: red">*</span></label>
                                                                             <div class="position-relative mt-2">
                                                                                 <select class="form-select  select2"
                                                                                     name="user_card_id[]" multiple>
@@ -461,17 +460,17 @@
                                                         <div class="form-group">
                                                             <label>Name:<span style="color: red">*</span></label>
                                                             <input type="text" class="form-control" name="name"
-                                                                placeholder="Enter Name">
+                                                                placeholder="Enter Name" required>
 
                                                         </div>
                                                     </div>
 
                                                     <div class="col-lg-6">
                                                         <div class="form-group">
-                                                            <label>Currency:</label>
+                                                            <label>Currency:<span style="color: red">*</span></label>
                                                             <select class="form-select form-control" name="currency_id"
-                                                                id="currency_id" aria-label="Default select example">
-                                                                <option selected>Select Currency</option>
+                                                                id="currency_id" aria-label="Default select example" required>
+                                                                <option selected disabled>Select Currency</option>
                                                                 @foreach ($rows as $row)
                                                                     <option value="{{ $row->id }}">
                                                                         {{ $row->name }}
@@ -483,16 +482,16 @@
 
                                                     <div class="col-lg-6">
                                                         <div class="form-group">
-                                                            <label>Price:</label>
+                                                            <label>Price:<span style="color: red">*</span></label>
                                                             <input type="number" class="form-control" name="price"
-                                                                placeholder="Enter Price">
+                                                                placeholder="Enter Price" required>
                                                         </div>
                                                     </div>
 
                                                     <div class="col-lg-6">
                                                         <div class="form-group">
-                                                            <label>Image:</label>
-                                                            <input type="file" class="form-control" name="image">
+                                                            <label>Image:<span style="color: red">*</span></label>
+                                                            <input type="file" class="form-control" name="image" required>
                                                         </div>
                                                     </div>
 
@@ -501,7 +500,7 @@
                                                         <div class="form-group">
 
                                                             <div class="position-relative">
-                                                                <label>Cards:</label>
+                                                                <label>Cards:<span style="color: red">*</span></label>
                                                                 <i class="fa-solid fa-chevron-down"
                                                                     style="position: absolute; right: 15px; top: 50px; z-index: 99; font-size: 12px;"></i>
                                                             </div>

@@ -31,6 +31,12 @@ class UserProductController extends Controller
 public function store(Request $request)
 {
 
+    // dd($request->all());
+    $request->validate([
+        'name' => 'required',
+        'currency_id' => 'required',
+        'user_card_id' => 'required',
+    ]);
 
     $authUserId = Auth::id();
 
@@ -72,7 +78,11 @@ if ($request->has('user_card_id') && is_array($request->user_card_id)) {
 public function update(Request $request)
 {
     
- 
+     $request->validate([
+        'name' => 'required',
+        'currency_id' => 'required',
+        'user_card_id' => 'required',
+    ]);
    
 
     $authUserId = Auth::id();
