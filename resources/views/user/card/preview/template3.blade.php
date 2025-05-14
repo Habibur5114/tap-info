@@ -483,7 +483,7 @@
                 <div class="row justify-content-center">
                     <div class="col-lg-12 col-md-12 col-sm-10">
                         <div class="card shadow-sm border-0">
-                            <div class="card-body p-4 text-center">
+                            <div class="card-body p-2 text-center">
                                 <h2 class="card-title mb-4">QR Code</h2>
 
                                 <div class="qr-container position-relative d-inline-block mt-3">
