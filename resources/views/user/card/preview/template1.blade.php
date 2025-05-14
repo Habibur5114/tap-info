@@ -412,8 +412,8 @@
             @if ($card->store_active == 1 && $products->count()>0)
                 <div class="container py-2">
                     <div class="section-heading text-center overflow-hidden mb-2">
-                        <h2 class="mb-0" style="color: {{ hexToRgba($card->card_color, 0.8) }} !important;"><i
-                                class="fa-solid fa-store"></i> My Store</h2>
+                        <h4 class="mb-0" style="color: {{ hexToRgba($card->card_color, 0.8) }} !important;"><i
+                                class="fa-solid fa-store"></i> My Store</h4>
                     </div>
                     <div class="row mt-2 g-2">
 
