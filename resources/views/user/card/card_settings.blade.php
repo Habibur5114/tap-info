@@ -346,7 +346,7 @@
                                                     <img class="mr-2"
                                                         src="{{ asset('assets/images/icons/download.svg') }}"
                                                         alt="Download">
-                                                    <span>Download</span>
+                                                    <span>{{__('main.download')}}</span>
                                                 </button>
                                                 <button type="button" id="duplicate-card-btn" class="dropdown-item"
                                                     data-url="{{ route('user.card.card.duplicate', $card->id) }}">

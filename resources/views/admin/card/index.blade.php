@@ -4,7 +4,7 @@
 @section('title') {{ $title ?? '' }} @endsection
 @section('content')
     <div class="content-wrapper">
-        <div class="content-header">
+        {{-- <div class="content-header">
             <div class="container-fluid">
                 <div class="row mb-2">
                     <div class="col-sm-6">
@@ -19,10 +19,10 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </div> --}}
 
         <div class="content">
-            <div class="container-fluid">
+            <div class="container-fluid pt-3">
                 <div class="row">
                     <div class="col-12">
                         <div class="card">
@@ -56,7 +56,7 @@
                                                 </td>
                                                 <td>{{ $row?->first_name }} {{ $row?->last_name }}</td>
                                                 <td><a
-                                                        href="{{ route('admin.customer.view', ['id' => $row->user_id]) }}">{{ $row?->user?->name }}</a>
+                                                        href="{{ route('admin.customer.view', ['id' => $row->user_id]) }}">{{ $row?->user?->name }} {{ $row?->user?->last_name }}</a>
                                                 </td>
                                                 <td>
                                                     @if ($row?->email)

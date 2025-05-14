@@ -6,7 +6,7 @@
 @endsection
 @push('style')
     <link href="{{ asset('assets/css/croppie.css') }}" rel="stylesheet" />
-    <link href="{{ asset('assets/adminlte/css/custom.css') }}" rel="stylesheet" />
+    {{-- <link href="{{ asset('assets/adminlte/css/custom.css') }}" rel="stylesheet" /> --}}
     <style>
         body {
             background: #fff !important;
@@ -33,27 +33,11 @@
 @endpush
 @section('content')
     <div class="content-wrapper">
-        <div class="content-header">
-            <div class="container-fluid">
-                <div class="row mb-2">
-                    <div class="col-sm-6">
-                        <h1 class="m-0">{{ $title ?? 'Cards' }}</h1>
-                    </div>
-                    <div class="col-sm-6">
-                        <ol class="breadcrumb float-sm-right">
-                            <li class="breadcrumb-item"><a
-                                    href="{{ route('admin.dashboard') }}">{{ __('main.dashboard') }}</a></li>
-                            <li class="breadcrumb-item active">{{ $title }}</li>
-                        </ol>
-                    </div>
-                </div>
-            </div>
-        </div>
 
         <div class="content">
-            <div class="container-fluid">
+            <div class="container-fluid pt-3">
                 <div class="row">
-                    <div class="col-12 col-xl-8">
+                    <div class="col-12 col-xl-12">
                         <div class="card">
                             <div class="card-header">
 
@@ -62,7 +46,7 @@
                                         <h4 class="card-title">{{ __('main.edit_card') }}</h4>
                                     </div>
                                     <div class="">
-                                        <a href="{{ route('admin.card.index') }}" class="btn btn-sm btn-primary">Back</a>
+                                        <a href="{{ route('admin.card.index') }}" class="btn btn-sm btn-primary">{{__('main.back')}}</a>
                                     </div>
                                 </div>
 

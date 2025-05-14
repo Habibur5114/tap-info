@@ -888,6 +888,7 @@ return [
     'qr_background_color' => 'Qr Background Color',
     'select_style' => 'Select Style',
     'select_eye_style' => 'Select Eye Style',
+    'qr_settings' => 'Qr Settings',
 
 
 

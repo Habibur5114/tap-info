@@ -915,6 +915,7 @@ class CardController extends Controller
 
         try {
             $card = Card::find($id);
+            // dd($card);
 
             if (!$card) {
                 return response()->json(['message' => 'Card not found'], 404);

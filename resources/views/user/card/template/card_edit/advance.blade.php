@@ -160,7 +160,7 @@
 <div class="p-4 mb-3">
     <div class="card shadow">
         <div class="container mt-2">
-            <h4>Qr Settings</h4>
+            <h4>{{__('main.qr_settings')}}</h4>
             <form action="{{ route('user.card.qr_update', $card->url_alias) }}" method="post">
                 @csrf
                 <div class="row">
