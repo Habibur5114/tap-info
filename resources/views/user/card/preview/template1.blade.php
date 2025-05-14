@@ -163,7 +163,7 @@
                         $card->job_title ||
                         $card->department ||
                         $card->company)
-                    <div class="card_info mb-4">
+                    <div class="card_info mb-2">
                         <h2 class="preview__name">
                             {{ $card->prefix }} {{ $card->first_name }} {{ $card->middle_name }} {{ $card->last_name }}
                             {{ $card->suffix }}
@@ -183,7 +183,7 @@
                 @endif
                 @if ($card->headline || $card->preferred_name || $card->pronouns)
                     <div class="mb-2">
-                        <div class="headline mb-4 preview__headline">
+                        <div class="headline mb-2 preview__headline">
                             {{ $card->headline }}
                         </div>
                         @if ($card->preferred_name || $card->pronouns)
@@ -447,7 +447,7 @@
 
 
 
-            <div class="container py-3">
+            <div class="container py-2">
                 <div class="row justify-content-center">
                     <div class="col-lg-12 col-md-12 col-sm-10">
                         <div class="card shadow-sm border-0">
@@ -466,7 +466,7 @@
             </div>
 
             @if (@$card->businessHour->is_active == 1)
-                <div class="container my-4">
+                <div class="container py-2">
                     <div class="business-hour-section pt-4 px-4">
                         <div class="section-heading text-center overflow-hidden mb-2">
                             <h4 class="mb-0" style="color: #000 !important;">Business Hours</h4>
