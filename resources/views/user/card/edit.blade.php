@@ -147,16 +147,16 @@
                                     <button class="nav-link {{request()->activeTab==null ? 'active':''}}" id="nav-display-info-tab" data-toggle="tab"
                                         data-target="#nav-display-info" type="button" role="tab"
                                         aria-controls="nav-display-info" aria-selected="true">
-                                        Display and Information
+                                        {{__('main.display_and_information')}}
                                     </button>
                                     <button class="nav-link {{request()->activeTab=='social' ? 'active':''}}" id="nav-social-tab" data-toggle="tab" data-target="#nav-social"
                                         type="button" role="tab" aria-controls="nav-social" aria-selected="false">
-                                        Social
+                                        {{__('main.social')}}
                                     </button>
                                     <button class="nav-link {{request()->activeTab=='advance' ? 'active':''}}" id="nav-advance-tab" data-toggle="tab"
                                         data-target="#nav-advance" type="button" role="tab" aria-controls="nav-advance"
                                         aria-selected="false">
-                                        Advance
+                                        {{__('main.advance')}}
                                     </button>
                                 </div>
                             </nav>
@@ -177,8 +177,8 @@
                                             {{-- save button --}}
                                             <div
                                                 class="card_fixed_btn bg-white p-2 justify-content-end d-flex z-3 position-relative">
-                                                <button type="button" class="btn btn-light mr-4">Cancel</button>
-                                                <button type="submit" class="btn btn-primary">Save</button>
+                                                <button type="button" class="btn btn-light mr-4">{{__('main.cancel')}}</button>
+                                                <button type="submit" class="btn btn-primary">{{__('main.save')}}</button>
                                             </div>
                                         </form>
                                     </div>

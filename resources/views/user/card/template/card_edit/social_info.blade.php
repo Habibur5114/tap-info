@@ -4,7 +4,7 @@
             <div class="additional_fields">
                 <div class="mb-3">
                     <div class="title">
-                        Additional Fields
+                        {{__('main.additional_fields')}}
                         <span class="tooltip_custom" data-toggle="tooltip"
                             data-placement="top" title=""
                             data-original-title="You can edit and sort these field">
