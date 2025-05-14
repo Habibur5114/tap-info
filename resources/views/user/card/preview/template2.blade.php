@@ -404,10 +404,10 @@
 
             {{-- store --}}
             @if ($card->store_active == 1 && $products->count() > 0)
-                <div class="container py-3">
+                <div class="container py-2">
                     <div class="section-heading text-center overflow-hidden mb-2">
-                        <h2 class="mb-0" style="color: {{ hexToRgba($card->card_color, 0.8) }} !important;"><i
-                                class="fa-solid fa-store"></i> My Store</h2>
+                        <h4 class="mb-0" style="color: {{ hexToRgba($card->card_color, 0.8) }} !important;"><i
+                                class="fa-solid fa-store"></i> My Store</h4>
                     </div>
                     <div class="row mt-2 g-2">
 
@@ -440,14 +440,14 @@
             @endif
 
 
-            <div class="container my-5">
+            <div class="container py-2">
                 <div class="row justify-content-center">
                     <div class="col-lg-12 col-md-12 col-sm-10">
                         <div class="card shadow-sm border-0">
-                            <div class="card-body p-4 text-center">
-                                <h2 class="card-title mb-4">QR Code</h2>
+                            <div class="card-body p-2 text-center">
+                                <h2 class="card-title mb-2">QR Code</h2>
 
-                                <div class="qr-container position-relative d-inline-block mt-3">
+                                <div class="qr-container position-relative d-inline-block m-2">
                                     <!-- QR Code SVG -->
                                     {!! QrCode::size(180)->style($qr_style)->eye($qr_eye_style)->color($r, $g, $b)->backgroundColor($br, $bg, $bb)->generate(route('card.preview', $card->url_alias)) !!}
 
@@ -459,7 +459,7 @@
             </div>
 
             @if (@$card->businessHour->is_active == 1)
-                <div class="container my-4">
+                <div class="container py-2">
                     <div class="business-hour-section pt-4 px-4">
                         <div class="section-heading text-center overflow-hidden mb-2">
                             <h2 class="mb-0" style="color: #000 !important;">Business Hours</h2>
