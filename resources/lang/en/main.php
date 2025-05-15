@@ -893,6 +893,8 @@ return [
     'quantity' => 'Quantity',
     'edit_product' => 'Edit Product',
     'old_image' => 'Old Image',
+    'total' => 'Total',
+    'deduct_price_from_customer' => 'Deduct price from customer',
 
 
 

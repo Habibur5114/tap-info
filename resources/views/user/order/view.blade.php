@@ -193,7 +193,7 @@
                             <div class="">
                                 <table class="table table-borderless" style="width: auto; margin-left: auto;">
                                     <tr class="p-1">
-                                        <td class="p-1"><b>Total:</b></td>
+                                        <td class="p-1"><b>{{ __('main.total') }}:</b></td>
                                         <td class="p-1">{{ getCurrencySymbol() }}
                                             {{ number_format($orders->total_price, 2) }}</td>
                                     </tr>

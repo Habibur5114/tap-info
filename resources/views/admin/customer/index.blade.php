@@ -286,7 +286,7 @@
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
-                    <div class="modal-title fs-5" id="exampleModalLabel">Subscription</div>
+                    <div class="modal-title fs-5" id="exampleModalLabel">{{ __('main.subscription') }}</div>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <img src="{{ asset('assets/images/icons/close.svg') }}" alt="">
                     </button>

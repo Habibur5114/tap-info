@@ -1,3 +1,38 @@
+<style>
+    @media (max-width:767px) {
+        body.sidebar-mini .main-sidebar {
+            position: fixed !important;
+            height: 100vh;
+            left: 250px;
+        }
+    }
+    @media (max-width:991px) {
+
+        body:not(.sidebar-mini-md):not(.sidebar-mini-xs):not(.layout-top-nav) .content-wrapper,
+        body:not(.sidebar-mini-md):not(.sidebar-mini-xs):not(.layout-top-nav) .main-footer,
+        body:not(.sidebar-mini-md):not(.sidebar-mini-xs):not(.layout-top-nav) .main-header {
+            margin-left: 0;
+        }
+
+        body.sidebar-mini.sidebar-collapse .main-sidebar {
+            left: 0;
+        }
+
+        body.sidebar-mini .navbar-nav #pushmenu-button {
+            position: fixed;
+            z-index: 99999;
+            background: white;
+             /* opacity: 1; */
+            top: 10px;
+            left: 250px;
+        }
+
+        body.sidebar-mini.sidebar-collapse .navbar-nav #pushmenu-button {
+            position: static;
+            background-color: transparent;
+        }
+    }
+</style>
 <!-- ======================= header start  ============================ -->
 <nav class="main-header navbar navbar-expand navbar-white navbar-light py-0 pr-0">
     <!-- Left navbar links -->

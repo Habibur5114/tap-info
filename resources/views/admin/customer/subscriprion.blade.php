@@ -28,7 +28,7 @@
     <!-- Input field for Plan Price -->
     <div class="mb-3" id="plan-price-container" style="display: none;">
         <input type="checkbox" name="deduct_price" id="deduct_price">
-        <label for="deduct_price">Deduct price from customer</label>
+        <label for="deduct_price">{{ __('main.deduct_price_from_customer') }}</label>
         <br>
         <div class="price_show">
             <label for="plan_price" class="form-label">{{ __('main.plan_price') }} <span class="text-danger">*</span>
