@@ -22,9 +22,11 @@
         body.sidebar-mini .navbar-nav #pushmenu-button {
             position: fixed;
             z-index: 99999;
-            /* background: red; */
+            background: rgba(195, 0, 255, 0.986);
+            /* border-radius: 10%; */
+            padding: 5px;
             top: 10px;
-            left: 230px;
+            left: 250px;
         }
 
         body.sidebar-mini.sidebar-collapse .navbar-nav #pushmenu-button {

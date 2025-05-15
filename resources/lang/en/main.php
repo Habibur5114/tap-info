@@ -895,6 +895,7 @@ return [
     'old_image' => 'Old Image',
     'total' => 'Total',
     'deduct_price_from_customer' => 'Deduct price from customer',
+    'select_currency' => 'Select Currency',
 
 
 
