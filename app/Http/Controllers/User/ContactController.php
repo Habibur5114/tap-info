@@ -142,7 +142,7 @@ class ContactController extends Controller
     public function export()
     {
         // Fetch all contacts
-        $contacts = UserContacts::where('user_id', Auth()->user()->id)->get();
+        $contacts = UserContacts::where('user_id',Auth()->user()->id)->get();
 
         // Define the CSV file headers
         $headers = [
@@ -201,7 +201,6 @@ class ContactController extends Controller
             ->save($filePath);
 
         $ocr = new TesseractOCR($filePath);
-        $ocr->executable('C:\Program Files\Tesseract-OCR\tesseract.exe'); // Windows path
         $text = $ocr->lang('eng')
             ->psm(6)
             ->config('tessedit_char_whitelist', 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@. ')
