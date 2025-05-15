@@ -889,6 +889,10 @@ return [
     'select_style' => 'Select Style',
     'select_eye_style' => 'Select Eye Style',
     'qr_settings' => 'Qr Settings',
+    'plan_expired' => 'Plan Expired',
+    'quantity' => 'Quantity',
+    'edit_product' => 'Edit Product',
+    'old_image' => 'Old Image',
 
 
 

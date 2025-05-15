@@ -116,7 +116,7 @@
                                         <p class="h3">{{ __('main.user_information') }}</p>
                                         <address>
                                             {{ $row->user->name ?? '' }} <br>
-                                            {{ @$row->user->phone }}
+                                            {{ @$row->user->phone }} <br>
                                             {{ @$row->user->email }}
                                         </address>
                                         {{ __('main.purchase_date') }}: {{ $row->pay_date }} <br>
@@ -156,7 +156,7 @@
                                             <td colspan="6" class="font-weight-bold text-uppercase text-end">
                                                 {{ __('main.total_amount') }}</td>
                                             <td class="font-weight-bold text-end">
-                                                {{ getCurrencySymbol() }}{{ $row->amount }}</td>
+                                                {{ getCurrencySymbol() }} {{ $row->amount }}</td>
                                         </tr>
                                     </tbody>
                                 </table>

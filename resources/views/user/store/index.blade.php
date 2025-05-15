@@ -162,9 +162,9 @@
                                                 </th>
 
                                                 @if ($userproducts->status == 1)
-                                                    <th>Active</th>
+                                                    <th>{{ __('main.active') }}</th>
                                                 @else
-                                                    <th style="color:red">Deactive</th>
+                                                    <th style="color:red">{{ __('main.deactive') }}</th>
                                                 @endif
                                                 <th>
                                                     <div class="dropdown">
@@ -177,25 +177,25 @@
                                                             <button class="dropdown-item show_user_product"
                                                                 data-toggle="modal"
                                                                 data-target="#view{{ $userproducts->id }}exampleModalLong">
-                                                                <i class="fa-regular fa-eye m-2"></i>View
+                                                                <i class="fa-regular fa-eye m-2"></i>{{ __('main.view') }}
                                                             </button>
 
                                                             <button class="dropdown-item" href="#" data-toggle="modal"
                                                                 data-target="#edit{{ $userproducts->id }}exampleModall"><i
-                                                                    class="fa-solid fa-pen-to-square m-2"></i>Edit</button>
+                                                                    class="fa-solid fa-pen-to-square m-2"></i>{{ __('main.edit') }}</button>
                                                             @if ($userproducts->status == 1)
                                                                 <a class="dropdown-item"
                                                                     href="{{ route('user.userproduct.status', $userproducts->id) }}">
                                                                     <i class="fa-solid fa-chart-line m-2"></i><span
-                                                                        style="color:red">Deactive</span></a>
+                                                                        style="color:red">{{ __('main.deactive') }}</span></a>
                                                             @else
                                                                 <a class="dropdown-item"
                                                                     href="{{ route('user.userproduct.status', $userproducts->id) }}">
-                                                                    <i class="fa-solid fa-chart-line m-2"></i>Active</a>
+                                                                    <i class="fa-solid fa-chart-line m-2"></i>{{ __('main.active') }}</a>
                                                             @endif
                                                             <a href="{{ route('user.userproduct.delete', $userproducts->id) }}"
                                                                 id="deleteData" class="dropdown-item"><i
-                                                                    class="fa-solid fa-trash m-2"></i>Delete</a>
+                                                                    class="fa-solid fa-trash m-2"></i>{{ __('main.delete') }}</a>
                                                         </div>
                                                     </div>
                                                 </th>
@@ -209,7 +209,7 @@
                                                 <div class="modal-dialog" role="document">
                                                     <div class="modal-content">
                                                         <div class="modal-header">
-                                                            <p class="modal-title" id="exampleModalLongTitle">Product</p>
+                                                            <p class="modal-title" id="exampleModalLongTitle">{{ __('main.product') }}</p>
 
                                                             <button type="button" class="close" data-dismiss="modal"
                                                                 aria-label="Close">
@@ -226,30 +226,30 @@
                                                                     style="width:150px; " class="rounded">
                                                             </div>
                                                             <div class="form-group mt-5 d-flex">
-                                                                <h6 for="">Name : </h6>
+                                                                <h6 for="">{{ __('main.name') }} : </h6>
                                                                 <label style="margin-left: 160px"
                                                                     for="">{{ $userproducts->name }}</label>
                                                             </div>
                                                             <div class="form-group d-flex">
-                                                                <h6 for="">Price : </h6>
+                                                                <h6 for="">{{ __('main.price') }} : </h6>
                                                                 <label for="" style="margin-left: 167px">
-                                                                    {{ $userproducts->price }}</label>
+                                                                   {{ $userproducts->currency?->symbol }} {{ $userproducts->price }}</label>
                                                             </div>
 
 
                                                             <div class="form-group d-flex">
-                                                                <h6 for="">Status : </h6>
+                                                                <h6 for="">{{ __('main.status') }} : </h6>
                                                                 @if ($userproducts->status == 1)
                                                                     <label for="" style="margin-left: 162px"
-                                                                        class="btn btn-success rounded">Active</label>
+                                                                        class="btn btn-success rounded">{{ __('main.active') }}</label>
                                                                 @else
                                                                     <label for="" style="margin-left: 162px"
-                                                                        class="btn btn-danger rounded">Deactive</label>
+                                                                        class="btn btn-danger rounded">{{ __('main.deactive') }}</label>
                                                                 @endif
                                                             </div>
 
                                                             <div class="form-group d-flex">
-                                                                <h6 for="">cards : </h6>
+                                                                <h6 for="">{{ __('main.cards') }} : </h6>
                                                                 <label for="" style="margin-left: 167px; margin-right:8px">
 
 
@@ -268,7 +268,7 @@
                                                             </div>
 
                                                             <div class="form-group">
-                                                                <h6 for="">Description:</labe> <br>
+                                                                <h6 for="">{{ __('main.description') }}:</labe> <br>
                                                                     <label for=""
                                                                         class="mt-2">{{ $userproducts->description }}</label>
                                                             </div>
@@ -291,7 +291,7 @@
                                                 <div class="modal-dialog modal-lg" role="document">
                                                     <div class="modal-content ">
                                                         <div class="modal-header">
-                                                            <h5 class="modal-title" id="exampleModalLabel">Edit Product
+                                                            <h5 class="modal-title" id="exampleModalLabel">{{ __('main.edit_product') }}
                                                             </h5>
                                                             <button type="button" class="close" data-dismiss="modal"
                                                                 aria-label="Close">
@@ -313,13 +313,13 @@
                                                                 <div class="row">
                                                                     <div class="col-lg-6">
                                                                         <div class="form-group">
-                                                                            <label>Name:<span style="color: red">*</span></label>
+                                                                            <label>{{ __('main.name') }}:<span style="color: red">*</span></label>
                                                                             <input type="text" class="form-control"
                                                                                 name="name" placeholder="Enter Name"
                                                                                 value="{{ $userproducts->name }}" required>
 
                                                                             <input type="hidden" class="form-control"
-                                                                                name="id" placeholder="Enter Name"
+                                                                                name="id"
                                                                                 value="{{ $userproducts->id }}">
 
                                                                         </div>
@@ -327,7 +327,7 @@
 
                                                                     <div class="col-lg-6">
                                                                         <div class="form-group">
-                                                                            <label>Currency:<span style="color: red">*</span></label>
+                                                                            <label>{{ __('main.currency') }}:<span style="color: red">*</span></label>
                                                                             <select class="form-select form-control"
                                                                                 name="currency_id" id="currency_id"
                                                                                 aria-label="Default select example">
@@ -348,7 +348,7 @@
 
                                                                     <div class="col-lg-6">
                                                                         <div class="form-group">
-                                                                            <label>Price:<span style="color: red">*</span></label>
+                                                                            <label>{{ __('main.price') }}:<span style="color: red">*</span></label>
                                                                             <input type="number" class="form-control"
                                                                                 name="price" placeholder="Enter Price"
                                                                                 value="{{ $userproducts->price }}" required>
@@ -357,9 +357,9 @@
 
                                                                     <div class="col-lg-6">
                                                                         <div class="form-group">
-                                                                            <label>Image:<span style="color: red">*</span> <a
+                                                                            <label>{{ __('main.image') }}:<span style="color: red">*</span> <a
                                                                                     href="{{ asset($userproducts->image) }}"
-                                                                                    target="_blank">(Old Image)</a></label>
+                                                                                    target="_blank">({{ __('main.old_image') }})</a></label>
                                                                             <input type="file" class="form-control"
                                                                                 name="image">
                                                                         </div>
@@ -370,7 +370,7 @@
 
                                                                     <div class="col-lg-12">
                                                                         <div class="form-group">
-                                                                            <label>Cards:<span style="color: red">*</span></label>
+                                                                            <label>{{ __('main.cards') }}:<span style="color: red">*</span></label>
                                                                             <div class="position-relative mt-2">
                                                                                 <select class="form-select  select2"
                                                                                     name="user_card_id[]" multiple>
@@ -402,7 +402,7 @@
 
                                                                     <div class="col-lg-12">
                                                                         <div class="form-group">
-                                                                            <label>Description:</label>
+                                                                            <label>{{ __('main.description') }}:</label>
                                                                             <textarea name="description" id="" cols="5" rows="5" class="form-control">{{ $userproducts->description }}</textarea>
                                                                         </div>
                                                                     </div>
@@ -458,7 +458,7 @@
                                                 <div class="row">
                                                     <div class="col-lg-6">
                                                         <div class="form-group">
-                                                            <label>Name:<span style="color: red">*</span></label>
+                                                            <label>{{ __('main.name') }}:<span style="color: red">*</span></label>
                                                             <input type="text" class="form-control" name="name"
                                                                 placeholder="Enter Name" required>
 
@@ -467,10 +467,10 @@
 
                                                     <div class="col-lg-6">
                                                         <div class="form-group">
-                                                            <label>Currency:<span style="color: red">*</span></label>
+                                                            <label>{{ __('main.currency') }}:<span style="color: red">*</span></label>
                                                             <select class="form-select form-control" name="currency_id"
                                                                 id="currency_id" aria-label="Default select example" required>
-                                                                <option selected disabled>Select Currency</option>
+                                                                <option selected disabled>{{ __('main.select_currency') }}</option>
                                                                 @foreach ($rows as $row)
                                                                     <option value="{{ $row->id }}">
                                                                         {{ $row->name }}
@@ -482,7 +482,7 @@
 
                                                     <div class="col-lg-6">
                                                         <div class="form-group">
-                                                            <label>Price:<span style="color: red">*</span></label>
+                                                            <label>{{ __('main.price') }}:<span style="color: red">*</span></label>
                                                             <input type="number" class="form-control" name="price"
                                                                 placeholder="Enter Price" required>
                                                         </div>
@@ -490,7 +490,7 @@
 
                                                     <div class="col-lg-6">
                                                         <div class="form-group">
-                                                            <label>Image:<span style="color: red">*</span></label>
+                                                            <label>{{ __('main.image') }}:<span style="color: red">*</span></label>
                                                             <input type="file" class="form-control" name="image" required>
                                                         </div>
                                                     </div>
@@ -500,7 +500,7 @@
                                                         <div class="form-group">
 
                                                             <div class="position-relative">
-                                                                <label>Cards:<span style="color: red">*</span></label>
+                                                                <label>{{ __('main.cards') }}:<span style="color: red">*</span></label>
                                                                 <i class="fa-solid fa-chevron-down"
                                                                     style="position: absolute; right: 15px; top: 50px; z-index: 99; font-size: 12px;"></i>
                                                             </div>
@@ -517,7 +517,7 @@
 
                                                     <div class="col-lg-12">
                                                         <div class="form-group">
-                                                            <label>Description:</label>
+                                                            <label>{{ __('main.description') }}:</label>
                                                             <textarea name="description" id="" cols="5" rows="5" class="form-control"></textarea>
                                                         </div>
                                                     </div>
@@ -530,8 +530,8 @@
 
                                         <div class="modal-footer">
                                             <button type="button" class="btn btn-secondary "
-                                                data-dismiss="modal">Close</button>
-                                            <button type="submit" class="btn btn-primary m-2">Save</button>
+                                                data-dismiss="modal">{{ __('main.close') }}</button>
+                                            <button type="submit" class="btn btn-primary m-2">{{ __('main.save') }}</button>
                                         </div>
 
                                         </form>

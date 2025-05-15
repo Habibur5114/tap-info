@@ -131,10 +131,10 @@
                         <table class="table-shopping-cart text-center">
                             <tbody>
                                 <tr class="table_head">
-                                    <th class="column-1 text-start">Product</th>
-                                    <th class="column-4">Quantity</th>
-                                    <th class="column-3">Price</th>
-                                    <th class="column-5 text-end">Remove</th>
+                                    <th class="column-1 text-start">{{ __('main.product') }}</th>
+                                    <th class="column-4">{{ __('main.quantity') }}</th>
+                                    <th class="column-3">{{ __('main.price') }}</th>
+                                    <th class="column-5 text-end">{{ __('main.remove') }}</th>
                                 </tr>
                                 @forelse ($carts as $cart)
                                     <tr class="table_row">

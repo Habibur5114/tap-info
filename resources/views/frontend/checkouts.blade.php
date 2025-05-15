@@ -196,7 +196,7 @@
                                 <h3 class=" my-4">{{__('main.order_summary')}}</h3>
 
                                 <h6 class="mt-4"><a href="{{ route('frontend.shop') }}" class="text-body"><i
-                                            class="fas fa-long-arrow-alt-left me-2"></i>Back to shop</a></h6>
+                                            class="fas fa-long-arrow-alt-left me-2"></i>{{ __('main.back_to_shop') }}</a></h6>
                             </div>
                             @forelse ($carts as $cart)
                                 <div class="row mb-4 d-flex justify-content-between align-items-center">

@@ -80,7 +80,7 @@
                                                             </svg>
                                                             {{ __('main.view') }}
                                                         </a>
-                                                    @else
+                                                    @elseif(@$item->plan_id!=null)
                                                         <a href="{{ route('user.transaction.invoice.show', $item->id) }}"
                                                             class="btn btn-sm btn-outline-info">
                                                             <svg xmlns="http://www.w3.org/2000/svg" width="18"

@@ -123,7 +123,7 @@
                                         @if ($daysLeft > 0)
                                             {{ $daysLeft }} {{__('main.days_Left')}}
                                         @else
-                                            <span class="text-danger">Plan Expired</span>
+                                            <span class="text-danger">{{__('main.plan_expired')}}</span>
                                         @endif
                                     </p>
                                 </div>
