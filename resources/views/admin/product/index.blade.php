@@ -46,7 +46,7 @@
                                                 </td>
                                                 <td>{{ $row->category->name }}</td>
                                                 {{-- <td>{{ $row->code }}</td> --}}
-                                                <td>${{ number_format($row->price, 2) }}</td>
+                                                <td>{{getCurrencySymbol()}} {{ number_format($row->price, 2) }}</td>
                                                 <td>{{ $row->order_id }}</td>
                                                 <td>{{ $row->colors->count() }}</td>
                                                 <td>

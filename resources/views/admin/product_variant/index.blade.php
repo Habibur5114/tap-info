@@ -51,7 +51,7 @@
                                                 </td>
                                                 <td><span class="pl-2">{{ $row->color_code }}</span></td>
                                                 <td><span class="pl-2">{{ $row->stock_qty }}</span></td>
-                                                <td><span class="pl-2">${{ number_format($row->extra_price, 2) }}</span></td>
+                                                <td><span class="pl-2">{{getCurrencySymbol()}} {{ number_format($row->extra_price, 2) }}</span></td>
                                                 <td><span class="pl-2">{{ $row->order_id }}</span></td>
                                                 <td>
                                                     @if ($row->status == 1)
