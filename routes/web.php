@@ -323,6 +323,7 @@ Route::get('/contacts', [ShowContactController::class, 'fetchContacts'])->name('
 
 Route::middleware('setCardLanguage')->group(function () {
     Route::get('/{card_url}', [HomeController::class, 'getPreview'])->name('card.preview');
+    Route::get('/product-preview/{id}', [HomeController::class, 'getProductPreview'])->name('card.product.preview');
 });
 
 

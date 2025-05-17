@@ -108,7 +108,7 @@ class HomeController extends Controller
         $data['meta_keywords'] = $seo->meta_keywords;
         $data['row'] = $seo;
 
-// dd(session()->all());
+        // dd(session()->all());
         return view('frontend.home', $data);
     }
 
@@ -385,7 +385,7 @@ class HomeController extends Controller
     }
     public function virtualBackgrounds()
     {
- 
+
         $settings = Setting::first();
         $data['title'] = __('main.virtual_backgrounds');
         $data['og_title'] = 'virtual Backgrounds | TaponLink';
@@ -485,11 +485,11 @@ class HomeController extends Controller
             'employee_number' => 'required|max:500',
         ]);
 
-        $setting =  Setting::first();
+        $setting = Setting::first();
         if ($setting->google_recaptcha3 == '1') {
             $recaptchaResponse = $request->input('g-recaptcha-response');
             $secretKey = $setting->recaptcha_secret_key;
-    
+
             // Verify reCAPTCHA response with Google
             $response = Http::get('https://www.google.com/recaptcha/api/siteverify', [
                 'secret' => $secretKey,
@@ -497,19 +497,19 @@ class HomeController extends Controller
             ]);
             $responseBody = $response->json();
             Log::info('reCAPTCHA API Response:', $responseBody);
-    
+
             // Validate reCAPTCHA success and score
             if (!isset($responseBody['success']) || !$responseBody['success']) {
                 Toastr::error(trans('Google reCAPTCHA verification failed. Please try again.'), 'Error', ["positionClass" => "toast-top-right"]);
                 return back();
             }
-    
+
             if ($responseBody['score'] < 0.3) { // Adjust threshold as needed
                 Toastr::error(trans('Suspicious activity detected. Please try again.'), 'Error', ["positionClass" => "toast-top-right"]);
                 return back();
             }
         }
-        
+
         DB::beginTransaction();
         try {
             $contact = new Contact();
@@ -524,38 +524,38 @@ class HomeController extends Controller
             $contact->employee_number = $request->employee_number;
             $contact->save();
 
-            $setting =  Setting::first();
+            $setting = Setting::first();
             // Send Contact Mail
 
             if ($setting->support_email && $setting->app_mode == 'live') {
-            $data = [];
-          
-            $data = [
-                'subject'    => 'You have a new query from '. $request->first_name.' '.$request->last_name,
-                'greeting'    => 'Hello, Support Team,',
-                'body'        => 'An user send a contact message to your system. Please review and respond to the users query as soon as possible.',
-                'name'        => $request->first_name.' '.$request->last_name,
-                'email'       => $request->email,
-                'link'        => route('admin.contact.index'),
-                'msg'         => 'Click here to navigate to the query',
-                'thanks'      => 'Thank you and stay with ' . ' ' . config('app.name'),
-                'site_url'    => route('home'),
-                'footer'      => '0',
-                'site_name'   => config('app.name'),
-                'copyright'   => ' © ' . ' ' . Carbon::now()->format('Y') . config('app.name') . ' ' . 'All rights reserved.',
-            ];
-            $data['phone_no'] = '';
+                $data = [];
 
-            if($request->phone){
-                $data['phone_no'] = '+'.$request->country_code.$request->phone;
-            }
+                $data = [
+                    'subject' => 'You have a new query from ' . $request->first_name . ' ' . $request->last_name,
+                    'greeting' => 'Hello, Support Team,',
+                    'body' => 'An user send a contact message to your system. Please review and respond to the users query as soon as possible.',
+                    'name' => $request->first_name . ' ' . $request->last_name,
+                    'email' => $request->email,
+                    'link' => route('admin.contact.index'),
+                    'msg' => 'Click here to navigate to the query',
+                    'thanks' => 'Thank you and stay with ' . ' ' . config('app.name'),
+                    'site_url' => route('home'),
+                    'footer' => '0',
+                    'site_name' => config('app.name'),
+                    'copyright' => ' © ' . ' ' . Carbon::now()->format('Y') . config('app.name') . ' ' . 'All rights reserved.',
+                ];
+                $data['phone_no'] = '';
 
-        
-         
+                if ($request->phone) {
+                    $data['phone_no'] = '+' . $request->country_code . $request->phone;
+                }
+
+
+
                 Mail::to($setting->support_email)->send(new SendContact($data));
             }
         } catch (\Exception $e) {
-          dd($e);
+            dd($e);
             DB::rollback();
             Toastr::error(trans('An unexpected error occured while submit your query'), 'Error', ["positionClass" => "toast-top-right"]);
             return redirect()->back();
@@ -570,22 +570,22 @@ class HomeController extends Controller
     {
         $settings = Setting::first();
         $feature = Blog::where('slug', $slug)->first();
-     
-        if(empty($feature)){
+
+        if (empty($feature)) {
             abort(404);
         }
 
         $data['title'] = $feature->meta_title ?? $settings->seo_meta_description;
         $data['og_title'] = $feature->meta_title ?? $settings->seo_meta_description;
         $data['og_description'] = $feature->meta_description ?? $settings->seo_meta_description;
-        $data['og_image'] =  $feature->image ?? $settings->site_logo;
+        $data['og_image'] = $feature->image ?? $settings->site_logo;
         $data['meta_keywords'] = $feature->meta_keyword ?? $settings->seo_keywords;
 
         $data['feature'] = $feature;
         $data['partners'] = DB::table('partners')->where('status', 1)->orderBy('order_id', 'ASC')->get();
 
         return view('frontend.feature', $data);
-        
+
     }
     public function shop()
     {
@@ -659,12 +659,12 @@ class HomeController extends Controller
             'message' => 'required',
         ]);
 
-        $setting =  Setting::first();
-        
+        $setting = Setting::first();
+
         if ($setting->google_recaptcha3 == '1') {
             $recaptchaResponse = $request->input('g-recaptcha-response');
             $secretKey = $setting->recaptcha_secret_key;
-    
+
             // Verify reCAPTCHA response with Google
             $response = Http::get('https://www.google.com/recaptcha/api/siteverify', [
                 'secret' => $secretKey,
@@ -672,13 +672,13 @@ class HomeController extends Controller
             ]);
             $responseBody = $response->json();
             Log::info('reCAPTCHA API Response:', $responseBody);
-    
+
             // Validate reCAPTCHA success and score
             if (!isset($responseBody['success']) || !$responseBody['success']) {
                 Toastr::error(trans('Google reCAPTCHA verification failed. Please try again.'), 'Error', ["positionClass" => "toast-top-right"]);
                 return back();
             }
-    
+
             if ($responseBody['score'] < 0.3) { // Adjust threshold as needed
                 Toastr::error(trans('Suspicious activity detected. Please try again.'), 'Error', ["positionClass" => "toast-top-right"]);
                 return back();
@@ -834,16 +834,16 @@ class HomeController extends Controller
 
         $card = Card::with('vcardSocials')->where('url_alias', $cardurl)->first();
 
-       
+
 
 
         if (empty($card)) {
             abort(404);
         }
-        
-   
- // Increment total views
- $card->increment('total_view');
+
+
+        // Increment total views
+        $card->increment('total_view');
 
         //check plan validity, if expired then redirect to home page
         // $planValidity = User::where('id', $card->user_id)->first('plan_validity')->plan_validity;
@@ -881,14 +881,23 @@ class HomeController extends Controller
             // DB::table('business_cards')->where('id', $card->id)->increment('total_view', 1);
             // $inserted_id = self::insertHistory($card, "history_card_browsing");
             $products = UserProduct::where('user_id', $card->user_id)
-            ->whereHas('cards', function($query) use ($card) {
-                $query->where('user_card_id', $card->id);
-            })
-            ->get();
-        
+                ->whereHas('cards', function ($query) use ($card) {
+                    $query->where('user_card_id', $card->id);
+                })
+                ->get();
 
-            return view('user.card.preview.template' . $card->template_id, compact('card', 'icons','products'));
+
+            return view('user.card.preview.template' . $card->template_id, compact('card', 'icons', 'products'));
         }
+    }
+
+    public function getProductPreview(Request $request, $id)
+    {
+
+        $product = UserProduct::find($id);
+        // dd($product);
+        
+        return view('user.card.preview.product_preview', compact('product'));
     }
     public function emailVerify()
     {
@@ -904,8 +913,8 @@ class HomeController extends Controller
             $user->verification_code = $verificationCode;
             $user->save();
             $mailData = [
-                'user'=>$user,
-                'supportMail'=>$supportMail,
+                'user' => $user,
+                'supportMail' => $supportMail,
             ];
             Mail::to($user->email)->send(new VerificationEmail($mailData, $verificationCode));
         } catch (\Throwable $th) {

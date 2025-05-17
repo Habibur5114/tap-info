@@ -112,7 +112,8 @@
 
                         <div class="m-4" style="display: flex; justify-content: flex-end; align-items: center;">
                             <h6 style="margin-right: auto;">{{ __('main.my_store') }}</h6>
-                            <button class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">{{ __('main.add_new_product') }}</button>
+                            <button class="btn btn-primary" data-toggle="modal"
+                                data-target="#exampleModal">{{ __('main.add_new_product') }}</button>
                         </div>
 
                         <div class="card-body p-0 table-responsive">
@@ -151,11 +152,11 @@
 
 
                                                     <div class="d-flex flex-wrap">
-                                                        @foreach ($userproducts->cards as  $usercard)
+                                                        @foreach ($userproducts->cards as $usercard)
                                                             <span style="font-size: 14px; margin-right:8px">
                                                                 {{ $usercard->ucard->card_name }}
-                                                                    
-                                                             
+
+
                                                             </span>
                                                         @endforeach
                                                     </div>
@@ -191,7 +192,8 @@
                                                             @else
                                                                 <a class="dropdown-item"
                                                                     href="{{ route('user.userproduct.status', $userproducts->id) }}">
-                                                                    <i class="fa-solid fa-chart-line m-2"></i>{{ __('main.active') }}</a>
+                                                                    <i
+                                                                        class="fa-solid fa-chart-line m-2"></i>{{ __('main.active') }}</a>
                                                             @endif
                                                             <a href="{{ route('user.userproduct.delete', $userproducts->id) }}"
                                                                 id="deleteData" class="dropdown-item"><i
@@ -209,7 +211,8 @@
                                                 <div class="modal-dialog" role="document">
                                                     <div class="modal-content">
                                                         <div class="modal-header">
-                                                            <p class="modal-title" id="exampleModalLongTitle">{{ __('main.product') }}</p>
+                                                            <p class="modal-title" id="exampleModalLongTitle">
+                                                                {{ __('main.product') }}</p>
 
                                                             <button type="button" class="close" data-dismiss="modal"
                                                                 aria-label="Close">
@@ -233,7 +236,8 @@
                                                             <div class="form-group d-flex">
                                                                 <h6 for="">{{ __('main.price') }} : </h6>
                                                                 <label for="" style="margin-left: 167px">
-                                                                   {{ $userproducts->currency?->symbol }} {{ $userproducts->price }}</label>
+                                                                    {{ $userproducts->currency?->symbol }}
+                                                                    {{ $userproducts->price }}</label>
                                                             </div>
 
 
@@ -250,25 +254,28 @@
 
                                                             <div class="form-group d-flex">
                                                                 <h6 for="">{{ __('main.cards') }} : </h6>
-                                                                <label for="" style="margin-left: 167px; margin-right:8px">
+                                                                <label for=""
+                                                                    style="margin-left: 167px; margin-right:8px">
 
 
 
                                                                     <div class="d-flex flex-wrap">
-                                                                        @foreach ($userproducts->cards as  $usercard)
-                                                                <span style="font-size: 14px; margin-right:8px">
-                                                                {{ $usercard->ucard->card_name }}
-                                                                    
-                                                             
-                                                            </span>
-                                                        @endforeach
+                                                                        @foreach ($userproducts->cards as $usercard)
+                                                                            <span
+                                                                                style="font-size: 14px; margin-right:8px">
+                                                                                {{ $usercard->ucard->card_name }}
+
+
+                                                                            </span>
+                                                                        @endforeach
                                                                     </div>
 
 
                                                             </div>
 
                                                             <div class="form-group">
-                                                                <h6 for="">{{ __('main.description') }}:</labe> <br>
+                                                                <h6 for="">{{ __('main.description') }}:</labe>
+                                                                    <br>
                                                                     <label for=""
                                                                         class="mt-2">{{ $userproducts->description }}</label>
                                                             </div>
@@ -291,7 +298,8 @@
                                                 <div class="modal-dialog modal-lg" role="document">
                                                     <div class="modal-content ">
                                                         <div class="modal-header">
-                                                            <h5 class="modal-title" id="exampleModalLabel">{{ __('main.edit_product') }}
+                                                            <h5 class="modal-title" id="exampleModalLabel">
+                                                                {{ __('main.edit_product') }}
                                                             </h5>
                                                             <button type="button" class="close" data-dismiss="modal"
                                                                 aria-label="Close">
@@ -313,10 +321,12 @@
                                                                 <div class="row">
                                                                     <div class="col-lg-6">
                                                                         <div class="form-group">
-                                                                            <label>{{ __('main.name') }}:<span style="color: red">*</span></label>
+                                                                            <label>{{ __('main.name') }}:<span
+                                                                                    style="color: red">*</span></label>
                                                                             <input type="text" class="form-control"
                                                                                 name="name" placeholder="Enter Name"
-                                                                                value="{{ $userproducts->name }}" required>
+                                                                                value="{{ $userproducts->name }}"
+                                                                                required>
 
                                                                             <input type="hidden" class="form-control"
                                                                                 name="id"
@@ -327,7 +337,8 @@
 
                                                                     <div class="col-lg-6">
                                                                         <div class="form-group">
-                                                                            <label>{{ __('main.currency') }}:<span style="color: red">*</span></label>
+                                                                            <label>{{ __('main.currency') }}:<span
+                                                                                    style="color: red">*</span></label>
                                                                             <select class="form-select form-control"
                                                                                 name="currency_id" id="currency_id"
                                                                                 aria-label="Default select example">
@@ -348,16 +359,19 @@
 
                                                                     <div class="col-lg-6">
                                                                         <div class="form-group">
-                                                                            <label>{{ __('main.price') }}:<span style="color: red">*</span></label>
+                                                                            <label>{{ __('main.price') }}:<span
+                                                                                    style="color: red">*</span></label>
                                                                             <input type="number" class="form-control"
                                                                                 name="price" placeholder="Enter Price"
-                                                                                value="{{ $userproducts->price }}" required>
+                                                                                value="{{ $userproducts->price }}"
+                                                                                required>
                                                                         </div>
                                                                     </div>
 
                                                                     <div class="col-lg-6">
                                                                         <div class="form-group">
-                                                                            <label>{{ __('main.image') }}:<span style="color: red">*</span> <a
+                                                                            <label>{{ __('main.image') }}:<span
+                                                                                    style="color: red">*</span> <a
                                                                                     href="{{ asset($userproducts->image) }}"
                                                                                     target="_blank">({{ __('main.old_image') }})</a></label>
                                                                             <input type="file" class="form-control"
@@ -370,7 +384,8 @@
 
                                                                     <div class="col-lg-12">
                                                                         <div class="form-group">
-                                                                            <label>{{ __('main.cards') }}:<span style="color: red">*</span></label>
+                                                                            <label>{{ __('main.cards') }}:<span
+                                                                                    style="color: red">*</span></label>
                                                                             <div class="position-relative mt-2">
                                                                                 <select class="form-select  select2"
                                                                                     name="user_card_id[]" multiple>
@@ -405,6 +420,18 @@
                                                                             <label>{{ __('main.description') }}:</label>
                                                                             <textarea name="description" id="" cols="5" rows="5" class="form-control">{{ $userproducts->description }}</textarea>
                                                                         </div>
+                                                                    </div>
+
+                                                                    <div class="col-lg-12">
+                                                                        <span style="color: #6a04c9"><strong>Note:</strong>
+                                                                            Please ensure that the WhatsApp number
+                                                                            +{{ auth()->user()->dial_code }}
+                                                                            {{ auth()->user()->phone }} (from your
+                                                                            profile) is a whatsapp account for customer
+                                                                            inquiries. Product-related
+                                                                            queries from your store should direct customers
+                                                                            to this WhatsApp
+                                                                            number for support.</span>
                                                                     </div>
                                                                 </div>
                                                         </div>
@@ -458,7 +485,8 @@
                                                 <div class="row">
                                                     <div class="col-lg-6">
                                                         <div class="form-group">
-                                                            <label>{{ __('main.name') }}:<span style="color: red">*</span></label>
+                                                            <label>{{ __('main.name') }}:<span
+                                                                    style="color: red">*</span></label>
                                                             <input type="text" class="form-control" name="name"
                                                                 placeholder="Enter Name" required>
 
@@ -467,10 +495,13 @@
 
                                                     <div class="col-lg-6">
                                                         <div class="form-group">
-                                                            <label>{{ __('main.currency') }}:<span style="color: red">*</span></label>
+                                                            <label>{{ __('main.currency') }}:<span
+                                                                    style="color: red">*</span></label>
                                                             <select class="form-select form-control" name="currency_id"
-                                                                id="currency_id" aria-label="Default select example" required>
-                                                                <option selected disabled>{{ __('main.select_currency') }}</option>
+                                                                id="currency_id" aria-label="Default select example"
+                                                                required>
+                                                                <option selected disabled>{{ __('main.select_currency') }}
+                                                                </option>
                                                                 @foreach ($rows as $row)
                                                                     <option value="{{ $row->id }}">
                                                                         {{ $row->name }}
@@ -482,7 +513,8 @@
 
                                                     <div class="col-lg-6">
                                                         <div class="form-group">
-                                                            <label>{{ __('main.price') }}:<span style="color: red">*</span></label>
+                                                            <label>{{ __('main.price') }}:<span
+                                                                    style="color: red">*</span></label>
                                                             <input type="number" class="form-control" name="price"
                                                                 placeholder="Enter Price" required>
                                                         </div>
@@ -490,8 +522,10 @@
 
                                                     <div class="col-lg-6">
                                                         <div class="form-group">
-                                                            <label>{{ __('main.image') }}:<span style="color: red">*</span></label>
-                                                            <input type="file" class="form-control" name="image" required>
+                                                            <label>{{ __('main.image') }}:<span
+                                                                    style="color: red">*</span></label>
+                                                            <input type="file" class="form-control" name="image"
+                                                                required>
                                                         </div>
                                                     </div>
 
@@ -500,7 +534,8 @@
                                                         <div class="form-group">
 
                                                             <div class="position-relative">
-                                                                <label>{{ __('main.cards') }}:<span style="color: red">*</span></label>
+                                                                <label>{{ __('main.cards') }}:<span
+                                                                        style="color: red">*</span></label>
                                                                 <i class="fa-solid fa-chevron-down"
                                                                     style="position: absolute; right: 15px; top: 50px; z-index: 99; font-size: 12px;"></i>
                                                             </div>
@@ -521,6 +556,15 @@
                                                             <textarea name="description" id="" cols="5" rows="5" class="form-control"></textarea>
                                                         </div>
                                                     </div>
+                                                    <div class="col-lg-12">
+                                                        <span style="color: #6a04c9"><strong>Note:</strong> Please ensure
+                                                            that the WhatsApp number +{{ auth()->user()->dial_code }}
+                                                            {{ auth()->user()->phone }} (from your
+                                                            profile) is a whatsapp account for customer inquiries.
+                                                            Product-related
+                                                            queries from your store should direct customers to this WhatsApp
+                                                            number for support.</span>
+                                                    </div>
 
 
 
@@ -531,7 +575,8 @@
                                         <div class="modal-footer">
                                             <button type="button" class="btn btn-secondary "
                                                 data-dismiss="modal">{{ __('main.close') }}</button>
-                                            <button type="submit" class="btn btn-primary m-2">{{ __('main.save') }}</button>
+                                            <button type="submit"
+                                                class="btn btn-primary m-2">{{ __('main.save') }}</button>
                                         </div>
 
                                         </form>

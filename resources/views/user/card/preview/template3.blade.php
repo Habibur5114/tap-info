@@ -257,6 +257,8 @@
                                 $link = 'tel:' . $field->url;
                             } elseif ($item->type == 'email') {
                                 $link = 'mailto:' . $field->url;
+                            } elseif ($item->type == 'number'){
+                                $link = $item->base_link . '/' . preg_replace('/[^0-9]/', '', $field->url);
                             }
                             // dump($link, $item->type);
                         @endphp
@@ -457,7 +459,7 @@
                             '{{ $product->name }}', 
                             '{{ $product->currency->symbol ?? '$' }} {{ $product->price }}', 
                             'High-quality wireless headphones with noise cancellation and hour battery life. Perfect for music lovers.',
-                            '{{ url()->current() }}',
+                            '{{ route('card.product.preview', $product->id) }}',
                             '{{ asset($product->image) }}'
                         )">
                                     <img src="{{ asset($product->image) }}" class="product-image card-img-top"

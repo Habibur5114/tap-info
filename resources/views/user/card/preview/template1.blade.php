@@ -207,6 +207,7 @@
                     </div>
                 @endif
             </div>
+            {{-- @dd($card->vcardSocials) --}}
             <div class="social_links bg-white">
                 <ul class="m-0 pl-0">
                     @foreach ($card->vcardSocials as $fieldCounter => $field)
@@ -222,8 +223,10 @@
                                 $link = 'tel:' . $field->url;
                             } elseif ($item->type == 'email') {
                                 $link = 'mailto:' . $field->url;
+                            } elseif ($item->type == 'number'){
+                                $link = $item->base_link . '/' . preg_replace('/[^0-9]/', '', $field->url);
                             }
-                            // dump($link, $item->type);
+                            // dump($link, $item->type,$item->base_url);
                         @endphp
                         <li>
                             <a href="{{ $link }}" target="_blank" class="d-flex align-items-center social_item">
@@ -335,13 +338,13 @@
                             </div>
                         </div>
                     </div>
-                    
+
                 </ul>
             </div>
 
 
             {{-- store --}}
-            @if ($card->store_active == 1 && $products->count()>0)
+            @if ($card->store_active == 1 && $products->count() > 0)
                 <div class="container py-2">
                     <div class="section-heading text-center overflow-hidden mb-2">
                         <h4 class="mb-0" style="color: {{ hexToRgba($card->card_color, 0.8) }} !important;"><i
@@ -356,7 +359,7 @@
                             '{{ $product->name }}', 
                             '{{ $product->currency->symbol ?? '$' }} {{ $product->price }}', 
                             'High-quality wireless headphones with noise cancellation and hour battery life. Perfect for music lovers.',
-                            '{{ url()->current() }}',
+                            '{{ route('card.product.preview', $product->id) }}',
                             '{{ asset($product->image) }}'
                         )">
                                     <img src="{{ asset($product->image) }}" class="product-image card-img-top"
