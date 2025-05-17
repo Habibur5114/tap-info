@@ -71,7 +71,7 @@
                             <div
                                 class="dash_card position-relative overflow-hidden bg-white rounded shadow-sm d-flex align-items-center justify-content-between">
                                 <div>
-                                    <h3><a href="{{ route('user.transaction.index') }}" class="stretched-link">$
+                                    <h3><a href="{{ route('user.transaction.index') }}" class="stretched-link">{{getCurrencySymbol()}}
                                             {{ number_format($totalTransaction, 2) }}</a> </h3>
                                     <p>{{ __('main.total_transaction') }}</p>
                                 </div>

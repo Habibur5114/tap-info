@@ -55,7 +55,7 @@
 
                         <div class="small-box">
                             <div class="inner">
-                                <h3>{{ number_format($totalTransaction, 2) }}</h3>
+                                <h3>{{getCurrencySymbol()}} {{ number_format($totalTransaction, 2) }}</h3>
                                 <p>{{ __('main.total_transaction') }}</p>
                             </div>
                             <div class="icon">

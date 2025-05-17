@@ -181,199 +181,199 @@ class ContactController extends Controller
     }
 
 
-    // public function scanBusinessCard(Request $request)
-    // {
-    //     $request->validate([
-    //         'business_card' => 'required|image|mimes:jpeg,png,jpg,webp|max:2048',
-    //     ]);
+    public function scanBusinessCard(Request $request)
+    {
+        $request->validate([
+            'business_card' => 'required|image|mimes:jpeg,png,jpg,webp|max:2048',
+        ]);
 
-    //     $file = $request->file('business_card');
-    //     $fileName = time() . '_' . $file->getClientOriginalName();
-    //     $filePath = public_path('uploads/business_cards/' . $fileName);
+        $file = $request->file('business_card');
+        $fileName = time() . '_' . $file->getClientOriginalName();
+        $filePath = public_path('uploads/business_cards/' . $fileName);
 
-    //     $image = Image::make($file->getRealPath())
-    //         ->greyscale()
-    //         ->contrast(20)
-    //         ->sharpen(15)
-    //         ->resize(1000, null, function ($constraint) {
-    //             $constraint->aspectRatio();
-    //         })
-    //         ->save($filePath);
+        $image = Image::make($file->getRealPath())
+            ->greyscale()
+            ->contrast(20)
+            ->sharpen(15)
+            ->resize(1000, null, function ($constraint) {
+                $constraint->aspectRatio();
+            })
+            ->save($filePath);
 
-    //     $ocr = new TesseractOCR($filePath);
-    //     $text = $ocr->lang('eng')
-    //         ->psm(6)
-    //         ->config('tessedit_char_whitelist', 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@. ')
-    //         ->run();
-    //     // dd($text);
+        $ocr = new TesseractOCR($filePath);
+        $text = $ocr->lang('eng')
+            ->psm(6)
+            ->config('tessedit_char_whitelist', 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@. ')
+            ->run();
+        // dd($text);
 
-    //     list($first_name, $last_name) = $this->extractName($text);
+        list($first_name, $last_name) = $this->extractName($text);
 
-    //     $job_title = $this->extractJobTitle($text);
-    //     $phone = $this->extractPhone($text);
-    //     $email = $this->extractEmail($text);
-    //     $company = $this->extractCompanyName($text);
-    //     $location = $this->extractLocation($text);
-
-
-    //     // dd($first_name, $last_name, $job_title, $phone, $email, $company, $location, $text);
-
-    //     $contact = new UserContacts();
-    //     $contact->user_id = Auth()->user()->id;
-    //     $contact->first_name = $first_name;
-    //     $contact->last_name = $last_name;
-    //     $contact->phone = $phone;
-    //     $contact->email = $email;
-    //     $contact->job_title = $job_title;
-    //     $contact->save();
-
-    //     return redirect()->route('user.contact.view', $contact->id);
-    // }
+        $job_title = $this->extractJobTitle($text);
+        $phone = $this->extractPhone($text);
+        $email = $this->extractEmail($text);
+        $company = $this->extractCompanyName($text);
+        $location = $this->extractLocation($text);
 
 
-    // private function extractName($text)
-    // {
-    //     $first_name = null;
-    //     $last_name = null;
-    //     $lines = array_values(array_filter(preg_split('/\r\n|\r|\n/', $text)));
-    //     foreach ($lines as $index => $line) {
-    //         $line = trim($line);
-    //         if (preg_match('/^[A-Za-z]+(\s[A-Za-z]+)*$/', $line)) {
-    //             if (!$first_name) {
-    //                 $first_name = $line;
-    //             } else if (!$last_name) {
-    //                 $last_name = $line;
-    //                 break;
-    //             }
-    //         }
-    //         if ($index < count($lines) - 1 && !$first_name && !$last_name) {
-    //             $combinedName = trim($line . ' ' . $lines[$index + 1]);
-    //             if (preg_match('/^[A-Za-z]+(\s[A-Za-z]+)*$/', $combinedName)) {
-    //                 $nameParts = explode(' ', $combinedName, 2);
-    //                 $first_name = $nameParts[0];
-    //                 $last_name = $nameParts[1] ?? null;
-    //                 break;
-    //             }
-    //         }
-    //     }
-    //     if (!$last_name && $first_name) {
-    //         $nameParts = explode(' ', $first_name, 2);
-    //         $first_name = $nameParts[0];
-    //         $last_name = $nameParts[1] ?? null;
-    //     }
+        // dd($first_name, $last_name, $job_title, $phone, $email, $company, $location, $text);
 
-    //     return [$first_name, $last_name];
-    // }
+        $contact = new UserContacts();
+        $contact->user_id = Auth()->user()->id;
+        $contact->first_name = $first_name;
+        $contact->last_name = $last_name;
+        $contact->phone = $phone;
+        $contact->email = $email;
+        $contact->job_title = $job_title;
+        $contact->save();
+
+        return redirect()->route('user.contact.view', $contact->id);
+    }
 
 
-    // private function extractJobTitle($text)
-    // {
-    //     $lines = explode("\n", $text);
+    private function extractName($text)
+    {
+        $first_name = null;
+        $last_name = null;
+        $lines = array_values(array_filter(preg_split('/\r\n|\r|\n/', $text)));
+        foreach ($lines as $index => $line) {
+            $line = trim($line);
+            if (preg_match('/^[A-Za-z]+(\s[A-Za-z]+)*$/', $line)) {
+                if (!$first_name) {
+                    $first_name = $line;
+                } else if (!$last_name) {
+                    $last_name = $line;
+                    break;
+                }
+            }
+            if ($index < count($lines) - 1 && !$first_name && !$last_name) {
+                $combinedName = trim($line . ' ' . $lines[$index + 1]);
+                if (preg_match('/^[A-Za-z]+(\s[A-Za-z]+)*$/', $combinedName)) {
+                    $nameParts = explode(' ', $combinedName, 2);
+                    $first_name = $nameParts[0];
+                    $last_name = $nameParts[1] ?? null;
+                    break;
+                }
+            }
+        }
+        if (!$last_name && $first_name) {
+            $nameParts = explode(' ', $first_name, 2);
+            $first_name = $nameParts[0];
+            $last_name = $nameParts[1] ?? null;
+        }
 
-    //     foreach ($lines as $line) {
-    //         if (preg_match('/(Developer|Engineer|Manager|Director|Consultant|Officer|Supervisor|Designer|Architect|Coordinator|Specialist)/i', $line)) {
-    //             $titleParts = preg_split('/( at | in | - |,| @ | R | LTD | Co | Pvt )/i', $line);
-    //             return trim($titleParts[0]);
-    //         }
-    //     }
-
-    //     return '';
-    // }
-
-    // private function extractCompanyName($text)
-    // {
-    //     $lines = explode("\n", $text);
-    //     $companyNames = [];
-
-    //     foreach ($lines as $line) {
-    //         $line = trim($line);
-    //         if (preg_match('/(Inc\.|Ltd\.|Corp\.|Company|LLC|Co\.|Pvt\.|Sdn\.|Group|Associates|Limited|Traders|Holdings|Services|Solutions)/i', $line)) {
-    //             $companyNames[] = $line;
-    //             continue;
-    //         }
-
-    //         if (
-    //             preg_match('/\b([A-Z][a-z]+(?:\s+[A-Z][a-z]+)*)\b/', $line) &&
-    //             !preg_match('/\b[A-Z][a-z]*\s[A-Z][a-z]*\b/', $line) &&
-    //             !preg_match('/(Developer|Engineer|Manager|Director|Consultant|Officer|Supervisor|Designer|Architect|Coordinator|Specialist)/i', $line)
-    //         ) {
-    //             $companyNames[] = $line;
-    //         }
-    //     }
-    //     return !empty($companyNames) ? trim($companyNames[0]) : '';
-    // }
+        return [$first_name, $last_name];
+    }
 
 
-    // private function extractLocation($text)
-    // {
-    //     $lines = explode("\n", $text);
-    //     $location = '';
+    private function extractJobTitle($text)
+    {
+        $lines = explode("\n", $text);
 
-    //     $locationPatterns = [
-    //         '/\d+\s+[A-Za-z0-9\s]+(?:Road|Street|Avenue|Boulevard|Lane|Way|Pkwy|Dr|Ct|Cir|Ter|Pl|Sq|Place|Terrace|Crescent|Highway|Expressway|Parkway)/i', // Common street patterns
-    //         '/\b(?:[A-Z][a-z]*\s?)+,?\s*(?:[A-Z][a-z]*\s?)+,?\s*[A-Z]{2}\s*\d{5}(-\d{4})?\b/',
-    //         '/[A-Z][a-z]+,\s*[A-Z]{2}/',
-    //     ];
+        foreach ($lines as $line) {
+            if (preg_match('/(Developer|Engineer|Manager|Director|Consultant|Officer|Supervisor|Designer|Architect|Coordinator|Specialist)/i', $line)) {
+                $titleParts = preg_split('/( at | in | - |,| @ | R | LTD | Co | Pvt )/i', $line);
+                return trim($titleParts[0]);
+            }
+        }
 
-    //     foreach ($lines as $line) {
-    //         $line = trim($line);
-    //         if (!empty($line)) {
-    //             $location .= ' ' . $line;
-    //         }
-    //         foreach ($locationPatterns as $pattern) {
-    //             if (preg_match($pattern, trim($location), $matches)) {
-    //                 return trim($matches[0]);
-    //             }
-    //         }
-    //     }
+        return '';
+    }
 
-    //     return '';
-    // }
+    private function extractCompanyName($text)
+    {
+        $lines = explode("\n", $text);
+        $companyNames = [];
+
+        foreach ($lines as $line) {
+            $line = trim($line);
+            if (preg_match('/(Inc\.|Ltd\.|Corp\.|Company|LLC|Co\.|Pvt\.|Sdn\.|Group|Associates|Limited|Traders|Holdings|Services|Solutions)/i', $line)) {
+                $companyNames[] = $line;
+                continue;
+            }
+
+            if (
+                preg_match('/\b([A-Z][a-z]+(?:\s+[A-Z][a-z]+)*)\b/', $line) &&
+                !preg_match('/\b[A-Z][a-z]*\s[A-Z][a-z]*\b/', $line) &&
+                !preg_match('/(Developer|Engineer|Manager|Director|Consultant|Officer|Supervisor|Designer|Architect|Coordinator|Specialist)/i', $line)
+            ) {
+                $companyNames[] = $line;
+            }
+        }
+        return !empty($companyNames) ? trim($companyNames[0]) : '';
+    }
 
 
-    // private function extractPhone($text)
-    // {
-    //     preg_match('/(?:\+?\d{1,3}[-.\s]?)?(0?\d{1,4}[-.\s]?\d{3}[-.\s]?\d{3})/', $text, $matches);
+    private function extractLocation($text)
+    {
+        $lines = explode("\n", $text);
+        $location = '';
 
-    //     if (isset($matches[1])) {
-    //         $localNumber = preg_replace('/^(?:\+?\d{1,3}[-.\s]?)?|^0+/', '', $matches[0]);
-    //         return $localNumber;
-    //     }
+        $locationPatterns = [
+            '/\d+\s+[A-Za-z0-9\s]+(?:Road|Street|Avenue|Boulevard|Lane|Way|Pkwy|Dr|Ct|Cir|Ter|Pl|Sq|Place|Terrace|Crescent|Highway|Expressway|Parkway)/i', // Common street patterns
+            '/\b(?:[A-Z][a-z]*\s?)+,?\s*(?:[A-Z][a-z]*\s?)+,?\s*[A-Z]{2}\s*\d{5}(-\d{4})?\b/',
+            '/[A-Z][a-z]+,\s*[A-Z]{2}/',
+        ];
 
-    //     return '';
-    // }
+        foreach ($lines as $line) {
+            $line = trim($line);
+            if (!empty($line)) {
+                $location .= ' ' . $line;
+            }
+            foreach ($locationPatterns as $pattern) {
+                if (preg_match($pattern, trim($location), $matches)) {
+                    return trim($matches[0]);
+                }
+            }
+        }
 
-    // private function extractEmail($text)
-    // {
-    //     preg_match('/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}/', $text, $matches);
-    //     return $matches[0] ?? '';
-    // }
-    // public function getSuggestions(Request $request)
-    // {
-    //     $query = $request->get('q');
-    //     $type = $request->get('type');
+        return '';
+    }
 
-    //     $suggestions = [];
 
-    //     if ($type == 'job_title') {
-    //         $suggestions = UserContacts::select('job_title')
-    //             ->where('user_id', auth()->user()->id)
-    //             ->where('job_title', 'LIKE', "%{$query}%")
-    //             ->groupBy('job_title')
-    //             ->get();
-    //     } elseif ($type == 'company') {
-    //         $suggestions = UserContacts::select('company')
-    //             ->where('user_id', auth()->user()->id)
-    //             ->where('company', 'LIKE', "%{$query}%")
-    //             ->groupBy('company')
-    //             ->get();
-    //     }
+    private function extractPhone($text)
+    {
+        preg_match('/(?:\+?\d{1,3}[-.\s]?)?(0?\d{1,4}[-.\s]?\d{3}[-.\s]?\d{3})/', $text, $matches);
 
-    //     // Format response for Select2
-    //     $results = $suggestions->map(function ($item) use ($type) {
-    //         return ['id' => $item->$type, 'text' => $item->$type];
-    //     });
+        if (isset($matches[1])) {
+            $localNumber = preg_replace('/^(?:\+?\d{1,3}[-.\s]?)?|^0+/', '', $matches[0]);
+            return $localNumber;
+        }
 
-    //     return response()->json(['results' => $results]);
-    // }
+        return '';
+    }
+
+    private function extractEmail($text)
+    {
+        preg_match('/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}/', $text, $matches);
+        return $matches[0] ?? '';
+    }
+    public function getSuggestions(Request $request)
+    {
+        $query = $request->get('q');
+        $type = $request->get('type');
+
+        $suggestions = [];
+
+        if ($type == 'job_title') {
+            $suggestions = UserContacts::select('job_title')
+                ->where('user_id', auth()->user()->id)
+                ->where('job_title', 'LIKE', "%{$query}%")
+                ->groupBy('job_title')
+                ->get();
+        } elseif ($type == 'company') {
+            $suggestions = UserContacts::select('company')
+                ->where('user_id', auth()->user()->id)
+                ->where('company', 'LIKE', "%{$query}%")
+                ->groupBy('company')
+                ->get();
+        }
+
+        // Format response for Select2
+        $results = $suggestions->map(function ($item) use ($type) {
+            return ['id' => $item->$type, 'text' => $item->$type];
+        });
+
+        return response()->json(['results' => $results]);
+    }
 }
