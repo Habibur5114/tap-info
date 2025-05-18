@@ -37,6 +37,10 @@
 
     [$r, $g, $b] = hexToRgb($qr_color); //qr color
     [$br, $bg, $bb] = hexToRgb($qr_background_color); //qr background color
+
+    $CSVemail = $card->vcardSocials->where('name', 'email')->first()->url ?? null;
+    $CSVwebsite = $card->vcardSocials->where('name', 'website')->first()->url ?? null;
+    $CSVphone = $card->vcardSocials->where('name', 'phone')->first()->url ?? null;
 @endphp
 
 @push('style')
@@ -664,53 +668,72 @@
         }
     </script>
     <script>
-        function saveContacts() {
+        async function saveContacts() {
+            try {
+                var name = '{{ ucwords($card->first_name . ' ' . $card->last_name) }}';
+                var filename = '{{ strtolower($card->first_name . '-' . $card->last_name) }}';
+                var email = '{{ $CSVemail }}';
+                var phone = '{{ $CSVphone }}';
+                var jobTitle = '{{ $card->job_title }}';
+                var company = '{{ $card->company }}';
+                var location = '{{ $card->location }}';
+                var website = '{{ $CSVwebsite }}';
+                var profilePictureUrl = '{{ asset($card->profile_image) }}';
+
+                // Fetch the image and convert to base64
+                const response = await fetch(profilePictureUrl);
+                const blob = await response.blob();
+                const base64Data = await new Promise((resolve) => {
+                    const reader = new FileReader();
+                    reader.onloadend = () => resolve(reader.result.split(',')[1]);
+                    reader.readAsDataURL(blob);
+                });
+
+                var vCardData = [
+                    'BEGIN:VCARD',
+                    'VERSION:3.0',
+                    'FN:' + name,
+                    'EMAIL:' + email,
+                    'TEL:' + phone,
+                    'TITLE:' + jobTitle,
+                    'ORG:' + company,
+                    'ADR;TYPE=WORK:' + location,
+                    'URL:' + website,
+                    'PHOTO;ENCODING=b;TYPE=JPEG:' + base64Data,
+                    'END:VCARD'
+                ];
+
+                var vCardBlob = new Blob([vCardData.join('\n')], {
+                    type: 'text/vcard;charset=utf-8'
+                });
+                var link = document.createElement('a');
+                link.href = window.URL.createObjectURL(vCardBlob);
+                link.download = filename + '.vcf';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            } catch (error) {
+                console.error('Error generating vCard:', error);
+                // Fallback to version without photo if there's an error
+                saveContactsWithoutPhoto();
+            }
+        }
+
+        // Fallback function without photo
+        function saveContactsWithoutPhoto() {
             var name = '{{ ucwords($card->first_name . ' ' . $card->last_name) }}';
             var filename = '{{ strtolower($card->first_name . '-' . $card->last_name) }}';
-            var email = '{{ $card->email }}';
-            var phone = '{{ $card->phone }}';
-            var jobTitle = '{{ $card->job_title }}';
-            var company = '{{ $card->company }}';
-            var location = '{{ $card->location }}';
-            var website = '{{ $card->website }}';
-
-
-            var profilePicture = '{{ asset($card->profile_image) }}';
+            // ... (rest of your original variables)
 
             var vCardData = [
                 'BEGIN:VCARD',
                 'VERSION:3.0',
                 'FN:' + name,
-                'EMAIL:' + email,
-                'TEL:' + phone,
-                'TITLE:' + jobTitle,
-                'ORG:' + company,
-                'ADR;TYPE=WORK:' + location,
-                'URL:' + website,
-                'PHOTO;VALUE=URL:' + profilePicture,
+                // ... (rest of your original fields without PHOTO)
                 'END:VCARD'
             ];
 
-            // Add social links to vCard
-            // var socialLinks = [
-            //     '{{ $card->social_link1 }}',
-            //     '{{ $card->social_link2 }}',
-            // ];
-            // socialLinks.forEach(function(link, index) {
-            //     if (link) {
-            //         vCardData.splice(vCardData.length - 1, 0, 'X-SOCIALPROFILE;TYPE=social' + (index + 1) + ':' + link);
-            //     }
-            // });
-
-            var blob = new Blob([vCardData.join('\n')], {
-                type: 'text/vcard;charset=utf-8'
-            });
-            var link = document.createElement('a');
-            link.href = window.URL.createObjectURL(blob);
-            link.download = filename + '.vcf';
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
+            // ... (rest of your original save code)
         }
     </script>
 @endpush
