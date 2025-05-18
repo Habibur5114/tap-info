@@ -257,12 +257,12 @@
                                 <div class="">
                                     <nav>
                                         <div class="nav nav-tabs border-0" id="nav-tab" role="tablist">
-                                            <button class="nav-link active py-3 " id="nav-share-info-tab" data-toggle="tab"
+                                            <button class="nav-link py-3 {{request('active_tab')=='settings' ? '':'active'}}" id="nav-share-info-tab" data-toggle="tab"
                                                 data-target="#nav-share-info" type="button" role="tab"
                                                 aria-controls="nav-share-info" aria-selected="true">
                                                 {{ __('main.share') }}
                                             </button>
-                                            <button class="nav-link py-3" id="nav-setting-tab" data-toggle="tab"
+                                            <button class="nav-link py-3 {{request('active_tab')=='settings' ? 'active':''}}" id="nav-setting-tab" data-toggle="tab"
                                                 data-target="#nav-setting" type="button" role="tab"
                                                 aria-controls="nav-setting" aria-selected="false">
                                                 {{ __('main.settings') }}
@@ -342,7 +342,7 @@
                                                 </svg>
                                             </button>
                                             <div class="dropdown-menu dropdown-menu-right">
-                                                <button type="button" class="dropdown-item">
+                                                <button type="button" class="dropdown-item" id="downloadQrCodeButton">
                                                     <img class="mr-2"
                                                         src="{{ asset('assets/images/icons/download.svg') }}"
                                                         alt="Download">
@@ -381,7 +381,7 @@
                                                         <span class="inquery_badge">{{ $inquiryCount }}</span>
                                                     @endif
                                                 </a>
-                                                <a href="#" class="dropdown-item">
+                                                <a href="{{ route('user.card.edit', $card->url_alias) }}" class="dropdown-item @if ($card->status == 0) disabled-link @endif">
                                                     <svg class="mr-2" xmlns="http://www.w3.org/2000/svg" width="16"
                                                         height="16" viewBox="0 0 24 24" fill="none"
                                                         stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -406,7 +406,7 @@
                                 <div class="tab-content" id="nav-tabContent">
 
                                     {{-- share --}}
-                                    <div class="tab-pane fade show active p-4" id="nav-share-info" role="tabpanel"
+                                    <div class="tab-pane fade p-4 {{request('active_tab')=='settings' ? '':'show active'}}" id="nav-share-info" role="tabpanel"
                                         aria-labelledby="nav-share-info-tab">
 
                                         <div class="card_analytics mb-4">
@@ -795,7 +795,7 @@
                                     </div>
 
                                     {{-- setting --}}
-                                    <div class="tab-pane fade" id="nav-setting" role="tabpanel"
+                                    <div class="tab-pane fade {{request('active_tab')=='settings' ? 'show active':''}}" id="nav-setting" role="tabpanel"
                                         aria-labelledby="nav-setting-tab">
                                         <div class="p-4">
                                             <div class="pb-3">
@@ -804,7 +804,7 @@
                                                     {{ __('main.edit_the_details_of_this_card') }}.</p>
                                                 <hr class="divider mt-4">
                                             </div>
-                                            <form action="{{ route('user.card.cardSettings.update', $card->url_alias) }}"
+                                            <form action="{{ route('user.card.cardSettings.update', ['slug'=>$card->url_alias,'active_tab'=>'settings']) }}"
                                                 method="post" id="card_name_settings form">
                                                 @csrf
                                                 <div class="py-3">

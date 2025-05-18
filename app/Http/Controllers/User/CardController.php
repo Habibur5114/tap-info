@@ -505,7 +505,7 @@ class CardController extends Controller
 
     public function cardSettingsUpdate(Request $request, $slug)
     {
-        // dd($request->all());
+        // dd($request->all(),$slug);
         $card = Card::where('url_alias', $slug)->first();
 
         if (!$card) {
@@ -532,7 +532,11 @@ class CardController extends Controller
             $card->save();
 
             Toastr::success(__('main.card_update_successfully'), __('Success'), ["positionClass" => "toast-top-right"]);
-            return redirect()->route('user.card.index');
+            if ($request->active_tab == 'settings') {
+                return redirect()->route('user.card.cardSettings', ['slug' => $card->url_alias, 'active_tab' => 'settings']);
+            } else {
+                return redirect()->route('user.card.index');
+            }
 
         } catch (\Throwable $th) {
             //throw $th;

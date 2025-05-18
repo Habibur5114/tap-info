@@ -207,7 +207,6 @@
                     </div>
                 @endif
             </div>
-            {{-- @dd($card->vcardSocials) --}}
             <div class="social_links bg-white">
                 <ul class="m-0 pl-0">
                     @foreach ($card->vcardSocials as $fieldCounter => $field)
@@ -223,7 +222,7 @@
                                 $link = 'tel:' . $field->url;
                             } elseif ($item->type == 'email') {
                                 $link = 'mailto:' . $field->url;
-                            } elseif ($item->type == 'number'){
+                            } elseif ($item->type == 'number') {
                                 $link = $item->base_link . '/' . preg_replace('/[^0-9]/', '', $field->url);
                             }
                             // dump($link, $item->type,$item->base_url);
@@ -241,7 +240,7 @@
                                     @elseif($item->type == 'link')
                                         <span>{{ $field->display_text }}</span>
                                     @else
-                                        <span>{{ $field->url }}</span>
+                                        <span>{{  $field->name ?? $field->url }}</span>
                                     @endif
                                     @if ($item->label_type == 'dropdown' && $field->display_text)
                                         @if ($item->type == 'phone')
@@ -481,23 +480,40 @@
 
         <div class="fixed-bottom z-3">
             {{-- card button --}}
-            <div class="text-center mt-4 mb-4">
-                <button class="card_btn btn btn-primary text-uppercase">
-                    <svg viewBox="0 0 24 24" width="20" height="20" focusable="false"
-                        class="chakra-icon css-1f73ss7" aria-hidden="true">
-                        <path
-                            d="M7 4.25C7 3.69772 7.44772 3.25 8 3.25C8.55228 3.25 9 3.69772 9 4.25V6.25C9 6.80228 8.55228 7.25 8 7.25C7.44772 7.25 7 6.80228 7 6.25V4.25Z"
-                            fill="currentColor"></path>
-                        <path clip-rule="evenodd"
-                            d="M6.5 5.75V6.25C6.5 7.07843 7.17157 7.75 8 7.75C8.82843 7.75 9.5 7.07843 9.5 6.25V5.75H14.5V6.25C14.5 7.07843 15.1716 7.75 16 7.75C16.8284 7.75 17.5 7.07843 17.5 6.25V5.75H20C21.1046 5.75 22 6.64543 22 7.75V18.75C22 19.8546 21.1046 20.75 20 20.75H4C2.89543 20.75 2 19.8546 2 18.75V7.75C2 6.64543 2.89543 5.75 4 5.75H6.5ZM5.99984 11.75C5.99984 10.6454 6.89527 9.75 7.99984 9.75C9.10441 9.75 9.99984 10.6454 9.99984 11.75C9.99984 12.8546 9.10441 13.75 7.99984 13.75C6.89527 13.75 5.99984 12.8546 5.99984 11.75ZM19.4998 11.75C19.776 11.75 19.9998 11.9739 19.9998 12.25C19.9998 12.5261 19.776 12.75 19.4998 12.75H14.4998C14.2237 12.75 13.9998 12.5261 13.9998 12.25C13.9998 11.9739 14.2237 11.75 14.4998 11.75H19.4998ZM19.4998 13.75C19.776 13.75 19.9998 13.9739 19.9998 14.25C19.9998 14.5261 19.776 14.75 19.4998 14.75H14.4998C14.2237 14.75 13.9998 14.5261 13.9998 14.25C13.9998 13.9739 14.2237 13.75 14.4998 13.75H19.4998ZM19.9998 16.25C19.9998 15.9739 19.776 15.75 19.4998 15.75H14.4998C14.2237 15.75 13.9998 15.9739 13.9998 16.25C13.9998 16.5261 14.2237 16.75 14.4998 16.75H19.4998C19.776 16.75 19.9998 16.5261 19.9998 16.25ZM7.99984 14.25C9.86732 14.25 11.4359 15.5298 11.8764 17.2601C12.0127 17.7953 11.5521 18.25 10.9998 18.25H4.99984C4.44755 18.25 3.98701 17.7953 4.12326 17.2601C4.56378 15.5298 6.13236 14.25 7.99984 14.25Z"
-                            fill="currentColor" fill-rule="evenodd"></path>
-                        <path
-                            d="M16 3.25C15.4477 3.25 15 3.69772 15 4.25V6.25C15 6.80228 15.4477 7.25 16 7.25C16.5523 7.25 17 6.80228 17 6.25V4.25C17 3.69772 16.5523 3.25 16 3.25Z"
-                            fill="currentColor"></path>
-                    </svg>
-                    This is your Card
-                </button>
-            </div>
+            @if (@$card->user_id == @auth()->user()->id)
+                <div class="text-center mt-4 mb-4">
+                    <button class="card_btn btn btn-primary text-uppercase">
+                        <svg viewBox="0 0 24 24" width="20" height="20" focusable="false"
+                            class="chakra-icon css-1f73ss7" aria-hidden="true">
+                            <path
+                                d="M7 4.25C7 3.69772 7.44772 3.25 8 3.25C8.55228 3.25 9 3.69772 9 4.25V6.25C9 6.80228 8.55228 7.25 8 7.25C7.44772 7.25 7 6.80228 7 6.25V4.25Z"
+                                fill="currentColor"></path>
+                            <path clip-rule="evenodd"
+                                d="M6.5 5.75V6.25C6.5 7.07843 7.17157 7.75 8 7.75C8.82843 7.75 9.5 7.07843 9.5 6.25V5.75H14.5V6.25C14.5 7.07843 15.1716 7.75 16 7.75C16.8284 7.75 17.5 7.07843 17.5 6.25V5.75H20C21.1046 5.75 22 6.64543 22 7.75V18.75C22 19.8546 21.1046 20.75 20 20.75H4C2.89543 20.75 2 19.8546 2 18.75V7.75C2 6.64543 2.89543 5.75 4 5.75H6.5ZM5.99984 11.75C5.99984 10.6454 6.89527 9.75 7.99984 9.75C9.10441 9.75 9.99984 10.6454 9.99984 11.75C9.99984 12.8546 9.10441 13.75 7.99984 13.75C6.89527 13.75 5.99984 12.8546 5.99984 11.75ZM19.4998 11.75C19.776 11.75 19.9998 11.9739 19.9998 12.25C19.9998 12.5261 19.776 12.75 19.4998 12.75H14.4998C14.2237 12.75 13.9998 12.5261 13.9998 12.25C13.9998 11.9739 14.2237 11.75 14.4998 11.75H19.4998ZM19.4998 13.75C19.776 13.75 19.9998 13.9739 19.9998 14.25C19.9998 14.5261 19.776 14.75 19.4998 14.75H14.4998C14.2237 14.75 13.9998 14.5261 13.9998 14.25C13.9998 13.9739 14.2237 13.75 14.4998 13.75H19.4998ZM19.9998 16.25C19.9998 15.9739 19.776 15.75 19.4998 15.75H14.4998C14.2237 15.75 13.9998 15.9739 13.9998 16.25C13.9998 16.5261 14.2237 16.75 14.4998 16.75H19.4998C19.776 16.75 19.9998 16.5261 19.9998 16.25ZM7.99984 14.25C9.86732 14.25 11.4359 15.5298 11.8764 17.2601C12.0127 17.7953 11.5521 18.25 10.9998 18.25H4.99984C4.44755 18.25 3.98701 17.7953 4.12326 17.2601C4.56378 15.5298 6.13236 14.25 7.99984 14.25Z"
+                                fill="currentColor" fill-rule="evenodd"></path>
+                            <path
+                                d="M16 3.25C15.4477 3.25 15 3.69772 15 4.25V6.25C15 6.80228 15.4477 7.25 16 7.25C16.5523 7.25 17 6.80228 17 6.25V4.25C17 3.69772 16.5523 3.25 16 3.25Z"
+                                fill="currentColor"></path>
+                        </svg>
+                        This is your Card
+                    </button>
+                </div>
+            @else
+                <div class="text-center mt-4 mb-4">
+                    <button class="card_btn btn btn-primary text-uppercase" onclick="saveContacts()">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" class="icon-tabler icons-tabler-outline icon-tabler-download">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                            <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2" />
+                            <path d="M7 11l5 5l5 -5" />
+                            <path d="M12 4l0 12" />
+                        </svg>
+                        Save Contact
+                    </button>
+                </div>
+            @endif
+
 
             <div class="text-center">
                 <a href="{{ route('user.card.index') }}" class="site_link" target="_blank">Digital business card from
@@ -548,6 +564,56 @@
 
             // Open in new tab
             window.open(whatsappUrl, '_blank');
+        }
+    </script>
+    <script>
+        function saveContacts() {
+            var name = '{{ ucwords($card->first_name . ' ' . $card->last_name) }}';
+            var filename = '{{ strtolower($card->first_name . '-' . $card->last_name) }}';
+            var email = '{{ $card->email }}';
+            var phone = '{{ $card->phone }}';
+            var jobTitle = '{{ $card->job_title }}';
+            var company = '{{ $card->company }}';
+            var location = '{{ $card->location }}';
+            var website = '{{ $card->website }}';
+
+
+            var profilePicture = '{{ asset($card->profile_image) }}';
+
+            var vCardData = [
+                'BEGIN:VCARD',
+                'VERSION:3.0',
+                'FN:' + name,
+                'EMAIL:' + email,
+                'TEL:' + phone,
+                'TITLE:' + jobTitle,
+                'ORG:' + company,
+                'ADR;TYPE=WORK:' + location,
+                'URL:' + website,
+                'PHOTO;VALUE=URL:' + profilePicture,
+                'END:VCARD'
+            ];
+
+            // Add social links to vCard
+            // var socialLinks = [
+            //     '{{ $card->social_link1 }}',
+            //     '{{ $card->social_link2 }}',
+            // ];
+            // socialLinks.forEach(function(link, index) {
+            //     if (link) {
+            //         vCardData.splice(vCardData.length - 1, 0, 'X-SOCIALPROFILE;TYPE=social' + (index + 1) + ':' + link);
+            //     }
+            // });
+
+            var blob = new Blob([vCardData.join('\n')], {
+                type: 'text/vcard;charset=utf-8'
+            });
+            var link = document.createElement('a');
+            link.href = window.URL.createObjectURL(blob);
+            link.download = filename + '.vcf';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
         }
     </script>
 

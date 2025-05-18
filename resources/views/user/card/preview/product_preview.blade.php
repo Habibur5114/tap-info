@@ -1,19 +1,41 @@
-@extends('user.card.preview.app')
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 
-@section('title')
-    Product Details ({{ $product->name }})
-@endsection
+<head>
+    <title>Product Details</title>
 
-@section('meta')
+    <!-- Primary Meta Tags -->
     <meta name="description" content="{{ $product->description }}">
     <meta name="keywords" content="{{ $product->name }}">
-    <!-- Open Graph / Social Media Meta Tags (optional but recommended) -->
+
+    <!-- Open Graph / Facebook / WhatsApp Meta Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ url()->current() }}">
     <meta property="og:title" content="{{ $product->name }}">
     <meta property="og:description" content="{{ $product->description }}">
-    <meta property="og:image" content="{{ asset($product->image) }}" />
-@endsection
+    <meta property="og:image" content="{{ asset($product->image) }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
 
-@push('style')
+    <!-- Twitter Meta Tags (optional) -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ $product->name }}">
+    <meta name="twitter:description" content="{{ $product->description }}">
+    <meta name="twitter:image" content="{{ asset($product->image) }}">
+
+    {{-- style  --}}
+    <!-- favicon -->
+    <link rel="icon" href="{{ asset($setting->favicon) }}">
+    <!-- google fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <!-- css -->
+    <link rel="stylesheet" href="{{ asset('assets/css/bootstrap.min.css') }}">
+    {{-- toastr style  --}}
+    <link rel="stylesheet" href="{{ asset('massage/toastr/toastr.css') }}">
     <style>
         .social_links .social_item:hover {
             background: {{ hexToRgba($product->card_color, 0.2) }};
@@ -94,8 +116,12 @@
         }
     </style>
     <link rel="stylesheet" href="{{ asset('assets/css/card_preview.css') }}">
-@endpush
-@section('content')
+
+</head>
+
+<body style="background-color:#fafafa;">
+
+
     <div class="row justify-content-center">
         <div class=" col-md-6">
             {{-- <div class="card_preview m-3 overflow-hidden"> --}}
@@ -112,8 +138,9 @@
                                 alt="Premium Headphones">
                             <div class="card-body p-4">
                                 <div class="d-flex">
-                                    <h5 class="card-title product-title">{{ $product->name }}</h5> 
-                                    <p class="product-price h5"> <span class="ms-2">-</span> {{ $product->currency->symbol ?? '$' }}
+                                    <h5 class="card-title product-title">{{ $product->name }}</h5>
+                                    <p class="product-price h5"> <span class="ms-2">-</span>
+                                        {{ $product->currency->symbol ?? '$' }}
                                         {{ $product->price }}</p>
                                 </div>
                                 <p class="card-text product-details">{{ $product->description }}</p>
@@ -126,4 +153,10 @@
             {{-- </div> --}}
         </div>
     </div>
-@endsection
+
+    {{-- javascript  --}}
+    <script src="{{ asset('assets/js/jquery.min.js') }}"></script>
+    <script src="{{ asset('assets/js/bootstrap.min.js') }}"></script>
+</body>
+
+</html>

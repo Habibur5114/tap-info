@@ -36,7 +36,7 @@ class UserProductController extends Controller
             'name' => 'required',
             'currency_id' => 'required',
             'user_card_id' => 'required',
-            'description' => 'nullable|max:500',
+            'description' => 'nullable|max:1000',
         ]);
 
         $authUserId = Auth::id();
