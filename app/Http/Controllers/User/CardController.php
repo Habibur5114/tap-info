@@ -105,6 +105,7 @@ class CardController extends Controller
             'pronouns' => 'nullable',
             'title' => 'nullable',
             'department' => 'nullable',
+            'location' => 'nullable',
             'company' => 'nullable',
             'headline' => 'nullable',
         ]);
@@ -178,6 +179,7 @@ class CardController extends Controller
             'pronouns',
             'title',
             'department',
+            'location',
             'company',
             'headline'
         ]);
@@ -250,6 +252,7 @@ class CardController extends Controller
             $card->pronouns = $cardinfo['pronouns'] ?? '';
             $card->company = $cardinfo['company'] ?? '';
             $card->department = $cardinfo['department'] ?? '';
+            $card->location = $cardinfo['location'] ?? '';
             $card->job_title = $cardinfo['title'] ?? '';
             $card->headline = $cardinfo['headline'] ?? '';
             $card->status = 1;
@@ -639,6 +642,12 @@ class CardController extends Controller
                 $card->department = $cardinfo['department'];
             } else {
                 $card->department = $request->department;
+            }
+
+            if (!empty($cardinfo['location'])) {
+                $card->location = $cardinfo['location'];
+            } else {
+                $card->location = $request->location;
             }
 
             if (!empty($cardinfo['title'])) {

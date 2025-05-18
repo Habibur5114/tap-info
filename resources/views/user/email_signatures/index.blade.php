@@ -495,7 +495,7 @@
                                 </div> --}}
                                 <div class="form-check p-0">
                                     <input class="form-check-input d-none" type="radio" name="card[]"
-                                        id="mini_card_{{ $key }}" @if ($loop->first) checked @endif>
+                                        id="mini_card_{{ $key }}" @if (request('active_card_id') == $card->id) checked @elseif($loop->first) checked @endif>
                                     <label class="form-check-label" for="mini_card_{{ $key }}">
                                         <div class="mini-card {{ $card->profile_image == null ? 'personal' : '' }}">
                                             <div class="media {{ $card->template_id == '2' ? 'card_shape2' : '' }}">
@@ -1880,7 +1880,9 @@
             }
 
             // Set default values from the first mini-card if available
-            var firstCard = $('.mini-card').first();
+            // var firstCard = $('.mini-card').first();
+            var firstCard = $('input[name="card[]"]:checked').siblings('label').find('.mini-card');
+
             if (firstCard.length) {
                 updateCardInfo(firstCard);
                 firstCard.addClass('active'); // Mark the first card as active by default

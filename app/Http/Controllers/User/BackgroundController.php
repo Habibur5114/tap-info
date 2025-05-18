@@ -9,8 +9,9 @@ use Illuminate\Http\Request;
 
 class BackgroundController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
+        // dd($request->all());
         $title = __('main.backgrounds');
         $cards = Card::where('user_id' , auth()->user()->id)->orderBy('id', 'desc')->get();
         $categories = BackgroundCategory::with(['backgroundImages' => function ($query) {

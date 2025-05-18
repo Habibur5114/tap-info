@@ -62,6 +62,7 @@
                 <h5 class="preview__title" id="preview_title">{{isset($cardInfo['title']) ? $cardInfo['title'] : $card->job_title}}</h5>
                 <h4 class="preview__department" id="preview_department">{{isset($cardInfo['department']) ? $cardInfo['department'] : $card->department}}</h4>
                 <h6 class="preview__company" id="preview_company"><em>{{isset($cardInfo['company']) ? $cardInfo['company'] : $card->company}}</em></h6>
+                <h6 class="preview__location" id="preview_location"><em>{{isset($cardInfo['location']) ? $cardInfo['location'] : $card->location}}</em></h6>
             </div>
             <div class="mb-2">
                 <div class="headline preview__headline mb-4" id="preview_headline">

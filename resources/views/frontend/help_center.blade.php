@@ -65,11 +65,11 @@
         <div class="hero-inner"></div>
 
         <div class="search_form">
-            <form action="#" method="POST">
+            <form action="{{ route('frontend.help.center') }}" method="GET"> <!-- Only GET -->
                 <div class="input-group">
-                    <input type="text" name="search" id="search" placeholder="{{__('main.search')}}" required
+                    <input type="text" name="search" id="search" value="{{request('search')}}" placeholder="{{ __('main.search') }}" required
                         class="form-control">
-                    <button type="submit" class="btn btn-primary">{{__('main.search')}}</button>
+                    <button type="submit" class="btn btn-primary">{{ __('main.search') }}</button>
                 </div>
             </form>
         </div>
@@ -96,7 +96,7 @@
                             </div>
                         </div>
                     @empty
-                        <p class="text-center">{{__('main.‍no_data_found')}}</p>
+                        <p class="text-center">{{ __('main.no_data_found') }}</p>
                     @endforelse
 
 

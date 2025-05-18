@@ -2,9 +2,7 @@
     <div class="card_preview bg-white">
         <div class="position-relative">
             <div class="cover_photo sleek_cover_photo"
-                @if (!$card->cover_image)
-                    style="height: 315px; background: {{$card->card_color}}"
-                @endif>
+                @if (!$card->cover_image) style="height: 315px; background: {{ $card->card_color }}" @endif>
                 @if ($card->cover_image)
                     <img src="{{ asset($card->cover_image) }}" class="cover_img_src img-fluid w-100" alt="Cover">
                 @endif
@@ -14,11 +12,9 @@
         <div class="profile_info sleek_profile_info shadow-sm">
             <div class="logo sleek_card_logo mb-3 position-relative">
                 @if ($card->profile_image)
-                    <img src="{{asset($card->profile_image)}}" class="img-fluid profile_img_src"
-                        alt="User name">
+                    <img src="{{ asset($card->profile_image) }}" class="img-fluid profile_img_src" alt="User name">
                 @else
-                    <img src="{{asset('assets/images/user.jpg')}}" class="img-fluid"
-                        alt="User name">
+                    <img src="{{ asset('assets/images/user.jpg') }}" class="img-fluid" alt="User name">
                 @endif
                 {{-- <img src="{{ asset('assets/images/user.jpg') }}" class="profile_img_src img-fluid" alt="User name"> --}}
             </div>
@@ -30,7 +26,7 @@
                     {{ isset($card->last_name) ? $card->last_name : '' }}
                     {{ isset($card->suffix) ? $card->suffix : '' }}
 
-                    @if(isset($card->maiden_name))
+                    @if (isset($card->maiden_name))
                         ({{ $card->maiden_name }})
                     @endif
 
@@ -38,17 +34,24 @@
                         <small>{{ isset($card->accreditations) ? $card->accreditations : '' }}</small>
                     @endif
                 </h2>
-                <h5 class="preview__title" id="preview_title">{{isset($card->job_title) ? $card->job_title : ''}}</h5>
-                <h4 class="preview__department" id="preview_department">{{isset($card->department) ? $card->department : ''}}</h4>
-                <h6 class="preview__company" id="preview_company"><em>{{isset($card->company) ? $card->company : ''}}</em></h6>
+                <h5 class="preview__title" id="preview_title">{{ isset($card->job_title) ? $card->job_title : '' }}
+                </h5>
+                <h4 class="preview__department" id="preview_department">
+                    {{ isset($card->department) ? $card->department : '' }}</h4>
+                <h6 class="preview__company" id="preview_company">
+                    <em>{{ isset($card->company) ? $card->company : '' }}</em>
+                </h6>
+                <h6 class="preview__location" id="preview_location">
+                    <em>{{ isset($card->location) ? $card->location : '' }}</em>
+                </h6>
             </div>
         </div>
         <div class="p-3" style="padding-top: 0px !important;">
             <div class="mb-2">
                 <div class="headline mb-4 preview__headline" id="preview_headline">
-                    {{isset($card->headline) ? $card->headline : ''}}
+                    {{ isset($card->headline) ? $card->headline : '' }}
                 </div>
-                @if(isset($card->pronouns) || isset($card->preferred_name))
+                @if (isset($card->pronouns) || isset($card->preferred_name))
                     <div class="goes_by_info">
                         <div>
                             <div class="preview__goes__by d-inline">
@@ -60,10 +63,11 @@
                                 </svg>
                                 <span class="goes_by">Goes by</span>
                             </div>
-                            <span class="preferred_name preview__preferred__name" id="preview_preferred_name">{{isset($card->preferred_name) ? $card->preferred_name : ''}}</span>
+                            <span class="preferred_name preview__preferred__name"
+                                id="preview_preferred_name">{{ isset($card->preferred_name) ? $card->preferred_name : '' }}</span>
                             <span class="pronouns_name preview__pronouns__name" id="preview_pronouns_name">
                                 <em>
-                                    @if(isset($card->pronouns))
+                                    @if (isset($card->pronouns))
                                         ({{ $card->pronouns }})
                                     @endif
                                 </em>
@@ -75,47 +79,54 @@
         </div>
         <div class="social_links bg-white">
             <ul class="m-0 pl-0">
-                @foreach($card->vcardSocials as $fieldCounter => $field)
-                @php
-                    $id = $field->social_field_id;
-                    $item = DB::table('fields_inputs')->where('id', $id)->first();
-                    $link ='';
-                    if($item->type == 'link' || $item->type == 'username'){
-                        $link = $field->url;
-                    }elseif ($item->type == 'pdf') {
-                        $link = asset($field->url);
-                    }elseif ($item->type == 'phone') {
-                        $link = 'tel:' . $field->url;
-                    }elseif ($item->type == 'email') {
-                        $link = 'mailto:' . $field->url;
-                    }
-                    // dump($link, $item->type);
-                @endphp
-                    <li id="social_link_{{$fieldCounter}}" data-fieldcounter={{$fieldCounter}} data-id={{$field->social_field_id}}>
-                        <a href="{{$link}}"
-                                @if($item->type == 'note' || $item->type == 'date')
-                                    onclick="copyToClipboard('{{ addslashes($field['url']) }}'); return false;"
-                                @endif
-                                @if (in_array($item->type, ['link', 'email', 'number', 'username'])) target="_blank" @endif
-                           class="d-flex align-items-center">
+                @foreach ($card->vcardSocials as $fieldCounter => $field)
+                    @php
+                        $id = $field->social_field_id;
+                        $item = DB::table('fields_inputs')->where('id', $id)->first();
+                        $link = '';
+                        if ($item->type == 'link' || $item->type == 'username') {
+                            $link = $field->url;
+                        } elseif ($item->type == 'pdf') {
+                            $link = asset($field->url);
+                        } elseif ($item->type == 'phone') {
+                            $link = 'tel:' . $field->url;
+                        } elseif ($item->type == 'email') {
+                            $link = 'mailto:' . $field->url;
+                        } elseif ($item->type == 'number') {
+                            $link = $item->base_link . '/' . preg_replace('/[^0-9]/', '', $field->url);
+                        }
+                        // dump($link, $item->type);
+                    @endphp
+                    <li id="social_link_{{ $fieldCounter }}" data-fieldcounter={{ $fieldCounter }}
+                        data-id={{ $field->social_field_id }}>
+                        <a href="{{ $link }}"
+                            @if ($item->type == 'note' || $item->type == 'date') onclick="copyToClipboard('{{ addslashes($field['url']) }}'); return false;" @endif
+                            @if (in_array($item->type, ['link', 'email', 'number', 'username'])) target="_blank" @endif class="d-flex align-items-center">
                             <div>
-                                <i class="{{$item->icon}}" style="background: {{$card->card_color}} !important;"></i>
+                                <i class="{{ $item->icon }}"
+                                    style="background: {{ $card->card_color }} !important;"></i>
                             </div>
                             <div>
                                 @if ($item->type == 'phone')
-                                <span class='label_data_{{$fieldCounter}}'>{{ $field->country_code }}{{$field->url}}</span>
+                                    <span
+                                        class='label_data_{{ $fieldCounter }}'>{{ $field->country_code }}{{ $field->url }}</span>
                                 @elseif($item->type == 'username' || $item->type == 'pdf')
-                                <span class='label_data_{{$fieldCounter}}'>{{ $field->display_text }}</span>
+                                    <span class='label_data_{{ $fieldCounter }}'>{{ $field->display_text }}</span>
                                 @elseif($item->type == 'link')
-                                <span class='label_data_{{$fieldCounter}}'>{{ $field->display_text }}</span>
+                                    <span class='label_data_{{ $fieldCounter }}'>{{ $field->display_text }}</span>
+                                @elseif($item->type == 'link')
+                                    <span class='label_data_{{ $fieldCounter }}'>{{ $field->display_text }}</span>
                                 @else
-                                <span class='label_data_{{$fieldCounter}}'>{{$field->url}}</span>
+                                    <span class='label_data_{{ $fieldCounter }}'>{{ $field->url }}</span>
                                 @endif
                                 @if ($item->label_type == 'dropdown' && $field->display_text)
                                     @if ($item->type == 'phone')
-                                        <p class='lable_dropdown_{{$fieldCounter}} m-0' style='font-size: 15px; font-weight:300'>{{ucfirst($field->display_text)}}</p>
+                                        <p class='lable_dropdown_{{ $fieldCounter }} m-0'
+                                            style='font-size: 15px; font-weight:300'>
+                                            {{ ucfirst($field->display_text) }}</p>
                                     @else
-                                        <p class='lable_dropdown_{{$fieldCounter}} m-0' style='font-size: 15px; font-weight:300'>{{$field->display_text}}</p>
+                                        <p class='lable_dropdown_{{ $fieldCounter }} m-0'
+                                            style='font-size: 15px; font-weight:300'>{{ $field->display_text }}</p>
                                     @endif
                                 @endif
                             </div>

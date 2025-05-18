@@ -209,7 +209,7 @@
             height: 360px;
             width: 640px !important;
             /* height: 80%;
-                                                                                                    width: 100% !important; */
+                                                                                                        width: 100% !important; */
         }
 
         .background-image-container {
@@ -352,7 +352,7 @@
                                     <div class="form-check p-0">
                                         <input class="form-check-input d-none" type="radio" name="card[]"
                                             id="mini_card_{{ $key }}"
-                                            @if ($loop->first) checked @endif>
+                                            @if (request('active_card_id') == $card->id) checked @elseif($loop->first) checked @endif>
                                         <label class="form-check-label" for="mini_card_{{ $key }}">
                                             <div class="mini-card {{ $card->profile_image == null ? 'personal' : '' }}">
                                                 <div class="media {{ $card->template_id == '2' ? 'card_shape2' : '' }}">
@@ -428,7 +428,7 @@
                                         <div class="create_section">
                                             <p class="m-0">Created with</p>
                                             <p class="m-0">{{ $setting->site_name }}</p>
-                                            
+
                                         </div>
                                     </div>
                                 </div>
@@ -651,7 +651,8 @@
             }
 
             // Set default values from the first mini-card
-            var firstCard = $('.mini-card').first();
+            // var firstCard = $('.mini-card').first();
+            var firstCard = $('input[name="card[]"]:checked').siblings('label').find('.mini-card');
             updateCardInfo(firstCard);
 
             // Handle the click event on each mini-card

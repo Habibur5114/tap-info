@@ -257,14 +257,18 @@
                                 <div class="">
                                     <nav>
                                         <div class="nav nav-tabs border-0" id="nav-tab" role="tablist">
-                                            <button class="nav-link py-3 {{request('active_tab')=='settings' ? '':'active'}}" id="nav-share-info-tab" data-toggle="tab"
-                                                data-target="#nav-share-info" type="button" role="tab"
-                                                aria-controls="nav-share-info" aria-selected="true">
+                                            <button
+                                                class="nav-link py-3 {{ request('active_tab') == 'settings' ? '' : 'active' }}"
+                                                id="nav-share-info-tab" data-toggle="tab" data-target="#nav-share-info"
+                                                type="button" role="tab" aria-controls="nav-share-info"
+                                                aria-selected="true">
                                                 {{ __('main.share') }}
                                             </button>
-                                            <button class="nav-link py-3 {{request('active_tab')=='settings' ? 'active':''}}" id="nav-setting-tab" data-toggle="tab"
-                                                data-target="#nav-setting" type="button" role="tab"
-                                                aria-controls="nav-setting" aria-selected="false">
+                                            <button
+                                                class="nav-link py-3 {{ request('active_tab') == 'settings' ? 'active' : '' }}"
+                                                id="nav-setting-tab" data-toggle="tab" data-target="#nav-setting"
+                                                type="button" role="tab" aria-controls="nav-setting"
+                                                aria-selected="false">
                                                 {{ __('main.settings') }}
                                             </button>
                                         </div>
@@ -290,16 +294,18 @@
                                                 <img src="{{ asset('assets/images/icons/transfer.svg') }}" alt="Transfer">
                                             </button>
 
-                                            <button type="button" class="btn btn-outline-light" data-toggle="tooltip"
-                                                data-placement="bottom" data-html="true" title="Virtual Background">
+                                            <a href="{{ route('user.background.index', ['active_card_id' => $card->id]) }}"
+                                                class="btn btn-outline-light" data-toggle="tooltip" data-placement="bottom"
+                                                data-html="true" title="Virtual Background">
                                                 <img src="{{ asset('assets/images/icons/virtual.svg') }}"
                                                     alt="Virtual Background">
-                                            </button>
-                                            <button type="button" class="btn btn-outline-light" data-toggle="tooltip"
+                                            </a>
+                                            <a href="{{ route('user.email_signatures.index', ['active_card_id' => $card->id]) }}"
+                                                class="btn btn-outline-light" data-toggle="tooltip"
                                                 data-placement="bottom" data-html="true" title="Email Signature">
                                                 <img src="{{ asset('assets/images/icons/email-signature.svg') }}"
                                                     alt="Email Signature">
-                                            </button>
+                                            </a>
 
                                             <a href="{{ route('user.card.inquiries', $card->id) }}" style="width: 100px"
                                                 class="btn btn-outline-light" data-toggle="tooltip"
@@ -346,7 +352,7 @@
                                                     <img class="mr-2"
                                                         src="{{ asset('assets/images/icons/download.svg') }}"
                                                         alt="Download">
-                                                    <span>{{__('main.download')}}</span>
+                                                    <span>{{ __('main.download') }}</span>
                                                 </button>
                                                 <button type="button" id="duplicate-card-btn" class="dropdown-item"
                                                     data-url="{{ route('user.card.card.duplicate', $card->id) }}">
@@ -361,18 +367,20 @@
                                                         alt="Transfer">
                                                     <span>Transfer</span>
                                                 </button>
-                                                <button type="button" class="dropdown-item">
+                                                <a href="{{ route('user.background.index', ['active_card_id' => $card->id]) }}"
+                                                    class="dropdown-item">
                                                     <img class="mr-2"
                                                         src="{{ asset('assets/images/icons/virtual.svg') }}"
                                                         alt="Virtual Background">
                                                     <span>{{ __('main.virtual_background') }}</span>
-                                                </button>
-                                                <button type="button" class="dropdown-item">
+                                                </a>
+                                                <a href="{{ route('user.email_signatures.index', ['active_card_id' => $card->id]) }}"
+                                                    class="dropdown-item">
                                                     <img class="mr-2"
                                                         src="{{ asset('assets/images/icons/email-signature.svg') }}"
                                                         alt="Email Signature">
                                                     <span>{{ __('main.email_signature') }}</span>
-                                                </button>
+                                                </a>
                                                 <a href="{{ route('user.card.inquiries', $card->id) }}"
                                                     class="dropdown-item">
                                                     <i class="fa-solid fa-clipboard-question px-1 mr-2"></i>
@@ -381,7 +389,8 @@
                                                         <span class="inquery_badge">{{ $inquiryCount }}</span>
                                                     @endif
                                                 </a>
-                                                <a href="{{ route('user.card.edit', $card->url_alias) }}" class="dropdown-item @if ($card->status == 0) disabled-link @endif">
+                                                <a href="{{ route('user.card.edit', $card->url_alias) }}"
+                                                    class="dropdown-item @if ($card->status == 0) disabled-link @endif">
                                                     <svg class="mr-2" xmlns="http://www.w3.org/2000/svg" width="16"
                                                         height="16" viewBox="0 0 24 24" fill="none"
                                                         stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -406,8 +415,8 @@
                                 <div class="tab-content" id="nav-tabContent">
 
                                     {{-- share --}}
-                                    <div class="tab-pane fade p-4 {{request('active_tab')=='settings' ? '':'show active'}}" id="nav-share-info" role="tabpanel"
-                                        aria-labelledby="nav-share-info-tab">
+                                    <div class="tab-pane fade p-4 {{ request('active_tab') == 'settings' ? '' : 'show active' }}"
+                                        id="nav-share-info" role="tabpanel" aria-labelledby="nav-share-info-tab">
 
                                         <div class="card_analytics mb-4">
                                             <div class="row">
@@ -425,7 +434,7 @@
                                                                             class="border-0 bg-transparent"
                                                                             data-toggle="tooltip" data-placement="bottom"
                                                                             data-html="true"
-                                                                            title="<strong>0 Total Views</strong><br>The total number of views received by the cards currently displayed.">
+                                                                            title="<strong>{{ $card->total_view }} Total Views</strong><br>The total number of views received by the cards currently displayed.">
                                                                             <img src="{{ asset('assets/images/icons/info.svg') }}"
                                                                                 alt="Info">
                                                                         </button>
@@ -795,8 +804,8 @@
                                     </div>
 
                                     {{-- setting --}}
-                                    <div class="tab-pane fade {{request('active_tab')=='settings' ? 'show active':''}}" id="nav-setting" role="tabpanel"
-                                        aria-labelledby="nav-setting-tab">
+                                    <div class="tab-pane fade {{ request('active_tab') == 'settings' ? 'show active' : '' }}"
+                                        id="nav-setting" role="tabpanel" aria-labelledby="nav-setting-tab">
                                         <div class="p-4">
                                             <div class="pb-3">
                                                 <h5 class="heading mb-2">{{ __('main.design') }}</h5>
@@ -804,7 +813,8 @@
                                                     {{ __('main.edit_the_details_of_this_card') }}.</p>
                                                 <hr class="divider mt-4">
                                             </div>
-                                            <form action="{{ route('user.card.cardSettings.update', ['slug'=>$card->url_alias,'active_tab'=>'settings']) }}"
+                                            <form
+                                                action="{{ route('user.card.cardSettings.update', ['slug' => $card->url_alias, 'active_tab' => 'settings']) }}"
                                                 method="post" id="card_name_settings form">
                                                 @csrf
                                                 <div class="py-3">

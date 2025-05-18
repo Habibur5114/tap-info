@@ -477,6 +477,15 @@
             </div>
             <div class="col-sm-6 col-lg-12 col-xl-6">
                 <div class="form-group">
+                    <label for="location" class="form-label">{{__('main.location')}}</label>
+                    <input type="text" class="form-control" id="location" name="location" value="{{ session('card_info.location', old('location')) }}">
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-12 col-xl-6">
+                
+            </div>
+            <div class="col-sm-6 col-lg-12 col-xl-6">
+                <div class="form-group">
                     <label for="title" class="form-label">{{__('main.title')}}</label>
                     <textarea name="title" id="title" cols="30" rows="3" class="form-control">{{ session('card_info.title', old('title')) }}</textarea>
                 </div>

@@ -187,6 +187,7 @@
                 !$card->accreditations &&
                 !$card->job_title &&
                 !$card->department &&
+                !$card->location &&
                 !$card->company
                     ? 'p-4'
                     : '' }}">
@@ -214,6 +215,11 @@
                     @if ($card->company)
                         <h6 class="preview__company">
                             <em>{{ $card->company }}</em>
+                        </h6>
+                    @endif
+                    @if ($card->location)
+                        <h6 class="preview__location">
+                            <em>{{ $card->location }}</em>
                         </h6>
                     @endif
 
@@ -643,7 +649,7 @@
     <script>
         function shareProductWithPreview(title, price, details, productUrl, imageUrl) {
             // Replace with your WhatsApp number (with country code, no spaces/symbols)
-            const rawPhoneNumber = "{{ $card->user->phone ?? '' }}";
+            const rawPhoneNumber = "{{$card->user->dial_code}}{{ $card->user->phone ?? '' }}";
 
             // Clean the phone number - remove all non-digit characters
             const cleanedNumber = rawPhoneNumber.replace(/\D/g, '');

@@ -647,6 +647,7 @@
                 const pronouns = $('#pronouns').val();
                 const title = $('#title').val();
                 const department = $('#department').val();
+                const location = $('#location').val();
                 const company = $('#company').val();
                 const headline = $('#headline').val();
 
@@ -659,6 +660,7 @@
                 );
                 $('.preview__title').text(title);
                 $('.preview__department').text(department);
+                $('.preview__location').text(location);
                 $('.preview__company em').text(company);
                 $('.preview__headline').text(headline);
                 $('.preview__preferred__name').text(preferredName);
@@ -686,6 +688,7 @@
                         pronouns,
                         title,
                         department,
+                        location,
                         company,
                         headline,
                         _token: $('meta[name="csrf-token"]').attr('content')
@@ -699,7 +702,7 @@
                 });
             }
             // Attach event listener to all input fields
-            $('#prefix, #firstname, #middlename, #lastname, #suffix, #maidenName, #accreditations, #preferredname, #pronouns, #title, #department, #company, #headline')
+            $('#prefix, #firstname, #middlename, #lastname, #suffix, #maidenName, #accreditations, #preferredname, #pronouns, #title, #department, #location, #company, #headline')
                 .on('input', updateCardInfo);
         });
     </script>

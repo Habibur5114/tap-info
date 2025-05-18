@@ -332,10 +332,19 @@ class HomeController extends Controller
         // dd($data['plans']);
         return view('frontend.pricing', $data);
     }
-    public function helpCenter()
+    public function helpCenter(Request $request)
     {
+        // dd($request->all());
         $settings = Setting::first();
-        $data['helpCenters'] = HelpCenter::where('status', '1')->orderBy('order_id', 'asc')->get();
+        if ($request->has('search')) {
+            $searchTerm = $request->input('search');
+            $data['helpCenters'] = HelpCenter::where('status', '1')->where(function ($query) use ($searchTerm) {
+                $query->where('title', 'like', '%' . $searchTerm . '%')
+                    ->orWhere('short_description', 'like', '%' . $searchTerm . '%');
+            })->orderBy('order_id', 'asc')->get();
+        } else {
+            $data['helpCenters'] = HelpCenter::where('status', '1')->orderBy('order_id', 'asc')->get();
+        }
         $data['title'] = __('main.help_center');
         $data['og_title'] = 'Help Center | TaponLink';
         $data['og_description'] = $settings->seo_meta_description;
@@ -896,7 +905,7 @@ class HomeController extends Controller
 
         $product = UserProduct::find($id);
         // dd($product);
-        
+
         return view('user.card.preview.product_preview', compact('product'));
     }
     public function emailVerify()

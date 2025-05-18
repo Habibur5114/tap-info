@@ -56,7 +56,11 @@
                 <h4 class="preview__department" id="preview_department">
                     {{ isset($card->department) ? $card->department : '' }}</h4>
                 <h6 class="preview__company" id="preview_company">
-                    <em>{{ isset($card->company) ? $card->company : '' }}</em></h6>
+                    <em>{{ isset($card->company) ? $card->company : '' }}</em>
+                </h6>
+                <h6 class="preview__location" id="preview_location">
+                    <em>{{ isset($card->location) ? $card->location : '' }}</em>
+                </h6>
             </div>
             <div class="mb-2">
                 <div class="headline mb-4 preview__headline" id="preview_headline">
@@ -103,6 +107,8 @@
                             $link = 'tel:' . $field->url;
                         } elseif ($item->type == 'email') {
                             $link = 'mailto:' . $field->url;
+                        } elseif ($item->type == 'number') {
+                            $link = $item->base_link . '/' . preg_replace('/[^0-9]/', '', $field->url);
                         }
                         // dump($link, $item->type);
                     @endphp

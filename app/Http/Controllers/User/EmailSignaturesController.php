@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 
 class EmailSignaturesController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
         $title = __('main.email_signatures');
         $cards = Card::where('user_id' , auth()->user()->id)->orderBy('id', 'desc')->get();

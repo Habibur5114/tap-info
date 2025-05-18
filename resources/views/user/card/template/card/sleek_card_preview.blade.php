@@ -46,6 +46,7 @@
                 <h5 class="preview__title" id="preview_title">{{isset($cardInfo['title']) ? $cardInfo['title'] : ''}}</h5>
                 <h4 class="preview__department" id="preview_department">{{isset($cardInfo['department']) ? $cardInfo['department'] : ''}}</h4>
                 <h6 class="preview__company" id="preview_company" class="m-0"><em>{{isset($cardInfo['company']) ? $cardInfo['company'] : ''}}</em></h6>
+                <h6 class="preview__location" id="preview_location" class="m-0"><em>{{isset($cardInfo['location']) ? $cardInfo['location'] : ''}}</em></h6>
             </div>
         </div>
         <div class="p-3" style="padding-top: 0px !important;">
