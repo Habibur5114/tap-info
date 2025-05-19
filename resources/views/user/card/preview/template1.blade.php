@@ -365,7 +365,7 @@
                                     onclick="shareProductWithPreview(
                             '{{ $product->name }}', 
                             '{{ $product->currency->symbol ?? '$' }} {{ $product->price }}', 
-                            'High-quality wireless headphones with noise cancellation and hour battery life. Perfect for music lovers.',
+                            '{{ $product->description }}',
                             '{{ route('card.product.preview', $product->id) }}',
                             '{{ asset($product->image) }}'
                         )">
@@ -550,7 +550,7 @@
     <script>
         function shareProductWithPreview(title, price, details, productUrl, imageUrl) {
             // Replace with your WhatsApp number (with country code, no spaces/symbols)
-            const rawPhoneNumber = "{{$card->user->dial_code}}{{ $card->user->phone ?? '' }}";
+            const rawPhoneNumber = "{{ $card->user->dial_code }}{{ $card->user->phone ?? '' }}";
 
             // Clean the phone number - remove all non-digit characters
             const cleanedNumber = rawPhoneNumber.replace(/\D/g, '');
@@ -630,17 +630,35 @@
         function saveContactsWithoutPhoto() {
             var name = '{{ ucwords($card->first_name . ' ' . $card->last_name) }}';
             var filename = '{{ strtolower($card->first_name . '-' . $card->last_name) }}';
-            // ... (rest of your original variables)
+            var email = '{{ $CSVemail }}';
+            var phone = '{{ $CSVphone }}';
+            var jobTitle = '{{ $card->job_title }}';
+            var company = '{{ $card->company }}';
+            var location = '{{ $card->location }}';
+            var website = '{{ $CSVwebsite }}';
 
             var vCardData = [
                 'BEGIN:VCARD',
                 'VERSION:3.0',
                 'FN:' + name,
-                // ... (rest of your original fields without PHOTO)
+                'EMAIL:' + email,
+                'TEL:' + phone,
+                'TITLE:' + jobTitle,
+                'ORG:' + company,
+                'ADR;TYPE=WORK:' + location,
+                'URL:' + website,
                 'END:VCARD'
             ];
 
-            // ... (rest of your original save code)
+            var vCardBlob = new Blob([vCardData.join('\n')], {
+                type: 'text/vcard;charset=utf-8'
+            });
+            var link = document.createElement('a');
+            link.href = window.URL.createObjectURL(vCardBlob);
+            link.download = filename + '.vcf';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
         }
     </script>
 
