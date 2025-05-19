@@ -4,7 +4,7 @@
             <div class="morder_card cover_photo"
                 @if (!$card->cover_image) style="height: 300px; background: {{ $card->card_color }}" @endif>
                 @if ($card->cover_image)
-                    <img src="{{ asset($card->cover_image) }}" class="cover_img_src img-fluid" alt="Cover">
+                    <img src="{{ asset($card->cover_image) }}" class="cover_img_src img-fluid w-100" style="max-height: 350px;" alt="Cover">
                 @endif
                 {{-- <img src="{{ asset('assets/images/about.jpg') }}" class="cover_img_src img-fluid" alt="Cover"> --}}
             </div>
@@ -39,9 +39,11 @@
                 <h4 class="preview__department" id="preview_department">
                     {{ isset($card->department) ? $card->department : '' }}</h4>
                 <h6 class="preview__company" id="preview_company">
-                    <em>{{ isset($card->company) ? $card->company : '' }}</em></h6>
+                    <em>{{ isset($card->company) ? $card->company : '' }}</em>
+                </h6>
                 <h6 class="preview__location" id="preview_location">
-                    <em>{{ isset($card->location) ? $card->location : '' }}</em></h6>
+                    <em>{{ isset($card->location) ? $card->location : '' }}</em>
+                </h6>
             </div>
             <div class="mb-2">
                 <div class="headline mb-4 preview__headline" id="preview_headline">
@@ -85,7 +87,7 @@
                         } elseif ($item->type == 'pdf') {
                             $link = asset($field->url);
                         } elseif ($item->type == 'phone') {
-                            $link = 'tel:' . $field->url;
+                            $link = 'tel:' . $field->country_code . $field->url;
                         } elseif ($item->type == 'email') {
                             $link = 'mailto:' . $field->url;
                         } elseif ($item->type == 'number') {
@@ -110,6 +112,8 @@
                                     <span class='label_data_{{ $fieldCounter }}'>{{ $field->display_text }}</span>
                                 @elseif($item->type == 'link')
                                     <span class='label_data_{{ $fieldCounter }}'>{{ $field->display_text }}</span>
+                                @elseif($item->type == 'email')
+                                    <span>{{ $field->url }}</span>
                                 @else
                                     <span class='label_data_{{ $fieldCounter }}'>{{ $field->url }}</span>
                                 @endif

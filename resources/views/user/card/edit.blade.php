@@ -223,7 +223,7 @@
         <div class="modal-dialog modal-dialog-centered modal-md" role="document">
             <div class="modal-content rounded-4">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="modalLabel">Add Profile Picture</h5>
+                    <h5 class="modal-title" id="modalLabel">{{__('main.add_profile_picture')}}</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -235,11 +235,11 @@
                 </div>
                 <div class="modal-body">
                     <div class="img-container mb-4 overflow-hidden">
-                        <img id="image" class="rounded" src="https://avatars0.githubusercontent.com/u/3456749">
+                        <img id="image" class="rounded" src="https://avatars0.githubusercontent.com/u/3456749" style="max-height:500px">
                     </div>
                     <div class="text-center">
-                        <button type="button" class="btn btn-light mr-3" data-dismiss="modal">Cancel</button>
-                        <button type="button" class="btn btn-primary px-4" id="crop">Add</button>
+                        <button type="button" class="btn btn-light mr-3" data-dismiss="modal">{{__('main.cancel')}}</button>
+                        <button type="button" class="btn btn-primary px-4" id="crop">{{__('main.add')}}</button>
                     </div>
                 </div>
             </div>

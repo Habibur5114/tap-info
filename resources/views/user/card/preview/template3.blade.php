@@ -9,7 +9,7 @@
     <meta name="keywords" content="{{ $card->meta_keyword }}">
     <!-- Open Graph / Social Media Meta Tags (optional but recommended) -->
     <meta property="og:title" content="{{ $card->meta_title }}">
-    <meta property="og:description" content="{{ $card->meta_description }}">
+    <meta property="og:description" content="{{ $card->meta_description}}">
 @endsection
 
 @php
@@ -174,7 +174,7 @@
         <div class="card_preview bg-white m-3 overflow-hidden">
             <div class="position-relative">
                 <div class="cover_photo sleek_cover_photo" style="{{ !$card->cover_image ? 'height: 350px' : '' }}">
-                    <img src="{{ asset($card->cover_image) }}" class="img-fluid w-100" alt="">
+                    <img src="{{ asset($card->cover_image) }}" class="img-fluid w-100" style="max-height:350px" alt="">
                 </div>
             </div>
             <div
@@ -264,7 +264,7 @@
                             } elseif ($item->type == 'pdf') {
                                 $link = asset($field->url);
                             } elseif ($item->type == 'phone') {
-                                $link = 'tel:' . $field->url;
+                                $link = 'tel:' . $field->country_code . $field->url;
                             } elseif ($item->type == 'email') {
                                 $link = 'mailto:' . $field->url;
                             } elseif ($item->type == 'number') {
@@ -284,6 +284,8 @@
                                         <span>{{ $field->display_text }}</span>
                                     @elseif($item->type == 'link')
                                         <span>{{ $field->display_text }}</span>
+                                    @elseif($item->type == 'email')
+                                        <span>{{ $field->url }}</span>
                                     @else
                                         <span>{{ $field->name ?? $field->url }}</span>
                                     @endif

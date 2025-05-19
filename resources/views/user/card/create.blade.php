@@ -218,7 +218,7 @@
                 </div>
                 <div class="modal-body">
                     <div class="img-container mb-4 overflow-hidden">
-                        <img id="image" class="rounded" src="https://avatars0.githubusercontent.com/u/3456749">
+                        <img id="image" class="rounded" src="https://avatars0.githubusercontent.com/u/3456749"  style="max-height:500px">
                     </div>
                     <div class="text-center">
                         <button type="button" class="btn btn-light mr-3" data-dismiss="modal">{{__('main.cancel')}}</button>

@@ -772,7 +772,7 @@ class CardController extends Controller
         }
 
         Toastr::success(__('main.card_update_success'), __('Success'), ["positionClass" => "toast-top-right"]);
-        return redirect()->route('user.card.edit', ['id' => $card->url_alias, 'activeTab' => 'social']);
+        return redirect()->route('user.card.edit', ['id' => $card->url_alias, 'activeTab' => 'advance']);
     }
 
     public function businessHourUpdate(Request $request, $url)

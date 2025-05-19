@@ -263,8 +263,7 @@
                                                                         @foreach ($userproducts->cards as $usercard)
                                                                             <span
                                                                                 style="font-size: 14px; margin-right:8px">
-                                                                                {{ $usercard->ucard->card_name }}
-
+                                                                                {{ $usercard->ucard->card_name }},
 
                                                                             </span>
                                                                         @endforeach
@@ -277,7 +276,7 @@
                                                                 <h6 for="">{{ __('main.description') }}:</labe>
                                                                     <br>
                                                                     <label for=""
-                                                                        class="mt-2">{{ $userproducts->description }}</label>
+                                                                        class="mt-2">{!! nl2br(e($userproducts->description)) !!}</label>
                                                             </div>
 
                                                         </div>

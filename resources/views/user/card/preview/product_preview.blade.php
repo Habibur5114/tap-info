@@ -126,6 +126,7 @@
                     <h4 class="mb-0" style="color: #6a04c9 !important;"><i class="fa-solid fa-store"></i> My Store</h4>
                 </div> --}}
                 <div class="row mt-2 g-2">
+                    {{-- @dd($product) --}}
 
                     <div class="col-12 col-md-12 col-lg-12">
                         <div class="product-card h-100">
@@ -138,7 +139,7 @@
                                         {{ $product->currency->symbol ?? '$' }}
                                         {{ $product->price }}</p>
                                 </div>
-                                <p class="card-text product-details">{{ $product->description }}</p>
+                                <p class="card-text product-details">{!! nl2br(e($product->description)) !!}</p>
                             </div>
                         </div>
                     </div>

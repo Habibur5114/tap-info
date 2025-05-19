@@ -904,7 +904,7 @@ class HomeController extends Controller
     {
 
         $product = UserProduct::find($id);
-        // dd($product);
+        dd($product);
 
         return view('user.card.preview.product_preview', compact('product'));
     }

@@ -2,7 +2,7 @@
     <div class="card_preview">
         <div class="position-relative">
             <div class="cover_photo">
-                <img src="{{ $coverImage ? asset($coverImage) : asset('assets/images/about.jpg') }}" class="cover_img_src img-fluid w-100" alt="Cover">
+                <img src="{{ $coverImage ? asset($coverImage) : asset('assets/images/about.jpg') }}" class="cover_img_src img-fluid w-100" style="max-height:350px" alt="Cover">
                 <div class="shape">
                     <div class="position-relative">
                         <svg preserveAspectRatio="xMinYMax meet" viewBox="0 0 246 57"

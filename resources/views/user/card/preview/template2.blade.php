@@ -9,7 +9,7 @@
     <meta name="keywords" content="{{ $card->meta_keyword }}">
     <!-- Open Graph / Social Media Meta Tags (optional but recommended) -->
     <meta property="og:title" content="{{ $card->meta_title }}">
-    <meta property="og:description" content="{{ $card->meta_description }}">
+    <meta property="og:description" content="{{ $card->meta_description}}">
 @endsection
 
 @php
@@ -221,7 +221,7 @@
                             } elseif ($item->type == 'pdf') {
                                 $link = asset($field->url);
                             } elseif ($item->type == 'phone') {
-                                $link = 'tel:' . $field->url;
+                                $link = 'tel:' . $field->country_code . $field->url;
                             } elseif ($item->type == 'email') {
                                 $link = 'mailto:' . $field->url;
                             } elseif ($item->type == 'number') {
@@ -241,6 +241,8 @@
                                         <span>{{ $field->display_text }}</span>
                                     @elseif($item->type == 'link')
                                         <span>{{ $field->display_text }}</span>
+                                    @elseif($item->type == 'email')
+                                        <span>{{ $field->url }}</span>
                                     @else
                                         <span>{{ $field->name ?? $field->url }}</span>
                                     @endif

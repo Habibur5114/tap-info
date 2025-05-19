@@ -4,7 +4,7 @@
             <div class="cover_photo"
                 @if (empty($card->cover_image)) style="height: 300px;  background: {{ $card->card_color }}" @endif>
                 @if (isset($card->cover_image))
-                    <img src="{{ asset($card->cover_image) }}" class="cover_img_src img-fluid w-100" alt="Cover">
+                    <img src="{{ asset($card->cover_image) }}" class="cover_img_src img-fluid w-100" style="max-height: 350px;" alt="Cover">
                 @endif
                 <div class="shape">
                     <div class="position-relative">
@@ -104,7 +104,7 @@
                         } elseif ($item->type == 'pdf') {
                             $link = asset($field->url);
                         } elseif ($item->type == 'phone') {
-                            $link = 'tel:' . $field->url;
+                            $link = 'tel:' . $field->country_code . $field->url;
                         } elseif ($item->type == 'email') {
                             $link = 'mailto:' . $field->url;
                         } elseif ($item->type == 'number') {
@@ -129,6 +129,8 @@
                                     <span class='label_data_{{ $fieldCounter }}'>{{ $field->display_text }}</span>
                                 @elseif($item->type == 'link')
                                     <span class='label_data_{{ $fieldCounter }}'>{{ $field->display_text }}</span>
+                                @elseif($item->type == 'email')
+                                    <span>{{ $field->url }}</span>
                                 @else
                                     <span class='label_data_{{ $fieldCounter }}'>{{ $field->url }}</span>
                                 @endif
