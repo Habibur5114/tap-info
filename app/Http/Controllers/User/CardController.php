@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\User;
 
 use App\Models\Setting;
+use App\Models\UserContacts;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
@@ -491,12 +492,55 @@ class CardController extends Controller
         return view('user.card.edit', compact('title', 'card', 'sections'));
     }
 
-    public function analytics()
+    public function analytics(Request $request)
     {
+        // dd($request->all());
         $user = auth()->user();
         $title = __('main.analytics');
-        $totalCards = Card::where('user_id', $user->id)->count();
-        return view('user.card.analytics', compact('title', 'totalCards'));
+        // Base query for cards
+        $cardsQuery = Card::where('user_id', $user->id)->where('status', 1);
+
+        // Apply filters - duration_type takes precedence over date
+        if ($request->filled('duration_type')) {
+            switch ($request->input('duration_type')) {
+                case 'weekly':
+                    $cardsQuery->whereBetween('updated_at', [
+                        now()->startOfWeek(),
+                        now()->endOfWeek()
+                    ]);
+                    break;
+
+                case 'monthly':
+                    $cardsQuery->whereBetween('updated_at', [
+                        now()->startOfMonth(),
+                        now()->endOfMonth()
+                    ]);
+                    break;
+
+                case 'daily':
+                    $cardsQuery->whereDate('updated_at', today());
+                    break;
+
+                default:
+                    // No additional filtering for null/empty duration_type
+                    break;
+            }
+        }
+        if ($request->filled('date')) {
+            // Only apply date filter if no duration_type is specified
+            $dates = explode(' to ', $request->input('date'));
+            if (count($dates) === 2) {
+                $cardsQuery->whereBetween('updated_at', [
+                    $dates[0] . ' 00:00:00',
+                    $dates[1] . ' 23:59:59'
+                ]);
+            }
+        }
+
+        // Get filtered cards
+        $totalCards = $cardsQuery->get();
+        $totalUserContacts = UserContacts::where('user_id', $user->id)->count();
+        return view('user.card.analytics', compact('title', 'totalCards', 'totalUserContacts'));
     }
 
     public function cardSettings($slug)
@@ -1155,4 +1199,10 @@ class CardController extends Controller
         }
     }
 
+    public function incrementContactSaves($id)
+    {
+        $card = Card::findOrFail($id);
+        $card->increment('total_contact_saved');
+        return response()->json(['success' => true]);
+    }
 }

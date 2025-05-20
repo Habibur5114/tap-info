@@ -39,10 +39,11 @@
         .analytics_views {
             overflow: auto;
         }
-        ul{
-            margin:0;
+
+        ul {
+            margin: 0;
             list-style: none;
-            padding:0;
+            padding: 0;
         }
     </style>
 @endpush
@@ -56,21 +57,29 @@
                 <div class="card-header">
                     <div class="d-sm-flex justify-content-center align-items-center justify-content-sm-between">
                         <div class="mb-3 mb-sm-0">
-                            <form action="#" method="post">
+                            <form action="{{ route('user.analytics.index') }}" method="get" id="analyticsForm">
                                 <div class="d-flex align-items-center justify-content-center">
                                     <div class="mr-3">
-                                        <select name="" id="" class="form-control">
-                                            <option value="daily">{{__('main.daily')}}</option>
-                                            <option value="weekly">{{__('main.weekly')}}</option>
-                                            <option value="monthly">{{__('main.monthly')}}</option>
+                                        <select name="duration_type" id="duration_type" class="form-control">
+                                            <option value="">Select Duration</option>
+                                            <option value="daily"
+                                                {{ request('duration_type') == 'daily' ? 'selected' : '' }}>
+                                                {{ __('main.daily') }}</option>
+                                            <option value="weekly"
+                                                {{ request('duration_type') == 'weekly' ? 'selected' : '' }}>
+                                                {{ __('main.weekly') }}</option>
+                                            <option value="monthly"
+                                                {{ request('duration_type') == 'monthly' ? 'selected' : '' }}>
+                                                {{ __('main.monthly') }}</option>
                                         </select>
                                     </div>
                                     <div class="">
                                         <input type="text" name="date" id="date" class="form-control date"
-                                            placeholder="Select Date">
+                                            placeholder="Select Date" value="{{ request('date') }}">
                                     </div>
                                 </div>
                             </form>
+
                         </div>
                         <div class="justify-content-center">
                             <div class="filter_analytics text-center">
@@ -83,11 +92,11 @@
                                         <path d="M7 12h10" />
                                         <path d="M10 18h4" />
                                     </svg>
-                                    {{__('main.filters')}}
+                                    {{ __('main.filters') }}
                                 </button>
                                 <div class="dropdown-menu analytics_filter dropdown-menu-right">
                                     <div class="mb-3 overflow-hidden">
-                                        <h5 class="card-title text-muted">{{__('main.card')}}</h5>
+                                        <h5 class="card-title text-muted">{{ __('main.card') }}</h5>
                                     </div>
                                     <form action="#" method="post">
                                         <div class="form-check">
@@ -113,7 +122,8 @@
                                         </div>
 
                                         <div class="mt-4">
-                                            <button type="submit" class="btn btn-primary w-100 text-md ">{{__('main.apply')}}</button>
+                                            <button type="submit"
+                                                class="btn btn-primary w-100 text-md ">{{ __('main.apply') }}</button>
                                         </div>
                                     </form>
                                 </div>
@@ -128,7 +138,7 @@
                     <div class="d-sm-flex align-items-center justify-content-between">
                         <div class="mb-3 mb-sm-0">
                             <h4 class="card-title w-100">
-                                {{__('main.analytics_overview')}}
+                                {{ __('main.analytics_overview') }}
                             </h4>
                             <p class="m-0">
                                 <small>
@@ -141,7 +151,7 @@
                                             d="M6.92593 2.0864C7.59653 2 8.45206 2 9.5117 2H11.1453C12.2049 2 13.0596 2 13.7311 2.0864C14.4292 2.1768 15.0165 2.3696 15.483 2.8176C15.9495 3.2656 16.1494 3.8296 16.2435 4.4992C16.3335 5.144 16.3335 5.9648 16.3335 6.9824V13.0176C16.3335 14.0352 16.3335 14.856 16.2435 15.5008C16.1494 16.1704 15.9486 16.7344 15.483 17.1824C15.0165 17.6304 14.4292 17.8232 13.7311 17.9136C13.0613 18 12.2058 18 11.1461 18H9.5117C8.45206 18 7.59736 18 6.92593 17.9136C6.22784 17.8232 5.64054 17.6304 5.17404 17.1824C4.70753 16.7344 4.5076 16.1704 4.41347 15.5008C4.3235 14.856 4.3235 14.0352 4.3235 13.0176V6.9824C4.3235 5.9648 4.3235 5.144 4.41347 4.4992C4.5076 3.8296 4.70836 3.2656 5.17404 2.8176C5.64054 2.3696 6.22784 2.1768 6.92593 2.0864ZM5.50142 14.536C5.48643 14.1072 5.48559 13.596 5.48559 12.976V7.024C5.48559 5.9552 5.48726 5.2104 5.56557 4.648C5.64221 4.1016 5.78216 3.8128 5.99625 3.6064C6.21118 3.4008 6.5119 3.2664 7.08087 3.1928C7.66567 3.1176 8.44123 3.116 9.55418 3.116H11.1036C12.2158 3.116 12.9922 3.1176 13.5778 3.1928C14.1459 3.2664 14.4467 3.4008 14.6607 3.6064C14.8757 3.8128 15.0156 4.1024 15.0923 4.648C15.1706 5.2104 15.1722 5.9552 15.1722 7.024V10.7232L15.1697 10.7208C15.1722 9.79953 15.1722 9.79756 15.1722 9V8.17669C8.3335 12.5 5.50142 14.536 5.50142 14.536Z"
                                             fill="currentColor" fill-rule="evenodd"></path>
                                     </svg>
-                                    Viewing data for 3 cards
+                                    Viewing data for {{ $totalCards->count() }} cards
                                 </small>
                             </p>
                         </div>
@@ -156,7 +166,7 @@
                                         <path d="m6 11 6 6 6-6" />
                                         <path d="M19 21H5" />
                                     </svg>
-                                    {{__('main.export')}}
+                                    {{ __('main.export') }}
                                 </button>
                                 <div class="filter_analytics text-center">
                                     <button type="button" class="btn btn-light" data-toggle="dropdown"
@@ -168,7 +178,7 @@
                                             <path d="M3 3v16a2 2 0 0 0 2 2h16" />
                                             <path d="m19 9-5 5-4-4-3 3" />
                                         </svg>
-                                        {{__('main.lins')}}
+                                        {{ __('main.lins') }}
                                         <i class="fa fa-angle-down"></i>
                                     </button>
                                     <div class="dropdown-menu dropdown-menu-right">
@@ -180,7 +190,7 @@
                                                 <path d="M3 3v16a2 2 0 0 0 2 2h16" />
                                                 <path d="m19 9-5 5-4-4-3 3" />
                                             </svg>
-                                            {{__('main.lins')}}
+                                            {{ __('main.lins') }}
                                         </a>
                                         <a class="dropdown-item" href="#">
                                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
@@ -192,7 +202,7 @@
                                                 <path d="M13 17V5" />
                                                 <path d="M8 17v-3" />
                                             </svg>
-                                            {{__('main.bars')}}
+                                            {{ __('main.bars') }}
                                         </a>
                                     </div>
                                 </div>
@@ -202,14 +212,15 @@
                 </div>
                 <div class="card-body">
                     <div class="w-100 d-block mb-3">
-                        <h4 class="card-title text-uppercase text-muted text-md">{{__('main.total_values')}}</h4>
+                        <h4 class="card-title text-uppercase text-muted text-md">{{ __('main.total_values') }}</h4>
                     </div> <br>
                     <div class="analytics_views">
                         <div class="analytics_cards">
                             <div class="card shadow-none border rounded p-3">
                                 <div class="d-flex align-items-center justify-content-between">
-                                    <div class="text-muted text-sm text-uppercase">{{__('main.total_views')}}</div>
-                                    <div data-toggle="tooltip" data-placement="left" title="The total number of views received by the cards currently displayed">
+                                    <div class="text-muted text-sm text-uppercase">{{ __('main.total_views') }}</div>
+                                    <div data-toggle="tooltip" data-placement="left"
+                                        title="The total number of views received by the cards currently displayed">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15"
                                             viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                             stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-info">
@@ -219,12 +230,13 @@
                                         </svg>
                                     </div>
                                 </div>
-                                <div class="value text-dark text-lg">0</div>
+                                <div class="value text-dark text-lg">{{ $totalCards->sum('total_view') }}</div>
                             </div>
                             <div class="card shadow-none border rounded p-3">
                                 <div class="d-flex align-items-center justify-content-between">
-                                    <div class="text-muted text-sm text-uppercase">{{__('main.total_saves')}}</div>
-                                    <div data-toggle="tooltip" data-placement="left" title="The total number of saves received by the cards currently displayed">
+                                    <div class="text-muted text-sm text-uppercase">{{ __('main.total_saves') }}</div>
+                                    <div data-toggle="tooltip" data-placement="left"
+                                        title="The total number of saves received by the cards currently displayed">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15"
                                             viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                             stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-info">
@@ -234,12 +246,13 @@
                                         </svg>
                                     </div>
                                 </div>
-                                <div class="value text-dark text-lg">0</div>
+                                <div class="value text-dark text-lg">{{ $totalCards->sum('total_contact_saved') }}</div>
                             </div>
                             <div class="card shadow-none border rounded p-3">
                                 <div class="d-flex align-items-center justify-content-between">
-                                    <div class="text-muted text-sm text-uppercase">{{__('main.total_contacts')}}</div>
-                                    <div data-toggle="tooltip" data-placement="left" title="The total number of contact added by the cards currently displayed">
+                                    <div class="text-muted text-sm text-uppercase">{{ __('main.total_contacts') }}</div>
+                                    <div data-toggle="tooltip" data-placement="left"
+                                        title="The total number of user contacts added.">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15"
                                             viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                             stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-info">
@@ -249,40 +262,50 @@
                                         </svg>
                                     </div>
                                 </div>
-                                <div class="value text-dark text-lg">0</div>
+                                <div class="value text-dark text-lg">{{ $totalUserContacts }}</div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="row mt-5 d-flex align-items-center">
-                        <div class="col-md-6">
-                            <div class="">
-                                <img src="{{ asset('assets/images/analytics.png') }}" class="img-fluid" alt="">
+                    @if ($totalCards->sum('total_contact_saved') > 0)
+                    
+                    @else
+                        <div class="row mt-5 d-flex align-items-center">
+                            <div class="col-md-6">
+                                <div class="">
+                                    <img src="{{ asset('assets/images/analytics.png') }}" class="img-fluid"
+                                        alt="">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="">
+                                    <h3 class="card-title w-100 mb-2 d-block">Looking for data?</h3>
+                                    <p class="text-muted">
+                                        Adjust the date range, or start sharing your cards! Check out these resources to get
+                                        started building connections and marketing your brand with HiHello.
+                                    </p>
+                                    <ul>
+                                        <li>
+                                            <a href="#"
+                                                class="text-muted text-md mb-2 d-block text-decoration-underline">
+                                                → How to customize digital business cards.</a>
+                                        </li>
+                                        <li>
+                                            <a href="#"
+                                                class="text-muted text-md mb-2 d-block text-decoration-underline">
+                                                → How to create a professional email signature.</a>
+                                        </li>
+                                        <li>
+                                            <a href="#"
+                                                class="text-muted text-md mb-2 d-block text-decoration-underline">
+                                                → Elevate your brand presence with custom virtual backgrounds.</a>
+                                        </li>
+                                    </ul>
+                                </div>
                             </div>
                         </div>
-                        <div class="col-md-6">
-                            <div class="">
-                                <h3 class="card-title w-100 mb-2 d-block">Looking for data?</h3>
-                                <p class="text-muted">
-                                    Adjust the date range, or start sharing your cards! Check out these resources to get started building connections and marketing your brand with HiHello.
-                                </p>
-                                <ul >
-                                    <li>
-                                        <a href="#" class="text-muted text-md mb-2 d-block text-decoration-underline">
-                                        → How to customize digital business cards.</a>
-                                    </li>
-                                    <li>
-                                        <a href="#" class="text-muted text-md mb-2 d-block text-decoration-underline">
-                                        → How to create a professional email signature.</a>
-                                    </li>
-                                    <li>
-                                        <a href="#" class="text-muted text-md mb-2 d-block text-decoration-underline">
-                                        → Elevate your brand presence with custom virtual backgrounds.</a>
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
+                    @endif
+
                 </div>
             </div>
         </div>
@@ -292,15 +315,56 @@
 @push('script')
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
     <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const durationTypeSelect = document.getElementById('duration_type');
+            const dateInput = document.getElementById('date');
+            const analyticsForm = document.getElementById('analyticsForm');
+
+            // Initialize flatpickr
+            const flatpickrInstance = flatpickr('.date', {
+                mode: "range",
+                dateFormat: "Y-m-d",
+                onChange: function(selectedDates, dateStr) {
+                    if (selectedDates.length === 2) {
+                        // When date is selected, clear duration_type
+                        durationTypeSelect.value = '';
+                        analyticsForm.submit();
+                    }
+                }
+            });
+
+            // Handle duration type change
+            durationTypeSelect.addEventListener('change', function() {
+                // When duration_type is selected, clear the date
+                if (this.value) {
+                    flatpickrInstance.clear();
+                    // dateInput.disabled = this.value !== 'daily';
+                }
+                analyticsForm.submit();
+            });
+
+            // // Initial setup based on current values
+            // if (durationTypeSelect.value && durationTypeSelect.value !== 'daily') {
+            //     dateInput.disabled = true;
+            // }
+        });
+    </script>
+    {{-- <script>
         $(document).ready(function() {
             $('.date').flatpickr({
                 mode: "range",
                 dateFormat: "Y-m-d",
+                onChange: function(selectedDates, dateStr, instance) {
+                    // Only submit if both start and end dates are selected
+                    if (selectedDates.length === 2) {
+                        document.getElementById('analyticsForm').submit();
+                    }
+                }
+            });
+
+            $(function() {
+                $('[data-toggle="tooltip"]').tooltip()
             });
         });
-
-        $(function() {
-            $('[data-toggle="tooltip"]').tooltip()
-        })
-    </script>
+    </script> --}}
 @endpush

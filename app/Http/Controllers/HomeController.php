@@ -900,14 +900,22 @@ class HomeController extends Controller
         }
     }
 
-    public function getProductPreview(Request $request, $id)
+    public function getProductPreview(Request $request, $id, $slug = null)
     {
+        $product = UserProduct::findOrFail($id);
+        // dd($product);
 
-        $product = UserProduct::find($id);
-        dd($product);
+        // Optional: Redirect to the correct slug URL if it doesn't match
+        if ($slug !== $product->slug) {
+            return redirect()->route('card.product.preview', [
+                'id' => $product->id,
+                'slug' => $product->slug
+            ], 301); // 301 permanent redirect
+        }
 
         return view('user.card.preview.product_preview', compact('product'));
     }
+    
     public function emailVerify()
     {
         return view('frontend.email_verify');

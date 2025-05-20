@@ -10,6 +10,7 @@ use App\Models\UserProductCard;
 use App\Models\Card;
 use App\Models\Currency;
 use Brian2694\Toastr\Facades\Toastr;
+use Illuminate\Support\Str;
 
 class UserProductController extends Controller
 {
@@ -18,7 +19,7 @@ class UserProductController extends Controller
     {
         $data['rows'] = Currency::all();
         $data['card'] = Card::where('user_id', Auth::user()->id)->get();
-        $data['UserProduct'] = UserProduct::with('cards.ucard')->where('user_id', Auth::user()->id)->get();
+        $data['UserProduct'] = UserProduct::with('cards.ucard')->where('user_id', Auth::user()->id)->latest()->get();
         return view('user.store.index', $data);
 
 
@@ -41,10 +42,18 @@ class UserProductController extends Controller
 
         $authUserId = Auth::id();
 
+        // Generate unique slug
+        $slug = Str::slug($request->name);
+        $count = UserProduct::where('slug', $slug)->count();
+        if ($count > 0) {
+            $slug = $slug . '-' . ($count + 1);
+        }
+
         // Save UserProduct
         $product = new UserProduct();
         $product->user_id = $authUserId;
         $product->name = $request->name;
+        $product->slug = $slug;
         $product->price = $request->price;
         $product->currency_id = $request->currency_id;
         $product->description = $request->description;
@@ -92,9 +101,19 @@ class UserProductController extends Controller
 
         $product = UserProduct::findOrFail($request->id);
 
+        // Generate unique slug only if name has changed
+        if ($product->name != $request->name) {
+            $slug = Str::slug($request->name);
+            $count = UserProduct::where('slug', $slug)->where('id', '!=', $product->id)->count();
+            if ($count > 0) {
+                $slug = $slug . '-' . ($count + 1);
+            }
+            $product->slug = $slug;
+        }
 
         $product->user_id = $authUserId;
         $product->name = $request->name;
+        $product->slug = Str::slug($request->name);
         $product->price = $request->price;
         $product->currency_id = $request->currency_id;
         $product->description = $request->description;

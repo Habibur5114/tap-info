@@ -150,7 +150,7 @@ Route::middleware('setLanguage')->group(function () {
 
         });
 
-        Route::middleware(['forget.card.session','card_check'])->group(function () {
+        Route::middleware(['forget.card.session', 'card_check'])->group(function () {
             Route::get('/', [UserDashboardController::class, 'index'])->name('dashboard');
             Route::get('/profile', [UserDashboardController::class, 'profile'])->name('profile');
             Route::get('/setting', [UserDashboardController::class, 'setting'])->name('setting');
@@ -289,14 +289,14 @@ Route::middleware('setLanguage')->group(function () {
 
 });
 
-  // user-product
+// user-product
 
-  Route::get('/userproduct/{id?}', [UserProductController::class, 'index'])->name('userproduct.index');
-  Route::post('/userproduct/store', [UserProductController::class, 'store'])->name('userproduct.store');
-  Route::post('/userproduct/{id}/edit/', [UserProductController::class, 'edit'])->name('userproduct.edit');
-  Route::put('/userproduct//update/', [UserProductController::class, 'update'])->name('userproduct.update');
-  Route::post('/userproduct/view/{id}', [UserProductController::class, 'view'])->name('userproduct.view');
-  Route::get('/userproduct/delete/{id}', [UserProductController::class, 'delete'])->name('userproduct.delete');
+Route::get('/userproduct/{id?}', [UserProductController::class, 'index'])->name('userproduct.index');
+Route::post('/userproduct/store', [UserProductController::class, 'store'])->name('userproduct.store');
+Route::post('/userproduct/{id}/edit/', [UserProductController::class, 'edit'])->name('userproduct.edit');
+Route::put('/userproduct//update/', [UserProductController::class, 'update'])->name('userproduct.update');
+Route::post('/userproduct/view/{id}', [UserProductController::class, 'view'])->name('userproduct.view');
+Route::get('/userproduct/delete/{id}', [UserProductController::class, 'delete'])->name('userproduct.delete');
 
 
 
@@ -319,11 +319,12 @@ Route::get('google/contact/sync', [GoogleContactController::class, 'contactSync'
 Route::get('/auth/google', [ShowContactController::class, 'redirectToGoogle'])->name('google.redirect');
 Route::get('/auth/google/callback', [ShowContactController::class, 'handleGoogleCallback']);
 Route::get('/contacts', [ShowContactController::class, 'fetchContacts'])->name('contacts');
+Route::post('/card/increment-contact-saves/{id}', [CardController::class, 'incrementContactSaves']);
 
 
 Route::middleware('setCardLanguage')->group(function () {
     Route::get('/{card_url}', [HomeController::class, 'getPreview'])->name('card.preview');
-    Route::get('/product-preview/{id}', [HomeController::class, 'getProductPreview'])->name('card.product.preview');
+    Route::get('/product-preview/{id}/{slug?}', [HomeController::class, 'getProductPreview'])->name('card.product.preview');
 });
 
 

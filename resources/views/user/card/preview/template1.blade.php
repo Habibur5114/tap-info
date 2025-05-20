@@ -9,7 +9,7 @@
     <meta name="keywords" content="{{ $card->meta_keyword }}">
     <!-- Open Graph / Social Media Meta Tags (optional but recommended) -->
     <meta property="og:title" content="{{ $card->meta_title }}">
-    <meta property="og:description" content="{{ $card->meta_description}}">
+    <meta property="og:description" content="{{ $card->meta_description }}">
 @endsection
 @php
     $qr_color = $card->vcardQr->color ?? '#000000';
@@ -132,7 +132,8 @@
         <div class="card_preview m-3 overflow-hidden">
             <div class="position-relative">
                 <div class="cover_photo" style="{{ !$card->cover_image ? 'height: 350px' : '' }}">
-                    <img src="{{ asset($card->cover_image) }}" class="img-fluid w-100" style="max-height:350px" alt="">
+                    <img src="{{ asset($card->cover_image) }}" class="img-fluid w-100" style="max-height:350px"
+                        alt="">
                     <div class="shape">
                         <div class="position-relative">
                             <svg preserveAspectRatio="xMinYMax meet" viewBox="0 0 246 57" xmlns="http://www.w3.org/2000/svg"
@@ -363,15 +364,34 @@
                     <div class="row mt-2 g-2">
 
                         @foreach ($products as $product)
+                            @php
+                                // Prepare data with proper escaping for JavaScript
+                                $productName = str_replace(
+                                    ["\r", "\n", "'", "\""],
+                                    [' ', ' ', "\\'", "\\\""],
+                                    $product->name ?? '',
+                                );
+                                $productPrice = ($product->currency->symbol ?? '$') . ' ' . ($product->price ?? '');
+                                $productDesc = str_replace(
+                                    ["\r", "\n", "'", "\""],
+                                    [' ', ' ', "\\'", "\\\""],
+                                    $product->description ?? '',
+                                );
+                                $productUrl = route('card.product.preview', [
+                                    'id' => $product->id,
+                                    'slug' => $product->slug ?? '',
+                                ]);
+                                $productImage = asset($product->image ?? '');
+                            @endphp
                             <div class="col-6 col-md-6 col-lg-6">
                                 <div class="product-card h-100"
                                     onclick="shareProductWithPreview(
-                            '{{ $product->name }}', 
-                            '{{ $product->currency->symbol ?? '$' }} {{ $product->price }}', 
-                            '{{ $product->description }}',
-                            '{{ route('card.product.preview', $product->id) }}',
-                            '{{ asset($product->image) }}'
-                        )">
+                                                '{{ $productName }}',
+                                                '{{ $productPrice }}',
+                                                '{{ $productDesc }}',
+                                                '{{ $productUrl }}',
+                                                '{{ $productImage }}'
+                                            )">
                                     <img src="{{ asset($product->image) }}" class="product-image card-img-top"
                                         alt="Premium Headphones">
                                     <div class="card-body p-2">
@@ -383,8 +403,6 @@
                                 </div>
                             </div>
                         @endforeach
-
-
 
                     </div>
                 </div>
@@ -551,12 +569,16 @@
         </script>
     @endif
     <script>
-        function shareProductWithPreview(title, price, details, productUrl, imageUrl) {
-            // Replace with your WhatsApp number (with country code, no spaces/symbols)
+        function shareProductWithPreview(title, price, details, productUrl) {
+            // Get and clean phone number
             const rawPhoneNumber = "{{ $card->user->dial_code }}{{ $card->user->phone ?? '' }}";
-
-            // Clean the phone number - remove all non-digit characters
             const cleanedNumber = rawPhoneNumber.replace(/\D/g, '');
+
+            // Validate phone number
+            if (!cleanedNumber || cleanedNumber.length < 8) { // Adjust minimum length as needed
+                alert('Please provide a valid phone number to share this product');
+                return;
+            }
 
             // Ensure the number has a country code (you might need to adjust this based on your requirements)
             const phoneNumber = cleanedNumber;
@@ -580,6 +602,7 @@
     <script>
         async function saveContacts() {
             try {
+                var cardId = '{{ $card->id }}'; // Get the card ID
                 var name = '{{ ucwords($card->first_name . ' ' . $card->last_name) }}';
                 var filename = '{{ strtolower($card->first_name . '-' . $card->last_name) }}';
                 var email = '{{ $CSVemail }}';
@@ -589,6 +612,16 @@
                 var location = '{{ $card->location }}';
                 var website = '{{ $CSVwebsite }}';
                 var profilePictureUrl = '{{ asset($card->profile_image) }}';
+
+                // First, increment the save count
+                await fetch(`/card/increment-contact-saves/${cardId}`, {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    }
+                });
 
                 // Fetch the image and convert to base64
                 const response = await fetch(profilePictureUrl);
