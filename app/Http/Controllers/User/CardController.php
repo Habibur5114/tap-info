@@ -4,6 +4,7 @@ namespace App\Http\Controllers\User;
 
 use App\Models\Setting;
 use App\Models\UserContacts;
+use App\Models\VcardView;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
@@ -497,50 +498,63 @@ class CardController extends Controller
         // dd($request->all());
         $user = auth()->user();
         $title = __('main.analytics');
+
         // Base query for cards
         $cardsQuery = Card::where('user_id', $user->id)->where('status', 1);
 
-        // Apply filters - duration_type takes precedence over date
-        if ($request->filled('duration_type')) {
-            switch ($request->input('duration_type')) {
-                case 'weekly':
-                    $cardsQuery->whereBetween('updated_at', [
-                        now()->startOfWeek(),
-                        now()->endOfWeek()
-                    ]);
-                    break;
-
-                case 'monthly':
-                    $cardsQuery->whereBetween('updated_at', [
-                        now()->startOfMonth(),
-                        now()->endOfMonth()
-                    ]);
-                    break;
-
-                case 'daily':
-                    $cardsQuery->whereDate('updated_at', today());
-                    break;
-
-                default:
-                    // No additional filtering for null/empty duration_type
-                    break;
-            }
-        }
-        if ($request->filled('date')) {
-            // Only apply date filter if no duration_type is specified
-            $dates = explode(' to ', $request->input('date'));
-            if (count($dates) === 2) {
-                $cardsQuery->whereBetween('updated_at', [
-                    $dates[0] . ' 00:00:00',
-                    $dates[1] . ' 23:59:59'
-                ]);
-            }
-        }
-
-        // Get filtered cards
+        // Get all active cards first
         $totalCards = $cardsQuery->get();
+
+        // If we need to filter by view dates, we'll need to filter the collection
+        if ($request->filled('duration_type') || $request->filled('date')) {
+            $filteredCards = $totalCards->filter(function ($card) use ($request) {
+                $viewsQuery = $card->views();
+
+                if ($request->filled('duration_type')) {
+                    switch ($request->input('duration_type')) {
+                        case 'weekly':
+                            $viewsQuery->whereBetween('created_at', [
+                                now()->startOfWeek(),
+                                now()->endOfWeek()
+                            ]);
+                            break;
+
+                        case 'monthly':
+                            $viewsQuery->whereBetween('created_at', [
+                                now()->startOfMonth(),
+                                now()->endOfMonth()
+                            ]);
+                            break;
+
+                        case 'daily':
+                            $viewsQuery->whereDate('created_at', today());
+                            break;
+                    }
+                } elseif ($request->filled('date')) {
+                    $dates = explode(' to ', $request->input('date'));
+                    if (count($dates) === 2) {
+                        $viewsQuery->whereBetween('created_at', [
+                            $dates[0] . ' 00:00:00',
+                            $dates[1] . ' 23:59:59'
+                        ]);
+                    }
+                }
+
+                return $viewsQuery->count() > 0;
+            });
+
+            $totalCards = $filteredCards;
+        }
+
+        $cardIds = $totalCards->pluck('id')->toArray();
+
+        // Then count views for these cards
+        $viewsCount = VcardView::whereIn('vcard_id', $cardIds)->count();
+        
+
         $totalUserContacts = UserContacts::where('user_id', $user->id)->count();
-        return view('user.card.analytics', compact('title', 'totalCards', 'totalUserContacts'));
+        
+        return view('user.card.analytics', compact('title', 'totalCards', 'totalUserContacts', 'viewsCount'));
     }
 
     public function cardSettings($slug)

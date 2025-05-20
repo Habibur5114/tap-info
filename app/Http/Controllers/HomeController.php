@@ -22,6 +22,7 @@ use App\Models\Seo;
 use App\Models\Setting;
 use App\Models\SocialIcon;
 use App\Models\UserProduct;
+use App\Models\VcardView;
 use Illuminate\Http\Request;
 use Brian2694\Toastr\Facades\Toastr;
 use Brian2694\Toastr\Toastr as ToastrToastr;
@@ -852,7 +853,14 @@ class HomeController extends Controller
 
 
         // Increment total views
-        $card->increment('total_view');
+        if ($card->user_id != @auth()->id()) {
+            $card->increment('total_view');
+
+            VcardView::create([
+                'vcard_id' => $card->id,
+                'user_id' => $card->user_id,
+            ]);
+        }
 
         //check plan validity, if expired then redirect to home page
         // $planValidity = User::where('id', $card->user_id)->first('plan_validity')->plan_validity;
@@ -915,7 +923,7 @@ class HomeController extends Controller
 
         return view('user.card.preview.product_preview', compact('product'));
     }
-    
+
     public function emailVerify()
     {
         return view('frontend.email_verify');

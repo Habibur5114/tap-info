@@ -897,6 +897,7 @@ return [
     'deduct_price_from_customer' => 'Deduct price from customer',
     'select_currency' => 'Select Currency',
     'add_profile_picture' => 'Add Picture',
+    'select_duration' => 'Select Duration',
 
 
 

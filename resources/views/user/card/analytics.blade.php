@@ -61,7 +61,7 @@
                                 <div class="d-flex align-items-center justify-content-center">
                                     <div class="mr-3">
                                         <select name="duration_type" id="duration_type" class="form-control">
-                                            <option value="">Select Duration</option>
+                                            <option value="">{{ __('main.select_duration') }}</option>
                                             <option value="daily"
                                                 {{ request('duration_type') == 'daily' ? 'selected' : '' }}>
                                                 {{ __('main.daily') }}</option>
@@ -73,12 +73,15 @@
                                                 {{ __('main.monthly') }}</option>
                                         </select>
                                     </div>
-                                    <div class="">
-                                        <input type="text" name="date" id="date" class="form-control date"
+                                    <div>
+                                        <input type="text" name="date" id="date" class="form-control"
                                             placeholder="Select Date" value="{{ request('date') }}">
                                     </div>
                                 </div>
                             </form>
+
+
+
 
                         </div>
                         <div class="justify-content-center">
@@ -230,7 +233,7 @@
                                         </svg>
                                     </div>
                                 </div>
-                                <div class="value text-dark text-lg">{{ $totalCards->sum('total_view') }}</div>
+                                <div class="value text-dark text-lg">{{ $viewsCount }}</div>
                             </div>
                             <div class="card shadow-none border rounded p-3">
                                 <div class="d-flex align-items-center justify-content-between">
@@ -268,12 +271,23 @@
                     </div>
 
 
-                    @if ($totalCards->sum('total_view') > 0)
+                    @if ($viewsCount > 0)
                         @php
                             $viewsLast7Days = [10, 15, 8, 20, 25, 18, 30]; // Replace with real logic
                             $savesLast7Days = [2, 5, 3, 6, 4, 7, 5]; // Replace with real logic
-                            $topViewedCards = $totalCards->sortByDesc('total_view')->take(5);
-                            // dd($topViewedCards);
+                            $topViewedCards = $totalCards
+                                ->sortByDesc(function ($card) {
+                                    return $card->views->count(); // Count the related views
+                                })
+                                ->take(5);
+
+                            $viewCountsArray = $topViewedCards
+                                ->map(function ($card) {
+                                    return $card->views->count();
+                                })
+                                ->all();
+                                $viewCountsArray = array_values($viewCountsArray);
+
                         @endphp
                         <div class="row">
                             <div class="col-md-6">
@@ -334,7 +348,7 @@
                 </div>
             </div>
 
-            @if ($totalCards->sum('total_view') > 0)
+            @if ($viewsCount > 0)
                 <div class="card">
                     <div class="card-header">
                         <div class="d-sm-flex align-items-center justify-content-between">
@@ -450,6 +464,9 @@
 @endsection
 
 @push('script')
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
@@ -457,40 +474,27 @@
             const dateInput = document.getElementById('date');
             const analyticsForm = document.getElementById('analyticsForm');
 
-            // Initialize flatpickr
-            const flatpickrInstance = flatpickr('.date', {
+            const fp = flatpickr(dateInput, {
                 mode: "range",
                 dateFormat: "Y-m-d",
-                onChange: function(selectedDates, dateStr) {
+                onChange: function(selectedDates) {
                     if (selectedDates.length === 2) {
-                        // When date is selected, clear duration_type
                         durationTypeSelect.value = '';
                         analyticsForm.submit();
                     }
                 }
             });
 
-            // Handle duration type change
             durationTypeSelect.addEventListener('change', function() {
-                // When duration_type is selected, clear the date
                 if (this.value) {
-                    flatpickrInstance.clear();
-                    // dateInput.disabled = this.value !== 'daily';
+                    fp.clear(); // Clear flatpickr range
                 }
                 analyticsForm.submit();
             });
-
-            // // Initial setup based on current values
-            // if (durationTypeSelect.value && durationTypeSelect.value !== 'daily') {
-            //     dateInput.disabled = true;
-            // }
         });
     </script>
 
     {{-- charts --}}
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
     <script>
         $(document).ready(function() {
             const ctx = document.getElementById('viewsChart').getContext('2d');
@@ -540,7 +544,7 @@
                     datasets: [{
                         label: 'Count',
                         data: [
-                            {{ $totalCards->sum('total_view') }},
+                            {{ $viewsCount }},
                             {{ $totalCards->sum('total_contact_saved') }}
                         ],
                         backgroundColor: ['#3b82f6', '#10b981'],
@@ -577,7 +581,7 @@
                 data: {
                     labels: {!! json_encode($topViewedCards->pluck('card_name')) !!}, // or use 'name', 'card_name' as appropriate
                     datasets: [{
-                        data: {!! json_encode($topViewedCards->pluck('total_view')) !!},
+                        data: {!! json_encode($viewCountsArray ) !!},
                         backgroundColor: [
                             '#3b82f6',
                             '#10b981',

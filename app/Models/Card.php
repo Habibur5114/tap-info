@@ -23,13 +23,13 @@ class Card extends Model
         return $this->hasOne(SocialIcon::class, 'vcard_id');
     }
 
-    public function user():BelongsTo
+    public function user(): BelongsTo
     {
-        return $this->belongsTo(User::class,'user_id','id');
+        return $this->belongsTo(User::class, 'user_id', 'id');
     }
-    public function analytics():HasMany
+    public function analytics(): HasMany
     {
-        return $this->hasMany(CardAnalytic::class,'vcard_id','id');
+        return $this->hasMany(CardAnalytic::class, 'vcard_id', 'id');
     }
 
     public function vcardQr(): HasOne
@@ -37,14 +37,20 @@ class Card extends Model
         return $this->hasOne(VcardQr::class, 'vcard_id');
     }
 
-    public function userproduct() {
-        return $this->hasMany( UserProduct::class);
+    public function userproduct()
+    {
+        return $this->hasMany(UserProduct::class);
     }
 
 
     public function businessHour(): HasOne
     {
         return $this->hasOne(VcardBusinessHour::class, 'vcard_id');
+    }
+
+    public function views()
+    {
+        return $this->hasMany(VcardView::class,'vcard_id','id');
     }
 
 
