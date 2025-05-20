@@ -267,8 +267,33 @@
                         </div>
                     </div>
 
-                    @if ($totalCards->sum('total_contact_saved') > 0)
-                    
+
+                    @if ($totalCards->sum('total_view') > 0)
+                        @php
+                            $viewsLast7Days = [10, 15, 8, 20, 25, 18, 30]; // Replace with real logic
+                            $savesLast7Days = [2, 5, 3, 6, 4, 7, 5]; // Replace with real logic
+                            $topViewedCards = $totalCards->sortByDesc('total_view')->take(5);
+                            // dd($topViewedCards);
+                        @endphp
+                        <div class="row">
+                            <div class="col-md-6">
+                                {{-- flow chart --}}
+                                <div style="max-width: 700px; margin: 40px auto;">
+                                    <h2 style="text-align:center;">Card Analytics (Last 7 Days)</h2>
+                                    <canvas id="viewsChart"></canvas>
+                                </div>
+                            </div>
+
+
+                            <div class="col-md-6">
+                                {{-- bar chart --}}
+                                <div style="max-width: 700px; margin: 40px auto;">
+                                    <h4 class="text-center mb-3">Card Summary</h4>
+                                    <canvas id="barChart"></canvas>
+                                </div>
+                            </div>
+
+                        </div>
                     @else
                         <div class="row mt-5 d-flex align-items-center">
                             <div class="col-md-6">
@@ -308,6 +333,118 @@
 
                 </div>
             </div>
+
+            @if ($totalCards->sum('total_view') > 0)
+                <div class="card">
+                    <div class="card-header">
+                        <div class="d-sm-flex align-items-center justify-content-between">
+                            <div class="mb-3 mb-sm-0">
+                                <h4 class="card-title w-100">
+                                    Most Popular Cards According to Views
+                                </h4>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-9">
+                                <div class="grid_card pt-5 mr-4">
+                                    <div
+                                        class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-3 row-cols-lg-3 row-cols-xl-5 d-flex justify-content-center">
+                                        @foreach ($topViewedCards as $card)
+                                            <div class="col mb-5">
+                                                <div class="card h-100 position-relative">
+                                                    <div
+                                                        class="card_header {{ $card->template_id == '2' ? 'card_shape2' : '' }} {{ $card->template_id == '3' ? 'card_shape3' : '' }}">
+                                                        <div class="card_profile"
+                                                            style="background: {{ $card->card_color }} !important;">
+                                                            @if ($card->cover_image)
+                                                                <a
+                                                                    href="{{ route('user.card.cardSettings', $card->url_alias) }}">
+                                                                    <img src="{{ asset($card->cover_image) }}"
+                                                                        class="img-fluid"
+                                                                        alt="{{ $card->first_name }} {{ $card->last_name }}">
+                                                                </a>
+                                                            @endif
+                                                        </div>
+                                                        @if ($card->template_id == '1')
+                                                            <div class="shape_divider position-relative">
+                                                                <svg preserveAspectRatio="xMinYMax meet"
+                                                                    viewBox="0 0 246 57"
+                                                                    xmlns="http://www.w3.org/2000/svg" class="css-1a7aau">
+                                                                    <path clip-rule="evenodd"
+                                                                        d="M 214.7168,6.1113281 C 195.65271,5.9023124 172.37742,11.948182 137.87305,32.529297 110.16613,49.05604 86.980345,56.862784 65.015625,57 H 65 v 1 H 246 V 11.453125 C 236.0775,8.6129313 226.15525,6.2367376 214.7168,6.1113281 Z"
+                                                                        fill="white" fill-rule="evenodd"></path>
+                                                                    <path clip-rule="evenodd"
+                                                                        d="M 0,35.773438 V 58 H 65 L 64.97852,57 C 43.192081,57.127508 22.605139,49.707997 0,35.773438 Z "
+                                                                        fill="white" fill-rule="evenodd"></path>
+                                                                    <path clip-rule="evenodd"
+                                                                        d="m 0,16.7221 v 19.052 C 45.4067,63.7643 82.6667,65.4583 137.873,32.5286 193.08,-0.401184 219.54,3.87965 246,11.4535 V 6.51403 C 185.24,-16.8661 135.913,29.331 97.6933,40.8564 59.4733,52.3818 33.6467,44.1494 0,16.7221 Z"
+                                                                        fill="{{ $card->card_color }}"
+                                                                        fill-rule="evenodd">
+                                                                    </path>
+                                                                </svg>
+                                                                <div class="logo_1 position-absolute">
+                                                                    <img src="{{ $card->profile_image ? asset($card->profile_image) : asset('assets/images/user.jpg') }}"
+                                                                        width="50" class="rounded"
+                                                                        alt="{{ $card->first_name }} {{ $card->last_name }}">
+                                                                </div>
+                                                            </div>
+                                                        @endif
+                                                    </div>
+                                                    @if ($card->template_id == '2')
+                                                        <div class="logo_2 text-right">
+                                                            <img src="{{ $card->profile_image ? asset($card->profile_image) : asset('assets/images/user.jpg') }}"
+                                                                width="70" class="rounded-pill"
+                                                                alt="{{ $card->first_name }} {{ $card->last_name }}">
+                                                        </div>
+                                                    @endif
+                                                    <div
+                                                        class="card_info {{ $card->template_id == '3' ? 'template_3' : '' }} {{ $card->template_id == '2' ? '' : 'mt-4' }}">
+                                                        @if ($card->template_id == '3')
+                                                            <div class="logo_3 mb-3 text-center">
+                                                                <img src="{{ $card->profile_image ? asset($card->profile_image) : asset('assets/images/user.jpg') }}"
+                                                                    width="60" class="rounded-pill"
+                                                                    alt="{{ $card->first_name }} {{ $card->last_name }}">
+                                                            </div>
+                                                        @endif
+                                                        <div class="">
+                                                            <a href="{{ route('user.card.cardSettings', $card->url_alias) }}"
+                                                                class="name stretched-link">
+                                                                {{ $card->first_name }} {{ $card->last_name }}
+                                                            </a>
+                                                        </div>
+                                                        <div class="accreditations">{{ $card->location ?? '' }}</div>
+                                                        <div class="title">{{ $card->company ?? '' }}</div>
+                                                        <div class="department">{{ $card->job_title ?? '' }}</div>
+                                                    </div>
+                                                    <div class="card-footer mt-auto">
+                                                        <div class="d-flex align-items-center justify-content-between">
+                                                            <div class="name">{{ $card->card_name ?? '' }}</div>
+                                                            <div class="date d-flex align-items-center">
+                                                                <img src="{{ asset('assets/images/icons/calendar.svg') }}"
+                                                                    alt="Calendar">
+                                                                {{ date('M d, Y', strtotime($card->created_at)) }}
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        @endforeach
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                {{-- pie chart --}}
+                                <div style="max-width: 350px; margin: 40px auto;">
+                                    <h4 class="text-center mb-3">Top 5 Cards by Views</h4>
+                                    <canvas id="pieChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            @endif
         </div>
     </div>
 @endsection
@@ -349,22 +486,124 @@
             // }
         });
     </script>
-    {{-- <script>
+
+    {{-- charts --}}
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
         $(document).ready(function() {
-            $('.date').flatpickr({
-                mode: "range",
-                dateFormat: "Y-m-d",
-                onChange: function(selectedDates, dateStr, instance) {
-                    // Only submit if both start and end dates are selected
-                    if (selectedDates.length === 2) {
-                        document.getElementById('analyticsForm').submit();
+            const ctx = document.getElementById('viewsChart').getContext('2d');
+
+            const chart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                    datasets: [{
+                            label: 'Views',
+                            data: {!! json_encode($viewsLast7Days) !!},
+                            borderColor: '#3b82f6',
+                            backgroundColor: 'rgba(59, 130, 246, 0.2)',
+                            tension: 0.4,
+                            fill: true
+                        },
+                        {
+                            label: 'Saves',
+                            data: {!! json_encode($savesLast7Days) !!},
+                            borderColor: '#10b981',
+                            backgroundColor: 'rgba(16, 185, 129, 0.2)',
+                            tension: 0.4,
+                            fill: true
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
                     }
                 }
             });
+        });
+    </script>
+    {{-- bar chart --}}
+    <script>
+        $(document).ready(function() {
+            const barCtx = document.getElementById('barChart').getContext('2d');
 
-            $(function() {
-                $('[data-toggle="tooltip"]').tooltip()
+            const barChart = new Chart(barCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Total Views', 'Total Saves'],
+                    datasets: [{
+                        label: 'Count',
+                        data: [
+                            {{ $totalCards->sum('total_view') }},
+                            {{ $totalCards->sum('total_contact_saved') }}
+                        ],
+                        backgroundColor: ['#3b82f6', '#10b981'],
+                        borderRadius: 6,
+                        barThickness: 60
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                stepSize: 5
+                            }
+                        }
+                    }
+                }
             });
         });
-    </script> --}}
+    </script>
+    {{-- pie chart --}}
+    <script>
+        $(document).ready(function() {
+            const pieCtx = document.getElementById('pieChart').getContext('2d');
+
+            const pieChart = new Chart(pieCtx, {
+                type: 'pie',
+                data: {
+                    labels: {!! json_encode($topViewedCards->pluck('card_name')) !!}, // or use 'name', 'card_name' as appropriate
+                    datasets: [{
+                        data: {!! json_encode($topViewedCards->pluck('total_view')) !!},
+                        backgroundColor: [
+                            '#3b82f6',
+                            '#10b981',
+                            '#f59e0b',
+                            '#ef4444',
+                            '#8b5cf6'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.label + ': ' + context.formattedValue + ' views';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
 @endpush
