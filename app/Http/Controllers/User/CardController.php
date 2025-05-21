@@ -4,6 +4,7 @@ namespace App\Http\Controllers\User;
 
 use App\Models\Setting;
 use App\Models\UserContacts;
+use App\Models\VcardContactSave;
 use App\Models\VcardView;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
@@ -495,67 +496,130 @@ class CardController extends Controller
 
     public function analytics(Request $request)
     {
-        // dd($request->all());
+        // dd($request->input('card'));
         $user = auth()->user();
         $title = __('main.analytics');
 
-        // Base query for cards
-        $cardsQuery = Card::where('user_id', $user->id)->where('status', 1);
-
-        // Get all active cards first
+        $cardsQuery = Card::with('views', 'contactSaves')->where('user_id', $user->id)->where('status', 1);
+        $allActiveCards = $cardsQuery->get();
+        // If specific cards are requested, filter by IDs
+        if ($request->filled('card') && is_array($request->input('card'))) {
+            $cardsQuery->whereIn('id', $request->input('card'));
+        }
         $totalCards = $cardsQuery->get();
+        // dd( $totalCards->count());
 
-        // If we need to filter by view dates, we'll need to filter the collection
+        $topViewedCards = $totalCards
+            ->filter(function ($card) {
+                return $card->views->count() > 0; // Exclude cards with 0 views
+            })
+            ->sortByDesc(function ($card) {
+                return $card->views->count(); // Sort by views count descending
+            })
+            ->take(5)
+            ->values();
+
+        $viewCountsArray = $topViewedCards
+            ->map(function ($card) {
+                return $card->views->count();
+            })
+            ->all();
+        $viewCountsArray = array_values($viewCountsArray);
+
+        $viewsCount = 0;
+        $contactSaveCount = 0;
+
+        //7 days chart
+        $viewsLast7Days = [];
+        $savesLast7Days = [];
+
+        $startOfWeek = Carbon::now()->startOfWeek(); // Monday
+
+        for ($i = 0; $i < 7; $i++) {
+            $date = $startOfWeek->copy()->addDays($i);
+
+            $viewsCountForDay = 0;
+            $savesCountForDay = 0;
+
+            foreach ($totalCards as $card) {
+                $viewsCountForDay += $card->views()->whereDate('created_at', $date)->count();
+                $savesCountForDay += $card->contactSaves()->whereDate('created_at', $date)->count();
+            }
+
+            $viewsLast7Days[] = $viewsCountForDay;
+            $savesLast7Days[] = $savesCountForDay;
+        }
+
         if ($request->filled('duration_type') || $request->filled('date')) {
-            $filteredCards = $totalCards->filter(function ($card) use ($request) {
+            $filteredCards = $totalCards->filter(function ($card) use ($request, &$viewsCount, &$contactSaveCount) {
                 $viewsQuery = $card->views();
+                $contactSavesQuery = $card->contactSaves();
 
                 if ($request->filled('duration_type')) {
                     switch ($request->input('duration_type')) {
                         case 'weekly':
-                            $viewsQuery->whereBetween('created_at', [
-                                now()->startOfWeek(),
-                                now()->endOfWeek()
-                            ]);
+                            $start = now()->startOfWeek();
+                            $end = now()->endOfWeek();
                             break;
 
                         case 'monthly':
-                            $viewsQuery->whereBetween('created_at', [
-                                now()->startOfMonth(),
-                                now()->endOfMonth()
-                            ]);
+                            $start = now()->startOfMonth();
+                            $end = now()->endOfMonth();
                             break;
 
                         case 'daily':
-                            $viewsQuery->whereDate('created_at', today());
+                            $start = now()->startOfDay();
+                            $end = now()->endOfDay();
                             break;
                     }
                 } elseif ($request->filled('date')) {
                     $dates = explode(' to ', $request->input('date'));
                     if (count($dates) === 2) {
-                        $viewsQuery->whereBetween('created_at', [
-                            $dates[0] . ' 00:00:00',
-                            $dates[1] . ' 23:59:59'
-                        ]);
+                        $start = Carbon::parse($dates[0])->startOfDay();
+                        $end = Carbon::parse($dates[1])->endOfDay();
                     }
                 }
 
-                return $viewsQuery->count() > 0;
+                if (isset($start) && isset($end)) {
+                    $viewsQuery->whereBetween('created_at', [$start, $end]);
+                    $contactSavesQuery->whereBetween('created_at', [$start, $end]);
+                }
+
+                $views = $viewsQuery->count();
+                $saves = $contactSavesQuery->count();
+
+                $viewsCount += $views;
+                $contactSaveCount += $saves;
+
+                return $views > 0 || $saves > 0;
             });
 
             $totalCards = $filteredCards;
+        } else {
+            // No filters, so count all views and contact saves
+            foreach ($totalCards as $card) {
+                $viewsCount += $card->views()->count();
+                $contactSaveCount += $card->contactSaves()->count();
+            }
         }
-
-        $cardIds = $totalCards->pluck('id')->toArray();
-
-        // Then count views for these cards
-        $viewsCount = VcardView::whereIn('vcard_id', $cardIds)->count();
-        
+        // dd($viewsCount, $contactSaveCount);
 
         $totalUserContacts = UserContacts::where('user_id', $user->id)->count();
-        
-        return view('user.card.analytics', compact('title', 'totalCards', 'totalUserContacts', 'viewsCount'));
+
+        return view('user.card.analytics', compact(
+            'title',
+            'totalCards',
+            'allActiveCards',
+            'totalUserContacts',
+            'viewsCount',
+            'contactSaveCount',
+            'viewsLast7Days',
+            'savesLast7Days',
+            'topViewedCards',
+            'viewCountsArray'
+        ));
     }
+
 
     public function cardSettings($slug)
     {
@@ -1217,6 +1281,11 @@ class CardController extends Controller
     {
         $card = Card::findOrFail($id);
         $card->increment('total_contact_saved');
+
+        $vcardContactSave = new VcardContactSave();
+        $vcardContactSave->vcard_id = $card->id;
+        $vcardContactSave->user_id = $card->user_id;
+        $vcardContactSave->save();
         return response()->json(['success' => true]);
     }
 }

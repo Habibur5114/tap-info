@@ -1,7 +1,22 @@
 @extends('user.layouts.app')
 @section('title')
-    {{ $data['title'] ?? 'Taponlink' }}
+    {{ $title ?? 'Taponlink' }}
 @endsection
+{{-- @php
+    $topViewedCards = $totalCards
+        ->sortByDesc(function ($card) {
+            return $card->views->count(); // Count the related views
+        })
+        ->take(5);
+
+    $viewCountsArray = $topViewedCards
+        ->map(function ($card) {
+            return $card->views->count();
+        })
+        ->all();
+    $viewCountsArray = array_values($viewCountsArray);
+
+@endphp --}}
 @section('analytics', 'active')
 @push('style')
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
@@ -45,19 +60,25 @@
             list-style: none;
             padding: 0;
         }
+
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+        }
     </style>
 @endpush
 @section('breadcrumb')
     <li class="breadcrumb-item active">{{ __('main.analytics') }}</li>
 @endsection
 @section('content')
-    <div class="content">
+    <div class="content" id="printDiv">
         <div class="container-fluid pt-3">
             <div class="card">
                 <div class="card-header">
-                    <div class="d-sm-flex justify-content-center align-items-center justify-content-sm-between">
-                        <div class="mb-3 mb-sm-0">
-                            <form action="{{ route('user.analytics.index') }}" method="get" id="analyticsForm">
+                    <form action="{{ route('user.analytics.index') }}" method="get" id="analyticsForm">
+                        <div class="d-sm-flex justify-content-center align-items-center justify-content-sm-between">
+                            <div class="mb-3 mb-sm-0">
                                 <div class="d-flex align-items-center justify-content-center">
                                     <div class="mr-3">
                                         <select name="duration_type" id="duration_type" class="form-control">
@@ -73,66 +94,63 @@
                                                 {{ __('main.monthly') }}</option>
                                         </select>
                                     </div>
-                                    <div>
+                                    <div style="min-width: 190px">
                                         <input type="text" name="date" id="date" class="form-control"
                                             placeholder="Select Date" value="{{ request('date') }}">
                                     </div>
+                                    @if (request()->filled('date') || request()->filled('duration_type') || request()->filled('card'))
+                                        <div class="mx-3 no-print">
+                                            <a href="{{ route('user.analytics.index') }}" class="btn btn-light">Clear
+                                                Filter</a>
+                                        </div>
+                                    @endif
+
                                 </div>
-                            </form>
+                                {{-- </form> --}}
 
 
 
 
-                        </div>
-                        <div class="justify-content-center">
-                            <div class="filter_analytics text-center">
-                                <button type="button" class="btn btn-light" data-toggle="dropdown" aria-expanded="true"
-                                    data-bs-auto-close="outside">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
-                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-list-filter">
-                                        <path d="M3 6h18" />
-                                        <path d="M7 12h10" />
-                                        <path d="M10 18h4" />
-                                    </svg>
-                                    {{ __('main.filters') }}
-                                </button>
-                                <div class="dropdown-menu analytics_filter dropdown-menu-right">
-                                    <div class="mb-3 overflow-hidden">
-                                        <h5 class="card-title text-muted">{{ __('main.card') }}</h5>
-                                    </div>
-                                    <form action="#" method="post">
-                                        <div class="form-check">
-                                            <input class="form-check-input" type="checkbox" name="card[]" value=""
-                                                id="card_1">
-                                            <label class="form-check-label" for="card_1">
-                                                Personal
-                                            </label>
+                            </div>
+                            <div class="justify-content-center no-print">
+                                <div class="filter_analytics text-center">
+                                    <button type="button" class="btn btn-light" data-toggle="dropdown" aria-expanded="true"
+                                        data-bs-auto-close="outside">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-list-filter">
+                                            <path d="M3 6h18" />
+                                            <path d="M7 12h10" />
+                                            <path d="M10 18h4" />
+                                        </svg>
+                                        {{ __('main.filters') }}
+                                    </button>
+                                    <div class="dropdown-menu analytics_filter dropdown-menu-right">
+                                        <div class="mb-3 overflow-hidden">
+                                            <h5 class="card-title text-muted">{{ __('main.card') }}</h5>
                                         </div>
-                                        <div class="form-check">
-                                            <input class="form-check-input" type="checkbox" name="card[]" value=""
-                                                id="card_2">
-                                            <label class="form-check-label" for="card_2">
-                                                Tashaa Mcgowana
-                                            </label>
-                                        </div>
-                                        <div class="form-check">
-                                            <input class="form-check-input" type="checkbox" name="card[]" value=""
-                                                id="card_3">
-                                            <label class="form-check-label" for="card_3">
-                                                Daniela Riddlea
-                                            </label>
-                                        </div>
+                                        {{-- <form action="{{ route('user.analytics.index') }}" method="get"> --}}
+                                        @foreach ($allActiveCards as $card)
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" name="card[]"
+                                                    value="{{ $card->id }}"
+                                                    id="card_{{ $card->id }}"{{ is_array(request('card')) && in_array($card->id, request('card')) ? 'checked' : '' }}>
+                                                <label class="form-check-label" for="card_{{ $card->id }}">
+                                                    {{ $card->card_name }}
+                                                </label>
+                                            </div>
+                                        @endforeach
 
                                         <div class="mt-4">
                                             <button type="submit"
                                                 class="btn btn-primary w-100 text-md ">{{ __('main.apply') }}</button>
                                         </div>
-                                    </form>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </form>
                 </div>
             </div>
 
@@ -160,7 +178,7 @@
                         </div>
                         <div class="">
                             <div class="d-flex align-items-center">
-                                <button type="button" class="btn btn-light btn-sm mr-3">
+                                <button type="button" class="btn btn-light btn-sm mr-3 no-print" onclick="window.print();">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                                         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                         stroke-linecap="round" stroke-linejoin="round"
@@ -171,9 +189,9 @@
                                     </svg>
                                     {{ __('main.export') }}
                                 </button>
-                                <div class="filter_analytics text-center">
-                                    <button type="button" class="btn btn-light" data-toggle="dropdown"
-                                        aria-expanded="true" data-bs-auto-close="outside">
+                                {{-- <div class="filter_analytics text-center">
+                                    <button type="button" class="btn btn-light" data-toggle="dropdown" aria-expanded="true"
+                                        data-bs-auto-close="outside">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                                             viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                             stroke-linecap="round" stroke-linejoin="round"
@@ -208,7 +226,7 @@
                                             {{ __('main.bars') }}
                                         </a>
                                     </div>
-                                </div>
+                                </div> --}}
                             </div>
                         </div>
                     </div>
@@ -249,7 +267,7 @@
                                         </svg>
                                     </div>
                                 </div>
-                                <div class="value text-dark text-lg">{{ $totalCards->sum('total_contact_saved') }}</div>
+                                <div class="value text-dark text-lg">{{ $contactSaveCount }}</div>
                             </div>
                             <div class="card shadow-none border rounded p-3">
                                 <div class="d-flex align-items-center justify-content-between">
@@ -271,24 +289,7 @@
                     </div>
 
 
-                    @if ($viewsCount > 0)
-                        @php
-                            $viewsLast7Days = [10, 15, 8, 20, 25, 18, 30]; // Replace with real logic
-                            $savesLast7Days = [2, 5, 3, 6, 4, 7, 5]; // Replace with real logic
-                            $topViewedCards = $totalCards
-                                ->sortByDesc(function ($card) {
-                                    return $card->views->count(); // Count the related views
-                                })
-                                ->take(5);
-
-                            $viewCountsArray = $topViewedCards
-                                ->map(function ($card) {
-                                    return $card->views->count();
-                                })
-                                ->all();
-                                $viewCountsArray = array_values($viewCountsArray);
-
-                        @endphp
+                    @if ($viewsCount > 0 || $contactSaveCount > 0)
                         <div class="row">
                             <div class="col-md-6">
                                 {{-- flow chart --}}
@@ -348,13 +349,13 @@
                 </div>
             </div>
 
-            @if ($viewsCount > 0)
+            @if ($viewsCount > 0 || $contactSaveCount > 0)
                 <div class="card">
                     <div class="card-header">
                         <div class="d-sm-flex align-items-center justify-content-between">
                             <div class="mb-3 mb-sm-0">
                                 <h4 class="card-title w-100">
-                                    Most Popular Cards According to Views
+                                    Most Popular Cards According to Total Views
                                 </h4>
                             </div>
                         </div>
@@ -464,7 +465,6 @@
 @endsection
 
 @push('script')
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
@@ -532,6 +532,7 @@
             });
         });
     </script>
+
     {{-- bar chart --}}
     <script>
         $(document).ready(function() {
@@ -545,7 +546,7 @@
                         label: 'Count',
                         data: [
                             {{ $viewsCount }},
-                            {{ $totalCards->sum('total_contact_saved') }}
+                            {{ $contactSaveCount }}
                         ],
                         backgroundColor: ['#3b82f6', '#10b981'],
                         borderRadius: 6,
@@ -571,6 +572,7 @@
             });
         });
     </script>
+
     {{-- pie chart --}}
     <script>
         $(document).ready(function() {
@@ -581,7 +583,7 @@
                 data: {
                     labels: {!! json_encode($topViewedCards->pluck('card_name')) !!}, // or use 'name', 'card_name' as appropriate
                     datasets: [{
-                        data: {!! json_encode($viewCountsArray ) !!},
+                        data: {!! json_encode($viewCountsArray) !!},
                         backgroundColor: [
                             '#3b82f6',
                             '#10b981',
