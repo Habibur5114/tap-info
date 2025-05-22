@@ -58,6 +58,11 @@ class Card extends Model
         return $this->hasMany(VcardContactSave::class,'vcard_id','id');
     }
 
+    public function inquiries()
+    {
+        return $this->hasMany(Inquiry::class,'vcard_id','id');
+    }
+
 
 
 

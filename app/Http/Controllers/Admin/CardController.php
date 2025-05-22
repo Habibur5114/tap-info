@@ -16,15 +16,17 @@ use Intervention\Image\Facades\Image;
 
 class CardController extends Controller
 {
-    public  function index()
+    public function index()
     {
 
 
         $data['title'] = __('main.cards');
 
-        $query = Card::with(['user' => function ($query) {
-            return $query->where('status', 1);
-        }])->withCount('analytics')->orderBy('id', 'desc');
+        $query = Card::with([
+            'user' => function ($query) {
+                return $query->where('status', 1);
+            }
+        ])->withCount('analytics')->orderBy('id', 'desc');
 
         if (request()->has('user_id')) {
             $data['cards'] = $query->where('user_id', request()->get('user_id'));
@@ -84,26 +86,26 @@ class CardController extends Controller
         DB::beginTransaction();
         try {
 
-            $card    = Card::find($id);
-            $card->template_id  = $request->theme_id;
+            $card = Card::find($id);
+            $card->template_id = $request->theme_id;
             // $card->status       = 1;
-            $card->first_name   = $request->first_name;
-            $card->last_name    = $request->last_name;
-            $card->phone        = $request->phone;
-            $card->email        = $request->email;
-            $card->location     = $request->address;
-            $card->company      = $request->company_name;
-            $card->job_title    = $request->designation;
+            $card->first_name = $request->first_name;
+            $card->last_name = $request->last_name;
+            $card->phone = $request->phone;
+            $card->email = $request->email;
+            $card->location = $request->address;
+            $card->company = $request->company_name;
+            $card->job_title = $request->designation;
 
 
 
-            if ($request->has('profile_image_path') && $card->profile_image  !== $request->profile_image_path) {
+            if ($request->has('profile_image_path') && $card->profile_image !== $request->profile_image_path) {
 
                 if (File::exists($card->profile_image)) {
                     File::delete($card->profile_image);
                 }
 
-                $card->profile_image  = $request->profile_image_path;
+                $card->profile_image = $request->profile_image_path;
             }
 
             if ($request->has('cover_image_path') && $card->cover_image !== $request->cover_image_path) {
@@ -112,7 +114,7 @@ class CardController extends Controller
                     File::delete($card->cover_image);
                 }
 
-                $card->cover_image  = $request->cover_image_path;
+                $card->cover_image = $request->cover_image_path;
             }
 
             $card->save();
@@ -123,18 +125,18 @@ class CardController extends Controller
                 $socialIcon->delete();
             }
 
-            $social_icon   = new SocialIcon();
-            $social_icon->vcard_id  = $card->id;
-            $social_icon->facebook  = $request->facebook;
-            $social_icon->twitter   = $request->twitter;
-            $social_icon->linkedin  = $request->linkedin;
-            $social_icon->whatsapp  = $request->whatsapp;
+            $social_icon = new SocialIcon();
+            $social_icon->vcard_id = $card->id;
+            $social_icon->facebook = $request->facebook;
+            $social_icon->twitter = $request->twitter;
+            $social_icon->linkedin = $request->linkedin;
+            $social_icon->whatsapp = $request->whatsapp;
             $social_icon->pinterest = $request->pinterest;
             $social_icon->instagram = $request->instagram;
-            $social_icon->twitch    = $request->twitch;
-            $social_icon->xing      = $request->xing;
-            $social_icon->telegram  = $request->telegram;
-            $social_icon->website   = $request->website;
+            $social_icon->twitch = $request->twitch;
+            $social_icon->xing = $request->xing;
+            $social_icon->telegram = $request->telegram;
+            $social_icon->website = $request->website;
             // $social_icon->spotify = $request->telegram;
             // $social_icon->paypal = $request->paypal;
             $social_icon->save();
@@ -158,8 +160,22 @@ class CardController extends Controller
             DB::beginTransaction();
 
             $card = Card::find($id);
+            if (File::exists($card->profile_image)) {
+                File::delete($card->profile_image);
+            }
+            if (File::exists($card->cover_image)) {
+                File::delete($card->cover_image);
+            }
+
             CardAnalytic::where('vcard_id', $id)->delete();
             SocialIcon::where('vcard_id', $id)->delete();
+
+            $card->vcardQr()->delete();
+            $card->businessHour()->delete();
+            $card->views()->delete();
+            $card->contactSaves()->delete();
+            $card->inquiries()->delete();
+
             $card->delete();
         } catch (Exception $ex) {
             DB::rollback();

@@ -282,6 +282,12 @@ class CustomerController extends Controller
                     if (File::exists($card->cover_image)) {
                         File::delete($card->cover_image);
                     }
+                    $card->vcardSocials()->delete();
+                    $card->vcardQr()->delete();
+                    $card->businessHour()->delete();
+                    $card->views()->delete();
+                    $card->contactSaves()->delete();
+                    $card->inquiries()->delete();
                     $card->delete();
                 }
             }

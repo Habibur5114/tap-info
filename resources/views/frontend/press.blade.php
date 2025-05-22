@@ -25,18 +25,84 @@
 @section('breadcrumb')
     <li class="breadcrumb-item">{{ $row->title }}</li>
 @endsection
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+<style>
+    /* Place buttons below the slider */
+    .swiper-nav-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        margin-top: 20px;
+    }
+
+    /* Customize button appearance (optional) */
+    .swiper-button-prev,
+    .swiper-button-next {
+        position: relative;
+        /* Override Swiper's absolute positioning */
+        top: auto;
+        left: auto;
+        right: auto;
+        margin-top: 0;
+        width: 40px;
+        height: 40px;
+        background: #8a2be2;
+        color: white;
+        border-radius: 50%;
+    }
+
+    .swiper-button-prev::after,
+    .swiper-button-next::after {
+        font-size: 16px;
+        /* Adjust arrow size */
+    }
+
+    /* Ensure cards take equal height */
+    .swiper-slide {
+        height: auto;
+    }
+
+    /* Force 4 cards per slide on large screens */
+    @media (min-width: 1200px) {
+        .press-news-carousel .swiper-slide {
+            width: calc(25% - 20px) !important;
+            /* 4 cards with gap */
+            margin-right: 20px;
+        }
+    }
+
+    /* Responsive adjustments */
+    .swiper {
+        padding: 0 10px;
+        /* Prevent card clipping */
+    }
+
+    /* Navigation buttons (centered below) */
+    .swiper-nav-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-top: 30px;
+    }
+
+    .swiper-button-prev,
+    .swiper-button-next {
+        position: static;
+        margin: 0;
+    }
+</style>
 <!-- ======================= breadcrumb end  ============================ -->
 
 <div class="about-section" style="background-image: url('{{ asset($row->meta_image) }}');height:100vh">
     <div class="container">
         <div class="row justify-content-md-start align-items-center">
             <div class="col-12 col-md-11 col-lg-9 col-xl-8 position-relative z-3">
-                <h2 class="text-white text-start">{{ __('main.our_mission') }}</h2>
+                <h2 class="text-white text-start">{{ $row->title }}</h2>
                 <p class="text-white text-start">
                     {{ $row->meta_title }}
                 </p>
-                <a href="#" class="btn btn-primary">
-                    Contact our press team
+                <a href="{{ route('frontend.contact') }}" class="btn btn-primary">
+                    {{ __('main.contact_our_press_team') }}
                 </a>
             </div>
         </div>
@@ -48,202 +114,38 @@
         <!-- Section Title -->
         <div class="row mb-4">
             <div class="col-12 text-center">
-                <h2 class="text-white">In the News</h2>
+                <h2 class="text-white">{{__('main.in_the_news')}}</h2>
             </div>
         </div>
 
-        <!-- News Cards Slider -->
-        <div class="row">
-            <div class="col-12">
-                <div id="newsSlider" class="carousel slide">
-                    <div class="carousel-inner">
-                        <!-- Slide 1 (Active) - Contains 4 cards for desktop -->
-                        <div class="carousel-item active">
-                            <div class="row g-4 justify-content-center">
-                                <!-- News Card 1 -->
-                                <div class="col-10 col-lg-3 d-none d-lg-block">
-                                    <div class="card bg-white rounded-3 shadow-sm" style="aspect-ratio: 1/1;">
-                                        <div class="card-body text-center p-4 d-flex flex-column">
-                                            <img src="{{asset('assets/sponsor.svg')}}" width="100px" alt="Axios logo" class="img-fluid mb-3">
-                                            <h4 class="mb-3 flex-grow-1">CardMunch founder gives business card scanning another go</h4>
-                                            <a href="#" class="d-inline-flex align-items-center text-decoration-none" style="color: #8a2be2;">
-                                                <span class="me-2">Read more</span>
-                                                <svg width="14" height="9" viewBox="0 0 14 9" fill="#8a2be2" xmlns="http://www.w3.org/2000/svg">
-                                                    <path d="M1 4.5H13M13 4.5L9.5 1M13 4.5L9.5 8" stroke="#8a2be2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                                                </svg>
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
 
-                                <!-- News Card 2 -->
-                                <div class="col-10 col-lg-3 d-none d-lg-block">
-                                    <div class="card bg-white rounded-3 shadow-sm" style="aspect-ratio: 1/1;">
-                                        <div class="card-body text-center p-4 d-flex flex-column">
-                                            <img src="{{asset('assets/sponsor.svg')}}" width="100px" alt="WSJ logo" class="img-fluid mb-3">
-                                            <h4 class="mb-3 flex-grow-1">The Slow Death of the Traditional Business Card</h4>
-                                            <a href="#" class="d-inline-flex align-items-center text-decoration-none" style="color: #8a2be2;">
-                                                <span class="me-2">Read more</span>
-                                                <svg width="14" height="9" viewBox="0 0 14 9" fill="#8a2be2" xmlns="http://www.w3.org/2000/svg">
-                                                    <path d="M1 4.5H13M13 4.5L9.5 1M13 4.5L9.5 8" stroke="#8a2be2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                                                </svg>
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- News Card 3 -->
-                                <div class="col-10 col-lg-3 d-none d-lg-block">
-                                    <div class="card bg-white rounded-3 shadow-sm" style="aspect-ratio: 1/1;">
-                                        <div class="card-body text-center p-4 d-flex flex-column">
-                                            <img src="{{asset('assets/sponsor.svg')}}" width="100px" alt="TechCrunch logo" class="img-fluid mb-3">
-                                            <h4 class="mb-3 flex-grow-1">CardMunch founder returns with Taponlink</h4>
-                                            <a href="#" class="d-inline-flex align-items-center text-decoration-none" style="color: #8a2be2;">
-                                                <span class="me-2">Read more</span>
-                                                <svg width="14" height="9" viewBox="0 0 14 9" fill="#8a2be2" xmlns="http://www.w3.org/2000/svg">
-                                                    <path d="M1 4.5H13M13 4.5L9.5 1M13 4.5L9.5 8" stroke="#8a2be2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                                                </svg>
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- News Card 4 -->
-                                <div class="col-10 col-lg-3 d-none d-lg-block">
-                                    <div class="card bg-white rounded-3 shadow-sm" style="aspect-ratio: 1/1;">
-                                        <div class="card-body text-center p-4 d-flex flex-column">
-                                            <img src="{{asset('assets/sponsor.svg')}}" width="100px" alt="TechCrunch logo" class="img-fluid mb-3">
-                                            <h4 class="mb-3 flex-grow-1">CardMunch founder returns with Taponlink</h4>
-                                            <a href="#" class="d-inline-flex align-items-center text-decoration-none" style="color: #8a2be2;">
-                                                <span class="me-2">Read more</span>
-                                                <svg width="14" height="9" viewBox="0 0 14 9" fill="#8a2be2" xmlns="http://www.w3.org/2000/svg">
-                                                    <path d="M1 4.5H13M13 4.5L9.5 1M13 4.5L9.5 8" stroke="#8a2be2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                                                </svg>
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- Mobile Version (Single Card) -->
-                                <div class="col-10 d-lg-none">
-                                    <div class="card bg-white rounded-3 shadow-sm" style="aspect-ratio: 1/1;">
-                                        <div class="card-body text-center p-4 d-flex flex-column">
-                                            <img src="{{asset('assets/sponsor.svg')}}" width="100px" alt="Axios logo" class="img-fluid mb-3">
-                                            <h4 class="mb-3 flex-grow-1">CardMunch founder gives business card scanning another go</h4>
-                                            <a href="#" class="d-inline-flex align-items-center text-decoration-none" style="color: #8a2be2;">
-                                                <span class="me-2">Read more</span>
-                                                <svg width="14" height="9" viewBox="0 0 14 9" fill="#8a2be2" xmlns="http://www.w3.org/2000/svg">
-                                                    <path d="M1 4.5H13M13 4.5L9.5 1M13 4.5L9.5 8" stroke="#8a2be2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                                                </svg>
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Slide 2 - Contains 4 cards for desktop -->
-                        <div class="carousel-item">
-                            <div class="row g-4 justify-content-center">
-                                <!-- News Card 5 -->
-                                <div class="col-10 col-lg-3 d-none d-lg-block">
-                                    <div class="card bg-white rounded-3 shadow-sm" style="aspect-ratio: 1/1;">
-                                        <div class="card-body text-center p-4 d-flex flex-column">
-                                            <img src="{{asset('assets/sponsor.svg')}}" width="100px" alt="Forbes logo" class="img-fluid mb-3">
-                                            <h4 class="mb-3 flex-grow-1">Digital Business Cards Are Changing Networking</h4>
-                                            <a href="#" class="d-inline-flex align-items-center text-decoration-none" style="color: #8a2be2;">
-                                                <span class="me-2">Read more</span>
-                                                <svg width="14" height="9" viewBox="0 0 14 9" fill="#8a2be2" xmlns="http://www.w3.org/2000/svg">
-                                                    <path d="M1 4.5H13M13 4.5L9.5 1M13 4.5L9.5 8" stroke="#8a2be2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                                                </svg>
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- News Card 6 -->
-                                <div class="col-10 col-lg-3 d-none d-lg-block">
-                                    <div class="card bg-white rounded-3 shadow-sm" style="aspect-ratio: 1/1;">
-                                        <div class="card-body text-center p-4 d-flex flex-column">
-                                            <img src="{{asset('assets/sponsor.svg')}}" width="100px" alt="Bloomberg logo" class="img-fluid mb-3">
-                                            <h4 class="mb-3 flex-grow-1">The Future of Professional Networking</h4>
-                                            <a href="#" class="d-inline-flex align-items-center text-decoration-none" style="color: #8a2be2;">
-                                                <span class="me-2">Read more</span>
-                                                <svg width="14" height="9" viewBox="0 0 14 9" fill="#8a2be2" xmlns="http://www.w3.org/2000/svg">
-                                                    <path d="M1 4.5H13M13 4.5L9.5 1M13 4.5L9.5 8" stroke="#8a2be2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                                                </svg>
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- News Card 7 -->
-                                <div class="col-10 col-lg-3 d-none d-lg-block">
-                                    <div class="card bg-white rounded-3 shadow-sm" style="aspect-ratio: 1/1;">
-                                        <div class="card-body text-center p-4 d-flex flex-column">
-                                            <img src="{{asset('assets/sponsor.svg')}}" width="100px" alt="Inc logo" class="img-fluid mb-3">
-                                            <h4 class="mb-3 flex-grow-1">Why Paper Business Cards Are Becoming Obsolete</h4>
-                                            <a href="#" class="d-inline-flex align-items-center text-decoration-none" style="color: #8a2be2;">
-                                                <span class="me-2">Read more</span>
-                                                <svg width="14" height="9" viewBox="0 0 14 9" fill="#8a2be2" xmlns="http://www.w3.org/2000/svg">
-                                                    <path d="M1 4.5H13M13 4.5L9.5 1M13 4.5L9.5 8" stroke="#8a2be2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                                                </svg>
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- News Card 8 -->
-                                <div class="col-10 col-lg-3 d-none d-lg-block">
-                                    <div class="card bg-white rounded-3 shadow-sm" style="aspect-ratio: 1/1;">
-                                        <div class="card-body text-center p-4 d-flex flex-column">
-                                            <img src="{{asset('assets/sponsor.svg')}}" width="100px" alt="Inc logo" class="img-fluid mb-3">
-                                            <h4 class="mb-3 flex-grow-1">Why Paper Business Cards Are Becoming Obsolete</h4>
-                                            <a href="#" class="d-inline-flex align-items-center text-decoration-none" style="color: #8a2be2;">
-                                                <span class="me-2">Read more</span>
-                                                <svg width="14" height="9" viewBox="0 0 14 9" fill="#8a2be2" xmlns="http://www.w3.org/2000/svg">
-                                                    <path d="M1 4.5H13M13 4.5L9.5 1M13 4.5L9.5 8" stroke="#8a2be2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                                                </svg>
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- Mobile Version (Single Card) -->
-                                <div class="col-10 d-lg-none">
-                                    <div class="card bg-white rounded-3 shadow-sm" style="aspect-ratio: 1/1;">
-                                        <div class="card-body text-center p-4 d-flex flex-column">
-                                            <img src="{{asset('assets/sponsor.svg')}}" width="100px" alt="Forbes logo" class="img-fluid mb-3">
-                                            <h4 class="mb-3 flex-grow-1">Digital Business Cards Are Changing Networking</h4>
-                                            <a href="#" class="d-inline-flex align-items-center text-decoration-none" style="color: #8a2be2;">
-                                                <span class="me-2">Read more</span>
-                                                <svg width="14" height="9" viewBox="0 0 14 9" fill="#8a2be2" xmlns="http://www.w3.org/2000/svg">
-                                                    <path d="M1 4.5H13M13 4.5L9.5 1M13 4.5L9.5 8" stroke="#8a2be2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                                                </svg>
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+        <div class="swiper press-news-carousel">
+            <div class="swiper-wrapper">
+                @foreach ($press_news as $item)
+                    <div class="swiper-slide">
+                        <div class="review_item card h-100 border-0 rounded-4">
+                            <img src="{{ getBlogPhoto($item->image) }}" style="width: auto;max-height:120px" alt="Axios logo"
+                                class="img-fluid mb-1 m-0 p-0">
+                            <h4 class=" my-0 py-0">{{ $item->title }}</h4>
+                            <p class="post_desc my-0 py-0">{{ Str::limit($item->short_description, 80) }}</p>
+                            <a href="{{ route('frontend.blogs.details', [$item->cat_slug, $item->slug]) }}"
+                                class="d-inline-flex align-items-center text-decoration-none my-0 py-0"
+                                style="color: #8a2be2;">
+                                <span class="me-2">{{__('main.read_more')}}</span>
+                                <svg width="14" height="9" viewBox="0 0 14 9" fill="#8a2be2"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M1 4.5H13M13 4.5L9.5 1M13 4.5L9.5 8" stroke="#8a2be2" stroke-width="1.5"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </a>
                         </div>
                     </div>
-
-                    <!-- Carousel Controls -->
-                    <button class="carousel-control-prev" type="button" data-bs-target="#newsSlider" data-bs-slide="prev">
-                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                        <span class="visually-hidden">Previous</span>
-                    </button>
-                    <button class="carousel-control-next" type="button" data-bs-target="#newsSlider" data-bs-slide="next">
-                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                        <span class="visually-hidden">Next</span>
-                    </button>
-
-                    <!-- Carousel Indicators -->
-                    <div class="carousel-indicators position-static mt-4">
-                        <button type="button" data-bs-target="#newsSlider" data-bs-slide-to="0" class="active bg-white" aria-current="true"></button>
-                        <button type="button" data-bs-target="#newsSlider" data-bs-slide-to="1" class="bg-white"></button>
-                    </div>
-                </div>
+                @endforeach
+            </div>
+            <!-- Navigation buttons container -->
+            <div class="swiper-nav-buttons">
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-button-next"></div>
             </div>
         </div>
 
@@ -271,7 +173,7 @@
         <div class="container">
             <div class="row mb-4">
                 <div class="col-12">
-                    <h2 class="text-center">Brand Resources</h2>
+                    <h2 class="text-center">{{ __('main.brand_resources') }}</h2>
                 </div>
             </div>
 
@@ -281,9 +183,9 @@
                     <div class="text-center p-3">
                         <img src="{{ asset($setting->site_logo) }}" style="height:150px" class="img-fluid mb-3"
                             alt="Taponlink logo">
-                        <h3 class="h4 mb-3">Taponlink Logo</h3>
+                        <h3 class="h4 mb-3">{{ __('main.taponlink_logo') }}</h3>
                         <a href="{{ asset($setting->site_logo) }}" target="_blank" class="btn btn-primary">
-                            Download
+                            {{ __('main.download') }}
                         </a>
                     </div>
                 </div>
@@ -293,9 +195,9 @@
                     <div class="text-center p-3">
                         <img src="{{ asset($setting->favicon) }}" style="height:150px" class="img-fluid mb-3"
                             alt="Taponlink icon">
-                        <h3 class="h4 mb-3">Taponlink Icon</h3>
+                        <h3 class="h4 mb-3">{{ __('main.taponlink_icon') }}</h3>
                         <a href="{{ asset($setting->favicon) }}" target="_blank" class="btn btn-primary">
-                            Download
+                            {{ __('main.download') }}
                         </a>
                     </div>
                 </div>
@@ -305,9 +207,9 @@
                     <div class="text-center p-3">
                         <img src="{{ asset($setting->favicon) }}" style="height:150px" class="img-fluid mb-3"
                             alt="Branding Guidelines">
-                        <h3 class="h4 mb-3">Branding Guidelines</h3>
+                        <h3 class="h4 mb-3">{{ __('main.branding_guidelines') }}</h3>
                         <a href="{{ asset($setting->favicon) }}" target="_blank" class="btn btn-primary">
-                            Download
+                            {{ __('main.download') }}
                         </a>
                     </div>
                 </div>
@@ -320,145 +222,51 @@
             <!-- Section Title -->
             <div class="row mb-5">
                 <div class="col-12 text-center">
-                    <h2>Featured on the <span class="text-primary">Taponlink Blog</span></h2>
+                    <h2>Featured on the <a href="{{ route('frontend.blogs') }}"><span class="text-primary">Taponlink
+                                Blog</span></a></h2>
                 </div>
             </div>
 
             <div class="row justify-content-center g-4">
                 <!-- Main Featured Blog (Left Column) -->
                 <div class="col-lg-5">
-                    <div class="h-100">
-                        <a href="https://www.hihello.com/blog/feature-launch-new-edit-experience"
-                            class="text-decoration-none">
-                            <img src="https://cdn.prod.website-files.com/5e26302469ca1d0fbae4a601/64ad7e02de1b22ab99f1c1c8_Edit_UI_Graphic_Header_V1_Resized.webp"
-                                class="img-fluid rounded mb-3 w-100"
-                                alt="Feature Launch: A New Way to Edit Your Taponlink Cards">
-                            <h3 class="h4 mb-2">Feature Launch: A New Way to Edit Your Taponlink Cards</h3>
-                            <p class="mb-2">Customizing your digital business card is easier with the new edit
-                                experience. See the new way to edit and design your digital business card.</p>
-                            <div class="mb-3 text-muted">BY LILY ZAY</div>
-                            <div class="d-flex align-items-center text-primary">
-                                <span class="me-2">Read more</span>
-                                <svg width="14" height="9" viewBox="0 0 14 9" fill="none"
-                                    xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M1 4.5H13M13 4.5L9.5 1M13 4.5L9.5 8" stroke="currentColor"
-                                        stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                                </svg>
-                            </div>
-                        </a>
-                    </div>
+                    @foreach ($topBlogs->take(1) as $topBlog)
+                        <div class="h-100">
+                            <a href="{{ route('frontend.blogs.details', [$topBlog->cat_slug, $topBlog->slug]) }}"
+                                class="text-decoration-none">
+                                <img src="{{ getBlogPhoto($topBlog->image) }}"
+                                    class="img-fluid rounded mb-3 w-100"
+                                   >
+                                <h3 class="h4 mb-2"> {{ $topBlog->title }}</h3>
+                                <p class="mb-2">{{ Str::limit($topBlog->short_description, 150) }}</p>
+                                {{-- <div class="mb-3 text-muted">BY LILY ZAY</div> --}}
+                                <div class="d-flex align-items-center text-primary">
+                                    <span class="me-2">{{__('main.read_more')}}</span>
+                                    <svg width="14" height="9" viewBox="0 0 14 9" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M1 4.5H13M13 4.5L9.5 1M13 4.5L9.5 8" stroke="currentColor"
+                                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </div>
+                            </a>
+                        </div>
+                    @endforeach
                 </div>
 
                 <!-- Secondary Blogs Grid (Right Column) -->
                 <div class="col-lg-5">
                     <div class="row g-4">
-                        <!-- Blog 1 -->
-                        <div class="col-md-6">
-                            <a href="https://www.hihello.com/blog/maximize-digital-business-card-roi"
-                                class="text-decoration-none">
-                                <img src="https://cdn.prod.website-files.com/5e26302469ca1d0fbae4a601/67c07f2d5d66c02483d09599_Hero%20_%20ROI%20Deep%20Dive_%20How%20Going%20Digital%20Can%20Maximize%20Business%20Card%20Return%20on%20Investment.avif"
-                                    class="img-fluid rounded mb-3 w-100" alt="Digital Business Card ROI">
-                                <h4 class="h5">ROI Deep Dive: How Going Digital Can Maximize Business Card Return
-                                    on
-                                    Investment</h4>
-                            </a>
-                        </div>
-
-                        <!-- Blog 2 -->
-                        <div class="col-md-6">
-                            <a href="https://www.hihello.com/blog/why-digital-business-cards-are-better-for-the-environment"
-                                class="text-decoration-none">
-                                <img src="https://cdn.prod.website-files.com/5e26302469ca1d0fbae4a601/64ade85d196ad1bc035553f2_The%20Environmental%20Impact%20of%20Business%20Cards.webp"
-                                    class="img-fluid rounded mb-3 w-100" alt="Sustainability Report">
-                                <h4 class="h5">Sustainability Report: Why Digital Business Cards are Better for the
-                                    Environment</h4>
-                            </a>
-                        </div>
-
-                        <!-- Blog 3 -->
-                        <div class="col-md-6">
-                            <a href="https://www.hihello.com/blog/business-card-cost-analysis"
-                                class="text-decoration-none">
-                                <img src="https://cdn.prod.website-files.com/5e26302469ca1d0fbae4a601/64adea02db7c4c226cdeaf7d_Business%20Card%20Cost%20Analysis.webp"
-                                    class="img-fluid rounded mb-3 w-100" alt="Cost Analysis">
-                                <h4 class="h5">Cost Analysis: Paper vs. Digital (Business Card Price Comparison)
-                                </h4>
-                            </a>
-                        </div>
-
-                        <!-- Blog 4 -->
-                        <div class="col-md-6">
-                            <a href="https://www.hihello.com/blog/battle-of-the-business-cards-paper-vs-digital-vs-nfc"
-                                class="text-decoration-none">
-                                <img src="https://cdn.prod.website-files.com/5e26302469ca1d0fbae4a601/64adea6c97a995ffe9e5afb2_Paper-Digital-NFC-Blog-Header_V1_05-01-23.webp"
-                                    class="img-fluid rounded mb-3 w-100" alt="Battle of Business Cards">
-                                <h4 class="h5">Battle of the Business Cards: Paper vs. Digital vs. NFC</h4>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Mobile Carousel (hidden on larger screens) -->
-            <div class="row d-lg-none mt-4">
-                <div class="col-12">
-                    <div id="blogCarousel" class="carousel slide" data-bs-ride="carousel">
-                        <div class="carousel-inner">
-                            <!-- Slide 1 -->
-                            <div class="carousel-item active">
-                                <a href="https://www.hihello.com/blog/maximize-digital-business-card-roi"
+                        @foreach ($topBlogs->skip(1)->take(4) as $topBlog)
+                            <!-- Blog 1 -->
+                            <div class="col-md-6">
+                                <a href="{{ route('frontend.blogs.details', [$topBlog->cat_slug, $topBlog->slug]) }}"
                                     class="text-decoration-none">
-                                    <img src="https://cdn.prod.website-files.com/5e26302469ca1d0fbae4a601/67c07f2d5d66c02483d09599_Hero%20_%20ROI%20Deep%20Dive_%20How%20Going%20Digital%20Can%20Maximize%20Business%20Card%20Return%20on%20Investment.avif"
-                                        class="d-block w-100 rounded mb-3" alt="Digital Business Card ROI">
-                                    <h4 class="h5">ROI Deep Dive: How Going Digital Can Maximize Business Card
-                                        Return on Investment</h4>
+                                    <img src="{{ getBlogPhoto($topBlog->image) }}"
+                                        class="img-fluid rounded mb-3 w-100" >
+                                    <h4 class="h5"> {{ Str::limit($topBlog->title, 40) }}</h4>
                                 </a>
                             </div>
-
-                            <!-- Slide 2 -->
-                            <div class="carousel-item">
-                                <a href="https://www.hihello.com/blog/why-digital-business-cards-are-better-for-the-environment"
-                                    class="text-decoration-none">
-                                    <img src="https://cdn.prod.website-files.com/5e26302469ca1d0fbae4a601/64ade85d196ad1bc035553f2_The%20Environmental%20Impact%20of%20Business%20Cards.webp"
-                                        class="d-block w-100 rounded mb-3" alt="Sustainability Report">
-                                    <h4 class="h5">Sustainability Report: Why Digital Business Cards are Better for
-                                        the Environment</h4>
-                                </a>
-                            </div>
-
-                            <!-- Slide 3 -->
-                            <div class="carousel-item">
-                                <a href="https://www.hihello.com/blog/business-card-cost-analysis"
-                                    class="text-decoration-none">
-                                    <img src="https://cdn.prod.website-files.com/5e26302469ca1d0fbae4a601/64adea02db7c4c226cdeaf7d_Business%20Card%20Cost%20Analysis.webp"
-                                        class="d-block w-100 rounded mb-3" alt="Cost Analysis">
-                                    <h4 class="h5">Cost Analysis: Paper vs. Digital (Business Card Price
-                                        Comparison)</h4>
-                                </a>
-                            </div>
-
-                            <!-- Slide 4 -->
-                            <div class="carousel-item">
-                                <a href="https://www.hihello.com/blog/battle-of-the-business-cards-paper-vs-digital-vs-nfc"
-                                    class="text-decoration-none">
-                                    <img src="https://cdn.prod.website-files.com/5e26302469ca1d0fbae4a601/64adea6c97a995ffe9e5afb2_Paper-Digital-NFC-Blog-Header_V1_05-01-23.webp"
-                                        class="d-block w-100 rounded mb-3" alt="Battle of Business Cards">
-                                    <h4 class="h5">Battle of the Business Cards: Paper vs. Digital vs. NFC</h4>
-                                </a>
-                            </div>
-                        </div>
-
-                        <!-- Carousel Indicators -->
-                        <div class="carousel-indicators position-static mt-3">
-                            <button type="button" data-bs-target="#blogCarousel" data-bs-slide-to="0"
-                                class="active bg-secondary" aria-current="true"></button>
-                            <button type="button" data-bs-target="#blogCarousel" data-bs-slide-to="1"
-                                class="bg-secondary"></button>
-                            <button type="button" data-bs-target="#blogCarousel" data-bs-slide-to="2"
-                                class="bg-secondary"></button>
-                            <button type="button" data-bs-target="#blogCarousel" data-bs-slide-to="3"
-                                class="bg-secondary"></button>
-                        </div>
+                        @endforeach
                     </div>
                 </div>
             </div>
@@ -470,10 +278,10 @@
             <div class="row align-items-center"> <!-- Align items vertically center -->
                 <!-- Text Content Column -->
                 <div class="col-lg-6 mb-4 mb-lg-0 pe-lg-5"> <!-- Added right padding on large screens -->
-                    <h2 class="mb-4">Want to Connect?</h2> <!-- Title with bottom margin -->
+                    <h2 class="mb-4">{{__('main.want_to_connect')}}?</h2> <!-- Title with bottom margin -->
                     <p class="lead mb-0"> <!-- Lead paragraph with larger text -->
                         Working on a story or have a media inquiry? Reach out at
-                        <a href="mailto:press@hihello.com" class="text-white">press@hihello.com</a>,
+                        <a href="mailto:{{$adminEmail ?? null}}" class="text-white">{{$adminEmail ?? null}}</a>,
                         and we'll get back to you soon.
                     </p>
                 </div>
@@ -490,7 +298,28 @@
         </div>
     </section>
     <!-- ======================= content end  ============================ -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        const swiper = new Swiper('.press-news-carousel', {
+            loop: true,
+            slidesPerView: 1, // Mobile: 1 card
+            spaceBetween: 20,
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+            breakpoints: {
+                576: {
+                    slidesPerView: 2
+                }, // Tablets: 2 cards
+                768: {
+                    slidesPerView: 3
+                }, // Small desktops: 3 cards
+                1200: {
+                    slidesPerView: 4, // Large screens: 4 cards
+                    slidesPerGroup: 4 // Slide 4 at a time
+                }
+            }
+        });
+    </script>
 @endsection
-
-@push('script')
-@endpush

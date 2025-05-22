@@ -898,6 +898,20 @@ return [
     'select_currency' => 'Select Currency',
     'add_profile_picture' => 'Add Picture',
     'select_duration' => 'Select Duration',
+    'contact_our_press_team' => 'Contact our press team',
+    'brand_resources' => 'Brand Resources',
+    'taponlink_logo' => 'Taponlink Logo',
+    'taponlink_icon' => 'Taponlink Icon',
+    'branding_guidelines' => 'Branding Guidelines',
+    'read_more' => 'Read more',
+    'want_to_connect' => 'Want to Connect',
+    'in_the_news' => 'In the News',
+    'banner_image' => 'Banner Image',
+    'help_center_success' => 'Help center created successfully',
+    'help_center_update_success' => 'Help center updated successfully',
+    'help_center_delete' => 'Help center deleted successfully',
+    'taponlink_help_center' => 'Taponlink Help Center',
+    'articles_in_this_section' => 'Articles in this section',
 
 
 

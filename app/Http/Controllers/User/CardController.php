@@ -57,9 +57,17 @@ class CardController extends Controller
 
     public function create()
     {
-        // Session::forget('fields');
-        // dd(Session::all());
-        // dump(Session::all());
+        $user = auth()->user();
+        if ($user->current_pan_valid_date > now()) {
+            if ($user->card->count() > $user->userPlan->no_of_vcards) {
+                Toastr::error(__('Your card limit reached. Please upgrade plan to add mode cards.'), __('Error'), ["positionClass" => "toast-top-right"]);
+                return redirect()->back();
+            }
+        } else {
+            Toastr::error(__('Your Plan is expired! Please buy new plan to add mode cards.'), __('Error'), ["positionClass" => "toast-top-right"]);
+            return redirect()->back();
+        }
+
         $title = __('main.create_card');
         $sections = FieldsSection::with('inputs')->where('status', '1')->get();
         return view('user.card.create', compact('title', 'sections'));
@@ -496,6 +504,17 @@ class CardController extends Controller
 
     public function analytics(Request $request)
     {
+        $user = auth()->user();
+        if ($user->current_pan_valid_date > now()) {
+            if ($user->userPlan->analytics != 1) {
+                Toastr::error(__('Your dont have access no analytics! Please upgrade plan to see anlytics.'), __('Error'), ["positionClass" => "toast-top-right"]);
+                return redirect()->back();
+            }
+        } else {
+            Toastr::error(__('Your dont have access no analytics! Please upgrade plan to see anlytics.'), __('Error'), ["positionClass" => "toast-top-right"]);
+            return redirect()->back();
+        }
+
         // dd($request->input('card'));
         $user = auth()->user();
         $title = __('main.analytics');
@@ -1033,6 +1052,11 @@ class CardController extends Controller
             }
 
             $card->vcardSocials()->delete();
+            $card->vcardQr()->delete();
+            $card->businessHour()->delete();
+            $card->views()->delete();
+            $card->contactSaves()->delete();
+            $card->inquiries()->delete();
 
             $card->delete();
 

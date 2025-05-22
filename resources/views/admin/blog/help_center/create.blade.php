@@ -74,6 +74,14 @@
                                         </div>
                                         <div class="col-lg-6">
                                             <div class="form-group">
+                                                <label for="banner_image" class="form-lable">{{ __('main.banner_image') }} <span
+                                                        class="text-danger">*</span></label>
+                                                <input type="file" name="banner_image" id="banner_image" class="form-control"
+                                                    required>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
                                                 <label for="title" class="form-lable">{{ __('main.title') }} <span
                                                         class="text-danger">*</span></label>
                                                 <input type="text" name="title" id="title"

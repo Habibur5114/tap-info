@@ -67,8 +67,8 @@
         <div class="search_form">
             <form action="{{ route('frontend.help.center') }}" method="GET"> <!-- Only GET -->
                 <div class="input-group">
-                    <input type="text" name="search" id="search" value="{{request('search')}}" placeholder="{{ __('main.search') }}" required
-                        class="form-control">
+                    <input type="text" name="search" id="search" value="{{ request('search') }}"
+                        placeholder="{{ __('main.search') }}" required class="form-control">
                     <button type="submit" class="btn btn-primary">{{ __('main.search') }}</button>
                 </div>
             </form>
@@ -89,7 +89,7 @@
                                     <div class="mb-4">
                                         <img src="{{ asset($item->logo) }}" width="20%" alt="No Image">
                                     </div>
-                                    <h3><a href="{{ route('frontend.help.center.category') }}"
+                                    <h3><a href="{{ route('frontend.help.center.details',$item->slug) }}"
                                             class="stretched-link text-dark fw-bold">{{ $item->title }}</a></h3>
                                     <p class="mb-0">{{ $item->short_description }}</p>
                                 </div>

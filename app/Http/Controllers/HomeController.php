@@ -218,11 +218,21 @@ class HomeController extends Controller
     {
         $settings = Setting::first();
         $data['row'] = CustomPage::where('url_slug', 'press')->where('is_active', 1)->firstOrFail();
+        $data['partners'] = DB::table('partners')->where('status', 1)->orderBy('order_id', 'ASC')->get();
+        $baseBlogQuery = Blog::with('category')->where('status', 1);
+        $data['press_news'] = (clone $baseBlogQuery)->where('cat_slug', 'press')->get();
+        $data['topBlogs'] = (clone $baseBlogQuery)
+            ->where('cat_slug', '!=', 'press')
+            ->inRandomOrder()
+            ->take(5)
+            ->get();
+        // dd($data['row']);
         $data['title'] = $data['row']->title;
         $data['og_title'] = $data['row']->title;
         $data['og_description'] = $data['row']->meta_description;
         $data['og_image'] = $settings->site_logo;
         $data['meta_keywords'] = $data['row']->seo_keywords;
+        $data['adminEmail'] = $settings->email;
         return view('frontend.press', $data);
     }
     public function legal()
@@ -368,14 +378,17 @@ class HomeController extends Controller
         return view('frontend.help_center_category', $data);
     }
 
-    public function helpCenterDetails()
+    public function helpCenterDetails($slug = null)
     {
         $settings = Setting::first();
+        $data['helpCenter'] = HelpCenter::where('slug', $slug)->firstOrFail();
+        $data['blogs'] = Blog::with('category')->where('status', 1)->where('is_help_center_post', 1)->where('help_center_id', $data['helpCenter']->id)->get();
         $data['title'] = __('main.help_center');
         $data['og_title'] = 'Help Center | TaponLink';
         $data['og_description'] = $settings->seo_meta_description;
         $data['og_image'] = $settings->site_logo;
         $data['meta_keywords'] = $settings->seo_keywords;
+        $data['help_center_image'] = $settings->help_center_image;
         return view('frontend.help_center_details', $data);
     }
 

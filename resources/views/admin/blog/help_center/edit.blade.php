@@ -87,7 +87,18 @@
                                                 <input type="file" name="logo" id="logo" class="form-control">
                                                 @if ($row->logo)
                                                     <img class="custom-img mt-2" src="{{ asset($row->logo) }}"
-                                                        alt="Paris" width="80">
+                                                        alt="Paris"style="height: 100px">
+                                                @endif
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                <label for="banner_image" class="form-lable">{{ __('main.banner_image') }} <span
+                                                        class="text-danger">*</span></label>
+                                                <input type="file" name="banner_image" id="banner_image" class="form-control">
+                                                @if ($row->banner_image)
+                                                    <img class="custom-img mt-2" src="{{ asset($row->banner_image) }}"
+                                                        alt="" style="height: 100px">
                                                 @endif
                                             </div>
                                         </div>
