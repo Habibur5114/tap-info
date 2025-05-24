@@ -34,7 +34,7 @@
                                 <td class="header"
                                     style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; padding: 25px 0; text-align: center;">
                                     <a target="_blank" rel="noopener noreferrer" href="{{ $data['site_url'] }}" style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; color: #3d4852; font-size: 19px; font-weight: bold; text-decoration: none;">
-                                        <img src="{{ $site_logo }}" alt="{{config('app.name')}}" style="max-width: 150px; height: 40px;"> 
+                                        <img src="{{ $data['site_logo'] }}" alt="{{config('app.name')}}" style="max-width: 150px; height: 40px;"> 
                                         {{-- {{ $data['site_name'] }} --}}
                                     </a>
                                 </td>
