@@ -109,7 +109,7 @@
     </div>
 </div>
 
-@if ($press_news->count() > 0)
+@if (@$press_news->count() > 0)
     <section class="py-5" style="background-color: #8a2be2;">
         <div class="container">
             <!-- Section Title -->
