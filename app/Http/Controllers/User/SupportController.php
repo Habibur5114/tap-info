@@ -16,6 +16,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
 
 
 class SupportController extends Controller
@@ -78,6 +79,11 @@ class SupportController extends Controller
 
 
             $setting = Setting::first();
+
+            $logoPath = public_path($setting->site_logo); // Full server path
+            $logoMimeType = mime_content_type($logoPath); // e.g., "image/png"
+            $logoData = base64_encode(file_get_contents($logoPath));
+            $base64Image = "data:{$logoMimeType};base64,{$logoData}";
             $body = "A support ticket has been created #{$support_ticket->ticket_number}. Please check the ticket for further details.";
 
             $data = [
@@ -87,7 +93,7 @@ class SupportController extends Controller
                 'link' => "Click here to view to the message: <a href='" . route('admin.support.view', $support_ticket->id) . "'>View Ticket</a>",
                 'site_name' => $setting->site_name ?? config('app.name'),
                 'site_url' => url('/'),
-                'site_logo' => $setting->site_logo,
+                'site_logo' => $base64Image, // Now using base64 embedded image
                 'footer' => 1,
             ];
 
