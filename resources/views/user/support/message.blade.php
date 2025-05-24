@@ -39,7 +39,7 @@
         }
 
         .box.box-warning {
-            border-top-color: #f39c12;
+            border-top-color: #8a2be2;
         }
 
         .box {
@@ -109,7 +109,7 @@
         .alert-warning,
         .label-warning,
         .modal-warning .modal-body {
-            background-color: #f39c12 !important;
+            background-color: #8a2be2 !important;
         }
 
         .bg-yellow {
@@ -316,8 +316,8 @@
         }
 
         .direct-chat-warning .right>.direct-chat-text {
-            background: #f39c12;
-            border-color: #f39c12;
+            background: #8a2be2;
+            border-color: #8a2be2;
             color: #fff;
         }
 
@@ -361,7 +361,7 @@
 
         .btn-warning {
             color: #fff;
-            background-color: #f0ad4e;
+            background-color: #8a2be2;
             border-color: #eea236;
         }
 
@@ -620,10 +620,10 @@
 
                                                             <!-- Send Button -->
                                                             <div class="input-group-append"
-                                                                style="border-left: 1px solid #f0ad4e;">
+                                                                style="border-left: 1px solid #8a2be2;">
                                                                 <button
                                                                     type="submit" class=""
-                                                                    style="border-top-left-radius: 0; border-bottom-left-radius: 0; border: 1px solid #f0ad4e; background-color: #f0ad4e; color: white; padding: 10px 20px;">
+                                                                    style="border-top-left-radius: 0; border-bottom-left-radius: 0; border: 1px solid #8a2be2; background-color: #8a2be2; color: white; padding: 10px 20px;">
                                                                     <i class="fa fa-paper-plane"></i> {{__('main.send')}}
                                                                 </button>
                                                             </div>

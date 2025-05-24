@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
+use App\Mail\TicketMail;
+use App\Models\Setting;
 use App\Models\SupportTicket;
 use App\Models\SupportTicketDetail;
 use App\Models\SupportTicketFile;
@@ -13,6 +15,8 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Log;
+
 
 class SupportController extends Controller
 {
@@ -70,6 +74,27 @@ class SupportController extends Controller
 
                     $support_ticket_file->save();
                 }
+            }
+
+
+            $setting = Setting::first();
+            $body = "A support ticket has been created #{$support_ticket->ticket_number}. Please check the ticket for further details.";
+
+            $data = [
+                'greeting' => 'Hi',
+                'body' => $body,
+                'msg' => $request->message,
+                'link' => "Click here to view to the message: <a href='" . route('admin.support.view', $support_ticket->id) . "'>View Ticket</a>",
+                'site_name' => $setting->site_name ?? config('app.name'),
+                'site_url' => url('/'),
+                'footer' => 1,
+            ];
+
+            try {
+                Mail::to($setting->email)->send(new TicketMail($data));
+            } catch (\Exception $e) {
+                dd($e);
+                Log::alert('Support mail not sent. Error: ' . $e->getMessage());
             }
         } catch (\Throwable $th) {
             dd($th); // In production, you'd want to log this error.
@@ -144,6 +169,8 @@ class SupportController extends Controller
                     $support_ticket_file->save();
                 }
             }
+
+
         } catch (\Throwable $th) {
             dd($th); // In production, you'd want to log this error.
             Toastr::error(trans('Failed to store Support Ticket'));

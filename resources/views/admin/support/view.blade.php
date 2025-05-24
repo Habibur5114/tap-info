@@ -37,7 +37,7 @@
         }
 
         .box.box-warning {
-            border-top-color: #f39c12;
+            border-top-color: #8a2be2;
         }
 
         .box {
@@ -107,7 +107,7 @@
         .alert-warning,
         .label-warning,
         .modal-warning .modal-body {
-            background-color: #f39c12 !important;
+            background-color: #8a2be2 !important;
         }
 
         .bg-yellow {
@@ -314,8 +314,8 @@
         }
 
         .direct-chat-warning .right>.direct-chat-text {
-            background: #f39c12;
-            border-color: #f39c12;
+            background: #8a2be2;
+            border-color: #8a2be2;
             color: #fff;
         }
 
@@ -359,8 +359,8 @@
 
         .btn-warning {
             color: #fff;
-            background-color: #f0ad4e;
-            border-color: #eea236;
+            background-color: #8a2be2;
+            border-color: #8a2be2;
         }
 
         .custom-right {

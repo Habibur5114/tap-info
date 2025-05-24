@@ -22,16 +22,13 @@ class CardController extends Controller
 
         $data['title'] = __('main.cards');
 
-        $query = Card::with([
-            'user' => function ($query) {
-                return $query->where('status', 1);
-            }
-        ])->withCount('analytics')->orderBy('id', 'desc');
+        $query = Card::with('user' ,'vcardSocials')->withCount('analytics')->orderBy('id', 'desc');
 
         if (request()->has('user_id')) {
             $data['cards'] = $query->where('user_id', request()->get('user_id'));
         }
         $data['cards'] = $query->get();
+        // dd( $data['cards']);
 
         return view('admin.card.index', $data);
     }
