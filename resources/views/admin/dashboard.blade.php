@@ -312,7 +312,7 @@
                                                     <td>{{ $row->first_name }} {{ $row->last_name }}</td>
                                                     <td>{{ $row->user?->name }} {{ $row->user?->last_name }}</td>
                                                     <td>
-                                                        <a href="#" class="text-info"
+                                                        <a href="{{route('card.preview',$row->url_alias)}}" class="text-info"
                                                             target="_blank">{{ $row->url_alias }}</a>
                                                     </td>
                                                     <td>{{ $row->total_view }}</td>

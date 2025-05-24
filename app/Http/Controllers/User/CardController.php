@@ -671,6 +671,7 @@ class CardController extends Controller
         try {
             $card->card_name = $request->input('card_name');
             $card->url_alias = $request->input('personalized_link');
+            $card->self_branding = $request->input('self_branding');
             $card->status = $request->has('pause_card') ? 0 : 1;
             $card->store_active = $request->has('store_active') ? 1 : 0;
             $card->save();

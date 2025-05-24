@@ -863,7 +863,7 @@ class HomeController extends Controller
         if (empty($card)) {
             abort(404);
         }
-        $userStatus = User::where('id', $card->user_id)->first()->status;
+        @$userStatus = User::where('id', $card->user_id)->first()->status;
         if ($userStatus != '1') {
             abort(404);
         }

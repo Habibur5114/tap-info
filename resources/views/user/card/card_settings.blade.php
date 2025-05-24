@@ -956,6 +956,53 @@
                                                     </div>
                                                     <hr class="divider mt-4">
                                                 </div>
+                                                <div class="py-3">
+                                                    <div class="row d-flex align-items-center">
+                                                        <div
+                                                            class="col-md-7 col-lg-12 col-xl-5 mb-3 mb-md-0 mb-lg-3 mb-xl-0">
+                                                            <h5 class="heading mb-2 d-flex align-items-center">
+                                                                <span class="mr-2">{{ __('main.self_branding') }}</span>
+                                                                <span data-toggle="tooltip" data-placement="right"
+                                                                    data-html="true"
+                                                                    title="We support letters, numbers and dashes">
+                                                                    <img src="{{ asset('assets/images/icons/info.svg') }}"
+                                                                        alt="">
+                                                                </span>
+                                                            </h5>
+                                                            @if ($card->user->self_branding == 1)
+                                                                <p class="mb-0 text-sm text-muted">
+                                                                    {{ __('main.create_your_branding_text') }}
+                                                                </p>
+                                                            @else
+                                                                <p class="mb-0 text-sm text-danger">
+                                                                    {{ __('main.upgrade_your_plan_for_self_branding') }}
+                                                                </p>
+                                                            @endif
+                                                        </div>
+                                                        <div class="col-md-4 col-lg-12 col-xl-5">
+                                                            <div class="">
+                                                                <input type="text" name="self_branding"
+                                                                    class="form-control mb-2"
+                                                                    value="{{ $card->self_branding }}"
+                                                                    id="self_branding"
+                                                                    {{ $card->user->self_branding == 1 ? '' : 'readonly' }}>
+                                                                {{-- <p class="text-muted text-sm m-0">
+                                                                    https://taponlink.com/XXXXXX-XXXX-XXXX-XXXX-XXXXXXXX
+                                                                </p> --}}
+                                                                {{-- <div class="personalized_check custom-control custom-switch shadow-none"
+                                                                    style="display: none">
+                                                                    <input type="checkbox" name="randomize"
+                                                                        class="custom-control-input shadow-none"
+                                                                        value="1" id="randomize">
+                                                                    <label class="custom-control-label" for="randomize">
+                                                                        Randomize link to prevent guessing
+                                                                    </label>
+                                                                </div> --}}
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <hr class="divider mt-4">
+                                                </div>
                                                 {{-- pause card --}}
                                                 <div class="py-3">
                                                     <div class="row d-flex align-items-center">

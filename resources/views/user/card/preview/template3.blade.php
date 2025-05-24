@@ -613,7 +613,6 @@
 
         <div class="fixed-bottom z-3">
             {{-- card button --}}
-            {{-- card button --}}
             @if (@$card->user_id == @auth()->user()->id)
                 <div class="text-center mt-4 mb-4">
                     <button class="card_btn btn btn-primary text-uppercase">
@@ -649,8 +648,14 @@
             @endif
 
             <div class="text-center">
-                <a href="{{ route('user.card.index') }}" class="site_link" target="_blank">Digital business card from
-                    Taponlink</a>
+                @if ($card->user?->self_branding == 1)
+                    <a  class="site_link"
+                        target="_blank">{{ $card->self_branding }}</a>
+                @else
+                    <a href="{{ route('user.card.index') }}" class="site_link" target="_blank">Digital business card
+                        from
+                        Taponlink</a>
+                @endif
             </div>
         </div>
 

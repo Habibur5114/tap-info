@@ -410,6 +410,7 @@ class CustomerController extends Controller
             $user->digital_wallet = $plan->digital_wallet;
             $user->self_branding = $plan->self_branding;
             $user->analytics = $plan->analytics;
+            $user->status = 1;
             $user->save();
 
             if ($request->has('deduct_price') && $request->plan_price != null) {
