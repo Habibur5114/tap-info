@@ -863,6 +863,10 @@ class HomeController extends Controller
         if (empty($card)) {
             abort(404);
         }
+        $userStatus = User::where('id', $card->user_id)->first()->status;
+        if ($userStatus != '1') {
+            abort(404);
+        }
 
 
         // Increment total views
@@ -874,6 +878,7 @@ class HomeController extends Controller
                 'user_id' => $card->user_id,
             ]);
         }
+
 
         //check plan validity, if expired then redirect to home page
         // $planValidity = User::where('id', $card->user_id)->first('plan_validity')->plan_validity;

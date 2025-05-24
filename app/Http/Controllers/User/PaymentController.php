@@ -195,6 +195,7 @@ class PaymentController extends Controller
                 $user->self_branding           = $plan->self_branding;
                 $user->analytics               = $plan->analytics;
                 $user->payment_status          = '1';
+                $user->status                  = '1';
                 $user->save();
 
                 $trnx                      = new Transaction();
@@ -283,6 +284,7 @@ class PaymentController extends Controller
                 $user->self_branding           = $plan->self_branding;
                 $user->analytics               = $plan->analytics;
                 $user->payment_status          = '1';
+                $user->status                  = '1';
                 $user->save();
 
                 $trnx                      = new Transaction();

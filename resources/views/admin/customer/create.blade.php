@@ -141,10 +141,10 @@
                                                         <select name="status" id="status" class="form-control">
                                                             <option value="1"
                                                                 {{ old('status') == '1' ? 'selected' : '' }}>
-                                                                {{ __('main.published') }}</option>
-                                                            <option value="0"
-                                                                {{ old('address') == '0' ? 'selected' : '' }}>
-                                                                {{ __('main.unpublished') }}</option>
+                                                                {{ __('main.disabled') }}</option>
+                                                            <option value="9"
+                                                                {{ old('status') == '9' ? 'selected' : '' }}>
+                                                                {{ __('main.enabled') }}</option>
                                                         </select>
                                                     </div>
                                                 </div>

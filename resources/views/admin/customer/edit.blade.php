@@ -145,10 +145,10 @@
                                                         <select name="status" id="status" class="form-control" required>
                                                             <option value="1"
                                                                 {{ $user->status == 1 ? 'selected' : '' }}>
-                                                                {{ __('main.published') }}</option>
-                                                            <option value="0"
-                                                                {{ $user->status == 0 ? 'selected' : '' }}>
-                                                                {{ __('main.unpublished') }}</option>
+                                                                {{ __('main.enabled') }}</option>
+                                                            <option value="9"
+                                                                {{ $user->status == 9 ? 'selected' : '' }}>
+                                                                {{ __('main.disabled') }}</option>
                                                         </select>
                                                     </div>
                                                 </div>

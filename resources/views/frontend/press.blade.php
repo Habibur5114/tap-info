@@ -109,48 +109,51 @@
     </div>
 </div>
 
-<section class="py-5" style="background-color: #8a2be2;">
-    <div class="container">
-        <!-- Section Title -->
-        <div class="row mb-4">
-            <div class="col-12 text-center">
-                <h2 class="text-white">{{__('main.in_the_news')}}</h2>
+@if ($press_news->count() > 0)
+    <section class="py-5" style="background-color: #8a2be2;">
+        <div class="container">
+            <!-- Section Title -->
+            <div class="row mb-4">
+                <div class="col-12 text-center">
+                    <h2 class="text-white">{{ __('main.in_the_news') }}</h2>
+                </div>
             </div>
-        </div>
 
 
-        <div class="swiper press-news-carousel">
-            <div class="swiper-wrapper">
-                @foreach ($press_news as $item)
-                    <div class="swiper-slide">
-                        <div class="review_item card h-100 border-0 rounded-4">
-                            <img src="{{ getBlogPhoto($item->image) }}" style="width: auto;max-height:120px" alt="Axios logo"
-                                class="img-fluid mb-1 m-0 p-0">
-                            <h4 class=" my-0 py-0">{{ $item->title }}</h4>
-                            <p class="post_desc my-0 py-0">{{ Str::limit($item->short_description, 80) }}</p>
-                            <a href="{{ route('frontend.blogs.details', [$item->cat_slug, $item->slug]) }}"
-                                class="d-inline-flex align-items-center text-decoration-none my-0 py-0"
-                                style="color: #8a2be2;">
-                                <span class="me-2">{{__('main.read_more')}}</span>
-                                <svg width="14" height="9" viewBox="0 0 14 9" fill="#8a2be2"
-                                    xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M1 4.5H13M13 4.5L9.5 1M13 4.5L9.5 8" stroke="#8a2be2" stroke-width="1.5"
-                                        stroke-linecap="round" stroke-linejoin="round" />
-                                </svg>
-                            </a>
+            <div class="swiper press-news-carousel">
+                <div class="swiper-wrapper">
+                    @foreach ($press_news as $item)
+                        <div class="swiper-slide">
+                            <div class="review_item card h-100 border-0 rounded-4">
+                                <img src="{{ getBlogPhoto($item->image) }}" style="width: auto;max-height:120px"
+                                    alt="Axios logo" class="img-fluid mb-1 m-0 p-0">
+                                <h4 class=" my-0 py-0">{{ $item->title }}</h4>
+                                <p class="post_desc my-0 py-0">{{ Str::limit($item->short_description, 80) }}</p>
+                                <a href="{{ route('frontend.blogs.details', [$item->cat_slug, $item->slug]) }}"
+                                    class="d-inline-flex align-items-center text-decoration-none my-0 py-0"
+                                    style="color: #8a2be2;">
+                                    <span class="me-2">{{ __('main.read_more') }}</span>
+                                    <svg width="14" height="9" viewBox="0 0 14 9" fill="#8a2be2"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M1 4.5H13M13 4.5L9.5 1M13 4.5L9.5 8" stroke="#8a2be2"
+                                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </a>
+                            </div>
                         </div>
-                    </div>
-                @endforeach
+                    @endforeach
+                </div>
+                <!-- Navigation buttons container -->
+                <div class="swiper-nav-buttons">
+                    <div class="swiper-button-prev"></div>
+                    <div class="swiper-button-next"></div>
+                </div>
             </div>
-            <!-- Navigation buttons container -->
-            <div class="swiper-nav-buttons">
-                <div class="swiper-button-prev"></div>
-                <div class="swiper-button-next"></div>
-            </div>
-        </div>
 
-    </div>
-</section>
+        </div>
+    </section>
+@endif
+
 <!-- ======================= content start  ============================ -->
 <div class="section-custom">
     <div class="container mt-5 mb-5">
@@ -234,14 +237,12 @@
                         <div class="h-100">
                             <a href="{{ route('frontend.blogs.details', [$topBlog->cat_slug, $topBlog->slug]) }}"
                                 class="text-decoration-none">
-                                <img src="{{ getBlogPhoto($topBlog->image) }}"
-                                    class="img-fluid rounded mb-3 w-100"
-                                   >
+                                <img src="{{ getBlogPhoto($topBlog->image) }}" class="img-fluid rounded mb-3 w-100">
                                 <h3 class="h4 mb-2"> {{ $topBlog->title }}</h3>
                                 <p class="mb-2">{{ Str::limit($topBlog->short_description, 150) }}</p>
                                 {{-- <div class="mb-3 text-muted">BY LILY ZAY</div> --}}
                                 <div class="d-flex align-items-center text-primary">
-                                    <span class="me-2">{{__('main.read_more')}}</span>
+                                    <span class="me-2">{{ __('main.read_more') }}</span>
                                     <svg width="14" height="9" viewBox="0 0 14 9" fill="none"
                                         xmlns="http://www.w3.org/2000/svg">
                                         <path d="M1 4.5H13M13 4.5L9.5 1M13 4.5L9.5 8" stroke="currentColor"
@@ -262,7 +263,7 @@
                                 <a href="{{ route('frontend.blogs.details', [$topBlog->cat_slug, $topBlog->slug]) }}"
                                     class="text-decoration-none">
                                     <img src="{{ getBlogPhoto($topBlog->image) }}"
-                                        class="img-fluid rounded mb-3 w-100" >
+                                        class="img-fluid rounded mb-3 w-100">
                                     <h4 class="h5"> {{ Str::limit($topBlog->title, 40) }}</h4>
                                 </a>
                             </div>
@@ -278,10 +279,10 @@
             <div class="row align-items-center"> <!-- Align items vertically center -->
                 <!-- Text Content Column -->
                 <div class="col-lg-6 mb-4 mb-lg-0 pe-lg-5"> <!-- Added right padding on large screens -->
-                    <h2 class="mb-4">{{__('main.want_to_connect')}}?</h2> <!-- Title with bottom margin -->
+                    <h2 class="mb-4">{{ __('main.want_to_connect') }}?</h2> <!-- Title with bottom margin -->
                     <p class="lead mb-0"> <!-- Lead paragraph with larger text -->
                         Working on a story or have a media inquiry? Reach out at
-                        <a href="mailto:{{$adminEmail ?? null}}" class="text-white">{{$adminEmail ?? null}}</a>,
+                        <a href="mailto:{{ $adminEmail ?? null }}" class="text-white">{{ $adminEmail ?? null }}</a>,
                         and we'll get back to you soon.
                     </p>
                 </div>

@@ -60,11 +60,11 @@ class CardController extends Controller
         $user = auth()->user();
         if ($user->current_pan_valid_date > now()) {
             if ($user->card->count() > $user->userPlan->no_of_vcards) {
-                Toastr::error(__('Your card limit reached. Please upgrade plan to add mode cards.'), __('Error'), ["positionClass" => "toast-top-right"]);
+                Toastr::error(__('Your card limit reached. Please upgrade plan to add more cards.'), __('Error'), ["positionClass" => "toast-top-right"]);
                 return redirect()->back();
             }
         } else {
-            Toastr::error(__('Your Plan is expired! Please buy new plan to add mode cards.'), __('Error'), ["positionClass" => "toast-top-right"]);
+            Toastr::error(__('Your Plan is expired! Please buy new plan to add more cards.'), __('Error'), ["positionClass" => "toast-top-right"]);
             return redirect()->back();
         }
 

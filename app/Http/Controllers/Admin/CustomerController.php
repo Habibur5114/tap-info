@@ -60,11 +60,11 @@ class CustomerController extends Controller
                 case '5': // Verified
                     $userData->whereNotNull('email_verified_at');
                     break;
-                case '6': // Publish
+                case '6': // Enable
                     $userData->where('status', '1');
                     break;
-                case '7': // Unpublish
-                    $userData->where('status', '0');
+                case '7': // Disable
+                    $userData->where('status', '!=','1');
                     break;
                 default: // All or any other case
                     break;

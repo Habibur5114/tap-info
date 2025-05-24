@@ -48,6 +48,10 @@
             --bg-primary: {{ $card->card_color }};
         }
 
+        .bg-card-color {
+            background: {{ hexToRgba($card->card_color, 0.8) }};
+        }
+
         .social_links .social_item:hover {
             background: {{ hexToRgba($card->card_color, 0.2) }};
         }
@@ -285,7 +289,7 @@
                         aria-hidden="true">
                         <div class="modal-dialog" style="width: auto">
                             <div class="modal-content">
-                                <div class="modal-header">
+                                <div class="modal-header bg-card-color">
                                     <h5 class="modal-title" id="inquiryModalLabel">Inquiries</h5>
                                     <button type="button" class="btn-close" data-bs-dismiss="modal"
                                         aria-label="Close"></button>
@@ -343,7 +347,7 @@
                                 <div class="modal-footer text-center">
                                     <button type="button" class="btn btn-secondary"
                                         data-bs-dismiss="modal">Close</button>
-                                    <button type="submit" form="inquiryForm" class="btn btn-success">Send
+                                    <button type="submit" form="inquiryForm" class="btn bg-card-color">Send
                                         Message</button>
                                 </div>
                             </div>

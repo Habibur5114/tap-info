@@ -88,10 +88,18 @@ class LoginController extends Controller
         // Perform validation with dynamic rules
         $request->validate($rules);
 
+        $requestUser = User::where('email', $request->email)->first();
+        if ($requestUser->status == 9) {
+            Toastr::error(trans('User is Disabled,Please contact Admin.'), 'Error', ["positionClass" => "toast-top-right"]);
+            return redirect()->back();
+
+        }
+
+
         if ($setting->google_recaptcha3 == '1') {
             $recaptchaResponse = $request->input('g-recaptcha-response');
             $secretKey = $setting->recaptcha_secret_key;
-    
+
             // Verify reCAPTCHA response with Google
             $response = Http::get('https://www.google.com/recaptcha/api/siteverify', [
                 'secret' => $secretKey,
@@ -100,13 +108,13 @@ class LoginController extends Controller
             $responseBody = $response->json();
 
             Log::info('reCAPTCHA API Response:', $responseBody);
-    
+
             // Validate reCAPTCHA success and score
             if (!isset($responseBody['success']) || !$responseBody['success']) {
                 Toastr::error(trans('Google reCAPTCHA verification failed. Please try again.'), 'Error', ["positionClass" => "toast-top-right"]);
                 return back();
             }
-    
+
             if ($responseBody['score'] < 0.3) { // Adjust threshold as needed
                 Toastr::error(trans('Suspicious activity detected. Please try again.'), 'Error', ["positionClass" => "toast-top-right"]);
                 return back();
@@ -170,7 +178,8 @@ class LoginController extends Controller
             : redirect('/');
     }
 
-    public function authValidate(Request $request){
+    public function authValidate(Request $request)
+    {
 
         return view('auth.validate_code');
     }

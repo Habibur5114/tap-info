@@ -60,11 +60,15 @@
                                                         </option>
                                                         <option value="6"
                                                             {{ Request::get('search') == '6' ? 'selected' : '' }}>
-                                                            {{ __('main.published') }}
+                                                            {{ __('main.enabled') }}
                                                         </option>
                                                         <option value="7"
                                                             {{ Request::get('search') == '7' ? 'selected' : '' }}>
-                                                            {{ __('main.unpublished') }}
+                                                            {{ __('main.disabled') }}
+                                                        </option>
+                                                        <option value="8"
+                                                            {{ Request::get('search') == '8' ? 'selected' : '' }}>
+                                                            {{ __('main.expired') }}
                                                         </option>
                                                     </select>
 
@@ -138,8 +142,7 @@
                                                                 <p class="mb-0 pb-1"> {{ __('main.card') }} -
                                                                     {{ count($row->card) }} </p>
                                                             </a>
-                                                            <a
-                                                                href="{{ route('admin.customer.userContact',  $row->id) }}">
+                                                            <a href="{{ route('admin.customer.userContact', $row->id) }}">
                                                                 <p class="mb-0 pb-1"> {{ __('main.contact') }} -
                                                                     {{ $row->userContacts->count() }} </p>
                                                             </a>
@@ -148,9 +151,11 @@
                                                     </td>
                                                     <td>
                                                         @if ($row->status == 1)
-                                                            <span class="text-success">{{ __('main.published') }}</span>
+                                                            <span class="text-success">{{ __('main.enabled') }}</span>
+                                                        @elseif($row->status == 0)
+                                                            <span class="text-danger">{{ __('main.expired') }}</span>
                                                         @else
-                                                            <span class="text-danger">{{ __('main.unpublished') }}</span>
+                                                            <span class="text-danger">{{ __('main.disabled') }}</span>
                                                         @endif
                                                     </td>
                                                     <td>{{ $row->created_at }}</td>

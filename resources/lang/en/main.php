@@ -912,6 +912,9 @@ return [
     'help_center_delete' => 'Help center deleted successfully',
     'taponlink_help_center' => 'Taponlink Help Center',
     'articles_in_this_section' => 'Articles in this section',
+    'enabled' => 'Enabled',
+    'disabled' => 'Disabled',
+    'expired' => 'Expired',
 
 
 
