@@ -87,6 +87,7 @@ class SupportController extends Controller
                 'link' => "Click here to view to the message: <a href='" . route('admin.support.view', $support_ticket->id) . "'>View Ticket</a>",
                 'site_name' => $setting->site_name ?? config('app.name'),
                 'site_url' => url('/'),
+                'site_logo' => $setting->site_logo,
                 'footer' => 1,
             ];
 

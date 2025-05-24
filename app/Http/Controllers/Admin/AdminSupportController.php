@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Mail\TicketMail;
+use App\Models\Setting;
 use App\Models\SupportTicket;
 use App\Models\SupportTicketDetail;
 use App\Models\SupportTicketFile;
@@ -116,19 +117,20 @@ class AdminSupportController extends Controller
                     $support_ticket_file->save();
                 }
             }
-
+            $setting = Setting::first();
             $body = "Admin has replied to your support ticket #{$support_ticket->ticket_number}. Please check the ticket for further details.";
 
             $data = [
-                'greeting' => 'Hi, '.$support_ticket->user->name.' '.$support_ticket->user->last_name,
+                'greeting' => 'Hi, ' . $support_ticket->user->name . ' ' . $support_ticket->user->last_name,
                 'body' => $body,
                 'msg' => $request->message,
                 'link' => "Click here to view to the message: <a href='" . route('user.support.view', $support_ticket->id) . "'>View Ticket</a>",
                 'site_name' => $setting->site_name ?? config('app.name'),
                 'site_url' => url('/'),
+                'site_logo' => $setting->site_logo,
                 'footer' => 1,
             ];
-    
+
             try {
                 Mail::to($support_ticket->user->email)->send(new TicketMail($data));
             } catch (\Exception $e) {
