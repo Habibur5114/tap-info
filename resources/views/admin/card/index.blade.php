@@ -38,9 +38,9 @@
                                                     <img src="{{ getIcon($row->profile_image) }}" width="50"
                                                         class="rounded-pill" alt="">
                                                 </td>
-                                                <td>{{ $row->user->name ?? '' }} {{ $row->user->last_name ?? '' }}</td>
-                                                <td><a
-                                                        href="{{ route('admin.customer.view', ['id' => $row->user_id]) }}">{{ $row?->user?->name }} {{ $row?->user?->last_name }}</a>
+                                                <td>{{ $row?->first_name }} {{ $row?->last_name }}</td>
+                                                <td>
+                                                    <a href="{{ route('admin.customer.view', ['id' => $row->user_id]) }}">{{ $row?->user?->name }} {{ $row?->user?->last_name }}</a>
                                                 </td>
                                                 <td>
                                                     @if ($row?->email)
