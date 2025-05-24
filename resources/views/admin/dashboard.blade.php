@@ -185,9 +185,11 @@
                                                     </td>
                                                     <td>
                                                         @if ($row->status == 1)
-                                                            <span class="text-success">{{ __('main.active') }}</span>
+                                                            <span class="text-success">{{ __('main.enabled') }}</span>
+                                                        @elseif($row->status == 0)
+                                                            <span class="text-danger">{{ __('main.expired') }}</span>
                                                         @else
-                                                            <span class="text-danger">{{ __('main.inactive') }}</span>
+                                                            <span class="text-danger">{{ __('main.disabled') }}</span>
                                                         @endif
                                                     </td>
                                                     <td>
