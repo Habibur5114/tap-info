@@ -48,7 +48,8 @@
 
                         {{-- How to Use NFC --}}
                         <div class="mb-4">
-                            <h5 class="text-dark fw-semibold"><i class="fas fa-mobile-alt me-1 text-info"></i>
+                            <h5 class="text-dark fw-semibold">
+                               📲
                                 {{ __('main.how_to_use_nfc_title') }}</h5>
                             <div class="row">
                                 <div class="col-md-6 mb-3">
