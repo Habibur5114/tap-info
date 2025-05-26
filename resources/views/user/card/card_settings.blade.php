@@ -281,30 +281,70 @@
                                             <button type="button" class="btn btn-outline-light" data-toggle="tooltip"
                                                 data-placement="bottom" data-html="true" title="Download"
                                                 id="downloadQrCodeButton">
-                                                <img src="{{ asset('assets/images/icons/download.svg') }}" alt="Download">
+                                                <svg xmlns="http://www.w3.org/2000/svg"
+                                                    width="18" height="18" viewBox="0 0 24 24"
+                                                    fill="none" stroke="#5f1e9c" stroke-width="2"
+                                                    stroke-linecap="round" stroke-linejoin="round"
+                                                    class="lucide lucide-download">
+                                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                                    <polyline points="7 10 12 15 17 10"/>
+                                                    <line x1="12" x2="12" y1="15" y2="3"/>
+                                                </svg>
+                                                {{-- <img src="{{ asset('assets/images/icons/download.svg') }}" alt="Download"> --}}
                                             </button>
                                             <button type="button" id="duplicate-card-btn" class="btn btn-outline-light"
                                                 data-toggle="tooltip" data-placement="bottom" data-html="true"
                                                 title="Duplicate"
                                                 data-url="{{ route('user.card.card.duplicate', $card->id) }}">
-                                                <img src="{{ asset('assets/images/icons/duplicate.svg') }}" alt="Duplicate">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                                                    viewBox="0 0 24 24" fill="none" stroke="#5f1e9c"
+                                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                                    class="lucide lucide-copy">
+                                                    <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                                                    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                                                </svg>
+                                                {{-- <img src="{{ asset('assets/images/icons/duplicate.svg') }}" alt="Duplicate"> --}}
                                             </button>
                                             <button type="button" class="btn btn-outline-light" data-toggle="modal"
                                                 data-target="#cardTransferModal" title="Transfer">
-                                                <img src="{{ asset('assets/images/icons/transfer.svg') }}" alt="Transfer">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                                    fill="none" stroke="#5f1e9c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                                    class="lucide lucide-arrow-right-left">
+                                                    <path d="m16 3 4 4-4 4"/>
+                                                    <path d="M20 7H4"/>
+                                                    <path d="m8 21-4-4 4-4"/>
+                                                    <path d="M4 17h16"/>
+                                                </svg>
+                                                {{-- <img src="{{ asset('assets/images/icons/transfer.svg') }}" alt="Transfer"> --}}
                                             </button>
 
                                             <a href="{{ route('user.background.index', ['active_card_id' => $card->id]) }}"
                                                 class="btn btn-outline-light" data-toggle="tooltip" data-placement="bottom"
                                                 data-html="true" title="Virtual Background">
-                                                <img src="{{ asset('assets/images/icons/virtual.svg') }}"
-                                                    alt="Virtual Background">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                                                    viewBox="0 0 24 24" fill="none" stroke="#5f1e9c" stroke-width="2"
+                                                    stroke-linecap="round" stroke-linejoin="round"
+                                                    class="lucide lucide-images">
+                                                    <path d="M18 22H4a2 2 0 0 1-2-2V6"/>
+                                                    <path d="m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18"/>
+                                                    <circle cx="12" cy="8" r="2"/>
+                                                    <rect width="16" height="16" x="6" y="2" rx="2"/>
+                                                </svg>
+                                                {{-- <img src="{{ asset('assets/images/icons/virtual.svg') }}"
+                                                    alt="Virtual Background"> --}}
                                             </a>
                                             <a href="{{ route('user.email_signatures.index', ['active_card_id' => $card->id]) }}"
                                                 class="btn btn-outline-light" data-toggle="tooltip"
                                                 data-placement="bottom" data-html="true" title="Email Signature">
-                                                <img src="{{ asset('assets/images/icons/email-signature.svg') }}"
-                                                    alt="Email Signature">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                                                    viewBox="0 0 24 24" fill="none" stroke="#5f1e9c" stroke-width="2"
+                                                    stroke-linecap="round" stroke-linejoin="round"
+                                                    class="lucide lucide-mail">
+                                                    <rect width="20" height="16" x="2" y="4" rx="2"/>
+                                                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                                                </svg>
+                                                {{-- <img src="{{ asset('assets/images/icons/email-signature.svg') }}"
+                                                    alt="Email Signature"> --}}
                                             </a>
 
                                             <a href="{{ route('user.card.inquiries', $card->id) }}" style="width: 100px"
@@ -420,7 +460,7 @@
 
                                         <div class="card_analytics mb-4">
                                             <div class="row">
-                                                <div class="col-xl-8">
+                                                <div class="col-xl-6">
                                                     <div class="row">
                                                         <div class="col-sm-6 col-md-4 col-lg-6 col-xl-4 mb-3">
                                                             <div
@@ -435,8 +475,15 @@
                                                                             data-toggle="tooltip" data-placement="bottom"
                                                                             data-html="true"
                                                                             title="<strong>{{ $card->total_view }} Total Views</strong><br>The total number of views received by the cards currently displayed.">
-                                                                            <img src="{{ asset('assets/images/icons/info.svg') }}"
-                                                                                alt="Info">
+                                                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                                                                viewBox="0 0 24 24" fill="none" stroke="#5f1e9c" stroke-width="2"
+                                                                                stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-info">
+                                                                                <circle cx="12" cy="12" r="10"/>
+                                                                                <path d="M12 16v-4"/>
+                                                                                <path d="M12 8h.01"/>
+                                                                            </svg>
+                                                                            {{-- <img src="{{ asset('assets/images/icons/info.svg') }}"
+                                                                                alt="Info"> --}}
                                                                         </button>
                                                                     </div>
                                                                 </div>
@@ -555,7 +602,37 @@
                                                             <div class="name">{{ __('main.appointment') }}</div>
                                                             <a href="#" onclick="showComingSoon(event)"
                                                                 class="view_all_analytics d-flex align-items-center">
-                                                                <span>{{ __('main.view_appointment') }}</span>
+                                                                <span>{{ __('main.views') }}</span>
+                                                                <svg class="ml-2" viewBox="0 0 24 24" width="16"
+                                                                    height="16" focusable="false"
+                                                                    class="chakra-icon css-1j5r502">
+                                                                    <path fill="currentColor"
+                                                                        d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z">
+                                                                    </path>
+                                                                </svg>
+                                                            </a>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-xl-2 mb-3">
+                                                    <div
+                                                        class="analytics_card border card h-100 shadow-none border-light p-3 rounded">
+                                                        <div class="grid_h">
+                                                            <div class="name">
+                                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                                                    fill="none" stroke="#5f1e9c" stroke-width="2" stroke-linecap="round"
+                                                                    stroke-linejoin="round"
+                                                                    class="lucide lucide-smartphone-nfc-icon lucide-smartphone-nfc mr-1">
+                                                                    <rect width="7" height="12" x="2" y="6" rx="1" />
+                                                                    <path d="M13 8.32a7.43 7.43 0 0 1 0 7.36" />
+                                                                    <path d="M16.46 6.21a11.76 11.76 0 0 1 0 11.58" />
+                                                                    <path d="M19.91 4.1a15.91 15.91 0 0 1 .01 15.8" />
+                                                                </svg>
+                                                                {{ __('main.nfc') }}
+                                                            </div>
+                                                            <a href="{{route('user.card.nfc')}}"
+                                                                class="scroll-to-nfc d-flex align-items-center view_all_analytics">
+                                                                <span>{{ __('main.learn_more') }}</span>
                                                                 <svg class="ml-2" viewBox="0 0 24 24" width="16"
                                                                     height="16" focusable="false"
                                                                     class="chakra-icon css-1j5r502">
@@ -597,7 +674,7 @@
                                                                 data-url="{{ route('card.preview', $card->url_alias) }}"
                                                                 style="max-width:200px;"
                                                                 @if ($card->status == 0) disabled title="This card is inactive and cannot be shared." @endif>
-                                                                <svg viewBox="0 0 24 24" width="15" focusable="false"
+                                                                <svg viewBox="0 0 24 24" width="15" stroke="#5f1e9c" focusable="false"
                                                                     class="chakra-icon css-onkibi" aria-hidden="true">
                                                                     <path fill="currentColor"
                                                                         d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z">
@@ -800,6 +877,93 @@
                                                     </div>
                                                 </div>
                                             </div>
+                                            <div id="nfc-info" class="row mt-4">
+                                                <div class="col-md-6 col-lg-12 col-xl-12">
+                                                    <div class="analytics_card border card p-4 shadow-none border-light rounded">
+                                                        <div class="mb-4">
+                                                            <h3 class="mb-2 text-primary d-flex align-items-center">
+                                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                                                    viewBox="0 0 24 24" fill="none" stroke="#5f1e9c"
+                                                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                                                    class="lucide lucide-smartphone-nfc-icon lucide-smartphone-nfc mr-2">
+                                                                    <rect width="7" height="12" x="2" y="6" rx="1"/>
+                                                                    <path d="M13 8.32a7.43 7.43 0 0 1 0 7.36"/>
+                                                                    <path d="M16.46 6.21a11.76 11.76 0 0 1 0 11.58"/>
+                                                                    <path d="M19.91 4.1a15.91 15.91 0 0 1 .01 15.8"/>
+                                                                </svg>
+                                                                {{ __('main.nfc') }} – {{ __('main.nfc_title') }}
+                                                            </h3>
+                                                            <p class="text-muted">{{ __('main.nfc_tagline') }}</p>
+                                                        </div>
+
+                                                        <div class="mb-4">
+                                                            <h5 class="text-dark">📌{{ __('main.what_is_nfc_title') }}</h5>
+                                                            <p>{{ __('main.what_is_nfc_description') }}</p>
+                                                            <ul>
+                                                                @foreach(__('main.what_is_nfc_points') as $point)
+                                                                    <li>{{ $point }}</li>
+                                                                @endforeach
+                                                            </ul>
+                                                        </div>
+
+                                                        <div class="mb-4">
+                                                            <h5 class="text-dark">⚙️ {{ __('main.how_nfc_works_title') }}</h5>
+                                                            <p>{{ __('main.how_nfc_works_description') }}</p>
+                                                        </div>
+
+                                                        <div class="mb-4">
+                                                            <h5 class="text-dark">📲 {{__('main.how_to_use_nfc_title')}}</h5>
+                                                            <div class="row">
+                                                                <div class="col-md-6">
+                                                                    <h6 class="text-success">{{__('main.read_nfc_title')}}:</h6>
+                                                                    <ul>
+                                                                        @foreach(__('main.read_nfc_points') as $point)
+                                                                            <li>{{ $point }}</li>
+                                                                        @endforeach
+                                                                    </ul>
+                                                                </div>
+                                                                <div class="col-md-6">
+                                                                    <h6 class="text-info">{{__('main.write_nfc_title')}}:</h6>
+                                                                    <ul>
+                                                                        @foreach(__('main.write_nfc_points') as $point)
+                                                                            <li>{{ $point }}</li>
+                                                                        @endforeach
+                                                                    </ul>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="mb-4">
+                                                            <h5 class="text-dark">🛠 {{__('main.recommended_apps_title')}}</h5>
+                                                            <p class="text-muted small mt-2">
+                                                                🔍 {{__('main.recommended_apps_note')}}
+                                                            </p>
+                                                            <div class="row">
+                                                                <div class="col-md-4 mb-2">
+                                                                    <a href="https://play.google.com/store/apps/details?id=com.wakdev.wdnfc" target="_blank" class="btn btn-outline-primary btn-sm w-100">
+                                                                        📱 {{__('main.app_android_nfc_tools')}}
+                                                                    </a>
+                                                                </div>
+                                                                <div class="col-md-4 mb-2">
+                                                                    <a href="https://apps.apple.com/us/app/nfc-tools/id1252962749" target="_blank" class="btn btn-outline-primary btn-sm w-100">
+                                                                        🍎 {{__('main.app_ios_nfc_tools')}}
+                                                                    </a>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="mb-2">
+                                                            <h5 class="text-dark">💡 {{__('main.creative_uses_title')}}</h5>
+                                                            <ul>
+                                                                @foreach(__('main.creative_uses_points') as $point)
+                                                                    <li>{{ $point }}</li>
+                                                                @endforeach
+                                                            </ul>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
                                         </div>
                                     </div>
 
@@ -1440,4 +1604,18 @@
             });
         }
     </script>
+    {{-- <script>
+        document.querySelectorAll('.scroll-to-nfc').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector('#nfc-info');
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80, // adjust for any fixed navbar
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script> --}}
 @endpush
