@@ -75,13 +75,17 @@
                             <h5 class="text-dark fw-semibold"><i class="fas fa-thumbs-up me-1 text-warning"></i>
                                 {{ __('main.recommended_apps_title') }}</h5>
                             <p class="text-muted small mt-1">
-                                <i class="fas fa-search me-1"></i>{{ __('main.recommended_apps_note') }}
+                                <i class="fas fa-search me-1"></i> {{ __('main.recommended_apps_note') }}
                             </p>
                             <div class="row">
                                 <div class="col-md-4 mb-2">
                                     <a href="https://play.google.com/store/apps/details?id=com.wakdev.wdnfc" target="_blank"
                                         class="btn btn-outline-success btn-sm w-100 d-flex align-items-center justify-content-center">
-                                        <i class="fab fa-android me-2"></i> {{ __('main.app_android_nfc_tools') }}
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+                                            class="me-2" viewBox="0 0 24 24">
+                                            <path d="M17.6 9c-.6 0-1 .4-1 1v5c0 .6.4 1 1 1s1-.4 1-1v-5c0-.6-.4-1-1-1zm-11.2 0c-.6 0-1 .4-1 1v5c0 .6.4 1 1 1s1-.4 1-1v-5c0-.6-.4-1-1-1zm9.7-4.2 1.3-2.2c.1-.1 0-.3-.1-.4s-.3 0-.4.1l-1.3 2.2c-1-.4-2-.6-3.1-.6s-2.1.2-3.1.6L7.4 2.3c-.1-.1-.3-.2-.4-.1s-.2.3-.1.4l1.3 2.2C6.6 5.6 5.3 7.6 5.3 10v6c0 1.7 1.4 3 3 3v2.5c0 .3.2.5.5.5s.5-.2.5-.5V19h6v2.5c0 .3.2.5.5.5s.5-.2.5-.5V19c1.7 0 3-1.3 3-3v-6c0-2.4-1.3-4.4-3.1-5.2zM9 7.5c0-.3.2-.5.5-.5s.5.2.5.5-.2.5-.5.5-.5-.2-.5-.5zm5 0c0-.3.2-.5.5-.5s.5.2.5.5-.2.5-.5.5-.5-.2-.5-.5z" />
+                                        </svg>
+                                        {{ __('main.app_android_nfc_tools') }}
                                     </a>
                                 </div>
                                 <div class="col-md-4 mb-2">
