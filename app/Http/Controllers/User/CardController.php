@@ -647,6 +647,12 @@ class CardController extends Controller
         return view('user.card.card_settings', compact('title', 'card'));
     }
 
+    public function nfc()
+    {
+        $title = __('main.nfc');
+        return view('user.card.nfc', compact('title'));
+    }
+
     public function cardSettingsUpdate(Request $request, $slug)
     {
         // dd($request->all(),$slug);

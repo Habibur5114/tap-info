@@ -618,8 +618,19 @@
                                                     <div
                                                         class="analytics_card border card h-100 shadow-none border-light p-3 rounded">
                                                         <div class="grid_h">
-                                                            <div class="name">{{ __('main.nfc') }}</div>
-                                                            <a href="#nfc-info"
+                                                            <div class="name">
+                                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                                                    fill="none" stroke="#5f1e9c" stroke-width="2" stroke-linecap="round"
+                                                                    stroke-linejoin="round"
+                                                                    class="lucide lucide-smartphone-nfc-icon lucide-smartphone-nfc mr-1">
+                                                                    <rect width="7" height="12" x="2" y="6" rx="1" />
+                                                                    <path d="M13 8.32a7.43 7.43 0 0 1 0 7.36" />
+                                                                    <path d="M16.46 6.21a11.76 11.76 0 0 1 0 11.58" />
+                                                                    <path d="M19.91 4.1a15.91 15.91 0 0 1 .01 15.8" />
+                                                                </svg>
+                                                                {{ __('main.nfc') }}
+                                                            </div>
+                                                            <a href="{{route('user.card.nfc')}}"
                                                                 class="scroll-to-nfc d-flex align-items-center view_all_analytics">
                                                                 <span>{{ __('main.learn_more') }}</span>
                                                                 <svg class="ml-2" viewBox="0 0 24 24" width="16"
@@ -936,11 +947,6 @@
                                                                 <div class="col-md-4 mb-2">
                                                                     <a href="https://apps.apple.com/us/app/nfc-tools/id1252962749" target="_blank" class="btn btn-outline-primary btn-sm w-100">
                                                                         🍎 {{__('main.app_ios_nfc_tools')}}
-                                                                    </a>
-                                                                </div>
-                                                                <div class="col-md-4 mb-2">
-                                                                    <a href="https://play.google.com/store/apps/details?id=com.ux.nfc" target="_blank" class="btn btn-outline-primary btn-sm w-100">
-                                                                        ✍️ {{__('main.app_android_tagwriter')}}
                                                                     </a>
                                                                 </div>
                                                             </div>

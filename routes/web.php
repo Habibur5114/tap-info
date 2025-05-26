@@ -195,6 +195,7 @@ Route::middleware('setLanguage')->group(function () {
                 Route::post('upload/profie', [CardController::class, 'uploadImage'])->name('upload.image');
                 Route::post('upload/cover', [CardController::class, 'uploadCover'])->name('upload.cover');
                 Route::get('preview/template', [CardController::class, 'previewTemplate'])->name('preview.template');
+                Route::get('/nfc', [CardController::class, 'nfc'])->name('nfc');
                 Route::get('/{slug}', [CardController::class, 'cardSettings'])->name('cardSettings');
                 Route::post('/settings/update/{slug}', [CardController::class, 'cardSettingsUpdate'])->name('cardSettings.update');
                 Route::get('/cards/{id}/delete', [CardController::class, 'destroy'])->name('destroy');
