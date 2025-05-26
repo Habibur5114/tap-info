@@ -28,6 +28,11 @@ body {
     border-radius: 15px;
     margin-bottom: 140px !important;
 }
+@media (max-width: 767px) {
+    .card_preview {
+        border-radius: 0;
+    }
+}
 
 .cover_photo {
     background: var(--bg-primary);

@@ -4,7 +4,7 @@
             <div class="morder_card cover_photo"
                 @if (!$card->cover_image) style="height: 300px; background: {{ $card->card_color }}" @endif>
                 @if ($card->cover_image)
-                    <img src="{{ asset($card->cover_image) }}" class="cover_img_src img-fluid w-100" style="max-height: 350px;" alt="Cover">
+                    <img src="{{ asset($card->cover_image) }}" class="cover_img_src img-fluid w-100" alt="Cover">
                 @endif
                 {{-- <img src="{{ asset('assets/images/about.jpg') }}" class="cover_img_src img-fluid" alt="Cover"> --}}
             </div>

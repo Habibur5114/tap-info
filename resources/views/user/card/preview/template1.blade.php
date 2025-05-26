@@ -133,10 +133,10 @@
 @endpush
 @section('content')
     <div class="card_template">
-        <div class="card_preview m-3 overflow-hidden">
+        <div class="card_preview m-md-3 overflow-hidden">
             <div class="position-relative">
                 <div class="cover_photo" style="{{ !$card->cover_image ? 'height: 350px' : '' }}">
-                    <img src="{{ asset($card->cover_image) }}" class="img-fluid w-100" style="max-height:350px"
+                    <img src="{{ asset($card->cover_image) }}" class="img-fluid w-100"
                         alt="">
                     <div class="shape">
                         <div class="position-relative">
@@ -549,7 +549,7 @@
 
 
             <div class="text-center">
-                @if ($card->user?->self_branding == 1)
+                @if ($card->self_branding && $card->user?->self_branding == 1)
                     <a  class="site_link"
                         target="_blank">{{ $card->self_branding }}</a>
                 @else

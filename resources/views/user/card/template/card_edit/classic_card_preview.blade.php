@@ -5,7 +5,7 @@
                 @if (!$card->cover_image && !$coverImage) style="height: 300px; background: {{ $card->card_color }}" @endif>
                 @if ($card->cover_image || $coverImage)
                     <img src="{{ $coverImage ? asset($coverImage) : asset($card->cover_image) }}"
-                        class="cover_img_src img-fluid w-100" style="max-height:350px" alt="Cover">
+                        class="cover_img_src img-fluid w-100" alt="Cover">
                 @endif
                 {{-- <img src="{{ $card->cover_image ? asset($card->cover_image) : asset('assets/images/about.jpg') }}" class="img-fluid w-100" alt="Cover"> --}}
                 <div class="shape">

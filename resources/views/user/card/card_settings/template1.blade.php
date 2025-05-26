@@ -4,7 +4,7 @@
             <div class="cover_photo"
                 @if (empty($card->cover_image)) style="height: 300px;  background: {{ $card->card_color }}" @endif>
                 @if (isset($card->cover_image))
-                    <img src="{{ asset($card->cover_image) }}" class="cover_img_src img-fluid w-100" style="max-height: 350px;" alt="Cover">
+                    <img src="{{ asset($card->cover_image) }}" class="cover_img_src img-fluid w-100" alt="Cover">
                 @endif
                 <div class="shape">
                     <div class="position-relative">

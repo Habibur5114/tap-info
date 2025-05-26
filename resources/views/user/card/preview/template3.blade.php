@@ -175,10 +175,10 @@
 
 @section('content')
     <div class="card_template">
-        <div class="card_preview bg-white m-3 overflow-hidden">
+        <div class="card_preview bg-white m-md-3 overflow-hidden">
             <div class="position-relative">
                 <div class="cover_photo sleek_cover_photo" style="{{ !$card->cover_image ? 'height: 350px' : '' }}">
-                    <img src="{{ asset($card->cover_image) }}" class="img-fluid w-100" style="max-height:350px"
+                    <img src="{{ asset($card->cover_image) }}" class="img-fluid w-100"
                         alt="">
                 </div>
             </div>
