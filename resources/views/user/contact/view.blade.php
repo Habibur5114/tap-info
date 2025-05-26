@@ -121,7 +121,7 @@
                                                     <path d="M14.05 2a9 9 0 0 1 8 7.94" />
                                                     <path d="M14.05 6A5 5 0 0 1 18 10" />
                                                 </svg>
-                                                {{ '+' . $contact->dial_code . $contact->phone }}</a>
+                                                {{  $contact->dial_code . $contact->phone }}</a>
                                         </p>
                                     @endif
                                 </div>
