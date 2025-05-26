@@ -604,7 +604,7 @@
                                                                 @enderror
                                                             </div>
                                                         </div>
-                                                        
+
                                                         <div class="col-lg-12">
                                                             <div class="mb-3">
                                                                 <label class="form-label">{{ __('main.map_link') }} <span
@@ -672,7 +672,7 @@
                                             </div>
                                         </div>
                                         {{-- order --}}
-                                        <div class="col-lg-6">
+                                        <div class="col-lg-12">
                                             <div class="card">
                                                 <div class="card-header">
                                                     <h3 class="card-title">{{ __('main.product_order_settings') }}</h3>
@@ -681,55 +681,96 @@
 
                                                     <div class="row">
                                                         <div class="col-lg-12">
+                                                            <div class="row">
+                                                                <div class="col-md-4">
+                                                                    <div class="mb-3">
+                                                                        <label
+                                                                            class="form-label required">{{ __('main.default_shipping_cost') }} ({{ $config[1]->config_value ?? '' }})</label>
+                                                                        <input type="text" class="form-control"
+                                                                            name="default_shipping_cost"
+                                                                            value="{{ $setting->default_shipping_cost }}"
+                                                                            placeholder="{{ __('main.default_shipping_cost') }}...">
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-md-4">
+                                                                     <div class="mb-3">
+                                                                         <label
+                                                                             class="form-label required">{{ __('main.default_payment_fee') }} ({{ $config[1]->config_value ?? '' }})</label>
+                                                                         <div class="input-group">
+                                                                             <input type="text" class="form-control"
+                                                                                 name="default_payment_fee"
+                                                                                 value="{{ $setting->default_payment_fee }}"
+                                                                                 placeholder="{{ __('main.default_payment_fee') }}...">
+                                                                             <span class="input-group-text">%</span>
+                                                                         </div>
+                                                                     </div>
+
+                                                                </div>
+                                                                <div class="col-md-4">
+                                                                    <div class="mb-3">
+                                                                        <label
+                                                                            class="form-label required">{{ __('main.default_vat') }} ({{ $config[1]->config_value ?? '' }})</label>
+                                                                        <div class="input-group">
+                                                                            <input type="text" class="form-control"
+                                                                                name="default_vat"
+                                                                                value="{{ $setting->default_vat }}"
+                                                                                placeholder="{{ __('main.default_vat') }}...">
+                                                                            <span class="input-group-text">%</span>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+
+                                                                <div class="col-md-6">
+                                                                    <div class="mb-3">
+                                                                        <label
+                                                                            class="form-label">{{ __('main.compatibility') }}</label>
+                                                                        <textarea class="form-control summernote" id="summernote" name="compatibility" rows="3"
+                                                                            placeholder="{{ __('main.compatibility') }}" style="height: 120px !important;">{{ $setting->compatibility }}</textarea>
+                                                                    </div>
+                                                                </div>
+
+                                                                <div class="col-md-6">
+                                                                    <div class="mb-3">
+                                                                        <label
+                                                                            class="form-label">{{ __('main.shipping_and_return') }}</label>
+                                                                        <textarea class="form-control summernote" id="summernote" name="shipping_and_return" rows="3"
+                                                                            placeholder="{{ __('main.shipping_and_return') }}" style="height: 120px !important;">{{ $setting->shipping_and_return }}</textarea>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="card">
+                                                <div class="card-header">
+                                                    <h3 class="card-title">OCR Setting(card Scan)</h3>
+                                                </div>
+                                                <div class="card-body">
+
+                                                    <div class="row">
+                                                        <div class="col-lg-12">
                                                             <div class="mb-3">
                                                                 <label
-                                                                    class="form-label required">{{ __('main.default_shipping_cost') }} ({{ $config[1]->config_value ?? '' }})</label>
+                                                                    class="form-label">{{ __('API Key') }}</label>
                                                                 <input type="text" class="form-control"
-                                                                    name="default_shipping_cost"
-                                                                    value="{{ $setting->default_shipping_cost }}"
-                                                                    placeholder="{{ __('main.default_shipping_cost') }}...">
+                                                                    name="ocr_api_key"
+                                                                    value="{{ $setting->ocr_api_key }}"
+                                                                    placeholder="{{ __('API Key') }}...">
+                                                                @error('ocr_api_key')
+                                                                    <span
+                                                                        class="help-block text-danger">{{ $message }}</span>
+                                                                @enderror
+                                                                <small class="form-text text-muted mt-2">
+                                                                    To get your API key, please register at
+                                                                    <a href="https://ocr.space/ocrapi" target="_blank" rel="noopener noreferrer">
+                                                                        ocr.space API
+                                                                    </a>.
+                                                                    After signing up, paste your API key here.
+                                                                </small>
                                                             </div>
-                                                            <div class="mb-3">
-                                                                <label
-                                                                    class="form-label required">{{ __('main.default_payment_fee') }} ({{ $config[1]->config_value ?? '' }})</label>
-                                                                <div class="input-group">
-                                                                    <input type="text" class="form-control"
-                                                                        name="default_payment_fee"
-                                                                        value="{{ $setting->default_payment_fee }}"
-                                                                        placeholder="{{ __('main.default_payment_fee') }}...">
-                                                                    <span class="input-group-text">%</span>
-                                                                </div>
-                                                            </div>
-                                                            <div class="mb-3">
-                                                                <label
-                                                                    class="form-label required">{{ __('main.default_vat') }} ({{ $config[1]->config_value ?? '' }})</label>
-                                                                <div class="input-group">
-                                                                    <input type="text" class="form-control"
-                                                                        name="default_vat"
-                                                                        value="{{ $setting->default_vat }}"
-                                                                        placeholder="{{ __('main.default_vat') }}...">
-                                                                    <span class="input-group-text">%</span>
-                                                                </div>
-                                                            </div>
-
-                                                            <div class="col-12">
-                                                                <div class="mb-3">
-                                                                    <label
-                                                                        class="form-label">{{ __('main.compatibility') }}</label>
-                                                                    <textarea class="form-control summernote" id="summernote" name="compatibility" rows="3"
-                                                                        placeholder="{{ __('main.compatibility') }}" style="height: 120px !important;">{{ $setting->compatibility }}</textarea>
-                                                                </div>
-                                                            </div>
-
-                                                            <div class="col-12">
-                                                                <div class="mb-3">
-                                                                    <label
-                                                                        class="form-label">{{ __('main.shipping_and_return') }}</label>
-                                                                    <textarea class="form-control summernote" id="summernote" name="shipping_and_return" rows="3"
-                                                                        placeholder="{{ __('main.shipping_and_return') }}" style="height: 120px !important;">{{ $setting->shipping_and_return }}</textarea>
-                                                                </div>
-                                                            </div>
-
                                                         </div>
                                                     </div>
                                                 </div>

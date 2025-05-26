@@ -196,17 +196,24 @@ class ContactController extends Controller
 
         $file->move($destinationPath, $fileName);
         $filePath = $destinationPath . '/' . $fileName;
+        $setting = getSetting();
 
         // Send the image to OCR.Space API
-        $apiKey = 'K85266025788957'; // <-- Replace with your actual API key from OCR.Space
+        // $apiKey = 'K85266025788957'; // <-- Replace with your actual API key from OCR.Space
+        $apiKey = $setting->ocr_api_key; // <-- Replace with your actual API key from OCR.Space
+        if (empty($apiKey)) {
+            return back()->withErrors([
+                'business_card' => 'OCR API key is not configured. Please add the API key in settings before scanning a business card.'
+            ]);
+        }
 
         $response = $this->sendImageToOcrSpace($filePath, $apiKey);
 
         if (!$response || !$response['IsErroredOnProcessing'] && !empty($response['ParsedResults'])) {
             $text = $response['ParsedResults'][0]['ParsedText'] ?? '';
 
-            list($first_name, $last_name) = $this->extractName($text);
             $job_title = $this->extractJobTitle($text);
+            list($first_name, $last_name) = $this->extractName($text);
             $phone = $this->extractPhone($text);
             $email = $this->extractEmail($text);
             $company = $this->extractCompanyName($text);
@@ -262,33 +269,79 @@ class ContactController extends Controller
 
     private function extractName($text)
     {
-         $first_name = null;
-         $last_name = null;
-         $lines = array_values(array_filter(preg_split('/\r\n|\r|\n/', $text)));
+        $first_name = null;
+        $last_name = null;
+        $lines = array_values(array_filter(preg_split('/\r\n|\r|\n/', $text)));
 
-         foreach ($lines as $index => $line) {
+        $prefixes = '(Mr\.?|Md\.?|Dr\.?|Mrs\.?|Ms\.?)';
+
+        foreach ($lines as $index => $line) {
             $line = trim($line);
 
-            // Allow common prefixes and dot
-            if (preg_match('/^(Mr\.?|Md\.?|Dr\.?)?\s*[A-Z][a-z]+\s+[A-Z][a-z]+$/', $line)) {
-                $nameLine = preg_replace('/^(Mr\.?|Md\.?|Dr\.?)\s*/', '', $line); // remove prefix
-                [$first_name, $last_name] = explode(' ', $nameLine, 2);
+            // Skip lines that are likely job titles, emails, phones, or URLs
+            if (
+                preg_match('/@|www\.|http|\+?\d/', $line) ||
+                preg_match('/\b(Director|Manager|Engineer|Developer|Officer|Lead|Consultant)\b/i', $line)
+            ) {
+                continue;
+            }
+
+            // Match name with optional prefix, 2 or 3 words capitalized
+            $pattern = '/^' . $prefixes . '?\s*([A-Z][a-zA-Z\.]+)\s+([A-Z][a-zA-Z]+)(\s+([A-Z][a-zA-Z]+))?$/';
+
+            if (preg_match($pattern, $line, $matches)) {
+                if (isset($matches[4])) {
+                    // 3-word name e.g. "Md. Alamgir Hossain"
+                    $first_name = trim(($matches[1] ?? '') . ' ' . $matches[2]);
+                    $last_name = $matches[4];
+                } else {
+                    // 2-word name e.g. "Mr John Smith"
+                    $first_name = trim(($matches[1] ?? '') . ' ' . $matches[2]);
+                    $last_name = $matches[3] ?? $matches[2];
+                }
                 break;
             }
-         }
+        }
 
-         return [$first_name, $last_name];
+        return [$first_name, $last_name];
     }
+
+
+
+
     private function extractJobTitle($text)
     {
-        $lines = explode("\n", $text);
-        $titles = ['Developer', 'Engineer', 'Manager', 'Director', 'Consultant', 'Officer', 'Supervisor', 'Designer', 'Architect', 'Coordinator', 'Specialist', 'Analyst', 'Executive', 'Lead'];
+        $lines = array_values(array_filter(preg_split('/\r\n|\r|\n/', $text)));
+
+        // List of common job-related keywords (you can expand this)
+        $job_keywords = [
+            'Developer', 'Engineer', 'Manager', 'Director', 'Consultant', 'Officer',
+            'Supervisor', 'Designer', 'Architect', 'Coordinator', 'Specialist',
+            'Analyst', 'Executive', 'Lead', 'Head', 'Controller', 'Administrator'
+        ];
 
         foreach ($lines as $line) {
-            foreach ($titles as $title) {
-                if (stripos($line, $title) !== false && strlen($line) <= 50) {
-                    return trim($line);
+            $cleanLine = trim($line);
+
+            // Skip lines with emails, phones, urls, or too short/long
+            if (preg_match('/@|www\.|http|\d/', $cleanLine) || strlen($cleanLine) < 3 || strlen($cleanLine) > 50) {
+                continue;
+            }
+
+            foreach ($job_keywords as $keyword) {
+                if (stripos($cleanLine, $keyword) !== false) {
+                    return $cleanLine;
                 }
+            }
+        }
+
+        // Try to detect a line after the name line if the above fails
+        for ($i = 0; $i < count($lines) - 1; $i++) {
+            $current = trim($lines[$i]);
+            $next = trim($lines[$i + 1]);
+
+            if (preg_match('/^[A-Z][a-z]+(?:\s+[A-Z][a-z]+)+$/', $current) && !preg_match('/@|www\.|http|\d/', $next)) {
+                return $next;
             }
         }
 
