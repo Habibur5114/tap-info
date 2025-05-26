@@ -196,9 +196,16 @@ class ContactController extends Controller
 
         $file->move($destinationPath, $fileName);
         $filePath = $destinationPath . '/' . $fileName;
+        $setting = getSetting();
 
         // Send the image to OCR.Space API
-        $apiKey = 'K85266025788957'; // <-- Replace with your actual API key from OCR.Space
+        // $apiKey = 'K85266025788957'; // <-- Replace with your actual API key from OCR.Space
+        $apiKey = $setting->ocr_api_key; // <-- Replace with your actual API key from OCR.Space
+        if (empty($apiKey)) {
+            return back()->withErrors([
+                'business_card' => 'OCR API key is not configured. Please add the API key in settings before scanning a business card.'
+            ]);
+        }
 
         $response = $this->sendImageToOcrSpace($filePath, $apiKey);
 

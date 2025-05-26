@@ -121,21 +121,21 @@ class SettingsController extends Controller
             }
 
             // $setting->status            = 1;
-            $setting->app_mode          = $request->app_mode;
-            $setting->facebook_url      = $request->facebook_url;
-            $setting->youtube_url       = $request->youtube_url;
-            $setting->twitter_url       = $request->twitter_url;
-            $setting->linkedin_url      = $request->linkedin_url;
-            $setting->telegram_url      = $request->telegram_url;
-            $setting->whatsapp_number   = $request->whatsapp_number;
-            $setting->ios_app_url       = $request->ios_app_url;
-            $setting->android_app_url   = $request->android_app_url;
-            $setting->email             = $request->email;
-            $setting->phone_no          = $request->phone_no;
-            $setting->address           = $request->office_address;
-            $setting->map_link          = $request->map_link;
-            $setting->instagram_url     = $request->instagram_url;
-            $setting->copyright_text    = $request->copyright_text;
+            $setting->app_mode               = $request->app_mode;
+            $setting->facebook_url           = $request->facebook_url;
+            $setting->youtube_url            = $request->youtube_url;
+            $setting->twitter_url            = $request->twitter_url;
+            $setting->linkedin_url           = $request->linkedin_url;
+            $setting->telegram_url           = $request->telegram_url;
+            $setting->whatsapp_number        = $request->whatsapp_number;
+            $setting->ios_app_url            = $request->ios_app_url;
+            $setting->android_app_url        = $request->android_app_url;
+            $setting->email                  = $request->email;
+            $setting->phone_no               = $request->phone_no;
+            $setting->address                = $request->office_address;
+            $setting->map_link               = $request->map_link;
+            $setting->instagram_url          = $request->instagram_url;
+            $setting->copyright_text         = $request->copyright_text;
             $setting->invoice_footer_text    = $request->invoice_footer_text;
             // $setting->main_motto        = $request->main_motto;
 
@@ -151,15 +151,16 @@ class SettingsController extends Controller
             $setting->google_recaptcha3       = $request->google_recaptcha3;
             $setting->recaptcha_site_key      = $request->recaptcha_site_key;
             $setting->recaptcha_secret_key    = $request->recaptcha_secret_key;
-            
+
             //Product Order
             $setting->default_shipping_cost   = $request->default_shipping_cost;
             $setting->default_payment_fee     = $request->default_payment_fee;
             $setting->default_vat             = $request->default_vat;
-            $setting->compatibility             = $request->compatibility;
-            $setting->shipping_and_return             = $request->shipping_and_return;
+            $setting->compatibility           = $request->compatibility;
+            $setting->shipping_and_return     = $request->shipping_and_return;
+            $setting->ocr_api_key             = $request->ocr_api_key;
 
-            
+
             if ($request->favicon) {
                 $favicon = $request->file('favicon');
                 // dd($favicon);
