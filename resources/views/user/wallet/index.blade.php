@@ -133,7 +133,7 @@
             <div class="row">
                 <div class="col-12">
                     <div class="row g-0">
-                        <div class="col-md-7">
+                        <div class="col-md-7 mt-5">
                             <div class="card">
                                 <div class="card-header" style="background: #F6F8FB !important; border: 0px;">
                                     <ul class="nav nav-tabs card-header-tabs d-flex flex-nowrap" data-toggle="tabs" role="tablist">
