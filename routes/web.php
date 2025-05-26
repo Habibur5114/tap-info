@@ -1,7 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\DashboardController;
-
+use App\Http\Controllers\Admin\WalletController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\SocialLoginController;
 use App\Http\Controllers\CartController;
@@ -280,7 +280,11 @@ Route::middleware('setLanguage')->group(function () {
         Route::get('/product-order/{id}', [CustomerOrderController::class, 'viewDetails'])->name('order.view');
         Route::get('/product-invoice/{id}', [CustomerOrderController::class, 'invoice'])->name('order.invoice');
 
-
+      Route::group(['as' => 'wallet.', 'prefix' => 'wallet'], function () {
+            Route::get('/',[WalletController::class, 'index'])->name('index');
+            Route::post('/update', [WalletController::class, 'update'])->name('update');
+            Route::post('mail', [WalletController::class, 'postCardToEmail'])->name('postEmail');
+        });
 
 
 
