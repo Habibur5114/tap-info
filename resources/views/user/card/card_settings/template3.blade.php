@@ -4,7 +4,7 @@
             <div class="cover_photo sleek_cover_photo"
                 @if (!$card->cover_image) style="height: 315px; background: {{ $card->card_color }}" @endif>
                 @if ($card->cover_image)
-                    <img src="{{ asset($card->cover_image) }}" class="cover_img_src img-fluid w-100" style="max-height: 350px;" alt="Cover">
+                    <img src="{{ asset($card->cover_image) }}" class="cover_img_src img-fluid w-100" alt="Cover">
                 @endif
                 {{-- <img src="{{ asset('assets/images/about.jpg') }}" class="cover_img_src img-fluid w-100" alt="Cover"> --}}
             </div>

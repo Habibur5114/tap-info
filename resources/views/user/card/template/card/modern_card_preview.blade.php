@@ -25,7 +25,7 @@
     <div class="card_preview">
         <div class="position-relative bg-white">
             <div class="morder_card cover_photo">
-                <img src="{{ $coverImage ? asset($coverImage) : asset('assets/images/about.jpg') }}" class="cover_img_src img-fluid" style="max-height:350px" alt="Cover">
+                <img src="{{ $coverImage ? asset($coverImage) : asset('assets/images/about.jpg') }}" class="cover_img_src img-fluid" alt="Cover">
             </div>
             <div class="logo morder_card_logo position-relative">
                 <img src="{{ $profileImage ? asset($profileImage) : asset('assets/images/user.jpg') }}" class="profile_img_src img-fluid" alt="User name">

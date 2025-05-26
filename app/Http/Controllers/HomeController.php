@@ -717,27 +717,33 @@ class HomeController extends Controller
             $contact->save();
 
             // Send Contact Mail
-            // $data = [];
-            // $data = [
-            //     'greeting'    => 'Hello, Admin,',
-            //     'body'        => 'An user send a contact message to your system. Please review and respond to the users query as soon as possible.',
-            //     'name'        => 'User name- '.$request->first_name.' '.$request->last_name,
-            //     'email'       => 'User email- '.$request->email,
-            //     'link'        => route('admin.contact.index'),
-            //     'msg'         => 'Click here to navigate to the query',
-            //     'thanks'      => 'Thank you and stay with ' . ' ' . config('app.name'),
-            //     'site_url'    => route('home'),
-            //     'footer'      => '0',
-            //     'site_name'   => config('app.name'),
-            //     'copyright'   => ' © ' . ' ' . Carbon::now()->format('Y') . config('app.name') . ' ' . 'All rights reserved.',
-            // ];
+            if ($setting->support_email && $setting->app_mode == 'live') {
+                $data = [];
 
-            // $setting =  Setting::first();
-            // //if mail exist
-            // $support_email = $settings->email ?? $settings->support_email;
-            // if ($support_email) {
-            //     Mail::to($support_email)->send(new SendContact($data));
-            // }
+                $data = [
+                    'subject' => 'You have a new query from ' . $request->first_name . ' ' . $request->last_name,
+                    'greeting' => 'Hello, Support Team,',
+                    'body' => 'An user send a contact message to your system. Please review and respond to the users query as soon as possible.',
+                    'name' => $request->first_name . ' ' . $request->last_name,
+                    'email' => $request->email,
+                    'link' => route('admin.contact.index'),
+                    'msg' => 'Click here to navigate to the query',
+                    'thanks' => 'Thank you and stay with ' . ' ' . config('app.name'),
+                    'site_url' => route('home'),
+                    'footer' => '0',
+                    'site_name' => config('app.name'),
+                    'copyright' => ' © ' . ' ' . Carbon::now()->format('Y') . config('app.name') . ' ' . 'All rights reserved.',
+                ];
+                $data['phone_no'] = '';
+
+                if ($request->phone) {
+                    $data['phone_no'] = '+' . $request->country_code . $request->phone;
+                }
+
+
+
+                Mail::to($setting->support_email)->send(new SendContact($data));
+            }
         } catch (\Exception $e) {
             dd($e);
             DB::rollback();
@@ -755,7 +761,8 @@ class HomeController extends Controller
             'firstname' => 'required|max:100|string',
             'lastname' => 'required|max:100|string',
             'email' => 'required|max:80|string',
-            'phone_number' => 'required',
+            'message' => 'required',
+            'phone' => 'required',
             'jobtitle' => 'required|max:512|string'
         ]);
 
@@ -766,7 +773,8 @@ class HomeController extends Controller
             $contact->email = $request->email;
             $contact->country_name = $request->country_name;
             $contact->country_code = $request->country_code;
-            $contact->phone = $request->phone_number;
+            $contact->phone = $request->phone;
+            $contact->message = $request->message;
             $contact->jobtitle = $request->jobtitle;
             $contact->save();
 
@@ -793,7 +801,7 @@ class HomeController extends Controller
             //     Mail::to($support_email)->send(new SendContact($data));
             // }
         } catch (\Exception $e) {
-            dd($e);
+            // dd($e);
             DB::rollback();
             Toastr::error(trans('An unexpected error occured while submit your query'), 'Error', ["positionClass" => "toast-top-right"]);
             return redirect()->back();
@@ -857,12 +865,11 @@ class HomeController extends Controller
 
         $card = Card::with('vcardSocials')->where('url_alias', $cardurl)->first();
 
-
-
-
         if (empty($card)) {
             abort(404);
         }
+        $templateId = $card->template_id ?? 1;
+
         @$userStatus = User::where('id', $card->user_id)->first()->status;
         if ($userStatus != '1') {
             abort(404);
@@ -922,7 +929,7 @@ class HomeController extends Controller
                 ->get();
 
 
-            return view('user.card.preview.template' . $card->template_id, compact('card', 'icons', 'products'));
+            return view('user.card.preview.template' . $templateId, compact('card', 'icons', 'products'));
         }
     }
 

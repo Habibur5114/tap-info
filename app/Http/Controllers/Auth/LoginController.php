@@ -88,8 +88,8 @@ class LoginController extends Controller
         // Perform validation with dynamic rules
         $request->validate($rules);
 
-        $requestUser = User::where('email', $request->email)->first();
-        if ($requestUser->status == 9) {
+        @$requestUser = User::where('email', $request->email)->first();
+        if (@$requestUser->status == 9) {
             Toastr::error(trans('User is Disabled,Please contact Admin.'), 'Error', ["positionClass" => "toast-top-right"]);
             return redirect()->back();
 

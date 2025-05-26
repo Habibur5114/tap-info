@@ -38,18 +38,18 @@
                                                     <img src="{{ getIcon($row->profile_image) }}" width="50"
                                                         class="rounded-pill" alt="">
                                                 </td>
-                                                <td>{{ $row?->first_name }} {{ $row?->last_name }}</td>
+                                                <td>{{ $row->user?->name }} {{ $row->user?->last_name }}</td>
                                                 <td>
                                                     <a href="{{ route('admin.customer.view', ['id' => $row->user_id]) }}">{{ $row?->user?->name }} {{ $row?->user?->last_name }}</a>
                                                 </td>
                                                 <td>
-                                                    @if ($row?->email)
-                                                        <p class="mb-0"><a href="mailto:{{ $row?->email }}">{{ $row?->email }}</a>
+                                                    @if ($row->user?->email)
+                                                        <p class="mb-0"><a href="mailto:{{ $row->user?->email }}">{{ $row->user?->email }}</a>
                                                         </p>
                                                     @endif
 
-                                                    @if ($row?->phone)
-                                                        <p class="mb-0"><a href="tel:{{ $row?->dial_code }}{{ $row?->phone }}">{{ $row?->dial_code }}{{ $row?->phone }}</a>
+                                                    @if ($row->user?->phone)
+                                                        <p class="mb-0"><a href="tel:{{ $row->user?->dial_code }}{{ $row->user?->phone }}">{{ $row->user?->dial_code }}{{ $row->user?->phone }}</a>
                                                         </p>
                                                     @endif
 
@@ -86,8 +86,8 @@
                                                                 @endif
 
                                                             </a>
-                                                            <a href="{{ route('admin.card.edit', ['id' => $row->id]) }}"
-                                                                class="dropdown-item">{{ __('main.edit') }}</a>
+                                                            {{-- <a href="{{ route('admin.card.edit', ['id' => $row->id]) }}"
+                                                                class="dropdown-item">{{ __('main.edit') }}</a> --}}
                                                             <a href="{{ route('admin.card.delete', ['id' => $row->id]) }}"
                                                                 id="deleteData"
                                                                 class="dropdown-item text-danger">{{ __('main.delete') }}</a>

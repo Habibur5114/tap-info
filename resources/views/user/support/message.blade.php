@@ -13,8 +13,8 @@
         }
 
         /* body {
-                                        background-color: #f9f9fa
-                                    } */
+                                                    background-color: #f9f9fa
+                                                } */
 
         .flex {
             -webkit-box-flex: 1;
@@ -39,7 +39,7 @@
         }
 
         .box.box-warning {
-            border-top-color: #f39c12;
+            border-top-color: #8a2be2;
         }
 
         .box {
@@ -109,7 +109,7 @@
         .alert-warning,
         .label-warning,
         .modal-warning .modal-body {
-            background-color: #f39c12 !important;
+            background-color: #8a2be2 !important;
         }
 
         .bg-yellow {
@@ -316,8 +316,8 @@
         }
 
         .direct-chat-warning .right>.direct-chat-text {
-            background: #f39c12;
-            border-color: #f39c12;
+            background: #8a2be2;
+            border-color: #8a2be2;
             color: #fff;
         }
 
@@ -361,7 +361,7 @@
 
         .btn-warning {
             color: #fff;
-            background-color: #f0ad4e;
+            background-color: #8a2be2;
             border-color: #eea236;
         }
 
@@ -371,6 +371,106 @@
 
         .direct-chat-messages {
             scroll-behavior: smooth;
+        }
+    </style>
+    <style>
+        .support-ticket-details {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            padding: 20px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .ticket-header {
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+        }
+
+        .ticket-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 0 0 5px 0;
+            color: #2c3e50;
+        }
+
+        .ticket-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 0.9rem;
+            color: #7f8c8d;
+        }
+
+        .ticket-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        /* .info-item {
+            display: flex;
+            flex-direction: column;
+        } */
+
+        .info-label {
+            font-weight: 600;
+            color: #7f8c8d;
+            font-size: 0.85rem;
+            margin-bottom: 3px;
+        }
+
+        .info-value {
+            padding: 0px 10px;
+            font-size: 1rem;
+        }
+
+        .status-badge,
+        .priority-badge {
+            display: inline-block;
+            /* padding: 4px 10px; */
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: capitalize;
+        }
+
+        /* Status colors */
+        .status-pending {
+            /* background-color: #e3f2fd; */
+            color: #1976d2;
+        }
+
+        .status-open {
+            /* background-color: #fff8e1; */
+            color: #ff8f00;
+        }
+
+        .status-rejected {
+            /* background-color: #ffebee; */
+            color: #c62828;
+        }
+
+        .status-closed {
+            /* background-color: #e8eaf6; */
+            color: #3949ab;
+        }
+
+        /* Priority colors */
+        .priority-low {
+            /* background-color: #e8f5e9; */
+            color: #2e7d32;
+        }
+
+        .priority-medium {
+            /* background-color: #fff3e0; */
+            color: #ef6c00;
+        }
+
+        .priority-high {
+            /* background-color: #ffebee; */
+            color: #d32f2f;
         }
     </style>
 @endpush
@@ -397,7 +497,7 @@
                             </h4>
                         </div>
                         <div class="card-body">
-                            <div class="container">
+                            {{-- <div class="container">
 
                                 <p><b>{{__('main.date')}}:</b> <span>{{ date('M d, Y h:i A', strtotime($support->created_at)) }}</span>
 
@@ -425,7 +525,62 @@
 
 
 
+                            </div> --}}
+                            <div class="container support-ticket-details">
+                                <div class="ticket-header mb-4">
+                                    <h3 class="ticket-title">{{ $support->subject ?? __('main.no_subject') }}</h3>
+                                    <div class="ticket-meta">
+                                        <span
+                                            class="ticket-date">{{ date('M d, Y h:i A', strtotime($support->created_at)) }}</span>
+                                        {{-- <span class="ticket-id">#{{ $support->id ?? '' }}</span> --}}
+                                    </div>
+                                </div>
+
+                                <div class="ticket-info-grid">
+                                    <div class="info-item d-flex">
+                                        <span class="info-label">{{ __('main.status') }}:</span>
+                                        <span
+                                            class="info-value status-badge 
+                @if ($support->status == '0') status-pending
+                @elseif ($support->status == '1') status-open
+                @elseif ($support->status == '2') status-rejected
+                @elseif ($support->status == '3') status-closed @endif">
+                                            @if ($support->status == '0')
+                                                {{ __('main.pending') }}
+                                            @elseif ($support->status == '1')
+                                                {{ __('main.open') }}
+                                            @elseif ($support->status == '2')
+                                                {{ __('main.rejected') }}
+                                            @elseif ($support->status == '3')
+                                                {{ __('main.close') }}
+                                            @endif
+                                        </span>
+                                    </div>
+
+                                    <div class="info-item d-flex">
+                                        <span class="info-label">{{ __('main.priority') }}:</span>
+                                        <span
+                                            class="info-value priority-badge 
+                @if ($support->priority == 'Low') priority-low
+                @elseif ($support->priority == 'Medium') priority-medium
+                @elseif ($support->priority == 'High') priority-high @endif">
+                                            @if ($support->priority == 'Low')
+                                                {{ __('main.low') }}
+                                            @elseif ($support->priority == 'Medium')
+                                                {{ __('main.medium') }}
+                                            @elseif ($support->priority == 'High')
+                                                {{ __('main.high') }}
+                                            @endif
+                                        </span>
+                                    </div>
+
+                                    <div class="info-item">
+                                        <span class="info-label">{{ __('main.last_updated') }}:</span>
+                                        <span class="info-value">{{ $support->updated_at->diffForHumans() }}</span>
+                                    </div>
+                                </div>
                             </div>
+
                             <div class="page-content page-container" id="page-content">
                                 <div class="p-0 p-md-5">
                                     <div class="row container d-flex justify-content-center">
@@ -433,7 +588,7 @@
 
                                             <div class="box box-warning direct-chat direct-chat-warning">
                                                 <div class="box-header with-border">
-                                                    <h3 class="box-title">{{__('main.chat_messages')}}</h3>
+                                                    <h3 class="box-title">{{ __('main.chat_messages') }}</h3>
                                                     {{-- <div class="box-tools pull-right">
                                                         <span data-toggle="tooltip" title="" class="badge bg-yellow"
                                                             data-original-title="3 New Messages">20</span>
@@ -456,13 +611,11 @@
 
                                                         @foreach ($support->supportDetails as $item)
                                                             @if ($item->admin_id == null)
-                                                                <div
-                                                                    class="direct-chat-msg">
+                                                                <div class="direct-chat-msg">
                                                                     <div class="direct-chat-info clearfix">
                                                                         <span
                                                                             class="direct-chat-name pull-left">{{ $support->user->name . ' ' . $support->user->last_name }}</span>
-                                                                        <span
-                                                                            class="direct-chat-timestamp mx-1 pull-right">
+                                                                        <span class="direct-chat-timestamp mx-1 pull-right">
                                                                             {{ $support->created_at->format('d M, h:i A') }}</span>
                                                                     </div>
 
@@ -593,8 +746,8 @@
                                                 </div>
 
                                                 <div class="box-footer">
-                                                    <form action="{{ route('user.support.messageStore') }}" method="post"
-                                                        enctype="multipart/form-data">
+                                                    <form action="{{ route('user.support.messageStore') }}"
+                                                        method="post" enctype="multipart/form-data">
                                                         @csrf
                                                         <div class="input-group"
                                                             style="border: 1px solid #ccc; border-radius: 5px;">
@@ -620,11 +773,11 @@
 
                                                             <!-- Send Button -->
                                                             <div class="input-group-append"
-                                                                style="border-left: 1px solid #f0ad4e;">
-                                                                <button
-                                                                    type="submit" class=""
-                                                                    style="border-top-left-radius: 0; border-bottom-left-radius: 0; border: 1px solid #f0ad4e; background-color: #f0ad4e; color: white; padding: 10px 20px;">
-                                                                    <i class="fa fa-paper-plane"></i> {{__('main.send')}}
+                                                                style="border-left: 1px solid #8a2be2;">
+                                                                <button type="submit" class=""
+                                                                    style="border-top-left-radius: 0; border-bottom-left-radius: 0; border: 1px solid #8a2be2; background-color: #8a2be2; color: white; padding: 10px 20px;">
+                                                                    <i class="fa fa-paper-plane"></i>
+                                                                    {{ __('main.send') }}
                                                                 </button>
                                                             </div>
                                                         </div>
@@ -654,7 +807,7 @@
             </div>
         </div>
     </div>
-    
+
 
 @endsection
 @push('script')

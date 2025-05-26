@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Mail\TicketMail;
+use App\Models\Setting;
 use App\Models\SupportTicket;
 use App\Models\SupportTicketDetail;
 use App\Models\SupportTicketFile;
@@ -12,6 +14,8 @@ use DB;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 
 
 class AdminSupportController extends Controller
@@ -112,6 +116,29 @@ class AdminSupportController extends Controller
 
                     $support_ticket_file->save();
                 }
+            }
+            $setting = Setting::first();
+            $logoPath = public_path($setting->site_logo); // Full server path
+            $logoMimeType = mime_content_type($logoPath); // e.g., "image/png"
+            $logoData = base64_encode(file_get_contents($logoPath));
+            $base64Image = "data:{$logoMimeType};base64,{$logoData}";
+            $body = "Admin has replied to your support ticket #{$support_ticket->ticket_number}. Please check the ticket for further details.";
+
+            $data = [
+                'greeting' => 'Hi, ' . $support_ticket->user->name . ' ' . $support_ticket->user->last_name,
+                'body' => $body,
+                'msg' => $request->message,
+                'link' => "Click here to view to the message: <a href='" . route('user.support.view', $support_ticket->id) . "'>View Ticket</a>",
+                'site_name' => $setting->site_name ?? config('app.name'),
+                'site_url' => url('/'),
+                'site_logo' => $base64Image, // Now using base64 embedded image
+                'footer' => 1,
+            ];
+
+            try {
+                Mail::to($support_ticket->user->email)->send(new TicketMail($data));
+            } catch (\Exception $e) {
+                Log::alert('Support mail not sent. Error: ' . $e->getMessage());
             }
         } catch (\Throwable $th) {
             dd($th); // In production, you'd want to log this error.

@@ -25,10 +25,10 @@
     <div class="card_preview">
         <div class="position-relative bg-white">
             <div class="morder_card cover_photo"
-                @if (!$card->cover_image && !$coverImage) style="height: 350px; background: {{ $card->card_color }}" @endif>
+                @if (!$card->cover_image && !$coverImage) style="height: 450px; background: {{ $card->card_color }}" @endif>
                 @if ($card->cover_image || $coverImage)
                     <img src="{{ $coverImage ? asset($coverImage) : asset($card->cover_image) }}"
-                        class="cover_img_src img-fluid w-100" style="max-height: 350px;" alt="Cover">
+                        class="cover_img_src img-fluid w-100" alt="Cover">
                 @endif
             </div>
             <div class="logo morder_card_logo position-relative">

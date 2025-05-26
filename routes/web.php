@@ -1,7 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\DashboardController;
-
+use App\Http\Controllers\Admin\WalletController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\SocialLoginController;
 use App\Http\Controllers\CartController;
@@ -195,6 +195,7 @@ Route::middleware('setLanguage')->group(function () {
                 Route::post('upload/profie', [CardController::class, 'uploadImage'])->name('upload.image');
                 Route::post('upload/cover', [CardController::class, 'uploadCover'])->name('upload.cover');
                 Route::get('preview/template', [CardController::class, 'previewTemplate'])->name('preview.template');
+                Route::get('/nfc', [CardController::class, 'nfc'])->name('nfc');
                 Route::get('/{slug}', [CardController::class, 'cardSettings'])->name('cardSettings');
                 Route::post('/settings/update/{slug}', [CardController::class, 'cardSettingsUpdate'])->name('cardSettings.update');
                 Route::get('/cards/{id}/delete', [CardController::class, 'destroy'])->name('destroy');
@@ -280,7 +281,11 @@ Route::middleware('setLanguage')->group(function () {
         Route::get('/product-order/{id}', [CustomerOrderController::class, 'viewDetails'])->name('order.view');
         Route::get('/product-invoice/{id}', [CustomerOrderController::class, 'invoice'])->name('order.invoice');
 
-
+      Route::group(['as' => 'wallet.', 'prefix' => 'wallet'], function () {
+            Route::get('/',[WalletController::class, 'index'])->name('index');
+            Route::post('/update', [WalletController::class, 'update'])->name('update');
+            Route::post('mail', [WalletController::class, 'postCardToEmail'])->name('postEmail');
+        });
 
 
 

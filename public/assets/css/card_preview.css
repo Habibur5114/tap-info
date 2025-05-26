@@ -19,7 +19,8 @@ body {
 }
 
 .card_template {
-    max-width: 480px;
+    /* max-width: 480px; */
+    max-width: 440px;
     margin: auto;
 }
 
@@ -27,6 +28,11 @@ body {
     box-shadow: rgba(122, 122, 122, 0.5) 0px 25px 50px, rgba(122, 122, 122, 0.2) 0px -5px 6px;
     border-radius: 15px;
     margin-bottom: 140px !important;
+}
+@media (max-width: 767px) {
+    .card_preview {
+        border-radius: 0;
+    }
 }
 
 .cover_photo {
