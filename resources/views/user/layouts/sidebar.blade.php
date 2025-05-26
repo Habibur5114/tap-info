@@ -75,7 +75,7 @@
                         </a>
                     </li>
 
-                    <li class="nav-item mb-3">
+                    {{-- <li class="nav-item mb-3">
                         <a href="{{ route('user.order.index') }}"
                             class="nav-link {{ request()->routeIs('user.order.index') ? 'active' : '' }}">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
@@ -88,7 +88,7 @@
                             </svg>
                             <p>{{ __('main.orders') }}</p>
                         </a>
-                    </li>
+                    </li> --}}
 
 
                     <li class="nav-item mb-3">
