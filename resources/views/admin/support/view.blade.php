@@ -371,6 +371,81 @@
             scroll-behavior: smooth;
         }
     </style>
+    <style>
+        .ticket-info {
+            padding: 1.25rem;
+            background-color: #ffffff;
+            border-radius: 0.5rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border: 1px solid #f0f0f0;
+        }
+
+        .ticket-header {
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .ticket-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .ticket-meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .meta-label {
+            font-weight: 500;
+            color: #6c757d;
+        }
+
+        .meta-value {
+            font-weight: 500;
+        }
+
+        .form-select.change-status {
+            background-color: transparent;
+            background-image: none;
+            padding-right: 1.5rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            border-bottom: 1px solid #dee2e6;
+            border-radius: 0;
+            padding: 0.125rem 1.5rem 0.125rem 0;
+        }
+
+        .form-select.change-status:hover {
+            border-bottom-color: #0d6efd;
+        }
+
+        .text-primary {
+            color: #0d6efd;
+        }
+
+        .text-warning {
+            color: #ffc107;
+        }
+
+        .text-danger {
+            color: #dc3545;
+        }
+
+        .text-dark {
+            color: #212529;
+        }
+    </style>
 @endpush
 @section('content')
     <div class="content-wrapper">
@@ -382,7 +457,9 @@
                             <div class="card-header">
                                 <div class="d-flex align-items-center justify-content-between">
                                     <div class="">
-                                        <h4 class="card-title">{{ $title ?? __('main.view_plan') }}</h4>
+                                        <h4 class="card-title">{{ $title ?? __('main.view_plan') }} <span
+                                                class="mx-3">#{{ $support->ticket_number ?? null }}</span>
+                                        </h4>
                                     </div>
                                     <div class="">
                                         <a href="{{ route('admin.support.index') }}"
@@ -391,7 +468,7 @@
                                 </div>
                             </div>
                             <div class="card-body">
-                                <div class="container">
+                                {{-- <div class="container">
                                     <p class="mt-2"><b>{{__('main.date')}}:</b>
                                         <span>{{ date('M d, Y h:i A', strtotime($support->created_at)) }}</span>
 
@@ -431,7 +508,79 @@
                                         @endif
                                     </p>
                                     <p class="my-2"><b>{{__('main.subject')}}:</b> {{ $support->subject ?? null }}</p>
+                                </div> --}}
+
+                                <div class="container mb-3">
+                                    <div class="ticket-info">
+                                        <!-- Header Section with Title -->
+                                        <div class="ticket-header">
+                                            <h3 class="ticket-title">{{ $support->subject ?? __('main.no_subject') }}</h3>
+                                            <div class="text-muted small d-flex">
+                                                {{-- {{ __('main.created_at') }}: --}}
+                                                {{ date('M d, Y h:i A', strtotime($support->created_at)) }}
+                                                <span class="mx-3">#{{ $support->ticket_number ?? null }}</span>
+                                            </div>
+                                        </div>
+
+                                        <!-- Meta Information Row -->
+                                        <div class="ticket-meta-row">
+                                            <!-- Status -->
+                                            <div class="meta-item">
+                                                <span class="meta-label">{{ __('main.status') }}:</span>
+                                                <select id="status"
+                                                    class="form-select change-status fw-semibold 
+                    {{ $support->status == '0' ? 'text-primary' : '' }}
+                    {{ $support->status == '1' ? 'text-warning' : '' }}
+                    {{ $support->status == '2' ? 'text-danger' : '' }}
+                    {{ $support->status == '3' ? 'text-dark' : '' }}"
+                                                    data-id="{{ $support->id }}">
+                                                    <option value="0" class="text-primary"
+                                                        {{ $support->status == '0' ? 'selected' : '' }}>
+                                                        {{ __('main.pending') }}
+                                                    </option>
+                                                    <option value="1" class="text-warning"
+                                                        {{ $support->status == '1' ? 'selected' : '' }}>
+                                                        {{ __('main.open') }}
+                                                    </option>
+                                                    <option value="2" class="text-danger"
+                                                        {{ $support->status == '2' ? 'selected' : '' }}>
+                                                        {{ __('main.reject') }}
+                                                    </option>
+                                                    <option value="3" class="text-dark"
+                                                        {{ $support->status == '3' ? 'selected' : '' }}>
+                                                        {{ __('main.close') }}
+                                                    </option>
+                                                </select>
+                                            </div>
+
+                                            <!-- Priority -->
+                                            <div class="meta-item">
+                                                <span class="meta-label">{{ __('main.priority') }}:</span>
+                                                <span
+                                                    class="meta-value 
+                    @if ($support->priority == 'Low') text-primary
+                    @elseif ($support->priority == 'Medium') text-warning
+                    @elseif ($support->priority == 'High') text-danger @endif">
+                                                    @if ($support->priority == 'Low')
+                                                        {{ __('main.low') }}
+                                                    @elseif ($support->priority == 'Medium')
+                                                        {{ __('main.medium') }}
+                                                    @elseif ($support->priority == 'High')
+                                                        {{ __('main.high') }}
+                                                    @endif
+                                                </span>
+                                            </div>
+
+                                            <!-- Updated At -->
+                                            <div class="meta-item">
+                                                <span class="meta-label">{{ __('main.last_updated') }}:</span>
+                                                <span class="meta-value">{{ $support->updated_at->diffForHumans() }}</span>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
+
+
                                 <div class="page-content page-container mt-2" id="page-content">
                                     <div class="px-0 px-md-5">
                                         <div class="row justify-content-center">
@@ -439,7 +588,7 @@
 
                                                 <div class="box box-warning direct-chat direct-chat-warning">
                                                     <div class="box-header with-border">
-                                                        <h3 class="box-title">{{__('main.chat_messages')}}</h3>
+                                                        <h3 class="box-title">{{ __('main.chat_messages') }}</h3>
 
                                                     </div>
 
@@ -449,8 +598,7 @@
 
                                                             @foreach ($support->supportDetails as $item)
                                                                 @if ($item->admin_id == null)
-                                                                    <div
-                                                                        class="direct-chat-msg">
+                                                                    <div class="direct-chat-msg">
                                                                         <div class="direct-chat-info clearfix">
                                                                             <span
                                                                                 class="direct-chat-name pull-left">{{ $support->user->name . ' ' . $support->user->last_name }}</span>
@@ -619,7 +767,8 @@
                                                                     <button type="submit"
                                                                         class="btn btn-warning btn-flat"
                                                                         style="border-radius: 1px;">
-                                                                        <i class="fa fa-paper-plane"></i> {{__('main.send')}}
+                                                                        <i class="fa fa-paper-plane"></i>
+                                                                        {{ __('main.send') }}
                                                                     </button>
                                                                 </div>
                                                             </div>

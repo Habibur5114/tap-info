@@ -914,9 +914,9 @@ return [
     'articles_in_this_section' => 'Articles in this section',
     'enabled' => 'Enabled',
     'disabled' => 'Disabled',
-    'expired' => 'Expired',
     'create_your_branding_text' => 'Create your branding text',
     'upgrade_your_plan_for_self_branding' => 'Upgrade your plan for self branding',
+    'last_updated' => 'Last Updated',
 
 
 

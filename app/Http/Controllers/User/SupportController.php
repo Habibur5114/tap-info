@@ -100,7 +100,7 @@ class SupportController extends Controller
             try {
                 Mail::to($setting->email)->send(new TicketMail($data));
             } catch (\Exception $e) {
-                dd($e);
+                // dd($e);
                 Log::alert('Support mail not sent. Error: ' . $e->getMessage());
             }
         } catch (\Throwable $th) {
