@@ -632,7 +632,7 @@
                                                             </div>
                                                             <a href="{{route('user.card.nfc')}}"
                                                                 class="scroll-to-nfc d-flex align-items-center view_all_analytics">
-                                                                <span>{{ __('main.learn_more') }}</span>
+                                                                <span>{{ __('main.use_nfc') }}</span>
                                                                 <svg class="ml-2" viewBox="0 0 24 24" width="16"
                                                                     height="16" focusable="false"
                                                                     class="chakra-icon css-1j5r502">

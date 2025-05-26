@@ -12,19 +12,30 @@
                 <div class="col-md-6 col-lg-12 col-xl-12">
                     <div class="analytics_card border card p-4 shadow-sm border-light rounded bg-white p-5">
                         {{-- Header Section --}}
-                        <div class="mb-4">
-                            <h3 class="mb-2 text-primary d-flex align-items-center fw-bold">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                    fill="none" stroke="#5f1e9c" stroke-width="2" stroke-linecap="round"
-                                    stroke-linejoin="round" class="lucide mr-2">
-                                    <rect width="7" height="12" x="2" y="6" rx="1" />
-                                    <path d="M13 8.32a7.43 7.43 0 0 1 0 7.36" />
-                                    <path d="M16.46 6.21a11.76 11.76 0 0 1 0 11.58" />
-                                    <path d="M19.91 4.1a15.91 15.91 0 0 1 .01 15.8" />
-                                </svg>
-                                {{ __('main.nfc') }} – {{ __('main.nfc_title') }}
-                            </h3>
-                            <p class="text-muted">{{ __('main.nfc_tagline') }}</p>
+                        <div class="mb-4 d-flex justify-content-between">
+                            <div>
+                                <h3 class="mb-2 text-primary d-flex align-items-center fw-bold">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                        fill="none" stroke="#5f1e9c" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" class="lucide mr-2">
+                                        <rect width="7" height="12" x="2" y="6" rx="1" />
+                                        <path d="M13 8.32a7.43 7.43 0 0 1 0 7.36" />
+                                        <path d="M16.46 6.21a11.76 11.76 0 0 1 0 11.58" />
+                                        <path d="M19.91 4.1a15.91 15.91 0 0 1 .01 15.8" />
+                                    </svg>
+                                    {{ __('main.nfc') }} – {{ __('main.nfc_title') }}
+                                </h3>
+                                <p class="text-muted">{{ __('main.nfc_tagline') }}</p>
+                            </div>
+                            <div>
+                                <a href="javascript:history.back()" class="btn btn-primary">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="me-1" width="16" height="16" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                                        <polyline points="15 18 9 12 15 6" />
+                                    </svg>
+                                    {{ __('Back') }}
+                                </a>
+                            </div>
                         </div>
 
                         {{-- What is NFC --}}
