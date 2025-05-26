@@ -77,8 +77,10 @@
                                     <div>
                                         <h5 class="mb-1">{{ __('main.phone') }}</h5>
                                         <p class="mb-0">
-                                            <a href="tel:{{ $setting->phone_no ?? '' }}"
-                                                class="link-body">{{ $setting->phone_no ?? '' }}</a>
+                                            <a href="tel:{{ $setting->phone_no ?? '' }}" class="link-body">{{ $setting->phone_no ?? '' }}</a>
+                                        </p>
+                                        <p class="mb-0">
+                                            <a href="tel:{{ $setting->phone_no2 ?? '' }}" class="link-body">{{ $setting->phone_no2 ?? '' }}</a>
                                         </p>
                                     </div>
                                 </div>

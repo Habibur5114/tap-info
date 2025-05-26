@@ -25,7 +25,7 @@ class MailController extends Controller
             Mail::to($request->test_email)->send(new \App\Mail\TestMail($message));
             $mail = true;
         } catch (\Exception $e) {
-            // dd($e);
+            dd($e);
             Toastr::success(trans('Email configuration wrong.'), 'Success', ["positionClass" => "toast-top-right"]);
             return redirect()->back();
         }
@@ -36,3 +36,5 @@ class MailController extends Controller
         }
     }
 }
+
+

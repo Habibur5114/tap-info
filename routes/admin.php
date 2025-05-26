@@ -91,6 +91,8 @@ Route::middleware('setLanguage')->group(function () {
         // Route::get('/destroy/{id}', [BrandController::class, 'destroy'])->name('brand.destroy');
 
 
+        
+
         Route::get('/sc', [SettingsController::class, 'setview'])->name('settings.MobileApp.index');
         Route::post('/sc/update', [SettingsController::class, 'MobileAppUpdate'])->name('settings.MobileApp.update');
 
