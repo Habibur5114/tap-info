@@ -20,7 +20,7 @@ body {
 
 .card_template {
     /* max-width: 480px; */
-    max-width: 440px;
+    max-width: 440px !important;
     margin: auto;
 }
 
