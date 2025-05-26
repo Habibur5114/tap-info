@@ -482,6 +482,14 @@
                                             required>
                                     </div>
                                 </div>
+                                <div class="col-12">
+                                    <div class="mb-3">
+                                        <label for="message" class="form-label">{{ __('main.message') }} <span
+                                                class="text-danger">*</span></label>
+                                        <input type="text" name="message" id="message" class="form-control"
+                                            required>
+                                    </div>
+                                </div>
 
                                 <div class="col-12 text-center">
                                     <button type="submit"

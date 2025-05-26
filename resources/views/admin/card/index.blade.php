@@ -86,8 +86,8 @@
                                                                 @endif
 
                                                             </a>
-                                                            <a href="{{ route('admin.card.edit', ['id' => $row->id]) }}"
-                                                                class="dropdown-item">{{ __('main.edit') }}</a>
+                                                            {{-- <a href="{{ route('admin.card.edit', ['id' => $row->id]) }}"
+                                                                class="dropdown-item">{{ __('main.edit') }}</a> --}}
                                                             <a href="{{ route('admin.card.delete', ['id' => $row->id]) }}"
                                                                 id="deleteData"
                                                                 class="dropdown-item text-danger">{{ __('main.delete') }}</a>

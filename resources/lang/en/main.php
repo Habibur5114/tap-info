@@ -917,6 +917,7 @@ return [
     'create_your_branding_text' => 'Create your branding text',
     'upgrade_your_plan_for_self_branding' => 'Upgrade your plan for self branding',
     'last_updated' => 'Last Updated',
+    'expired' => 'Expired',
 
 
 
