@@ -992,6 +992,7 @@ return [
         'Link to your social media, website, or portfolio.',
         'Set custom actions like opening apps or sending texts.',
     ],
+    'use_nfc' => 'Use NFC',
 
 
 
