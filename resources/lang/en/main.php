@@ -917,6 +917,51 @@ return [
     'create_your_branding_text' => 'Create your branding text',
     'upgrade_your_plan_for_self_branding' => 'Upgrade your plan for self branding',
     'last_updated' => 'Last Updated',
+    'nfc' => 'NFC',
+    'nfc_title' => 'Near Field Communication',
+    'nfc_tagline' => 'Tap. Connect. Communicate – the power of NFC at your fingertips.',
+
+    'what_is_nfc_title' => 'What is NFC?',
+    'what_is_nfc_description' => 'NFC (Near Field Communication) is a wireless technology that enables the exchange of data between devices over short distances (typically less than 4cm). It is commonly used in:',
+    'what_is_nfc_points' => [
+        'Contactless payments (e.g., Apple Pay, Google Pay)',
+        'Smart business cards and tags',
+        'Access control systems',
+        'Data sharing and automation triggers',
+    ],
+
+    'how_nfc_works_title' => 'How Does NFC Work?',
+    'how_nfc_works_description' => 'NFC relies on electromagnetic induction between two loop antennas. When an active device (like a smartphone) is brought near a passive NFC tag, power is transferred wirelessly and data is exchanged.',
+
+    'how_to_use_nfc_title' => 'How to Read & Write NFC Tags',
+
+    'read_nfc_title' => 'To Read NFC Tags',
+    'read_nfc_points' => [
+        'Ensure NFC is enabled in your phone settings.',
+        'Place your phone near the NFC tag.',
+        'Your phone will automatically read and display the content.',
+    ],
+
+    'write_nfc_title' => 'To Write NFC Tags:',
+    'write_nfc_points' => [
+        'Use a compatible NFC writing app.',
+        'Choose what data to write (e.g., website URL, contact info).',
+        'Hold your phone near a blank NFC tag to write the data.',
+    ],
+
+    'recommended_apps_title' => 'Recommended NFC Apps',
+    'recommended_apps_note' => 'You can find many free and paid NFC writing apps on the Google Play Store and Apple App Store by searching for “NFC Writer” or “NFC Tools.”',
+    'app_android_nfc_tools' => 'NFC Tools (Android)',
+    'app_ios_nfc_tools' => 'NFC Tools (iOS)',
+    'app_android_tagwriter' => 'NXP TagWriter (Android)',
+
+    'creative_uses_title' => 'Creative Uses for NFC',
+    'creative_uses_points' => [
+        'Share your business card digitally with one tap.',
+        'Trigger smart home automation (e.g., turn on lights).',
+        'Link to your social media, website, or portfolio.',
+        'Set custom actions like opening apps or sending texts.',
+    ],
 
 
 
