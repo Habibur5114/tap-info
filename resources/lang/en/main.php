@@ -940,7 +940,6 @@ return [
     'text_color' => 'Text Color',
     'add_a_g_wallet' => 'To add wallet pass to your digital Apple or Google wallet, please navigate to the `Cards` section and select the `Wallet` option located to the left of your prepared card - choose wallet app and scan QR code',
     'g_wallet_design' => 'Modify your Google wallet designs here',
-    'contact' => 'Contact',
     'company_name' => 'Company Name',
     'address' => 'Address',
     'wallet' => 'Wallet',
