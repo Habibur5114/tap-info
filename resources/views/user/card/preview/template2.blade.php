@@ -610,7 +610,7 @@
             @endif
 
             <div class="text-center">
-                @if ($card->user?->self_branding == 1)
+                @if ($card->self_branding && $card->user?->self_branding == 1)
                     <a class="site_link" target="_blank">{{ $card->self_branding }}</a>
                 @else
                     <a href="{{ route('user.card.index') }}" class="site_link" target="_blank">Digital business card
