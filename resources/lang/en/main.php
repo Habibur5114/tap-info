@@ -946,6 +946,7 @@ return [
     'wallet_updated' => 'Wallet updated successfully!',
     'digital_wallet' => 'Digital Wallets',
     'back_color' => 'Background Color',
+
     'nfc' => 'NFC',
     'nfc_title' => 'Near Field Communication',
     'nfc_tagline' => 'Tap. Connect. Communicate – the power of NFC at your fingertips.',
@@ -994,6 +995,47 @@ return [
     'use_nfc' => 'Use NFC',
 
 
+
+
+    'vcard' => [
+        'back_color' => 'Background Color',
+        'add_wallet' => 'Add to wallet',
+        'share_link' => 'Share as a link',
+        'share_wallet_pass' => 'Share as a wallet pass',
+        'add_a_wallet_pass' => 'Add to Apple Wallet Pass',
+        'add_g_wallet_pass' => 'Add to Google Wallet Pass',
+        'scan_qr' => 'Scan Qr Code',
+        'share_qr' => 'Share with a QR Code',
+        'download_qr' => 'Download QR Code',
+        'close' => 'Close',
+        'add_a_wallet' => 'Add to Apple Wallet',
+        'digital_wallet_image' => 'The digital wallet pass image is illustrative. The final result will be visible in your digital wallet',
+        'get_a_pass' => 'Get Apple Wallet Pass',
+        'customize_wallet_pass' => 'Customize your wallet pass to fit your brand. Scan the QR code or send an email link to the owner to share the wallet pass',
+        'customize_wallet_color' => 'To Customize the color of the digital wallet pass, move to section "Digital Wallet" in your Dashboard',
+        'scan_qr' => 'Scan QR Code',
+        'copy_url' => 'Copy URL',
+        'or' => 'Or',
+        'send_mail' => 'Send via email To',
+        'send' => 'Send',
+        'add_g_wallet' => 'Add to Google Wallet',
+        'p_number' => 'Phone number',
+        'get_g_pass' => 'Get Google Wallet Pass',
+        'manage_a_g_wallet' => 'Manage Apple and Google wallet designs here',
+        'apple_wallet' => 'Apple Wallet pass',
+        'google_wallet' => 'Google Wallet pass',
+        'modify_apple_wallet' => 'Modify your Apple Wallet designs here',
+        'text_color' => 'Text Color',
+        'add_a_g_wallet' => 'To add wallet pass to your digital Apple or Google wallet, please navigate to the `Cards` section and select the `Wallet` option located to the left of your prepared card - choose wallet app and scan QR code',
+        'g_wallet_design' => 'Modify your Google wallet designs here',
+        'contact' => 'Phone Number',
+        'company_name' => 'Company Name',
+        'address' => 'Address',
+        'wallet' => 'Wallet',
+        'wallet_updated' => 'Wallet updated successfully!',
+        'share' => 'Digital Wallets',
+
+    ],
 
 
 

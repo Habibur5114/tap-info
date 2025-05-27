@@ -172,7 +172,7 @@
                                 <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
                             </svg>
                             <p>
-                                {{ __('main.wallet') }}
+                                {{ __('main.digital_wallet') }}
                             </p>
                         </a>
                     </li>

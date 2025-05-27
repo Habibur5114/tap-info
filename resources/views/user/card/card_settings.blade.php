@@ -278,6 +278,18 @@
                                     <div class="card_settings_btn">
                                         {{-- desktop --}}
                                         <div class="d-none d-xl-inline-flex" style="column-gap: 8px;">
+
+                                             <a class="btn btn-outline-light" data-toggle="tooltip" href="javascript:void(0)" data-id="{{ $card->id }}" title="{{ __('main.vcard.share') }}"
+                                                                class="dropdown-item plan-check pl-2" data-url="{{ route('card.cs.preview', $card->url_alias) }}"
+                                                                data-card_url="{{ $card->url_alias }}" data-card_name="{{ $card->name }}"
+                                                                data-job_title="{{ $card->job_title }}" data-company="{{ $card->company }}"
+                                                                data-name="{{ $card->first_name.' '.$card->last_name }}" data-card_id="{{ $card->url_alias }}"
+                                                                data-card_id_unique="{{ $card->url_alias }}" data-profile_image="{{ $card->profile_image }}"
+                                                                onclick="openShareModal(this);">
+                                                            {{-- <span>{{ __('main.wallet') }}</span> --}}
+                                                          <img src="{{ asset('assets/images/icons/wallet.svg') }}" alt="Digital Wallets">
+                                                        </a>
+
                                             <button type="button" class="btn btn-outline-light" data-toggle="tooltip"
                                                 data-placement="bottom" data-html="true" title="Download"
                                                 id="downloadQrCodeButton">
@@ -533,6 +545,7 @@
                                                                 </div>
                                                             </div>
                                                         </div>
+
                                                         {{-- <div class="col-sm-6 col-md-4 col-lg-6 col-xl-4 mb-3">
                                                                 <div
                                                                     class="analytics_card border card h-100 shadow-none border-light p-3 rounded">
@@ -644,6 +657,27 @@
                                                         </div>
                                                     </div>
                                                 </div>
+                                                {{-- Wallet --}}
+                                                {{-- <div class="col-sm-3 col-md-2 col-lg-2 col-xl-2 mb-3">
+                                                    <div class="analytics_card border card h-100 shadow-none border-light p-3 rounded">
+                                                        <div class="grid_h">
+                                                            <div class="name">{{ __('main.digital_wallet') }}</div>
+                                                        <a href="javascript:void(0)" data-id="{{ $card->id }}" title="{{ __('main.vcard.share') }}"
+                                                                    class="dropdown-item plan-check pl-2" data-url="{{ route('card.cs.preview', $card->url_alias) }}"
+                                                                    data-card_url="{{ $card->url_alias }}" data-card_name="{{ $card->name }}"
+                                                                    data-job_title="{{ $card->job_title }}" data-company="{{ $card->company }}"
+                                                                    data-name="{{ $card->first_name.' '.$card->last_name }}" data-card_id="{{ $card->url_alias }}"
+                                                                    data-card_id_unique="{{ $card->url_alias }}" data-profile_image="{{ $card->profile_image }}"
+                                                                    onclick="openShareModal(this);">
+                                                                <span>{{ __('main.wallet') }}</span>
+                                                                <svg class="ml-2" viewBox="0 0 24 24" width="16" height="16" focusable="false"
+                                                                    class="chakra-icon css-1j5r502">
+                                                                    <path fill="currentColor" d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"></path>
+                                                                </svg>
+                                                            </a>
+                                                        </div>
+                                                    </div>
+                                                </div> --}}
                                             </div>
                                         </div>
 
@@ -1235,6 +1269,286 @@
         </div>
     </div>
 
+ <!-- ======================= Wallet Modal Start  ============================ -->
+    {{-- Share Modal --}}
+    <div class="modal fade" id="cardDetailsModal" data-backdrop="static" data-keyboard="false"
+        aria-labelledby="cardDetailsModalLabel" aria-hidden="true" tabindex="-1">
+        <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="cardDetailsModalLabel">{{__('main.vcard.add_wallet')}}</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="mt-4">
+                        <p>{{__('main.vcard.share_link')}}</p>
+                        <p>
+                            <i class="fas fa-link text-secondary fw-bolder fa-1x"></i>
+                            <span class="text-secondary" id="shareLink"></span>
+                            <button class="float-right btn btn-sm btn-primary " id="copyURL" data-share-url="">
+                                <i class="far fa-copy text-light"></i>
+                            </button>
+                        </p>
+                    </div>
+                    <div class="hr-text">{{__('main.vcard.add_wallet')}}</div>
+                    <div class="walletPass">
+                        <p>{{__('main.vcard.share_wallet_pass')}}</p>
+                        <div class="allWallet">
+                            <a id="appleWallet" href="javascript:void(0)" class="text-decoration-none">
+                                <div style="padding: 8px; display: inline-block;">
+                                    <img src="{{asset('assets/images/wallet/applepass.png')}}"
+                                    alt="{{__('main.vcard.add_a_wallet_pass')}}"
+                                    style="width: 280px; min-height: 48px; height: auto; border-radius: 100px; margin-bottom: 15px; filter: blur(0.5px);">
+                                </div>
+                                {{-- <p><i class="fab fa-apple"></i> {{__('messages.vcard.add_a_wallet_pass')}}</p> --}}
+                            </a>
+                            <a id="googleWallet" href="javascript:void(0)" class="text-decoration-none">
+                                <div style="padding: 8px; display: inline-block;">
+                                    <img
+                                        src="{{ asset('assets/images/wallet/googlepass_' . App::getLocale() . '.png') }}"
+                                        alt="{{__('main.vcard.add_g_wallet_pass')}}"
+                                        style="min-height: 48px; height: auto; width: auto;"
+                                    />
+                                </div>
+                                {{-- <img src="{{asset('assets/images/wallet/googlepass_en.png')}}" alt="{{__('main.vcard.add_g_wallet_pass')}}"> --}}
+                                {{-- <p><i class="fas fa-wallet"></i> {{__('main.vcard.add_g_wallet_pass')}}</p> --}}
+                            </a>
+                        </div>
+                    </div>
+                    <div class="hr-text">{{__('main.vcard.scan_qr')}}</div>
+                    <div class="qrcode_section">
+                        <p>{{__('main.vcard.share_qr')}}</p>
+                        <div class="d-flex justify-content-around align-items-center">
+                            <div class="awp-vcard-qrcode">
+                            </div>
+                            <button class="btn btn-primary download_btn" id="">{{__('main.vcard.download_qr')}}</button>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-dismiss="modal" type="button">{{__('main.vcard.close')}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {{-- Apple wallet Modal --}}
+    <div class="modal fade" id="addToAppleWalletModal" data-backdrop="static"
+        aria-labelledby="addToAppleWalletModalLabel" aria-hidden="true" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addToAppleWalletModalLabel">{{__('main.vcard.add_a_wallet')}}</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-5">
+                            <div class="card-header p-2"
+                                    style="background-color: #fafafa; border: 1px solid #E4E5E7;">
+                                <div class="p-3 awp-preview appleDesign"
+                                        style="background-color: {{ $user->apple_bg_color ?? '#16212f' }}; color: {{ $user->apple_text_color ?? '#ffffff' }};">
+                                    <div class="d-flex justify-content-between align-items-center awp-company-details">
+                                        <div class="awp-company-logo">
+                                            <img src="{{getPhoto(getSetting()->site_logo)}}" id="profile_image_apple" height="50px" alt="company">
+                                        </div>
+                                        <div class="text-end">
+                                            <h5 class="text-uppercase m-0" style="font-size: 15px;">{{__('main.vcard.company_name')}}</h5>
+                                            <h6 class="m-0"><small>{{auth()->user()->wallet_name ?? getSetting()->site_name }}</small></h6>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex justify-content-between mt-5 awp-profile-detail">
+                                        <div>
+                                            <div class="font-fs-12 text-uppercase">{{__('main.common.name')}}</div>
+                                            <div class="d-flex mt-1">
+                                                <span class="awp-profile-name">{{ $user->name . ' ' . $user->last_name }}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mt-4 row d-flex justify-content-between align-items-baseline">
+                                        <div class="col-md-6 mb-3">
+                                            <div class="label-email font-fs-12 text-uppercase">{{__('main.common.email')}}</div>
+                                            <div class="awp-profile-email text-break font-fs-12">
+                                                {{ $user->email }}
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <div class="label-email font-fs-12 text-uppercase">{{__('main.vcard.contact')}}</div>
+                                            <div class="awp-profile-email text-break font-fs-12">
+                                                {{ $user->contact }}
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12 mb-3">
+                                            <div class="label-email font-fs-12 text-uppercase">{{__('main.vcard.address')}}</div>
+                                            <div class="text-break font-fs-12">
+                                                {{$user->address}}
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="awp-vcard-qrcode-cont">
+                                        <div class="m-auto awp-vcard-qrcode">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <p><strong>*{{__('main.vcard.digital_wallet_image')}}.</strong></p>
+                        </div>
+
+                        <div class="col-md-7">
+                            <h2>{{__('main.vcard.get_a_pass')}}</h2>
+                            <p>{{__('main.vcard.customize_wallet_pass')}}.</p>
+                            <div class="row">
+                                <div class="col-xl-10">
+                                    <div class="form-group">
+                                        <input class="form-control" id="apple_bg_color" name="apple_bg_color" readonly
+                                                disabled type="hidden" value="{{ $user->apple_bg_color ?? '#16212f' }}">
+                                    </div>
+                                    <div class="form-group">
+                                        <input class="form-control" id="apple_text_color" name="apple_text_color" readonly
+                                                disabled type="hidden" value="{{ $user->apple_text_color ?? '#ffffff' }}">
+                                    </div>
+                                    <p><strong>{{__('main.vcard.customize_wallet_color')}}</strong></p>
+                                </div>
+                            </div>
+
+                            <div class="card border-1">
+                                <div class="card-body m-0 p-2">
+                                    <p class="text-center fw-bolder mb-1">{{__('main.vcard.scan_qr')}}</p>
+                                    <div class="d-flex align-items-center">
+                                        <div class="appleWalletLinkQrCode"></div>
+                                        <div class="col-8 ">
+                                            <h6 class="appleWalletLink text-truncate"></h5>
+                                            <h6 class="text-primary appleWalletLinkCopy mt-4" id="copyURL"
+                                                style="cursor: pointer">
+                                                {{__('main.vcard.copy_url')}}</h4>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="hr-text">{{__('main.vcard.or')}}</div>
+                            <form id="sendGoogleWalletEmail" action="{{route('user.wallet.postEmail')}}" method="post">
+                                @csrf
+                                <input class="sendGoogleWalletEmailCardId" name="card_id" type="hidden">
+                                <div class="form-group">
+                                    <label for="email">{{__('main.vcard.send_mail')}}</label>
+                                    <input class="form-control" id="email" name="email" type="email"
+                                            value="{{ $user->email }}" readonly>
+                                </div>
+                                <div class="d-flex justify-content-end gap-2 mt-2">
+                                    <button class="btn btn-success mr-2" data-dismiss="modal" type="button"
+                                            aria-label="Close">{{__('main.vcard.close')}}
+                                    </button>
+                                    <button class="btn btn-primary" type="submit">{{__('main.vcard.send')}}</button>
+                                </div>
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {{-- Google wallet Modal --}}
+    <div class="modal fade" id="addToGoogleWalletModal" data-backdrop="static"
+        aria-labelledby="addToGoogleWalletModalLabel" aria-hidden="true" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addToGoogleWalletModalLabel">{{__('main.vcard.add_g_wallet')}}</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-5">
+                            <div class="card-header p-2"
+                                    style="background-color: #fafafa; border: 1px solid #E4E5E7;">
+                                <div class="p-3 awp-preview googleDesign"
+                                        style="background-color: {{ $user->g_bg_color ?? '#16212f' }}; color: rgb(255, 255, 255);">
+                                        <div class="text-start">
+                                            <img height="20" class="g-wallet-logo" id="profile_image_google"
+                                                src="{{getPhoto(getSetting()->site_logo)}}">
+                                            <span class="awp-company-name text-center mt-2 ms-2 mb-3">
+
+                                            </span>
+                                        </div>
+                                        <div class="mt-5">
+                                            <div class="font-fs-12 text-uppercase">{{__('main.common.name')}}</div>
+                                            <div class="d-flex mt-1">
+                                                <span class="awp-profile-name">{{ $user->first_name . ' ' . $user->last_name }}</span>
+                                            </div>
+                                        </div>
+                                    <div class="awp-vcard-qrcode-cont">
+                                        <div class="m-auto awp-vcard-qrcode">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <p><strong>*{{__('main.vcard.digital_wallet_image')}}.</strong></p>
+                        </div>
+                        <div class="col-md-7">
+                            <h2>{{__('main.vcard.get_g_pass')}}</h2>
+                            <p>{{__('main.vcard.customize_wallet_pass')}}.</p>
+
+                            <div class="row">
+                                <div class="col-xl-12">
+                                    <div class="form-group mb-3">
+                                        <div class="input-group">
+                                            <input class="form-control" id="g_bg_color"  type="hidden"
+                                                    value="{{ $user->g_bg_color ?? '#ffffff' }}">
+                                        </div>
+                                    </div>
+                                    <p><strong>{{__('main.vcard.customize_wallet_color')}}</strong></p>
+                                </div>
+                            </div>
+                            <div class="card border-1">
+                                <div class="card-body m-0 p-2">
+                                    <p class="text-center fw-bolder mb-1">{{__('main.vcard.scan_qr')}}</p>
+                                    <div class="d-flex align-items-center">
+                                        <div class="col-4 googleWalletLinkQrCode"></div>
+                                        <div class="col-8 ">
+                                            <h6 class="googleWalletLink text-truncate"></h5>
+                                            <h6 class="text-primary googleWalletLinkCopy mt-4" style="cursor: pointer">
+                                                {{__('main.vcard.copy_url')}}</h4>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="hr-text">{{__('main.vcard.or')}}</div>
+                            <form id="sendGoogleWalletEmail" action="{{route('user.wallet.postEmail')}}" method="post">
+                                @csrf
+                                <input class="sendGoogleWalletEmailCardId" name="card_id" type="hidden">
+                                <div class="form-group">
+                                    <label for="email">{{__('main.vcard.send_mail')}}</label>
+                                    <input class="form-control" id="email" name="email" type="email"
+                                            value="{{ $user->email }}" readonly>
+                                </div>
+
+                                <div class="d-flex justify-content-end gap-2 mt-2">
+                                    <button class="btn btn-success mr-2" data-dismiss="modal" type="button"
+                                            aria-label="Close">{{__('main.vcard.close')}}
+                                    </button>
+                                    <button class="btn btn-primary" type="submit">{{__('main.vcard.send')}}</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- ======================= Modal End  ============================ -->
 
 
 @endsection
@@ -1531,4 +1845,191 @@
             });
         });
     </script> --}}
+
+
+
+
+
+
+
+<script type="text/javascript" src="{{ asset('assets/js/jquery-qrcode.min.js') }}"></script>
+<script src="{{ asset('assets/js/coloris.min.js') }}"></script>
+<script>
+
+    $(document).on('click', '.download_btn', function () {
+        let src = $(".awp-vcard-qrcode img");
+        let {
+            currentSrc,
+            dataset
+        } = src[0]
+        let base64Image = currentSrc;
+        // Create a Blob from the Base64 data
+        let byteCharacters = atob(base64Image.split(',')[1]);
+        let byteNumbers = new Array(byteCharacters.length);
+        for (let i = 0; i < byteCharacters.length; i++) {
+            byteNumbers[i] = byteCharacters.charCodeAt(i);
+        }
+        let byteArray = new Uint8Array(byteNumbers);
+        let blob = new Blob([byteArray], {
+            type: 'image/png'
+        });
+
+        // Create a download link
+        let link = document.createElement('a');
+        link.href = window.URL.createObjectURL(blob);
+        link.download = 'downloaded_image.png';
+
+        // Simulate a click on the link to trigger the download
+        document.body.appendChild(link);
+        link.click();
+
+        // Remove the link from the DOM
+        document.body.removeChild(link);
+    })
+
+    function openShareModal(button) {
+        let {
+            url,
+            name,
+            card_name,
+            job_title,
+            company,
+            card_url,
+            card_id,
+            card_id_unique,
+            profile_image
+        } = button.dataset;
+        let g_wallete_url = '';
+        let apple_wallete_url ='';
+
+        $('#shareLink').html(url)
+        $('#copyURL').attr("data-share-url", url)
+        $('.googleWalletLinkCopy').attr("data-share-url", g_wallete_url)
+        $('.appleWalletLinkCopy').attr("data-share-url", apple_wallete_url)
+        $('#googleWallet').attr("data-url", card_id)
+        $('#appleWallet').attr("data-url", card_id)
+        $('#googleWallet').attr("data-card_id_unique", card_id_unique)
+        $('#appleWallet').attr("data-card_id_unique", card_id_unique)
+
+        $('#googleWallet').attr("data-avater", profile_image)
+        $('#appleWallet').attr("data-avater", profile_image)
+        $('.sendGoogleWalletEmailCardId').val(card_id)
+        $('.awp-company-name').html(card_name)
+        $('.awp-profile-designation').html(job_title)
+        $('.awp-profile-name').html(name)
+        $('.googleWalletLink').html(g_wallete_url)
+        $('.appleWalletLink').html(apple_wallete_url)
+        $('#cardDetailsModal').modal('show');
+        let div = ".awp-vcard-qrcode";
+        makeQRCode(url, div);
+    }
+
+    function makeQRCode(qr_text, idClass) {
+
+        let qrparams = {
+            render: 'image',
+            minVersion: 3,
+            mode: Number(0),
+            fill: "#797e85",
+            background: "#ffffff",
+            size: 120,
+            left: 0,
+            top: 0,
+            text: qr_text,
+            radius: 0.5,
+            label: 'QR Code',
+            quiet: 3,
+        };
+
+        $(idClass).html("")
+
+        $(document).ready(function () {
+            $(idClass).qrcode(qrparams);
+        });
+    }
+
+    $(document).on('click', '#copyURL', function () {
+        let url = $(this).data('share-url');
+        let newURl = url.replace(/\\/g, '');
+        let bg_color = $('#apple_bg_color').val().replace(/^#/, '');
+        let text_color = $('#apple_text_color').val().replace(/^#/, '');
+
+        navigator.clipboard.writeText(newURl.replace(/\\/g, '') + `?background=${bg_color}&text_color=${text_color}`);
+        toastr.success('Text has been copied to the clipboard');
+
+    })
+
+    $(document).on('click', '.googleWalletLinkCopy', function () {
+        let url = $(this).data('share-url');
+        let newURl = url.replace(/\\/g, '');
+        let bg_color = $('#g_bg_color').val().replace(/^#/, '');
+
+        console.log(bg_color)
+        navigator.clipboard.writeText(newURl + `?background=${bg_color}`);
+        toastr.success('Text has been copied to the clipboard');
+
+    })
+
+    $(document).on('click', '#appleWallet', function (e) {
+
+        $('#cardDetailsModal').modal('hide');
+
+        let card_url = $(this).data('url');
+        let card_id_unique = $(this).data('card_id_unique');
+        let profile_image = $(this).data('avater');
+        let {avater}=$(this)[0].dataset;
+
+        // $('#profile_image_apple').attr('src',avater);
+
+        let bg_color = $('#apple_bg_color').val().replace(/^#/, '');
+        let text_color = $('#apple_text_color').val().replace(/^#/, '');
+
+
+        let g_wallete_url = @js(route('wallet.gpasswallet')) +`/${card_url}`;
+        let apple_wallete_url = @js(route('wallet.applepasswallet')) +`/${card_url}`;
+
+        let div = $('.appleWalletLinkQrCode');
+        makeQRCode(apple_wallete_url+ `?background=${bg_color}&text_color=${text_color}`, $('.appleWalletLinkQrCode'));
+
+
+        $('#shareLink').html(card_url)
+        $('#copyURL').attr("data-share-url", card_url)
+        $('.googleWalletLinkCopy').attr("data-share-url", g_wallete_url)
+        $('.appleWalletLinkCopy').attr("data-share-url", apple_wallete_url)
+        $('.googleWalletLink').html(g_wallete_url)
+        $('.appleWalletLink').html(apple_wallete_url)
+        $('.sendGoogleWalletEmailCardId').val(card_id_unique)
+
+        $('#addToAppleWalletModal').modal('show');
+    });
+
+    $(document).on('click', '#googleWallet', function () {
+        $('#cardDetailsModal').modal('hide');
+        let card_url = $(this).data('url');
+        let card_id_unique = $(this).data('card_id_unique');
+        let {avater}=$(this)[0].dataset;
+
+        console.log(card_url);
+
+
+        let g_wallete_url = @js(route('wallet.gpasswallet')) +`/${card_url}`;
+        let apple_wallete_url = @js(route('wallet.applepasswallet')) +`/${card_url}`;
+
+        let bg_color = $('#g_bg_color').val().replace(/^#/, '');
+        makeQRCode(g_wallete_url + `?background=${bg_color}`, $('.googleWalletLinkQrCode'));
+
+
+        $('#shareLink').html(card_url)
+        $('#copyURL').attr("data-share-url", card_url)
+        $('.googleWalletLinkCopy').attr("data-share-url", g_wallete_url)
+        $('.appleWalletLinkCopy').attr("data-share-url", apple_wallete_url)
+        $('.googleWalletLink').html(g_wallete_url)
+        $('.appleWalletLink').html(apple_wallete_url)
+        $('.sendGoogleWalletEmailCardId').val(card_id_unique)
+
+
+        $('#addToGoogleWalletModal').modal('show');
+    });
+
+</script>
 @endpush

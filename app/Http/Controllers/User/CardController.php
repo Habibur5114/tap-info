@@ -642,9 +642,13 @@ class CardController extends Controller
 
     public function cardSettings($slug)
     {
+        $user = auth()->user();
+        $title = __('messages.Welcome_Back'). ', '.$user->name.' '.$user->last_name ;
+        $data = Card::where('user_id', $user->id);
+        $data2 = Card::where('user_id', $user->id);
         $title = __('main.card_settings');
         $card = Card::where('url_alias', $slug)->first();
-        return view('user.card.card_settings', compact('title', 'card'));
+        return view('user.card.card_settings', compact('title', 'card','user'));
     }
 
     public function nfc()
