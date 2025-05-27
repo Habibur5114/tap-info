@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "vivid-memento-433509-h4",
+  "private_key_id": "ff230f6d725cb64efe2094b3fe57cb51a9a56376",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQDXO8T3amuMD/or\n4Fn/InHn0syIZRFMqYYa9lPcdU3+XkHSsOL697TJXICp0ykONBBF967YrL9hq4Qu\n81rLU+zvgD2W22oGGPIu9D4ex1G2BHOSxKCfJ5jnk4bbfjn369w/pvxAYbRQdWtN\nXb5MeAqPDWsM1c97WpO0mLAQHxgqFL/diXKgANq6KZrF2+ztHh1eTkzpfuBpDbMp\neZDPGYRoJJnJQIiKEFK0DXifzW9hrggtO7PCKtBOYeukwWzlFntOMmYEXw3D+IFH\ntwIHkR/Ko9JVJRf/UOjDgJbE1U/oMItx+KMpRPU3oXOVUMcmtVEidaAMNsk0sTAL\nG5dSRbvHAgMBAAECggEAUpM4SLIYC9bvZJkA/i0BZW8PEH8yCWb6r+p0lx6cKyyP\ndV1u39lcD2sBY+ZDGJNp8OYLO07faAHtRzQPT/Xlb6eUOYX5odg9Rj1nfdh7pWkE\nzDjK5PTEqYgEk75UUCU5zWPr4Gl7y+iYn8iI436kkmiT+wsmvI0uIPn5hl3fn/i8\n2hKolpVzzeHaN4THK3VYMW02bHgKPQOoXsGtiD9ECWX0o9HAFnBHYRPEzVwYR80l\nrFEWt0P7Ja63Ni5C4i2pg8B0d6KcfrSs86I0RKDQmdWwsYh7oc0f6vp9177mBI2R\neRbMDsj2STMfQ5FqWfE1iBUBXDHr3sdDiWiA0bLbBQKBgQDs92uhj6kJijBwXLIG\ndDfZj9NBz0C+Y6gfNKJwmGCdJZGORjwq96MK0QVf75yBXriBinIspKHLP1ASXvLx\n/MSE4nVeqrhDLpRoPGrxjUHOhjO4k43zxWPjSR1bE+gSHeLe80L93ViG831ZpybC\nwU04+qY/34zxIKP+jVVezbFZswKBgQDohXfKGOE+bVDKz/eHuv989ovIize3ZjWN\nf0DG5Ed3vWJpkPOeKCH9c3Cz90O5NLou1zbobqO3eUZi+rPcGeybuXMOteaWcMlc\nrAbV+zkIZC0KHCdPiSVdKR1AhmK+ebcrdRcfV5Iw3AuzmUDR0Mp4BafYq9FsmDzC\nI5IEgijjnQKBgBJNkgyqkf3gpJkpL7773wx45XJh1bhe7i9q21kjC+NXcYSxvBf9\nhKRjPK0KTuZXMJ0g2mzEUpLmUwL4Pn+ebHdvHm2vdggKYwAiGoiJxplzGC+bhg1c\nI7j8fr34LaaolEtwMq51GE9kIzx3grDsSVCrW4f3dmVxhfk1ZXCrJpWtAoGBALwE\nGF3JinDRMfAdA9mz4p0oOtV5hR7+PbVhvX5V3lg7QhV8iRFNAFcR/oL3IMLkmNwB\nWDvQIv/bx4eHkuIZ8FHnPdsaSQ9Cuf/+djSWxII9hpHTPBI7IoRXF3kycSv1/Z/d\nOUo1pFdvxuJ9vIUsIFu2rwcrv9bgrtiIrKyKlwedAoGALIa8TE9xApVpmlxnWU+8\nbFK6IJH34RfsEBsDEW1b0A1dFaacL+ysaBx3MiOf495rJApMyGWX4z+83EjSpSXl\nZB5Feppcndyot/y8UywBFw80h/5A3manuRXAZfd2+nrJQYbBtx2iOUQfbHgNlITf\nM/Aohbbhp6xL/EYHKl9nMrU=\n-----END PRIVATE KEY-----\n",
+  "client_email": "cricketspaingooglewalletuser@vivid-memento-433509-h4.iam.gserviceaccount.com",
+  "client_id": "108528839723296511378",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/cricketspaingooglewalletuser%40vivid-memento-433509-h4.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}

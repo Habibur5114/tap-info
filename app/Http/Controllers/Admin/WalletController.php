@@ -32,7 +32,7 @@ class WalletController extends Controller
             $user->g_bg_color = $request->g_bg_color;
         }
         $user->save();
-        Toastr::success(trans(__('messages.vcard.wallet_updated')));
+        Toastr::success(trans(__('main.wallet_updated')));
         return redirect()->back();
     }
 
