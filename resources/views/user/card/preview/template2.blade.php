@@ -48,6 +48,11 @@
         :root {
             --bg-primary: {{ $card->card_color }};
         }
+
+        .card_template {
+            max-width: 440px !important;
+            margin: auto;
+        }
     </style>
     <link rel="stylesheet" href="{{ asset('assets/css/card_preview.css') }}">
     <style>
@@ -606,8 +611,7 @@
 
             <div class="text-center">
                 @if ($card->user?->self_branding == 1)
-                    <a  class="site_link"
-                        target="_blank">{{ $card->self_branding }}</a>
+                    <a class="site_link" target="_blank">{{ $card->self_branding }}</a>
                 @else
                     <a href="{{ route('user.card.index') }}" class="site_link" target="_blank">Digital business card
                         from

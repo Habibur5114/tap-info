@@ -48,6 +48,11 @@
         :root {
             --bg-primary: {{ $card->card_color }};
         }
+
+        .card_template {
+            max-width: 440px !important;
+            margin: auto;
+        }
     </style>
     <link rel="stylesheet" href="{{ asset('assets/css/card_preview.css') }}">
     <style>
@@ -178,8 +183,7 @@
         <div class="card_preview bg-white m-md-3 overflow-hidden">
             <div class="position-relative">
                 <div class="cover_photo sleek_cover_photo" style="{{ !$card->cover_image ? 'height: 350px' : '' }}">
-                    <img src="{{ asset($card->cover_image) }}" class="img-fluid w-100"
-                        alt="">
+                    <img src="{{ asset($card->cover_image) }}" class="img-fluid w-100" alt="">
                 </div>
             </div>
             <div
@@ -649,8 +653,7 @@
 
             <div class="text-center">
                 @if ($card->user?->self_branding == 1)
-                    <a  class="site_link"
-                        target="_blank">{{ $card->self_branding }}</a>
+                    <a class="site_link" target="_blank">{{ $card->self_branding }}</a>
                 @else
                     <a href="{{ route('user.card.index') }}" class="site_link" target="_blank">Digital business card
                         from
