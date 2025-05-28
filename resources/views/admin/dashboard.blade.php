@@ -15,7 +15,14 @@
                                 <p>{{ __('main.total_cards') }}</p>
                             </div>
                             <div class="icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#8a2be2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shopping-cart"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24"
+                                    fill="none" stroke="#8a2be2" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" class="lucide lucide-shopping-cart">
+                                    <circle cx="8" cy="21" r="1" />
+                                    <circle cx="19" cy="21" r="1" />
+                                    <path
+                                        d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
+                                </svg>
                             </div>
                             <a href="{{ route('admin.card.index') }}" class="small-box-footer">{{ __('main.more_info') }}
                                 <i class="fas fa-arrow-circle-right"></i></a>
@@ -30,7 +37,17 @@
                                 <p>{{ __('main.total_package') }}</p>
                             </div>
                             <div class="icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#8a2be2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-package-open"><path d="M12 22v-9"/><path d="M15.17 2.21a1.67 1.67 0 0 1 1.63 0L21 4.57a1.93 1.93 0 0 1 0 3.36L8.82 14.79a1.655 1.655 0 0 1-1.64 0L3 12.43a1.93 1.93 0 0 1 0-3.36z"/><path d="M20 13v3.87a2.06 2.06 0 0 1-1.11 1.83l-6 3.08a1.93 1.93 0 0 1-1.78 0l-6-3.08A2.06 2.06 0 0 1 4 16.87V13"/><path d="M21 12.43a1.93 1.93 0 0 0 0-3.36L8.83 2.2a1.64 1.64 0 0 0-1.63 0L3 4.57a1.93 1.93 0 0 0 0 3.36l12.18 6.86a1.636 1.636 0 0 0 1.63 0z"/></svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24"
+                                    fill="none" stroke="#8a2be2" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" class="lucide lucide-package-open">
+                                    <path d="M12 22v-9" />
+                                    <path
+                                        d="M15.17 2.21a1.67 1.67 0 0 1 1.63 0L21 4.57a1.93 1.93 0 0 1 0 3.36L8.82 14.79a1.655 1.655 0 0 1-1.64 0L3 12.43a1.93 1.93 0 0 1 0-3.36z" />
+                                    <path
+                                        d="M20 13v3.87a2.06 2.06 0 0 1-1.11 1.83l-6 3.08a1.93 1.93 0 0 1-1.78 0l-6-3.08A2.06 2.06 0 0 1 4 16.87V13" />
+                                    <path
+                                        d="M21 12.43a1.93 1.93 0 0 0 0-3.36L8.83 2.2a1.64 1.64 0 0 0-1.63 0L3 4.57a1.93 1.93 0 0 0 0 3.36l12.18 6.86a1.636 1.636 0 0 0 1.63 0z" />
+                                </svg>
                             </div>
                             <a href="{{ route('admin.plan.index') }}" class="small-box-footer">{{ __('main.more_info') }} <i
                                     class="fas fa-arrow-circle-right"></i></a>
@@ -45,23 +62,42 @@
                                 <p>{{ __('main.total_users') }}</p>
                             </div>
                             <div class="icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#8a2be2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24"
+                                    fill="none" stroke="#8a2be2" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" class="lucide lucide-user">
+                                    <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                                    <circle cx="12" cy="7" r="4" />
+                                </svg>
                             </div>
-                            <a href="{{ route('admin.customer.index') }}" class="small-box-footer">{{ __('main.more_info') }} <i
+                            <a href="{{ route('admin.customer.index') }}"
+                                class="small-box-footer">{{ __('main.more_info') }} <i
                                     class="fas fa-arrow-circle-right"></i></a>
                         </div>
                     </div>
+                    <style>
+                        .small-box .inner h3 {
+                            font-size: clamp(1rem, 1.8vw, 1.8rem);
+                            white-space: normal;
+                            word-wrap: break-word;
+                        }
+                    </style>
                     <div class="col-lg-3 col-sm-6">
 
                         <div class="small-box">
                             <div class="inner">
-                                <h3>{{getCurrencySymbol()}} {{ number_format($totalTransaction, 2) }}</h3>
+                                <h3>{{ getCurrencySymbol() }} {{ number_format($totalTransaction, 2) }}</h3>
                                 <p>{{ __('main.total_transaction') }}</p>
                             </div>
                             <div class="icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#8a2be2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-dollar-sign"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24"
+                                    fill="none" stroke="#8a2be2" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" class="lucide lucide-dollar-sign">
+                                    <line x1="12" x2="12" y1="2" y2="22" />
+                                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                                </svg>
                             </div>
-                            <a href="{{ route('admin.transaction.index') }}" class="small-box-footer">{{ __('main.more_info') }}
+                            <a href="{{ route('admin.transaction.index') }}"
+                                class="small-box-footer">{{ __('main.more_info') }}
                                 <i class="fas fa-arrow-circle-right"></i></a>
                         </div>
                     </div>
@@ -312,8 +348,8 @@
                                                     <td>{{ $row->first_name }} {{ $row->last_name }}</td>
                                                     <td>{{ $row->user?->name }} {{ $row->user?->last_name }}</td>
                                                     <td>
-                                                        <a href="{{route('card.preview',$row->url_alias)}}" class="text-info"
-                                                            target="_blank">{{ $row->url_alias }}</a>
+                                                        <a href="{{ route('card.preview', $row->url_alias) }}"
+                                                            class="text-info" target="_blank">{{ $row->url_alias }}</a>
                                                     </td>
                                                     <td>{{ $row->total_view }}</td>
                                                     <td>

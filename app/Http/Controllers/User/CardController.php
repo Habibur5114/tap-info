@@ -884,7 +884,6 @@ class CardController extends Controller
                 ['vcard_id' => $card->id],
                 [
                     'user_id' => $user_id,
-                    // 'vcard_id' => $request->color,
                     'color' => $request->qr_color,
                     'bg_color' => $request->bg_color,
                     'style' => $request->style,
@@ -900,8 +899,7 @@ class CardController extends Controller
 
         DB::commit();
         Toastr::success(__('main.card_update_success'), __('Success'), ["positionClass" => "toast-top-right"]);
-        // return redirect()->route('user.card.edit', ['id' => $card->url_alias, 'activeTab' => 'advance']);
-        return redirect(url()->previous() . '?activeTab=advance');
+        return redirect()->route('user.card.edit', ['id' => $card->url_alias, 'activeTab' => 'advance']);
     }
 
     public function cardSeoUpdate(Request $request, $url)
