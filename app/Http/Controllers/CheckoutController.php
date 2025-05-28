@@ -44,16 +44,16 @@ class CheckoutController extends Controller
     public function checkout()
     {
         $settings = Setting::first();
-        $data['title']          = __('main.checkout');
-        $data['og_title']       = 'Checkout | TaponLink';
+        $data['title'] = __('main.checkout');
+        $data['og_title'] = 'Checkout | TaponLink';
         $data['og_description'] = $settings->seo_meta_description;
-        $data['og_image']       = $settings->site_logo;
-        $data['meta_keywords']  = $settings->seo_keywords;
-        $data['shipping_cost']  = $settings->default_shipping_cost;
-        $data['default_payment_fee']  = $settings->default_payment_fee;
-        $data['default_vat']  = $settings->default_vat;
-        $data['countries']  = Country::get();
-        $data['cities']  = City::get();
+        $data['og_image'] = $settings->site_logo;
+        $data['meta_keywords'] = $settings->seo_keywords;
+        $data['shipping_cost'] = $settings->default_shipping_cost;
+        $data['default_payment_fee'] = $settings->default_payment_fee;
+        $data['default_vat'] = $settings->default_vat;
+        $data['countries'] = Country::get();
+        $data['cities'] = City::get();
 
         $cart = session()->get('cart', []);
 
@@ -158,9 +158,9 @@ class CheckoutController extends Controller
         // Handle response
         if (isset($response['id']) && $response['id'] != null) {
 
-             // Store all request data in session
+            // Store all request data in session
             $requestData = $request->all();
-            $orderInfos = session()->get('orderInfos',[]);
+            $orderInfos = session()->get('orderInfos', []);
             $orders = session()->put('orderInfos', $requestData);
 
             // Redirect to the PayPal approval URL
@@ -219,16 +219,16 @@ class CheckoutController extends Controller
 
             $user = User::find($user_id);
 
-            $trnx                      = new Transaction();
-            $trnx->transaction_id      = $response['id'];
-            $trnx->transaction_number  = $trx_id;
-            $trnx->user_id             = $user_id;
-            $trnx->amount              = $amount;
-            $trnx->pay_date            = now()->format('Y-m-d');
-            $trnx->payment_method      = 'paypal';
-            $trnx->currency            = $currency;
-            $trnx->details             = $details;
-            $trnx->status              = '1';
+            $trnx = new Transaction();
+            $trnx->transaction_id = $response['id'];
+            $trnx->transaction_number = $trx_id;
+            $trnx->user_id = $user_id;
+            $trnx->amount = $amount;
+            $trnx->pay_date = now()->format('Y-m-d');
+            $trnx->payment_method = 'paypal';
+            $trnx->currency = $currency;
+            $trnx->details = $details;
+            $trnx->status = '1';
             $trnx->save();
 
             $orderInfos = session()->get('orderInfos', []);
@@ -268,20 +268,22 @@ class CheckoutController extends Controller
             \Cache::put("payment_request_{$tempDataId}", $request->all(), now()->addMinutes(30)); // Store for 30 minutes
 
             $response = $stripe->checkout->sessions->create([
-                'line_items' => [[
-                    'price_data' => [
-                        'currency' => $config[0],
-                        'product_data' => [
-                            'name' => $request->shipping_fname . " " . $request->shipping_lname,
+                'line_items' => [
+                    [
+                        'price_data' => [
+                            'currency' => $config[0],
+                            'product_data' => [
+                                'name' => $request->shipping_fname . " " . $request->shipping_lname,
+                            ],
+                            'unit_amount' => $request->grand_total_price * 100,
                         ],
-                        'unit_amount' => $request->grand_total_price * 100,
-                    ],
-                    'quantity' => 1,
-                ]],
+                        'quantity' => 1,
+                    ]
+                ],
                 'metadata' => [
-                'user_id' => $user_id,
-                'temp_data_id' => $tempDataId, // Reference the saved request data
-                 ],
+                    'user_id' => $user_id,
+                    'temp_data_id' => $tempDataId, // Reference the saved request data
+                ],
 
                 'mode' => 'payment',
                 'success_url' => route('success') . '?session_id={CHECKOUT_SESSION_ID}',
@@ -339,24 +341,24 @@ class CheckoutController extends Controller
 
             if ($response && $response->id) {
 
-                $trnx                      = new Transaction();
-                $trnx->transaction_id      = $response['payment_intent'];
-                $trnx->transaction_number  = $trx_id;
-                $trnx->user_id             = $user_id;
-                $trnx->amount              = $amount;
-                $trnx->pay_date            = now()->format('Y-m-d');
-                $trnx->payment_method      = 'stripe';
-                $trnx->currency            = $response['currency'];
-                $trnx->details             = $details;
-                $trnx->status              = '1';
+                $trnx = new Transaction();
+                $trnx->transaction_id = $response['payment_intent'];
+                $trnx->transaction_number = $trx_id;
+                $trnx->user_id = $user_id;
+                $trnx->amount = $amount;
+                $trnx->pay_date = now()->format('Y-m-d');
+                $trnx->payment_method = 'stripe';
+                $trnx->currency = $response['currency'];
+                $trnx->details = $details;
+                $trnx->status = '1';
                 $trnx->save();
 
-                
-                 // Decode metadata
-                 $metadata = $response['metadata'];
-                 $tempDataId = $metadata['temp_data_id'];
-                 $requestData = \Cache::get("payment_request_{$tempDataId}");
-                 $requestData['transaction_id'] = $trnx->id;
+
+                // Decode metadata
+                $metadata = $response['metadata'];
+                $tempDataId = $metadata['temp_data_id'];
+                $requestData = \Cache::get("payment_request_{$tempDataId}");
+                $requestData['transaction_id'] = $trnx->id;
 
                 $this->createOrderAndDetails(new Request($requestData));
 
@@ -397,12 +399,12 @@ class CheckoutController extends Controller
             $order->payment_fee = $request->payment_fee;
             $order->vat = $request->vat;
 
-            if($request->payment_method === "cod"){
-               $order->payment_status = 0 ;
-               $order->status = 0 ;
-            }else{
-                $order->payment_status = 1 ;
-                $order->status = 5 ;
+            if ($request->payment_method === "cod") {
+                $order->payment_status = 0;
+                $order->status = 0;
+            } else {
+                $order->payment_status = 1;
+                $order->status = 5;
                 $order->transaction_id = $request->transaction_id;
             }
 
@@ -433,21 +435,23 @@ class CheckoutController extends Controller
                 }
             }
 
-            $adminEmail = Setting::first()->email;
-            $user = User::find($request->user_id);
-            $mailData = [
-                'title' => 'Thank you for purchasing from us.',
-                'data' => [
-                    'user_email' => $user->email,
-                    'invoice_id' => $order->order_number,
-                ],
-                'orderData' => $request->all(),
-            ];
+            try {
+                $adminEmail = Setting::first()->email;
+                $user = User::find($request->user_id);
+                $mailData = [
+                    'title' => 'Thank you for purchasing from us.',
+                    'data' => [
+                        'user_email' => $user->email,
+                        'invoice_id' => $order->order_number,
+                    ],
+                    'orderData' => $request->all(),
+                ];
 
-            Mail::to($user->email)->send(new ProductPurchaseMail($mailData));
-            Mail::to($adminEmail)->send(new ProductPurchaseMail($mailData));
-
-            // Send email to all admins
+                Mail::to($user->email)->send(new ProductPurchaseMail($mailData));
+                Mail::to($adminEmail)->send(new ProductPurchaseMail($mailData));
+            } catch (\Exception $e) {
+                // dd($e);
+            }
 
             // Clear cart session
             session()->forget('cart');

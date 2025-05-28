@@ -1034,8 +1034,9 @@ return [
         'wallet' => 'Wallet',
         'wallet_updated' => 'Wallet updated successfully!',
         'share' => 'Digital Wallets',
-
     ],
+    'varients_created' => 'Varients Created',
+ 
 
 
 

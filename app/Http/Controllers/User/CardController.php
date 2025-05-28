@@ -643,12 +643,12 @@ class CardController extends Controller
     public function cardSettings($slug)
     {
         $user = auth()->user();
-        $title = __('messages.Welcome_Back'). ', '.$user->name.' '.$user->last_name ;
+        $title = __('messages.Welcome_Back') . ', ' . $user->name . ' ' . $user->last_name;
         $data = Card::where('user_id', $user->id);
         $data2 = Card::where('user_id', $user->id);
         $title = __('main.card_settings');
         $card = Card::where('url_alias', $slug)->first();
-        return view('user.card.card_settings', compact('title', 'card','user'));
+        return view('user.card.card_settings', compact('title', 'card', 'user'));
     }
 
     public function nfc()
@@ -900,7 +900,8 @@ class CardController extends Controller
 
         DB::commit();
         Toastr::success(__('main.card_update_success'), __('Success'), ["positionClass" => "toast-top-right"]);
-        return redirect()->route('user.card.edit', ['id' => $card->url_alias, 'activeTab' => 'advance']);
+        // return redirect()->route('user.card.edit', ['id' => $card->url_alias, 'activeTab' => 'advance']);
+        return redirect(url()->previous() . '?activeTab=advance');
     }
 
     public function cardSeoUpdate(Request $request, $url)

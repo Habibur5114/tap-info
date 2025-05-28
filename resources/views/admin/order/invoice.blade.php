@@ -232,7 +232,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="container px-0">
+                                    <div class="container px-3">
                                         <div class="row mt-4">
                                             <div class="col-12 col-lg-12">
                                                 <div class="row">

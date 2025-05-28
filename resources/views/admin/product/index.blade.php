@@ -24,7 +24,7 @@
                                 </div>
                             </div>
                             <div class="card-body table-responsive p-0">
-                                <table id="dataTables" class="table table-hover jsgrid-table">
+                                <table id="dataTables" class="table table-hover jsgrid-table text-center">
                                     <thead>
                                         <tr>
                                             <th>{{ __('main.sl') }}</th>
@@ -32,7 +32,7 @@
                                             <th>{{ __('main.category_name') }}</th>
                                             <th>{{ __('main.price') }}</th>
                                             <th>{{ __('main.order_no') }}</th>
-                                            <th>{{ __('main.varients') }}</th>
+                                            <th>{{ __('main.varients_created') }}</th>
                                             <th>{{ __('main.status') }}</th>
                                             <th>{{ __('main.actions') }}</th>
                                         </tr>
@@ -48,7 +48,7 @@
                                                 {{-- <td>{{ $row->code }}</td> --}}
                                                 <td>{{getCurrencySymbol()}} {{ number_format($row->price, 2) }}</td>
                                                 <td>{{ $row->order_id }}</td>
-                                                <td>{{ $row->colors->count() }}</td>
+                                                <td>{{ $row->colors->count() > 0 ? $row->colors->count():'No Varients' }}</td>
                                                 <td>
                                                     @if ($row->status == 1)
                                                         <span class="text-success">{{ __('main.published') }}</span>

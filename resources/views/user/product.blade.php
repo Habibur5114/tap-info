@@ -85,7 +85,7 @@
                                                             <td><img src="{{ asset($item->color->image) }}"
                                                                     class="img-thumbnail" width="100px" alt="">
                                                             </td>
-                                                            <td>{{ $item->product_name }}</td>
+                                                            <td><a href="{{ route('frontend.shop', ['category' => $item->products->product_cat_slug, 'slug' => $item->products->slug]) }}"> {{ $item->product_name }}</a></td>
                                                             <td>{{ $item->product_color_name }}</td>
                                                             <td>{{ getCurrencySymbol() }} {{ $item->line_price }}</td>
                                                             <td>{{ date('d F, Y', strtotime($item->order?->order_date)) }}

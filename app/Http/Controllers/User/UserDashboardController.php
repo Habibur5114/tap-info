@@ -352,6 +352,7 @@ class UserDashboardController extends Controller
                 $query->where('payment_status', 1)->where('user_id', auth()->user()->id);
             })
             ->get();
+            // dd( $products);
         return view('user.product', compact('title', 'products'));
     }
 }

@@ -44,9 +44,12 @@
 
                                                 <td>{{ $key + 1 }}</td>
                                                 <td>{{ $row->order_number ?? null }}</td>
-                                                <td>{{ $row->user->name ?? null }} {{ $row->user->last_name ?? null }}
+                                                <td><a href="{{ route('admin.customer.view', ['id' => $row->user_id]) }}">{{ $row->user->name ?? null }}
+                                                        {{ $row->user->last_name ?? null }}</a>
                                                 </td>
-                                                <td>{{ $row->user->email ?? null }}</td>
+                                                <td><a
+                                                        href="mailto:{{ $row->user->email ?? null }}">{{ $row->user->email ?? null }}</a>
+                                                </td>
                                                 <td>{{ $row->quantity ?? null }}</td>
                                                 {{-- <td>{{ getCurrencySymbol() }}
                                                     {{ number_format($row->discount ?? null, 2) }}</td> --}}
@@ -93,11 +96,16 @@
                                                                 <i class="fa-regular fa-file-lines pr-1"></i>
                                                                 {{ __('main.invoice') }}
                                                             </a>
-                                                            <button data-toggle="modal"
-                                                                data-target="#editModal-{{ $row->id }}"
-                                                                class="dropdown-item edit" data-id="{{ $row->id }}">
-                                                                <i class="fa-regular fa-pen-to-square"></i> {{ __('main.change_status') }}
-                                                            </button>
+                                                            @if ($row->status != '20')
+                                                                <button data-toggle="modal"
+                                                                    data-target="#editModal-{{ $row->id }}"
+                                                                    class="dropdown-item edit"
+                                                                    data-id="{{ $row->id }}">
+                                                                    <i class="fa-regular fa-pen-to-square"></i>
+                                                                    {{ __('main.change_status') }}
+                                                                </button>
+                                                            @endif
+
                                                         </div>
                                                     </div>
 
@@ -110,7 +118,8 @@
                                                 <div class="modal-dialog" role="document">
                                                     <div class="modal-content">
                                                         <div class="modal-header">
-                                                            <h5 class="modal-title" id="exampleModalLabel">{{__('main.update_order_status')}}</h5>
+                                                            <h5 class="modal-title" id="exampleModalLabel">
+                                                                {{ __('main.update_order_status') }}</h5>
                                                             <button type="button" class="close" data-dismiss="modal"
                                                                 aria-label="Close">
                                                                 <img src="{{ asset('assets/images/icons/close.svg') }}"
@@ -126,7 +135,7 @@
                                                                         @if ($row->payment_status == '0')
                                                                             <div class="form-group">
                                                                                 <label for="status"
-                                                                                    class="form-label">{{__('main.payment_status')}}</label>
+                                                                                    class="form-label">{{ __('main.payment_status') }}</label>
 
                                                                                 <select name="payment_status"
                                                                                     class="form-control">
@@ -142,7 +151,8 @@
                                                                         @endif
 
                                                                         <div class="form-group">
-                                                                            <label for="status" class="form-label">{{__('main.order_status')}}</label>
+                                                                            <label for="status"
+                                                                                class="form-label">{{ __('main.order_status') }}</label>
                                                                             <select name="status" class="form-control">
                                                                                 <option value="5"
                                                                                     {{ $row->status == '5' ? 'selected' : '' }}>
@@ -164,8 +174,9 @@
                                                             </div>
                                                             <div class="modal-footer">
                                                                 <button type="button" class="btn btn-secondary"
-                                                                    data-dismiss="modal">{{__('main.close')}}</button>
-                                                                <button type="submit" class="btn btn-primary">{{__('main.save')}}
+                                                                    data-dismiss="modal">{{ __('main.close') }}</button>
+                                                                <button type="submit"
+                                                                    class="btn btn-primary">{{ __('main.save') }}
                                                                 </button>
                                                             </div>
                                                         </form>

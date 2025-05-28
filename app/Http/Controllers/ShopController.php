@@ -25,7 +25,6 @@ class ShopController extends Controller
 
     public function shop($category=null,$slug=null)
     {
-
         if(!empty($category) && !empty($slug)){
             $settings = Setting::first();
             $product = Products::with('colorsActive')->where('slug', $slug)->first();
