@@ -53,7 +53,7 @@ class OnboardingController extends Controller
                 'card.phone_number' => $request->input('phone_number'),
                 'card.country_code' => $request->input('country_code'),
                 'card.dial_code' => $request->input('dial_code'),
-                'card.address' => $request->input('address'),
+                'card.address' => $request->input('address') ?? '',
             ]);
         } catch (\Exception $e) {
             // Flash error message for Toastr

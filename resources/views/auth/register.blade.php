@@ -15,8 +15,8 @@
     <div class="login_page my-2">
         <div class="container">
             <div class="login_form">
-                <div class="header text-center mb-4 d-none">
-                    <div class="logo mb-4">
+                <div class="header text-center mb-4">
+                    <div class="logo mb-4  d-none">
                         <img src="{{ asset($setting->site_logo) }}" class="img-fluid" alt="Taponlink" style="height: 80px;">
                     </div>
                     <div class="mb-2 title">{{ __('main.Create an account to get started!') }}</div>

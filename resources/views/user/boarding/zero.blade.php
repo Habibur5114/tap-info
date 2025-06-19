@@ -56,11 +56,12 @@
                             <input type="hidden" name="dial_code" id="dial_code"
                                 value="{{ $card ? $card['dial_code'] : '' }}">
                         </div>
-                        <div class="form-group mb-4">
+                        {{-- <div class="form-group mb-4">
                             <label for="last_name" class="form-label">{{ __('main.address') }}</label>
                             <textarea name="address" rows="2" class="form-control" required>{{ old('address') ?? ($card['address'] ?? (Auth::check() ? Auth::user()->address : '')) }}</textarea>
 
-                        </div>
+                        </div> --}}
+                        
                         <div class="mt-5">
                             <button type="submit"
                                 class="btn continue-btn d-flex align-items-center justify-content-center w-100">
