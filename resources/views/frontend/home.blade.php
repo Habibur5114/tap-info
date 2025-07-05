@@ -32,15 +32,7 @@
         <video autoplay muted loop>
             <source src="{{ asset($home->home_video) }}" type="video/mp4">
         </video>
-        <div class="shape_divider position-absolute w-100 z-3" style="bottom: -2px !important;">
-            <svg class="section-divider section-divider-auto" fill="#f8fafc" xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 1200 70">
-                <path
-                    d="M21 65c21.5 0 119-17.12 221-19.634 102-2.513 149 10.558 223 10.558S575 49.89 678 36.82c103-13.071 255-3.016 430 19.104 27.85 3.52 70 9.551 92 14.076H0s-.5-5 21-5Z">
-                </path>
-            </svg>
-
-        </div>
+        
     </div>
 
     @if ($partners && count($partners) > 0)
@@ -167,14 +159,7 @@
                 </div>
             </div>
         </div>
-        <div class="shape_divider position-absolute w-100 z-3 bottom-0">
-            <svg class="section-divider section-divider-auto" fill="#f8fafc" xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 1200 70">
-                <path
-                    d="M1180 25.5c0-8.525-6.98-15.5-15.5-15.5-8.53 0-15.5 6.975-15.5 15.5s6.97 15.5 15.5 15.5c8.52 0 15.5-6.975 15.5-15.5ZM103 19c0-10.47-8.53-19-19-19S65 8.53 65 19s8.53 19 19 19 19-8.53 19-19Zm247-1c0-6.1-4.9-11-11-11s-11 4.9-11 11 4.9 11 11 11 11-4.9 11-11ZM21 65c21.5 0 119-17.12 221-19.634 102-2.513 149 10.558 223 10.558S575 49.89 678 36.82c103-13.071 255-3.016 430 19.104 27.85 3.52 70 9.551 92 14.076H0s-.5-5 21-5Zm0 0c21.5 0 119-17.12 221-19.634 102-2.513 149 10.558 223 10.558S575 49.89 678 36.82c103-13.071 255-3.016 430 19.104M21 65c21.5 0 119-17.12 221-19.634 102-2.513 149 10.558 223 10.558S575 49.89 678 36.82c103-13.071 255-3.016 430 19.104M21 65c21.5 0 119-17.12 221-19.634 102-2.513 149 10.558 223 10.558S575 49.89 678 36.82c103-13.071 255-3.016 430 19.104">
-                </path>
-            </svg>
-        </div>
+       
     </div>
 
     <div class="virtual_back position-relative pb-8 mb-5">
@@ -184,9 +169,7 @@
                     <div class="d-lg-flex align-items-center mb-5">
                         <div class="left_content mb-3 mb-lg-0">
                             <h3>{{ $blog3->title ?? '' }}</h3>
-                            <a
-                                href="{{ route('frontend.blogs.details', ['cat_slug' => $blog3->cat_slug, 'slug' => $blog3->slug]) }}">{{ __('Learn more') }}
-                                →</a>
+                            <a href="{{ route('frontend.blogs.details', ['cat_slug' => $blog3->cat_slug, 'slug' => $blog3->slug]) }}">{{ __('Learn more') }}→</a>
                         </div>
                         <div class="right_desc">
                             <p>
