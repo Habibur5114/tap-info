@@ -64,8 +64,8 @@
                                                       </div> --}}
                                                 </td>
                                                 <td>
-                                                    <img src="{{ getBrandLogo($slider->thumbnail) }}" alt="logo"
-                                                        width="80" height="100" style="object-fit: contain">
+                                                   <a href="{{ getBrandLogo($slider->thumbnail) }}" target="_blank"> <img src="{{ getBrandLogo($slider->thumbnail) }}" alt="logo"
+                                                        width="80" height="100" style="object-fit: contain"></a>
                                                 </td>
                                                 <td>{{ $slider->order_id }}</td>
                                                 <td>

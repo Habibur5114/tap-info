@@ -61,7 +61,7 @@ class OnboardingController extends Controller
             // Session::flash('error', 'Failed to store form data: ' . $e->getMessage());
             return redirect()->back();
         }
-        Toastr::success(trans('Profile Info Save Successfully'));
+        // Toastr::success(trans('Profile Info Save Successfully'));
         // Session::flash('success', 'Form data stored in session successfully.');
         return redirect()->route('user.onboarding.boarding1');
     }
@@ -91,7 +91,7 @@ class OnboardingController extends Controller
             // Session::flash('error', 'Failed to store form data: ' . $e->getMessage());
             return redirect()->back();
         }
-        Toastr::success(trans('Profile Info Save Successfully'));
+        // Toastr::success(trans('Profile Info Save Successfully'));
         // Session::flash('success', 'Form data stored in session successfully.');
         return redirect()->route('user.onboarding.boarding2');
     }
@@ -138,7 +138,7 @@ class OnboardingController extends Controller
             return redirect()->back();
         }
 
-        Toastr::success(trans('Profile Info Save Successfully'));
+        // Toastr::success(trans('Profile Info Save Successfully'));
         return redirect()->route('user.onboarding.boarding3'); // Change this to your next route
     }
 
