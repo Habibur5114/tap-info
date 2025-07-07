@@ -32,7 +32,7 @@
         <video autoplay muted loop>
             <source src="{{ asset($home->home_video) }}" type="video/mp4">
         </video>
-        
+
     </div>
 
     @if ($partners && count($partners) > 0)
@@ -48,8 +48,7 @@
                             @foreach ($partners as $key => $partner)
                                 <div class="col">
                                     <div class="brand_logo">
-                                        <img src="{{ asset($partner->logo) }}" class="img-fluid" width="100"
-                                            alt="{{ $partner->title }}">
+                                        <img src="{{ asset($partner->logo) }}" class="img-fluid" alt="{{ $partner->title }}" style="width: 100px; height: 50px; object-fit: contain">
                                     </div>
                                 </div>
                             @endforeach
@@ -159,7 +158,7 @@
                 </div>
             </div>
         </div>
-       
+
     </div>
 
     <div class="virtual_back position-relative pb-8 mb-5">
@@ -452,7 +451,7 @@
                                             <input type="hidden" id="country_code" name="country_code">
                                             <input type="hidden" id="country_name" name="country_name">
                                         </div>
-                                        
+
                                     </div>
                                 </div>
                             </div>
