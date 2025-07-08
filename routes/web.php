@@ -66,6 +66,8 @@ Route::middleware('setLanguage')->group(function () {
     Route::get('/home2', [HomeController::class, 'home2'])->name('home2');
 
     Route::get('about', [HomeController::class, 'about'])->name('frontend.about');
+    Route::get('/templates', [HomeController::class, 'templates'])->name('frontend.templates');
+
     Route::get('contact-sales', [HomeController::class, 'contactSales'])->name('frontend.contact-sales');
     Route::get('contact', [HomeController::class, 'contact'])->name('frontend.contact');
     Route::post('contact-form-submit', [HomeController::class, 'contactFormSub'])->name('frontend.contact-form.submit');

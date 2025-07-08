@@ -330,6 +330,19 @@ class HomeController extends Controller
         return view('frontend.about', $data);
     }
 
+    public function templates(Request $request)
+    {
+        $settings = Setting::first();
+        // $data['row'] = CustomPage::where('url_slug', 'templates')->where('is_active', 1)->firstOrFail();
+        // $data['title'] = $data['row']->title;
+        // $data['og_title'] = $data['row']->title;
+        // $data['og_description'] = $data['row']->meta_description;
+        // $data['og_image'] = $settings->site_logo;
+        // $data['meta_keywords'] = $data['row']->seo_keywords;
+        $data = [];
+        return view('frontend.templates', $data);
+    }
+
     public function pricing()
     {
         $settings = Setting::first();
