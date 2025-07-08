@@ -71,7 +71,7 @@
                                             <div class="swiper-slide">
                                                 <div class="card text-center">
                                                     <div class="dbc-video-wrapper swoosh">
-                                                        <video autoplay loop muted>
+                                                        <video muted>
                                                             <source src="{{ asset($slider->video) }}">
                                                         </video>
                                                     </div>
