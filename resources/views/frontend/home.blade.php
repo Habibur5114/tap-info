@@ -94,6 +94,12 @@
                                     </div>
                                 </div>
                             </div>
+                            <div class="row">
+                                <div class="col-lg-5"></div>
+                                <div class="col-lg-7 text-center text-lg-start">
+                                    <a href="#!" class="btn btn-primary mt-4 py-3"> View All Templates </a>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
