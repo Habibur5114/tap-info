@@ -62,7 +62,7 @@
                                 value="{{ Request::get('search') }}" required>
                         </div>
                         <div class="col-6 col-md-3 col-lg-2 order-lg-2">
-                            <a href="{{ route('frontend.blogs') }}" class="btn btn-danger w-100">
+                            <a href="{{ route('frontend.blogs') }}" class="btn danger-pill-btn w-100">
                                 {{ __('main.reset') }}
                             </a>
                         </div>

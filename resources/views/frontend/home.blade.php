@@ -23,7 +23,7 @@
                     @endif
                     @if ($home->home_btn2)
                         <a href="{{ route('frontend.contact-sales') }}"
-                            class="btn btn-outline-light m-2">{{ $home->home_btn2 }}</a>
+                            class="btn btn-primary-outline-light m-2">{{ $home->home_btn2 }}</a>
                     @endif
                 </div>
             </div>
