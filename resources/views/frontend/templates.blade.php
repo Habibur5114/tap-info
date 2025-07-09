@@ -13,80 +13,6 @@
 @endsection --}}
 
 @push('style')
-    <style>
-        .templates-section {
-            background: url("{{ asset('assets/images/our-templates.jpg') }}") no-repeat center center;
-            background-size: cover;
-            padding: 100px 0;
-        }
-
-        .templates-section h2 {
-            margin: 0;
-            font-size: 56px;
-            color: #ffffff;
-            font-family: 'Inter', sans-serif;
-            /* background-clip: text; */
-            /* text-transform: uppercase; */
-            /* -webkit-background-clip: text; */
-            /* background-image: linear-gradient(to right, #7a40de, #9659fb, white); */
-        }
-
-        .about_section {
-            padding: 50px 0;
-        }
-
-        .vcard-template-section .template-card {
-            margin: 0 auto;
-            max-width: 400px
-        }
-
-        .vcard-template-section .template-card .card-img {
-            border-radius: 15px;
-            box-shadow: 0 8px 20px rgba(64,60,72,.1);
-            height: auto;
-            max-height: 700px;
-            overflow: hidden
-        }
-
-        .vcard-template-section .template-card .card-img:hover img {
-            -o-object-position: left;
-            object-position: left;
-            transform-origin: 50% 50%;
-            transition-duration: .5s;
-            transition: all 8s ease
-        }
-
-        .vcard-template-section .template-card .card-img img {
-            height: 700px;
-            -o-object-fit: cover;
-            object-fit: cover;
-            -o-object-position: top;
-            object-position: top;
-            transition: all 8s ease;
-            width: 100%
-        }
-
-        .templates-container h6 {
-            font-size: 22px;
-            font-weight: 600;
-        }
-
-        @media (max-width: 1199px) {
-            .vcard-template-section .template-card .card-img img {
-                max-height:500px
-            }
-        }
-
-        @media (max-width: 991px) {
-            .templates-section {
-                padding: 50px 0;
-            }
-
-            .templates-section h2 {
-                font-size: 42px;
-            }
-        }
-    </style>
 @endpush
 
 @section('content')
@@ -96,7 +22,7 @@
 @endsection
 <!-- ======================= breadcrumb end  ============================ -->
 
-<div class="templates-section mb-5" {{-- style=" background-image: url('{{ asset($row->meta_image) }}');" --}}>
+<div class="templates-section mb-5" style="background: url('{{ asset('assets/images/our-templates.jpg') }}') no-repeat center center">
     <div class="container">
         <div class="row justify-content-md-center align-items-center">
             <div class="col-12 col-md-11 col-lg-9 col-xl-8 position-relative z-3">
