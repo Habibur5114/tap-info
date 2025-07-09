@@ -67,19 +67,36 @@
                             <div class="mb-5 mb-lg-0">
                                 <div class="swiper mySwiper card_carousel">
                                     <div class="swiper-wrapper">
-                                        @foreach ($sliders as $key => $slider)
-                                            <div class="swiper-slide">
-                                                <div class="card text-center">
-                                                    <div class="dbc-video-wrapper swoosh">
-                                                        <video muted>
-                                                            <source src="{{ asset($slider->video) }}">
-                                                        </video>
-                                                    </div>
-                                                    <img src="{{ asset($slider->thumbnail) }}" class="img-fluid"
-                                                        alt="{{ $slider->title }}">
-                                                </div>
+                                        <div class="swiper-slide">
+                                            <div class="card text-center">
+                                                <img src="{{ asset('assets/images/slider/slider-1.jpg') }}" class="img-fluid" alt="Slider 1">
                                             </div>
-                                        @endforeach
+                                        </div>
+                                        <div class="swiper-slide">
+                                            <div class="card text-center">
+                                                <img src="{{ asset('assets/images/slider/slider-2.jpg') }}" class="img-fluid" alt="Slider 2">
+                                            </div>
+                                        </div>
+                                        <div class="swiper-slide">
+                                            <div class="card text-center">
+                                                <img src="{{ asset('assets/images/slider/slider-3.jpg') }}" class="img-fluid" alt="Slider 3">
+                                            </div>
+                                        </div>
+                                        <div class="swiper-slide">
+                                            <div class="card text-center">
+                                                <img src="{{ asset('assets/images/slider/slider-4.jpg') }}" class="img-fluid" alt="Slider 4">
+                                            </div>
+                                        </div>
+                                        <div class="swiper-slide">
+                                            <div class="card text-center">
+                                                <img src="{{ asset('assets/images/slider/slider-5.jpg') }}" class="img-fluid" alt="Slider 5">
+                                            </div>
+                                        </div>
+                                        <div class="swiper-slide">
+                                            <div class="card text-center">
+                                                <img src="{{ asset('assets/images/slider/slider-6.jpg') }}" class="img-fluid" alt="Slider 6">
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -97,7 +114,7 @@
                             <div class="row">
                                 <div class="col-lg-5"></div>
                                 <div class="col-lg-7 text-center text-lg-start">
-                                    <a href="#!" class="btn btn-primary mt-4 py-3"> View All Templates </a>
+                                    <a href="{{ route('frontend.templates') }}" class="btn btn-primary mt-4 py-3"> View All Templates </a>
                                 </div>
                             </div>
                         </div>
