@@ -85,7 +85,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="card mt-2 p-2" >Manage your vcard</div>
+                            <div class="card mt-2 p-2"> <a href="{{ route('user.card.cardSettings', $card->url_alias) }}">Manage your vcard</a> </div>
                         
                         </div>
                     @endforeach
