@@ -23,34 +23,8 @@
     <div class="content">
         <div class="container-fluid pt-5">
             <div class="row flex-column align-items-center">
-                <div class="col-lg-6 col-xl-4">
-                    <div class="card card-success card-outline">
-                        <div class="card-body box-profile">
-                            <a href="{{ route('user.setting') }}" class="position-absolute" style="right: 10px; top: 5px;"
-                                title="Edit">
-                                <i class="fa-solid fa-pen-to-square"></i>
-                            </a>
-                            <div class="text-center">
-                                <img class="profile-user-img img-fluid img-circle"
-                                    src="{{ getProfile(auth()->user()->image) }}" alt="{{ $user->name }}">
-                            </div>
-                            <h3 class="profile-username text-center">{{ $user->name }}</h3>
-                            <ul class="list-group list-group-unbordered mb-3">
-                                <li class="list-group-item">
-                                    <b>{{ __('main.email') }}</b> <a href="mailto:{{ $user->email }}"
-                                        class="float-right">{{ $user->email }}</a>
-                                </li>
-                                @if (!empty($user->phone))
-                                    <li class="list-group-item">
-                                        <b>{{ __('main.phone') }}</b> <a
-                                            href="tel:{{ $user->phone }}" class="float-right">{{ $user->phone }}</a>
-                                    </li>
-                                @endif
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-6 col-xl-4">
+               
+                <div class="col-lg-12 col-xl-12">
                     <div class="card">
                         <div class="card-header">
                             <h4 class="card-title">{{ __('main.subscription') }}</h4>
