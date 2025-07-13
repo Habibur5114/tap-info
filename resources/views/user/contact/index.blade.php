@@ -146,7 +146,7 @@
                                         {{-- <th>{{ __('main.job_title') }}</th> --}}
                                         {{-- <th>{{ __('main.company_name') }}</th> --}}
                                         {{-- <th>{{ __('main.message') }}</th> --}}
-                                        <th style="width:35%;">{{__('main.date_added')}}</th>
+                                        <th style="width:35%;">{{__('main.location')}}</th>
                                         <th style="width:8%;">{{__('main.actions')}}</th>
                                     </tr>
                                 </thead>
@@ -177,7 +177,7 @@
                                                     </div>
                                                 </a>
                                             </td>
-                                            <td><span>{{ date('M d, Y', strtotime($row->created_at)) }}</span></td>
+                                            <td><span>{{ $row->location }}</span></td>
                                             {{-- <td><a class="text-dark"
                                                     href="{{ route('user.contact.view', $row->id) }}">{{ $row->email }}</a>
                                             </td>
