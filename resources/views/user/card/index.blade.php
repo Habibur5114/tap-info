@@ -85,7 +85,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="card mt-1" >Manage your vcard</div>
+                            <div class="card mt-2 p-2" >Manage your vcard</div>
                         
                         </div>
                     @endforeach
