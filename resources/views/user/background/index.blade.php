@@ -100,7 +100,7 @@
         .upload-btn {
             display: inline-flex;
             align-items: center;
-            padding: 60px 70px;
+            padding: 10px;
             background-color: #fff;
             color: #000;
             border: none;
