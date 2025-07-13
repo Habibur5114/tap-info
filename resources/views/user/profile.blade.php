@@ -21,7 +21,7 @@
 @section('content')
     <!-- ======================= Profile start  ============================ -->
     <div class="content">
-        <div class="container-fluid pt-5">
+        <div class="container-fluid pt-3">
             <div class="row flex-column align-items-center">
                
                 <div class="col-lg-12 col-xl-12">

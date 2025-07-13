@@ -156,7 +156,7 @@ Route::middleware('setLanguage')->group(function () {
 
         Route::middleware(['forget.card.session', 'card_check'])->group(function () {
             Route::get('/', [UserDashboardController::class, 'index'])->name('dashboard');
-            Route::get('/profile', [UserDashboardController::class, 'profile'])->name('profile');
+            // Route::get('/profile', [UserDashboardController::class, 'profile'])->name('profile');
             Route::get('/setting', [UserDashboardController::class, 'setting'])->name('setting');
             Route::get('/user-delete/', [UserDashboardController::class, 'destroy'])->name('destroy');
             Route::get('/setting/integrations', [UserDashboardController::class, 'integrations'])->name('integrations');
