@@ -7,11 +7,11 @@
     <div class="content">
         <div class="container-fluid">
 
-            <div class="text-center pt-5">
+            <div class="d-none d-md-block d-lg-block text-center pt-3">
                 <h4 class="mb-0 fs-4 fw-bold text-muted">{{__('main.welcome_cards_page')}}</h4>
             </div>
 
-            <div class="grid_card pt-5">
+            <div class="grid_card pt-3">
                 <div
                     class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-3 row-cols-lg-3 row-cols-xl-5 d-flex justify-content-center">
                     @foreach ($cards as $card)
