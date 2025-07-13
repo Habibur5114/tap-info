@@ -177,6 +177,7 @@
                                                     </div>
                                                 </a>
                                             </td>
+                                            
                                             <td><span>{{ $row->location }}</span></td>
                                             {{-- <td><a class="text-dark"
                                                     href="{{ route('user.contact.view', $row->id) }}">{{ $row->email }}</a>
