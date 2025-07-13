@@ -64,7 +64,7 @@
             <div class="row">
                 <div class="col-12">
                     <div class="row mb-4">
-                        <div class="col-sm-4">
+                        <div class="col-4">
                             <div class="contact_card position-relative overflow-hidden" data-toggle="modal"
                                 data-target="#createContactModal">
                                 <div class="d-flex align-items-center">
@@ -77,7 +77,7 @@
                                             <path d="M12 5v14" />
                                         </svg>
                                     </div>
-                                    <div class="">
+                                    <div class="d-none d-md-block d-lg-block">
                                         <a href="javascript:void(0)">
                                             {{ __('main.create_contact') }}
                                         </a>
@@ -85,7 +85,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-sm-4">
+                        <div class="col-4">
                             <div class="contact_card" data-toggle="modal" data-target="#scanBusinessCardModal">
                                 <div class="d-flex align-items-center">
                                     <div class="mr-3">
@@ -102,7 +102,7 @@
                                             <path d="M7 16h6" />
                                         </svg>
                                     </div>
-                                    <div class="">
+                                    <div class="d-none d-md-block d-lg-block">
                                         <a href="javascript:void(0)">
                                             {{ __('main.scan_business_card') }}
                                         </a>
@@ -110,7 +110,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-sm-4">
+                        <div class="col-4">
                             <div class="contact_card">
                                 <div class="d-flex align-items-center">
                                     <div class="mr-3">
@@ -125,7 +125,7 @@
                                             <path d="m9 15 3 3 3-3" />
                                         </svg>
                                     </div>
-                                    <div class="">
+                                    <div class="d-none d-md-block d-lg-block">
                                         <a href="{{ route('user.contact.export') }}" class="stretched-link">
                                             {{ __('main.export_csv') }}
                                         </a>
