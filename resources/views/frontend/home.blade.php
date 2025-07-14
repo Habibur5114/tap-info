@@ -122,7 +122,7 @@
             </div>
         </div>
     @endif
-
+{{-- 
     @if ($partners && count($partners) > 0)
         <div class="reviews-section pt-5 pb-5">
             <div class="reviews_wrapper">
@@ -144,7 +144,7 @@
                 </div>
             </div>
         </div>
-    @endif
+    @endif --}}
 
     <div class="email_signatures pt-8 pb-8 position-relative overflow-hidden bg-white">
         <div class="container">
@@ -180,7 +180,6 @@
                 </div>
             </div>
         </div>
-
     </div>
 
     <div class="virtual_back position-relative pb-8 mb-5">
@@ -188,15 +187,11 @@
             <div class="row gy-4 gy-xl-0 d-flex justify-content-center">
                 <div class="col-xl-9">
                     <div class="d-lg-flex align-items-center mb-5">
-                        <div class="left_content mb-3 mb-lg-0">
+                        <div class="mb-3">
                             <h3>{{ $blog3->title ?? '' }}</h3>
                             <a href="{{ route('frontend.blogs.details', ['cat_slug' => $blog3->cat_slug, 'slug' => $blog3->slug]) }}">{{ __('Learn more') }}→</a>
                         </div>
-                        <div class="right_desc">
-                            <p>
-                                {!! $blog3->short_description ?? '' !!}
-                            </p>
-                        </div>
+                       
                     </div>
 
                     <div class="text-center">
