@@ -35,8 +35,7 @@
 
     </div>
 
-    @if ($partners && count($partners) > 0)
-        {{-- brand section --}}
+    {{-- @if ($partners && count($partners) > 0)
         <div class="our_partner pt-5 pb-8">
             <div class="container">
                 <div class="heading text-center pb-5">
@@ -57,7 +56,7 @@
                 </div>
             </div>
         </div>
-    @endif
+    @endif --}}
     @if ($sliders && count($sliders) > 0)
         <div class="about_sec mb-5 position-relative">
             <div class="container">
