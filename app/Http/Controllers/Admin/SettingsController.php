@@ -253,11 +253,11 @@ class SettingsController extends Controller
                 'config_value' => $request->timezone,
             ]);
             }
-            // if ($request->currency) {
-            // DB::table('config')->where('config_key', 'currency')->update([
-            //     'config_value' => $request->currency,
-            // ]);
-            // }
+            if ($request->currency) {
+            DB::table('config')->where('config_key', 'currency')->update([
+                'config_value' => $request->currency,
+            ]);
+            }
             if ($request->paypal_mode) {
             DB::table('config')->where('config_key', 'paypal_mode')->update([
                 'config_value' => $request->paypal_mode,
