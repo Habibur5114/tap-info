@@ -301,10 +301,10 @@
 <!-- ======================= shop details end  ============================ -->
 
 <!-- ======================= how it work start  ============================ -->
-<div class="how_it_work py-5 border-top border-bottom border-light-subtle">
+{{-- <div class="how_it_work py-5 border-top border-bottom border-light-subtle">
     <div class="container">
         <div class="section_heading mb-5 text-center">
-            <h4 class="title">How it Work</h4>
+            <h4 class="title">How it Work $$</h4>
         </div>
 
         <div class="row gy-4 text-center  mb-xl-5">
@@ -345,7 +345,7 @@
         </div>
 
     </div>
-</div>
+</div> --}}
 <!-- ======================= how it work end  ============================ -->
 
 @endsection
