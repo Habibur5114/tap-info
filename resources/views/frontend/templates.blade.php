@@ -39,6 +39,157 @@
                 <div class="col-lg-4 col-sm-6 mb-4">
                     <div class="template-card h-100 ">
                         <div class="card-img">
+                            <img src="{{ asset('assets/images/templates/make/vcard-01-CEO.png') }}" class="w-100 img-fluid">
+                        </div>
+                        <div class="card-body p-0 pt-3 mt-1">
+                            <h6 class="text-center">CEO</h6>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-6 mb-4">
+                    <div class="template-card h-100 ">
+                        <div class="card-img">
+                            <img src="{{ asset('assets/images/templates/make/vcard-02-school-teacher.png') }}" class="w-100 img-fluid">
+                        </div>
+                        <div class="card-body p-0 pt-3 mt-1">
+                            <h6 class="text-center">School Teacher</h6>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-6 mb-4">
+                    <div class="template-card h-100 ">
+                        <div class="card-img">
+                            <img src="{{ asset('assets/images/templates/make/vcard-04-UX-Designer.png') }}" class="w-100 img-fluid">
+                        </div>
+                        <div class="card-body p-0 pt-3 mt-1">
+                            <h6 class="text-center">UX Designer</h6>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-6 mb-4">
+                    <div class="template-card h-100 ">
+                        <div class="card-img">
+                            <img src="{{ asset('assets/images/templates/make/vcard-05-gym-trainer.png') }}" class="w-100 img-fluid">
+                        </div>
+                        <div class="card-body p-0 pt-3 mt-1">
+                            <h6 class="text-center">Gym Trainer</h6>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-6 mb-4">
+                    <div class="template-card h-100 ">
+                        <div class="card-img">
+                            <img src="{{ asset('assets/images/templates/make/vcard-06-law.png') }}" class="w-100 img-fluid">
+                        </div>
+                        <div class="card-body p-0 pt-3 mt-1">
+                            <h6 class="text-center">Law</h6>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-6 mb-4">
+                    <div class="template-card h-100 ">
+                        <div class="card-img">
+                            <img src="{{ asset('assets/images/templates/make/vcard-07-interior-designer.png') }}" class="w-100 img-fluid">
+                        </div>
+                        <div class="card-body p-0 pt-3 mt-1">
+                            <h6 class="text-center">Interior Designer</h6>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-6 mb-4">
+                    <div class="template-card h-100 ">
+                        <div class="card-img">
+                            <img src="{{ asset('assets/images/templates/make/vcard-08-handyman-incomplete.png') }}" class="w-100 img-fluid">
+                        </div>
+                        <div class="card-body p-0 pt-3 mt-1">
+                            <h6 class="text-center">Handyman</h6>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-6 mb-4">
+                    <div class="template-card h-100 ">
+                        <div class="card-img">
+                            <img src="{{ asset('assets/images/templates/make/vcard-09-developer.png') }}" class="w-100 img-fluid">
+                        </div>
+                        <div class="card-body p-0 pt-3 mt-1">
+                            <h6 class="text-center">Developer</h6>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-6 mb-4">
+                    <div class="template-card h-100 ">
+                        <div class="card-img">
+                            <img src="{{ asset('assets/images/templates/make/vcard-10-doctor.png') }}" class="w-100 img-fluid">
+                        </div>
+                        <div class="card-body p-0 pt-3 mt-1">
+                            <h6 class="text-center">Doctor</h6>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-6 mb-4">
+                    <div class="template-card h-100 ">
+                        <div class="card-img">
+                            <img src="{{ asset('assets/images/templates/make/vcard-11-MakeUpArtist.png') }}" class="w-100 img-fluid">
+                        </div>
+                        <div class="card-body p-0 pt-3 mt-1">
+                            <h6 class="text-center">Make Up Artist</h6>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-6 mb-4">
+                    <div class="template-card h-100 ">
+                        <div class="card-img">
+                            <img src="{{ asset('assets/images/templates/make/vcard-12-tourist-guide.png') }}" class="w-100 img-fluid">
+                        </div>
+                        <div class="card-body p-0 pt-3 mt-1">
+                            <h6 class="text-center">Tourist Guide</h6>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-6 mb-4">
+                    <div class="template-card h-100 ">
+                        <div class="card-img">
+                            <img src="{{ asset('assets/images/templates/make/vcard-13-restaurant.png') }}" class="w-100 img-fluid">
+                        </div>
+                        <div class="card-body p-0 pt-3 mt-1">
+                            <h6 class="text-center">Restaurant</h6>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-6 mb-4">
+                    <div class="template-card h-100 ">
+                        <div class="card-img">
+                            <img src="{{ asset('assets/images/templates/make/vcard-14-NGO.png') }}" class="w-100 img-fluid">
+                        </div>
+                        <div class="card-body p-0 pt-3 mt-1">
+                            <h6 class="text-center">NGO</h6>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-6 mb-4">
+                    <div class="template-card h-100 ">
+                        <div class="card-img">
+                            <img src="{{ asset('assets/images/templates/make/vcard-03-developer-robin-vai.png') }}" class="w-100 img-fluid">
+                        </div>
+                        <div class="card-body p-0 pt-3 mt-1">
+                            <h6 class="text-center">Developer</h6>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-6 mb-4">
+                    <div class="template-card h-100  ribbon-box position-relative ">
+                        <div class="card-img">
+                            <img src="{{ asset('assets/images/templates/make/vcard-15-photographer-incomplete.png') }}" class="w-100 img-fluid">
+                        </div>
+                        <div class="card-body p-0 pt-3 mt-1">
+                            <h6 class="text-center">Photographer</h6>
+                        </div>
+                    </div>
+                </div>
+
+                {{-- <div class="col-lg-4 col-sm-6 mb-4">
+                    <div class="template-card h-100 ">
+                        <div class="card-img">
                             <img src="{{ asset('assets/images/templates/vcard37.png') }}" class="w-100 img-fluid">
                         </div>
                         <div class="card-body p-0 pt-3 mt-1">
@@ -405,7 +556,7 @@
                             <h6 class="text-center">Simple Contact vCard</h6>
                         </div>
                     </div>
-                </div>
+                </div> --}}
             </div>
         </div>
     </div>
