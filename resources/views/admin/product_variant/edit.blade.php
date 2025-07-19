@@ -130,7 +130,7 @@
                                         <div class="col-md-6 col-xl-4">
                                             <div class="form-group">
                                                 <label for="image" class="form-lable">{{ __('main.image') }}<span
-                                                        class="text-danger">*</span></label>
+                                                        class="text-danger" style="font-size: 12px"> * (Recommended size : 600x500)</span></label>
                                                 <input type="file" name="image" class="form-control">
 
                                                 <img src="{{ asset($variant->image) }}" alt="" height="200"

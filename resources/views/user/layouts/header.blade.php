@@ -6,6 +6,7 @@
             left: 250px;
         }
     }
+
     @media (max-width:991px) {
 
         body:not(.sidebar-mini-md):not(.sidebar-mini-xs):not(.layout-top-nav) .content-wrapper,
@@ -22,7 +23,7 @@
             position: fixed;
             z-index: 99999;
             background: white;
-             /* opacity: 1; */
+            /* opacity: 1; */
             top: 10px;
             left: 250px;
         }
@@ -38,13 +39,24 @@
     <!-- Left navbar links -->
     <ul class="navbar-nav">
         <div>
-            <a class="toggle_bar"  id="pushmenu-button" href="#" role="button" id="toggleIcon">
+            {{-- <a class="toggle_bar" id="pushmenu-button" href="#" role="button" id="toggleIcon">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
                     class="lucide lucide-chevron-left">
                     <path d="m15 18-6-6 6-6" />
                 </svg>
+            </a> --}}
+
+            <a class="nav-link" id="pushmenu-button" href="#" role="button">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-align-justify">
+                    <path d="M3 12h18" />
+                    <path d="M3 18h18" />
+                    <path d="M3 6h18" />
+                </svg>
             </a>
+
         </div>
 
         {{-- <li class="nav-item d-none d-sm-inline-block">
@@ -52,15 +64,15 @@
                 <i class="fas fa-globe fa-2"></i>
             </a>
         </li> --}}
-        <li class="nav-item d-none d-sm-inline-block"><a href="javascript:void(0)"
-                class="nav-link">{{ $title ?? '' }}</a></li>
+        <li class="nav-item d-none d-sm-inline-block"><a href="javascript:void(0)" class="nav-link">{{ $title ?? ''
+                }}</a></li>
     </ul>
     <ul class="navbar-nav ml-auto d-flex align-items-center">
         @php
-            $lang_code = checkFrontLanguageSession() ?? geDefaultLanguage()->iso_code;
-            $languages = getAllLanguageWithFullData();
-            // Find the selected language from the collection
-            $selectedLanguage = $languages->firstWhere('iso_code', $lang_code);
+        $lang_code = checkFrontLanguageSession() ?? geDefaultLanguage()->iso_code;
+        $languages = getAllLanguageWithFullData();
+        // Find the selected language from the collection
+        $selectedLanguage = $languages->firstWhere('iso_code', $lang_code);
         @endphp
         <li class="nav-link">
             {{-- <div class="dropdown">
@@ -72,10 +84,10 @@
                 </a>
                 <ul class="dropdown-menu p-2 dropdown-menu-left" aria-labelledby="dropdownMenuLink">
                     @foreach (getAllLanguageWithFullData() as $key => $language)
-                        <li class="languageSelection m-2" data-prefix-value="{{ $language->iso_code }}">
-                            <img class="flag" src="{{ asset($language->icon) }}" alt="">
-                            <span style="cursor: pointer;">{{ $language->name }}</span>
-                        </li>
+                    <li class="languageSelection m-2" data-prefix-value="{{ $language->iso_code }}">
+                        <img class="flag" src="{{ asset($language->icon) }}" alt="">
+                        <span style="cursor: pointer;">{{ $language->name }}</span>
+                    </li>
                     @endforeach
                 </ul>
             </div> --}}
@@ -84,19 +96,20 @@
                     <img class="flag" src="{{ asset($selectedLanguage->icon) }}"
                         alt="{{ $lang_code == 'en' ? 'English' : ($lang_code == 'de' ? 'German' : 'German') }}">
                     {{-- {{ getLanguageByKey(checkFrontLanguageSession()) }} --}}
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
-                        fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                        stroke-linejoin="round" class="lucide lucide-chevron-down">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                        class="lucide lucide-chevron-down">
                         <path d="m6 9 6 6 6-6" />
                     </svg>
+
                 </button>
                 <div class="dropdown-menu dropdown-menu-right">
                     @foreach (getAllLanguageWithFullData() as $key => $language)
-                        <button type="button" class="languageSelection dropdown-item"
-                            data-prefix-value="{{ $language->iso_code }}">
-                            <img class="flag" src="{{ asset($language->icon) }}" alt="">
-                            <span style="cursor: pointer;">{{ $language->name }}</span>
-                        </button>
+                    <button type="button" class="languageSelection dropdown-item"
+                        data-prefix-value="{{ $language->iso_code }}">
+                        <img class="flag" src="{{ asset($language->icon) }}" alt="">
+                        <span style="cursor: pointer;">{{ $language->name }}</span>
+                    </button>
                     @endforeach
                 </div>
         </li>
@@ -106,8 +119,7 @@
             <div class="user_downdown d-flex align-items-center justify-content-between" data-toggle="dropdown">
                 <div class="d-flex align-items-center">
                     <div class="mr-0 mr-sm-3">
-                        <img src="{{ getProfile(auth()->user()->image) }}" class="rounded-pill" width="40"
-                            alt="">
+                        <img src="{{ getProfile(auth()->user()->image) }}" class="rounded-pill" width="40" alt="">
                     </div>
                     <div class="d-none d-sm-block">
                         <h6 class="m-0">{{ Auth::user()->name ?? '' }} {{ Auth::user()->last_name ?? '' }}</h6>
@@ -115,9 +127,9 @@
                     </div>
                 </div>
                 <div class="">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
-                        fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                        stroke-linejoin="round" class="lucide lucide-chevron-down">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                        class="lucide lucide-chevron-down">
                         <path d="m6 9 6 6 6-6" />
                     </svg>
                 </div>
@@ -125,9 +137,9 @@
             <div class="dropdown-menu dropdown-menu-right">
                 <a href="{{ route('user.setting') }}" class="dropdown-item mb-1 d-flex align-items-center">
                     <div class="icon mr-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
-                            fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                            stroke-linejoin="round" class="lucide lucide-user">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-user">
                             <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
                             <circle cx="12" cy="7" r="4" />
                         </svg>
@@ -137,9 +149,9 @@
 
                 <a href="{{ route('user.upgrade.plan') }}" class="dropdown-item mb-1 d-flex align-items-center">
                     <div class="icon mr-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                            fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                            stroke-linejoin="round" class="lucide lucide-boxes">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-boxes">
                             <path
                                 d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z" />
                             <path d="m7 16.5-4.74-2.85" />
@@ -160,16 +172,16 @@
                     <span>{{ __('main.subscription') }}</span>
                 </a>
 
-           
+
                 <a href="javascript:void(0)" class="border-top dropdown-item mt-1 d-flex align-items-center"
                     style="padding-bottom: 0px;"></a>
                 <a href="{{ route('logout') }}"
                     class="dropdown-item  d-flex align-items-center @yield('logout') text-danger"
                     onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
                     <div class="icon mr-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
-                            fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                            stroke-linejoin="round" class="lucide lucide-log-out">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-log-out">
                             <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
                             <polyline points="16 17 21 12 16 7" />
                             <line x1="21" x2="9" y1="12" y2="12" />
