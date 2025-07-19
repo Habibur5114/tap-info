@@ -75,22 +75,7 @@
         $selectedLanguage = $languages->firstWhere('iso_code', $lang_code);
         @endphp
         <li class="nav-link">
-            {{-- <div class="dropdown">
-                <a class="dropdown-toggle px-0 text-dark" href="#" role="button" id="dropdownMenuLink"
-                    data-toggle="dropdown" aria-expanded="false">
-                    <img class="flag" src="{{ asset($selectedLanguage->icon) }}"
-                        alt="{{ $lang_code == 'en' ? 'English' : ($lang_code == 'de' ? 'German' : 'German') }}">
-                    {{ getLanguageByKey(checkFrontLanguageSession()) }}
-                </a>
-                <ul class="dropdown-menu p-2 dropdown-menu-left" aria-labelledby="dropdownMenuLink">
-                    @foreach (getAllLanguageWithFullData() as $key => $language)
-                    <li class="languageSelection m-2" data-prefix-value="{{ $language->iso_code }}">
-                        <img class="flag" src="{{ asset($language->icon) }}" alt="">
-                        <span style="cursor: pointer;">{{ $language->name }}</span>
-                    </li>
-                    @endforeach
-                </ul>
-            </div> --}}
+
 
             <div class="btn-group d-none d-md-block">
                 <button type="button" class="bg-transparent border-0" data-toggle="dropdown" aria-expanded="false">
@@ -123,7 +108,7 @@
                     <div class="mr-0 mr-sm-3">
                         <img src="{{ getProfile(auth()->user()->image) }}" class="rounded-pill" width="40" alt="">
                     </div>
-                    <div class="d-none d-sm-block">
+                    <div class="">
                         <h6 class="m-0">{{ Auth::user()->name ?? '' }} {{ Auth::user()->last_name ?? '' }}</h6>
                         {{-- <span>{{ Auth::user()->email ?? '' }}</span> --}}
                     </div>
@@ -143,7 +128,7 @@
                 <div class="d-flex justify-content-center align-items-center mr-0 mr-sm-3">
                     <img src="{{ getProfile(auth()->user()->image) }}" class="rounded-pill" width="60" alt="">
                 </div>
-                <div class="d-none d-sm-block text-center mt-3 mb-2">
+                <div class=" text-center mt-3 mb-2">
                     <h6 class="m-0">{{ Auth::user()->name ?? '' }} {{ Auth::user()->last_name ?? '' }}</h6>
                     <span style="font-size: 13px" class="mt-1">{{ Auth::user()->email ?? '' }}</span>
                 </div>
