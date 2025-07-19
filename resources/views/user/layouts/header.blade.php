@@ -91,7 +91,8 @@
                     @endforeach
                 </ul>
             </div> --}}
-            <div class="btn-group">
+
+            <div class="btn-group d-none d-md-block">
                 <button type="button" class="bg-transparent border-0" data-toggle="dropdown" aria-expanded="false">
                     <img class="flag" src="{{ asset($selectedLanguage->icon) }}"
                         alt="{{ $lang_code == 'en' ? 'English' : ($lang_code == 'de' ? 'German' : 'German') }}">
@@ -112,6 +113,7 @@
                     </button>
                     @endforeach
                 </div>
+            </div>
         </li>
 
 
@@ -123,7 +125,7 @@
                     </div>
                     <div class="d-none d-sm-block">
                         <h6 class="m-0">{{ Auth::user()->name ?? '' }} {{ Auth::user()->last_name ?? '' }}</h6>
-                        <span>{{ Auth::user()->email ?? '' }}</span>
+                        {{-- <span>{{ Auth::user()->email ?? '' }}</span> --}}
                     </div>
                 </div>
                 <div class="">
@@ -134,7 +136,20 @@
                     </svg>
                 </div>
             </div>
+
+
             <div class="dropdown-menu dropdown-menu-right">
+
+                <div class="d-flex justify-content-center align-items-center mr-0 mr-sm-3">
+                    <img src="{{ getProfile(auth()->user()->image) }}" class="rounded-pill" width="60" alt="">
+                </div>
+                <div class="d-none d-sm-block text-center mt-3 mb-2">
+                    <h6 class="m-0">{{ Auth::user()->name ?? '' }} {{ Auth::user()->last_name ?? '' }}</h6>
+                    <span style="font-size: 13px" class="mt-1">{{ Auth::user()->email ?? '' }}</span>
+                </div>
+                <hr>
+
+
                 <a href="{{ route('user.setting') }}" class="dropdown-item mb-1 d-flex align-items-center">
                     <div class="icon mr-2">
                         <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"

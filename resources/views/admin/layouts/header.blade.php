@@ -7,6 +7,7 @@
             left: 250px;
         }
     }
+
     @media (max-width:991px) {
 
         body:not(.sidebar-mini-md):not(.sidebar-mini-xs):not(.layout-top-nav) .content-wrapper,
@@ -80,11 +81,11 @@
     <ul class="navbar-nav ml-auto">
 
         @php
-            $lang_code = checkFrontLanguageSession() ?? geDefaultLanguage()->iso_code;
-            $languages = getAllLanguageWithFullData();
-            // Find the selected language from the collection
-            $selectedLanguage = $languages->firstWhere('iso_code', $lang_code) ?? $languages->first();
-            // dd($lang_code);
+        $lang_code = checkFrontLanguageSession() ?? geDefaultLanguage()->iso_code;
+        $languages = getAllLanguageWithFullData();
+        // Find the selected language from the collection
+        $selectedLanguage = $languages->firstWhere('iso_code', $lang_code) ?? $languages->first();
+        // dd($lang_code);
         @endphp
         <li class="nav-link">
             <div class="dropdown">
@@ -97,22 +98,45 @@
                 </a>
                 <ul class="dropdown-menu p-2" aria-labelledby="dropdownMenuLink">
                     @foreach (getAllLanguageWithFullData() as $key => $language)
-                        <li class="languageSelection m-2" data-prefix-value="{{ $language->iso_code }}">
-                            <img class="flag" src="{{ asset($language->icon) }}" alt="No Image">
-                            <span style="cursor: pointer;">{{ $language->name }}</span>
-                        </li>
+                    <li class="languageSelection m-2" data-prefix-value="{{ $language->iso_code }}">
+                        <img class="flag" src="{{ asset($language->icon) }}" alt="No Image">
+                        <span style="cursor: pointer;">{{ $language->name }}</span>
+                    </li>
                     @endforeach
                 </ul>
             </div>
         </li>
         <li class="nav-item dropdown">
             <a class="nav-link" data-toggle="dropdown" href="#">
-                <span class="image">
+                <span class="image ">
                     <img src="{{ getProfile(Auth::user()->image) }}" alt="{{ auth::user()->name }}"
-                        class="rounded shadow-sm" width="30">
+                        class="rounded-pill shadow-sm" width="30">
+                    {{ Auth::guard('admin')->user()->name ?? '' }}
                 </span>
+
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-chevron-down">
+                    <path d="m6 9 6 6 6-6" />
+                </svg>
             </a>
-            <div class="dropdown-menu dropdown-menu-md dropdown-menu-right">
+
+
+
+            <div class="dropdown-menu dropdown-menu-md dropdown-menu-right" style="width:260px">
+
+                <div class="text-center">
+                    <span class="image">
+                        <img src="{{ getProfile(Auth::user()->image) }}" alt="{{ Auth::user()->name }}"
+                            class="rounded-pill shadow-sm" width="50">
+                    </span>
+                </div>
+
+
+                <h6 class="text-center mt-2">{{ Auth::guard('admin')->user()->name ?? '' }}</h6>
+                <h6 class="text-center " style="font-size: 13px">{{ Auth::guard('admin')->user()->email ?? '' }}</h6>
+
+                  <hr>
                 <a href="{{ route('admin.profile') }}" class="dropdown-item"><i class="fa fa-user"></i>
                     {{ __('main.profile') }}</a>
                 <div class="dropdown-divider"></div>
