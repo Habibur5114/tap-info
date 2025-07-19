@@ -135,9 +135,9 @@
                 <li>
                     <a href="{{ route('user.product') }}" class="nav-link d-flex align-items-center @yield('product')">
                         <div class="icon mr-2">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                                stroke-linecap="round" stroke-linejoin="round"
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round"
                                 class="icon icon-tabler icons-tabler-outline icon-tabler-brand-producthunt">
                                 <path stroke="none" d="M0 0h24v24H0z" fill="none" />
                                 <path d="M10 16v-8h2.5a2.5 2.5 0 1 1 0 5h-2.5" />
@@ -151,9 +151,9 @@
                     <a href="#" onclick="showComingSoon(event)"
                         class="nav-link d-flex align-items-center @yield('affiliations')">
                         <div class="icon mr-2">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                                stroke-linecap="round" stroke-linejoin="round">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round">
                                 <path d="M11 12h2a2 2 0 1 0 0-4h-2" />
                                 <path d="M12 11v2a2 2 0 1 1-4 0v-2" />
                                 <path d="M3 12h18" />
@@ -161,6 +161,39 @@
                         </div>
                         <span>{{ __('main.affiliations') }}</span>
                     </a>
+                </li>
+
+                <li>
+                    @php
+                    $lang_code = checkFrontLanguageSession() ?? geDefaultLanguage()->iso_code;
+                    $languages = getAllLanguageWithFullData();
+                    // Find the selected language from the collection
+                    $selectedLanguage = $languages->firstWhere('iso_code', $lang_code);
+                    @endphp
+                    <div class="btn-group">
+                        <button type="button" class="bg-transparent border-0 " style="margin-left: 15px"
+                            data-toggle="dropdown" aria-expanded="false">
+                            <img class="flag" style="width:15px; margin-right:5px;"
+                                src="{{ asset($selectedLanguage->icon) }}"
+                                alt="{{ $lang_code == 'en' ? 'English' : ($lang_code == 'de' ? 'German' : 'German') }}">
+                            {{ getLanguageByKey(checkFrontLanguageSession()) }}
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" style="margin-left: 205px" height="20"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down">
+                                <path d="m6 9 6 6 6-6" />
+                            </svg>
+
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-right">
+                            @foreach (getAllLanguageWithFullData() as $key => $language)
+                            <button type="button" class="languageSelection dropdown-item"
+                                data-prefix-value="{{ $language->iso_code }}">
+                                <img class="flag" src="{{ asset($language->icon) }}" alt="">
+                                <span style="cursor: pointer;">{{ $language->name }}</span>
+                            </button>
+                            @endforeach
+                        </div>
+                    </div>
                 </li>
 
             </ul>
@@ -191,9 +224,9 @@
                     <p>{{ auth()->user()->address }}</p>
                     <div class="qr_code mb-4">
                         @php
-                            $card = \App\Models\Card::with('vcardSocials')
-                                ->where('user_id', auth()->user()->id)
-                                ->first();
+                        $card = \App\Models\Card::with('vcardSocials')
+                        ->where('user_id', auth()->user()->id)
+                        ->first();
                         @endphp
                         <img id="qr"
                             src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data={{ config('app.url') }}/{{ $card->url_alias ?? null }}"
@@ -205,8 +238,8 @@
                                 <a href="javascript:void(0)" class="smsShareCustom  d-flex  align-items-center">
                                     <div class="mr-2">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
-                                            viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                            stroke-linecap="round" stroke-linejoin="round"
                                             class="lucide lucide-message-circle">
                                             <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
                                         </svg>
@@ -218,9 +251,8 @@
                                 <a href="javascript:void(0)" class="d-flex align-items-center emailShareCustom">
                                     <div class="mr-2">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
-                                            viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                                            class="lucide lucide-mail">
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail">
                                             <rect width="20" height="16" x="2" y="4" rx="2" />
                                             <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
                                         </svg>
@@ -234,8 +266,8 @@
                                     class="d-flex align-items-center mt-3">
                                     <div class="mr-2">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
-                                            viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                            stroke-linecap="round" stroke-linejoin="round"
                                             class="lucide lucide-download">
                                             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                                             <polyline points="7 10 12 15 17 10" />
@@ -250,8 +282,8 @@
                                 <a href="javascript:void(0)" class="d-flex align-items-center copyLink">
                                     <div class="mr-2">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
-                                            viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                            stroke-linecap="round" stroke-linejoin="round"
                                             class="lucide lucide-scan-qr-code">
                                             <path d="M17 12v4a1 1 0 0 1-1 1h-4" />
                                             <path d="M17 3h2a2 2 0 0 1 2 2v2" />
@@ -275,9 +307,9 @@
                 <div class="sms_share" style="display: none">
                     <div class="text-center">
                         <div class="icon mb-3">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50"
-                                viewBox="0 0 24 24" fill="none" stroke="#8A2BE2" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-circle">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24"
+                                fill="none" stroke="#8A2BE2" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-message-circle">
                                 <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
                             </svg>
                         </div>
@@ -288,8 +320,7 @@
                     </div>
                     <form action="#" method="post">
                         <div class="form-group">
-                            <input type="text" name="name" id="name" required class="form-control"
-                                placeholder="Name">
+                            <input type="text" name="name" id="name" required class="form-control" placeholder="Name">
                         </div>
                         <div class="form-group">
                             <input type="text" name="number" id="number" required class="form-control"
@@ -305,9 +336,9 @@
                 <div class="email_share" style="display: none">
                     <div class="text-center">
                         <div class="icon mb-3">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50"
-                                viewBox="0 0 24 24" fill="none" stroke="#8A2BE2" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24"
+                                fill="none" stroke="#8A2BE2" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-mail">
                                 <rect width="20" height="16" x="2" y="4" rx="2" />
                                 <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
                             </svg>
@@ -319,8 +350,7 @@
                     </div>
                     <form action="#" method="post">
                         <div class="form-group">
-                            <input type="text" name="name" id="name" required class="form-control"
-                                placeholder="Name">
+                            <input type="text" name="name" id="name" required class="form-control" placeholder="Name">
                         </div>
                         <div class="form-group">
                             <input type="email" name="email" id="email" required class="form-control"
