@@ -378,7 +378,7 @@
                     <li class="nav-item">
                         <a href="{{ route('admin.plan.index') }}" active class="nav-link @yield('plan')">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                            fill="none" stroke="currentColor" stroke-width="1.5" 
+                            fill="none" stroke="currentColor" stroke-width="1.5"
                                 stroke-linecap="round" stroke-linejoin="round" class="nav-icon lucide lucide-boxes">
                                 <path
                                     d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z" />
@@ -453,7 +453,7 @@
                     </a>
                 </li>
 
-                <li class="nav-item">
+                {{-- <li class="nav-item">
                     <a href="{{ route('admin.partner.index') }}" class="nav-link  @yield('brand')">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
@@ -467,7 +467,7 @@
                         </svg>
                         <p>{{ __('main.partners') }}</p>
                     </a>
-                </li>
+                </li> --}}
                 <li class="nav-item">
                     <a href="{{ route('admin.customer-review.index') }}" class="nav-link @yield('testimonial')"
                         title="">

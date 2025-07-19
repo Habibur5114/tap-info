@@ -28,7 +28,7 @@
                                     <thead>
                                         <tr>
                                             <th>{{ __('main.sl') }}</th>
-                                            <th>{{ __('main.name') }}</th>
+                                            <th style="text-align: left;">{{ __('main.name') }}</th>
                                             <th>{{ __('main.category_name') }}</th>
                                             <th>{{ __('main.price') }}</th>
                                             <th>{{ __('main.order_no') }}</th>
@@ -41,7 +41,7 @@
                                         @foreach ($products as $key => $row)
                                             <tr>
                                                 <td>{{ $key + 1 }}</td>
-                                                <td>
+                                                <td style="text-align: left;">
                                                     {{ $row->name }}
                                                 </td>
                                                 <td>{{ $row->category->name }}</td>
