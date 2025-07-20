@@ -137,7 +137,8 @@
                 <h6 class="text-center " style="font-size: 13px">{{ Auth::guard('admin')->user()->email ?? '' }}</h6>
 
                   <hr>
-                <a href="{{ route('admin.profile') }}" class="dropdown-item"><i class="fa fa-user"></i>
+                <a href="{{ route('admin.profile') }}" class="dropdown-item"><i class="fa fa-user" style="color: green;"></i>
+
                     {{ __('main.profile') }}</a>
                 <div class="dropdown-divider"></div>
                 <a href="{{ route('logout') }}" class="dropdown-item text-danger"
