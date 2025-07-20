@@ -73,7 +73,7 @@ $currentPlanId = auth()->user()->current_pan_id;
                 </div>
             </div>
         </div>
-        
+      
 
         {{-- <div class="row gy-4 gy-lg-0">
             @foreach ($plans as $plan)
