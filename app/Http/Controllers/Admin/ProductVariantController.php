@@ -12,11 +12,12 @@ use Illuminate\Http\Request;
 
 class ProductVariantController extends Controller
 {
-    public function index($p_id)
+    public function index($p_id )
     {
         $data['title'] = __('main.product_variant');
         $data['productColors'] = ProductColors::where('product_id', $p_id)->orderBy('order_id','asc')->get();
         $data['product_id'] = $p_id;
+        $data['product'] = Products::findOrFail($p_id);
         return view('admin.product_variant.index', $data);
     }
 
@@ -71,15 +72,20 @@ class ProductVariantController extends Controller
         return redirect()->route('admin.product-variant.index', $request->product_id);
     }
 
-    public function edit($id)
-    {
-        $data['title'] = __('main.edit_product_variant');
-        $data['variant'] = ProductColors::find($id);
-        return view('admin.product_variant.edit', $data);
-    }
+  public function edit($id)
+{
+    $data['title'] = __('main.edit_product_variant');
+    $data['variant'] = ProductColors::findOrFail($id); 
+    $data['product'] = Products::findOrFail($data['variant']->product_id);
+
+    return view('admin.product_variant.edit', $data);
+}
+
 
     public function update(Request $request, $id)
     {
+
+        // dd($request->all());
         $request->validate([
             'name' => 'required',
             'name' => 'required',
@@ -90,7 +96,7 @@ class ProductVariantController extends Controller
 
         try {
             $variant                   = ProductColors::find($id);
-            $variant->name             = $request->name;
+            $variant->name             = $request->name;;
             $variant->extra_price      = $request->extra_price;
             $variant->stock_qty        = $request->stock_qty;
             $variant->color_code       = $request->color_code;

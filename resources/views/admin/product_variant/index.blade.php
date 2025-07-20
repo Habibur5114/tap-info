@@ -14,7 +14,10 @@
                                 <div class="d-flex align-items-center justify-content-between">
                                     <div class="">
                                         <h4 class="card-title">{{ $title }}</h4>
+                                       <h4 class="card-title mt-1">Product Name : <b>{{ $product->name }}</b></h4>
                                     </div>
+
+                                    
                                     <div class="">
                                         <a href="{{ route('admin.product-variant.create', $product_id) }}"
                                             class="btn btn-sm btn-primary">{{ __('main.add_new') }}</a>
@@ -49,6 +52,7 @@
                                                 <td>
                                                     {{ $row->name }}
                                                 </td>
+                                            
                                                 <td><span class="pl-2">{{ $row->color_code }}</span></td>
                                                 <td><span class="pl-2">{{ $row->stock_qty }}</span></td>
                                                 <td><span class="pl-2">{{getCurrencySymbol()}} {{ number_format($row->extra_price, 2) }}</span></td>

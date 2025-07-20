@@ -70,6 +70,7 @@ return [
     'manage' => 'Manage',
     'update_user' => 'Update user',
     'name' => 'Name',
+    'Product_name' => 'Product Name',
     'email' => 'Email',
     'phone' => 'Phone',
     'plan' => 'Plan',
@@ -82,8 +83,10 @@ return [
     'or_continue_with' => 'or continue with',
     'Submit' => 'Submit',
     'Password' => 'Password',
+    'verify_password' => 'Verify Password',
     'Enter_your_email' => 'Enter your email',
     'Sign_up' => 'Sign up',
+    'phone' => 'Phone',
     'Dont_have_an_account?' => 'Don\'t have an account?',
     'Log_in_to_your_account' => 'Log in to your account',
     'Create an account to get started!' => 'Create an account to get started!',
@@ -1036,7 +1039,7 @@ return [
         'share' => 'Digital Wallets',
     ],
     'varients_created' => 'Varients Created',
- 
+
 
 
 
