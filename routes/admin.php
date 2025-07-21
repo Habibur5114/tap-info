@@ -57,6 +57,7 @@ use App\Http\Controllers\SliderController;
 
 
 
+
 //====================Admin Authentication=========================
 
 Route::middleware('setLanguage')->group(function () {
