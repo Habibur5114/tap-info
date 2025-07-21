@@ -20,6 +20,7 @@
 @endpush
 @section('content')
  <div>
+    {{--  new image   --}}
     <img src="https://taponlink.com/assets/images/templates/make/vcard-01-CEO.png" />
  </div>
 @endsection
