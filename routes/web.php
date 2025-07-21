@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Artisan;
 use App\Http\Controllers\CartController;
 
+use App\Http\Controllers\CardPreviewController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ShopController;
 use App\Http\Controllers\APassController;
@@ -332,6 +333,8 @@ Route::post('/card/increment-contact-saves/{id}', [CardController::class, 'incre
 
 
 Route::middleware('setCardLanguage')->group(function () {
+    Route::get('/cards/{card_url}', [CardPreviewController::class, 'card1'])->name('card1');
+
     Route::get('/{card_url}', [HomeController::class, 'getPreview'])->name('card.preview');
     Route::get('/product-preview/{id}/{slug?}', [HomeController::class, 'getProductPreview'])->name('card.product.preview');
 });
