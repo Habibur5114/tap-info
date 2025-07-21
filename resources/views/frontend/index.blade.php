@@ -53,7 +53,7 @@
                                 @endif
                             </h4>
                             {{-- <h4 class="subtitle mb-5">{{ __('messages.home.quick_convenient_customizable') }}</h4> --}}
-                            <a href="{{route('login')}}" class="btn btn-primary">{{ __('messages.common.create_your_card') }}</a>
+                            <a href="{{route('login')}}" class="btn btn-primary">{{ __('main.create_your_card') }}</a>
                         </div>
                     </div>
                     <div class="col-lg-5">
@@ -211,7 +211,7 @@
                                 @endif
                             </p>
                             <a href="{{route('frontend.about')}}" class="btn btn-primary rounded mt-3">
-                                {{ __('messages.common.more_details') }}
+                                {{ __('main.more_details') }}
                                 <i class="fa fa-arrow-right"></i>
                             </a>
                         </div>
@@ -225,7 +225,7 @@
         <div class="pricing-section pt-8 pb-5 bg-body-tertiary">
             <div class="container">
                 <div class="section-header text-center pb-5">
-                    {{-- <h3 class="title mb-4">{{ __('messages.common.pricing') }}</h3> --}}
+                    {{-- <h3 class="title mb-4">{{ __('main.pricing') }}</h3> --}}
                     <h3 class="title mb-4">
                         @if ($localLanguage == 'en')
                             {{$homeContent->col15_en}}
@@ -250,7 +250,7 @@
                                 <div class="card-body p-5">
                                     <div class="text-center">
                                         <h4 class="mb-4">
-                                            @if ($localLanguage == 'en') 
+                                            @if ($localLanguage == 'en')
                                                 {{$row->name}}
                                             @elseif($localLanguage == 'de')
                                                 {{$row->name_de}}
@@ -264,7 +264,7 @@
                                     </div>
                                     <ul class="fa-ul pricing-list mt-4">
                                         @foreach ($row->features as $feature)
-                                            @if ($localLanguage == 'en') 
+                                            @if ($localLanguage == 'en')
                                                 <li>{{$feature->feature_name}}</li>
                                             @elseif($localLanguage == 'de')
                                                 <li>{{$feature->feature_name_de}}</li>

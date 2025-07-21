@@ -5,14 +5,15 @@
     {{ $title ?? '' }}
 @endsection
 @push('style')
-    <link href="{{ asset('assets/css/croppie.css') }}" rel="stylesheet"/>
-    <link href="{{ asset('assets/adminlte/css/custom.css') }}" rel="stylesheet"/>
+    <link href="{{ asset('assets/css/croppie.css') }}" rel="stylesheet" />
+    {{-- <link href="{{ asset('assets/adminlte/css/custom.css') }}" rel="stylesheet" /> --}}
     <style>
         body {
             background: #fff !important;
         }
 
-        .btn-group-sm > .btn, .btn-sm {
+        .btn-group-sm>.btn,
+        .btn-sm {
             padding: .25rem .5rem !important;
             font-size: .875rem !important;
         }
@@ -27,252 +28,230 @@
             }
         }
 
-        @media only screen and (max-device-width: 480px) {
-        }
+        @media only screen and (max-device-width: 480px) {}
     </style>
 @endpush
 @section('content')
     <div class="content-wrapper">
-        <div class="content-header">
-            <div class="container-fluid">
-                <div class="row mb-2">
-                    <div class="col-sm-6">
-                        <h1 class="m-0">{{ $title ?? 'Cards' }}</h1>
-                    </div>
-                    <div class="col-sm-6">
-                        <ol class="breadcrumb float-sm-right">
-                            <li class="breadcrumb-item"><a
-                                    href="{{ route('admin.dashboard') }}">{{__('messages.common.dashboard')}}</a></li>
-                            <li class="breadcrumb-item active">{{$title}}</li>
-                        </ol>
-                    </div>
-                </div>
-            </div>
-        </div>
 
         <div class="content">
-            <div class="container-fluid">
+            <div class="container-fluid pt-3">
                 <div class="row">
-                    <div class="col-12 col-xl-8">
+                    <div class="col-12 col-xl-12">
                         <div class="card">
                             <div class="card-header">
 
                                 <div class="d-flex align-items-center justify-content-between">
                                     <div class="">
-                                        <h4 class="card-title">{{__('messages.common.edit_card')}}</h4>
+                                        <h4 class="card-title">{{ __('main.edit_card') }}</h4>
                                     </div>
                                     <div class="">
-                                        <a href="{{route('admin.card.index')}}" class="btn btn-sm btn-primary">Back</a>
+                                        <a href="{{ route('admin.card.index') }}" class="btn btn-sm btn-primary">{{__('main.back')}}</a>
                                     </div>
                                 </div>
 
-
                             </div>
                             <div class="card-body">
-                                <form action="{{route('admin.card.update', $card->id)}}" method="post"
-                                      enctype="multipart/form-data">
+                                <form action="{{ route('admin.card.update', $card->id) }}" method="post"
+                                    enctype="multipart/form-data">
                                     @csrf
                                     <input type="hidden" id="card_id" value="{{ $card->id }}">
                                     <input id="upload_image_url" name="upload_image_url" type="hidden"
-                                           value="{{ route('admin.card.upload.image') }}"/>
+                                        value="{{ route('admin.card.upload.image') }}" />
                                     <input id="upload_cover_url" name="upload_cover_url" type="hidden"
-                                           value="{{ route('admin.card.upload.cover') }}"/>
-                                    <p><strong>{{__('messages.card.basic_info')}}</strong></p>
+                                        value="{{ route('admin.card.upload.cover') }}" />
+                                    <p><strong>{{ __('main.basic_info') }}</strong></p>
+
                                     <hr>
                                     <div class="row">
                                         <div class="col-md-6">
                                             <div class="form-group">
                                                 <label for=""
-                                                       class="form-label">{{__('messages.card.cover_image')}}</label>
+                                                    class="form-label">{{ __('main.cover_image') }}</label><br>
+                                                <img src="{{ asset($card->cover_image) }}" height="100px" alt="">
                                                 <input type="file" name="cover_image" id="upload_cover"
-                                                       class="form-control">
+                                                    class="form-control">
                                                 <input type="hidden" name="cover_image_path" id="cover_image_path"
-                                                       value="{{$card->cover_image}}">
+                                                    value="{{ $card->cover_image }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="form-group">
                                                 <label for=""
-                                                       class="form-label">{{__('messages.card.profile_image')}}</label>
+                                                    class="form-label">{{ __('main.profile_image') }}</label><br>
+                                                <img src="{{ asset($card->profile_image) }}" height="100px" alt="">
                                                 <input type="file" name="profile_image" id="upload_image"
-                                                       class="form-control">
+                                                    class="form-control">
                                                 <input type="hidden" name="profile_image_path" id="profile_image_path"
-                                                       value="{{$card->profile_image}}">
+                                                    value="{{ $card->profile_image }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="form-group">
-                                                <label for="" class="form-label">{{__('messages.common.first_name')}}
-                                                    <span
+                                                <label for="" class="form-label">{{ __('main.first_name') }}
+                                                    <span class="text-danger">*</span></label>
+                                                <input type="text" name="first_name" value="{{ $card->first_name }}"
+                                                    class="form-control cin preview_name" data-preview="preview_name"
+                                                    data-concat="preview_name" placeholder="{{ __('main.first_name') }}"
+                                                    required>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="" class="form-label">{{ __('main.last_name') }}
+                                                    <span class="text-danger">*</span></label>
+                                                <input type="text" name="last_name" value="{{ $card->last_name }}"
+                                                    class="form-control cin preview_name" data-preview="preview_name"
+                                                    data-concat="preview_name" placeholder="{{ __('main.last_name') }}"
+                                                    required>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="" class="form-label">{{ __('main.email') }} <span
                                                         class="text-danger">*</span></label>
-                                                <input type="text" name="first_name" value="{{$card->first_name}}"
-                                                       class="form-control cin preview_name" data-preview="preview_name"
-                                                       data-concat="preview_name"
-                                                       placeholder="{{__('messages.common.first_name')}}" required>
+                                                <input type="email" name="email" value="{{ $card->email }}"
+                                                    class="form-control cin preview_email" data-preview="preview_email"
+                                                    placeholder="{{ __('main.email') }}" required>
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="form-group">
-                                                <label for="" class="form-label">{{__('messages.common.last_name')}}
-                                                    <span
+                                                <label for="" class="form-label">{{ __('main.phone') }} <span
                                                         class="text-danger">*</span></label>
-                                                <input type="text" name="last_name" value="{{$card->last_name}}"
-                                                       class="form-control cin preview_name" data-preview="preview_name"
-                                                       data-concat="preview_name"
-                                                       placeholder="{{__('messages.common.last_name')}}" required>
+                                                <input type="tel" name="phone" value="{{ $card->phone }}"
+                                                    class="form-control cin preview_phone" data-preview="preview_phone"
+                                                    placeholder="{{ __('main.phone') }}"
+                                                    oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');"
+                                                    required>
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="form-group">
-                                                <label for="" class="form-label">{{__('messages.common.email')}} <span
+                                                <label for="" class="form-label">{{ __('main.designation') }}
+                                                    <span class="text-danger">*</span></label>
+                                                <input type="text" name="designation" value="{{ $card->job_title }}"
+                                                    class="form-control cin preview_designation"
+                                                    data-preview="preview_designation"
+                                                    placeholder="{{ __('main.designation') }}" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="" class="form-label">{{ __('main.Company') }}
+                                                    <span class="text-danger">*</span></label>
+                                                <input type="text" name="company_name" value="{{ $card->company }}"
+                                                    class="form-control cin preview_company"
+                                                    data-preview="preview_company" placeholder="{{ __('main.Company') }}"
+                                                    required>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="" class="form-label">{{ __('main.address') }} <span
                                                         class="text-danger">*</span></label>
-                                                <input type="email" name="email" value="{{$card->email}}"
-                                                       class="form-control cin preview_email"
-                                                       data-preview="preview_email"
-                                                       placeholder="{{__('messages.common.email')}}" required>
+                                                <input type="text" name="address" value="{{ $card->location }}"
+                                                    class="form-control cin preview_address"
+                                                    data-preview="preview_address" placeholder="{{ __('main.address') }}"
+                                                    required>
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="form-group">
-                                                <label for="" class="form-label">{{__('messages.common.phone')}} <span
-                                                        class="text-danger">*</span></label>
-                                                <input type="tel" name="phone" value="{{$card->phone}}"
-                                                       class="form-control cin preview_phone"
-                                                       data-preview="preview_phone"
-                                                       placeholder="{{__('messages.common.phone')}}"
-                                                       oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');"
-                                                       required>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-                                                <label for="" class="form-label">{{__('messages.common.designation')}}
-                                                    <span
-                                                        class="text-danger">*</span></label>
-                                                <input type="text" name="designation" value="{{$card->job_title}}"
-                                                       class="form-control cin preview_designation"
-                                                       data-preview="preview_designation"
-                                                       placeholder="{{__('messages.common.designation')}}" required>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-                                                <label for="" class="form-label">{{__('messages.common.company_name')}}
-                                                    <span
-                                                        class="text-danger">*</span></label>
-                                                <input type="text" name="company_name" value="{{$card->company}}"
-                                                       class="form-control cin preview_company"
-                                                       data-preview="preview_company"
-                                                       placeholder="{{__('messages.common.company_name')}}" required>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-                                                <label for="" class="form-label">{{__('messages.common.address')}} <span
-                                                        class="text-danger">*</span></label>
-                                                <input type="text" name="address" value="{{$card->location}}"
-                                                       class="form-control cin preview_address"
-                                                       data-preview="preview_address"
-                                                       placeholder="{{__('messages.common.address')}}" required>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-                                                <label for=""
-                                                       class="form-label">{{__('messages.common.website')}}</label>
-                                                <input type="url" name="website" value="{{$card->icons->website}}"
-                                                       class="form-control cin preview_website icon_in"
-                                                       data-preview="preview_website"
-                                                       placeholder="{{__('messages.common.website')}}"
-                                                       data-icon="website">
+                                                <label for="" class="form-label">{{ __('main.website') }}</label>
+                                                <input type="url" name="website"
+                                                    value="{{ $card->icons->website ?? '' }}"
+                                                    class="form-control cin preview_website icon_in"
+                                                    data-preview="preview_website" placeholder="{{ __('main.website') }}"
+                                                    data-icon="website">
                                             </div>
                                         </div>
 
                                         <div class="col-12">
                                             <hr>
-                                            <p><strong>{{__('messages.card.social_media')}}</strong></p>
+                                            <p><strong>{{ __('main.social_media') }}</strong></p>
                                         </div>
 
                                         <div class="col-md-6 mb-2">
-                                            <label for="facebook"
-                                                   class="form-label">{{__('messages.card.facebook')}}</label>
-                                            <input type="url" name="facebook" value="{{$card->icons->facebook}}"
-                                                   placeholder="ex: https://www.facebook.com/venmeo.de"
-                                                   class="form-control icon_in" data-icon="facebook">
+                                            <label for="facebook" class="form-label">{{ __('main.facebook') }}</label>
+                                            <input type="url" name="facebook"
+                                                value="{{ $card->icons->facebook ?? '' }}"
+                                                placeholder="ex: https://www.facebook.com/venmeo.de"
+                                                class="form-control icon_in" data-icon="facebook">
                                         </div>
                                         <div class="col-md-6 mb-2">
-                                            <label for="twitter"
-                                                   class="form-label">{{__('messages.card.twitter')}}</label>
-                                            <input type="url" name="twitter" value="{{$card->icons->twitter}}"
-                                                   placeholder="ex: https://www.twitter.com/venmeo.de"
-                                                   class="form-control icon_in" data-icon="twitter">
+                                            <label for="twitter" class="form-label">{{ __('main.twitter') }}</label>
+                                            <input type="url" name="twitter"
+                                                value="{{ $card->icons->twitter ?? '' }}"
+                                                placeholder="ex: https://www.twitter.com/venmeo.de"
+                                                class="form-control icon_in" data-icon="twitter">
                                         </div>
                                         <div class="col-md-6 mb-2">
-                                            <label for="linkedin"
-                                                   class="form-label">{{__('messages.card.linkedin')}}</label>
-                                            <input type="url" name="linkedin" value="{{$card->icons->linkedin}}"
-                                                   placeholder="ex: https://www.linkedin.com/venmeo.de"
-                                                   class="form-control icon_in" data-icon="linkedin">
+                                            <label for="linkedin" class="form-label">{{ __('main.linkedin') }}</label>
+                                            <input type="url" name="linkedin"
+                                                value="{{ $card->icons->linkedin ?? '' }}"
+                                                placeholder="ex: https://www.linkedin.com/venmeo.de"
+                                                class="form-control icon_in" data-icon="linkedin">
                                         </div>
                                         <div class="col-md-6 mb-2">
-                                            <label for="whatsapp"
-                                                   class="form-label">{{__('messages.card.whatsapp')}}</label>
-                                            <input type="tel" name="whatsapp" value="{{$card->icons->whatsapp}}"
-                                                   oninput="this.value = this.value.replace(/[^0-9.+]/g, '').replace(/(\..*?)\..*/g, '$1');"
-                                                   placeholder="ex: +491733910844" class="form-control icon_in"
-                                                   data-icon="whatsapp">
+                                            <label for="whatsapp" class="form-label">{{ __('main.whatsapp') }}</label>
+                                            <input type="tel" name="whatsapp"
+                                                value="{{ $card->icons->whatsapp ?? '' }}"
+                                                oninput="this.value = this.value.replace(/[^0-9.+]/g, '').replace(/(\..*?)\..*/g, '$1');"
+                                                placeholder="ex: +491733910844" class="form-control icon_in"
+                                                data-icon="whatsapp">
                                         </div>
                                         <div class="col-md-6 mb-2">
-                                            <label for="pinterest"
-                                                   class="form-label">{{__('messages.card.pinterest')}}</label>
-                                            <input type="url" name="pinterest" value="{{$card->icons->pinterest}}"
-                                                   placeholder="ex: https://www.pinterest.com/venmeo.de"
-                                                   class="form-control icon_in" data-icon="pinterest">
+                                            <label for="pinterest" class="form-label">{{ __('main.pinterest') }}</label>
+                                            <input type="url" name="pinterest"
+                                                value="{{ $card->icons->pinterest ?? '' }}"
+                                                placeholder="ex: https://www.pinterest.com/venmeo.de"
+                                                class="form-control icon_in" data-icon="pinterest">
                                         </div>
                                         <div class="col-md-6 mb-2">
-                                            <label for="instagram"
-                                                   class="form-label">{{__('messages.card.instagram')}}</label>
-                                            <input type="url" name="instagram" value="{{$card->icons->instagram}}"
-                                                   placeholder="ex: https://www.instagram.com/venmeo.de"
-                                                   class="form-control icon_in" data-icon="instagram">
+                                            <label for="instagram" class="form-label">{{ __('main.instagram') }}</label>
+                                            <input type="url" name="instagram"
+                                                value="{{ $card->icons->instagram ?? '' }}"
+                                                placeholder="ex: https://www.instagram.com/venmeo.de"
+                                                class="form-control icon_in" data-icon="instagram">
                                         </div>
                                         <div class="col-md-6 mb-2">
-                                            <label for="spotify"
-                                                   class="form-label">{{__('messages.card.spotify')}}</label>
-                                            <input type="url" name="spotify" value="{{$card->icons->spotify}}"
-                                                   placeholder="ex: http://open.spotify.com/user/venmeo.de"
-                                                   class="form-control icon_in" data-icon="spotify">
+                                            <label for="spotify" class="form-label">{{ __('main.spotify') }}</label>
+                                            <input type="url" name="spotify"
+                                                value="{{ $card->icons->spotify ?? '' }}"
+                                                placeholder="ex: http://open.spotify.com/user/venmeo.de"
+                                                class="form-control icon_in" data-icon="spotify">
                                         </div>
                                         <div class="col-md-6 mb-2">
-                                            <label for="twitch"
-                                                   class="form-label">{{__('messages.card.twitch')}}</label>
-                                            <input type="url" name="twitch" value="{{$card->icons->twitch}}"
-                                                   placeholder="ex: https://www.twitch.com/venmeo.de"
-                                                   class="form-control icon_in" data-icon="twitch">
+                                            <label for="twitch" class="form-label">{{ __('main.twitch') }}</label>
+                                            <input type="url" name="twitch"
+                                                value="{{ $card->icons->twitch ?? '' }}"
+                                                placeholder="ex: https://www.twitch.com/venmeo.de"
+                                                class="form-control icon_in" data-icon="twitch">
                                         </div>
                                         <div class="col-md-6 mb-2">
-                                            <label for="xing" class="form-label">{{__('messages.card.xing')}}</label>
-                                            <input type="url" name="xing" value="{{$card->icons->xing}}"
-                                                   placeholder="ex: https://www.xing.com/venmeo.de"
-                                                   class="form-control icon_in" data-icon="xing">
+                                            <label for="xing" class="form-label">{{ __('main.xing') }}</label>
+                                            <input type="url" name="xing" value="{{ $card->icons->xing ?? '' }}"
+                                                placeholder="ex: https://www.xing.com/venmeo.de"
+                                                class="form-control icon_in" data-icon="xing">
                                         </div>
                                         <div class="col-md-6 mb-2">
-                                            <label for="telegram"
-                                                   class="form-label">{{__('messages.card.telegram')}}</label>
-                                            <input type="url" name="telegram" value="{{$card->icons->telegram}}"
-                                                   placeholder="ex: https://t.me/venmeo.de"
-                                                   class="form-control icon_in" data-icon="telegram">
+                                            <label for="telegram" class="form-label">{{ __('main.telegram') }}</label>
+                                            <input type="url" name="telegram"
+                                                value="{{ $card->icons->telegram ?? '' }}"
+                                                placeholder="ex: https://t.me/venmeo.de" class="form-control icon_in"
+                                                data-icon="telegram">
                                         </div>
-                                        <div class="col-md-6 mb-2">
+                                        {{-- <div class="col-md-6 mb-2">
                                             <label for="paypal"
-                                                   class="form-label">{{__('messages.card.paypal')}}</label>
-                                            <input type="text" name="paypal" value="{{$card->icons->paypal}}"
+                                                   class="form-label">{{__('main.paypal')}}</label>
+                                            <input type="text" name="paypal" value="{{$card->icons->paypal ?? ""}}"
                                                    placeholder="{{__('messages.placeholder.your_paypal')}}"
                                                    class="form-control cin preview_paypal icon_in"
                                                    data-preview="preview_paypal" data-icon="paypal">
-                                        </div>
+                                        </div> --}}
                                     </div>
-                                    <p class="mt-3"><strong>{{__('messages.card.select_theme')}}</strong></p>
+                                    {{-- <p class="mt-3"><strong>{{__('main.select_theme')}}</strong></p>
                                     <hr>
                                     <div class="row card_theme">
                                         <div class="col-sm-6 col-lg-4 col-xl-3">
@@ -299,26 +278,26 @@
                                                 </div>
                                             </label>
                                         </div>
-                                    </div>
-                                    <div class="col-12 text-center mt-4 mb-2">
+                                    </div> --}}
+                                    <div class="col-12  mt-4 mb-2">
                                         <button type="submit"
-                                                class="btn btn-success btn-sm">{{__('messages.card.save_card')}}</button>
+                                            class="btn btn-success btn-sm">{{ __('Update') }}</button>
                                     </div>
                                 </form>
                             </div>
                         </div>
                     </div>
-                    <div class="col-xl-4">
+                    {{-- <div class="col-xl-4">
                         <div class="">
                             <div class="p-0 template-preview">
-                                @if($card->template_id == '1')
+                                @if ($card->template_id == '1')
                                     @include('user.card.template.template1', compact('card'))
                                 @elseif($card->template_id == '2')
                                     @include('user.card.template.template2', compact('card'))
                                 @endif
                             </div>
                         </div>
-                    </div>
+                    </div> --}}
 
 
                 </div>
@@ -327,7 +306,7 @@
     </div>
     {{-- profile image upload modal --}}
     <div id="uploadimageModal" class="modal" role="dialog" data-keyboard="false" data-backdrop="static"
-         aria-hidden="true">
+        aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered img-crop-modal">
             <div class="modal-content">
                 <div class="modal-body img-crop-modal-body">
@@ -338,14 +317,14 @@
 
                         <span class="btn-txt">{{ __('Crop & Upload Image') }}</span>
                     </button>
-                    <button type="button" class="btn btn-default" data-dismiss="modal">{{ __('Close')}}</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">{{ __('Close') }}</button>
                 </div>
             </div>
         </div>
     </div>
     {{-- cover image upload modal --}}
     <div id="uploadcoverModal" class="modal" role="dialog" data-keyboard="false" data-backdrop="static"
-         aria-hidden="true">
+        aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered img-crop-modal">
             <div class="modal-content">
                 <div class="modal-body img-crop-modal-body">
@@ -356,7 +335,7 @@
 
                         <span class="btn-txt">{{ __('Crop & Upload Cover Image') }}</span>
                     </button>
-                    <button type="button" class="btn btn-default" data-dismiss="modal">{{ __('Close')}}</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">{{ __('Close') }}</button>
                 </div>
             </div>
         </div>
@@ -366,43 +345,44 @@
 @push('script')
     <script src="{{ asset('assets/js/card.js') }}"></script>
     <script>
-        $(document).ready(function () {
-            $('input[name="theme_id"]').on('change', function () {
+        $(document).ready(function() {
+            $('input[name="theme_id"]').on('change', function() {
                 var selectedTheme = $(this).val();
                 var cardId = $('#card_id').val();
 
                 $.ajax({
-                    url: '{{ route("admin.card.preview.template") }}',
+                    url: '{{ route('admin.card.preview.template') }}',
                     type: 'GET',
                     data: {
                         template_id: selectedTheme,
                         card_id: cardId
                     },
-                    success: function (response) {
+                    success: function(response) {
 
                         $('.template-preview').html(response);
 
-                        $('.cin').each(function () {
+                        $('.cin').each(function() {
                             var cin = $(this).val();
                             var preview = $(this).data('preview');
                             var concat_cls = $(this).data('concat');
 
                             if (concat_cls !== undefined) {
                                 cin = '';
-                                $('.' + concat_cls).each(function () {
+                                $('.' + concat_cls).each(function() {
                                     cin += ' ' + $(this).val();
                                 });
                                 cin = cin.trim();
                             }
 
-                            document.querySelectorAll('#' + preview).forEach(function (element) {
+                            document.querySelectorAll('#' + preview).forEach(function(
+                                element) {
                                 element.innerHTML = cin;
                             });
                         });
 
                         $('.icon-wrapper').hide();
 
-                        $('.icon_in').each(function () {
+                        $('.icon_in').each(function() {
                             var inputField = $(this);
                             var iconType = inputField.data('icon');
                             var inputValue = inputField.val().trim();
@@ -415,7 +395,7 @@
                         });
 
                     },
-                    error: function (xhr) {
+                    error: function(xhr) {
                         console.error(xhr.responseText);
                     }
                 });

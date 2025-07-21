@@ -13,7 +13,7 @@
                     </div>
                     <div class="col-sm-6">
                         <ol class="breadcrumb float-sm-right">
-                            <li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">{{__('messages.common.dashboard')}}</a></li>
+                            <li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">{{__('main.dashboard')}}</a></li>
                             <li class="breadcrumb-item active">{{$data['title']}}</li>
                         </ol>
                     </div>
@@ -43,8 +43,8 @@
                                             <th>{{__('messages.seo.page_name')}}</th>
                                             <th>{{__('messages.seo.meta_title')}}</th>
                                             <th>{{__('messages.seo.meta_desc')}}</th>
-                                            <th width="15%">{{__('messages.common.image')}}</th>
-                                            <th width="15%">{{__('messages.common.action')}}</th>
+                                            <th width="15%">{{__('main.image')}}</th>
+                                            <th width="15%">{{__('main.action')}}</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -64,11 +64,11 @@
 
                                                 <td>
                                                     @if (Auth::user()->can('admin.seo.view'))
-                                                        <a href="javascript:void(0)" class="btn btn-primary btn-xs view" data-id="{{$seo->id}}">{{__('messages.common.view')}}</a>
+                                                        <a href="javascript:void(0)" class="btn btn-primary btn-xs view" data-id="{{$seo->id}}">{{__('main.view')}}</a>
                                                     @endif
                                                     @if (Auth::user()->can('admin.seo.edit'))
                                                         <a href="{{ route('admin.seo.edit', $seo->id) }}"
-                                                            class="btn btn-secondary btn-xs">{{__('messages.common.edit')}}
+                                                            class="btn btn-secondary btn-xs">{{__('main.edit')}}
                                                         </a>
                                                     @endif
                                                     {{-- @if (Auth::user()->can('admin.seo.delete'))

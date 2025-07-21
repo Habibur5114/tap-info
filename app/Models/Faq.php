@@ -10,6 +10,11 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 class Faq extends Model
 {
     use HasFactory;
-    protected $table        = 'faqs';
+    protected $table = 'faqs';
+
+    public function category()
+    {
+        return $this->belongsTo(FaqCategory::class);
+    }
 
 }

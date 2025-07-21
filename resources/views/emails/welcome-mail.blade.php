@@ -1,15 +1,13 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <?php
-        $settings = getSetting();
-    ?>
+   
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="x-apple-disable-message-reformatting" />
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <meta name="color-scheme" content="light dark" />
     <meta name="supported-color-schemes" content="light dark" />
-    <title>Welcome to {{ $settings->site_name }}</title>
+    <title>Welcome to {{ $setting->site_name }}</title>
     <style>
         /* Base ------------------------------ */
         @import url("https://fonts.googleapis.com/css?family=Nunito+Sans:400,700&display=swap");
@@ -445,7 +443,7 @@
                     <tr>
                         <td class="email-masthead">
                             <a href="{{ URL::to('/') }}" class="f-fallback email-masthead_name">
-                                {{ $settings->site_name }}
+                                {{ $setting->site_name }}
                             </a>
                         </td>
                     </tr>
@@ -459,21 +457,21 @@
                                     <td class="content-cell">
                                         <div class="f-fallback">
                                             <h1>{{ __('Hi') }} {{ $user['name'] }} ({{ $user['email'] }}),</h1>
-                                            <p>{{ __('Thanks for signing up to') }} {{ $settings->site_name }}</p>
+                                            <p>{{ __('Thanks for signing up to') }} {{ $setting->site_name }}</p>
                                             <!-- Action -->
                                             <p>{{ __('If you have any questions about this, please visit our website') }}
-                                                <a href="{{ URL::to('/') }}">{{ $settings->site_name }}</a>
+                                                <a href="{{ URL::to('/') }}">{{ $setting->site_name }}</a>
                                             </p>
                                             <p>{{ __('Simply go here') }} <a
-                                                    href="{{ URL::to('/') }}/login">{{ $settings->site_name }}</a> {{ __('to get
+                                                    href="{{ URL::to('/') }}/login">{{ $setting->site_name }}</a> {{ __('to get
                                                 started create a vCard.') }}</p>
                                             <p>{{ __('Have a great day!') }}</p>
-                                            </p>{{ $settings->site_name }}</p>
+                                            </p>{{ $setting->site_name }}</p>
                                             <table class="body-sub" role="presentation">
                                                 <tr>
                                                     <td>
                                                         <p style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; line-height: 1.5em; margin-top: 0; color: #b0adc5; font-size: 12px; text-align: center;">
-                                                            © {{date('Y')}} {{$settings->site_name}}. {{ __('All rights reserved') }}.</p>                                              </td>
+                                                            © {{date('Y')}} {{$setting->site_name}}. {{ __('All rights reserved') }}.</p>                                              </td>
                                                 </tr>
                                             </table>
                                         </div>

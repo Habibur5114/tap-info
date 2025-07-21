@@ -1,129 +1,115 @@
 @extends('admin.layouts.master')
 @section('dashboard', 'active')
 
-@section('title') {{ $data['title'] ?? '' }} @endsection
+@section('title') {{ $title ?? '' }} @endsection
 @section('content')
     <div class="content-wrapper">
         <div class="content">
             <div class="container-fluid pt-3">
                 <div class="row">
-                    <div class="col-lg-3 col-6">
+                    <div class="col-lg-3 col-sm-6">
 
-                        <div class="small-box bg-info">
+                        <div class="small-box">
                             <div class="inner">
-                                <h3>{{ $data['totalcards'] }}</h3>
-                                <p>{{ __('messages.user_dashboard.total_cards') }}</p>
+                                <h3>{{ $totalcards ?? 0 }}</h3>
+                                <p>{{ __('main.total_cards') }}</p>
                             </div>
                             <div class="icon">
-                                <i class="fa-solid fa-cart-shopping"></i>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24"
+                                    fill="none" stroke="#8a2be2" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" class="lucide lucide-shopping-cart">
+                                    <circle cx="8" cy="21" r="1" />
+                                    <circle cx="19" cy="21" r="1" />
+                                    <path
+                                        d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
+                                </svg>
                             </div>
-                            <a href="{{ route('admin.card.index') }}" class="small-box-footer">More info
+                            <a href="{{ route('admin.card.index') }}" class="small-box-footer">{{ __('main.more_info') }}
                                 <i class="fas fa-arrow-circle-right"></i></a>
                         </div>
                     </div>
 
-                    <div class="col-lg-3 col-6">
+                    <div class="col-lg-3 col-sm-6">
 
-                        <div class="small-box bg-success">
+                        <div class="small-box">
                             <div class="inner">
-                                <h3>{{ $data['plan'] }}</h3>
-                                <p>{{ __('messages.user_dashboard.total_package') }}</p>
+                                <h3>{{ $plan ?? '' }}</h3>
+                                <p>{{ __('main.total_package') }}</p>
                             </div>
                             <div class="icon">
-                                <i class="fa-solid fa-chart-simple"></i>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24"
+                                    fill="none" stroke="#8a2be2" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" class="lucide lucide-package-open">
+                                    <path d="M12 22v-9" />
+                                    <path
+                                        d="M15.17 2.21a1.67 1.67 0 0 1 1.63 0L21 4.57a1.93 1.93 0 0 1 0 3.36L8.82 14.79a1.655 1.655 0 0 1-1.64 0L3 12.43a1.93 1.93 0 0 1 0-3.36z" />
+                                    <path
+                                        d="M20 13v3.87a2.06 2.06 0 0 1-1.11 1.83l-6 3.08a1.93 1.93 0 0 1-1.78 0l-6-3.08A2.06 2.06 0 0 1 4 16.87V13" />
+                                    <path
+                                        d="M21 12.43a1.93 1.93 0 0 0 0-3.36L8.83 2.2a1.64 1.64 0 0 0-1.63 0L3 4.57a1.93 1.93 0 0 0 0 3.36l12.18 6.86a1.636 1.636 0 0 0 1.63 0z" />
+                                </svg>
                             </div>
-                            <a href="{{ route('admin.plan.index') }}" class="small-box-footer">More info <i
+                            <a href="{{ route('admin.plan.index') }}" class="small-box-footer">{{ __('main.more_info') }} <i
                                     class="fas fa-arrow-circle-right"></i></a>
                         </div>
                     </div>
 
-                    <div class="col-lg-3 col-6">
+                    <div class="col-lg-3 col-sm-6">
 
-                        <div class="small-box bg-warning">
+                        <div class="small-box">
                             <div class="inner">
-                                <h3>{{ $data['users']->count() }}</h3>
+                                <h3>{{ $users->count() }}</h3>
                                 <p>{{ __('main.total_users') }}</p>
                             </div>
                             <div class="icon">
-                                <i class="fa-solid fa-user-plus"></i>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24"
+                                    fill="none" stroke="#8a2be2" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" class="lucide lucide-user">
+                                    <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                                    <circle cx="12" cy="7" r="4" />
+                                </svg>
                             </div>
-                            <a href="{{ route('admin.customer.index') }}" class="small-box-footer">More info <i
+                            <a href="{{ route('admin.customer.index') }}"
+                                class="small-box-footer">{{ __('main.more_info') }} <i
                                     class="fas fa-arrow-circle-right"></i></a>
                         </div>
                     </div>
-                    <div class="col-lg-3 col-6">
+                    <style>
+                        .small-box .inner h3 {
+                            font-size: clamp(1rem, 1.8vw, 1.8rem);
+                            white-space: normal;
+                            word-wrap: break-word;
+                        }
+                    </style>
+                    <div class="col-lg-3 col-sm-6">
 
-                        <div class="small-box bg-danger">
+                        <div class="small-box">
                             <div class="inner">
-                                <h3>€{{ number_format($data['totalTransaction'], 2) }}</h3>
-                                <p>{{ __('messages.user_dashboard.total_transaction') }}</p>
+                                <h3>{{ getCurrencySymbol() }} {{ number_format($totalTransaction, 2) }}</h3>
+                                <p>{{ __('main.total_transaction') }}</p>
                             </div>
                             <div class="icon">
-                                <i class="fa-solid fa-dollar-sign"></i>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24"
+                                    fill="none" stroke="#8a2be2" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" class="lucide lucide-dollar-sign">
+                                    <line x1="12" x2="12" y1="2" y2="22" />
+                                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                                </svg>
                             </div>
-                            <a href="{{ route('admin.transaction.index') }}" class="small-box-footer">More info
+                            <a href="{{ route('admin.transaction.index') }}"
+                                class="small-box-footer">{{ __('main.more_info') }}
                                 <i class="fas fa-arrow-circle-right"></i></a>
                         </div>
                     </div>
-                    {{-- <div class="col-12 col-sm-6 col-md-3">
-                        <div class="info-box">
-                            <div class="info-box-content">
-                                <span class="info-box-text">{{__('messages.user_dashboard.total_cards')}}</span>
-                                <span class="info-box-number">{{$data['totalcards']}}</span>
-                            </div>
-                            <a href="{{route('admin.card.index')}}" class="stretched-link"></a>
-                        </div>
-                    </div>
 
-                    <div class="col-12 col-sm-6 col-md-3">
-                        <div class="info-box">
-                            <div class="info-box-content">
-                                <span class="info-box-text">{{__('messages.user_dashboard.total_package')}}</span>
-                                <span class="info-box-number">{{($data['plan'])}}</span>
-                            </div>
-                            <a href="{{route('admin.plan.index')}}" class="stretched-link"></a>
-                        </div>
-                    </div>
-
-                    <div class="clearfix hidden-md-up"></div>
-                    <div class="col-12 col-sm-6 col-md-3">
-                        <div class="info-box">
-                            <div class="info-box-content">
-                                <span class="info-box-text">{{__('main.total_users')}}</span>
-                                <span class="info-box-number">{{$data['users']->count()}}</span>
-                            </div>
-                            <a href="{{route('admin.customer.index')}}" class="stretched-link"></a>
-                        </div>
-                    </div>
-
-                    <div class="col-12 col-sm-6 col-md-3">
-                        <div class="info-box">
-                            <div class="info-box-content">
-                                <span class="info-box-text">{{__('messages.user_dashboard.total_transaction')}}</span>
-                                <span class="info-box-number">€{{number_format($data['totalTransaction'], 2)}}</span>
-                            </div>
-                            <a href="{{route('admin.transaction.index')}}" class="stretched-link"></a>
-                        </div>
-                    </div> --}}
                 </div>
                 <div class="row">
-                    <div class="col-lg-6 col-6">
+                    <div class="col-xl-6">
                         <div class="card">
-                            <div class="card-header ui-sortable-handle" style="cursor: move;">
+                            <div class="card-header">
                                 <h3 class="card-title">
-                                    <i class="fas fa-chart-pie mr-1"></i>
-                                    Sales
+                                    {{ __('main.sales') }}
                                 </h3>
-                                <div class="card-tools">
-                                    <ul class="nav nav-pills ml-auto">
-                                        <li class="nav-item">
-                                            <a class="nav-link active" href="#revenue-chart" data-toggle="tab">Area</a>
-                                        </li>
-                                        {{-- <li class="nav-item">
-                                            <a class="nav-link" href="#sales-chart" data-toggle="tab">Donut</a>
-                                        </li> --}}
-                                    </ul>
-                                </div>
                             </div>
                             <div class="card-body">
                                 <div class="tab-content p-0">
@@ -142,36 +128,23 @@
                                             style="height: 300px; display: block; width: 900px;" width="900"
                                             class="chartjs-render-monitor"></canvas>
                                     </div>
-                                    <div class="chart tab-pane" id="sales-chart" style="position: relative; height: 300px;">
+                                    <div class="chart tab-pane" id="sales-chart"
+                                        style="position: relative; height: 300px;">
                                         <canvas id="sales-chart-canvas" height="0"
-                                            style="height: 0px; display: block; width: 0px;" class="chartjs-render-monitor"
-                                            width="0"></canvas>
+                                            style="height: 0px; display: block; width: 0px;"
+                                            class="chartjs-render-monitor" width="0"></canvas>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                     {{-- card creation --}}
-                    <div class="col-lg-6 col-6">
+                    <div class="col-xl-6">
                         <div class="card">
-                            <div class="card-header ui-sortable-handle" style="cursor: move;">
+                            <div class="card-header">
                                 <h3 class="card-title">
-                                    <i class="fas fa-id-card mr-1"></i>
-                                    Card Creations
+                                    {{ __('main.card_creations') }}
                                 </h3>
-                                <div class="card-tools">
-                                    <ul class="nav nav-pills ml-auto">
-                                        <li class="nav-item">
-                                            <a class="nav-link active" href="#card-creation-chart"
-                                                data-toggle="tab">Area</a>
-                                        </li>
-                                        {{-- Uncomment to add a second chart type
-                                        <li class="nav-item">
-                                            <a class="nav-link" href="#card-creation-pie-chart" data-toggle="tab">Pie</a>
-                                        </li>
-                                        --}}
-                                    </ul>
-                                </div>
                             </div>
                             <div class="card-body">
                                 <div class="tab-content p-0">
@@ -204,16 +177,16 @@
 
                 </div>
                 <div class="row">
-                    <div class="col-md-6">
+                    <div class="col-xl-6">
                         <div class="">
                             <div class="card">
                                 <div class="card-header">
                                     <div class="d-flex align-items-center justify-content-between">
                                         <div class="">
-                                            <h4 class="card-title">{{ __('main.users') }}</h4>
+                                            <h4 class="card-title">{{ __('main.customers') }}</h4>
                                         </div>
                                         <div class="">
-                                            <a href="{{ route('admin.card.index') }}"
+                                            <a href="{{ route('admin.customer.index') }}"
                                                 class="btn btn-sm btn-primary">{{ __('main.view_all') }}</a>
                                         </div>
                                     </div>
@@ -222,7 +195,7 @@
                                     <table class="table table-striped">
                                         <thead>
                                             <tr>
-                                                <th>SN</th>
+                                                <th>{{ __('main.sl') }}</th>
                                                 <th>{{ __('main.image') }}</th>
                                                 <th>{{ __('main.user') }}</th>
                                                 <th>{{ __('main.date') }}</th>
@@ -231,26 +204,28 @@
                                             </tr>
                                         </thead>
                                         <tbody>
-                                            @foreach ($data['users'] as $user)
+                                            @foreach ($users as $row)
                                                 <tr>
                                                     <td>{{ $loop->iteration }}</td>
                                                     <td>
-                                                        <img src="{{ getPhoto($user->image) }}" width="50"
+                                                        <img src="{{ getPhoto($row->image) }}" width="50"
                                                             class="rounded-pill" alt="">
                                                     </td>
-                                                    <td>{{ $user->name }}</td>
+                                                    <td>{{ $row->name }} {{ $row->last_name }}</td>
 
 
                                                     <td>
-                                                        {{ date('d M Y', strtotime($user->created_at)) }} <br>
-                                                        <small>{{ date('H:i:s', strtotime($user->created_at)) }}</small>
+                                                        {{ date('d M Y', strtotime($row->created_at)) }} <br>
+                                                        <small>{{ date('H:i:s', strtotime($row->created_at)) }}</small>
 
                                                     </td>
                                                     <td>
-                                                        @if ($user->status == 1)
-                                                            <span class="text-success">Active</span>
+                                                        @if ($row->status == 1)
+                                                            <span class="text-success">{{ __('main.enabled') }}</span>
+                                                        @elseif($row->status == 0)
+                                                            <span class="text-danger">{{ __('main.expired') }}</span>
                                                         @else
-                                                            <span class="text-danger">Inactive</span>
+                                                            <span class="text-danger">{{ __('main.disabled') }}</span>
                                                         @endif
                                                     </td>
                                                     <td>
@@ -262,9 +237,9 @@
                                                             </button>
                                                             <div class="dropdown-menu">
                                                                 {{-- @if (Auth::user()->can('admin.card.index'))
-                                                                <a href="{{route('admin.card.index',['user_id'=>$user->id])}}"
+                                                                <a href="{{route('admin.card.index',['user_id'=>$row->id])}}"
                                                                     class="cards  dropdown-item"
-                                                                    data-id="{{ $user->id }}"
+                                                                    data-id="{{ $row->id }}"
                                                                     title="{{__('main.cards')}}">
                                                                     {{ __('main.cards') }}
                                                                 </a>
@@ -272,23 +247,23 @@
                                                                 @if (Auth::user()->can('admin.customer.edit'))
                                                                 <a href="javascript:void(0)"
                                                                     class="pass_change  dropdown-item"
-                                                                    data-id="{{ $user->id }}"
+                                                                    data-id="{{ $row->id }}"
                                                                     title="Password Edit">
                                                                     {{ __('main.change_password') }}
                                                                 </a>
                                                             @endif --}}
                                                                 @if (Auth::user()->can('admin.customer.view'))
-                                                                    <a href="{{ route('admin.customer.view', $user->id) }}"
+                                                                    <a href="{{ route('admin.customer.view', $row->id) }}"
                                                                         class="view dropdown-item">{{ __('main.view') }}</a>
                                                                 @endif
 
                                                                 @if (Auth::user()->can('admin.customer.edit'))
-                                                                    <a href="{{ route('admin.customer.edit', $user->id) }}"
+                                                                    <a href="{{ route('admin.customer.edit', $row->id) }}"
                                                                         class="edit dropdown-item">{{ __('main.edit') }}</a>
                                                                 @endif
 
                                                                 @if (Auth::user()->can('admin.customer.delete'))
-                                                                    <a href="{{ route('admin.customer.delete', $user->id) }}"
+                                                                    <a href="{{ route('admin.customer.delete', $row->id) }}"
                                                                         id="deleteData"
                                                                         class="dropdown-item">{{ __('main.delete') }}</a>
                                                                 @endif
@@ -333,7 +308,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-6">
+                    <div class="col-xl-6">
                         <div class="">
                             <div class="card">
                                 <div class="card-header">
@@ -351,7 +326,7 @@
                                     <table class="table table-striped">
                                         <thead>
                                             <tr>
-                                                <th>SN</th>
+                                                <th>{{ __('main.sl') }}</th>
                                                 <th>{{ __('main.image') }}</th>
                                                 <th>{{ __('main.card_name') }}</th>
                                                 <th>{{ __('main.user') }}</th>
@@ -363,30 +338,30 @@
                                             </tr>
                                         </thead>
                                         <tbody>
-                                            @foreach ($data['cards'] as $card)
+                                            @foreach ($cards as $row)
                                                 <tr>
                                                     <td>{{ $loop->iteration }}</td>
                                                     <td>
-                                                        <img src="{{ getPhoto($card->profile_image) }}" width="50"
+                                                        <img src="{{ getPhoto($row->profile_image) }}" width="50"
                                                             class="rounded-pill" alt="">
                                                     </td>
-                                                    <td>{{ $card->first_name }} {{ $card->last_name }}</td>
-                                                    <td>{{ $card->user->name }}</td>
+                                                    <td>{{ $row->first_name }} {{ $row->last_name }}</td>
+                                                    <td>{{ $row->user?->name }} {{ $row->user?->last_name }}</td>
                                                     <td>
-                                                        <a href="#" class="text-info"
-                                                            target="_blank">{{ $card->url_alias }}</a>
+                                                        <a href="{{ route('card.preview', $row->url_alias) }}"
+                                                            class="text-info" target="_blank">{{ $row->url_alias }}</a>
                                                     </td>
-                                                    <td>{{ $card->analytics_count ?? '0' }}</td>
+                                                    <td>{{ $row->total_view }}</td>
                                                     <td>
-                                                        {{ date('d M Y', strtotime($card->created_at)) }}<br>
-                                                        <small>{{ date('H:i:s', strtotime($card->created_at)) }}</small>
+                                                        {{ date('d M Y', strtotime($row->created_at)) }}<br>
+                                                        <small>{{ date('H:i:s', strtotime($row->created_at)) }}</small>
 
                                                     </td>
                                                     <td>
-                                                        @if ($card->status == '1')
-                                                            <span class="text-danger">Active</span>
+                                                        @if ($row->status == '1')
+                                                            <span class="text-danger">{{ __('main.active') }}</span>
                                                         @else
-                                                            <span class="text-danger">Inactive</span>
+                                                            <span class="text-danger">{{ __('main.inactive') }}</span>
                                                         @endif
                                                     </td>
                                                     <td>
@@ -394,27 +369,27 @@
                                                             <button class="btn btn-xs btn-secondary dropdown-toggle btn-sm"
                                                                 type="button" data-toggle="dropdown"
                                                                 aria-expanded="false">
-                                                                {{ __('messages.common.actions') }}
+                                                                {{ __('main.actions') }}
                                                             </button>
                                                             <div class="dropdown-menu">
-                                                                <a href="{{ route('card.preview', ['card_url' => $card->url_alias]) }}"
+                                                                <a href="{{ route('card.preview', ['card_url' => $row->url_alias]) }}"
                                                                     target="_blank"
-                                                                    class="dropdown-item">{{ __('messages.common.preview') }}</a>
-                                                                <a href="{{ route('admin.card.status', ['id' => $card->id]) }}"
+                                                                    class="dropdown-item">{{ __('main.preview') }}</a>
+                                                                <a href="{{ route('admin.card.status', ['id' => $row->id]) }}"
                                                                     onclick="return confirm('Are you sure to change status?')"
                                                                     class="dropdown-item">
-                                                                    @if ($card->status == '1')
-                                                                        {{ __('messages.common.deactive') }}
+                                                                    @if ($row->status == '1')
+                                                                        {{ __('main.deactive') }}
                                                                     @else
-                                                                        {{ __('messages.common.active') }}
+                                                                        {{ __('main.active') }}
                                                                     @endif
 
                                                                 </a>
-                                                                <a href="{{ route('admin.card.edit', ['id' => $card->id]) }}"
-                                                                    class="dropdown-item">{{ __('messages.common.edit') }}</a>
-                                                                <a href="{{ route('admin.card.delete', ['id' => $card->id]) }}"
+                                                                <a href="{{ route('admin.card.edit', ['id' => $row->id]) }}"
+                                                                    class="dropdown-item">{{ __('main.edit') }}</a>
+                                                                <a href="{{ route('admin.card.delete', ['id' => $row->id]) }}"
                                                                     id="deleteData"
-                                                                    class="dropdown-item text-danger">{{ __('messages.common.delete') }}</a>
+                                                                    class="dropdown-item text-danger">{{ __('main.delete') }}</a>
                                                             </div>
                                                         </div>
                                                     </td>

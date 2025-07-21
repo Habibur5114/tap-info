@@ -1,0 +1,203 @@
+@extends('frontend.layouts2.master')
+
+@section('title'){{ $title ?? 'Taponlink' }}@endsection
+@section('meta')
+    <meta property="og:title" content="{{ $seo->title ?? $og_title }}" />
+    <meta property="og:description" content="{{ $seo->description ?? $og_description }}" />
+    <meta property="og:image" content="{{ asset($seo->image ?? $og_image) }}" />
+    <meta name="description" content="{{ $feature->meta_description ?? '' }}">
+    <meta name="keywords" content="{{ $feature->keywords ?? $meta_keywords }}">
+@endsection
+
+@push('style')
+    <style>
+
+    </style>
+@endpush
+
+@section('content')
+    <!-- ======================= breadcrumb start  ============================ -->
+@section('breadcrumb')
+    <li class="breadcrumb-item">{{ __('main.business_card_scanner') }}</li>
+@endsection
+<!-- ======================= breadcrumb end  ============================ -->
+
+<!-- ======================= pricing start  ============================ -->
+
+@if (!empty($feature->description))
+    <div class="py-5">
+        <div class="container">
+            {!! $feature->description !!}
+        </div>
+    </div>
+@endif
+
+@if ($partners && count($partners) > 0)
+    {{-- brand section --}}
+    <div class="our_partner pt-5 pb-8">
+        <div class="container">
+            <div class="heading text-center pb-5">
+                <h3>{{ $setting->site_name }} {{ __('main.taponlink is loved by individuals at brands like') }}</h3>
+            </div>
+            <div class="row d-flex justify-content-center">
+                <div class="col-xl-10">
+                    <div
+                        class="gy-2 gx-2 row row-cols-2 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-6 d-flex align-items-center text-center">
+                        @foreach ($partners as $key => $partner)
+                            <div class="col">
+                                <div class="brand_logo">
+                                    <img src="{{ asset($partner->logo) }}" class="img-fluid" width="100"
+                                        alt="{{ $partner->title }}">
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+@endif
+
+
+<section class="mt-2 mb-5">
+    <div class="container">
+        <div class="hero-header text-center mt-5 mb-5">
+            <h1 class="fs-3 fs-lg-2 fw-bold">{{ __('main.get_in_touch_with_our_sales_team') }}</h1>
+            <div class="text-block-29">
+                {{ __('main.have_a_general_question_about_our_product_plans_or_something_else') }}</div>
+        </div>
+        <div class="row d-flex justify-content-center">
+            <div class="col-xl-8">
+                <form action="{{ route('frontend.sales-contact') }}" method="post">
+                    @csrf
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="firstName" class="form-label">{{ __('main.first_name') }} <span
+                                    class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="firstName" name="first_name" required value="{{ old('first_name') }}">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="lastName" class="form-label">{{ __('main.last_name') }} <span
+                                    class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="lastName" name="last_name" required value="{{ old('last_name') }}">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="email" class="form-label">{{ __('main.email') }} <span
+                                    class="text-danger">*</span></label>
+                            <input type="email" class="form-control" id="email" name="email" required value="{{ old('email') }}">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="phone" class="form-label">{{ __('main.phone_number') }} <span
+                                    class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <input type="tel" class="form-control bg-transparent" id="phone" name="phone"
+                                    required value="{{ old('phone') }}">
+                                <input type="hidden" id="country_code" name="country_code" value="{{ old('country_code') }}">
+                                <input type="hidden" id="country_name" name="country_name" value="{{ old('country_name') }}">
+                            </div>
+                        </div>
+                        <div class="col-md-12 mb-3">
+                            <label for="jobtitle" class="form-label">{{ __('main.job_title') }} <span
+                                    class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="jobtitle" name="jobtitle" required value="{{ old('jobtitle') }}">
+                        </div>
+                        <div class="col-md-12 mb-3">
+                            <label for="website_url" class="form-label">{{ __('main.website_url') }}</label>
+                            <input type="text" class="form-control" id="website_url" name="website_url">
+                        </div>
+                        <div class="col-md-12 mb-3">
+                            <label for="employee_number"
+                                class="form-label">{{ __('main.number_of_employees_at_company') }} <span
+                                    class="text-danger">*</span></label>
+                            <select name="employee_number" id="employee_number" class="form-select form-control">
+                                <option disabled="" value="">
+                                    {{ __('main.what_is_the_total_number_of_employees_at_your_company') }}</option>
+                                <option value="5-100">5-100</option>
+                                <option value="101-1000">101-1000</option>
+                                <option value="1001-5000">1001-5000</option>
+                                <option value="5001+">5001+</option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <div class="mb-3">
+                                <label for="message" class="form-label">{{ __('main.message') }} <span
+                                        class="text-danger">*</span></label>
+                                <textarea name="message" id="message" class="form-control"
+                                    placeholder="{{ __('main.leave_message') }}" cols="30" rows="5">{{ old('message') }}</textarea>
+                            </div>
+                        </div>
+                        <div class="col-md-12 d-flex justify-content-center">
+                            <button class="btn btn-primary" type="submit">{{ __('main.schedule_a_demo') }}</button>
+                        </div>
+                    </div>
+                    @if ($setting->google_recaptcha3 == '1')
+                    <div>
+                        <input type="hidden" name="g-recaptcha-response" id="g-recaptcha-response">
+                    </div>
+                    @endif
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ======================= pricing end  ============================ -->
+@endsection
+
+@push('script')
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const input = document.querySelector("#phone");
+        const countryCodeInput = document.querySelector("#country_code");
+        const countryNameInput = document.querySelector("#country_name");
+
+        // Initialize intl-tel-input with user's location-based initial country
+        const iti = window.intlTelInput(input, {
+            initialCountry: "auto",
+            separateDialCode: true,
+            autoPlaceholder: false,
+            geoIpLookup: function(callback) {
+                fetch('https://ipinfo.io?token=004e35e9856277') // Replace with your IPInfo token
+                    .then(response => response.json())
+                    .then(data => {
+                        const countryCode = data && data.country ? data.country.toLowerCase() :
+                            'us';
+                        callback(countryCode);
+                    })
+                    .catch(() => {
+                        callback('us'); // Default to 'us' if there's an error
+                    });
+            },
+            utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@24.5.0/build/js/utils.js",
+        });
+
+        // Populate hidden inputs on load if a country is selected
+        if (iti.getSelectedCountryData()) {
+            const selectedCountryData = iti.getSelectedCountryData();
+            countryCodeInput.value = selectedCountryData.dialCode;
+            countryNameInput.value = selectedCountryData.iso2;
+        }
+
+        // Update hidden inputs whenever the country changes
+        input.addEventListener("countrychange", function() {
+            const selectedCountryData = iti.getSelectedCountryData();
+            countryCodeInput.value = selectedCountryData.dialCode;
+            countryNameInput.value = selectedCountryData.iso2;
+        });
+    });
+</script>
+@if ($setting->google_recaptcha3 == '1')
+<script src="https://www.google.com/recaptcha/api.js?render={{$setting->recaptcha_site_key}}"></script>
+<script>
+    grecaptcha.ready(function() {
+        console.log("reCAPTCHA is ready");
+        grecaptcha.execute('{{$setting->recaptcha_site_key}}', { action: 'submit' }).then(function(token) {
+            document.getElementById('g-recaptcha-response').value = token;
+        }).catch(function(error) {
+            console.error("reCAPTCHA execution error:", error);
+        });
+    });
+</script>
+@endif
+@endpush

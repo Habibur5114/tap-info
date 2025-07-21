@@ -1,497 +1,714 @@
 @extends('user.card.preview.app')
 
 @section('title')
-    {{$card->first_name ?? ''}}&nbsp;{{$card->last_name ?? ''}}
+    {{ $card->card_name ?? $card->meta_title }}
 @endsection
 
 @section('meta')
+    <meta name="description" content="{{ $card->meta_description }}">
+    <meta name="keywords" content="{{ $card->meta_keyword }}">
+    <!-- Open Graph / Social Media Meta Tags (optional but recommended) -->
+    <meta property="og:title" content="{{ $card->meta_title }}">
+    <meta property="og:description" content="{{ $card->meta_description }}">
 @endsection
+@php
+    $qr_color = $card->vcardQr->color ?? '#000000';
+    $qr_background_color = $card->vcardQr->bg_color ?? '#ffffff';
+    $qr_style = $card->vcardQr->style ?? 'square';
+    $qr_eye_style = $card->vcardQr->eye_style ?? 'square';
+    function hexToRgb($hex)
+    {
+        // Remove the "#" if present
+        $hex = ltrim($hex, '#');
+
+        // If shorthand (e.g. "f00"), expand it to "ff0000"
+        if (strlen($hex) === 3) {
+            $hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
+        }
+
+        // Convert to RGB
+        $r = hexdec(substr($hex, 0, 2));
+        $g = hexdec(substr($hex, 2, 2));
+        $b = hexdec(substr($hex, 4, 2));
+
+        return [$r, $g, $b];
+    }
+
+    [$r, $g, $b] = hexToRgb($qr_color); //qr color
+    [$br, $bg, $bb] = hexToRgb($qr_background_color); //qr background color
+
+    $CSVemail = $card->vcardSocials->where('name', 'email')->first()->url ?? null;
+    $CSVwebsite = $card->vcardSocials->where('name', 'website')->first()->url ?? null;
+    $CSVphone = $card->vcardSocials->where('name', 'phone')->first()->url ?? null;
+@endphp
 
 @push('style')
-<link rel="stylesheet" href="{{asset('assets/css/theme1.css')}}">
+    <style>
+        :root {
+            --bg-primary: {{ $card->card_color }};
+        }
 
+        .card_template {
+            max-width: 440px !important;
+            margin: auto;
+        }
+
+        .bg-card-color {
+            background: {{ hexToRgba($card->card_color, 0.8) }};
+        }
+
+        .social_links .social_item:hover {
+            background: {{ hexToRgba($card->card_color, 0.2) }};
+        }
+
+        .card_btn:hover {
+            background-color: {{ hexToRgba($card->card_color, 0.8) }} !important;
+            border-color: {{ hexToRgba($card->card_color, 0.8) }} !important;
+        }
+
+        .card_btn:checked+.btn,
+        .card_btn.active,
+        .card_btn.show,
+        .card_btn:first-child:active,
+        :not(.card_btn)+.card_btn:active {
+            background-color: #6a04c9 !important;
+            border-color: #6a04c9 !important;
+        }
+
+        .business-hour-section {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .section-heading h2 {
+            font-weight: 600;
+        }
+
+        .font-business-hour {
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .mb-10 {
+            margin-bottom: 10px;
+        }
+
+        .product-card {
+            transition: transform 0.3s;
+            cursor: pointer;
+            height: 100%;
+            border: 1px solid #dee2e6;
+            border-radius: 0.375rem;
+            overflow: hidden;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .product-title {
+            color: {{ hexToRgba($card->card_color, 0.8) }};
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .product-price {
+            color: {{ hexToRgba($card->card_color, 0.8) }};
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .product-details {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            font-size: 14px;
+        }
+    </style>
+    <link rel="stylesheet" href="{{ asset('assets/css/card_preview.css') }}">
 @endpush
-@php
-    $setting = getSetting();
-@endphp
 @section('content')
+    <div class="card_template">
+        <div class="card_preview m-md-3 overflow-hidden">
+            <div class="position-relative">
+                <div class="cover_photo" style="{{ !$card->cover_image ? 'height: 350px' : '' }}">
+                    <img src="{{ asset($card->cover_image) }}" class="img-fluid w-100" alt="">
+                    <div class="shape">
+                        <div class="position-relative">
+                            <svg preserveAspectRatio="xMinYMax meet" viewBox="0 0 246 57" xmlns="http://www.w3.org/2000/svg"
+                                class="css-ruqu9c">
+                                <path clip-rule="evenodd"
+                                    d="M 214.7168,6.1113281 C 195.65271,5.9023124 172.37742,11.948182 137.87305,32.529297 110.16613,49.05604 86.980345,56.862784 65.015625,57 H 65 v 1 H 246 V 11.453125 C 236.0775,8.6129313 226.15525,6.2367376 214.7168,6.1113281 Z"
+                                    fill="white" fill-rule="evenodd"></path>
+                                <path clip-rule="evenodd"
+                                    d="M 0,35.773438 V 58 H 65 L 64.97852,57 C 43.192081,57.127508 22.605139,49.707997 0,35.773438 Z "
+                                    fill="white" fill-rule="evenodd"></path>
+                                <path clip-rule="evenodd"
+                                    d="m 0,16.7221 v 19.052 C 45.4067,63.7643 82.6667,65.4583 137.873,32.5286 193.08,-0.401184 219.54,3.87965 246,11.4535 V 6.51403 C 185.24,-16.8661 135.913,29.331 97.6933,40.8564 59.4733,52.3818 33.6467,44.1494 0,16.7221 Z "
+                                    fill="{{ $card->card_color }}" fill-rule="evenodd"></path>
+                            </svg>
+                            <div class="logo">
+                                <img src="{{ $card->profile_image ? asset($card->profile_image) : asset('assets/images/user.jpg') }}"
+                                    class="img-fluid" alt="User name">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="p-3 bg-white">
+                @if (
+                    $card->prefix ||
+                        $card->first_name ||
+                        $card->middle_name ||
+                        $card->last_name ||
+                        $card->suffix ||
+                        $card->maiden_name ||
+                        $card->accreditations ||
+                        $card->job_title ||
+                        $card->department ||
+                        $card->location ||
+                        $card->company)
+                    <div class="card_info mb-2">
+                        <h2 class="preview__name">
+                            {{ $card->prefix }} {{ $card->first_name }} {{ $card->middle_name }} {{ $card->last_name }}
+                            {{ $card->suffix }}
+                            @if ($card->maiden_name)
+                                <span class="maiden-name">({{ $card->maiden_name }})</span>
+                            @endif
+                            @if ($card->accreditations)
+                                <small>{{ $card->accreditations }}</small>
+                            @endif
+                        </h2>
+                        <h5 class="preview__title">{{ $card->job_title }}</h5>
+                        <h4 class="preview__department">{{ $card->department }}</h4>
+                        <h6 class="preview__company">
+                            <em>{{ $card->company }}</em>
+                        </h6>
+                        <h6 class="preview__location">
+                            <em>{{ $card->location }}</em>
+                        </h6>
+                    </div>
+                @endif
+                @if ($card->headline || $card->preferred_name || $card->pronouns)
+                    <div class="mb-2">
+                        <div class="headline mb-2 preview__headline">
+                            {{ $card->headline }}
+                        </div>
+                        @if ($card->preferred_name || $card->pronouns)
+                            <div class="goes_by_info">
+                                <div>
+                                    <svg class="svg_cls" viewBox="0 0 14 14" height="0.875rem" weight="0.875rem"
+                                        fill="rgb(154, 154, 154)" stroke="#E2E8F0">
+                                        <path
+                                            d="M0 3C0 1.89543 0.895431 1 2 1H12C13.1046 1 14 1.89543 14 3V8.625C14 9.72957 13.1046 10.625 12 10.625H5.41128C5.14607 10.625 4.89171 10.7304 4.70418 10.9179L2.26213 13.3599C2.07314 13.5489 1.75 13.4151 1.75 13.1478V11.2083C1.75 10.8862 1.48883 10.625 1.16667 10.625C0.522335 10.625 0 10.1027 0 9.45833V3ZM6.125 4.5H4.375V6.25H5.25V7.125C5.37305 7.125 5.48698 7.10221 5.5918 7.05664C5.69661 7.01107 5.78776 6.94954 5.86523 6.87207C5.94271 6.7946 6.00651 6.70117 6.05664 6.5918C6.10677 6.48242 6.12956 6.36849 6.125 6.25V4.5ZM9.625 4.5H7.875V6.25H8.75V7.125C8.87305 7.125 8.98698 7.10221 9.0918 7.05664C9.19661 7.01107 9.28776 6.94954 9.36523 6.87207C9.44271 6.7946 9.50651 6.70117 9.55664 6.5918C9.60677 6.48242 9.62956 6.36849 9.625 6.25V4.5Z">
+                                        </path>
+                                    </svg>
+                                    <span class="goes_by">Goes by </span>
+                                    <span class="preferred_name preview__preferred__name" id="preview_preferred_name">
+                                        {{ $card->preferred_name }}</span>
+                                    <span class="pronouns_name preview__pronouns__name" id="preview_pronouns_name">
+                                        <em>({{ $card->pronouns }})</em>
+                                    </span>
+                                </div>
+                            </div>
+                        @endif
+                    </div>
+                @endif
+            </div>
+            <div class="social_links bg-white">
+                <ul class="m-0 pl-0">
+                    {{-- @dd($card->vcardSocials) --}}
+                    @foreach ($card->vcardSocials as $fieldCounter => $field)
+                        @php
+                            $id = $field->social_field_id;
+                            $item = DB::table('fields_inputs')->where('id', $id)->first();
+                            $link = '';
+                            if ($item->type == 'link' || $item->type == 'username') {
+                                $link = $field->url;
+                            } elseif ($item->type == 'pdf') {
+                                $link = asset($field->url);
+                            } elseif ($item->type == 'phone') {
+                                $link = 'tel:' . $field->country_code . $field->url;
+                            } elseif ($item->type == 'email') {
+                                $link = 'mailto:' . $field->url;
+                            } elseif ($item->type == 'number') {
+                                $link = $item->base_link . '/' . preg_replace('/[^0-9]/', '', $field->url);
+                            }
+                            // dump($link, $item->type,$item->base_url);
+                        @endphp
+                        <li>
+                            <a href="{{ $link }}" target="_blank" class="d-flex align-items-center social_item">
+                                <div>
+                                    <i class="icon {{ $item->icon }}"></i>
+                                </div>
+                                <div>
+                                    @if ($item->type == 'phone')
+                                        <span>{{ $field->country_code }}{{ $field->url }}</span>
+                                    @elseif($item->type == 'username' || $item->type == 'pdf')
+                                        <span>{{ $field->display_text }}</span>
+                                    @elseif($item->type == 'link')
+                                        <span>{{ $field->display_text }}</span>
+                                    @elseif($item->type == 'email')
+                                        <span>{{ $field->url }}</span>
+                                    @else
+                                        <span>{{ $field->name ?? $field->url }}</span>
+                                    @endif
+                                    @if ($item->label_type == 'dropdown' && $field->display_text)
+                                        @if ($item->type == 'phone')
+                                            <p class='m-0' style='font-size: 15px; font-weight:300'>
+                                                {{ ucfirst($field->display_text) }}</p>
+                                        @else
+                                            <p class='m-0' style='font-size: 15px; font-weight:300'>
+                                                {{ $field->display_text }}</p>
+                                        @endif
+                                    @endif
+                                </div>
+                            </a>
+                        </li>
+                    @endforeach
 
-<div class="template">
-    <div class="banner mb-4 position-relative"
-        style="background-image: url('{{asset($card->cover_image ?? 'assets/images/temmplate-bg2.jpg')}}');">
-        <div class="user_pic">
-            <img src="{{asset(getProfile($card->profile_image))}}" width="120"
-                class="rounded-pill img-fluid" alt="">
-        </div>
-    </div>
-
-    <div class="p-4">
-        <div class="profile_info mt-5 text-center">
-            <h2 id="preview_name">{{$card->first_name}}&nbsp;{{$card->last_name}}</h2>
-            <h4><span id="preview_designation">{{$card->job_title}}</span> at <span id="preview_company">{{$card->company}}</span></h4>
-            <h4 id="preview_address">{{$card->location}}</h4>
-        </div>
-
-        <div class="social_list mt-5 mb-5">
-            <div class="row  row-cols-4 row-cols-sm-5 row-cols-md-5 row-cols-lg-5">
-                <div class="col mb-4">
-                    <div class="content text-center">
-                        <a href="javascript:void(0)" id="copyLink">
-                            <div class="icon">
-                                <i class="fa fa-link"></i>
+                    <li>
+                        <a href="#" data-bs-toggle="modal" data-bs-target="#inquiryModal"
+                            class="d-flex align-items-center social_item">
+                            <div>
+                                <i class="icon fa-solid fa-clipboard-question"></i>
+                            </div>
+                            <div>
+                                <span>Inquiries</span>
+                                <p class='m-0' style='font-size: 15px; font-weight:300'></p>
                             </div>
                         </a>
-                    </div>
-                </div>
-                @if(isset($icons->website))
-                    <div class="col mb-4 icon-wrapper" data-icon="website">
-                        <div class="content text-center">
-                            <a href="{{$icons->website}}" target="_blank">
-                                <div class="icon">
-                                    <i class="fa fa-globe"></i>
+                    </li>
+                    <!-- Modal -->
+                    <div class="modal fade" id="inquiryModal" tabindex="-1" aria-labelledby="inquiryModalLabel"
+                        aria-hidden="true">
+                        <div class="modal-dialog" style="width: auto">
+                            <div class="modal-content">
+                                <div class="modal-header bg-card-color">
+                                    <h5 class="modal-title" id="inquiryModalLabel">Inquiries</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                        aria-label="Close"></button>
                                 </div>
-                            </a>
+                                <div class="modal-body">
+                                    <form id="inquiryForm" action="{{ route('user.card.query.submit') }}" method="post">
+                                        @csrf
+                                        <div class="mb-3">
+                                            <label for="name" class="form-label">Name</label>
+                                            <input type="text" name="name" class="form-control" id="name"
+                                                required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="phone" class="form-label">Phone</label>
+                                            <input type="tel" name="phone" class="form-control" id="phone">
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="email" class="form-label">Email address</label>
+                                            <input type="email" name="email" class="form-control" id="email"
+                                                required>
+                                        </div>
+                                        <input type="hidden" name="vcard_id" value="{{ $card->id }}">
+                                        <div class="mb-3">
+                                            <label for="message" class="form-label">Message</label>
+                                            <textarea class="form-control" name="message" id="message" rows="3" required></textarea>
+                                        </div>
+                                        <div class="col-12 mb-3 mt-2">
+                                            <div class="form-check">
+                                                <input type="checkbox" name="term_policy_check" class="form-check-input"
+                                                    id="privacyPolicyCheckbox" placeholder="" required="">
+                                                <label class="form-check-label fs-small primaryfontColor"
+                                                    for="privacyPolicyCheckbox" style="  color : #000 !important  ">
+                                                    By contacting us, you agree to our <a
+                                                        href="{{ route('frontend.terms-condition') }}" target="_blank"
+                                                        class="text-decoration-underline link-info primaryfontColor"
+                                                        style="font-size: 13px;  color : #000 !important  ">Terms &amp;
+                                                        Conditions</a>
+                                                    &amp;
+                                                    <a href="{{ route('frontend.privacy-policy') }}" target="_blank"
+                                                        class="text-decoration-underline link-info primaryfontColor"
+                                                        style="font-size: 13px;  color : #000 !important  ">Privacy
+                                                        Policy</a>
+                                                    <span>.</span> <span class="text-danger">*</span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                        @if ($setting->google_recaptcha3 == '1')
+                                            <div>
+                                                <input type="hidden" name="g-recaptcha-response"
+                                                    id="g-recaptcha-response">
+                                            </div>
+                                        @endif
+                                    </form>
+                                </div>
+                                <div class="modal-footer text-center">
+                                    <button type="button" class="btn btn-secondary"
+                                        data-bs-dismiss="modal">Close</button>
+                                    <button type="submit" form="inquiryForm" class="btn bg-card-color">Send
+                                        Message</button>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                @endif
 
-                @if(isset($icons->facebook))
-                    <div class="col mb-4 icon-wrapper" data-icon="facebook">
-                        <div class="content text-center">
-                            <a href="{{$icons->facebook}}" target="_blank">
-                                <div class="icon facebook">
-                                    <i class="fab fa-facebook"></i>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-                @endif
-
-                @if(isset($icons->twitter))
-                    <div class="col mb-4 icon-wrapper" data-icon="twitter">
-                        <div class="content text-center">
-                            <a href="{{$icons->twitter}}" target="_blank">
-                                <div class="icon twitter">
-                                    <i class="fab fa-x-twitter"></i>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-                @endif
-
-                @if(isset($icons->twitter))
-                    <div class="col mb-4 icon-wrapper" data-icon="linkedin">
-                        <div class="content text-center">
-                            <a href="{{$icons->linkedin}}" target="_blank">
-                                <div class="icon linkedin">
-                                    <i class="fab fa-linkedin"></i>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-                @endif
-
-                @if(isset($icons->whatsapp))
-                    <div class="col mb-4 icon-wrapper" data-icon="whatsapp">
-                        <div class="content text-center">
-                            <a href="https://wa.me/{{$icons->whatsapp}}" target="_blank">
-                                <div class="icon whatsapp">
-                                    <i class="fab fa-whatsapp"></i>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-                @endif
-
-                @if(isset($icons->pinterest))
-                    <div class="col mb-4 icon-wrapper" data-icon="pinterest">
-                        <div class="content text-center">
-                            <a href="{{$icons->pinterest}}" target="_blank">
-                                <div class="icon pinterest">
-                                    <i class="fab fa-pinterest"></i>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-                @endif
-
-                @if(isset($icons->instagram))
-                    <div class="col mb-4 icon-wrapper" data-icon="instagram">
-                        <div class="content text-center">
-                            <a href="{{$icons->instagram}}" target="_blank">
-                                <div class="icon instagram">
-                                    <i class="fab fa-instagram"></i>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-                @endif
-
-                @if(isset($icons->spotify))
-                    <div class="col mb-4 icon-wrapper" data-icon="spotify">
-                        <div class="content text-center">
-                            <a href="{{$icons->spotify}}" target="_blank">
-                                <div class="icon spotify">
-                                    <i class="fab fa-spotify"></i>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-                @endif
-
-                @if(isset($icons->twitch))
-                    <div class="col mb-4 icon-wrapper" data-icon="twitch">
-                        <div class="content text-center">
-                            <a href="{{$icons->twitch}}" target="_blank">
-                                <div class="icon twitch">
-                                    <i class="fab fa-twitch"></i>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-                @endif
-
-                @if(isset($icons->xing))
-                    <div class="col mb-4 icon-wrapper" data-icon="xing">
-                        <div class="content text-center">
-                            <a href="{{$icons->xing}}" target="_blank">
-                                <div class="icon xing">
-                                    <i class="fab fa-xing"></i>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-                @endif
-
-                @if(isset($icons->telegram))
-                    <div class="col mb-4 icon-wrapper" data-icon="telegram">
-                        <div class="content text-center">
-                            <a href="{{$icons->telegram}}" target="_blank">
-                                <div class="icon telegram">
-                                    <i class="fab fa-telegram"></i>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-                @endif
+                </ul>
             </div>
 
-            <div class="save_contact mt-4 mb-4 text-center">
-                <a href="javascript:void(0)" class="btn btn-dark text-white  rounded-pill w-100" onclick="saveContacts()">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                        viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round"
-                        class="icon-tabler icons-tabler-outline icon-tabler-download">
-                        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                        <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2" />
-                        <path d="M7 11l5 5l5 -5" />
-                        <path d="M12 4l0 12" />
-                    </svg>
-                    {{__('messages.common.add_contact')}}
-                </a>
-            </div>
-            <div class="">
-                <div class="icon-wrap position-relative shadow-sm">
-                    <a href="javascript:void(0)" class="stretched-link">
-                        <div class="d-flex flex-row align-items-center">
-                            <div class="fa_icon me-3">
-                                <i class="fas fa-briefcase"></i>
-                            </div>
-                            <div class="">
-                                <div class="title">{{__('messages.common.company')}}</div>
-                                <div class="description" id="preview_company">{{$card->company}}</div>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-                <div class="icon-wrap position-relative shadow-sm">
-                    <a href="javascript:void(0)" class="stretched-link">
-                        <div class="d-flex flex-row align-items-center">
-                            <div class="fa_icon me-3">
-                                <i class="fas fa-envelope"></i>
-                            </div>
-                            <div class="">
-                                <div class="title">{{__('main.email')}} ({{__('messages.common.business')}})</div>
-                                <div class="description" id="preview_email">{{$card->email}}</div>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-                <div class="icon-wrap position-relative shadow-sm">
-                    <a href="javascript:void(0)" class="stretched-link">
-                        <div class="d-flex flex-row align-items-center">
-                            <div class="fa_icon me-3">
-                                <i class="fas fa-phone"></i>
-                            </div>
-                            <div class="">
-                                <div class="title">{{__('main.phone')}} ({{__('messages.common.business')}})</div>
-                                <div class="description" id="preview_phone">{{$card->phone}}</div>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-                <div class="icon-wrap position-relative shadow-sm">
-                    <a href="javascript:void(0)" class="stretched-link">
-                        <div class="d-flex flex-row align-items-center">
-                            <div class="fa_icon me-3">
-                                <i class="fas fa-map"></i>
-                            </div>
-                            <div class="">
-                                <div class="title">{{__('messages.common.address')}}</div>
-                                <div class="description" id="preview_address">{{$card->location}}</div>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-                @if(isset($icons->website))
-                <div class="icon-wrap position-relative shadow-sm">
-                    <a href="javascript:void(0)" class="stretched-link">
-                        <div class="d-flex flex-row align-items-center">
-                            <div class="fa_icon me-3">
-                                <i class="fas fa-globe"></i>
-                            </div>
-                            <div class="">
-                                <div class="title">{{__('messages.common.website')}}</div>
-                                <div class="description" id="preview_website">{{$icons->website}}</div>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-                @endif
-                @if(isset($card->paypal))
-                <div class="icon-wrap position-relative shadow-sm">
-                    <a href="javascript:void(0)" class="stretched-link">
-                        <div class="d-flex flex-row align-items-center">
-                            <div class="fa_icon me-3">
-                                <i class="fa-brands fa-paypal"></i>
-                            </div>
-                            <div class="">
-                                <div class="title">{{__('messages.card.paypal')}}</div>
-                                <div class="description" id="preview_paypal">{{$card->paypal}}</div>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-                @endif
-                <div class="icon-wrap position-relative shadow-sm">
-                    <a href="javascript:void(0)" class="stretched-link"
-                        data-bs-toggle="modal" data-bs-target="#exchangeModal">
-                        <div class="d-flex flex-row align-items-center">
-                            <div class="fa_icon me-3">
-                                <i class="fa fa-people-arrows"></i>
-                            </div>
-                            <div class="">
-                                <div class="title">{{__('messages.card.exchange_contact')}}</div>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-            </div>
-        </div>
 
-        <div class="share-profile text-center mb-5">
-            <button class="btn btn-dark" data-bs-toggle="offcanvas" data-bs-target="#offcanvasBottom"
-            aria-controls="offcanvasBottom">
-                <i class="fa fa-share"></i>
-            </button>
-        </div>
+            {{-- store --}}
+            @if ($card->store_active == 1 && $products->count() > 0)
+                <div class="container py-2">
+                    <div class="section-heading text-center overflow-hidden mb-2">
+                        <h4 class="mb-0" style="color: {{ hexToRgba($card->card_color, 0.8) }} !important;"><i
+                                class="fa-solid fa-store"></i> My Store</h4>
+                    </div>
+                    <div class="row mt-2 g-2">
 
-        <div class="copyright text-center">
-            <p>{{$setting->site_name}}</p>
-            <div class="language mb-3">
-                <form method="post" action="{{route('change.card.language')}}">
-                    @csrf
-                    <select class="form-control form-select" name="locale" style="margin:auto;" onchange="this.form.submit()">
-                        @foreach (getAllLanguageWithFullData() as $key => $language)
-                            <option value="{{ $language->iso_code }}" {{checkCardLanguageSession() == $language->iso_code ? 'selected' : ''}}>
-                                {{ strtoupper($language->iso_code) }}
-                            </option>
+                        @foreach ($products as $product)
+                            @php
+                                // Prepare data with proper escaping for JavaScript
+                                $productName = str_replace(
+                                    ["\r", "\n", "'", "\""],
+                                    [' ', ' ', "\\'", "\\\""],
+                                    $product->name ?? '',
+                                );
+                                $productPrice = ($product->currency->symbol ?? '$') . ' ' . ($product->price ?? '');
+                                $productDesc = str_replace(
+                                    ["\r", "\n", "'", "\""],
+                                    [' ', ' ', "\\'", "\\\""],
+                                    $product->description ?? '',
+                                );
+                                $productUrl = route('card.product.preview', [
+                                    'id' => $product->id,
+                                    'slug' => $product->slug ?? '',
+                                ]);
+                                $productImage = asset($product->image ?? '');
+                            @endphp
+                            <div class="col-6 col-md-6 col-lg-6">
+                                <div class="product-card h-100"
+                                    onclick="shareProductWithPreview(
+                                                '{{ $productName }}',
+                                                '{{ $productPrice }}',
+                                                '{{ $productDesc }}',
+                                                '{{ $productUrl }}',
+                                                '{{ $productImage }}'
+                                            )">
+                                    <img src="{{ asset($product->image) }}" class="product-image card-img-top"
+                                        alt="Premium Headphones">
+                                    <div class="card-body p-2">
+                                        <h5 class="card-title product-title">{{ $product->name }}</h5>
+                                        <p class="product-price h5">{{ $product->currency->symbol ?? '$' }}
+                                            {{ $product->price }}</p>
+                                        <p class="card-text product-details">{{ $product->description }}</p>
+                                    </div>
+                                </div>
+                            </div>
                         @endforeach
-                    </select>
-                </form>
-            </div>
-            <p class="m-0">
-                <a href="{{route('login')}}">{{__('messages.card.login_create')}}</a>
-            </p>
-            <p> <a href="javascript:void(0)">{{__('messages.card.imprint_privacy_policy')}}</a></p>
-        </div>
-    </div>
-</div>
 
-<!-- Modal -->
-<div class="contact_modal modal fade" id="exchangeModal" tabindex="-1" aria-labelledby="exchangeModalLabel"
-    aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h1 class="modal-title fs-5" id="exchangeModalLabel">{{__('messages.card.exchange_contact')}}</h1>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                </div>
+            @endif
+
+
+
+            <div class="container py-2">
+                <div class="row justify-content-center">
+                    <div class="col-lg-12 col-md-12 col-sm-10">
+                        <div class="card shadow-sm border-0">
+                            <div class="card-body p-2 text-center">
+                                <h4 class="card-title mb-2">QR Code</h4>
+
+                                <div class="qr-container position-relative d-inline-block m-2">
+                                    <!-- QR Code SVG -->
+                                    {!! QrCode::size(180)->style($qr_style)->eye($qr_eye_style)->color($r, $g, $b)->backgroundColor($br, $bg, $bb)->generate(route('card.preview', $card->url_alias)) !!}
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="modal-body">
-                <form id="connect-form" action="{{route('user.card.query.submit')}}" method="post">
-                    @csrf
-                    <input type="hidden" name="vcard_id" id="vcard_id" value="{{$card->id}}">
-                    <div class="mb-3">
-                        <label for="name" class="form-label">{{__('messages.card.full_name')}} <span class="text-danger">*</span></label>
-                        <input class="form-control" id="name" name="name" type="text"
-                            placeholder="{{__('messages.placeholder.enter_name')}}" required>
+
+            @if (@$card->businessHour->is_active == 1)
+                <div class="container py-2">
+                    <div class="business-hour-section pt-4 px-4">
+                        <div class="section-heading text-center overflow-hidden mb-2">
+                            <h4 class="mb-0" style="color: #000 !important;">Business Hours</h4>
+                        </div>
+                        <div class="business-hours mt-3">
+                            <div class="mb-10 d-flex justify-content-between" style="color: #000 !important;">
+                                <span class="font-business-hour">Monday:</span>
+                                @if ($card->businessHour->monday_status == 1)
+                                    <span class="font-business-hour">{{ $card->businessHour->monday_start }} -
+                                        {{ $card->businessHour->monday_end }}</span>
+                                @else
+                                    <span class="font-business-hour">Closed</span>
+                                @endif
+                            </div>
+                            <div class="mb-10 d-flex justify-content-between" style="color: #000 !important;">
+                                <span class="font-business-hour">Tuesday:</span>
+                                @if ($card->businessHour->tuesday_status == 1)
+                                    <span class="font-business-hour">{{ $card->businessHour->tuesday_start }} -
+                                        {{ $card->businessHour->tuesday_end }}</span>
+                                @else
+                                    <span class="font-business-hour">Closed</span>
+                                @endif
+                            </div>
+                            <div class="mb-10 d-flex justify-content-between" style="color: #000 !important;">
+                                <span class="font-business-hour">Wednesday:</span>
+                                @if ($card->businessHour->wednesday_status == 1)
+                                    <span class="font-business-hour">{{ $card->businessHour->wednesday_start }} -
+                                        {{ $card->businessHour->wednesday_end }}</span>
+                                @else
+                                    <span class="font-business-hour">Closed</span>
+                                @endif
+                            </div>
+                            <div class="mb-10 d-flex justify-content-between" style="color: #000 !important;">
+                                <span class="font-business-hour">Thursday:</span>
+                                @if ($card->businessHour->thursday_status == 1)
+                                    <span class="font-business-hour">{{ $card->businessHour->thursday_start }} -
+                                        {{ $card->businessHour->thursday_end }}</span>
+                                @else
+                                    <span class="font-business-hour">Closed</span>
+                                @endif
+                            </div>
+                            <div class="mb-10 d-flex justify-content-between" style="color: #000 !important;">
+                                <span class="font-business-hour">Friday:</span>
+                                @if ($card->businessHour->friday_status == 1)
+                                    <span class="font-business-hour">{{ $card->businessHour->friday_start }} -
+                                        {{ $card->businessHour->friday_end }}</span>
+                                @else
+                                    <span class="font-business-hour">Closed</span>
+                                @endif
+                            </div>
+                            <div class="mb-10 d-flex justify-content-between" style="color: #000 !important;">
+                                <span class="font-business-hour">Saturday:</span>
+                                @if ($card->businessHour->saturday_status == 1)
+                                    <span class="font-business-hour">{{ $card->businessHour->saturday_start }} -
+                                        {{ $card->businessHour->saturday_end }}</span>
+                                @else
+                                    <span class="font-business-hour">Closed</span>
+                                @endif
+                            </div>
+                            <div class="mb-10 d-flex justify-content-between" style="color: #000 !important;">
+                                <span class="font-business-hour">Sunday:</span>
+                                @if ($card->businessHour->sunday_status == 1)
+                                    <span class="font-business-hour">{{ $card->businessHour->sunday_start }} -
+                                        {{ $card->businessHour->sunday_end }}</span>
+                                @else
+                                    <span class="font-business-hour">Closed</span>
+                                @endif
+                            </div>
+                        </div>
                     </div>
-                    <div class="mb-3">
-                        <label for="email" class="form-label">{{__('messages.card.email_address')}} <span
-                                class="text-danger">*</span></label>
-                        <input class="form-control" id="email" name="email" type="email"
-                            placeholder="{{__('messages.placeholder.enter_email')}}" required>
-                    </div>
-                    <div class="mb-3">
-                        <label for="phone" class="form-label">{{__('messages.card.phone_number')}} <span
-                                class="text-danger">*</span></label>
-                        <input class="form-control" id="phone" name="phone" type="tel" required
-                            placeholder="{{__('messages.placeholder.enter_phone')}}" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');" value="{{old('phone')}}">
-                    </div>
-                    <div class="mb-3">
-                        <label for="job_title" class="form-label">{{__('messages.card.job_title')}}</label>
-                        <input class="form-control" id="job_title" name="job_title" type="text"
-                            placeholder="{{__('messages.placeholder.enter_job_title')}}">
-                    </div>
-                    <div class="mb-3">
-                        <label for="company_name" class="form-label">{{__('messages.card.company_name')}}</label>
-                        <input class="form-control" id="company_name" name="company_name" type="text"
-                            placeholder="{{__('messages.placeholder.enter_company')}}">
-                    </div>
-                    <div class="mb-3">
-                        <label for="message" class="form-label">{{__('messages.common.message')}} <span class="text-danger">*</span></label>
-                        <textarea class="form-control" id="message" name="message"
-                            style="height:80px;" cols="30" rows="5"
-                            placeholder="{{__('messages.placeholder.enter_question')}}" required=""></textarea>
-                    </div>
-                    <button class="btn btn-dark w-100  contactBtn" type="submit">
-                        <span class="btn-txt">{{__('main.Submit')}}</span>
+                </div>
+            @endif
+
+
+
+        </div>
+
+        <div class="fixed-bottom z-3">
+            {{-- card button --}}
+            @if (@$card->user_id == @auth()->user()->id)
+                <div class="text-center mt-4 mb-4">
+                    <button class="card_btn btn btn-primary text-uppercase">
+                        <svg viewBox="0 0 24 24" width="20" height="20" focusable="false"
+                            class="chakra-icon css-1f73ss7" aria-hidden="true">
+                            <path
+                                d="M7 4.25C7 3.69772 7.44772 3.25 8 3.25C8.55228 3.25 9 3.69772 9 4.25V6.25C9 6.80228 8.55228 7.25 8 7.25C7.44772 7.25 7 6.80228 7 6.25V4.25Z"
+                                fill="currentColor"></path>
+                            <path clip-rule="evenodd"
+                                d="M6.5 5.75V6.25C6.5 7.07843 7.17157 7.75 8 7.75C8.82843 7.75 9.5 7.07843 9.5 6.25V5.75H14.5V6.25C14.5 7.07843 15.1716 7.75 16 7.75C16.8284 7.75 17.5 7.07843 17.5 6.25V5.75H20C21.1046 5.75 22 6.64543 22 7.75V18.75C22 19.8546 21.1046 20.75 20 20.75H4C2.89543 20.75 2 19.8546 2 18.75V7.75C2 6.64543 2.89543 5.75 4 5.75H6.5ZM5.99984 11.75C5.99984 10.6454 6.89527 9.75 7.99984 9.75C9.10441 9.75 9.99984 10.6454 9.99984 11.75C9.99984 12.8546 9.10441 13.75 7.99984 13.75C6.89527 13.75 5.99984 12.8546 5.99984 11.75ZM19.4998 11.75C19.776 11.75 19.9998 11.9739 19.9998 12.25C19.9998 12.5261 19.776 12.75 19.4998 12.75H14.4998C14.2237 12.75 13.9998 12.5261 13.9998 12.25C13.9998 11.9739 14.2237 11.75 14.4998 11.75H19.4998ZM19.4998 13.75C19.776 13.75 19.9998 13.9739 19.9998 14.25C19.9998 14.5261 19.776 14.75 19.4998 14.75H14.4998C14.2237 14.75 13.9998 14.5261 13.9998 14.25C13.9998 13.9739 14.2237 13.75 14.4998 13.75H19.4998ZM19.9998 16.25C19.9998 15.9739 19.776 15.75 19.4998 15.75H14.4998C14.2237 15.75 13.9998 15.9739 13.9998 16.25C13.9998 16.5261 14.2237 16.75 14.4998 16.75H19.4998C19.776 16.75 19.9998 16.5261 19.9998 16.25ZM7.99984 14.25C9.86732 14.25 11.4359 15.5298 11.8764 17.2601C12.0127 17.7953 11.5521 18.25 10.9998 18.25H4.99984C4.44755 18.25 3.98701 17.7953 4.12326 17.2601C4.56378 15.5298 6.13236 14.25 7.99984 14.25Z"
+                                fill="currentColor" fill-rule="evenodd"></path>
+                            <path
+                                d="M16 3.25C15.4477 3.25 15 3.69772 15 4.25V6.25C15 6.80228 15.4477 7.25 16 7.25C16.5523 7.25 17 6.80228 17 6.25V4.25C17 3.69772 16.5523 3.25 16 3.25Z"
+                                fill="currentColor"></path>
+                        </svg>
+                        This is your Card
                     </button>
-                </form>
+                </div>
+            @else
+                <div class="text-center mt-4 mb-4">
+                    <button class="card_btn btn btn-primary text-uppercase" onclick="saveContacts()">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" class="icon-tabler icons-tabler-outline icon-tabler-download">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                            <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2" />
+                            <path d="M7 11l5 5l5 -5" />
+                            <path d="M12 4l0 12" />
+                        </svg>
+                        Save Contact
+                    </button>
+                </div>
+            @endif
+
+
+            <div class="text-center">
+                @if ($card->self_branding && $card->user?->self_branding == 1)
+                    <a class="site_link" target="_blank">{{ $card->self_branding }}</a>
+                @else
+                    <a href="{{ route('user.card.index') }}" class="site_link" target="_blank">Digital business card
+                        from
+                        Taponlink</a>
+                @endif
             </div>
         </div>
-    </div>
-</div>
 
-<!-- share  -->
-<div class="offcanvas offcanvas-bottom" tabindex="-1" id="offcanvasBottom" aria-labelledby="offcanvasBottomLabel">
-    <div class="offcanvas-header">
-        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
     </div>
-    <div class="offcanvas-body small">
-        <div class="text-center">
-            {{-- <img src="assets/images/qrcode.svg" class="mb-3" width="150" alt="">  --}}
-            <div id="qrcode" class="mb-3 qrcode" width="150"></div> <br>
-            <a href="javascript:void(0)" class="btn btn-primary rounded-pill px-5 download-qr">
-                <i class="fa fa-share-nodes"></i>
-                {{__('messages.card.share_profile')}}
-            </a>
-        </div>
-    </div>
-</div>
 @endsection
-
 @push('script')
-<script type="text/javascript" src="{{ asset('assets/js/jquery-qrcode.min.js') }}"></script>
-<script>
-    document.getElementById('copyLink').addEventListener('click', function() {
-        var tempInput = document.createElement('input');
-        tempInput.value = window.location.href;
-        document.body.appendChild(tempInput);
-        tempInput.select();
-        document.execCommand('copy');
-        document.body.removeChild(tempInput);
-        toastr.success('URL copied to clipboard');
-    });
+    @if ($setting->google_recaptcha3 == '1')
+        <script src="https://www.google.com/recaptcha/api.js?render={{ $setting->recaptcha_site_key }}"></script>
+        <script>
+            grecaptcha.ready(function() {
+                console.log("reCAPTCHA is ready");
+                grecaptcha.execute('{{ $setting->recaptcha_site_key }}', {
+                    action: 'submit'
+                }).then(function(token) {
+                    document.getElementById('g-recaptcha-response').value = token;
+                }).catch(function(error) {
+                    console.error("reCAPTCHA execution error:", error);
+                });
+            });
+        </script>
+    @endif
+    <script>
+        function shareProductWithPreview(title, price, details, productUrl) {
+            // Get and clean phone number
+            const rawPhoneNumber = "{{ $card->user->dial_code }}{{ $card->user->phone ?? '' }}";
+            const cleanedNumber = rawPhoneNumber.replace(/\D/g, '');
 
-    const qr_text = window.location.href;
+            // Validate phone number
+            if (!cleanedNumber || cleanedNumber.length < 8) { // Adjust minimum length as needed
+                alert('Please provide a valid phone number to share this product');
+                return;
+            }
 
-    qrparams = {
-        render:'image',
-        minVersion:3,
-        mode: Number(0),
-        fill: "#292b2e",
-        background: "#ffffff",
-        size: 150,
-        left: 0,
-        text: qr_text,
-        top: 0,
-        radius: 0.5,
-        label:'QR Code',
-        quiet: 3,
-    };
-    $(document).ready(function () {
-        $(".qrcode").qrcode(qrparams);
-    });
+            // Ensure the number has a country code (you might need to adjust this based on your requirements)
+            const phoneNumber = cleanedNumber;
 
-    document.addEventListener('DOMContentLoaded', function() {
-        var downloadBtn = document.querySelector('.download-qr');
-        downloadBtn.addEventListener('click', function() {
-            var currentUrl = window.location.href;
+            // Shorten details to 100 characters
+            const shortDetails = details.length > 100 ? details.substring(0, 97) + '...' : details;
 
-            var qrImageSrc = document.getElementById('qrcode').querySelector('img').src;
-            downloadQR(qrImageSrc, 'qr_code.png');
-        });
+            // Create the message with product link
+            const message = `🏷 *${title}* - ${price}\n${shortDetails}\n\n🔗${productUrl}`;
 
-        function downloadQR(url, filename) {
+            // Encode the message for URL
+            const encodedMessage = encodeURIComponent(message);
+
+            // Create WhatsApp share URL
+            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+
+            // Open in new tab
+            window.open(whatsappUrl, '_blank');
+        }
+    </script>
+    <script>
+        async function saveContacts() {
+            try {
+                var cardId = '{{ $card->id }}'; // Get the card ID
+                var name = '{{ ucwords($card->first_name . ' ' . $card->last_name) }}';
+                var filename = '{{ strtolower($card->first_name . '-' . $card->last_name) }}';
+                var email = '{{ $CSVemail }}';
+                var phone = '{{ $CSVphone }}';
+                var jobTitle = '{{ $card->job_title }}';
+                var company = '{{ $card->company }}';
+                var location = '{{ $card->location }}';
+                var website = '{{ $CSVwebsite }}';
+                var profilePictureUrl = '{{ asset($card->profile_image) }}';
+
+                // First, increment the save count
+                await fetch(`/card/increment-contact-saves/${cardId}`, {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    }
+                });
+
+                // Fetch the image and convert to base64
+                const response = await fetch(profilePictureUrl);
+                const blob = await response.blob();
+                const base64Data = await new Promise((resolve) => {
+                    const reader = new FileReader();
+                    reader.onloadend = () => resolve(reader.result.split(',')[1]);
+                    reader.readAsDataURL(blob);
+                });
+
+                var vCardData = [
+                    'BEGIN:VCARD',
+                    'VERSION:3.0',
+                    'FN:' + name,
+                    'EMAIL:' + email,
+                    'TEL:' + phone,
+                    'TITLE:' + jobTitle,
+                    'ORG:' + company,
+                    'ADR;TYPE=WORK:' + location,
+                    'URL:' + website,
+                    'PHOTO;ENCODING=b;TYPE=JPEG:' + base64Data,
+                    'END:VCARD'
+                ];
+
+                var vCardBlob = new Blob([vCardData.join('\n')], {
+                    type: 'text/vcard;charset=utf-8'
+                });
+                var link = document.createElement('a');
+                link.href = window.URL.createObjectURL(vCardBlob);
+                link.download = filename + '.vcf';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            } catch (error) {
+                console.error('Error generating vCard:', error);
+                // Fallback to version without photo if there's an error
+                saveContactsWithoutPhoto();
+            }
+        }
+
+        // Fallback function without photo
+        function saveContactsWithoutPhoto() {
+            var name = '{{ ucwords($card->first_name . ' ' . $card->last_name) }}';
+            var filename = '{{ strtolower($card->first_name . '-' . $card->last_name) }}';
+            var email = '{{ $CSVemail }}';
+            var phone = '{{ $CSVphone }}';
+            var jobTitle = '{{ $card->job_title }}';
+            var company = '{{ $card->company }}';
+            var location = '{{ $card->location }}';
+            var website = '{{ $CSVwebsite }}';
+
+            var vCardData = [
+                'BEGIN:VCARD',
+                'VERSION:3.0',
+                'FN:' + name,
+                'EMAIL:' + email,
+                'TEL:' + phone,
+                'TITLE:' + jobTitle,
+                'ORG:' + company,
+                'ADR;TYPE=WORK:' + location,
+                'URL:' + website,
+                'END:VCARD'
+            ];
+
+            var vCardBlob = new Blob([vCardData.join('\n')], {
+                type: 'text/vcard;charset=utf-8'
+            });
             var link = document.createElement('a');
-            link.href = url;
-            link.download = filename;
+            link.href = window.URL.createObjectURL(vCardBlob);
+            link.download = filename + '.vcf';
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
         }
-    });
-</script>
-<script>
-function saveContacts() {
-    var name = '{{ ucwords($card->first_name . ' ' . $card->last_name) }}';
-    var filename = '{{ strtolower($card->first_name . '-' . $card->last_name) }}';
-    var email = '{{ $card->email }}';
-    var phone = '{{ $card->phone }}';
-    var jobTitle = '{{ $card->job_title }}';
-    var company = '{{ $card->company }}';
-    var location = '{{ $card->location }}';
-    var website = '{{ $card->website }}';
+    </script>
 
-
-    var profilePicture = '{{ asset($card->profile_image) }}';
-
-    var vCardData = [
-        'BEGIN:VCARD',
-        'VERSION:3.0',
-        'FN:' + name,
-        'EMAIL:' + email,
-        'TEL:' + phone,
-        'TITLE:' + jobTitle,
-        'ORG:' + company,
-        'ADR;TYPE=WORK:' + location,
-        'URL:' + website,
-        'PHOTO;VALUE=URL:' + profilePicture,
-        'END:VCARD'
-    ];
-
-    // Add social links to vCard
-    // var socialLinks = [
-    //     '{{ $card->social_link1 }}',
-    //     '{{ $card->social_link2 }}',
-    // ];
-    // socialLinks.forEach(function(link, index) {
-    //     if (link) {
-    //         vCardData.splice(vCardData.length - 1, 0, 'X-SOCIALPROFILE;TYPE=social' + (index + 1) + ':' + link);
-    //     }
-    // });
-
-    var blob = new Blob([vCardData.join('\n')], {
-        type: 'text/vcard;charset=utf-8'
-    });
-    var link = document.createElement('a');
-    link.href = window.URL.createObjectURL(blob);
-    link.download = filename + '.vcf';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-}
-</script>
 @endpush

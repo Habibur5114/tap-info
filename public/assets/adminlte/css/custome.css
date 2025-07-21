@@ -1,11 +1,82 @@
-.sidebar-dark-primary .nav-sidebar>.nav-item>.nav-link.active,
-.sidebar-light-primary .nav-sidebar>.nav-item>.nav-link.active {
-    background-color: #353f8a !important;
-    color: #fff;
+.sidebar-dark-primary .nav-sidebar>.nav-item>.nav-link.active, .sidebar-light-primary .nav-sidebar>.nav-item>.nav-link.active {
+    background-color: #8a2be2 !important;
+    color: #fff !important;
 }
-
+.sidebar {
+    background: #ffffff;
+    border-right: 1px solid #DDD;
+    background: linear-gradient(130deg, #f2e4ff, #ffffff);
+}
 .elevation-4 {
     box-shadow: none !important;
+}
+
+.content-wrapper {
+    background-color: #f5f7fa !important;
+}
+
+.nav-sidebar .nav-item>.nav-link {
+    color: #212121 !important;
+    font-size: 15px;
+    margin-bottom: 5px;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.small-box {
+    border-radius: 8px;
+    display: block;
+    margin-bottom: 20px;
+    position: relative;
+    box-shadow: none !important;
+    border: 1px solid #ddd;
+    background: linear-gradient(45deg, #f2e4ff, transparent);
+}
+
+.small-box h3{
+    font-weight: 500;
+}
+
+
+.small-box>.small-box-footer {
+    background-color: rgb(236 215 255) !important;
+    color: rgb(138 43 226) !important;
+}
+
+
+.nav-sidebar .nav-treeview>.nav-item>.nav-link>.nav-icon {
+    font-size: 13px;
+}
+
+.nav-sidebar .nav-item>.nav-link:hover {
+    color: #8a2be2 !important;
+    background: #8a2be217 !important;
+}
+
+.nav.nav-treeview .nav-link.active {
+    color: #8a2be2 !important;
+}
+
+
+
+.card-title{
+    float:inherit !important;
+}
+
+.btn-primary {
+    background: #8a2be2;
+    border-color: #8a2be2;
+}
+
+.btn-primary:hover{
+    background: #701bbe !important;
+    border-color: #701bbe !important;
+}
+
+.nav-sidebar .nav-item>.nav-link .right {
+    font-size: 13px;
+    right: 9px;
+    top: 14px;
 }
 
 [class*=sidebar-dark-] {
@@ -13,8 +84,7 @@
 }
 
 .nav-sidebar .nav-item>.nav-link {
-    font-size: 17px;
-    color: #eee;
+    font-size: 16px;
 }
 
 [class*=sidebar-dark] .brand-link {
@@ -45,7 +115,15 @@ div#dataTables_filter input[type="search"] {
     border: 1px solid #CCC;
     height: 31px;
     border-radius: 50px;
-    padding: 4px 7px;
+    padding: 12px 12px;
+}
+
+select[name="dataTables_length"] {
+    padding: 4px 12px;
+    border: 1px solid #EEE;
+    border-radius: 2px;
+    outline: none !important;
+    box-shadow: none !important;
 }
 
 div#dataTables_info {
@@ -105,9 +183,7 @@ label:not(.form-check-label):not(.custom-file-label) {
     font-weight: 400 !important;
 }
 
-.form-control {
-    height: calc(44px + 2px) !important;
-}
+
 
 table.dataTable tbody th,
 table.dataTable tbody td {
@@ -115,9 +191,6 @@ table.dataTable tbody td {
     vertical-align: middle;
 }
 
-textarea.form-control {
-    height: 150px !important;
-}
 
 body:not(.layout-fixed) .main-sidebar {
     position: fixed !important;
@@ -262,11 +335,12 @@ body:not(.layout-fixed) .main-sidebar {
 }
 
 .grid_card .card {
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    /* box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); */
     max-height: 32.4375rem;
     border-radius: 12px;
-    height: 100%;
+    /* height: 100%; */
     transition: all 0.2s ease;
+
     -webkit-transition: all 0.2s ease;
     -moz-transition: all 0.2s ease;
     -ms-transition: all 0.2s ease;
@@ -472,6 +546,60 @@ body:not(.layout-fixed) .main-sidebar {
     width: 25px;
     text-align: center;
     margin-right: 3px;
+}
+
+/* Image upload file design */
+.profile-pic {
+    width: 130px;
+    height: 130px;
+}
+
+.file-upload {
+    display: none;
+}
+
+.circle {
+    border-radius: 100% !important;
+    overflow: hidden;
+    width: 128px;
+    height: 128px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    position: relative;
+    /* top: 72px; */
+}
+
+.nav-link.active {
+    color: #8a2be2 !important;
+    background: #8a2be217 !important;
+}
+/* img {
+    max-width: 100%;
+    height: auto;
+} */
+
+.p-image {
+    position: absolute;
+    top: 88px;
+    left: 92px;
+    color: #666666;
+    transition: all .3s cubic-bezier(.175, .885, .32, 1.275);
+}
+
+.p-image:hover {
+    transition: all .3s cubic-bezier(.175, .885, .32, 1.275);
+}
+
+.upload-button {
+    font-size: 1.2em;
+}
+
+.upload-button:hover {
+    transition: all .3s cubic-bezier(.175, .885, .32, 1.275);
+    color: #999;
+}
+
+.upload-button {
+    cursor: pointer;
 }
 
 @media screen and (max-width:575px) {

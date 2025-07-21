@@ -1,4 +1,5 @@
 @extends('admin.layouts.master')
+@section('faqDropdown', 'menu-open')
 @section('faq', 'active')
 @section('title'){{ $data['title'] ?? '' }} @endsection
 
@@ -8,37 +9,20 @@
 
 @section('content')
     <div class="content-wrapper">
-        <div class="content-header">
-            <div class="container-fluid">
-                <div class="row mb-2">
-                    <div class="col-sm-6">
-                        <h1 class="m-0">{{ $data['title'] ?? '' }}</h1>
-                    </div>
-                    <div class="col-sm-6">
-                        <ol class="breadcrumb float-sm-right">
-                            <li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">Dashboard</a></li>
-                            <li class="breadcrumb-item active">{{ $data['title'] ?? '' }}</li>
-                        </ol>
-                    </div>
-                </div>
-            </div>
-        </div>
-
         <div class="content">
-            <div class="container-fluid">
+            <div class="container-fluid pt-3">
                 <div class="row">
                     <div class="col-12">
                         <div class="card">
                             <div class="card-header">
                                 <div class="row align-items-center">
                                     <div class="col-6">
-                                        <h3 class="card-title">Manage Faq </h3>
+                                        <h3 class="card-title">{{ $data['title'] ?? '' }} </h3>
                                     </div>
                                     <div class="col-6">
                                         <div class="float-right">
                                             @if (Auth::user()->can('admin.faq.create'))
-                                                <a href="{{ route('admin.faq.create') }}" class="btn btn-primary btn-sm">Add
-                                                    New</a>
+                                                <a href="{{ route('admin.faq.create') }}" class="btn btn-primary btn-sm">{{__('main.add_new')}}</a>
                                             @endif
                                         </div>
                                     </div>
@@ -49,12 +33,13 @@
                                 <table id="dataTables" class="table table-hover jsgrid-table">
                                     <thead>
                                         <tr>
-                                            <th>SL</th>
-                                            <th>Question</th>
-                                            <th>Answer</th>
-                                            <th>Published Status</th>
-                                            <th>Order Number</th>
-                                            <th>Action</th>
+                                            <th>{{ __('main.sl') }}</th>
+                                            <th>{{__('main.question')}}</th>
+                                            <th>{{__('main.answer')}}</th>
+                                            <th>{{__('main.category')}}</th>
+                                            <th>{{__('main.published_status')}}</th>
+                                            <th>{{__('main.order_number')}}</th>
+                                            <th>{{__('main.action')}}</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -63,31 +48,46 @@
                                                 <td>{{ $loop->iteration }}</td>
                                                 <td>{{ $row->title }}</td>
                                                 <td>{!! Str::limit($row->body, 50, '...') !!}</td>
+                                                <td><span class="pl-2">{{($row->category->name)}}</span></td>
                                                 <td>
-                                                    @if ($row->is_active == 1)
-                                                        <span class="badge badge-success">Published</span>
+                                                    @if ($row->status == '1')
+                                                        <span class="text-success pl-2">{{ __('main.published') }}</span>
                                                     @else
-                                                        <span class="badge badge-danger">Unpublished</span>
+                                                        <span class="text-danger pl-2">{{ __('main.unpublished') }}</span>
                                                     @endif
                                                 </td>
                                                 <td>
-                                                    {{ $row->order_id }}
+                                                    <span class="pl-2">{{ $row->order_id }}</span>
                                                 </td>
                                                 <td>
-                                                    @if (Auth::user()->can('admin.faq.view'))
-                                                        <a href="{{ route('admin.faq.view', $row->id) }}"
-                                                            class="btn btn-xs btn-primary btn-xs">View</a>
-                                                    @endif
+                                                    <div class="dropdown pl-2">
+                                                        <button class="btn btn-xs btn-secondary dropdown-toggle btn-sm"
+                                                            type="button" data-toggle="dropdown" aria-expanded="false">
+                                                            {{ __('main.actions') }}
+                                                        </button>
+                                                        <div class="dropdown-menu">
+                                                            @if (Auth::user()->can('admin.faq.view'))
+                                                                <a href="{{ route('admin.faq.view', $row->id) }}"
+                                                                    class="dropdown-item">
+                                                                    <i class="fa-solid fa-eye"></i> {{ __('main.view') }}
+                                                                </a>
+                                                            @endif
 
-                                                    @if (Auth::user()->can('admin.faq.edit'))
-                                                        <a href="{{ route('admin.faq.edit', $row->id) }}"
-                                                            class="btn btn-xs btn-secondary btn-xs">Edit</a>
-                                                    @endif
+                                                            @if (Auth::user()->can('admin.faq.edit'))
+                                                                <a href="{{ route('admin.faq.edit', $row->id) }}"
+                                                                    class="dropdown-item">
+                                                                    <i class="fa-regular fa-pen-to-square"></i> {{ __('main.edit') }}
+                                                                </a>
+                                                            @endif
 
-                                                    @if (Auth::user()->can('admin.faq.delete'))
-                                                        <a href="{{ route('admin.faq.delete', $row->id) }}" id="deleteData"
-                                                            class="btn btn-xs btn-danger btn-xs">Delete</a>
-                                                    @endif
+                                                            @if (Auth::user()->can('admin.faq.delete'))
+                                                                <a href="{{ route('admin.faq.delete', $row->id) }}"
+                                                                    id="deleteData" class="dropdown-item">
+                                                                    <i class="fa-solid fa-trash-can"></i> {{ __('main.delete') }}
+                                                                </a>
+                                                            @endif
+                                                        </div>
+                                                    </div>
                                                 </td>
                                             </tr>
                                         @endforeach

@@ -33,7 +33,7 @@ class SeoController extends Controller
             abort(403, 'Sorry !! You are Unauthorized.');
        }
 
-        $data['title']  = __('messages.common.seo');
+        $data['title']  = __('main.seo');
         $data['rows']   =  Seo::orderBy('id', 'desc')->get();
         return view('admin.seo.index',compact('data'));
     }

@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "dhakasoftware25",
+  "private_key_id": "78a1d7be44d90025dd192be594eec962a4e9f719",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQDMznXwKDSAHGma\n/snKBAnGIyDunIzlFOG/uTIvRXS/K+nDm6W0Ywkh9BV+E4Rtu3AtTuqiS1AgMb/I\nyXFSpkUW8G5XqQQ+TRYVsDqaMU71QHmx631hjdNSfiU0gV3LKFLMzBWFXfCSOZJI\nMVEvBYh5NsUhCuuPYCGFh4Rg3MSU7b79q5wvDMc0eSHO4CMnASnjzrIaFZgjtuZC\nIOg+boQ/LlnNkIaBFyaVciUWzMoW5vCVS8Zc+G8JI8c900lUGUL+xlI73SRRsISo\n8iAuE4rVsowS79qXyVYsBQkIXQU5n2p4csgoepnc+73o3PGJ51puDAbPcD+U8UlD\nYWTmb733AgMBAAECggEADJEeliiMECWuKonibTg84UuGhHMBXOJ1zQMwG8vHPh5p\nBEz9/fOVu9+eR1OAl2XI8alwpu9ixexHjap5VE5KLv4nHHnifhrSIBflgKXwklvt\nG7MMyST1XTp1o03M04pwijXQ8ZNcukbjaEqeZfmQ8N8gzsY8w1oYCc7Rm0qbRV1f\ny7iVXRrfmm9toBPN6D8jlSBhHJ0WzlpFf8Dt7Pwfoi0Gy40FB4bZXS3DP8n64kU0\nKQSADwtauipMGkSIROvDkzBqIGQfnvERrSm7xWQJTeFHQ85SWu0Irta4sL2fKGgx\nH5ICVyhfLeTss4nMxBxlwI7CS+a2MSHRr6gqfXQPAQKBgQDlmVfWfeeWnPSxBoOp\nb96JURNgYwRNH2F5TSNckib+3UaPXLjQTXh2D94a5WJOqg5hB1kGvafDgTgOgU/g\nfbPf6vCJ+7rKR+lKFfHFNM65e0PunVgSEIQ36otaJLYFYa4XXyu9gX4nW9uKPtRT\nDZ9+nEclACwwp6g6lOpaQgtGRQKBgQDkW05FVHDF+7z3msYx/OzonrPKxszU0FFy\nFzZkwronyFB4v7ViDNZQhR/lV0eCyzpF/cdkEKsKPvFvG+D0zEsK3kassqoo86pU\nfZBsWFjuxQwqYIbBJjSXY3cqrfIKUw+dTK9+L3imDW1HKEL/YeTE7Puz+Xjj/Lui\n9XohXzjlCwKBgQCC64+UtTJrRZCZqPdGlI22i06bNZrsRyqTupKhZI1r4s0rTlns\nHWDFIYMqnwYRiRKt7TyshVS2PGa0jrP3dHYvBo6mf64hTiQOpLi6FMSUK1+vHnVr\nx5M9NzbC7hAEvZBBr3kHlGFVHCHxkKYNvcTms0I2LQUFsXRSAzwmv2YiaQKBgGsf\nyiAL9Ltr1MHzAXcBx8F4ca92gzByaUK0UPgDwYBYICgFBvnwO7maOdRElW9uFvAu\nlRMEHri3vlr5IRa1n56Bl3X8eoariAQKw22QJGgeWA6pKY4Cdjlul8CVyS2+uVx5\nVPpFGrwLIHB5GrTjH4aiBZHwPh31ubBAqAJvwSjxAoGAGRsFcj9/qsbhLjDPxyP4\n9QuJD4C/0ZNaon5L3ejhMat3jI4SyR/ctQV5F412pIPFU6yCMl/0gBMdzZwHo372\npPHEw45fLjsBigpOlOJIeZSgYpAQOUALQfpuzdr+/jnG59uWhRhy1/VkszqMqCd7\nBn1I8IvXcMJ7zETByGiqxds=\n-----END PRIVATE KEY-----\n",
+  "client_email": "dhakasoftware25@dhakasoftware25.iam.gserviceaccount.com",
+  "client_id": "107162658966025920672",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/dhakasoftware25%40dhakasoftware25.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}

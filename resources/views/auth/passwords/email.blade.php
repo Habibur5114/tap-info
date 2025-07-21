@@ -1,13 +1,11 @@
 
-@extends('frontend.layouts.app')
+@extends('frontend.layouts2.master')
+
 
 @section('title')
 {{ $data['title'] ?? __('auth.forget_pass') }}
 @endsection
 
-@php
-    $setting = getSetting();
-@endphp
 
 @section('meta')
     <meta property="og:title" content="Forgot Password | Venmeo.de" />
@@ -30,7 +28,7 @@
     <!-- ======================= Forgot password start  ============================ -->
     <div class="login-section pt-8 pb-8" style="min-height: 82vh;">
         <div class="container">
-            <div class="card login_form p-2 p-lg-4 shadow-sm">
+            <div class="card login_form p-2 p-lg-4 shadow-sm border-0">
                 <div class="card-body">
                     <h2 class="h2 text-center mb-4">{{__('auth.forget_pass')}}?</h2>
                     <p class="mb-4">{{__('auth.forgot_password.reset_and_email')}}.</p>

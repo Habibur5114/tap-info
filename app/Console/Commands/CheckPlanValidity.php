@@ -46,6 +46,10 @@ class CheckPlanValidity extends Command
             if ($user->current_pan_valid_date < Carbon::now()) {
                 // Update user status to inactive
                 $user->status = 0;
+                $user->self_branding = 0;
+                $user->card_limit = 0;
+                $user->digital_wallet = 0;
+                $user->analytics = 0;
                 $user->save();
             }
         }

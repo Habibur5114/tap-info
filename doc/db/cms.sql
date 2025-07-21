@@ -646,9 +646,9 @@ CREATE TABLE `permissions` (
 --
 
 INSERT INTO `permissions` (`id`, `name`, `group_name`, `guard_name`, `created_at`, `updated_at`) VALUES
-(1, 'admin.user.index', 'admin', 'admin', '2023-01-24 07:52:41', '2023-01-24 07:52:41'),
-(2, 'admin.user.create', 'admin', 'admin', '2023-01-24 07:52:50', '2023-01-24 07:52:50'),
-(3, 'admin.user.edit', 'admin', 'admin', NULL, NULL),
+(1, 'admin.admins.index', 'admin', 'admin', '2023-01-24 07:52:41', '2023-01-24 07:52:41'),
+(2, 'admin.admins.create', 'admin', 'admin', '2023-01-24 07:52:50', '2023-01-24 07:52:50'),
+(3, 'admin.admins.edit', 'admin', 'admin', NULL, NULL),
 (4, 'admin.user.destroy', 'admin', 'admin', NULL, NULL),
 (5, 'admin.cpage.index', 'custom-page', 'admin', NULL, NULL),
 (6, 'admin.cpage.create', 'custom-page', 'admin', NULL, NULL),

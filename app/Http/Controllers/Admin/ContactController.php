@@ -31,7 +31,7 @@ class ContactController extends Controller
             abort(403, 'Sorry !! You are Unauthorized.');
        }
 
-        $data['title']  = __('messages.common.contact');
+        $data['title']  = __('main.contact');
         $data['rows']   =  Contact::orderBy('id', 'desc')->get();
         return view('admin.contact.index',compact('data'));
    }
@@ -61,11 +61,11 @@ class ContactController extends Controller
            $contact->delete();
        } catch (\Exception $e) {
            DB::rollback();
-           Toastr::error(trans('Contact not Deleted !'), 'Error', ["positionClass" => "toast-top-center"]);
+           Toastr::error(trans('main.delete_error'), 'Error', ["positionClass" => "toast-top-center"]);
            return redirect()->route('admin.contact.index');
        }
        DB::commit();
-       Toastr::success(trans('Contact Deleted Successfully !'), 'Success', ["positionClass" => "toast-top-center"]);
+       Toastr::success(trans('main.contact_delete'), 'Success', ["positionClass" => "toast-top-center"]);
        return redirect()->route('admin.contact.index');
    }
 

@@ -88,56 +88,53 @@ class CustomPage extends Model
             $page->meta_keywords    = $request->meta_keywords;
             $page->meta_description = $request->meta_description;
 
-            if(isset($request->content_1) && !empty($request->content_1)) 
-            {
-                $page->content_1 = $request->content_1;
-            }
+         
             
-            if ($request->hasFile('image_1')) {
+            if ($request->hasFile('image')) {
 
                 // Delete the existing image file if it exists
-                if (File::exists(public_path($page->image_1))) {
-                    File::delete(public_path($page->image_1));
+                if (File::exists(public_path($page->meta_image))) {
+                    File::delete(public_path($page->meta_image));
                 }
 
                 // Upload and save the new image
-                $image_1 = $request->file('image_1');
-                $base_name  = preg_replace('/\..+$/', '', $image_1->getClientOriginalName());
+                $image = $request->file('image');
+                $base_name  = preg_replace('/\..+$/', '', $image->getClientOriginalName());
                 $base_name  = explode(' ', $base_name);
                 $base_name  = implode('-', $base_name);
                 $base_name  = Str::lower($base_name);
-                $image_name = $base_name . "-" . uniqid() . "." . $image_1->getClientOriginalExtension();
-                $extension  = $image_1->getClientOriginalExtension();
+                $image_name = $base_name . "-" . uniqid() . "." . $image->getClientOriginalExtension();
+                $extension  = $image->getClientOriginalExtension();
                 $file_path  = 'uploads/admin';
-                $image_1->move(public_path($file_path), $image_name);
-                $page->image_1  = $file_path . '/' . $image_name;
+                $image->move(public_path($file_path), $image_name);
+                $page->meta_image  = $file_path . '/' . $image_name;
             }
 
 
-            if(isset($request->content_2) && !empty($request->content_2)) 
-            {
-                $page->content_2 = $request->content_2;
-            }
+            // if(isset($request->content_2) && !empty($request->content_2)) 
+            // {
+            //     $page->content_2 = $request->content_2;
+            // }
 
-            if ($request->hasFile('image_2')) {
+            // if ($request->hasFile('image_2')) {
 
-                // Delete the existing image file if it exists
-                if (File::exists(public_path($page->image_2))) {
-                    File::delete(public_path($page->image_2));
-                }
+            //     // Delete the existing image file if it exists
+            //     if (File::exists(public_path($page->image_2))) {
+            //         File::delete(public_path($page->image_2));
+            //     }
 
-                // Upload and save the new image
-                $image_2 = $request->file('image_2');
-                $base_name  = preg_replace('/\..+$/', '', $image_2->getClientOriginalName());
-                $base_name  = explode(' ', $base_name);
-                $base_name  = implode('-', $base_name);
-                $base_name  = Str::lower($base_name);
-                $image_name = $base_name . "-" . uniqid() . "." . $image_2->getClientOriginalExtension();
-                $extension  = $image_2->getClientOriginalExtension();
-                $file_path  = 'uploads/admin';
-                $image_2->move(public_path($file_path), $image_name);
-                $page->image_2  = $file_path . '/' . $image_name;
-            }
+            //     // Upload and save the new image
+            //     $image_2 = $request->file('image_2');
+            //     $base_name  = preg_replace('/\..+$/', '', $image_2->getClientOriginalName());
+            //     $base_name  = explode(' ', $base_name);
+            //     $base_name  = implode('-', $base_name);
+            //     $base_name  = Str::lower($base_name);
+            //     $image_name = $base_name . "-" . uniqid() . "." . $image_2->getClientOriginalExtension();
+            //     $extension  = $image_2->getClientOriginalExtension();
+            //     $file_path  = 'uploads/admin';
+            //     $image_2->move(public_path($file_path), $image_name);
+            //     $page->image_2  = $file_path . '/' . $image_name;
+            // }
 
             $page->updated_by       = Auth::user()->id;
             $page->updated_at       = date('Y-m-d H:i:s');

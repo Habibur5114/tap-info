@@ -2,6 +2,7 @@
 
 namespace App\Http;
 
+use App\Http\Middleware\CheckUserHasCard;
 use App\Http\Middleware\SetLanguage;
 use App\Http\Middleware\SetCardLanguage;
 use Illuminate\Foundation\Http\Kernel as HttpKernel;
@@ -70,6 +71,8 @@ class Kernel extends HttpKernel
         'setCardLanguage' => SetCardLanguage::class,
         'permission' => \App\Http\Middleware\PermissionMiddleware::class,
         'role_or_permission' => \Spatie\Permission\Middlewares\RoleOrPermissionMiddleware::class,
+        'card_check' => CheckUserHasCard::class,
+        'forget.card.session' => \App\Http\Middleware\ForgetCardSession::class,
 
     ];
 }

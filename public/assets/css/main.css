@@ -89,8 +89,8 @@ body {
 }
 
 :root {
-    --primary: #353f8a;
-    --secondary: #212b79;
+    --primary: #8A2BE2;
+    --secondary: #700ecc;
 }
 
 .pt-100 {
@@ -511,6 +511,9 @@ body {
     height: 45px;
     line-height: 45px;
 }
+
+
+
 
 
 

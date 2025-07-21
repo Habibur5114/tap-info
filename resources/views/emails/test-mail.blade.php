@@ -437,17 +437,30 @@
         <tr>
             <td align="center">
                 <table class="email-content" width="100%" cellpadding="0" cellspacing="0" role="presentation">
-                    <tr>
+                    {{-- <tr>
                         <td class="email-masthead">
                             <a href="{{ url('/') }}" class="f-fallback email-masthead_name">
                                 Test Mail
                             </a>
+                        </td>
+                    </tr> --}}
+                    <tr>
+                        <td class="email-body" width="100%" cellpadding="0" cellspacing="0">
+                            <table class="email-body_inner" align="center" width="570" cellpadding="0" cellspacing="0" role="presentation">
+                                <tr>
+                                    <td class="content-cell">
+                                        <h1>Hello,</h1>
+                                        <p>This is a test email to verify the mail is working.</p>
+                                    </td>
+                                </tr>
+                            </table>
                         </td>
                     </tr>
                 </table>
             </td>
         </tr>
     </table>
+
 </body>
 
 </html>

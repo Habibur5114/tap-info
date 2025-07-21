@@ -9,5 +9,5 @@ class Language extends Model
 {
     use HasFactory;
     protected $table = 'languages';
-    protected $fillable = ['name', 'code','icon','direction'];
+    protected $fillable = ['name', 'iso_code','icon','direction'];
 }

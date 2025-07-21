@@ -28,6 +28,6 @@ class SendContact extends Mailable
      */
     public function build()
     {
-        return $this->subject('You have a new message from Venmeo.de')->view('emails.send_contact');
+        return $this->subject($this->data['subject'])->view('emails.send_contact')->with('data', $this->data);
     }
 }

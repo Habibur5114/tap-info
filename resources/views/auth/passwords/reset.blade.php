@@ -1,12 +1,10 @@
-@extends('frontend.layouts.app')
+@extends('frontend.layouts2.master')
 
 @section('title')
 {{ $data['title'] ?? __('auth.forgot_password.reset_password') }}
 @endsection
 
-@php
-    $setting = getSetting();
-@endphp
+
 
 @section('meta')
     <meta property="og:title" content="Reset Password | Venmeo.de" />
@@ -29,7 +27,7 @@
     <!-- ======================= Reset password start  ============================ -->
     <div class="login-section pt-8 pb-8" style="min-height: 82vh;">
         <div class="container">
-            <div class="card login_form p-2 p-lg-4 shadow-sm">
+            <div class="card login_form p-2 p-lg-4 shadow-sm border-0">
                 <div class="card-body">
                     <h2 class="h2 text-center mb-4">{{__('auth.forgot_password.reset_password')}}</h2>
                     {{-- <p class="mb-4">Enter your email address and your password will be reset and emailed to you.</p> --}}
@@ -39,16 +37,16 @@
                         <div class="mb-3">
                             <label class="form-label">{{__('auth.registration.email_address')}} <span class="text-danger">*</span></label>
                             <input type="email" name="email" autofocus class="form-control" placeholder="{{__('auth.registration.your_mail')}}"
-                                autocomplete="off" required>
+                                autocomplete="off" required value="{{ old('email') }}" >
                         </div>
                         <div class="mb-3">
                             <label class="form-label d-block w-100">
                                {{__('auth.registration.new_password')}} <span class="text-danger">*</span>
                             </label>
                             <div class="input-group input-group-flat">
-                                <input type="password" name="password" id="password-field" class="form-control"
+                                <input type="password" name="password" id="password-field" class="form-control rounded-end-0"
                                     placeholder="{{__('auth.registration.your_password')}}" autocomplete="off" required>
-                                <span class="input-group-text p-0">
+                                <span class="input-group-text p-0 d-flex align-items-center justify-content-center px-4">
                                     <a href="javascript:void(0)"
                                         class="link-secondary fa fa-fw fa-eye field-icon toggle-password"
                                         toggle="#password-field">
@@ -64,7 +62,7 @@
                                 <input type="password" name="password_confirmation" id="confirm_password"
                                     class="form-control" placeholder="{{__('auth.registration.confirm_your_password')}}" autocomplete="off"
                                     required>
-                                <span class="input-group-text p-0">
+                                <span class="input-group-text p-0 d-flex align-items-center justify-content-center px-4">
                                     <a href="javascript:void(0)"
                                         class="link-secondary fa fa-fw fa-eye field-icon confirm-toggle-password"
                                         toggle="#confirm_password">
@@ -73,7 +71,7 @@
                             </div>
                         </div>
                         <div class="form-footer mt-4">
-                            <button type="submit" class="btn btn-primary w-100">{{__('messages.common.submit')}}</button>
+                            <button type="submit" class="btn btn-primary w-100">{{__('main.submit')}}</button>
                         </div>
                     </form>
                 </div>
@@ -84,4 +82,25 @@
 @endsection
 
 @push('script')
+<script>
+    // password show hide
+    $(".toggle-password").click(function() {
+        $(this).toggleClass("fa-eye fa-eye-slash");
+        var input = $($(this).attr("toggle"));
+        if (input.attr("type") === "password") {
+            input.attr("type", "text");
+        } else {
+            input.attr("type", "password");
+        }
+    });
+    $(".confirm-toggle-password").click(function() {
+        $(this).toggleClass("fa-eye fa-eye-slash");
+        var input = $($(this).attr("toggle"));
+        if (input.attr("type") === "password") {
+            input.attr("type", "text");
+        } else {
+            input.attr("type", "password");
+        }
+    });
+</script>
 @endpush

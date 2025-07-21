@@ -35,26 +35,8 @@
 @endphp
 @section('content')
     <div class="content-wrapper">
-        <div class="content-header">
-            <div class="container-fluid">
-                <div class="row mb-2">
-                    <div class="col-sm-6">
-                        <h1 class="m-0">{{ $data['title'] ?? '' }}</h1>
-                    </div>
-                    <div class="col-sm-6">
-                        <ol class="breadcrumb float-sm-right">
-                            <li class="breadcrumb-item"><a href="{{ route('admin.cpage.index') }}">Manage
-                                    {{ $data['title'] ?? '' }}</a>
-                            </li>
-                            <li class="breadcrumb-item active">{{ $data['title'] ?? '' }}</li>
-                        </ol>
-                    </div>
-                </div>
-            </div>
-        </div>
-
         <div class="content">
-            <div class="container-fluid">
+            <div class="container-fluid pt-3">
                 <div class="row">
                     <div class="col-12">
                         <div class="card">
@@ -65,7 +47,7 @@
                                     </div>
                                     <div class="col-6">
                                         <div class="float-right">
-                                            <a href="{{ route('admin.cpage.index') }}" class="btn btn-primary btn-sm">Back</a>
+                                            <a href="{{ route('admin.cpage.index') }}" class="btn btn-primary btn-sm">{{__('main.back')}}</a>
                                         </div>
                                     </div>
                                 </div>
@@ -78,48 +60,49 @@
                                     <div class="row">
                                         <div class="col-lg-4">
                                             <div class="form-group">
-                                                <label for="title" class="form-lable">Page Name</label>
+                                                <label for="title" class="form-lable">{{__('main.page_name')}} <span class="text-danger">*</span></label>
                                                 <input type="text" name="title" id="title" class="form-control"
-                                                    required value="{{ $row->title }}" placeholder="Page Name">
+                                                    required value="{{ old('title',$row->title) }}" placeholder="{{__('main.page_name')}}">
                                             </div>
                                         </div>
                                         <div class="col-lg-4">
                                             <div class="form-group">
-                                                <label for="slug" class="form-lable">Page Slug</label>
-                                                <input type="text" name="slug" id="slug" readonly placeholder="Page Slug"
+                                                <label for="slug" class="form-lable">{{ __('main.page_slug') }} <span class="text-danger">*</span></label>
+                                                <input type="text" name="slug" id="slug" readonly placeholder="{{ __('main.page_slug') }}"
                                                     class="form-control" required value="{{ $row->url_slug }}">
                                             </div>
                                         </div>
                                         <div class="col-lg-4">
                                             <div class="form-group">
-                                                <label for="status" class="form-lable">Published Status</label>
-                                                <select name="status" id="status" class="form-control" @if($row->is_editable == 0) disabled @endif>
-                                                    <option value="1" {{ $row->is_active == 1 ? 'selected' : '' }}>
-                                                        Published</option>
-                                                    <option value="0" {{ $row->is_active == 0 ? 'selected' : '' }}>
-                                                        Unpublished</option>
+                                                <label for="status" class="form-lable">{{__('main.published_status')}}</label>
+                                                <select name="status" id="status" class="form-control">
+                                                    <option value="1" {{ old('status',$row->is_active) == 1 ? 'selected' : '' }}>
+                                                        {{__('main.published')}}</option>
+                                                    <option value="0" {{ old('status',$row->is_active) == 0 ? 'selected' : '' }}>
+                                                        {{__('main.unpublished')}}</option>
                                                 </select>
                                             </div>
                                         </div>
-                                        @if($row->url_slug == "about-us")
+                                        {{-- @if($row->url_slug == "about-us")
                                             <div class="col-12">
                                                 <div class="form-group">
-                                                    <label for="content_1" class="form-lable">First Content</label>
+                                                    <label for="content_1" class="form-lable">{{ __('main.first_content') }}</label>
                                                     <textarea name="content_1" cols="30" rows="5" class="form-control summernote"
                                                             id="content_1">{!! $row->content_1 !!}</textarea>
                                                 </div>
                                             </div>
+
                                             @if(!empty($row->image_1))
                                                 <img src="{{ asset($row->image_1) }}" width="150" height="150" alt="First Image" class="my-2 mx-3">
                                             @endif
                                             <div class="col-12 mb-3">
-                                                <label for="content1" class="form-lable">First Image <span
+                                                <label for="content1" class="form-lable">{{ __('main.first_image') }} <span
                                                         class="text-info">(Preferred Size 450x450 px )</span></label>
                                                 <input type="file" class="form-control" name="image_1" accept=".png,.jpg,.jpeg,.webp" />
                                             </div>
                                             <div class="col-12">
                                                 <div class="form-group">
-                                                    <label for="content_2" class="form-lable">Second Content</label>
+                                                    <label for="content_2" class="form-lable">{{ __('main.second_content') }}</label>
                                                     <textarea name="content_2" cols="30" rows="5" class="form-control summernote"
                                                             id="content_2">{!! $row->content_2 !!}</textarea>
                                                 </div>
@@ -128,47 +111,57 @@
                                                 <img src="{{ asset($row->image_2) }}" width="150" height="150" alt="Second Image" class="my-2 mx-3">
                                             @endif
                                             <div class="col-12">
-                                                <label for="content1" class="form-lable">Second Image <span
+                                                <label for="content1" class="form-lable">{{ __('main.second_image') }} <span
                                                         class="text-info">(Preferred Size 450x450 px )</span></label>
                                                 <input type="file" class="form-control" name="image_2" accept=".png,.jpg,.jpeg,.webp" />
                                             </div>
-                                        @else
+                                        @else --}}
                                             <div class="col-12">
                                                 <div class="form-group">
-                                                    <label for="status" class="form-lable">Description</label>
-                                                    <textarea name="body" cols="30" rows="5" class="form-control summernote" required>{!! $row->body !!}</textarea>
+                                                    <label for="status" class="form-lable">{{__('main.description')}} <span class="text-danger">*</span></label>
+                                                    <textarea name="body" cols="30" rows="5" class="form-control summernote" required>{!! old('body',$row->body) !!}</textarea>
                                                 </div>
                                             </div>
-                                        @endif
-                                        <div class="hr-text col-lg-12">Meta Information</div>
+                                        {{-- @endif --}}
+                                        <div class="hr-text col-lg-12">{{ __('main.meta_information') }}</div>
                                         <div class="col-lg-6">
                                             <div class="form-group">
-                                                <label for="meta_title" class="form-lable">Meta Title 
-                                                    <span class="ml-2 text-info">( Recommend length, around 60 characters )</span>
+                                                <label for="meta_title" class="form-lable">{{ __('main.meta_title') }}
+                                                    <span class="text-danger">*</span> <span class="ml-2 text-info">{{ __('main.meta_title_hint') }}</span>
                                                 </label>
-                                                <input type="text" name="meta_title" id="meta_title" placeholder="Meta Title"
-                                                    class="form-control" value="{{ $row->meta_title }}" required>
+                                                <input type="text" name="meta_title" id="meta_title" placeholder="{{ __('main.meta_title') }}"
+                                                    class="form-control" value="{{ old('meta_title',$row->meta_title) }}" required>
                                             </div>
                                         </div>
                                         <div class="col-lg-6">
                                             <div class="form-group">
-                                                <label for="meta_keywords" class="form-lable">Meta Keywords</label>
-                                                <input type="text" name="meta_keywords" id="meta_keywords" placeholder="Meta Keywords"
-                                                    class="form-control" value="{{ $row->meta_keywords }}" required>
+                                                <label for="meta_keywords" class="form-lable">{{ __('main.meta_keywords') }} <span class="text-danger">*</span></label>
+                                                <input type="text" name="meta_keywords" id="meta_keywords" placeholder="{{ __('main.meta_keywords') }}"
+                                                    class="form-control" value="{{ old('meta_keywords',$row->meta_keywords) }}" required>
                                             </div>
                                         </div>
                                         <div class="col-12">
                                             <div class="form-group">
-                                                <label for="meta_description" class="form-lable">Meta Description 
-                                                    <span class="ml-2 text-info">( Recommend length, around 160 characters )</span>
+                                                <label for="meta_description" class="form-lable">{{ __('main.meta_description') }}
+                                                    <span class="text-danger">*</span> <span class="ml-2 text-info">{{ __('main.meta_description_hint') }}</span>
                                                 </label>
-                                                <textarea name="meta_description" cols="30" rows="5" id="meta_description"
-                                                    class="form-control" placeholder="Meta Description">{{$row->meta_description}}</textarea>
+                                                <textarea name="meta_description" cols="30" rows="5" id="{{ __('main.meta_description') }}"
+                                                    class="form-control" placeholder="Meta Description">{{old('meta_description',$row->meta_description)}}</textarea>
                                             </div>
                                         </div>
+
+                                        <div class="col-12 mb-3">
+                                            @if(!empty($row->meta_image))
+                                            <img src="{{ asset($row->meta_image) }}" width="auto" height="150" alt="First Image" class="my-2 mx-3">
+                                            <br>
+                                            @endif
+                                            <label for="content1" class="form-lable">{{ __('main.image') }} <span class="text-info">(Preferred Size 600x600 px )</span></label>
+                                            <input type="file" class="form-control" name="image" accept=".png,.jpg,.jpeg,.webp" />
+                                        </div>
+
                                         <div class="col-lg-4">
                                             <div class="form-group">
-                                                <button type="submit" class="btn btn-success">Update Page</button>
+                                                <button type="submit" class="btn btn-primary">{{__('main.update')}}</button>
                                             </div>
                                         </div>
                                     </div>

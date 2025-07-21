@@ -12,50 +12,22 @@
         }
     </style>
 @endpush
-
 @section('breadcrumb')
-    <li class="breadcrumb-item active">{{ __('messages.common.profile') }}</li>
+    <li class="breadcrumb-item active">{{ __('main.profile') }}</li>
 @endsection
 @php
     $localLanguage = Session::get('languageName');
 @endphp
-
 @section('content')
     <!-- ======================= Profile start  ============================ -->
     <div class="content">
-        <div class="container-fluid">
+        <div class="container-fluid pt-3">
             <div class="row flex-column align-items-center">
-                <div class="col-lg-6 col-xl-4">
-                    <div class="card card-success card-outline">
-                        <div class="card-body box-profile">
-                            <a href="{{ route('user.setting') }}" class="position-absolute" style="right: 10px; top: 5px;"
-                                title="Edit">
-                                <i class="fa-solid fa-pen-to-square"></i>
-                            </a>
-                            <div class="text-center">
-                                <img class="profile-user-img img-fluid img-circle"
-                                    src="{{ getProfile(auth()->user()->image) }}" alt="{{ $user->name }}">
-                            </div>
-                            <h3 class="profile-username text-center">{{ $user->name }}</h3>
-                            <ul class="list-group list-group-unbordered mb-3">
-                                <li class="list-group-item">
-                                    <b>{{ __('main.email') }}</b> <a href="mailto:{{ $user->email }}" class="float-right">{{ $user->email }}</a>
-                                </li>
-                                @if (!empty($user->phone))
-                                    <li class="list-group-item">
-                                        <b>{{ __('main.phone') }}</b> <a
-                                        href="tel:{{ $user->phone }}" class="float-right">+49{{ $user->phone }}</a>
-                                    </li>
-                                @endif
-                            </ul>
-                            {{-- <a href="{{route('user.setting')}}" class="btn btn-success btn-block"><b>{{__('messages.common.edit')}}</b></a> --}}
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-6 col-xl-4">
+               
+                <div class="col-lg-12 col-xl-12">
                     <div class="card">
                         <div class="card-header">
-                            <h4 class="card-title">{{ __('messages.user_dashboard.subscription') }}</h4>
+                            <h4 class="card-title">{{ __('main.subscription') }}</h4>
                         </div>
                         @php
                             $today = \Carbon\Carbon::today();
@@ -65,24 +37,19 @@
                         @endphp
                         <div class="card-body">
                             <p>
-                                @if ($localLanguage == 'en')
-                                    {{ $user->userPlan->name }}
-                                @else
-                                    {{ $user->userPlan->name_de }}
-                                @endif
-                                ({{$day}} {{ __('messages.user_dashboard.days_left') }})
+                                {{ $user->userPlan->name ?? '' }}
+                                ({{ $day }} {{ __('main.days_remaining') }})
                             </p>
-                            <a href="{{route('user.upgrade.plan')}}"
-                                class="btn btn-primary btn-sm">{{ __('messages.user_dashboard.upgrade_plan') }}</a>
+                            <a href="{{ route('user.upgrade.plan') }}" class="btn btn-primary btn-sm">
+                                {{ __('main.upgrade_plan') }}
+                            </a>
                         </div>
                     </div>
                 </div>
             </div>
-
         </div>
     </div>
     <!-- ======================= Dashboard end  ============================ -->
 @endsection
-
 @push('script')
 @endpush

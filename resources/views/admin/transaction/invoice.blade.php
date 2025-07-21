@@ -1,6 +1,5 @@
 @php
-    $setting = getSetting();
-$localLanguage = Session::get('languageName');
+    $localLanguage = Session::get('languageName');
 @endphp
 
 <head>
@@ -92,50 +91,59 @@ $localLanguage = Session::get('languageName');
                 <div class="col-sm-6">
                     <p class="h3">{{$setting->site_name}}</p>
                     <address>
-                        {{ $setting->office_address }} <br>
+                        {{ $setting->address }} <br>
                         {{ $setting->email }} <br>
-                        {{ $setting->phone_no }} <br>
+                        {{ $setting->phone_no ?? ""}} <br>
                         Invoice #{{ $row->transaction_number }}
                     </address>
                 </div>
                 <div class="col-sm-6 text-sm-right" style="float: right">
-                    <p class="h3">{{__('messages.transaction.client')}}</p>
+                    <p class="h3">{{__('main.user_information')}}</p>
                     <address>
 
                         {{ $row->user->name ?? '' }} <br>
-                        {{$row->user->phone ? '+49' .$row->user->phone. '<br>' : ''}}
+                        {{$row->user->phone ?  '+49' .$row->user->phone. '<br>' : ''}}
                         {{ $row->user->email }}
                     </address>
-                    {{__('messages.transaction.purchase_date')}}: {{ $row->pay_date }}
+                    {{__('main.purchase_date')}}: {{ $row->pay_date }} <br>
+                    {{__('main.paid_by')}}: {{ Str::ucfirst($row->payment_method) }}
                 </div>
 
             </div>
             <table class="table table-transparent table-responsive" style="margin-top: 50px;">
                 <thead>
                     <tr>
-                        <th class="text-center" style="width: 1%">{{__('messages.transaction.plan_name')}}</th>
-                        <th class="text-center" style="width: 1%">{{__('messages.transaction.plan_validity')}}</th>
-                        <th class="text-end" style="width: 1%">{{__('messages.common.amount')}}</th>
+                        <th class="text-center" style="width: 1%">{{__('main.plan_name')}}</th>
+                        <th class="text-center" style="width: 1%">{{__('main.plan_validity')}}</th>
+                        <th class="text-center" style="width: 1%">{{ __('main.card_limit') }}</th>
+                        <th class="text-center" style="width: 1%">{{ __('main.digital_wallet') }}</th>
+                        <th class="text-center" style="width: 1%">{{ __('main.self_branding') }}</th>
+                        <th class="text-center" style="width: 1%">{{ __('main.analytics') }}</th>
+                        <th class="text-end" style="width: 1%">{{__('main.price')}}</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
                         <td class="text-center">
-                            {{$localLanguage == 'en' ? $row->plan->name : $row->plan->name_de}}
+                            {{$row->plan->name}}
                         </td>
                         <td class="text-center">
-                            {{$row->plan->day}} {{__('messages.common.days')}}
+                            {{$row->plan->day}}
                         </td>
-                        <td class="text-end">{{getDefaultCurrencySymbol()}}{{$row->amount }}</td>
+                        <td>{{ $row->plan->no_of_vcards }}</td>
+                        <td>{{ $row->plan->digital_wallet == 1 ? __('main.yes') : __('main.no') }}</td>
+                        <td>{{ $row->plan->self_branding == 1 ? __('main.yes') : __('main.no') }}</td>
+                        <td>{{ $row->plan->analytics == 1 ? __('main.yes') : __('main.no') }}</td>
+                        <td class="text-end">{{(getCurrencySymbol())}}{{$row->amount }}</td>
                     </tr>
 
                     <tr>
-                        <td colspan="2" class="font-weight-bold text-uppercase text-end">{{__('messages.common.total_amount')}}</td>
-                        <td class="font-weight-bold text-end">{{getDefaultCurrencySymbol()}}{{$row->amount }}</td>
+                        <td colspan="6" class="font-weight-bold text-uppercase text-end">{{__('main.total_amount')}}</td>
+                                        <td class="font-weight-bold text-end">{{getCurrencySymbol()}}{{$row->amount }}</td>
                     </tr>
                 </tbody>
             </table>
-            <p class="text-secondary text-center mt-5">{{__('messages.transaction.message')}}</p>
+            <p class="text-secondary text-center mt-5">{{ __('main.thank_you_message') }}</p>
         </div>
     </div>
 </div>

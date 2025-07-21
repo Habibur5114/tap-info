@@ -1,5 +1,5 @@
 <!-- favicon -->
-<link rel="icon" href="{{ asset('assets/images/fav.png') }}">
+<link rel="icon" href="{{ asset($setting->favicon) }}">
 <!-- google fonts -->
 <link href="https://fonts.googleapis.com/css2?family=Pridi:wght@200;300;400;500;600;700&display=swap"
     rel="stylesheet">

@@ -1,42 +1,27 @@
 @extends('admin.layouts.master')
+@section('faqDropdown', 'menu-open')
 @section('faq', 'active')
 @section('title') {{ $data['title'] ?? '' }} @endsection
 
 @push('style')
-<style>
-    td {
-        width: 0;
-    }
-</style>
+    <style>
+        td {
+            width: 0;
+        }
+    </style>
 @endpush
 
 @php
-$row = $data['row'];
+    $row = $data['row'];
 @endphp
 
 @section('content')
 
     <div class="content-wrapper">
-        <div class="content-header">
-            <div class="container-fluid">
-                <div class="row mb-2">
-                    <div class="col-sm-6">
-                        <h1 class="m-0">{{ $data['title'] ?? '' }}</h1>
-                    </div>
-                    <div class="col-sm-6">
-                        <ol class="breadcrumb float-sm-right">
-                            <li class="breadcrumb-item"><a href="{{ route('admin.faq.index') }}">Manage Faq</a></li>
-                            <li class="breadcrumb-item active">{{ $data['title'] ?? '' }}</li>
-                        </ol>
-                    </div>
-                </div>
-            </div>
-        </div>
-
         <div class="content">
-            <div class="container-fluid">
-                <div class="row">
-                    <div class="col-12">
+            <div class="container-fluid pt-3">
+                <div class="row justify-content-center">
+                    <div class="col-8">
                         <div class="card">
                             <div class="card-header">
                                 <div class="row align-items-center">
@@ -45,7 +30,8 @@ $row = $data['row'];
                                     </div>
                                     <div class="col-6">
                                         <div class="float-right">
-                                            <a href="{{ route('admin.faq.index') }}" class="btn btn-primary btn-sm">Back</a>
+                                            <a href="{{ route('admin.faq.index') }}"
+                                                class="btn btn-primary btn-sm">{{ __('main.back') }}</a>
                                         </div>
                                     </div>
                                 </div>
@@ -54,28 +40,29 @@ $row = $data['row'];
                             <div class="card-body table-responsive p-4">
                                 <table class="table">
                                     <tr>
-                                        <td style="width:15%;">Question (English):</td>
+                                        <td style="width:15%;">{{ __('main.question') }}:</td>
                                         <td>{{ $row->title }}</td>
                                     </tr>
                                     <tr>
-                                        <td>Answer (English):</td>
+                                        <td>{{ __('main.answer') }}:</td>
                                         <td>{!! $row->body !!}</td>
                                     </tr>
                                     <tr>
-                                        <td style="width:15%;">Question (German):</td>
-                                        <td>{{ $row->title_de }}</td>
+                                        <td>{{ __('main.category') }}:</td>
+                                        <td>{{ $row->category->name }}</td>
                                     </tr>
                                     <tr>
-                                        <td>Answer (German):</td>
-                                        <td>{!! $row->body_de !!}</td>
+                                        <td style="width:15%;">{{ __('main.order_number') }}</td>
+                                        <td>{{ $row->order_id }}</td>
                                     </tr>
+
                                     <tr>
-                                        <td>Status :</td>
+                                        <td>{{ __('main.status') }} :</td>
                                         <td>
-                                            @if ($row->is_active == 1)
-                                                <span class="badge badge-success">Active</span>
+                                            @if ($row->status == 1)
+                                                <span class="text-success">{{ __('main.published') }}</span>
                                             @else
-                                                <span class="badge badge-danger">Inactive</span>
+                                                <span class="text-danger">{{ __('main.unpublished') }}</span>
                                             @endif
                                         </td>
                                     </tr>

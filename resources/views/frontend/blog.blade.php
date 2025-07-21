@@ -5,208 +5,171 @@
 @endsection
 
 @section('meta')
-    <meta property="og:title" content="{{ $seo->title ?? $og_title }}" />
-    <meta property="og:description" content="{{ $seo->description ?? $og_description }}" />
-    <meta property="og:image" content="{{ asset($seo->image ?? $og_image) }}" />
-    <meta name="description" content="{{ $seo->meta_description ?? $og_description }}">
-    <meta name="keywords" content="{{ $seo->keywords ?? $meta_keywords }}">
+    <meta property="og:title" content="{{ $og_title ?? '' }}" />
+    <meta property="og:description" content="{{ $og_description ?? '' }}" />
+    <meta property="og:image" content="{{ asset($og_image) }}" />
+    <meta name="description" content="{{ $og_description ?? '' }}">
+    <meta name="keywords" content="{{ $meta_keywords ?? '' }}">
 @endsection
 
 @push('style')
-    {{-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@24.5.0/build/css/intlTelInput.css"> --}}
-    <style>
-        .blog_section{
-            padding: 60px;
-        }
-        .blog-card img {
-            height: 250px;
-            object-fit: cover;
-        }
-
-        .blog-card {
-            transition: transform 0.3s ease;
-        }
-
-        .blog-card:hover {
-            transform: translateY(-10px);
-        }
-        .custom-input {
-            width: 450px;
-            height: 50px; /* Adjust height */
-        }
-
-        .custom-btn {
-            height: 45px; /* Match the button's height with input */
-        }
-
-        @media (max-width: 768px) {
-            .custom-input, .custom-btn {
-                width: 100%;
-                height: 40px; /* Slightly smaller height on mobile */
-            }
-        }
-        .custom_search_btn{
-            background: #8f60de;
-            padding: 12px 35px;
-            border: none;
-            border-radius: 8px;
-            color: #fff;
-            font-size: 17px;
-        }
-    </style>
 @endpush
 @php
     $lang = checkFrontLanguageSession() ?? geDefaultLanguage()->iso_code;
 @endphp
 @section('content')
+
     <!-- ======================= breadcrumb start  ============================ -->
 @section('breadcrumb')
-    <li class="breadcrumb-item">{{ __('messages.common.pricing') }}</li>
+    <li class="breadcrumb-item">{{ __('main.pricing') }}</li>
 @endsection
 <!-- ======================= breadcrumb end  ============================ -->
-<div class="container py-5">
-    <div class="blog_section text-center mb-4">
-        <h1 class="fw-bold">{{ __('main.our_blog') }}</h1>
-        <p class="fs-6">{{ __('main.read_the_Taponlink_blog_to_learn_more_about') }}</p>
-        <div class="">
-            <form action="">
-                <div class="d-flex align-items-center justify-content-center">
-                    <div class="mr-3">
-                        <input type="text" class="form-control custom-input" name="search"
-                            placeholder="{{ __('What are you Looking for') }}">
-                    </div>
-                    <div class="mx-3">
-                        <button class="custom_search_btn" type="submit">{{ __('main.Submit') }}</button>
-                    </div>
-                </div>
-            </form>
-        </div>
-    </div>
 
+<div class="blog_section position-relative overflow-hidden">
+    @if (isset($catagories) && $catagories->count() > 0)
+        <div class="category_filter d-block d-lg-none">
+            <button type="button" data-bs-toggle="offcanvas" data-bs-target="#filterOffcanvas" type="button"
+                aria-controls="filterOffcanvas">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-sliders-horizontal">
+                    <line x1="21" x2="14" y1="4" y2="4" />
+                    <line x1="10" x2="3" y1="4" y2="4" />
+                    <line x1="21" x2="12" y1="12" y2="12" />
+                    <line x1="8" x2="3" y1="12" y2="12" />
+                    <line x1="21" x2="16" y1="20" y2="20" />
+                    <line x1="12" x2="3" y1="20" y2="20" />
+                    <line x1="14" x2="14" y1="2" y2="6" />
+                    <line x1="8" x2="8" y1="10" y2="14" />
+                    <line x1="16" x2="16" y1="18" y2="22" />
+                </svg>
+            </button>
+        </div>
+    @endif
     <div class="container">
-        <!-- Featured Blog Section -->
-        <div class="row mb-5">
-            <div class="col-12">
-                <div class="card featured-blog-card border-0">
-                    <img src="https://via.placeholder.com/1200x500" class="card-img-top" alt="Featured Blog Post">
-                    <div class="card-body">
-                        <h4 class="card-title">Featured Blog Post Title</h4>
-                        <p class="card-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque luctus...</p>
-                        <a href="#" class="btn btn-primary">Read More</a>
-                    </div>
-                </div>
+        <div class="py-5 text-center">
+            <div class="section_heading">
+                <h1 class="title">{{ __('main.our_blog') }}</h1>
+                <p class="subtitle">{{ __('main.read_the_Taponlink_blog_to_learn_more_about') }}</p>
             </div>
-        </div>
+            <div class="mt-4 blog_search">
+                <form action="{{ route('frontend.blogs') }}" method="GET">
+                    @csrf
+                    <div class="row d-flex justify-content-center">
+                        <div class="mb-3 mb-lg-0 col-md-10 col-lg-4">
+                            <input type="text" class="form-control custom-input" name="search"
+                                placeholder="{{ __('What are you Looking for') }}"
+                                value="{{ Request::get('search') }}" required>
+                        </div>
+                        <div class="col-6 col-md-3 col-lg-2 order-lg-2">
+                            <a href="{{ route('frontend.blogs') }}" class="btn danger-pill-btn w-100">
+                                {{ __('main.reset') }}
+                            </a>
+                        </div>
+                        <div class="col-6 col-md-3 col-lg-2 order-lg-1">
+                            <button class="btn btn-primary w-100" type="submit">{{ __('main.Submit') }}</button>
+                        </div>
 
-        <!-- Regular Blog Posts Section -->
-        <div class="row gy-3">
-            <!-- Blog Post 1 -->
-            <div class="col-lg-4 col-md-6 mb-4">
-                <div class="card blog-card h-100 border-0">
-                    <img src="https://via.placeholder.com/600x400" class="card-img-top" alt="Blog Post 1">
-                    <div class="card-body">
-                        <p class="text-muted">Posted on: January 1, 2024</p>
-                        <h5 class="card-title">Blog Post Title 1</h5>
-                        <p class="card-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque luctus...</p>
-                        <a href="#" class="btn btn-primary">Read More</a>
                     </div>
-                </div>
-            </div>
-
-            <!-- Blog Post 2 -->
-            <div class="col-lg-4 col-md-6 mb-4">
-                <div class="card blog-card h-100 border-0">
-                    <img src="https://via.placeholder.com/600x400" class="card-img-top" alt="Blog Post 2">
-                    <div class="card-body">
-                        <p class="text-muted">Posted on: February 5, 2024</p>
-                        <h5 class="card-title">Blog Post Title 2</h5>
-                        <p class="card-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin quis risus...</p>
-                        <a href="#" class="btn btn-primary">Read More</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Blog Post 3 -->
-            <div class="col-lg-4 col-md-6 mb-4">
-                <div class="card blog-card h-100 border-0">
-                    <img src="https://via.placeholder.com/600x400" class="card-img-top" alt="Blog Post 3">
-                    <div class="card-body">
-                        <p class="text-muted">Posted on: March 10, 2024</p>
-                        <h5 class="card-title">Blog Post Title 3</h5>
-                        <p class="card-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc molestie...</p>
-                        <a href="#" class="btn btn-primary">Read More</a>
-                    </div>
-                </div>
+                </form>
             </div>
         </div>
     </div>
+</div>
 
-    {{-- <div class="row gy-3">
-        <!-- Blog Post 1 -->
-        <div class="col-lg-4 col-md-6 mb-4">
-            <div class="card blog-card h-100 border-0">
-                <img src="https://via.placeholder.com/600x400" class="card-img-top" alt="Blog Post 1">
-                <div class="card-body">
-                    <h5 class="card-title">Blog Post Title 1</h5>
-                    <p class="card-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque luctus...</p>
-                    <a href="#" class="btn btn-primary">Read More</a>
+<div class="blog_seciton pb-5">
+    <div class="container pb-4">
+        <div class="row gy-4">
+            <div class="col-lg-9">
+                <div class="row g-md-2">
+                    @foreach ($blogs as $item)
+                        <div class="col-md-6 col-lg-6 col-xl-4">
+                            <div class="card blog-card h-100 p-3 border-light border-light-subtle">
+                                <div class="blog_image">
+                                    <a href="{{ route('frontend.blogs.details', [$item->cat_slug, $item->slug]) }}">
+                                        <img src="{{ getBlogPhoto($item->image) }}"
+                                            class="img-fluid" alt="{{ $item->title }}">
+                                    </a>
+                                </div>
+                                <div class="card-body p-0 pt-3">
+                                    <p class="post_date">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                                            viewBox="0 0 24 24" fill="none" stroke="#a1a1a1" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-calendar-days">
+                                            <path d="M8 2v4" />
+                                            <path d="M16 2v4" />
+                                            <rect width="18" height="18" x="3" y="4" rx="2" />
+                                            <path d="M3 10h18" />
+                                            <path d="M8 14h.01" />
+                                            <path d="M12 14h.01" />
+                                            <path d="M16 14h.01" />
+                                            <path d="M8 18h.01" />
+                                            <path d="M12 18h.01" />
+                                            <path d="M16 18h.01" />
+                                        </svg>
+                                        {{ date('F d, Y', strtotime($item->created_at)) }}
+                                    </p>
+                                    <h5 class="mb-1 ">
+                                        <a href="{{ route('frontend.blogs.details', [$item->cat_slug, $item->slug]) }}"
+                                            class="post_title">
+                                            {{ Str::limit($item->title, 50) }}
+                                        </a>
+                                    </h5>
+                                    <p class="post_desc">{{ Str::limit($item->short_description, 80) }}</p>
+                                    <a href="{{ route('frontend.blogs.details', [$item->cat_slug, $item->slug]) }}"
+                                        class="read_more d-flex align-items-center">
+                                        <span>{{ __('main.read_more') }}</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+                <div class="pagination_nav mt-5 mb-4 mb-lg-0 d-flex justify-content-center">
+                    {{ $blogs->links() }}
                 </div>
             </div>
-        </div>
-
-        <!-- Blog Post 2 -->
-        <div class="col-lg-4 col-md-6 mb-4">
-            <div class="card blog-card h-100 border-0">
-                <img src="https://via.placeholder.com/600x400" class="card-img-top" alt="Blog Post 2">
-                <div class="card-body">
-                    <h5 class="card-title">Blog Post Title 2</h5>
-                    <p class="card-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin quis risus...
-                    </p>
-                    <a href="#" class="btn btn-primary">Read More</a>
+            @if (isset($catagories) && $catagories->count() > 0)
+                <div class="col-lg-3">
+                    <div class="blog_sidebar">
+                        <div class="offcanvas offcanvas-start" id="filterOffcanvas"
+                            aria-labelledby="filterOffcanvasLabel" tabindex="-1">
+                            <div class="d-block d-lg-none">
+                                <div class="offcanvas-header bg-light bg-light-subtle">
+                                    <div class="offcanvas-title fs-6" id="filterOffcanvasLabel">Blog Categories</div>
+                                    <button class="btn-close border-0 bg-transparent" data-bs-dismiss="offcanvas"
+                                        type="button" aria-label="Close"></button>
+                                </div>
+                            </div>
+                            <div class="offcanvas-body p-2">
+                                <div class="car">
+                                    <div class="header d-none d-lg-block mb-3">
+                                        <h4>Blog Categories</h4>
+                                    </div>
+                                    <div class="categorie_list">
+                                        <ul>
+                                            @foreach ($catagories as $item)
+                                                <li>
+                                                    <a href="{{ route('frontend.blogs', ['category' => $item->slug]) }}"
+                                                        class="cat_name {{ request('category') === $item->slug ? 'active' : '' }}">
+                                                        {{ $item->name }}
+                                                        <span
+                                                            class="cat_count float-end">{{ $item->posts_count }}</span>
+                                                    </a>
+                                                </li>
+                                            @endforeach
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-            </div>
+            @endif
         </div>
-
-        <!-- Blog Post 3 -->
-        <div class="col-lg-4 col-md-6 mb-4">
-            <div class="card blog-card h-100 border-0">
-                <img src="https://via.placeholder.com/600x400" class="card-img-top" alt="Blog Post 3">
-                <div class="card-body">
-                    <h5 class="card-title">Blog Post Title 3</h5>
-                    <p class="card-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc molestie...</p>
-                    <a href="#" class="btn btn-primary">Read More</a>
-                </div>
-            </div>
-        </div>
-    </div> --}}
-
-    <!-- Pagination (optional) -->
-    <nav aria-label="Page navigation">
-        <ul class="pagination justify-content-center mt-4">
-            <li class="page-item disabled">
-                <a class="page-link" href="#" tabindex="-1">Previous</a>
-            </li>
-            <li class="page-item"><a class="page-link" href="#">1</a></li>
-            <li class="page-item"><a class="page-link" href="#">2</a></li>
-            <li class="page-item"><a class="page-link" href="#">3</a></li>
-            <li class="page-item">
-                <a class="page-link" href="#">Next</a>
-            </li>
-        </ul>
-    </nav>
+    </div>
 </div>
 @endsection
-
 @push('script')
-{{-- <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@24.5.0/build/js/intlTelInput.min.js"></script>
-
-<script>
-    const input = document.querySelector("#phone");
-    window.intlTelInput(input, {
-        initialCountry: "us",
-        separateDialCode: true,
-        autoPlaceholder: false,
-        utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@24.5.0/build/js/utils.js",
-    });
-</script> --}}
 @endpush

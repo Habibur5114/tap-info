@@ -1,7 +1,7 @@
 @extends('frontend.layouts2.master')
 
 @section('title')
-    {{ $title ?? 'Venmeo.de' }}
+    {{ $title ?? 'Taponlink' }}
 @endsection
 
 @section('meta')
@@ -21,103 +21,23 @@
 @section('content')
     <!-- ======================= breadcrumb start  ============================ -->
 @section('breadcrumb')
-
 @endsection
 <!-- ======================= breadcrumb end  ============================ -->
-<div class="sharing-card-content pt-2">
+<div class="sharing-card-content py-5">
     <div class="container">
-        <div class="row d-flex justify-content-center">
-            <div class="col-xl-8">
-                <div class="row">
-                    <div class="col-8 p-3">
-                        <div class="mt-2">
-                            <p class="above-title text-start">NOT YOUR AVERAGE ADDRESS BOOK</p>
-                            <h2 class="heading-92 text-start">Business Contact
-                                Manager</h2>
-                            <p class="subheading---esig text-start">Treat your business contacts like business contacts
-                                with a contact manager made for professionals.</p>
-                        </div>
-                        <div class="pb-3">
-                            <button class="btn btn-lg btn-primary px-5">
-                                Create Card
-                            </button>
-                        </div>
-                    </div>
-                    <div class="col-4">
-                        <div class="text-start">
-                            <img src="{{ asset('assets/front/images/sharing-banner.png') }}" alt=""
-                                width="300">
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <div class="text-center pb-5">
+            <h1 class="fs-6 fw-semibold mb-3 text-uppercase text-primary lh-sm">{{ $row->meta_title }}</h1>
+            <h2 class="fs-3 fs-lg-1 mb-3  fw-bold lh-sm">{{ $row->title }}</h2>
+            <p class="fs-6 text-muted">{{ $row->meta_description }}</p>
         </div>
-    </div>
-</div>
-<div class="our_partner pt-5 pb-8 mt-5">
-    <div class="container">
-        <div class="row d-flex justify-content-center">
-            <div class="col-xl-10">
-                <div class="row">
-                    <div class="col-6 text-start">
-                        <h2 class="fw-bold">
-                            Track and nurture your professional relationships with a smart address book
-                        </h2>
-                    </div>
-                    <div class="col-6 text-start">
-                        <p class="fs-6">
-                            HiHello’s smart address book is your free professional customer relationship management
-                            tool. Effortlessly manage business contacts with custom organization tools, seamless contact
-                            syncing, built-in notes, and more. All while keeping your personal contacts personal.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-<div class="pt-5 pb-8 mt-5">
-    <div class="container">
-        <div class="heading text-center">
-            <h2>Discover more about your contact manager</h2>
-            <p class="fs-6">Get the most out of your HiHello address book with these in-depth resources and guides.</p>
-        </div>
-        <div class="row d-flex justify-content-center">
-            <div class="col-xl-10">
-                <div class="row">
-                    <div class="col-xl-4 col-lg-4 col-md-6">
-                        <div class="card border-0 h-100">
-                            <img src="{{asset('assets/front/images/poster2.jpg')}}" alt="">
-                            <div class="card-body text-center">
-                                <h5 class="card-title">Master Your Contacts: Tips and Tricks for Using HiHello's Business Contact Manager</h5>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-xl-4 col-lg-4 col-md-6">
-                        <div class="card border-0 h-100">
-                            <img src="{{asset('assets/front/images/poster2.jpg')}}" alt="">
-                            <div class="card-body text-center">
-                                <h5 class="card-title">Master Your Contacts: Tips and Tricks for Using HiHello's Business Contact Manager</h5>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-xl-4 col-lg-4 col-md-6">
-                        <div class="card border-0 h-100">
-                            <img src="{{asset('assets/front/images/poster2.jpg')}}" alt="">
-                            <div class="card-body text-center">
-                                <h5 class="card-title">Master Your Contacts: Tips and Tricks for Using HiHello's Business Contact Manager</h5>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="text-center">
-                    <button class="btn btn-primary">Learn More</button>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
 
+        @if (!empty($row->body))
+            <div>
+                {!! nl2br($row->body) !!}
+            </div>
+        @endif
+    </div>
+</div>
 @endsection
 
 @push('script')

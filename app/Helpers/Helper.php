@@ -10,8 +10,9 @@ use Illuminate\Support\Facades\Session;
 use Intervention\Image\Facades\Image;
 
 if (!function_exists('getSetting')) {
-    function getSetting(){
-        return DB::table('settings')->orderBy('id','DESC')->first();
+    function getSetting()
+    {
+        return DB::table('settings')->orderBy('id', 'DESC')->first();
     }
 }
 
@@ -20,7 +21,7 @@ function checkFrontLanguageSession()
     if (Session::has('languageName')) {
         return Session::get('languageName');
     }
-    return 'de';
+    return 'en';
 }
 
 function checkCardLanguageSession()
@@ -70,12 +71,11 @@ if (!function_exists('isMobile')) {
 if (!function_exists('vError')) {
     function vError($errors)
     {
-        if ($errors->any()){
-            foreach ($errors->all() as $error){
-                echo '<li class="text-danger">'. $error .'</li>';
+        if ($errors->any()) {
+            foreach ($errors->all() as $error) {
+                echo '<li class="text-danger">' . $error . '</li>';
             }
-        }
-        else {
+        } else {
             echo 'Not found any validation error';
         }
     }
@@ -105,10 +105,10 @@ if (!function_exists('get_error_response')) {
 if (!function_exists('checkPackageValidity')) {
     function checkPackageValidity($user_id)
     {
-        $user = DB::table('users')->where('id',$user_id)->first();
+        $user = DB::table('users')->where('id', $user_id)->first();
         $today = strtotime("today midnight");
         $expire = strtotime($user->plan_validity);
-        if($today >= $expire){
+        if ($today >= $expire) {
             return false;
         } else {
             return true;
@@ -120,13 +120,13 @@ if (!function_exists('checkPackageValidity')) {
 if (!function_exists('checkCardLimit')) {
     function checkCardLimit($user_id)
     {
-        $user = DB::table('users')->where('id',$user_id)->first();
-        if($user->plan_details){
-            $plan_details = json_decode($user->plan_details,true);
-            if($plan_details['no_of_vcards'] != 9999){
-                $user_card = DB::table('business_cards')->where('status',1)->where('user_id',$user_id)->count();
-                if($plan_details['no_of_vcards'] <=  $user_card){
-                    return false ;
+        $user = DB::table('users')->where('id', $user_id)->first();
+        if ($user->plan_details) {
+            $plan_details = json_decode($user->plan_details, true);
+            if ($plan_details['no_of_vcards'] != 9999) {
+                $user_card = DB::table('business_cards')->where('status', 1)->where('user_id', $user_id)->count();
+                if ($plan_details['no_of_vcards'] <=  $user_card) {
+                    return false;
                 }
             }
         }
@@ -136,14 +136,14 @@ if (!function_exists('checkCardLimit')) {
 if (!function_exists('getPhoto')) {
     function getPhoto($path)
     {
-        if($path){
+        if ($path) {
             $ppath = public_path($path);
-            if(file_exists($ppath)){
-              return asset($path);
+            if (file_exists($ppath)) {
+                return asset($path);
             } else {
                 return asset('assets/images/default-user.png');
-           }
-        }else{
+            }
+        } else {
             return asset('assets/images/default-user.png');
         }
     }
@@ -153,9 +153,9 @@ if (!function_exists('getPhoto')) {
 if (!function_exists('getAvatar')) {
     function getAvatar($path)
     {
-        if(!empty($path)){
-              return $path;
-            } else {
+        if (!empty($path)) {
+            return $path;
+        } else {
             // return asset('assets/img/card/personal.png');
             return asset('assets/image/default-profile.png');
         }
@@ -166,14 +166,14 @@ if (!function_exists('getAvatar')) {
 if (!function_exists('getCover')) {
     function getCover($path = null)
     {
-        if($path){
+        if ($path) {
             $ppath = public_path($path);
-            if(file_exists($ppath)){
-              return asset($path);
+            if (file_exists($ppath)) {
+                return asset($path);
             } else {
                 return asset('assets/img/default-cover.png');
-           }
-        }else{
+            }
+        } else {
             return asset('assets/img/default-cover.png');
         }
     }
@@ -181,30 +181,29 @@ if (!function_exists('getCover')) {
 if (!function_exists('getProfile')) {
     function getProfile($path = null)
     {
-        if($path){
+        if ($path) {
             $ppath = public_path($path);
-            if(file_exists($ppath)){
-              return asset($path);
+            if (file_exists($ppath)) {
+                return asset($path);
             } else {
                 return asset('assets/images/user.jpg');
-           }
-        }else{
+            }
+        } else {
             return asset('assets/images/user.jpg');
         }
-
     }
 }
 if (!function_exists('getLogo')) {
     function getLogo($path = null)
     {
-        if($path){
+        if ($path) {
             $ppath = public_path($path);
-            if(file_exists($ppath)){
-              return asset($path);
+            if (file_exists($ppath)) {
+                return asset($path);
             } else {
                 return asset('assets/images/default-logo.png');
-           }
-        }else{
+            }
+        } else {
             return asset('assets/images/default-logo.png');
         }
     }
@@ -213,14 +212,14 @@ if (!function_exists('getLogo')) {
 if (!function_exists('getIcon')) {
     function getIcon($path = null)
     {
-        if($path){
+        if ($path) {
             $ppath = public_path($path);
-            if(file_exists($ppath)){
-              return asset($path);
+            if (file_exists($ppath)) {
+                return asset($path);
             } else {
                 return asset('assets/images/default-icon.png');
-           }
-        }else{
+            }
+        } else {
             return asset('assets/images/default-icon.png');
         }
     }
@@ -229,14 +228,14 @@ if (!function_exists('getIcon')) {
 if (!function_exists('getBrandLogo')) {
     function getBrandLogo($path = null)
     {
-        if($path){
+        if ($path) {
             $ppath = public_path($path);
-            if(file_exists($ppath)){
-              return asset($path);
+            if (file_exists($ppath)) {
+                return asset($path);
             } else {
                 return asset('assets/default.png');
-           }
-        }else{
+            }
+        } else {
             return asset('assets/default.png');
         }
     }
@@ -245,14 +244,14 @@ if (!function_exists('getBrandLogo')) {
 if (!function_exists('getSeoImage')) {
     function getSeoImage($path = null)
     {
-        if($path){
+        if ($path) {
             $ppath = public_path($path);
-            if(file_exists($ppath)){
-              return asset($path);
+            if (file_exists($ppath)) {
+                return asset($path);
             } else {
                 return asset('assets/images/default-seo.png');
-           }
-        }else{
+            }
+        } else {
             return asset('assets/images/default-seo.png');
         }
     }
@@ -261,14 +260,13 @@ if (!function_exists('getSeoImage')) {
 
 
 if (!function_exists('getDesigComp')) {
-    function getDesigComp($desig,$comp)
+    function getDesigComp($desig, $comp)
     {
-        if($desig != '' & $comp != '' ){
-            return  $desig.' At '.$comp;
-        }else{
-            return  $desig.' '.$comp;
+        if ($desig != '' & $comp != '') {
+            return  $desig . ' At ' . $comp;
+        } else {
+            return  $desig . ' ' . $comp;
         }
-
     }
 }
 
@@ -286,35 +284,39 @@ if (!function_exists('makeUrl')) {
 if (!function_exists('getSocialIcon')) {
     function getSocialIcon($ikey)
     {
-        return DB::table('social_icon')->where('icon_name','=',$ikey)->first();
+        return DB::table('social_icon')->where('icon_name', '=', $ikey)->first();
     }
 }
 if (!function_exists('getCurrencySymbol')) {
-    function getCurrencySymbol($key)
+    function getCurrencySymbol($key=null)
     {
-        return Currency::where('id',$key)->first()->symbol;
+       return  DB::table('config')->where('id',2)->first()->config_value ?? null;
+        // $key = DB::table('currencies')->where('iso_code',$config_currency)->first()->id ?? null;
+
+      
+
     }
 }
 
-if (!function_exists('getDefaultCurrencySymbol')) {
-    function getDefaultCurrencySymbol()
-    {
-        // $currency = DB::table('country')->where('is_default', 1)->first();
-        return "€";
-    }
-}
+// if (!function_exists('getDefaultCurrencySymbol')) {
+//     function getDefaultCurrencySymbol()
+//     {
+//         return "€";
+//     }
+// }
 
 if (!function_exists('CurrencyFormat')) {
-    function CurrencyFormat($number, $decimal = 1) { // cents: 0=never, 1=if needed, 2=always
+    function CurrencyFormat($number, $decimal = 1)
+    { // cents: 0=never, 1=if needed, 2=always
         if (is_numeric($number)) { // a number
             if (!$number) { // zero
-            $money = ($decimal == 2 ? '0.00' : '0.00'); // output zero
+                $money = ($decimal == 2 ? '0.00' : '0.00'); // output zero
             } else { // value
-            if (floor($number) == $number) { // whole number
-                $money = number_format($number, ($decimal == 2 ? 2 : 2)); // format
-            } else { // cents
-                $money = number_format(round($number, 2), ($decimal == 0 ? 0 : 2)); // format
-            } // integer or decimal
+                if (floor($number) == $number) { // whole number
+                    $money = number_format($number, ($decimal == 2 ? 2 : 2)); // format
+                } else { // cents
+                    $money = number_format(round($number, 2), ($decimal == 0 ? 0 : 2)); // format
+                } // integer or decimal
             } // value
             return $money;
         } // numeric
@@ -328,52 +330,56 @@ function formatFileName($file)
     $base_name = explode(' ', $base_name);
     $base_name = implode('-', $base_name);
     $base_name = Str::lower($base_name);
-    $file_name = $base_name."-".uniqid().".".$file->getClientOriginalExtension();
+    $file_name = $base_name . "-" . uniqid() . "." . $file->getClientOriginalExtension();
     return $file_name;
 }
 
-function checkPackage($id = null){
-    if($id){
-        $user = DB::table('users')->where('id',$id)->first();
-        if($user->plan_id){
+function checkPackage($id = null)
+{
+    if ($id) {
+        $user = DB::table('users')->where('id', $id)->first();
+        if ($user->plan_id) {
             return true;
-        }else{
+        } else {
             return false;
         }
-    }else{
+    } else {
         return true;
     }
 }
 
 
-function isFreePlan($user_id){
-    $user = DB::table('users')->select('plans.is_free')->leftJoin('plans','plans.id','=','users.plan_id')->where('users.id',$user_id)->first();
-    if($user->is_free==1){
+function isFreePlan($user_id)
+{
+    $user = DB::table('users')->select('plans.is_free')->leftJoin('plans', 'plans.id', '=', 'users.plan_id')->where('users.id', $user_id)->first();
+    if ($user->is_free == 1) {
         return true;
     }
     return false;
 }
-function isAnnualPlan($user_id){
-    $user = DB::table('users')->select('users.*','plans.is_free')
-    ->leftJoin('plans','plans.id','=','users.plan_id')
-    ->where('users.id',$user_id)
-    ->first();
+function isAnnualPlan($user_id)
+{
+    $user = DB::table('users')->select('users.*', 'plans.is_free')
+        ->leftJoin('plans', 'plans.id', '=', 'users.plan_id')
+        ->where('users.id', $user_id)
+        ->first();
     $subscription_end = new \Carbon\Carbon($user->plan_validity);
     $subscription_start = new \Carbon\Carbon($user->plan_activation_date);
     $diff_in_days = $subscription_start->diffInDays($subscription_end);
-    if($diff_in_days > 364 && $user->is_free==0){
+    if ($diff_in_days > 364 && $user->is_free == 0) {
         return true;
     }
     return false;
 }
 
 
-function getPlan($user_id){
+function getPlan($user_id)
+{
     return DB::table('users')
-    ->select('plans.*')
-    ->leftJoin('plans','plans.id','=','users.plan_id')
-    ->where('users.id',$user_id)
-    ->first();
+        ->select('plans.*')
+        ->leftJoin('plans', 'plans.id', '=', 'users.plan_id')
+        ->where('users.id', $user_id)
+        ->first();
 }
 
 function uploadImage(?object $file, string $path, int $width, int $height, $watermark = false): string
@@ -412,8 +418,83 @@ function uploadImage(?object $file, string $path, int $width, int $height, $wate
 if (!function_exists('checkCustomPage')) {
     function checkCustomPage($slug)
     {
-        $page = DB::table('custom_pages')->where('url_slug',$slug)->where('is_active', 1)->exists();
+        $page = DB::table('custom_pages')->where('url_slug', $slug)->where('is_active', 1)->exists();
         return $page;
     }
 }
+if (!function_exists('getBlogPhoto')) {
+    function getBlogPhoto($path): string
+    {
+        if ($path) {
+            $ppath = public_path($path);
+            if (file_exists($ppath)) {
+                return asset($path);
+            } else {
+                return asset('assets/front/images/no_image.jpg');
+            }
+        } else {
+            return asset('assets/front/images/no_image.jpg');
+        }
+    }
+}
+
+if (!function_exists('uploadFile')) {
+    function uploadFile($file, $path)
+    {
+        // Generate a unique file name
+        $baseName = Str::slug(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME));
+        $fileName = $baseName . '-' . uniqid() . '.' . $file->getClientOriginalExtension();
+
+        // Move file to the specified path
+        $file->move(public_path($path), $fileName);
+
+        return $path . '/' . $fileName;
+    }
+}
+
+function recaptchaVerifier($request){
+    if (getSetting()->app_mode == 'live') {
+        $request->validate([
+            'g-recaptcha-response'  => 'required',
+        ], [
+            'g-recaptcha-response.required' => 'Captcha response is required',
+        ]);
+
+        $recaptchaRequest = Http::asForm()->post('https://www.google.com/recaptcha/api/siteverify', [
+            'response' => $request->input('g-recaptcha-response'),
+            'secret' => config('services.recaptcha.secret')
+        ]);
+
+        if (!$recaptchaRequest->successful() or !json_decode($recaptchaRequest->body(), true)['success']) {
+            dd(json_decode($recaptchaRequest->body(), true));
+            Toastr::error('Recaptcha validation error', 'Error', ["positionClass" => "toast-top-right"]);
+            return back()->with('scrollToBottom', true);
+        }
+
+    }
+
+    return 1;
+}
+
+if (!function_exists('hexToRgba')) {
+    function hexToRgba($hex, $opacity) {
+        // Check if hex is valid (3 or 6 characters, with or without #)
+        if (preg_match('/^#?([a-fA-F0-9]{3}|[a-fA-F0-9]{6})$/', $hex)) {
+            $hex = ltrim($hex, '#');
+
+            if (strlen($hex) == 3) {
+                $r = hexdec(str_repeat(substr($hex, 0, 1), 2));
+                $g = hexdec(str_repeat(substr($hex, 1, 1), 2));
+                $b = hexdec(str_repeat(substr($hex, 2, 1), 2));
+            } else {
+                $r = hexdec(substr($hex, 0, 2));
+                $g = hexdec(substr($hex, 2, 2));
+                $b = hexdec(substr($hex, 4, 2));
+            }
+
+            return "rgba($r, $g, $b, $opacity)";
+        }
+    }
+}
+
 

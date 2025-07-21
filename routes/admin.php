@@ -1,10 +1,13 @@
 <?php
 
 
+use App\Http\Controllers\Admin\AdminSupportController;
+use App\Http\Controllers\Admin\HelpCenterController;
+use App\Http\Controllers\Admin\ProductOrderController;
 use App\Models\BlogCategory;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\MailController;
-use App\Http\Controllers\BrandController;
+use App\Http\Controllers\PartnerController;
 use App\Http\Controllers\GeneralController;
 use App\Http\Controllers\CurrencyController;
 use App\Http\Controllers\SettingsController;
@@ -16,6 +19,7 @@ use App\Http\Controllers\Admin\PlanController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\NewsLetterController;
 use App\Http\Controllers\Admin\RolesController;
+use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\RegionController;
 use App\Http\Controllers\Admin\ContactController;
 use App\Http\Controllers\Admin\CountryController;
@@ -27,8 +31,15 @@ use App\Http\Controllers\Admin\PermissionsController;
 use App\Http\Controllers\Admin\TransactionController;
 use App\Http\Controllers\Admin\BlogCategoryController;
 use App\Http\Controllers\Admin\Auth\LoginController as AdminLoginController;
+use App\Http\Controllers\Admin\BackgroundCategoryController;
+use App\Http\Controllers\Admin\BackgroundImageController;
+use App\Http\Controllers\Admin\CustomerReviewController;
+use App\Http\Controllers\Admin\FaqCategoryController;
 use App\Http\Controllers\Admin\HomeContentController;
 use App\Http\Controllers\Admin\LanguageController as AdminLanguageController;
+use App\Http\Controllers\Admin\ProductCategoryController;
+use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\ProductVariantController;
 use App\Http\Controllers\Admin\SeoController;
 use App\Http\Controllers\Admin\SettingsController as AdminSettingsController;
 use App\Http\Controllers\SliderController;
@@ -55,17 +66,32 @@ Route::middleware('setLanguage')->group(function () {
 
     Route::group(['as' => 'admin.', 'prefix' => 'admin', 'namespace' => 'Admin', 'middleware' => ['auth:admin'], 'where' => ['locale' => '[a-zA-Z]{2}']], function () {
         // {{--('BRAND')--}}
+        Route::get('/', ['as' => 'dashboard', 'uses' => 'DashboardController@dashboard']);
+        Route::get('/dashboard2', ['as' => 'dashboard2', 'uses' => 'DashboardController@dashboard2']);
+
         Route::get('/view', [NewsLetterController::class, 'index'])->name('newsletter.list');
 
 
-        Route::get('/partners',[BrandController::class,'view'])->name('brand.index');
-        Route::get('/add', [BrandController::class, 'create'])->name('brand.create');
-        Route::post('/add', [BrandController::class, 'store'])->name('brand.store');
-        Route::get('/edit/{id}', [BrandController::class, 'edit'])->name('brand.edit');
-        Route::post('/update/{id}', [BrandController::class, 'update'])->name('brand.update');
-        // Route::get('/{brand:slug}/ads', [BrandController::class, 'show'])->name('admin.brand.show');
-        Route::get('/destroy/{id}', [BrandController::class, 'destroy'])->name('brand.destroy');
+        //Slider
+        Route::group(['prefix' => 'partner', 'as' => 'partner.'], function () {
+            Route::get('/', [PartnerController::class, 'index'])->name('index');
+            Route::get('/add', [PartnerController::class, 'create'])->name('create');
+            Route::post('/add', [PartnerController::class, 'store'])->name('store');
+            Route::get('/edit/{id}', [PartnerController::class, 'edit'])->name('edit');
+            Route::post('/update/{id}', [PartnerController::class, 'update'])->name('update');
+            Route::get('/destroy/{id}', [PartnerController::class, 'destroy'])->name('destroy');
+        });
 
+        // Route::get('/partner', [BrandController::class, 'view'])->name('brand.index');
+        // Route::get('/partner/create', [BrandController::class, 'create'])->name('brand.create');
+        // Route::post('/partner/store', [BrandController::class, 'store'])->name('brand.store');
+        // Route::get('/edit/{id}', [BrandController::class, 'edit'])->name('brand.edit');
+        // Route::post('/update/{id}', [BrandController::class, 'update'])->name('brand.update');
+        // // Route::get('/{brand:slug}/ads', [BrandController::class, 'show'])->name('admin.partner.show');
+        // Route::get('/destroy/{id}', [BrandController::class, 'destroy'])->name('brand.destroy');
+
+
+        
 
         Route::get('/sc', [SettingsController::class, 'setview'])->name('settings.MobileApp.index');
         Route::post('/sc/update', [SettingsController::class, 'MobileAppUpdate'])->name('settings.MobileApp.update');
@@ -78,16 +104,12 @@ Route::middleware('setLanguage')->group(function () {
         Route::post('/test-mail', [MailController::class, 'testMail'])->name('settings.test.mail');
 
 
-        Route::get('/dashboard', ['as' => 'dashboard', 'uses' => 'DashboardController@dashboard']);
-        Route::get('/dashboard2', ['as' => 'dashboard2', 'uses' => 'DashboardController@dashboard2']);
 
-
-        Route::get('/cc', 'DashboardController@cacheClear')->name('cacheClear');
         Route::get('settings', ['as' => 'settings', 'uses' => 'SettingsController@settings']);
 
         //Slider
-        Route::group(['prefix' => 'slider', 'as' => 'slider.'], function() {
-            Route::get('/',[SliderController::class,'index'])->name('index');
+        Route::group(['prefix' => 'slider', 'as' => 'slider.'], function () {
+            Route::get('/', [SliderController::class, 'index'])->name('index');
             Route::get('/add', [SliderController::class, 'create'])->name('create');
             Route::post('/add', [SliderController::class, 'store'])->name('store');
             Route::get('/edit/{id}', [SliderController::class, 'edit'])->name('edit');
@@ -105,6 +127,8 @@ Route::middleware('setLanguage')->group(function () {
             Route::get('language/{id}/edit', [AdminLanguageController::class, 'edit'])->name('language.edit');
             Route::post('language/{id}/update', [AdminLanguageController::class, 'update'])->name('language.update');
             Route::get('language/{id}/delete', [AdminLanguageController::class, 'delete'])->name('language.delete');
+            Route::get('language/download/{file}', [AdminLanguageController::class, 'downloadMainFile'])->name('language.download');
+            Route::post('language/upload', [AdminLanguageController::class, 'upload'])->name('language.upload');
 
             Route::get('home-content', [HomeContentController::class, 'index'])->name('home.content');
             Route::post('home-content/update', [HomeContentController::class, 'update'])->name('homeContent.update');
@@ -127,6 +151,15 @@ Route::middleware('setLanguage')->group(function () {
 
 
         //Faq
+        Route::group(['prefix' => 'faq-category', 'as' => 'faq-category.'], function () {
+            Route::get('/', [FaqCategoryController::class, 'index'])->name('index');
+            Route::get('create', [FaqCategoryController::class, 'create'])->name('create');
+            Route::post('store', [FaqCategoryController::class, 'store'])->name('store');
+            Route::get('{id}/view', [FaqCategoryController::class, 'view'])->name('view');
+            Route::get('{id}/edit', [FaqCategoryController::class, 'edit'])->name('edit');
+            Route::post('{id}/update', [FaqCategoryController::class, 'update'])->name('update');
+            Route::get('{id}/delete', [FaqCategoryController::class, 'delete'])->name('delete');
+        });
         Route::group(['prefix' => 'faq', 'as' => 'faq.'], function () {
             Route::get('/', [FaqController::class, 'index'])->name('index');
             Route::get('create', [FaqController::class, 'create'])->name('create');
@@ -186,21 +219,26 @@ Route::middleware('setLanguage')->group(function () {
         // Route::delete('roles/{id}/destroy', [RolesController::class, 'destroy'])->name('roles.destroy');
 
 
-        // Route::get('permissions', [PermissionsController::class, 'index'])->name('permissions.index');
-        // Route::get('permissions/create', [PermissionsController::class, 'create'])->name('permissions.create');
-        // Route::post('permissions/store', [PermissionsController::class, 'store'])->name('permissions.store');
-        // Route::get('permissions/{id}/show', [PermissionsController::class, 'show'])->name('permissions.show');
-        // Route::get('permissions/{id}/edit', [PermissionsController::class, 'edit'])->name('permissions.edit');
-        // Route::post('permissions/{id}/update', [PermissionsController::class, 'update'])->name('permissions.update');
-        // Route::post('permissions/{id}/destroy', [PermissionsController::class, 'destroy'])->name('permissions.destroy');
+        Route::get('permissions', [PermissionsController::class, 'index'])->name('permissions.index');
+        Route::get('permissions/create', [PermissionsController::class, 'create'])->name('permissions.create');
+        Route::post('permissions/store', [PermissionsController::class, 'store'])->name('permissions.store');
+        Route::get('permissions/{id}/show', [PermissionsController::class, 'show'])->name('permissions.show');
+        Route::get('permissions/{id}/edit', [PermissionsController::class, 'edit'])->name('permissions.edit');
+        Route::post('permissions/{id}/update', [PermissionsController::class, 'update'])->name('permissions.update');
+        Route::post('permissions/{id}/destroy', [PermissionsController::class, 'destroy'])->name('permissions.destroy');
 
-        Route::get('admins', [UserController::class, 'index'])->name('user.index');
-        Route::get('/create', [UserController::class, 'create'])->name('user.create');
-        Route::post('/store', [UserController::class, 'store'])->name('user.store');
-        Route::get('/{id}/edit', [UserController::class, 'edit'])->name('user.edit');
-        Route::get('/{id}/password-edit', [UserController::class, 'passwordEdit'])->name('user.password.edit');
-        Route::post('/{id}/password-update', [UserController::class, 'passwordUpdate'])->name('user.password.update');
-        Route::post('/{id}/update', [UserController::class, 'update'])->name('user.update');
+        Route::group(['prefix' => 'admins', 'as' => 'admins.'], function () {
+            Route::get('/', [AdminController::class, 'index'])->name('index');
+            Route::get('/create', [AdminController::class, 'create'])->name('create');
+            Route::post('/store', [AdminController::class, 'store'])->name('store');
+            Route::get('/{id}/edit', [AdminController::class, 'edit'])->name('edit');
+            Route::get('/{id}/password-edit', [AdminController::class, 'passwordEdit'])->name('password.edit');
+            Route::post('/{id}/password-update', [AdminController::class, 'passwordUpdate'])->name('password.update');
+            Route::post('/{id}/update', [AdminController::class, 'update'])->name('update');
+
+        });
+
+
         // Route::get('/{id}/destroy', [UserController::class, 'destroy'])->name('user.destroy');
 
         // Route::resource('roles', RolesController::class);
@@ -227,7 +265,12 @@ Route::middleware('setLanguage')->group(function () {
             Route::post('{id}/update', [CustomerController::class, 'update'])->name('update');
             Route::get('{id}/view', [CustomerController::class, 'view'])->name('view');
             Route::get('{id}/delete', [CustomerController::class, 'delete'])->name('delete');
+            Route::get('{id}/user-contact', [CustomerController::class, 'userContact'])->name('userContact');
+            Route::get('{id}/user-contact-delete', [CustomerController::class, 'userContactDelete'])->name('userContactDelete');
             Route::post('update-password', [CustomerController::class, 'updatePassword'])->name('password.change');
+            Route::get('/subscription/{id}', [CustomerController::class, 'fetchSubscriptionModal'])->name('subscriptionModal');
+            Route::post('/assign-plan', [CustomerController::class, 'assignPricing'])->name('assign.plan');
+            Route::get('{id}/login', [CustomerController::class,'authAs'])->name('login');
 
         });
 
@@ -307,6 +350,16 @@ Route::middleware('setLanguage')->group(function () {
             Route::get('{id}/delete', [BlogPostController::class, 'delete'])->name('delete');
         });
 
+        //Help Center
+        Route::group(['prefix' => 'help-center', 'as' => 'help-center.'], function () {
+            Route::get('/', [HelpCenterController::class, 'index'])->name('index');
+            Route::get('create', [HelpCenterController::class, 'create'])->name('create');
+            Route::post('store', [HelpCenterController::class, 'store'])->name('store');
+            Route::get('{id}/edit', [HelpCenterController::class, 'edit'])->name('edit');
+            Route::post('{id}/update', [HelpCenterController::class, 'update'])->name('update');
+            Route::get('{id}/delete', [HelpCenterController::class, 'delete'])->name('delete');
+        });
+
         //Contact
         Route::group(['prefix' => 'contact', 'as' => 'contact.'], function () {
             Route::get('/', [ContactController::class, 'index'])->name('index');
@@ -316,6 +369,34 @@ Route::middleware('setLanguage')->group(function () {
             Route::post('{id}/update', [ContactController::class, 'update'])->name('update');
             Route::get('{id}/view', [ContactController::class, 'view'])->name('view');
             Route::get('{id}/delete', [ContactController::class, 'delete'])->name('delete');
+        });
+        // background Category
+        Route::group(['prefix' => 'background-category', 'as' => 'background-category.'], function () {
+            Route::get('/', [BackgroundCategoryController::class, 'index'])->name('index');
+            Route::post('/store', [BackgroundCategoryController::class, 'store'])->name('store');
+            Route::get('/{id}/edit', [BackgroundCategoryController::class, 'edit'])->name('edit');
+            Route::post('/{id}/update', [BackgroundCategoryController::class, 'update'])->name('update');
+            Route::get('/{id}/delete', [BackgroundCategoryController::class, 'delete'])->name('delete');
+        });
+        //background image
+        Route::group(['prefix' => 'background-image', 'as' => 'background-image.'], function () {
+            Route::get('/', [BackgroundImageController::class, 'index'])->name('index');
+            Route::get('/create', [BackgroundImageController::class, 'create'])->name('create');
+            Route::post('/store', [BackgroundImageController::class, 'store'])->name('store');
+            Route::get('/edit/{id}', [BackgroundImageController::class, 'edit'])->name('edit');
+            Route::post('/update/{id}', [BackgroundImageController::class, 'update'])->name('update');
+            Route::get('/delete/{id}', [BackgroundImageController::class, 'delete'])->name('delete');
+        });
+
+        //customer review
+        Route::group(['prefix' => 'customer-review', 'as' => 'customer-review.'], function () {
+            Route::get('/', [CustomerReviewController::class, 'index'])->name('index');
+            Route::get('/create', [CustomerReviewController::class, 'create'])->name('create');
+            Route::post('/store', [CustomerReviewController::class, 'store'])->name('store');
+            Route::get('/edit/{id}', [CustomerReviewController::class, 'edit'])->name('edit');
+            Route::post('/update/{id}', [CustomerReviewController::class, 'update'])->name('update');
+            Route::get('/delete/{id}', [CustomerReviewController::class, 'delete'])->name('delete');
+            Route::get('/view/{id}', [CustomerReviewController::class, 'view'])->name('view');
         });
 
         //Seo
@@ -383,12 +464,63 @@ Route::middleware('setLanguage')->group(function () {
             Route::post('/store', [PlanController::class, 'store'])->name('store');
             Route::get('/edit/{id}', [PlanController::class, 'edit'])->name('edit');
             Route::post('/update/{id}', [PlanController::class, 'update'])->name('update');
-            Route::post('/delete/{id}', [PlanController::class, 'delete'])->name('delete');
+            Route::get('/view/{id}', [PlanController::class, 'view'])->name('view');
+            Route::get('/delete/{id}', [PlanController::class, 'delete'])->name('delete');
         });
+
+        // Support
+        Route::group(['prefix' => 'support', 'as' => 'support.'], function () {
+            Route::get('/', [AdminSupportController::class, 'index'])->name('index');
+            Route::get('/view/{id}', [AdminSupportController::class, 'view'])->name('view');
+            Route::post('/support-message-store', [AdminSupportController::class, 'messageStore'])->name('messageStore');
+            Route::post('/support/update-status', [AdminSupportController::class, 'updateStatus'])->name('updateStatus');
+            Route::get('/delete/{id}', [AdminSupportController::class, 'delete'])->name('delete');
+        });
+
+        // Products
+        Route::group(['prefix' => 'product', 'as' => 'product.'], function () {
+            Route::get('/', [ProductController::class, 'index'])->name('index');
+            Route::get('/create', [ProductController::class, 'create'])->name('create');
+            Route::post('/store', [ProductController::class, 'store'])->name('store');
+            Route::get('/{id}/edit', [ProductController::class, 'edit'])->name('edit');
+            Route::post('/{id}/update', [ProductController::class, 'update'])->name('update');
+            Route::get('/{id}/delete', [ProductController::class, 'delete'])->name('delete');
+        });
+
+        Route::group(['prefix' => 'product-category', 'as' => 'product-category.'], function () {
+            Route::get('/', [ProductCategoryController::class, 'index'])->name('index');
+            Route::get('/create', [ProductCategoryController::class, 'create'])->name('create');
+            Route::post('/store', [ProductCategoryController::class, 'store'])->name('store');
+            Route::get('/{id}/edit', [ProductCategoryController::class, 'edit'])->name('edit');
+            Route::post('/{id}/update', [ProductCategoryController::class, 'update'])->name('update');
+            Route::get('/{id}/delete', [ProductCategoryController::class, 'delete'])->name('delete');
+
+        });
+        //product variant
+        Route::group(['prefix' => 'product-variant', 'as' => 'product-variant.'], function () {
+            Route::get('/{id?}', [ProductVariantController::class, 'index'])->name('index');
+            Route::get('/create/{id?}', [ProductVariantController::class, 'create'])->name('create');
+            Route::post('/store', [ProductVariantController::class, 'store'])->name('store');
+            Route::get('/edit/{id}', [ProductVariantController::class, 'edit'])->name('edit');
+            Route::post('/update/{id}', [ProductVariantController::class, 'update'])->name('update');
+            Route::get('/delete/{id}', [ProductVariantController::class, 'delete'])->name('delete');
+        });
+        //product Order
+        Route::group(['prefix' => 'product-order', 'as' => 'product-order.'], function () {
+            Route::get('/', [ProductOrderController::class, 'index'])->name('index');
+            Route::get('/view/{id}', [ProductOrderController::class, 'viewDetails'])->name('view');
+            // Route::post('/store', [ProductOrderController::class, 'store'])->name('store');
+            // Route::get('/edit/{id}', [ProductOrderController::class, 'edit'])->name('edit');
+            Route::post('/update/{id}', [ProductOrderController::class, 'update'])->name('update');
+            // Route::get('/delete/{id}', [ProductOrderController::class, 'delete'])->name('delete');
+        });
+
+        Route::get('/product-invoice/{id}', [ProductOrderController::class, 'invoice'])->name('order.invoice');
 
         // transaction
         Route::group(['prefix' => 'transaction', 'as' => 'transaction.'], function () {
             Route::get('/', [TransactionController::class, 'index'])->name('index');
+            Route::get('/invoice/{id}', [TransactionController::class, 'showInvoice'])->name('invoice.show');
             Route::get('{id}/invoic-download', [TransactionController::class, 'invoiceDownload'])->name('invoice');
         });
     });

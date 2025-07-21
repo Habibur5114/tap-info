@@ -8,18 +8,16 @@
     <meta name="robots" content="index,follow">
     <meta name="Developed By" content="Arobil Limited">
     <meta name="Developer" content="Arobil Limited">
-    <meta property="og:site_name" content="{{ $settings->site_name ?? 'hihello' }}">
+    <meta property="og:site_name" content="{{ $setting->site_name ?? 'hihello' }}">
     <meta property="og:url" content="">
     <meta property="og:type" content="WEBSITE">
     <meta name="csrf-token" id="csrf-token" content="{{ csrf_token() }}">
     <meta property="og:url" content="">
-    <meta property="og:type" content="article">   
-    <meta property="og:title" content="{{ $settings->site_name ?? config('app.name') }} - @yield('title')" />
-    <meta property="og:description" content="Welcome to venmeo" />
-    <meta property="og:image" content="" /> 
-    <!-- favicon -->
-    <link rel="icon" type="image/png" href="{{ asset('assets/front/images/fav.png') }}">
-    <!-- css -->
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="{{ $setting->site_name ?? config('app.name') }} - @yield('title')" />
+    <meta property="og:description" content="{{ $setting->seo_meta_description }}" />
+    <meta property="og:image" content="{{ asset($setting->seo_image) }}" />
+    <link rel="icon" type="image/png" href="{{ asset($setting->favicon) }}">
     @include('frontend.layouts2.style')
     <style>
         .code-inputs {
@@ -51,7 +49,7 @@
             <p class="text-center mb-4">A verification code has been sent to your email address. Please enter it below to validate your account.</p>
             <form action="/auth/validate-code" method="POST">
                 <div class="mb-1">
-                    <label for="verificationCode" class="form-label">Verification Code</label>                    
+                    <label for="verificationCode" class="form-label">Verification Code</label>
                 </div>
                 <div class="mb-1">
                     <div class="code-inputs">
@@ -62,7 +60,7 @@
                         <input type="text" maxlength="1" id="input5" oninput="moveToNext(this, 'input6')" onkeydown="moveBack(event, 'input4')" />
                         <input type="text" maxlength="1" id="input6" onkeydown="moveBack(event, 'input5')" />
                     </div>
-                    
+
                 </div>
                 <button type="submit" class="btn btn-primary w-100">Validate Code</button>
             </form>

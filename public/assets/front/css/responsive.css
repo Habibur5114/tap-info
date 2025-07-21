@@ -2,6 +2,9 @@
     .mb_xl_8 {
         margin-bottom: 80px !important;
     }
+    .testimonial_sec {
+        padding: 50px 0px 80px 0px !important;
+    }
 }
 
 @media screen and (max-width:1199px) {
@@ -9,7 +12,7 @@
         margin: 0px;
         width: 100%;
         text-align: left;
-
+        padding: 12px 12px !important;
     }
 
     .header_section .dropdown-menu {
@@ -24,9 +27,8 @@
         padding: 10px 16px 8px;
     }
 
-    .header_section .btn-primary {
-        padding: 14px 16px 8px;
-    }
+
+
 }
 
 
@@ -52,6 +54,28 @@
         left: 70px;
     }
 
+    .header_section .navbar_left .dropdown:hover .dropdown-menu {
+        display: block;
+    }
+
+   .blog_sidebar .offcanvas.offcanvas-start {
+        position: relative !important;
+        transform: none !important;
+    }
+
+    .blog_sidebar .offcanvas {
+        position: relative !important;
+        visibility: visible;
+        z-index: 1;
+        opacity: 1;
+        background-color: transparent !important;
+        border: none !important;
+    }
+
+    .header_section .navbar_left .dropdown:hover .dropdown_icon {
+        transform: rotate(180deg);
+    }
+
 }
 
 
@@ -69,8 +93,12 @@
         width: 100%;
     }
 
+    .blog_sidebar .offcanvas.offcanvas-start {
+        width: 350px;
+    }
+
     .dropdown_menu {
-        background: #f7f5fc;
+        background: transparent;
         padding: 15px 15px;
         padding-top: 0;
         width: 100% !important;
@@ -80,13 +108,13 @@
     .header_section .navbar_left .nav-link {
         border-radius: 12px 12px 0px 0px !important;
         margin: 0 !important;
+        padding: 15px 18px;
     }
 
     .header_section .dropdown-menu {
         padding: 0px !important;
         width: 100%;
         margin: 0;
-        box-shadow: none !important;
     }
 
     .banner_wrap {
@@ -168,7 +196,46 @@
         max-height: none;
         inset: 4% -7% 0% auto;
     }
+    .bento-header.white {
+        position: absolute;
+        bottom: 23px;
+        margin: 0px 20px;
+    }
+
+
+
+
 }
+
+@media screen and (min-width:768px) {
+    .shop_sections .nav-link:before {
+        display: block;
+        position: absolute;
+        z-index: 2;
+        content: '';
+        top: 50%;
+        right: 0px;
+        border: medium none;
+        background-color: #fff;
+        width: 1.14285714em;
+        height: 1.14285714em;
+        border-style: solid;
+        border-color: #e0e0e0;
+        border-width: 0 1px 1px 0;
+        transform: translateY(-50%) translateX(50%) rotate(-45deg);
+        z-index: -1;
+        border-radius: 4px;
+    }
+
+    .shop_sections .nav-item:last-child .nav-link {
+        border-bottom: none;
+    }
+
+    .shop_sections .nav-item:nth-of-type(1) .nav-link {
+        border-bottom: none;
+    }
+}
+
 
 
 @media screen and (max-width:775px) {
@@ -227,7 +294,33 @@
         width: 300px;
         height: auto;
     }
+
+    .heading-92 {
+        font-size: 2.5rem;
+    }
+
+    .section_heading .title {
+        font-size: 23px;
+    }
+
+    .shop_sections .nav-link {
+        border-bottom: 1px solid #EEE;
+    }
+
+    .about-section h2 {
+        font-size: 35px;
+    }
+
+    .about-section p {
+        font-size: 18px;
+    }
+    .about-section{
+        padding:100px 0px !important;
+    }
+
+
 }
+
 
 
 @media screen and (max-width:575px) {
@@ -240,7 +333,7 @@
     }
 
     .about_content h3 {
-        font-size: 26px;
+        font-size: 20px;
     }
 
     .about_content p {
@@ -297,14 +390,49 @@
     }
 
     .faq_section .accordion-item button {
-        font-size: 15px;
+        font-size: 16px;
     }
 
     .faq_section .accordion-body {
         font-size: 14px;
     }
 
+    .our_partner .heading h3 {
+        font-size: 25px;
+        line-height: 32px;
+    }
 
+    .above-title {
+        font-size: 16px;
+    }
+
+    .heading-92 {
+        font-size: 2rem;
+    }
+
+    .card_steps .card_form .header .title {
+        font-size: 20px;
+    }
+
+    .section_heading .title {
+        font-size: 18px;
+    }
+
+    .section_heading .subtitle {
+        font-size: 15px;
+    }
+
+    .shop_sections .nav-link {
+        font-size: 16px;
+    }
+
+    .step_info {
+        font-size: 16px;
+    }
+
+    .step_num {
+        font-size: 32px;
+    }
 }
 
 @media screen and (max-width:450px) {
@@ -335,9 +463,24 @@
     }
 
     .navbar-brand img {
-        height: 35px;
+        height: 50px;
+    }
+    .category_filter {
+        top: 15%; 
     }
 
+}
 
-
+@media screen and (max-width:380px) {
+    .navbar-brand img {
+        height: 60px;
+    }
+    .navbar-brand {
+        display: block;
+        width: 100%;
+        text-align: center;
+    }
+    .navbar_right{
+        width:100%;
+    }
 }

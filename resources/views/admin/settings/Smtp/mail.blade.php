@@ -24,7 +24,7 @@
         </div>
         <div class="container-fluid">
             <div class="row d-flex justify-content-center">
-                
+
             {{-- <div class="card">
                 <div class="card-header">
                     <h3 class="card-title" style="line-height: 36px;">{{ __('mail_settings') }}</h3>
@@ -162,7 +162,7 @@
                                         <span class="invalid-feedback" role="alert">{{ $message }}</span>
                                     @enderror
                                     {{-- @if (userCan('setting.update')) --}}
-                                    <button class="btn btn-success input-gorup-text">
+                                    <button class="btn btn-primary input-gorup-text">
                                         <i class="far fa-paper-plane"></i>
                                         {{ __('Send Mail') }}
                                     </button>

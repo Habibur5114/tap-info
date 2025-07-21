@@ -8,24 +8,8 @@
 @endphp
 @section('content')
     <div class="content-wrapper">
-        <div class="content-header">
-            <div class="container-fluid">
-                <div class="row mb-2">
-                    <div class="col-sm-6">
-                        <h1 class="m-0">{{ $title ?? __('messages.transaction.all_transaction') }}</h1>
-                    </div>
-                    <div class="col-sm-6">
-                        <ol class="breadcrumb float-sm-right">
-                            <li class="breadcrumb-item"><a
-                                    href="{{ route('admin.dashboard') }}">{{ __('messages.common.dashboard') }}</a></li>
-                            <li class="breadcrumb-item active">{{ $title }}</li>
-                        </ol>
-                    </div>
-                </div>
-            </div>
-        </div>
         <div class="content">
-            <div class="container-fluid">
+            <div class="container-fluid pt-3">
                 <div class="row">
                     <div class="col-12">
                         <div class="card">
@@ -33,41 +17,74 @@
                                 <h4 class="card-title">{{ $title ?? __('messages.transaction.all_transaction') }}</h4>
                             </div>
                             <div class="card-body p-0 table-responsive">
-                                <table id="dataTables" class="table table-hover jsgrid-table">
+                                <table id="dataTables" class="table table-hover jsgrid-table text-center">
                                     <thead>
                                         <tr>
-                                            <th>SN</th>
-                                            <th>{{ __('messages.transaction.trans_id') }}</th>
-                                            <th>{{ __('messages.transaction.customer_name') }}</th>
-                                            <th>{{__('messages.transaction.plan_name')}}</th>
-                                            <th>{{ __('messages.transaction.payment_gateway') }}</th>
-                                            <th>{{ __('messages.common.amount') }}</th>
-                                            <th>{{__('messages.transaction.transactions_date')}}</th>
-                                            <th>{{ __('messages.common.status') }}</th>
-                                            <th>{{ __('messages.common.actions') }}</th>
+                                            <th>{{ __('main.sl') }}</th>
+                                            <th>{{ __('main.transaction_nubmer') }}</th>
+                                            <th>{{ __('main.customer_name') }}</th>
+                                            <th>{{ __('main.transaction_type') }}</th>
+                                            <th>{{ __('main.plan_order') }}</th>
+                                            <th>{{ __('main.payment_method') }}</th>
+                                            <th>{{ __('main.price') }}</th>
+                                            <th>{{ __('main.transactions_date') }}</th>
+                                            <th>{{ __('main.status') }}</th>
+                                            <th>{{ __('main.actions') }}</th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         @foreach ($transactions as $item)
                                             <tr>
-                                                <td>{{$loop->iteration}}</td>
-                                                <td>{{$item->transaction_number}}</td>
-                                                <td><a href="{{route('admin.customer.view', $item->user_id)}}">{{$item->user->name}}</a></td>
-                                                <td>{{ $localLanguage == 'en' ? $item->plan->name : $item->plan->name_de}}</td>
-                                                <td>{{$item->payment_method}}</td>
-                                                <td>{{getDefaultCurrencySymbol()}} {{$item->amount}}</td>
-                                                <td>{{date('d F, Y',strtotime($item->pay_date))}}</td>
+                                                <td>{{ $loop->iteration }}</td>
+                                                <td>{{ $item->transaction_number }}</td>
+                                                <td><a href="{{ route('admin.customer.view', $item->user_id) }}">{{ $item->user?->name }}
+                                                        {{ $item->user?->last_name }}</a>
+                                                </td>
                                                 <td>
-                                                    @if ($item->status == '1')
-                                                    <span class="badge badge-success">{{__('messages.common.paid')}}</span>
+                                                    @if ($item->plan_id == null)
+                                                        Product Order
                                                     @else
-                                                    <span class="badge badge-warning">{{__('messages.common.due')}}</span>
+                                                        Subscription
                                                     @endif
                                                 </td>
                                                 <td>
-                                                    <a href="{{route('admin.transaction.invoice', $item->id)}}"
-                                                        class="btn btn-xs btn-primary">{{ __('messages.common.invoice') }}
-                                                        <i class="fa fa-download"></i></a>
+                                                    @if ($item->plan_id == null)
+                                                        @if (@$item->order?->id)
+                                                            <a
+                                                                href="{{ route('admin.product-order.view', $item->order?->id) }}">
+                                                                {{ $item->order?->order_number }}</a>
+                                                        @endif
+                                                    @else
+                                                        {{ $item->plan?->name }}
+                                                    @endif
+                                                </td>
+                                                <td>{{ $item->payment_method }}</td>
+                                                <td>{{ strtoupper($item->currency ?? 'USD') }} {{ $item->amount }}</td>
+                                                <td>{{ date('d F, Y', strtotime($item->pay_date)) }}</td>
+                                                <td>
+                                                    @if ($item->status == '1')
+                                                        <span class="text-success">{{ __('main.paid') }}</span>
+                                                    @else
+                                                        <span class="text-warning">{{ __('main.due') }}</span>
+                                                    @endif
+                                                </td>
+                                                <td>
+                                                    @if ($item->plan_id == null)
+                                                        @if (@$item->order?->id)
+                                                            <a href="{{ route('admin.order.invoice', $item->order?->id) }}"
+                                                                class="btn btn-xs btn-primary">
+                                                                <i class="fa fa-eye"></i>
+                                                                {{ __('main.view') }}
+                                                            </a>
+                                                        @endif
+                                                    @else
+                                                        <a href="{{ route('admin.transaction.invoice.show', $item->id) }}"
+                                                            class="btn btn-xs btn-primary">
+                                                            <i class="fa fa-eye"></i>
+                                                            {{ __('main.view') }}
+                                                        </a>
+                                                    @endif
+
                                                 </td>
                                             </tr>
                                         @endforeach

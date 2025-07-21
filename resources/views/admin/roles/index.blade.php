@@ -1,5 +1,5 @@
 @extends('admin.layouts.master')
-
+@section('manage-admin', 'menu-open')
 @section('admin-roles', 'active')
 @section('title') Admin| roles @endsection
 
@@ -8,44 +8,26 @@
 
 @section('content')
     <div class="content-wrapper">
-        <div class="content-header">
-            <div class="container-fluid">
-                <div class="row mb-2">
-                    <div class="col-sm-6">
-                        <h1 class="m-0">{{ __('Admin roles') }}</h1>
-                    </div>
-                    <div class="col-sm-6">
-                        <ol class="breadcrumb float-sm-right">
-                            <li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">{{ __('Dashboard') }}</a>
-                            </li>
-                            <li class="breadcrumb-item active">{{ __('Admin roles') }}</li>
-                        </ol>
-                    </div>
-                </div>
-            </div>
-        </div>
         <div class="content">
-            <div class="container-fluid">
+            <div class="container-fluid pt-3">
                 <div class="row">
                     <div class="col-lg-12">
                         <div class="card">
                             <div class="card-header">
-                                <h5 class="m-0">{{ __('Admin roles list') }}
+                                <h5 class="m-0">{{__('main.admin_roles_list') }}
                                     <span class="float-right">
-                                        <a href="{{ route('admin.user.index') }}" class="btn btn-sm btn-primary">All
-                                            Admins</a>
-                                        <a href="{{ route('admin.roles.create') }}" class="btn btn-sm btn-primary">+ Create
-                                            Role</a>
+                                        <a href="{{ route('admin.admins.index') }}" class="btn btn-sm btn-primary">{{ __('main.all_admins') }}</a>
+                                        <a href="{{ route('admin.roles.create') }}" class="btn btn-sm btn-primary">+ {{ __('main.create_role') }}</a>
                                     </span>
                                 </h5>
                             </div>
                             <div class="card-body">
                                 <table class="table table-bordered">
                                     <tr>
-                                        <th width="1%">No</th>
-                                        <th>Name</th>
-                                        <th>Permission</th>
-                                        <th width="10%" colspan="3" class="text-center">Action</th>
+                                        <th width="1%">{{ __('main.sl') }}</th>
+                                        <th>{{ __('main.name') }}</th>
+                                        <th>{{ __('main.permission') }}</th>
+                                        <th width="10%" colspan="3" class="text-center">{{ __('main.action') }}</th>
                                     </tr>
                                     @foreach ($roles as $key => $role)
                                         <tr>
@@ -63,7 +45,7 @@
                                                 {{-- <a class="btn btn-info btn-xs"
                                                     href="{{ route('admin.roles.show', $role->id) }}">Show</a> --}}
                                                 <a class="btn btn-primary btn-xs"
-                                                    href="{{ route('admin.roles.edit', $role->id) }}">Edit</a>
+                                                    href="{{ route('admin.roles.edit', $role->id) }}">{{ __('main.edit') }}</a>
 
                                                 {{-- <form action="{{ route('admin.roles.destroy', $role->id) }}" method="POST"
                                                     class="d-inline">

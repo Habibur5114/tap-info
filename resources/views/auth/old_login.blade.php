@@ -4,9 +4,6 @@
 {{ $data['title'] ?? __('auth.sign_in') }}
 @endsection
 
-@php
-    $setting = getSetting();
-@endphp
 
 @section('meta')
     <meta property="og:title" content="Sign In | Venmeo.de" />

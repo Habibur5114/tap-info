@@ -75,10 +75,10 @@ class CustomPageController extends Controller
     public function update(Request $request, $id)
     {
         $request->validate([
-            'title'=>'required|max:60',
-            'meta_title'=>'required|max:60',
+            'title'=>'required',
+            'meta_title'=>'required',
             'meta_keywords'=>'required',
-            'meta_description'=>'required|max:160',
+            'meta_description'=>'required',
          ]);
 
         $this->resp = $this->page->putUpdate($request, $id);
@@ -110,7 +110,7 @@ class CustomPageController extends Controller
         if (!is_null($request->file('image'))) {
             $image = $request->file('image');
             $extension = $image->getClientOriginalExtension();
-            $file_path = 'assets/uploads/page';
+            $file_path = 'uploads/page';
             $base_name = preg_replace('/\..+$/', '', $image->getClientOriginalName());
             $base_name = explode(' ', $base_name);
             $base_name = implode('-', $base_name);

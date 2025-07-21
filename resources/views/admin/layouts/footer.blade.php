@@ -1,4 +1,3 @@
-<footer class="main-footer text-center">
-    <strong> Copyright {{ date('Y') }} venmeo.de</strong>
-    All Rights Reserved.
+<footer class="main-footer text-center btn-print">
+    <strong>{{ @$setting->copyright_text }}</strong>
 </footer>

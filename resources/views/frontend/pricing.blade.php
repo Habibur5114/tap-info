@@ -1,335 +1,288 @@
 @extends('frontend.layouts2.master')
 
 @section('title')
-    {{ $title ?? 'Venmeo.de' }}
+    {{ $title ?? '' }}
 @endsection
 
 @section('meta')
-    <meta property="og:title" content="{{ $seo->title ?? $og_title }}" />
-    <meta property="og:description" content="{{ $seo->description ?? $og_description }}" />
-    <meta property="og:image" content="{{ asset($seo->image ?? $og_image) }}" />
-    <meta name="description" content="{{$seo->meta_description ?? $og_description}}">
-    <meta name="keywords" content="{{$seo->keywords ?? $meta_keywords}}">
+    <meta property="og:title" content="{{ $seo->title ?? $og_title }}">
+    <meta property="og:description" content="{{ $seo->description ?? $og_description }}">
+    <meta property="og:image" content="{{ asset($seo->image ?? $og_image) }}">
+    <meta name="description" content="{{ $seo->meta_description ?? $og_description }}">
+    <meta name="keywords" content="{{ $seo->keywords ?? $meta_keywords }}">
 @endsection
-
 @push('style')
-{{-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@24.5.0/build/css/intlTelInput.css"> --}}
     <style>
-
+        .price_list li {
+            font-size: 14px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
     </style>
 @endpush
-@php
-    $lang = checkFrontLanguageSession() ?? geDefaultLanguage()->iso_code;
-@endphp
+
+<!-- ======================= breadcrumb start  ============================ -->
 @section('content')
-    <!-- ======================= breadcrumb start  ============================ -->
 @section('breadcrumb')
-    <li class="breadcrumb-item">{{ __('messages.common.pricing') }}</li>
+    <li class="breadcrumb-item">{{ __('main.pricing') }}</li>
 @endsection
 <!-- ======================= breadcrumb end  ============================ -->
 
 <!-- ======================= pricing start  ============================ -->
-{{-- <div class="pricing-section pt-5 pb-5">
-        <div class="container">
-            <div class="section-header text-center pb-5">
-                <h3 class="title mb-4">{{ __('messages.common.pricing') }}</h3>
-                <h4 class="subheading">Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptatum, commodi
-                    fugiat sed amet saepe officiis. Ratione excepturi eius perspiciatis corrupti.</h4>
+<div class="pricing-table-content py-5">
+    <div class="container">
+        <div class="section_heading text-center mb-5">
+            <h1 class="title"><span class="text-span-31">{{ __('main.plans_for_everyone') }}</span></h1>
+            <div class="subtitle">
+                <p>
+                    {{ __('main.plans_subtitle') }}
+                    <a href="{{ route('frontend.about') }}">{{ $setting->site_name }}</a>
+                </p>
             </div>
-            <div class="row gy-4 gy-lg-0 d-flex justify-content-center">
-                @foreach ($plans as $row)
-                    <div class="col-lg-4 mb-3">
-                        <div class="card pricing border-0 rounded shadow-sm h-100">
-                            <div class="card-body p-5">
-                                <div class="text-center">
-                                    <h4 class="mb-4">
-                                        @if ($lang == 'en')
-                                            {{$row->name}}
-                                        @elseif($lang == 'de')
-                                            {{$row->name_de}}
-                                        @endif
-                                    </h4>
-                                    <div class="pricing-price">
-                                        <sup>{{$row->currency}}</sup>
-                                        {{$row->price}}
-                                        <span class="pricing-price-period">/ {{$row->frequency == '1' ? __('messages.plan.monthly') : __('messages.plan.yearly') }}</span>
-                                    </div>
+        </div>
+        <div class="pricing-hero">
+            <div class="row gy-3 g-sm-2 justify-content-center">
+
+                <div class="pricing_toggle d-flex align-items-center justify-content-center mb-4">
+                    <span class="me-3">{{__('main.annually')}}</span>
+                    <div class="form-check p-0 m-0">
+                        <input class="form-check-input" type="checkbox" value="" id="pricing_toggle">
+                        <label class="form-check-label" for="pricing_toggle"></label>
+                    </div>
+                    <span class="ms-3">{{__('main.monthly')}}</span>
+                </div>
+
+                @foreach ($plans as $item)
+                    <div class="col-xl-3 col-lg-4 col-sm-6 {{ $item->frequency == '2' ? 'yearlyPkg' : 'monthlyPkg' }}">
+                        <div
+                            class="card h-100 pricing-header-wrapper p-4 ">
+                            <div class="pricing-header d-flex align-items-center justify-content-between mb-4">
+                                <div class="pricing-name mb-1">{{ $item->name }}</div>
+                                <div class="pricing-users">
+                                    <div class="plan-user-count"> {{ $item->no_of_vcards }} Card</div>
                                 </div>
-                                <ul class="fa-ul pricing-list mt-4">
-                                    @foreach ($row->features as $feature)
-                                        @if ($lang == 'en')
-                                            <li>{{$feature->feature_name}}</li>
-                                        @elseif($lang == 'de')
-                                            <li>{{$feature->feature_name_de}}</li>
-                                        @endif
-                                    @endforeach
-                                </ul>
                             </div>
-                            <div class="card-footer d-flex justify-content-center">
-                                <a href="#" class="btn btn-primary mb-3">{{ __('messages.plan.choose_plan') }}</a>
+                           
+                            <div class="pricing-price-wrapper pb-2">
+                                <div class="pricing-plan-price text-center">
+                                    {{getCurrencySymbol()}} {{ $item->price }}
+                                    <sub>
+                                        /
+                                        @if ($item->frequency == '2')
+                                        {{__('main.annually')}}
+                                        @else
+                                        {{__('main.monthly')}}
+                                        @endif
+                                    </sub>
+                                </div>
+                            </div>
+                            <hr>
+                            <div class="pricing-list-wrapper py-4">
+                                <ul class="list-unstyled price_list">
+                                    
+                                    <li>{{ 'Digital Wallet' }}:
+                                        {{ $item->digital_wallet == 1 ? 'Yes' : 'No' }}</li>
+                                    <li>{{ 'Self Branding' }}:
+                                        {{ $item->self_branding == 1 ? 'Yes' : 'No' }}</li>
+                                    <li>{{ 'Analytics' }}:
+                                        {{ $item->analytics == 1 ? 'Yes' : 'No' }}</li>
+                                    @foreach ($item->features as $feature)
+                                        <li>{{ $feature->feature_name ?? '' }}</li>
+                                    @endforeach
+
+                                </ul>
+
+
+
+                            </div>
+                            <div class="pricing-footer mt-auto text-center">
+                                @if ($item->price == 0)
+                                    <a href="{{ route('user.card.index') }}" class="bt btn-primary w-100 d-block">
+                                        {{__('main.create_a_free_card')}}
+                                    </a>
+                                @else
+                                    <a href="{{ route('user.checkout', $item->id) }}"
+                                        class="bt btn-primary w-100 d-block">{{__('main.signup')}}</a>
+                                @endif
                             </div>
                         </div>
                     </div>
                 @endforeach
             </div>
         </div>
-    </div> --}}
+    </div>
+</div>
+<!-- ======================= pricing end  ============================ -->
 
-
-<div class="pricing-table-content">
+<!-- ======================= contact form start  ============================ -->
+<div class="sales_team_form mb-5">
     <div class="container">
-        <div class="hero-header text-center mt-5 mb-5">
-            <h1 class="heading-53">Pricing <span class="text-span-31">plans for everyone</span></h1>
-            <div class="text-block-29">Choose the plan that is right for you or your organization. All
-                prices are in U.S. Dollars (USD).</div>
-        </div>
-
-        <section class="pricing-hero mb-5">
-            <div class="row justify-content-center">
-                <!-- Plan 1 -->
-                <div class="col-lg-3 col-md-6">
-                    <div class="card h-100 pricing-header-wrapper">
-                        <div class="pricing-header">
-                            <div class="pricing-name">Free</div>
-                            <div class="pricing-users">
-                                <img src="https://cdn.prod.website-files.com/5e26302469ca1d0fbae4a601/6488af4213619caf769b5e47_Single-user_drk-gray-icon.svg"
-                                     alt="User Icon">
-                                <div class="plan-user-count">1 user</div>
-                            </div>
-                        </div>
-                        <div class="pricing-description my-3">Get started with digital business cards</div>
-                        <div class="pricing-price-wrapper">
-                            <div class="pricing-plan-price">$0</div>
-                            <div class="pricing-price-monthly">/ mo</div>
-                        </div>
-                        <div class="pricing-list-wrapper mt-4">
-                            <div class="pricing-feature-heading mb-3">
-                                <div class="pricing-list-header">Includes:</div>
-                            </div>
-                            <div class="pricing-feature">
-                                <div class="checkmark-wrapper">
-                                    <img src="https://cdn.prod.website-files.com/5e26302469ca1d0fbae4a601/647e97abd4101672380d5c61_pricing-list-checkmark.svg" alt="Checkmark">
-                                </div>
-                                <div class="pricing-listed-feature">Create unique digital business cards</div>
-                            </div>
-                            <div class="pricing-feature">
-                                <div class="checkmark-wrapper">
-                                    <img src="https://cdn.prod.website-files.com/5e26302469ca1d0fbae4a601/647e97abd4101672380d5c61_pricing-list-checkmark.svg" alt="Checkmark">
-                                </div>
-                                <div class="pricing-listed-feature">Add your photo, contact details, logo, and links</div>
-                            </div>
-                            <div class="pricing-feature">
-                                <div class="checkmark-wrapper">
-                                    <img src="https://cdn.prod.website-files.com/5e26302469ca1d0fbae4a601/647e97abd4101672380d5c61_pricing-list-checkmark.svg" alt="Checkmark">
-                                </div>
-                                <div class="pricing-listed-feature">Unlimited card sharing</div>
-                            </div>
-                        </div>
-                        <div class="pricing-footer">
-                            <a href="#" class="pricing-table-button">Create a free card</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Plan 2 -->
-                <div class="col-lg-3 col-md-6">
-                    <div class="card h-100 pricing-header-wrapper">
-                        <div class="pricing-header">
-                            <div class="pricing-name">Basic</div>
-                            <div class="pricing-users">
-                                <img src="https://cdn.prod.website-files.com/5e26302469ca1d0fbae4a601/6488af4213619caf769b5e47_Single-user_drk-gray-icon.svg"
-                                     alt="User Icon">
-                                <div class="plan-user-count">3 users</div>
-                            </div>
-                        </div>
-                        <div class="pricing-description my-3">Basic features for small teams</div>
-                        <div class="pricing-price-wrapper">
-                            <div class="pricing-plan-price">$9.99</div>
-                            <div class="pricing-price-monthly">/ mo</div>
-                        </div>
-                        <div class="pricing-list-wrapper mt-4">
-                            <div class="pricing-feature-heading mb-3">
-                                <div class="pricing-list-header">Includes:</div>
-                            </div>
-                            <div class="pricing-feature">
-                                <div class="checkmark-wrapper">
-                                    <img src="https://cdn.prod.website-files.com/5e26302469ca1d0fbae4a601/647e97abd4101672380d5c61_pricing-list-checkmark.svg" alt="Checkmark">
-                                </div>
-                                <div class="pricing-listed-feature">Create unique digital business cards</div>
-                            </div>
-                            <div class="pricing-feature">
-                                <div class="checkmark-wrapper">
-                                    <img src="https://cdn.prod.website-files.com/5e26302469ca1d0fbae4a601/647e97abd4101672380d5c61_pricing-list-checkmark.svg" alt="Checkmark">
-                                </div>
-                                <div class="pricing-listed-feature">Custom branding and design</div>
-                            </div>
-                            <div class="pricing-feature">
-                                <div class="checkmark-wrapper">
-                                    <img src="https://cdn.prod.website-files.com/5e26302469ca1d0fbae4a601/647e97abd4101672380d5c61_pricing-list-checkmark.svg" alt="Checkmark">
-                                </div>
-                                <div class="pricing-listed-feature">Manage and organize contacts</div>
-                            </div>
-                        </div>
-                        <div class="pricing-footer">
-                            <a href="#" class="pricing-table-button">Choose Basic</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Plan 3 -->
-                <div class="col-lg-3 col-md-6">
-                    <div class="card h-100 pricing-header-wrapper">
-                        <div class="pricing-header">
-                            <div class="pricing-name">Pro</div>
-                            <div class="pricing-users">
-                                <img src="https://cdn.prod.website-files.com/5e26302469ca1d0fbae4a601/6488af4213619caf769b5e47_Single-user_drk-gray-icon.svg"
-                                     alt="User Icon">
-                                <div class="plan-user-count">10 users</div>
-                            </div>
-                        </div>
-                        <div class="pricing-description my-3">Advanced features for professionals</div>
-                        <div class="pricing-price-wrapper">
-                            <div class="pricing-plan-price">$29.99</div>
-                            <div class="pricing-price-monthly">/ mo</div>
-                        </div>
-                        <div class="pricing-list-wrapper mt-4">
-                            <div class="pricing-feature-heading mb-3">
-                                <div class="pricing-list-header">Includes:</div>
-                            </div>
-                            <div class="pricing-feature">
-                                <div class="checkmark-wrapper">
-                                    <img src="https://cdn.prod.website-files.com/5e26302469ca1d0fbae4a601/647e97abd4101672380d5c61_pricing-list-checkmark.svg" alt="Checkmark">
-                                </div>
-                                <div class="pricing-listed-feature">Create unique digital business cards</div>
-                            </div>
-                            <div class="pricing-feature">
-                                <div class="checkmark-wrapper">
-                                    <img src="https://cdn.prod.website-files.com/5e26302469ca1d0fbae4a601/647e97abd4101672380d5c61_pricing-list-checkmark.svg" alt="Checkmark">
-                                </div>
-                                <div class="pricing-listed-feature">Integration with CRM tools</div>
-                            </div>
-                            <div class="pricing-feature">
-                                <div class="checkmark-wrapper">
-                                    <img src="https://cdn.prod.website-files.com/5e26302469ca1d0fbae4a601/647e97abd4101672380d5c61_pricing-list-checkmark.svg" alt="Checkmark">
-                                </div>
-                                <div class="pricing-listed-feature">Track card usage analytics</div>
-                            </div>
-                        </div>
-                        <div class="pricing-footer">
-                            <a href="#" class="pricing-table-button">Go Pro</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Plan 4 -->
-                <div class="col-lg-3 col-md-6">
-                    <div class="card h-100 pricing-header-wrapper">
-                        <div class="pricing-header">
-                            <div class="pricing-name">Enterprise</div>
-                            <div class="pricing-users">
-                                <img src="https://cdn.prod.website-files.com/5e26302469ca1d0fbae4a601/6488af4213619caf769b5e47_Single-user_drk-gray-icon.svg"
-                                     alt="User Icon">
-                                <div class="plan-user-count">50+ users</div>
-                            </div>
-                        </div>
-                        <div class="pricing-description my-3">Complete solution for large teams</div>
-                        <div class="pricing-price-wrapper">
-                            <div class="pricing-plan-price">$99.99</div>
-                            <div class="pricing-price-monthly">/ mo</div>
-                        </div>
-                        <div class="pricing-list-wrapper mt-4">
-                            <div class="pricing-feature-heading mb-3">
-                                <div class="pricing-list-header">Includes:</div>
-                            </div>
-                            <div class="pricing-feature">
-                                <div class="checkmark-wrapper">
-                                    <img src="https://cdn.prod.website-files.com/5e26302469ca1d0fbae4a601/647e97abd4101672380d5c61_pricing-list-checkmark.svg" alt="Checkmark">
-                                </div>
-                                <div class="pricing-listed-feature">All Pro features</div>
-                            </div>
-                            <div class="pricing-feature">
-                                <div class="checkmark-wrapper">
-                                    <img src="https://cdn.prod.website-files.com/5e26302469ca1d0fbae4a601/647e97abd4101672380d5c61_pricing-list-checkmark.svg" alt="Checkmark">
-                                </div>
-                                <div class="pricing-listed-feature">Dedicated support and onboarding</div>
-                            </div>
-                            <div class="pricing-feature">
-                                <div class="checkmark-wrapper">
-                                    <img src="https://cdn.prod.website-files.com/5e26302469ca1d0fbae4a601/647e97abd4101672380d5c61_pricing-list-checkmark.svg" alt="Checkmark">
-                                </div>
-                                <div class="pricing-listed-feature">Custom integration and API access</div>
-                            </div>
-                        </div>
-                        <div class="pricing-footer">
-                            <a href="#" class="pricing-table-button">Contact Sales</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <section class="mt-2 mb-5">
-            <div class="hero-header text-center mt-5 mb-5">
-                <h1 class="heading-53">Get in touch with our sales team</h1>
-                <div class="text-block-29">Have a general question about our product, plans, or something else?</div>
+        <div class="">
+            <div class="section_heading text-center mb-5">
+                <h1 class="title">{{ __('main.get_in_touch_with_our_sales_team') }}</h1>
+                <div class="subtitle">
+                    {{ __('main.have_a_general_question_about_our_product_plans_or_something_else') }}</div>
             </div>
             <div class="row d-flex justify-content-center">
                 <div class="col-xl-8">
-                    <form action="#" method="post">
+                    <form action="{{ route('frontend.sales-contact') }}" method="post">
+                        @csrf
                         <div class="row">
                             <div class="col-md-6 mb-3">
-                                <label for="firstName" class="form-label">First Name <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control" id="firstName" name="first_name"
-                                    required>
+                                <label for="firstName" class="form-label">{{ __('main.first_name') }} <span
+                                        class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="firstName" name="first_name" required>
                             </div>
                             <div class="col-md-6 mb-3">
-                                <label for="lastName" class="form-label">Last Name <span class="text-danger">*</span></label>
+                                <label for="lastName" class="form-label">{{ __('main.last_name') }} <span
+                                        class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="lastName" name="last_name" required>
                             </div>
                             <div class="col-md-6 mb-3">
-                                <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
+                                <label for="email" class="form-label">{{ __('main.email') }} <span
+                                        class="text-danger">*</span></label>
                                 <input type="email" class="form-control" id="email" name="email" required>
                             </div>
                             <div class="col-md-6 mb-3">
-                                <label for="phone" class="form-label">Phone number <span class="text-danger">*</span></label>
+                                <label for="phone" class="form-label">{{ __('main.phone_number') }} <span
+                                        class="text-danger">*</span></label>
                                 <div class="input-group">
-                                    <input type="text" class="form-control border-start-0" id="phone"
+                                    <input type="tel" class="form-control bg-transparent" id="phone"
                                         name="phone" required>
+                                    <input type="hidden" id="country_code" name="country_code">
+                                    <input type="hidden" id="country_name" name="country_name">
                                 </div>
                             </div>
                             <div class="col-md-12 mb-3">
-                                <label for="address" class="form-label">Job title <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control" id="address" name="address" required>
+                                <label for="jobtitle" class="form-label">{{ __('main.job_title') }} <span
+                                        class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="jobtitle" name="jobtitle" required>
                             </div>
                             <div class="col-md-12 mb-3">
-                                <label for="panCard" class="form-label">Website URL</label>
-                                <input type="text" class="form-control" id="panCard" name="pan_card">
+                                <label for="website_url" class="form-label">{{ __('main.website_url') }}</label>
+                                <input type="text" class="form-control" id="website_url" name="website_url">
                             </div>
+                            {{-- <div class="col-md-12 mb-3">
+                                <label for="message" class="form-label">{{ __('main.message') }}</label>
+                                <input type="text" class="form-control" id="message" name="message" required>
+                            </div> --}}
                             <div class="col-md-12 mb-3">
-                                <label for="panCard" class="form-label">Number of employees at company <span class="text-danger">*</span></label>
-                                <select name="" id="" class="form-select form-control">
-                                    <option disabled="" value="">What is the total number of employees at
-                                        your company?</option>
+                                <label for="employee_number"
+                                    class="form-label">{{ __('main.number_of_employees_at_company') }} <span
+                                        class="text-danger">*</span></label>
+                                <select name="employee_number" id="employee_number" class="form-select form-control">
+                                    <option disabled="" value="">
+                                        {{ __('main.what_is_the_total_number_of_employees_at_your_company') }}</option>
                                     <option value="5-100">5-100</option>
                                     <option value="101-1000">101-1000</option>
                                     <option value="1001-5000">1001-5000</option>
                                     <option value="5001+">5001+</option>
                                 </select>
                             </div>
-                            <div class="col-md-12 mb-5 d-flex justify-content-center">
-                                <button class="btn btn-primary" type="submit">Schedule a Demo</button>
+                            <div class="col-12">
+                                <div class="mb-3">
+                                    <label for="message" class="form-label">{{ __('main.message') }} <span
+                                            class="text-danger">*</span></label>
+                                    <textarea name="message" id="message" class="form-control"
+                                        placeholder="{{ __('main.leave_message') }}" cols="30" rows="5">{{ old('message') }}</textarea>
+                                </div>
+                            </div>
+                            <div class="col-md-12 mt-4 d-flex justify-content-center">
+                                <button class="btn btn-primary" type="submit">
+                                    {{ __('main.schedule_a_demo') }}
+                                </button>
                             </div>
                         </div>
+                        @if ($setting->google_recaptcha3 == '1')
+                        <div>
+                            <input type="hidden" name="g-recaptcha-response" id="g-recaptcha-response">
+                        </div>
+                        @endif
                     </form>
                 </div>
             </div>
-        </section>
+        </div>
     </div>
 </div>
+<!-- ======================= contact form end  ============================ -->
 
-<!-- ======================= pricing end  ============================ -->
 @endsection
-
 @push('script')
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const input = document.querySelector("#phone");
+        const countryCodeInput = document.querySelector("#country_code");
+        const countryNameInput = document.querySelector("#country_name");
+
+        // Initialize intl-tel-input with user's location-based initial country
+        const iti = window.intlTelInput(input, {
+            initialCountry: "auto",
+            separateDialCode: true,
+            autoPlaceholder: false,
+            geoIpLookup: function(callback) {
+                fetch('https://ipinfo.io?token=004e35e9856277') // Replace with your IPInfo token
+                    .then(response => response.json())
+                    .then(data => {
+                        const countryCode = data && data.country ? data.country.toLowerCase() :
+                            'us';
+                        callback(countryCode);
+                    })
+                    .catch(() => {
+                        callback('us'); // Default to 'us' if there's an error
+                    });
+            },
+            utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@24.5.0/build/js/utils.js",
+        });
+
+        // Populate hidden inputs on load if a country is selected
+        if (iti.getSelectedCountryData()) {
+            const selectedCountryData = iti.getSelectedCountryData();
+            countryCodeInput.value = selectedCountryData.dialCode;
+            countryNameInput.value = selectedCountryData.iso2;
+        }
+
+        // Update hidden inputs whenever the country changes
+        input.addEventListener("countrychange", function() {
+            const selectedCountryData = iti.getSelectedCountryData();
+            countryCodeInput.value = selectedCountryData.dialCode;
+            countryNameInput.value = selectedCountryData.iso2;
+        });
+    });
+
+    document.getElementById('pricing_toggle').addEventListener('change', function() {
+        const isChecked = this.checked;
+        const yearlyPackages = document.querySelectorAll('.yearlyPkg');
+        const monthlyPackages = document.querySelectorAll('.monthlyPkg');
+
+        yearlyPackages.forEach(pkg => pkg.style.display = isChecked ? 'none' : 'block');
+        monthlyPackages.forEach(pkg => pkg.style.display = isChecked ? 'block' : 'none');
+    });
+</script>
+
+<script>
+    const toggle = document.getElementById('toggle');
+    const flexy = document.getElementById('flexy')
+
+    toggle.addEventListener('change', e => {
+        flexy.classList.toggle('show-monthly');
+    });
+</script>
+
+@if ($setting->google_recaptcha3 == '1')
+<script src="https://www.google.com/recaptcha/api.js?render={{$setting->recaptcha_site_key}}"></script>
+<script>
+    grecaptcha.ready(function() {
+        console.log("reCAPTCHA is ready");
+        grecaptcha.execute('{{$setting->recaptcha_site_key}}', { action: 'submit' }).then(function(token) {
+            document.getElementById('g-recaptcha-response').value = token;
+        }).catch(function(error) {
+            console.error("reCAPTCHA execution error:", error);
+        });
+    });
+</script>
+@endif
+
+
 {{-- <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@24.5.0/build/js/intlTelInput.min.js"></script>
 
 <script>

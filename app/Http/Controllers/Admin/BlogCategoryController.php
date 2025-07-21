@@ -7,6 +7,7 @@ use App\Models\BlogCategory;
 use Illuminate\Http\Request;
 use DB;
 use App\Http\Controllers\Controller;
+use App\Models\Blog;
 use Brian2694\Toastr\Facades\Toastr;
 use Illuminate\Support\Facades\Auth;
 
@@ -27,7 +28,7 @@ class BlogCategoryController extends Controller
     public function index()
     {
 
-        $data['title']  = 'Blog Category';
+        $data['title']  = __('main.blog_category');
         $data['rows']   = BlogCategory::orderBy('order_number', 'desc')->get();
         return view('admin.blog.category.index', compact('data'));
     }
@@ -35,15 +36,11 @@ class BlogCategoryController extends Controller
     public function store(Request $request)
     {
 
-        if (is_null($this->user) || !$this->user->can('admin.blog-category.store')) {
-            abort(403, 'Sorry !! You are Unauthorized.');
-        }
-
         DB::beginTransaction();
         try {
             $this->validate($request, [
                 'name'  => 'required|max:100',
-                'order_number'  => 'required',
+                // 'order_number'  => 'required',
                 'status' => 'required'
             ]);
 
@@ -52,25 +49,21 @@ class BlogCategoryController extends Controller
             $blog_category->name = $request->name;
 
             $blog_category->slug = Str::slug($request->name);
-            $blog_category->order_number = $request->order_number;
+            $blog_category->order_number = $request->order_number ?? BlogCategory::max('order_number') + 1;
             $blog_category->status = $request->status;
             $blog_category->save();
         } catch (\Exception $e) {
+            dd($e);
             DB::rollback();
-            Toastr::error(trans('Post Category not Created !'), 'Error', ["positionClass" => "toast-top-center"]);
+            Toastr::error(__('main.create_error'), 'Error', ["positionClass" => "toast-top-center"]);
             return redirect()->route('admin.blog-category.index');
         }
         DB::commit();
-        Toastr::success(trans('Category Added Successfully!'), 'Success', ["positionClass" => "toast-top-center"]);
+        Toastr::success(__('main.cat_create_success'), 'Success', ["positionClass" => "toast-top-center"]);
         return redirect()->route('admin.blog-category.index');
     }
     public function edit($id)
     {
-
-        if (is_null($this->user) || !$this->user->can('admin.blog-category.edit')) {
-            abort(403, 'Sorry !! You are Unauthorized.');
-        }
-
         $blog_category = BlogCategory::find($id);
         // dd($blog_category);
         $html = view('admin.blog.category.edit', compact('blog_category'))->render();
@@ -79,9 +72,6 @@ class BlogCategoryController extends Controller
 
     public function update(Request $request, $id)
     {
-        if (is_null($this->user) || !$this->user->can('admin.blog-category.update')) {
-            abort(403, 'Sorry !! You are Unauthorized.');
-        }
 
         DB::beginTransaction();
         try {
@@ -100,31 +90,34 @@ class BlogCategoryController extends Controller
             $blog_category->save();
         } catch (\Exception $e) {
             DB::rollback();
-            Toastr::error(trans('Category not Updated !'), 'Error', ["positionClass" => "toast-top-center"]);
+            Toastr::error(__('main.update_error'), 'Error', ["positionClass" => "toast-top-center"]);
             return redirect()->route('admin.blog-category.index');
         }
         DB::commit();
-        Toastr::success(trans('Category Updated Successfully !'), 'Success', ["positionClass" => "toast-top-center"]);
+        Toastr::success(__('main.cat_update_sucsess'), 'Success', ["positionClass" => "toast-top-center"]);
         return redirect()->route('admin.blog-category.index');
     }
 
     public function delete($id)
     {
-        if (is_null($this->user) || !$this->user->can('admin.blog-category.delete')) {
-            abort(403, 'Sorry !! You are Unauthorized.');
-        }
 
-        DB::beginTransaction();
         try {
+            $existstBlog = Blog::where('category_id', $id)->exists();
+            // dd($usersUsingPlan);
+
+            if ($existstBlog) {
+                // If any user is using the plan, abort the deletion
+                Toastr::error(__('main.cat_exsites'), 'Error', ["positionClass" => "toast-top-right"]);
+                return redirect()->route('admin.blog-category.index');
+            }
             $blog_category = BlogCategory::find($id);
             $blog_category->delete();
         } catch (\Exception $e) {
             DB::rollback();
-            Toastr::error(trans('Category not Deleted !'), 'Error', ["positionClass" => "toast-top-center"]);
+            Toastr::error(trans('main.delete_error'), 'Error', ["positionClass" => "toast-top-center"]);
             return redirect()->route('admin.blog-category.index');
         }
-        DB::commit();
-        Toastr::success(trans('Category Deleted Successfully !'), 'Success', ["positionClass" => "toast-top-center"]);
+        Toastr::success(trans('main.cat_delete'), 'Success', ["positionClass" => "toast-top-center"]);
         return redirect()->route('admin.blog-category.index');
     }
 
