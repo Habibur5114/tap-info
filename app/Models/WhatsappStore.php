@@ -9,7 +9,7 @@ class WhatsappStore extends Model
 {
     use HasFactory;
     protected $fillable = [
-        'alias', 'store_name', 'country_code', 'whatsapp_number',
+        'user_id', 'alias', 'store_name', 'country_code', 'whatsapp_number',
         'logo', 'address', 'cover', 'newsletter_popup'
     ];
 }
