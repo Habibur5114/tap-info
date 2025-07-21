@@ -267,6 +267,10 @@ class CustomerController extends Controller
         DB::beginTransaction();
         try {
             $customer = User::find($id);
+            if($customer->id == 1){
+                Toastr::warning(__('Testing customer not possible to delete'), 'Warning', ["positionClass" => "toast-top-center"]);
+                return redirect()->route('admin.customer.index');
+            }
             $cards = $customer->card;
             $transactions = $customer->transactions;
             $orders = $customer->orders;

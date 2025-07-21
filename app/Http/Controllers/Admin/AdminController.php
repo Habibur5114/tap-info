@@ -50,7 +50,7 @@ class AdminController extends Controller
 
 
         $data['title'] = 'main.Admin List';
-        $data['rows'] = Admin::latest()->get();
+        $data['rows'] = Admin::orderBy('name','asc')->latest()->where('id','!=','1')->get();
         $data['roles'] = Role::latest()->get();
         return view('admin.users.index', $data);
     }
