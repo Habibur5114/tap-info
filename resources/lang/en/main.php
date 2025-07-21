@@ -1,6 +1,9 @@
 <?php
 
 return [
+    'SuperAdminLogin'=>'Super AdminL ogin',
+    'UserLogin'=>'User Login',
+    'login' =>'Login',
     'product' => 'Product',
     'is_help_center_post' => 'Help Center Post',
     'plan_price' => 'Plan Price',
@@ -78,7 +81,6 @@ return [
     'dashboard' => 'Dashboard',
     'total_cards' => 'Total cards',
     'register_at' => 'Register at',
-    'By proceeding, you confirm that you have reviewed, comprehended, and accepted our terms and conditions.' => 'By proceeding, you confirm that you have reviewed, comprehended, and accepted our terms and conditions.',
     'Having_trouble_logging_in?' => 'Having trouble logging in?',
     'or_continue_with' => 'or continue with',
     'Submit' => 'Submit',

@@ -45,15 +45,18 @@
 
 <body>
 
+    @if (!Route::is('login') && !Route::is('register'))
     {{-- header --}}
     @include('frontend.layouts2.header')
+    @endif
 
     {{-- content --}}
     @yield('content')
 
+    @if (!Route::is('login') && !Route::is('register'))
     {{-- footer --}}
     @include('frontend.layouts2.footer')
-
+    @endif
     {{-- js file --}}
     @include('frontend.layouts2.script')
 

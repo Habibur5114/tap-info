@@ -12,11 +12,19 @@
 @push('style')
 @endpush
 @section('content')
-<div class="login_page my-2">
-    <div class="container">
+<div class="login_page">
+    <div class="container-fluid">
+         <div class="row">
+                <div class="col-md-6 col-12 p-0">
+                    <div class="d-sm-block d-none" style="height: 100vh !important;min-height: 100% !important;overflow: hidden; width: 100%;">
+                    <img src="https://infyvcards-demo.nyc3.digitaloceanspaces.com/settings/16297/Frame-52810-(1).jpg" alt="Register Image" class="w-100 h-100">
+                    </div>
+                </div>
+                <div class="col-md-6 col-12 p-0 d-flex flex-column justify-content-center login-section">
+
         <div class="login_form">
             <div class="header text-center mb-4">
-                <div class="logo mb-4  d-none">
+                <div class="logo mb-4">
                     <img src="{{ asset($setting->site_logo) }}" class="img-fluid" alt="Taponlink" style="height: 80px;">
                 </div>
                 <div class="mb-2 title">{{ __('main.Create an account to get started!') }}</div>
@@ -171,6 +179,8 @@
                 </div>
             </div>
         </div>
+        </div>
+         </div>
     </div>
 </div>
 @endsection

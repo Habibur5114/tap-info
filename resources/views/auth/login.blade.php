@@ -13,28 +13,37 @@
 @endpush
 
 @section('content')
-    <div class="login_page my-5">
-        <div class="container">
-            <div class="login_form">
+    <div class="login_page">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-6 col-12 p-0">
+                    <div class="d-sm-block d-none" style="height: 100vh !important;min-height: 100% !important;overflow: hidden; width: 100%;">
+                    <img src="https://infyvcards-demo.nyc3.digitaloceanspaces.com/settings/16297/Frame-52810-(1).jpg" alt="Register Image" class="w-100 h-100">
+                    </div>
+                </div>
+                <div class="col-md-6 col-12 p-0 d-flex flex-column justify-content-center login-section">
+                <div class="login_form">
                 <div class="header text-center mb-4">
-                    <div class="logo mb-4 d-none">
-                        <img src="{{ asset($setting->site_logo) }}" class="img-fluid" alt="Taponlink" style="height: 80px;">
+                    <div class="logo mb-4">
+                        <a href="{{ route('home') }}">
+                            <img src="{{ asset($setting->site_logo) }}" class="img-fluid" alt="Taponlink" style="height: 80px;">
+                        </a>
                     </div>
                     <div class="mb-2 title">{{ __('main.Log_in_to_your_account') }}</div>
                     <div class="account">{{ __('main.Dont_have_an_account?') }} <a href="{{ route('register') }}"
                             class="text-primary">{{ __('main.Sign_up') }}</a></div>
                 </div>
                 <div class="">
-                    <form action="{{ route('login') }}" method="post">
+                    <form action="{{ route('login') }}" method="post" id="loginFrm">
                         @csrf
                         <div class="form-group mb-3">
                             <label for="email" class="form-label">{{ __('main.Enter_your_email') }}</label>
-                            <input type="email" name="email" id="email" class="form-control" required>
+                            <input type="email" name="email" id="email" class="form-control" required value="user@gmail.com">
                         </div>
                         <div class="form-group mb-3">
                             <label for="password" class="form-label">{{ __('main.Password') }}</label>
                             <div class="input-group position-relative">
-                                <input type="password" name="password" id="password-field" class="form-control rounded-end" required>
+                                <input type="password" name="password" id="password-field" class="form-control rounded-end" required value="12345678">
                                 <button type="button" class="bg-white border-0 position-absolute input-group-text fa fa-fw fa-eye toggle-password" toggle="#password-field">
                                 </button>
                             </div>
@@ -69,7 +78,19 @@
                         </div>
                         @endif
                         <div class="" id="loading_btn">
-                            <button type="submit" class="w-100 btn btn-primary">{{ __('main.Submit') }}</button>
+                            <button type="submit" class="w-100 btn btn-primary">{{ __('main.login') }}</button>
+                        </div>
+                        <div class="row justify-content-between mt-5">
+                            <div class="col-6 mb-sm-4 mb-4">
+                                <button type="button" class="btn w-100 btn-info btn-md mr-1 admin-login">
+                                    {{ __('main.SuperAdminLogin') }}
+                                </button>
+                            </div>
+                            <div class="col-6">
+                                <button type="button" class="btn w-100 btn-success btn-md mr-1 user-login">
+                                    {{ __('main.UserLogin') }}
+                                </button>
+                            </div>
                         </div>
                     </form>
                 </div>
@@ -143,13 +164,16 @@
                 </div>
                 <div class="agree_terms text-center">
                     <p class="m-0">
-                        {{ __('main.By proceeding, you confirm that you have reviewed, comprehended, and accepted our terms and conditions.') }}
+                        {!! $setting->copyright_text !!}
                     </p>
                 </div>
 
 
 
             </div>
+                </div>
+            </div>
+            
         </div>
     </div>
 
@@ -167,7 +191,23 @@
                 input.attr("type", "password");
             }
         });
+        //for login user switch
+        $(".admin-login").click(function() {
+            var action = `{{ route('admin.login') }}`
+            $('#loginFrm').attr('action',action);
+            $('#email').val('admin@gmail.com');
+            $('#password-field').val('12345678');            
+
+        });
+        $(".user-login").click(function() {
+            var action = `{{ route('login') }}`
+            $('#loginFrm').attr('action',action);
+            $('#email').val('user@gmail.com');
+            $('#password-field').val('12345678');            
+
+        });
     </script>
+
     @if ($setting->google_recaptcha3 == '1')
     <script src="https://www.google.com/recaptcha/api.js?render={{$setting->recaptcha_site_key}}"></script>
     <script>
@@ -179,6 +219,7 @@
                 console.error("reCAPTCHA execution error:", error);
             });
         });
-    </script>
+    </script>    
     @endif
+
 @endpush
