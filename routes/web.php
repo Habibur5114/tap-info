@@ -37,7 +37,7 @@ use App\Http\Controllers\User\SubscriptionController;
 use App\Http\Controllers\User\CustomerOrderController;
 use App\Http\Controllers\User\UserDashboardController;
 use App\Http\Controllers\User\EmailSignaturesController;
-
+use App\Http\Controllers\WhatsappStoreController;
 
 /*
 |--------------------------------------------------------------------------
@@ -49,6 +49,7 @@ use App\Http\Controllers\User\EmailSignaturesController;
 | contains the "web" middleware group. Now create something great!
 |
 */
+
 Route::get('/cc', [HomeController::class, 'cacheClear'])->name('cacheClear');
 
 Route::get('test-email', [HomeController::class, 'testEmail'])->name('test.email');
@@ -152,7 +153,6 @@ Route::middleware('setLanguage')->group(function () {
             Route::get('/3', [OnboardingController::class, 'Boarding3'])->name('boarding3');
             Route::get('/4', [OnboardingController::class, 'Boarding4'])->name('boarding4');
             Route::post('/store-all', [OnboardingController::class, 'storeAll'])->name('boarding.storeAll');
-
         });
 
         Route::middleware(['forget.card.session', 'card_check'])->group(function () {
@@ -211,9 +211,6 @@ Route::middleware('setLanguage')->group(function () {
 
                 Route::get('inquiries/{id}', [CardController::class, 'inquiries'])->name('inquiries');
                 Route::get('destroy-inquery/{id}', [CardController::class, 'destroyInquery'])->name('destroyInquery');
-
-
-
             });
 
             Route::group(['as' => 'support.', 'prefix' => 'support'], function () {
@@ -221,13 +218,10 @@ Route::middleware('setLanguage')->group(function () {
                 Route::post('/support-store', [SupportController::class, 'store'])->name('store');
                 Route::get('{id}/view', [SupportController::class, 'view'])->name('view');
                 Route::post('/support-message-store', [SupportController::class, 'messageStore'])->name('messageStore');
-
-
             });
             Route::group(['as' => 'email_signatures.', 'prefix' => 'email-signatures'], function () {
                 Route::get('/', [EmailSignaturesController::class, 'index'])->name('index');
                 Route::get('{id}/view', [EmailSignaturesController::class, 'view'])->name('view');
-
             });
 
             Route::group(['as' => 'contact.', 'prefix' => 'contact'], function () {
@@ -273,6 +267,31 @@ Route::middleware('setLanguage')->group(function () {
                 Route::post('/update', [UserProductController::class, 'update'])->name('update');
                 Route::get('/delete/{id}', [UserProductController::class, 'delete'])->name('delete');
                 Route::get('/status/{id}', [UserProductController::class, 'status'])->name('status');
+                Route::get('/whatsappstore', [UserProductController::class, 'whatsappstore'])->name('whatsappstore');
+            });
+
+            Route::group(['as' => 'whatsappstore.', 'prefix' => 'whatsappstore'], function () {
+                Route::get('/', [WhatsappStoreController::class, 'index'])->name('basic');
+                Route::post('/store', [WhatsappStoreController::class, 'store'])->name('store');
+                Route::get('/category', [WhatsappStoreController::class, 'category'])->name('category');
+                Route::post('/category-store', [WhatsappStoreController::class, 'category_store'])->name('category-store');
+                Route::get('/category/edit/{id}', [WhatsappStoreController::class, 'edit_category'])->name('category.edit');
+                Route::post('/category/update/{id}', [WhatsappStoreController::class, 'update_category'])->name('category.update');
+                // Delete category
+                Route::delete('/category/delete/{id}', [WhatsappStoreController::class, 'delete_category'])->name('category.delete');
+                // web.php
+                Route::get('/category/show/{id}', [WhatsappStoreController::class, 'category_show'])->name('category.show');
+                Route::get('/product', [WhatsappStoreController::class, 'product'])->name('product');
+                Route::post('/product/store', [WhatsappStoreController::class, 'productstore'])->name('product.store');
+                Route::get('/product/{id}/edit', [WhatsappStoreController::class, 'productedit'])->name('product.edit');
+                // Update product
+                Route::post('/product/{id}/update', [WhatsappStoreController::class, 'productupdate'])->name('product.update');
+                Route::delete('/product/delete/{id}', [WhatsappStoreController::class, 'destroy'])->name('product.delete');
+                Route::get('/product/order', [WhatsappStoreController::class, 'productorder'])->name('product.order');
+                Route::post('/order/{id}/update-status', [WhatsappStoreController::class, 'updateStatus'])->name('order.update.status');
+                Route::delete('/whatsappstore/order/{id}', [WhatsappStoreController::class, 'orderdestroy'])->name('order.destroy');
+                Route::get('/seo', [WhatsappStoreController::class, 'storeseo'])->name('store.seo');
+                Route::post('/whatsapp-store/seo', [WhatsappStoreController::class, 'seostore'])->name('whatsapp-seo.store');
             });
 
 
@@ -286,17 +305,12 @@ Route::middleware('setLanguage')->group(function () {
         Route::get('/product-order/{id}', [CustomerOrderController::class, 'viewDetails'])->name('order.view');
         Route::get('/product-invoice/{id}', [CustomerOrderController::class, 'invoice'])->name('order.invoice');
 
-      Route::group(['as' => 'wallet.', 'prefix' => 'wallet'], function () {
-            Route::get('/',[WalletController::class, 'index'])->name('index');
+        Route::group(['as' => 'wallet.', 'prefix' => 'wallet'], function () {
+            Route::get('/', [WalletController::class, 'index'])->name('index');
             Route::post('/update', [WalletController::class, 'update'])->name('update');
             Route::post('mail', [WalletController::class, 'postCardToEmail'])->name('postEmail');
         });
-
-
-
-
     });
-
 });
 
 // user-product

@@ -123,10 +123,9 @@
 
                     <li class="nav-item mb-3">
                         <a href="{{ route('user.email_signatures.index') }}" class="nav-link @yield('email_signatures')">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                                stroke-linecap="round" stroke-linejoin="round"
-                                class="lucide lucide-signature brand_color">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-signature brand_color">
                                 <path
                                     d="m21 17-2.156-1.868A.5.5 0 0 0 18 15.5v.5a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1c0-2.545-3.991-3.97-8.5-4a1 1 0 0 0 0 5c4.153 0 4.745-11.295 5.708-13.5a2.5 2.5 0 1 1 3.31 3.284" />
                                 <path d="M3 21h18" />
@@ -162,11 +161,12 @@
                     </li>
 
 
-                      <li class="nav-item mb-3">
+                    <li class="nav-item mb-3">
                         <a href="{{ route('user.wallet.index') }}" class="nav-link @yield('wallet')">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                                stroke-linejoin="round" class="lucide lucide-image brand_color">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" stroke-linejoin="round"
+                                class="lucide lucide-image brand_color">
                                 <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
                                 <circle cx="9" cy="9" r="2" />
                                 <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
@@ -182,7 +182,20 @@
                         <a href="{{ route('user.userproduct.index') }}"
                             class="nav-link {{ request()->routeIs('user.userproduct.index') ? 'active' : '' }}">
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                                fill="currentColor" class="bi bi-google-play m-1 " style="color:#8a2be2; font-size: 20px;" viewBox="0 0 16 16">
+                                fill="currentColor" class="bi bi-google-play m-1 "
+                                style="color:#8a2be2; font-size: 20px;" viewBox="0 0 16 16">
+                                <path
+                                    d="M14.222 9.374c1.037-.61 1.037-2.137 0-2.748L11.528 5.04 8.32 8l3.207 2.96zm-3.595 2.116L7.583 8.68 1.03 14.73c.201 1.029 1.36 1.61 2.303 1.055zM1 13.396V2.603L6.846 8zM1.03 1.27l6.553 6.05 3.044-2.81L3.333.215C2.39-.341 1.231.24 1.03 1.27" />
+                            </svg>
+                            <p>{{ __('main.my_store') }}</p>
+                        </a>
+                    </li>
+                    <li class="nav-item mb-3">
+                        <a href="{{ route('user.whatsappstore.basic') }}"
+                            class="nav-link {{ request()->routeIs('user.userproduct.index') ? 'active' : '' }}">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                fill="currentColor" class="bi bi-google-play m-1 "
+                                style="color:#8a2be2; font-size: 20px;" viewBox="0 0 16 16">
                                 <path
                                     d="M14.222 9.374c1.037-.61 1.037-2.137 0-2.748L11.528 5.04 8.32 8l3.207 2.96zm-3.595 2.116L7.583 8.68 1.03 14.73c.201 1.029 1.36 1.61 2.303 1.055zM1 13.396V2.603L6.846 8zM1.03 1.27l6.553 6.05 3.044-2.81L3.333.215C2.39-.341 1.231.24 1.03 1.27" />
                             </svg>
@@ -190,8 +203,7 @@
                         </a>
                     </li>
 
-
-
+                    {{-- whatsappstore --}}
 
                 </div>
 
