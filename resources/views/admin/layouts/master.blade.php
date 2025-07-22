@@ -41,6 +41,8 @@
             height: 15px;
             object-fit: contain;
         }
+ 
+
     </style>
 
     @stack('style')
