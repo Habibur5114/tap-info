@@ -148,7 +148,7 @@ class UserDashboardController extends Controller
                     $card->views()->delete();
                     $card->contactSaves()->delete();
                     $card->inquiries()->delete();
-                    
+
                     $card->delete();
                 }
             }
@@ -214,8 +214,8 @@ class UserDashboardController extends Controller
     {
         $title = __('main.upgrade_plan');
         $plans = Plan::with('features')->where('status', '1')->orderBy('order_number', 'asc')->get();
-        // dd($plans->toArray());
-        return view('user.plan_upgrade', compact('title', 'plans'));
+
+        return view('user.plan_upgrade', compact('title', 'plans',));
     }
 
     public function integrations()

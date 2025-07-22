@@ -381,14 +381,16 @@
         });
 
 
-        $('.dropify').dropify({
 
-            messages: {
-                'default': 'Drag and drop a file here or click',
-                'replace': 'Upload profile Image',
-                'remove': 'Remove',
+
+         $('.dropify').dropify({
+
+           messages: {
+               'default': 'Drag and drop a file here or click',
+               'replace': 'Upload profile Image',
+               'remove': 'Remove',
                 'error': 'Ooops, something wrong happended.'
-            }
+         }
         });
 </script>
 <script>
@@ -417,4 +419,6 @@
 
         })
 </script>
+
+
 @endpush
