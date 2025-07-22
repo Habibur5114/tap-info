@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'WhatsappStores'=>'Whatsapp Stores',
     'remove_cache'=>'Remove cache',
     'SuperAdminLogin'=>'Super AdminL ogin',
     'UserLogin'=>'User Login',
