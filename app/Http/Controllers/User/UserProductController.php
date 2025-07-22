@@ -21,12 +21,9 @@ class UserProductController extends Controller
         $data['card'] = Card::where('user_id', Auth::user()->id)->get();
         $data['UserProduct'] = UserProduct::with('cards.ucard')->where('user_id', Auth::user()->id)->latest()->get();
         return view('user.store.index', $data);
-
-
-
     }
 
-
+ 
 
 
     public function store(Request $request)
