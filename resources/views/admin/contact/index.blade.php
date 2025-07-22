@@ -20,7 +20,7 @@
                             </div>
 
                             <div class="card-body table-responsive p-0">
-                                <table id="dataTables" class="table table-hover jsgrid-table">
+                                <table id="dataTables" class="table table-hover jsgrid-table ">
                                     <thead>
                                         <tr>
                                             <th width="5%">{{ __('main.sl') }}</th>
