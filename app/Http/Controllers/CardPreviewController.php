@@ -3,14 +3,15 @@
 namespace App\Http\Controllers;
 
 
-use App\Models\UserProduct;
-use App\Models\SocialIcon;
-use App\Models\User;
 use App\Models\Card;
+use App\Models\User;
+use App\Models\VcardView;
+use App\Models\SocialIcon;
+use App\Models\UserProduct;
 use Illuminate\Http\Request;
 use Brian2694\Toastr\Facades\Toastr;
-use Brian2694\Toastr\Toastr as ToastrToastr;
 use Illuminate\Http\RedirectResponse;
+use Brian2694\Toastr\Toastr as ToastrToastr;
 
 
 
