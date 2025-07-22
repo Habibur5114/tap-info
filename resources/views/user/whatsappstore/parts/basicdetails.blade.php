@@ -70,9 +70,7 @@
                                 <input type="file" name="logo" class="form-control" accept=".jpg,.jpeg,.png"
                                     onchange="previewImage(this, '#logoPreview')">
                                 <div class="mt-2 border rounded bg-light p-2 d-flex justify-content-center">
-                                    <img id="logoPreview"
-                                        src="{{ $whatsappstore->logo ? asset($whatsappstore->logo) : 'https://i.imgur.com/foxsample.png' }}"
-                                        class="img-fluid rounded" style="max-height: 100px;" alt="Logo">
+                                    <img id="logoPreview" src="@if($whatsappstore) {{ $whatsappstore->logo }} @else https://i.imgur.com/foxsample.png @endif" class="img-fluid rounded" style="max-height: 100px;" alt="Logo">
                                 </div>
                                 <small class="text-muted">Allowed: PNG, JPG, JPEG</small>
                             </div>
@@ -90,7 +88,7 @@
                                     onchange="previewImage(this, '#coverPreview')">
                                 <div class="mt-2 border rounded bg-light p-2 d-flex justify-content-center">
                                     <img id="coverPreview"
-                                        src="{{ $whatsappstore->cover ? asset($whatsappstore->cover) : 'https://i.imgur.com/samplecover.png' }}"
+                                        src="@if($whatsappstore) {{ $whatsappstore->cover }} @else https://i.imgur.com/samplecover.png @endif"
                                         class="img-fluid rounded" style="max-height: 100px;" alt="Cover">
                                 </div>
                                 <small class="text-muted">Allowed: PNG, JPG, JPEG</small>
