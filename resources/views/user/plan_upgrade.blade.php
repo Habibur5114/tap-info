@@ -46,6 +46,22 @@
         font-family: 'Roboto', sans-serif;
         color: #333;
     }
+
+    .table thead th {
+        vertical-align: bottom;
+        border-top: 1px solid #dee2e6 !important;
+        border-bottom: 1px solid #dee2e6 !important;
+        background: #fafafa;
+        font-size: 14px;
+        padding: 12px 15px;
+    }
+
+    .table-bordered td,
+    .table-bordered th {
+        border-bottom: none !important;
+    }
+
+    .t
 </style>
 @endpush
 
@@ -73,7 +89,49 @@ $currentPlanId = auth()->user()->current_pan_id;
                 </div>
             </div>
         </div>
-        
+        {{-- runnning plan --}}
+      <div class="card">
+    <div class="card-header">
+        <div>
+            <h4 class="card-title mb-2"><b>{{ __('main.active') }}</b></h4>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-bordered text-center" style="border: 1px solid #ccc;">
+                <thead class="text-center">
+                    <tr>
+                        <th scope="col">{{ __('main.name') }}</th>
+                        <th scope="col">{{ __('main.card') }}</th>
+                        <th scope="col">{{ __('main.status') }}</th>
+                        <th scope="col">{{ __('main.digital_wallet') }}</th>
+                        <th scope="col">{{ __('main.self_branding') }}</th>
+                        <th scope="col">{{ __('main.analytics') }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row">{{ Auth::user()->current_pan_name ?? '' }}</th>
+                        <td>{{ Auth::user()->card_limit ?? '' }}</td>
+                        <td>
+                            @if (Auth::user()->status == 1)
+                                Enabled
+                            @elseif (Auth::user()->status == 0)
+                                Expired
+                            @else
+                                Unknown
+                            @endif
+                        </td>
+                        <td>{{ Auth::user()->digital_wallet ? 'Yes' : 'No' }}</td>
+                        <td>{{ Auth::user()->self_branding ? 'Yes' : 'No' }}</td>
+                        <td>{{ Auth::user()->analytics ? 'Yes' : 'No' }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+
 
         {{-- <div class="row gy-4 gy-lg-0">
             @foreach ($plans as $plan)
