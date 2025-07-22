@@ -1,0 +1,3 @@
+<section>
+    SEO
+</section>

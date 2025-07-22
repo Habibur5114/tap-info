@@ -315,7 +315,7 @@
                         </div>
                         <h3>Share via SMS</h3>
                         <p>
-                            Taponlink will send a text message with your contact info and profile to:
+                            Will send a text message with your contact info and profile to:
                         </p>
                     </div>
                     <form action="#" method="post">
@@ -345,7 +345,7 @@
                         </div>
                         <h3>Share via Email</h3>
                         <p>
-                            Taponlink will send a email with your contact info and profile to:
+                            Will send a email with your contact info and profile to:
                         </p>
                     </div>
                     <form action="#" method="post">

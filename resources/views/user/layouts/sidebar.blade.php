@@ -192,8 +192,8 @@
                     </li> --}}
 
                     <li class="nav-item mb-3">
-                        <a href="{{ route('user.whatsappstore.basic') }}"
-                            class="nav-link {{ request()->routeIs('user.userproduct.index') ? 'active' : '' }}">
+                        <a href="{{ route('user.whatsappstore.index') }}"
+                            class="nav-link @yield('whatsappstore')">
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                                 fill="currentColor" class="bi bi-google-play m-1 "
                                 style="color:#8a2be2; font-size: 20px;" viewBox="0 0 16 16">

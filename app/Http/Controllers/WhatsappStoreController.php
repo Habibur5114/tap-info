@@ -7,6 +7,7 @@ use App\Models\WhatsappStoreOrderProduct;
 use App\Models\WhatsappStoreProduct;
 use App\Models\WhatsappStoresCategory;
 use App\Models\WhatsappStoreSeo;
+use App\Models\Currency;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -16,19 +17,51 @@ use Illuminate\Support\Str;
 
 class WhatsappStoreController extends Controller
 {
+
     public function index()
     {
-        $whatsappstore = WhatsappStore::where('user_id', Auth::user()->id)->first();
+        $auth = Auth::user();
+        $data['title'] = 'Whatsapp Stores';
+        $data['rows'] = WhatsappStore::where('user_id', $auth->id)->get();
+        $data['currency'] = Currency::orderBy('name', 'asc')->get();
 
-        return view('user.whatsappstore.index', compact('whatsappstore'));
+        return view('user.whatsappstore.index', $data);
+    }
+
+
+    public function settings()
+    {
+        $auth = Auth::user();
+        $data['title'] = __('main.WhatsappStore');
+        $data['user'] = $auth;
+        $data['whatsappstore'] = NULL;
+
+     
+     
+        return view('user.whatsappstore.settings', $data);
+    }
+
+
+      public function edit($id)
+    {
+        $auth = Auth::user();
+        $data['title'] = __('main.WhatsappStore');
+        $data['user'] = $auth;
+
+        if($id){
+            $data['row'] = WhatsappStore::where('id', $id)->where('user_id', $auth->id)->first();
+        }else{
+            $data['row'] = NULL;
+        }
+     
+        return view('user.whatsappstore.settings', $data);
     }
 
     public function store(Request $request)
     {
         // Validate request input
         $validated = $request->validate([
-            'alias' => 'required|string|max:255',
-            'user_id' => 'required|exists:users,id',
+           'alias' => 'required|string|max:255|unique:whatsapp_stores,alias',
             'store_name' => 'required|string|max:255',
             'country_code' => 'required|string',
             'whatsapp_number' => 'required|string',
@@ -37,21 +70,26 @@ class WhatsappStoreController extends Controller
             'address' => 'required|string',
         ]);
 
+        $auth = Auth::user();
+        $validated['user_id'] = $auth->id;
+        
+
         // Get existing store
-        $existingStore = WhatsappStore::where('user_id', $validated['user_id'])->first();
+        // $existingStore = new WhatsappStore();
+        // $existingStore = WhatsappStore::where('user_id', $validated['user_id'])->first();
 
         // Handle logo upload
         if ($request->hasFile('logo')) {
             $logoFile = $request->file('logo');
             $logoName = uniqid('logo_') . '.' . $logoFile->getClientOriginalExtension();
-            $logoPath = public_path('uploads/logos');
+            $logoPath = public_path('uploads/stores/logos');
             $logoFile->move($logoPath, $logoName);
-            $validated['logo'] = 'uploads/logos/' . $logoName;
+            $validated['logo'] = 'uploads/stores/logos/' . $logoName;
 
             // Delete old logo
-            if ($existingStore && $existingStore->logo && file_exists(public_path($existingStore->logo))) {
-                unlink(public_path($existingStore->logo));
-            }
+            // if ($existingStore && $existingStore->logo && file_exists(public_path($existingStore->logo))) {
+            //     unlink(public_path($existingStore->logo));
+            // }
         } else {
             // Keep existing logo if not updated
             $validated['logo'] = $existingStore->logo ?? null;
@@ -61,14 +99,14 @@ class WhatsappStoreController extends Controller
         if ($request->hasFile('cover')) {
             $coverFile = $request->file('cover');
             $coverName = uniqid('cover_') . '.' . $coverFile->getClientOriginalExtension();
-            $coverPath = public_path('uploads/covers');
+            $coverPath = public_path('uploads/stores/covers');
             $coverFile->move($coverPath, $coverName);
-            $validated['cover'] = 'uploads/covers/' . $coverName;
+            $validated['cover'] = 'uploads/stores/covers/' . $coverName;
 
             // Delete old cover
-            if ($existingStore && $existingStore->cover && file_exists(public_path($existingStore->cover))) {
-                unlink(public_path($existingStore->cover));
-            }
+            // if ($existingStore && $existingStore->cover && file_exists(public_path($existingStore->cover))) {
+            //     unlink(public_path($existingStore->cover));
+            // }
         } else {
             // Keep existing cover if not updated
             $validated['cover'] = $existingStore->cover ?? null;
@@ -77,13 +115,15 @@ class WhatsappStoreController extends Controller
         // Convert checkbox to boolean
         $validated['newsletter_popup'] = $request->has('newsletter_popup');
 
-        if ($existingStore) {
-            $existingStore->update($validated);
-        } else {
-            WhatsappStore::create($validated);
-        }
+        WhatsappStore::create($validated);
 
-        return redirect()->back()->with('success', 'Store saved successfully!');
+        // if ($existingStore) {
+        //     $existingStore->update($validated);
+        // } else {
+        //     WhatsappStore::create($validated);
+        // }
+
+        return redirect()->back();
     }
 
     public function category()
@@ -121,10 +161,10 @@ class WhatsappStoreController extends Controller
         if ($request->hasFile('img')) {
             $image = $request->file('img');
             $imageName = uniqid('category_') . '.' . $image->getClientOriginalExtension();
-            $destinationPath = public_path('uploads/categories');
+            $destinationPath = public_path('uploads/stores/categories');
             $image->move($destinationPath, $imageName);
 
-            $category->img = 'uploads/categories/' . $imageName;
+            $category->img = 'uploads/stores/categories/' . $imageName;
         }
 
         $category->save();
@@ -152,7 +192,7 @@ class WhatsappStoreController extends Controller
         if ($request->hasFile('img')) {
             $image = $request->file('img');
             $imageName = uniqid('category_') . '.' . $image->getClientOriginalExtension();
-            $destinationPath = public_path('uploads/categories');
+            $destinationPath = public_path('uploads/stores/categories');
             $image->move($destinationPath, $imageName);
 
             // Delete old image
@@ -160,7 +200,7 @@ class WhatsappStoreController extends Controller
                 unlink(public_path($category->img));
             }
 
-            $category->img = 'uploads/categories/' . $imageName;
+            $category->img = 'uploads/stores/categories/' . $imageName;
         }
 
         $category->save();
@@ -256,10 +296,10 @@ class WhatsappStoreController extends Controller
         if ($request->hasFile('product_image')) {
             $image = $request->file('product_image');
             $imageName = uniqid('product_') . '.' . $image->getClientOriginalExtension();
-            $destinationPath = public_path('uploads/products');
+            $destinationPath = public_path('uploads/stores/products');
             $image->move($destinationPath, $imageName);
 
-            $product->product_image = 'uploads/products/' . $imageName;
+            $product->product_image = 'uploads/stores/products/' . $imageName;
         }
 
         $product->save();
@@ -296,8 +336,8 @@ class WhatsappStoreController extends Controller
         if ($request->hasFile('product_image')) {
             $image = $request->file('product_image');
             $imageName = uniqid('product_') . '.' . $image->getClientOriginalExtension();
-            $image->move(public_path('uploads/products'), $imageName);
-            $product->product_image = 'uploads/products/' . $imageName;
+            $image->move(public_path('uploads/stores/products'), $imageName);
+            $product->product_image = 'uploads/stores/products/' . $imageName;
         }
 
         $product->save();

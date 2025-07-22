@@ -1,6 +1,20 @@
 <?php
 
 return [
+
+    'username' => 'Username',
+    'Basic'=>'Basic',
+    'Templates'=>'Templates',
+    'Categories'=>'Categories',
+    'Products'=>'Products',
+    'Orders'=>'Orders',
+    'Advance'=>'Advance',
+    'Fonts'=>'Fonts',
+    'SEO'=>'SEO',
+    'whatsapp_no'=>'Whatsapp No',
+    'state'=>'State',
+    'subscribers'=>'Subscribers',
+    'WhatsappStore'=>'Whatsapp Store',
     'WhatsappStores'=>'Whatsapp Stores',
     'remove_cache'=>'Remove cache',
     'SuperAdminLogin'=>'Super AdminL ogin',

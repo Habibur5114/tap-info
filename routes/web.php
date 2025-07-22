@@ -271,7 +271,9 @@ Route::middleware('setLanguage')->group(function () {
             });
 
             Route::group(['as' => 'whatsappstore.', 'prefix' => 'whatsappstore'], function () {
-                Route::get('/', [WhatsappStoreController::class, 'index'])->name('basic');
+                Route::get('/', [WhatsappStoreController::class, 'index'])->name('index');
+                Route::get('/settings', [WhatsappStoreController::class, 'settings'])->name('settings');
+                Route::get('/{id}/edit', [WhatsappStoreController::class, 'edit'])->name('edit');
                 Route::post('/store', [WhatsappStoreController::class, 'store'])->name('store');
                 Route::get('/category', [WhatsappStoreController::class, 'category'])->name('category');
                 Route::post('/category-store', [WhatsappStoreController::class, 'category_store'])->name('category-store');

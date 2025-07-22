@@ -1,0 +1,101 @@
+<section>
+<div class="row">
+    <div class="col-md-12">
+                <form action="{{ route('user.whatsappstore.store') }}" method="POST" enctype="multipart/form-data">
+                    @csrf
+                
+                    <div class="form-section">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h5 class="mb-0">{{ $part ?? '' }}</h5>
+                            <a href="" class="btn btn-outline-secondary">← Back</a>
+                        </div>
+
+                        <div class="row g-4">
+                            <!-- Alias -->
+                            <div class="col-md-6">
+                                <label class="form-label required">{{ __('main.username') }}</label>
+                                <div class="input-group">
+                                    <input type="text" name="alias" class="form-control"
+                                        value="{{ $whatsappstore->alias ?? '' }}" required>
+                                    <button class="btn btn-outline-primary" type="button">↻</button>
+                                </div>
+                            </div>
+
+                            <!-- Store Name -->
+                            <div class="col-md-6">
+                                <label class="form-label required">Store Name</label>
+                                <input type="text" name="store_name" class="form-control"
+                                    value="{{ $whatsappstore->store_name ?? '' }}" required>
+                            </div>
+
+                            <!-- Whatsapp -->
+                            <div class="col-md-6">
+                                <label class="form-label required">Whatsapp No</label>
+                                <div class="input-group">
+                                    <select name="country_code" class="form-select" style="max-width: 100px;">
+                                        <option value="+880"
+                                            {{ ($whatsappstore->country_code ?? '') == '+880' ? 'selected' : '' }}>+880
+                                        </option>
+                                        <option value="+91"
+                                            {{ ($whatsappstore->country_code ?? '') == '+91' ? 'selected' : '' }}>+91
+                                        </option>
+                                        <option value="+1"
+                                            {{ ($whatsappstore->country_code ?? '') == '+1' ? 'selected' : '' }}>+1
+                                        </option>
+                                    </select>
+                                    <input type="text" name="whatsapp_number" class="form-control"
+                                        value="{{ $whatsappstore->whatsapp_number ?? '' }}" required>
+                                </div>
+                            </div>
+
+                            <!-- Logo Upload -->
+                            <div class="col-md-6">
+                                <label class="form-label required">Logo</label>
+                                <input type="file" name="logo" class="form-control" accept=".jpg,.jpeg,.png"
+                                    onchange="previewImage(this, '#logoPreview')">
+                                <div class="mt-2 border rounded bg-light p-2 d-flex justify-content-center">
+                                    <img id="logoPreview" src="@if($whatsappstore) {{ $whatsappstore->logo }} @else https://i.imgur.com/foxsample.png @endif" class="img-fluid rounded" style="max-height: 100px;" alt="Logo">
+                                </div>
+                                <small class="text-muted">Allowed: PNG, JPG, JPEG</small>
+                            </div>
+
+                            <!-- Address -->
+                            <div class="col-md-6">
+                                <label class="form-label required">Address</label>
+                                <textarea name="address" class="form-control" rows="3" required>{{ $whatsappstore->address ?? '' }}</textarea>
+                            </div>
+
+                            <!-- Cover Upload -->
+                            <div class="col-md-6">
+                                <label class="form-label required">Cover Profile</label>
+                                <input type="file" name="cover" class="form-control" accept=".jpg,.jpeg,.png"
+                                    onchange="previewImage(this, '#coverPreview')">
+                                <div class="mt-2 border rounded bg-light p-2 d-flex justify-content-center">
+                                    <img id="coverPreview"
+                                        src="@if($whatsappstore) {{ $whatsappstore->cover }} @else https://i.imgur.com/samplecover.png @endif"
+                                        class="img-fluid rounded" style="max-height: 100px;" alt="Cover">
+                                </div>
+                                <small class="text-muted">Allowed: PNG, JPG, JPEG</small>
+                            </div>
+                        </div>
+
+                        <!-- Newsletter Toggle -->
+                        <div class="form-check form-switch mt-4">
+                            <input class="form-check-input" type="checkbox" name="newsletter_popup"
+                                id="newsletterPopup"
+                                {{ $whatsappstore->newsletter_popup ?? false ? 'checked' : '' }}>
+                            <label class="form-check-label" for="newsletterPopup">Enable Newsletter Popup</label>
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="mt-4">
+                            <button type="submit" class="btn btn-primary me-2">💾 Save</button>
+                            <button type="reset" class="btn btn-outline-secondary">✖ Discard</button>
+                        </div>
+                    </div>
+                </form>
+
+
+            </div>
+</div>
+</section>
