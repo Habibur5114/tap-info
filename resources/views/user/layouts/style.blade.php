@@ -9,3 +9,4 @@ rel="stylesheet">
 <link rel="stylesheet" href="{{asset('assets/plugins/fontawesome-free/css/all.min.css')}}">
 <link rel="stylesheet" href="{{asset('assets/adminlte/css/adminlte.min.css')}}">
 <link rel="stylesheet" href="{{asset('assets/adminlte/css/custom.css')}}?v=2">
+
